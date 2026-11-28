@@ -1,0 +1,34 @@
+  NZ engine: 2956 trades; pts/day (1 contract) 2014-21 +2.12 | 2022-26 +5.02
+    long: 1464 trades, avg +4.24 pts | 2014-21 +2.39 | 2022-26 +7.93
+    short: 1492 trades, avg +2.27 pts | 2014-21 +2.12 | 2022-26 +2.53
+  WIN RATES (pts>0): base daytime legs 2018-21 51% | 2022+ 54%
+    chain strong-inv   n 82/76 | win 45%/50% | avg pts +6.1/+6.4 | win rate above base in both eras: False
+    VA-B               n 261/346 | win 72%/68% | avg pts +5.6/+6.2 | win rate above base in both eras: True
+    INV-F[HIGH]        n 113/167 | win 44%/26% | avg pts +6.5/+2.0 | win rate above base in both eras: False
+    IB-B[HIGH]         n 174/289 | win 48%/37% | avg pts +5.7/+4.1 | win rate above base in both eras: False
+
+=== 50K, ONE ACCOUNT (per eval started every 2nd trading day), Lucid caps, room rule, cost 0.5 pt ===
+  J (saved best, INV-F leg inactive as in report 39)
+    2018-21 starts: pass 95% | paid once 79% | payouts/eval 2.58 (0.39 evals per payout) | avg payout $1,161 | net $2,914/eval | days: start->pass 51, funded->1st payout 17, start->1st payout 72, between 18
+    2022-25 starts: pass 80% | paid once 54% | payouts/eval 1.80 (0.55 evals per payout) | avg payout $1,584 | net $2,767/eval | days: start->pass 31, funded->1st payout 12, start->1st payout 45, between 13
+    one account at a time 2018-26: 21 evals, 55 payouts, longest run without a payout 2 evals
+  J + INV-F actually active (check)
+    2018-21 starts: pass 95% | paid once 81% | payouts/eval 2.56 (0.39 evals per payout) | avg payout $1,184 | net $2,942/eval | days: start->pass 51, funded->1st payout 16, start->1st payout 72, between 17
+    2022-25 starts: pass 80% | paid once 56% | payouts/eval 1.70 (0.59 evals per payout) | avg payout $1,567 | net $2,571/eval | days: start->pass 31, funded->1st payout 12, start->1st payout 47, between 14
+    one account at a time 2018-26: 23 evals, 54 payouts, longest run without a payout 1 evals
+  J + VX neg-gamma 1H flip leg 0.25 both
+    2018-21 starts: pass 95% | paid once 78% | payouts/eval 2.47 (0.41 evals per payout) | avg payout $1,178 | net $2,819/eval | days: start->pass 50, funded->1st payout 16, start->1st payout 69, between 16
+    2022-25 starts: pass 76% | paid once 50% | payouts/eval 1.64 (0.61 evals per payout) | avg payout $1,555 | net $2,468/eval | days: start->pass 27, funded->1st payout 12, start->1st payout 36, between 13
+    one account at a time 2018-26: 23 evals, 49 payouts, longest run without a payout 4 evals
+  J + VX neg-gamma 1H flip leg 0.5 both
+    2018-21 starts: pass 90% | paid once 63% | payouts/eval 1.64 (0.61 evals per payout) | avg payout $1,291 | net $2,029/eval | days: start->pass 49, funded->1st payout 16, start->1st payout 73, between 17
+    2022-25 starts: pass 67% | paid once 41% | payouts/eval 1.38 (0.73 evals per payout) | avg payout $1,602 | net $2,118/eval | days: start->pass 22, funded->1st payout 11, start->1st payout 32, between 12
+    one account at a time 2018-26: 30 evals, 40 payouts, longest run without a payout 5 evals
+  J + FD pos-gamma fade at expected HOD/LOD 0.25 both
+    2018-21 starts: pass 95% | paid once 74% | payouts/eval 2.38 (0.42 evals per payout) | avg payout $1,112 | net $2,557/eval | days: start->pass 52, funded->1st payout 17, start->1st payout 71, between 18
+    2022-25 starts: pass 80% | paid once 55% | payouts/eval 1.92 (0.52 evals per payout) | avg payout $1,608 | net $2,998/eval | days: start->pass 31, funded->1st payout 11, start->1st payout 44, between 13
+    one account at a time 2018-26: 24 evals, 46 payouts, longest run without a payout 4 evals
+  J + VX 0.5 + FD 0.25
+    2018-21 starts: pass 90% | paid once 62% | payouts/eval 1.48 (0.68 evals per payout) | avg payout $1,240 | net $1,742/eval | days: start->pass 49, funded->1st payout 16, start->1st payout 72, between 18
+    2022-25 starts: pass 64% | paid once 42% | payouts/eval 1.41 (0.71 evals per payout) | avg payout $1,612 | net $2,179/eval | days: start->pass 20, funded->1st payout 11, start->1st payout 31, between 12
+    one account at a time 2018-26: 30 evals, 37 payouts, longest run without a payout 5 evals
