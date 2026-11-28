@@ -1,0 +1,23 @@
+flips 1504 | score dist {0: 525, 1: 463, 2: 363, 3: 132, 4: 21} | tag shares {'HA': 0.3, 'V': 0.33, 'F': 0.42, 'HR': 0.06}
+BY GRADE (2019-21 | 2022+)
+  grade A                    n  39 peak20/50/100  67/ 46/ 36% mean   +65 med   -9 | n 114 peak20/50/100  58/ 43/ 26% mean   +15 med  -15
+  grade B                    n  95 peak20/50/100  56/ 35/ 23% mean   +87 med   -7 | n 268 peak20/50/100  43/ 24/ 16% mean    +8 med  -10
+  grade C                    n 294 peak20/50/100  36/ 20/ 14% mean   +21 med   -5 | n 694 peak20/50/100  32/ 16/  7% mean    +6 med   -6
+BY SCORE
+  score 0                    n 159 peak20/50/100  24/ 11/  6% mean   +10 med   -4 | n 366 peak20/50/100  28/ 10/  3% mean    +1 med   -5
+  score 1                    n 135 peak20/50/100  50/ 31/ 22% mean   +35 med   -7 | n 328 peak20/50/100  36/ 21/ 11% mean   +11 med   -8
+  score 2                    n  95 peak20/50/100  56/ 35/ 23% mean   +87 med   -7 | n 268 peak20/50/100  43/ 24/ 16% mean    +8 med  -10
+  score 3                    n  35 peak20/50/100  69/ 46/ 37% mean   +71 med   -9 | n  97 peak20/50/100  56/ 41/ 27% mean   +17 med  -16
+  score 4                    n  4 few | n  17 peak20/50/100  71/ 53/ 24% mean    +0 med  -13
+
+ATRP ONLY vs GRADE (is the grade better than top-ATRP alone?)
+  top-ATRP (HA=1)            n 143 peak20/50/100  69/ 48/ 37% mean   +72 med   -2 | n 307 peak20/50/100  50/ 33/ 21% mean   +14 med  -12
+  grade A                    n  39 peak20/50/100  67/ 46/ 36% mean   +65 med   -9 | n 114 peak20/50/100  58/ 43/ 26% mean   +15 med  -15
+  HA=1 & grade not A         n 105 peak20/50/100  70/ 48/ 37% mean   +74 med   -0 | n 198 peak20/50/100  45/ 28/ 18% mean   +14 med  -11
+  HA=0                       n 285 peak20/50/100  30/ 15/  8% mean   +24 med   -5 | n 769 peak20/50/100  32/ 15/  7% mean    +5 med   -6
+
+INCREMENTAL: count of V+F+HR inside ATRP strata (Spearman with PEAK; perm p)
+  top-ATRP      tr n 143 rho +0.006 perm p(rho>=) 0.476 | mean PEAK by count {0: 148, 1: 244, 2: 210, 3: 119}
+  top-ATRP      te n 307 rho +0.138 perm p(rho>=) 0.002 | mean PEAK by count {0: 83, 1: 61, 2: 97, 3: 64}
+  not top-ATRP  tr n 285 rho +0.195 perm p(rho>=) 0.000 | mean PEAK by count {0: 39, 1: 55, 2: 246, 3: 43}
+  not top-ATRP  te n 769 rho +0.123 perm p(rho>=) 0.001 | mean PEAK by count {0: 24, 1: 33, 2: 53, 3: 68}
