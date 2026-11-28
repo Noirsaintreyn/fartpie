@@ -1,0 +1,29 @@
+flips 1504 | AUC for runner (peak>=+100%) and reach +50%, train 2019-21 | test 2022+ ; within-ATR14-tercile rho with runner
+  ATR14   runner AUC 0.775 | 0.721   reach50 AUC 0.753 | 0.669   within-tercile rho +0.143 | +0.068
+  ATR60   runner AUC 0.772 | 0.701   reach50 AUC 0.749 | 0.656   within-tercile rho +0.136 | +0.052
+  RV20    runner AUC 0.762 | 0.713   reach50 AUC 0.749 | 0.668   within-tercile rho +0.109 | +0.073
+  RV60    runner AUC 0.760 | 0.705   reach50 AUC 0.746 | 0.661   within-tercile rho +0.113 | +0.064
+  YZ20    runner AUC 0.764 | 0.706   reach50 AUC 0.741 | 0.661   within-tercile rho +0.101 | +0.029
+  PARK20  runner AUC 0.769 | 0.732   reach50 AUC 0.749 | 0.676   within-tercile rho +0.121 | +0.104
+  RNG252  runner AUC 0.706 | 0.647   reach50 AUC 0.685 | 0.607   within-tercile rho +0.056 | +0.006
+  BLEND   runner AUC 0.776 | 0.717   reach50 AUC 0.754 | 0.668   within-tercile rho +0.134 | +0.059
+
+(B) sector commodity regime
+
+ENERGY (n123) vs XOP: runner rate train 28% | test 18%; reach50 38% | 31%
+  ETF 20d return TOP third   n 18 runner  39% reach50  44% (p 0.33) mean r   +25% med  -11% | n3 few
+  ETF 20d return BOT third   n 20 runner  20% reach50  30% (p 0.88) mean r   +16% med   -8% | n 37 runner  19% reach50  27% (p 0.83) mean r   +19% med   -7%
+  ETF above 50d              n 37 runner  27% reach50  38% (p 0.64) mean r   +21% med  -11% | n 43 runner  23% reach50  33% (p 0.43) mean r   +10% med   -7%
+  ETF below 50d              n 21 runner  29% reach50  38% (p 0.61) mean r   +42% med   -7% | n 22 runner   9% reach50  27% (p 0.75) mean r   +16% med   -6%
+
+ENERGY (n123) vs XLE: runner rate train 28% | test 18%; reach50 38% | 31%
+  ETF 20d return TOP third   n 19 runner  47% reach50  58% (p 0.03) mean r   +31% med  -11% | n  8 runner  50% reach50  50% (p 0.20) mean r   +13% med   -3%
+  ETF 20d return BOT third   n 20 runner  20% reach50  30% (p 0.89) mean r   +17% med   -8% | n 30 runner  17% reach50  27% (p 0.83) mean r   +18% med   -7%
+  ETF above 50d              n 38 runner  26% reach50  37% (p 0.70) mean r   +20% med  -11% | n 49 runner  18% reach50  31% (p 0.64) mean r    +9% med   -7%
+  ETF below 50d              n 20 runner  30% reach50  40% (p 0.48) mean r   +45% med   -7% | n 16 runner  19% reach50  31% (p 0.59) mean r   +23% med   -5%
+
+MINING (n146) vs XME: runner rate train 19% | test 12%; reach50 29% | 20%
+  ETF 20d return TOP third   n 19 runner  37% reach50  42% (p 0.12) mean r   +49% med   -7% | n 27 runner  11% reach50  11% (p 0.97) mean r    +4% med   -8%
+  ETF 20d return BOT third   n 20 runner  10% reach50  20% (p 0.93) mean r   +21% med   -7% | n 36 runner  14% reach50  19% (p 0.66) mean r   +11% med   -7%
+  ETF above 50d              n 45 runner  24% reach50  33% (p 0.18) mean r   +39% med   -6% | n 54 runner  11% reach50  20% (p 0.64) mean r    +7% med   -7%
+  ETF below 50d              n 13 runner   0% reach50  15% (p 0.95) mean r    -2% med   -8% | n 34 runner  15% reach50  21% (p 0.58) mean r   +18% med   -6%
