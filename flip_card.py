@@ -34,7 +34,7 @@ def card(tk, q, asof=None, extra_rows=None, out=None, hist=None):
     for a_ in (ax, av):
         a_.grid(color=GRID, lw=.5); [s.set_color(GRID) for s in a_.spines.values()]
     fig.text(.04, .93, f'{tk}', color=T1, fontsize=22, fontweight='bold'); fig.text(.04, .895, f'DAILY BUY · vector bull flip · {asof:%a %b %d} close {q.close.iloc[-1]:.2f} · new vector level {lev[-1]:.2f} ({(q.close.iloc[-1] - lev[-1]) / q.close.iloc[-1]:.0%} below)', color=T2, fontsize=10)
-    fig.text(.985, .925, f'GRADE {grade}', color=GCOL[grade], fontsize=26, fontweight='bold', ha='right'); fig.text(.985, .893, f'{pts} of 3 price tags', color=T2, fontsize=10, ha='right')
+    fig.text(.985, .925, f'PRICE GRADE {grade}', color=GCOL[grade], fontsize=26, fontweight='bold', ha='right'); fig.text(.985, .893, f'{pts} of 3 price tags', color=T2, fontsize=10, ha='right')
     ap.set_xlim(0, 1); ap.set_ylim(0, 1); ap.axis('off'); y = .975
     def line(txt, col=T1, size=9.5, bold=False, dy=.036): 
         nonlocal y; ap.text(.04, y, txt, color=col, fontsize=size, fontweight='bold' if bold else 'normal', va='top', transform=ap.transAxes); y -= dy
