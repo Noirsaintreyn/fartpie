@@ -488,7 +488,7 @@ def scan(args):
         o.update(tk=v['tk'], track=v['track'], ratio=99.0, forced=True)
         TR = [t for t in TR if not (t['tk'] == o['tk'] and t['track'] == o['track'] and t['t0'] >= o['t0'] and t['t0'] < o['t1'])] + [o]
     TR_all = list(TR)                                                           # every replayed trade (honorable-mention history uses them)
-    if os.getenv('CATCHUP_BLOCKED', '1') == '1' and not LG.get('__catchup__'):         # Nov 27 2026 (Rey): flips the 8% breaker blocked (TSLA, AMD...) go into the book once, at the replayed entry price
+    if os.getenv('CATCHUP_BLOCKED', '0') == '1' and not LG.get('__catchup__'):     # Nov 28 2026: default OFF (Rey: the catch-up overfilled the book)         # Nov 27 2026 (Rey): flips the 8% breaker blocked (TSLA, AMD...) go into the book once, at the replayed entry price
         global BREAKER
         _b, BREAKER = BREAKER, 0.08
         try:
@@ -499,6 +499,16 @@ def scan(args):
         for t in TR:
             if t['px'] and _lkey(t['tk'], t['track'], t['t0']) in bl and _lkey(t['tk'], t['track'], t['t0']) not in LT: t['catchup'] = True; n += 1
         LG['__catchup__'] = f'{now_et():%Y-%m-%d %H:%M} {n} trades'; print(f'  catch-up: {n} breaker-blocked flips entered the book')
+    if os.getenv('CATCHUP_PURGE', '0') == '1' and LG.get('__catchup__') and not LG.get('__catchup_purged__'):   # Nov 28 2026: ONE-TIME undo of the Nov 27 catch-up. Set CATCHUP_PURGE=1 on Render, let one scan run, then unset it.
+        _b, BREAKER = BREAKER, 0.08
+        try:
+            cp = [dict(t) for t in TR]; allocate(cp); bl = {_lkey(t['tk'], t['track'], t['t0']) for t in cp if t.get('blocked') and t['px']}
+        finally: BREAKER = _b
+        cut_ = pd.Timestamp('2026-11-27 14:39')    # breaker turned off here; later entries are real
+        drop = [k for k, v in LG.items() if not k.startswith('__') and k in bl and pd.Timestamp(v['t0']) < cut_]
+        for k in drop: LG.pop(k, None)
+        LG['__catchup_purged__'] = f'{now_et():%Y-%m-%d %H:%M} removed {len(drop)}: ' + ', '.join(drop)[:300]; print(f'  catch-up purge: removed {len(drop)} ledger entries', drop)
+        dk = set(drop); TR = [t for t in TR if _lkey(t['tk'], t['track'], t['t0']) not in dk]
     cut_old = np.datetime64(asof - pd.Timedelta('30min'))                     # trades that start before the last scan but were never recorded = phantoms
     TR = [t for t in TR if t.get('forced') or t.get('catchup') or not t['px'] or t['t0'] >= cut_old or pd.Timestamp(t['t0']) < START]
     for t in TR:
