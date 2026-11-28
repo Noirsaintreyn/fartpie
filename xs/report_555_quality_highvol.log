@@ -1,0 +1,33 @@
+flips with >=2 quality fields: 876 of 1504 (147 names); high-ATRP cut 0.0800
+
+ALL flips
+  all                       2019-21: n= 213 r50=33.3% run=23.0% meanr=+34.3% medr= -7.8% deep=11.3% | 2022-26: n= 663 r50=21.7% run=12.4% meanr= +4.6% medr= -9.0% deep=10.0%
+  NI>0 true                 2019-21: n=  37 r50=27.0% run=16.2% meanr=+18.3% medr= -6.9% deep= 8.1% | 2022-26: n= 105 r50=21.0% run= 8.6% meanr= +1.0% medr= -7.8% deep= 6.7%
+  NI>0 false                2019-21: n= 162 r50=35.8% run=24.7% meanr=+39.9% medr= -8.7% deep=12.3% | 2022-26: n= 542 r50=22.3% run=13.5% meanr= +5.6% medr= -9.5% deep=10.7%
+  CFO>0 true                2019-21: n= 139 r50=33.8% run=23.0% meanr=+16.8% medr= -7.2% deep=11.5% | 2022-26: n= 314 r50=18.5% run= 9.2% meanr= +3.1% medr= -7.8% deep= 4.1%
+  CFO>0 false               2019-21: n=  74 r50=32.4% run=23.0% meanr=+67.0% medr= -8.5% deep=10.8% | 2022-26: n= 336 r50=25.6% run=15.8% meanr= +6.9% medr= -9.8% deep=14.6%
+  EQ>0 true                 2019-21: n= 181 r50=34.3% run=24.3% meanr=+38.6% medr= -7.5% deep=10.5% | 2022-26: n= 552 r50=21.6% run=12.0% meanr= +4.9% medr= -8.7% deep= 8.9%
+  EQ>0 false                2019-21: n=  27 r50=29.6% run=14.8% meanr=+10.2% medr= -7.6% deep=14.8% | 2022-26: n=  99 r50=24.2% run=16.2% meanr= +4.6% medr=-10.5% deep=15.2%
+  REV up true               2019-21: n=  93 r50=26.9% run=17.2% meanr=+23.2% medr= -7.3% deep=12.9% | 2022-26: n= 125 r50=24.0% run=12.8% meanr= +8.0% medr= -8.6% deep= 8.8%
+  REV up false              2019-21: n=  29 r50=37.9% run=27.6% meanr=+24.6% medr= -7.0% deep= 6.9% | 2022-26: n=  71 r50=21.1% run=12.7% meanr= +6.7% medr= -8.8% deep= 5.6%
+  QS>=3                     2019-21: n=   5 r50=20.0% run=20.0% meanr=+14.9% medr= -5.6% deep= 0.0% | 2022-26: n=   0 r50= nan% run= nan% meanr= +nan% medr= +nan% deep= nan%
+  QS<=1                     2019-21: n= 201 r50=34.3% run=23.4% meanr=+36.1% medr= -8.1% deep=11.4% | 2022-26: n= 650 r50=22.2% run=12.6% meanr= +4.8% medr= -9.1% deep=10.2%
+
+HIGH-ATRP flips
+  all                       2019-21: n=  71 r50=47.9% run=35.2% meanr=+61.3% medr= -7.8% deep=22.5% | 2022-26: n= 117 r50=34.2% run=22.2% meanr= +6.9% medr=-11.8% deep=26.5%
+  NI>0 true                 2019-21: n=   9 r50=55.6% run=33.3% meanr=+34.8% medr=+27.1% deep=33.3% | 2022-26: n=   8 r50=37.5% run=25.0% meanr= +1.7% medr=-18.6% deep=37.5%
+  NI>0 false                2019-21: n=  59 r50=47.5% run=35.6% meanr=+68.4% medr= -8.7% deep=20.3% | 2022-26: n= 108 r50=33.3% run=22.2% meanr= +7.4% medr=-11.8% deep=25.9%
+  CFO>0 true                2019-21: n=  44 r50=45.5% run=31.8% meanr=+21.7% medr=-10.8% deep=29.5% | 2022-26: n=  24 r50=41.7% run=29.2% meanr=+20.4% medr=-12.1% deep=20.8%
+  CFO>0 false               2019-21: n=  27 r50=51.9% run=40.7% meanr=+125.9% medr= -0.6% deep=11.1% | 2022-26: n=  91 r50=33.0% run=20.9% meanr= +4.3% medr=-11.8% deep=27.5%
+  EQ>0 true                 2019-21: n=  60 r50=51.7% run=38.3% meanr=+68.9% medr= -7.6% deep=20.0% | 2022-26: n=  83 r50=36.1% run=22.9% meanr= +5.8% medr=-11.0% deep=25.3%
+  EQ>0 false                2019-21: n=  10 r50=30.0% run=20.0% meanr=+23.0% medr= -6.7% deep=40.0% | 2022-26: n=  32 r50=31.2% run=21.9% meanr=+11.5% medr=-12.3% deep=28.1%
+  REV up true               2019-21: n=  29 r50=41.4% run=31.0% meanr=+50.7% medr=-11.6% deep=34.5% | 2022-26: n=  23 r50=34.8% run=26.1% meanr= +2.3% medr=-17.3% deep=30.4%
+  REV up false              2019-21: n=  13 r50=69.2% run=53.8% meanr=+57.2% medr= +9.8% deep= 7.7% | 2022-26: n=   8 r50=37.5% run=25.0% meanr= +5.9% medr=-14.8% deep=12.5%
+  QS>=3                     2019-21: n=   0 r50= nan% run= nan% meanr= +nan% medr= +nan% deep= nan% | 2022-26: n=   0 r50= nan% run= nan% meanr= +nan% medr= +nan% deep= nan%
+  QS<=1                     2019-21: n=  69 r50=47.8% run=34.8% meanr=+63.0% medr= -7.8% deep=21.7% | 2022-26: n= 117 r50=34.2% run=22.2% meanr= +6.9% medr=-11.8% deep=26.5%
+
+significance of r50 difference, QS>=3 vs QS<=1, by era (two-prop z, alpha .01):
+  all       2019-21: 20.0% (n 5) vs 34.3% (n 201)  z=-0.67
+  all       2022-26: nan% (n 0) vs 22.2% (n 650)  z=+nan
+  high-ATRP 2019-21: nan% (n 0) vs 47.8% (n 69)  z=+nan
+  high-ATRP 2022-26: nan% (n 0) vs 34.2% (n 117)  z=+nan
