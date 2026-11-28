@@ -1,0 +1,12 @@
+flips 1504 runners 197 13.1%
+(A) runners carry 134% of the SUM of exit returns; mean r all +16.7% without runners -6.5% ; median r runners +89% median peak +187% ; capture r/PEAK median 0.45 ; share of runners whose exit >= +50% 77%
+top 10 runners carry 49% of the sum of exit returns
+(B) runner rate by grade (pts) 2019-21 | 2022+
+  pts 0: n 537 runner 7% | 3%   share of all runners captured 12%
+  pts 1: n 483 runner 22% | 11%   share of all runners captured 36%
+  pts 2: n 350 runner 22% | 17%   share of all runners captured 33%
+  pts 3: n 134 runner 39% | 24%   share of all runners captured 19%
+(C) P(runner | PREVIOUS flip on the same stock was a runner) vs not
+  2019-21: prev runner n25 -> 20% | prev not n298 -> 17%  diff +3.2pp perm p 0.416
+  2022+: prev runner n75 -> 11% | prev not n868 -> 11%  diff -0.4pp perm p 0.599
+  any earlier runner on the stock (2022+): 11% (n455) vs none 11% (n488)
