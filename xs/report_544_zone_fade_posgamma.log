@@ -1,0 +1,25 @@
+events 2862 zone 160 pos share 0.35 | eras train n 835 test 2027
+
+exit vwap
+  ALL events             n 835   -2.8(t-2.6) win 34% | n2027   -3.5(t-4.0) win 33%
+  ZONE                   n  52   -0.8(t-0.2) win 31% | n 108   -1.7(t-0.3) win 28%
+  ZONE & POS             n  17  +10.3(t+1.1) win 53% | n  36   +4.9(t+0.6) win 33%
+  ZONE & NEG             n  35   -6.2(t-1.0) win 20% | n  72   -5.0(t-0.7) win 25%
+  ZONE & POS3 (rank)     n  21  +10.6(t+1.2) win 52% | n  36   +5.1(t+0.7) win 33%
+  ZONE & NEG3 (rank)     n  16   -8.0(t-0.8) win 12% | n  28   -6.6(t-0.6) win 21%
+  placebo U<.8 & POS     n 195   -2.4(t-1.7) win 42% | n 708   -5.2(t-4.5) win 34%
+  placebo U<.8 & NEG     n 535   -2.4(t-1.7) win 33% | n1112   -2.7(t-2.2) win 34%
+  U>=1 & POS             n  21   -7.5(t-1.1) win 29% | n  33   -5.2(t-0.6) win 27%
+  ZONE & POS & V2        n  5 few | n  1 few
+
+exit mid
+  ALL events             n 835   -2.0(t-1.8) win 34% | n2027   -3.0(t-3.2) win 32%
+  ZONE                   n  52   +0.3(t+0.0) win 25% | n 108   -2.1(t-0.4) win 25%
+  ZONE & POS             n  17  +15.1(t+1.5) win 47% | n  36   +1.8(t+0.2) win 28%
+  ZONE & NEG             n  35   -6.9(t-0.9) win 14% | n  72   -4.1(t-0.6) win 24%
+  ZONE & POS3 (rank)     n  21  +12.2(t+1.3) win 43% | n  36   +3.3(t+0.4) win 28%
+  ZONE & NEG3 (rank)     n  16   -8.0(t-0.6) win 6% | n  28  -10.4(t-0.9) win 18%
+  placebo U<.8 & POS     n 195   -1.6(t-1.1) win 41% | n 708   -4.5(t-3.7) win 33%
+  placebo U<.8 & NEG     n 535   -1.4(t-1.0) win 34% | n1112   -2.3(t-1.8) win 33%
+  U>=1 & POS             n  21   -3.9(t-0.5) win 29% | n  33   +2.2(t+0.2) win 27%
+  ZONE & POS & V2        n  5 few | n  1 few
