@@ -128,6 +128,10 @@ def scan(dry=False, asof_check=True):
             import catalysts as C; a['sc'] = C.scorecard(tk, a['day'], a['F']['ATRP'], shares=a.get('shares')); a['grade'] = a['sc']['grade']
         except Exception as e: a['sc'] = None; a['grade'] = None; print('  ! scorecard', str(e)[:80])
         t = alert_text(a)
+        fcard = None
+        try:
+            import flip_card; fcard = flip_card.card(tk, D[tk], asof=a['day'], out=os.path.join(LIVE, f"flipcard_{tk}.png"))   # Nov 28 2026: chart + EMAs + price grade + backtest (all flips and this stock)
+        except Exception as e: print('  ! flip card', str(e)[:100])
         try:
             import chart5m; chart5m.make_chart_5m(tk, path, flip_day=a['day'], info={'DAILY flip': f"{a['day']:%b %d}", 'level': f"{a['lev']:.2f}"})
         except Exception as e: print('  ! chart', str(e)[:80]); path = None
@@ -141,13 +145,13 @@ def scan(dry=False, asof_check=True):
             except Exception: pass
             report_card.make_card(a, rep or '\n\n', D[tk], path, card, REF, name=nm.title() if nm else None)
             cap = f"\U0001f4c8 DAILY BUY {tk}{' \u00b7 GRADE ' + a['grade'] if a.get('grade') else ''} \u00b7 sub-$5 high-vol group \u00b7 daily flip {a['day']:%a %b %d} close {a['px']:.2f} \u00b7 level {a['lev']:.2f}\n" + __import__('catalysts').SIGN
-            pages = [card]
+            pages = ([fcard] if fcard else []) + [card]
             try:
                 import report_pages as RP; p2 = os.path.join(LIVE, f'ctx_{tk}.png'); p3 = os.path.join(LIVE, f'cat_{tk}.png'); RP.context_page(a, D[tk], p2, name=nm.title() if nm else None); RP.catalyst_page(a, rep, p3, name=nm.title() if nm else None); pages += [p2, p3]
             except Exception as e: print('  ! pages 2-3', str(e)[:100])
             print(cap); sent = True if dry else post(cap, pages)
         except Exception as e: print('  ! report card', str(e)[:100])
-        if not sent: full = t + ('\n\n' + sc_text(a) if a.get('sc') else '') + ('\n\n' + rep if rep else ''); print(full); (None if dry else post(full, path))
+        if not sent: full = t + ('\n\n' + sc_text(a) if a.get('sc') else '') + ('\n\n' + rep if rep else ''); print(full); (None if dry else post(full, ([fcard] if fcard else []) + ([path] if path else []) or None))
         st['pos'][tk] = dict(px=a['px'], day=str(a['day']), lev=a['lev'])
     print(f'daily_small: {len(D)} names, {len(fired)} alerts, {len(exits)} exits')
     if not dry: save_state(st)
