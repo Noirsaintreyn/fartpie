@@ -1,0 +1,8 @@
+2579 52
+all 1H flips          2023-12..2024: n= 898 mean +1.15% med -1.27% win  31% (all flips +1.15%) perm p 0.296  |  2025-26: n=1681 mean +0.48% med -1.60% win  27% (all flips +0.48%) perm p 0.990
+at H1 HVN             2023-12..2024: n=  56 mean +0.28% med -1.43% win  32% (all flips +1.15%) perm p 0.274  |  2025-26: n= 116 mean +0.69% med -1.59% win  29% (all flips +0.48%) perm p 0.368
+at H5 HVN             2023-12..2024: n= 178 mean +0.95% med -1.48% win  28% (all flips +1.15%) perm p 0.448  |  2025-26: n= 340 mean +2.21% med -1.53% win  33% (all flips +0.48%) perm p 0.000
+at H20 HVN            2023-12..2024: n= 311 mean +1.30% med -1.45% win  32% (all flips +1.15%) perm p 0.388  |  2025-26: n= 592 mean +1.25% med -1.69% win  30% (all flips +0.48%) perm p 0.004
+HVN on >=2 windows    2023-12..2024: n= 135 mean +1.24% med -1.49% win  30% (all flips +1.15%) perm p 0.408  |  2025-26: n= 263 mean +2.26% med -1.61% win  30% (all flips +0.48%) perm p 0.000
+HVN on all 3          2023-12..2024: n=  24 mean -0.24% med -1.77% win  21% (all flips +1.15%) perm p 0.228  |  2025-26: n=  51 mean +0.40% med -1.59% win  31% (all flips +0.48%) perm p 0.502
+no HVN near           2023-12..2024: n= 512 mean +1.18% med -1.21% win  30% (all flips +1.15%) perm p 0.488  |  2025-26: n= 947 mean -0.16% med -1.59% win  25% (all flips +0.48%) perm p 0.000
