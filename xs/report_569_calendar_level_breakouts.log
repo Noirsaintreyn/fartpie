@@ -1,0 +1,30 @@
+
+===== SMALL sub-$5: bars 198949, names 484, flips 2154
+-- breakout vs all eligible bars, E10 exit
+PDH_1.25          | train: n 4040 ev  +8.27% base  +6.19% d  +2.08 t +2.7 med  -2.8% | test: n12743 ev  +0.68% base  +0.08% d  +0.60 t +2.7 med  -5.3% | 2022-23: n 4401 ev  +0.39% base  -0.21% d  +0.60 t +1.7 med  -5.0% | 2024-26: n 8342 ev  +0.86% base  +0.24% d  +0.62 t +2.2 med  -5.5% 
+PDH_1.5           | train: n 2822 ev  +8.55% base  +6.23% d  +2.32 t +2.5 med  -3.0% | test: n 8779 ev  +0.79% base  +0.09% d  +0.71 t +2.9 med  -5.4% | 2022-23: n 2971 ev  +0.40% base  -0.19% d  +0.60 t +1.5 med  -5.1% | 2024-26: n 5808 ev  +1.02% base  +0.25% d  +0.78 t +2.5 med  -5.6% 
+PWH_1.25          | train: n 1632 ev  +9.07% base  +6.28% d  +2.79 t +2.3 med  -2.0% | test: n 5039 ev  +0.67% base  +0.11% d  +0.56 t +1.8 med  -5.4% | 2022-23: n 1617 ev  +0.43% base  -0.18% d  +0.61 t +1.2 med  -5.0% | 2024-26: n 3422 ev  +0.83% base  +0.28% d  +0.55 t +1.4 med  -5.7% 
+PWH_1.5           | train: n 1229 ev  +9.89% base  +6.28% d  +3.61 t +2.5 med  -2.1% | test: n 3646 ev  +0.65% base  +0.11% d  +0.53 t +1.5 med  -5.5% | 2022-23: n 1150 ev  +0.21% base  -0.17% d  +0.38 t +0.7 med  -5.1% | 2024-26: n 2496 ev  +0.89% base  +0.28% d  +0.61 t +1.4 med  -5.8% 
+PMH_1.25          | train: n  650 ev  +9.45% base  +6.33% d  +3.12 t +2.1 med  -0.9% | test: n 2076 ev  +0.51% base  +0.12% d  +0.39 t +0.9 med  -5.6% | 2022-23: n  678 ev  +0.59% base  -0.17% d  +0.76 t +1.0 med  -4.8% | 2024-26: n 1398 ev  +0.50% base  +0.29% d  +0.21 t +0.4 med  -6.1% 
+PMH_1.5           | train: n  517 ev +10.07% base  +6.33% d  +3.74 t +2.2 med  -1.1% | test: n 1622 ev  +0.94% base  +0.12% d  +0.82 t +1.6 med  -5.4% | 2022-23: n  513 ev  +0.90% base  -0.17% d  +1.07 t +1.3 med  -4.8% | 2024-26: n 1109 ev  +0.99% base  +0.29% d  +0.70 t +1.1 med  -6.4% 
+-- (7) vector bull flips with vol>=1.5 calendar-level breakout in prior 5 sessions vs without (EV exit / E10)
+flip+brk5d EV     | train: n  300 ev +19.19% base +10.46% d  +8.73 t +1.7 med  -5.8% | test: n  957 ev  +2.14% base  -0.83% d  +2.97 t +2.2 med  -8.4% | 2022-23: n  316 ev  +0.48% base  -1.18% d  +1.66 t +0.9 med  -7.3% | 2024-26: n  641 ev  +3.08% base  -1.09% d  +4.18 t +2.3 med  -8.9% 
+flip+brk5d E10    | train: n  300 ev  +7.85% base  +2.91% d  +4.94 t +1.9 med  -0.4% | test: n  967 ev  +0.50% base  +0.76% d  -0.27 t -0.3 med  -5.6% | 2022-23: n  316 ev  +0.44% base  -0.10% d  +0.55 t +0.4 med  -4.1% | 2024-26: n  651 ev  +0.82% base  +1.58% d  -0.76 t -0.5 med  -6.7% 
+   >> PDH_1.25: test t +2.7 ADMIT
+   >> PDH_1.5: test t +2.9 ADMIT
+   >> flip+brk5d EV: test t +2.2 (|t|>=2, not admitted)
+
+===== LARGE 54: bars 136878, names 66, flips 1609
+-- breakout vs all eligible bars, E10 exit
+PDH_1.25          | train: n 3613 ev  +3.21% base  +3.15% d  +0.06 t +0.1 med  -1.1% | test: n 7034 ev  +1.96% base  +1.03% d  +0.93 t +2.6 med  -2.0% | 2022-23: n 2523 ev  +1.69% base  +0.63% d  +1.06 t +2.0 med  -2.3% | 2024-26: n 3544 ev  +2.58% base  +1.56% d  +1.02 t +1.8 med  -1.5% 
+PDH_1.5           | train: n 2057 ev  +3.10% base  +3.16% d  -0.06 t -0.1 med  -1.0% | test: n 3909 ev  +2.50% base  +1.04% d  +1.46 t +2.9 med  -1.8% | 2022-23: n 1390 ev  +1.81% base  +0.66% d  +1.15 t +1.7 med  -2.4% | 2024-26: n 1976 ev  +3.50% base  +1.55% d  +1.95 t +2.4 med  -1.1% 
+PWH_1.25          | train: n 1477 ev  +3.81% base  +3.13% d  +0.68 t +1.1 med  -0.8% | test: n 2884 ev  +1.59% base  +1.09% d  +0.51 t +1.2 med  -2.0% | 2022-23: n 1010 ev  +1.55% base  +0.68% d  +0.86 t +1.2 med  -2.1% | 2024-26: n 1461 ev  +2.08% base  +1.62% d  +0.46 t +0.8 med  -1.6% 
+PWH_1.5           | train: n  875 ev  +3.84% base  +3.14% d  +0.70 t +0.9 med  -0.5% | test: n 1674 ev  +2.76% base  +1.07% d  +1.68 t +2.8 med  -1.6% | 2022-23: n  587 ev  +2.60% base  +0.67% d  +1.93 t +1.7 med  -2.0% | 2024-26: n  842 ev  +3.40% base  +1.60% d  +1.80 t +2.2 med  -1.0% 
+PMH_1.25          | train: n  739 ev  +3.08% base  +3.16% d  -0.08 t -0.1 med  -0.7% | test: n 1301 ev  +1.76% base  +1.09% d  +0.66 t +1.1 med  -1.8% | 2022-23: n  428 ev  +2.39% base  +0.69% d  +1.71 t +1.2 med  -2.2% | 2024-26: n  696 ev  +1.80% base  +1.63% d  +0.17 t +0.2 med  -1.5% 
+PMH_1.5           | train: n  466 ev  +3.73% base  +3.15% d  +0.58 t +0.6 med  -0.2% | test: n  806 ev  +1.96% base  +1.10% d  +0.86 t +1.1 med  -1.9% | 2022-23: n  267 ev  +1.65% base  +0.70% d  +0.95 t +0.6 med  -2.9% | 2024-26: n  425 ev  +2.77% base  +1.63% d  +1.14 t +1.1 med  -1.3% 
+-- (7) vector bull flips with vol>=1.5 calendar-level breakout in prior 5 sessions vs without (EV exit / E10)
+flip+brk5d EV     | train: n  190 ev  +9.62% base  +8.97% d  +0.64 t +0.1 med  -2.7% | test: n  384 ev  +4.32% base  +5.30% d  -0.97 t -0.3 med  -3.9% | 2022-23: n  147 ev  +7.31% base  +7.21% d  +0.10 t +0.0 med  -3.3% | 2024-26: n  189 ev  +3.34% base  +5.19% d  -1.86 t -0.4 med  -4.1% 
+flip+brk5d E10    | train: n  190 ev  +5.30% base  +3.69% d  +1.61 t +0.9 med  +1.1% | test: n  386 ev  +0.77% base  +1.55% d  -0.78 t -0.7 med  -2.2% | 2022-23: n  147 ev  +3.47% base  +0.61% d  +2.86 t +1.4 med  -1.1% | 2024-26: n  191 ev  -0.78% base  +2.77% d  -3.56 t -2.4 med  -2.2% 
+   >> PDH_1.25: test t +2.6 (|t|>=2, not admitted)
+   >> PDH_1.5: test t +2.9 (|t|>=2, not admitted)
+   >> PWH_1.5: test t +2.8 ADMIT

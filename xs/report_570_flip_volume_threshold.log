@@ -1,0 +1,22 @@
+
+===== SMALL sub-$5: flips 2107; V>=1.25 1259, V>=1.5 1000, V1.5+level 965
+V125              | train: n  307 ev +17.07% base +13.37% d  +3.71 t +0.6 med  -5.6% | test: n  952 ev  +1.90% base  -0.45% d  +2.35 t +1.8 med  -8.8% | 2022-23: n  318 ev  +0.59% base  -1.33% d  +1.91 t +1.1 med  -7.5% | 2024-26: n  634 ev  +2.65% base  -0.30% d  +2.96 t +1.6 med  -9.2% 
+V15               | train: n  241 ev +17.77% base +13.66% d  +4.11 t +0.7 med  -5.8% | test: n  759 ev  +1.69% base  +0.28% d  +1.41 t +1.0 med  -9.3% | 2022-23: n  243 ev  +0.26% base  -0.67% d  +0.93 t +0.5 med  -8.3% | 2024-26: n  516 ev  +2.63% base  +0.43% d  +2.20 t +1.2 med  -9.7% 
+V15L              | train: n  234 ev +18.41% base +13.22% d  +5.19 t +0.8 med  -5.8% | test: n  731 ev  +1.76% base  +0.27% d  +1.49 t +1.1 med  -9.4% | 2022-23: n  233 ev  +0.44% base  -0.76% d  +1.20 t +0.6 med  -8.3% | 2024-26: n  498 ev  +2.63% base  +0.50% d  +2.14 t +1.1 med  -9.7% 
+   2019-21: all flips mean +15.60% med -5.3% | V>=1.5 mean +20.48% med -5.8% share>-20% loss 12% vs 5%
+   2022-23: all flips mean -0.28% med -6.6% | V>=1.5 mean +0.07% med -8.3% share>-20% loss 9% vs 5%
+   2024-26: all flips mean +1.55% med -7.8% | V>=1.5 mean +4.31% med -9.7% share>-20% loss 16% vs 5%
+   >> V125: test t +1.8 
+   >> V15: test t +1.0 
+   >> V15L: test t +1.1 
+
+===== LARGE 54: flips 1582; V>=1.25 684, V>=1.5 433, V1.5+level 425
+V125              | train: n  232 ev  +8.76% base  +9.56% d  -0.80 t -0.1 med  -2.8% | test: n  452 ev  +4.89% base  +4.99% d  -0.10 t -0.0 med  -3.7% | 2022-23: n  172 ev  +8.25% base  +6.57% d  +1.68 t +0.4 med  -3.1% | 2024-26: n  227 ev  +3.63% base  +5.21% d  -1.58 t -0.4 med  -3.8% 
+V15               | train: n  142 ev  +6.31% base +10.29% d  -3.98 t -0.9 med  -2.7% | test: n  291 ev  +4.53% base  +5.10% d  -0.57 t -0.2 med  -4.2% | 2022-23: n  108 ev  +6.27% base  +7.57% d  -1.30 t -0.3 med  -3.8% | 2024-26: n  146 ev  +5.05% base  +4.21% d  +0.84 t +0.2 med  -4.4% 
+V15L              | train: n  139 ev  +6.34% base +10.24% d  -3.91 t -0.9 med  -2.7% | test: n  286 ev  +4.74% base  +5.02% d  -0.28 t -0.1 med  -4.2% | 2022-23: n  106 ev  +6.32% base  +7.55% d  -1.23 t -0.3 med  -3.9% | 2024-26: n  144 ev  +5.40% base  +4.07% d  +1.34 t +0.2 med  -4.2% 
+   2019-21: all flips mean +9.21% med -2.6% | V>=1.5 mean +6.31% med -2.7% share>-20% loss 1% vs 0%
+   2022-23: all flips mean +7.25% med -3.4% | V>=1.5 mean +6.27% med -3.8% share>-20% loss 4% vs 1%
+   2024-26: all flips mean +4.47% med -3.3% | V>=1.5 mean +5.05% med -4.4% share>-20% loss 2% vs 0%
+   >> V125: test t -0.0 
+   >> V15: test t -0.2 
+   >> V15L: test t -0.1 
