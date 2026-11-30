@@ -1,0 +1,11 @@
+flips {'CLF': 217, 'NQF': 205, 'GCF': 180}
+  GC+CL pooled n  397 aligned +0.363% (n203, med -0.617) not -0.003% d +0.365pp t+1.1
+  GC         n  180 aligned +0.410% (n91, med -0.404) not -0.003% d +0.412pp t+1.3
+  CL         n  217 aligned +0.324% (n112, med -0.796) not -0.003% d +0.328pp t+0.6
+  NQF (desc) n  205 aligned +0.149% (n100, med -0.465) not -0.121% d +0.270pp t+1.2
+  GCF long   n   88 aligned +0.440% (n65, med -0.404) not +0.245% d +0.195pp t+0.4
+  GCF short  n   92 aligned +0.333% (n26, med -0.410) not -0.089% d +0.421pp t+1.0
+  CLF long   n  109 aligned +0.470% (n51, med -1.042) not +0.133% d +0.337pp t+0.4
+  CLF short  n  108 aligned +0.202% (n61, med -0.676) not -0.172% d +0.374pp t+0.5
+
+PASS = False  (pooled t +1.1, GC d +0.412, CL d +0.328)

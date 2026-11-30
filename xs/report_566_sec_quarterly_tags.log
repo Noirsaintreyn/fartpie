@@ -1,0 +1,22 @@
+
+===== LARGE-cap flips: flips 12360, with >=1 tag 10143, all 3 5685; ON share S1 0.64 S2 0.56 S3 0.59
+  S1   | train 2 n 1608 d  -0.002 t -1.1  | test    n 4927 d  +0.001 t +0.6  | 2022-23 n 1312 d  -0.001 t -0.7  | 2024-26 n 3615 d  +0.002 t +1.4  
+  S2   | train 2 n  967 d  +0.001 t +0.4  | test    n 2330 d  -0.002 t -1.4  | 2022-23 n  540 d  -0.002 t -1.0  | 2024-26 n 1790 d  -0.002 t -1.1  
+  S3   | train 2 n 1148 d  -0.001 t -0.6  | test    n 3316 d  +0.001 t +1.2  | 2022-23 n  784 d  +0.001 t +0.8  | 2024-26 n 2532 d  +0.001 t +1.0  
+  comp | train 2 n 1466 d  -0.002 t -1.0  | test    n 4646 d  +0.000 t +0.3  | 2022-23 n 1163 d  -0.001 t -0.4  | 2024-26 n 3483 d  +0.001 t +0.8  
+
+===== SMALL sub-$5 flips: flips 1504, with >=1 tag 788, all 3 345; ON share S1 0.45 S2 0.47 S3 0.45
+  S1   | train 2 n   63 d  +0.075 t +1.0  | test    n  292 d  -0.017 t -0.7  | 2022-23 n  104 d  +0.012 t +0.3  | 2024-26 n  188 d  -0.034 t -1.1  
+  S2   | train 2 n   39 d  +0.066 t +0.7  | test    n  148 d  -0.014 t -0.5  | 2022-23 n   54 d  -0.055 t -1.0  | 2024-26 n   94 d  +0.011 t +0.3  
+  S3   | train 2 n   35 d  -0.053 t -0.5  | test    n  202 d  +0.010 t +0.4  | 2022-23 n   69 d  +0.022 t +0.5  | 2024-26 n  133 d  +0.003 t +0.1  
+  comp | train 2 n   60 d  -0.005 t -0.1  | test    n  253 d  +0.018 t +0.7  | 2022-23 n   89 d  +0.027 t +0.6  | 2024-26 n  164 d  +0.010 t +0.3  
+
+===== admit rule |t|>=2.7 test, same sign train, 22-23, 24-26
+  LARGE-cap flips      S1    test t +0.6 
+  LARGE-cap flips      S2    test t -1.4 
+  LARGE-cap flips      S3    test t +1.2 
+  LARGE-cap flips      comp  test t +0.3 
+  SMALL sub-$5 flips   S1    test t -0.7 
+  SMALL sub-$5 flips   S2    test t -0.5 
+  SMALL sub-$5 flips   S3    test t +0.4 
+  SMALL sub-$5 flips   comp  test t +0.7 
