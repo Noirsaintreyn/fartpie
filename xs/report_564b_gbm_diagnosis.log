@@ -1,0 +1,13 @@
+test groups (cuts from train):
+  test 2022+ top: n= 340 mean win r  +6.82%  median r  -9.76%  raw mean   +18.7%  r50 31.5%  r>+20% 21.5%  r<=-20% 14.7%  mean ATRP 0.075
+  test 2022+ mid: n= 460 mean win r  +1.82%  median r  -7.55%  raw mean    +4.5%  r50 19.8%  r>+20% 14.1%  r<=-20% 7.6%  mean ATRP 0.054
+  test 2022+ bot: n= 276 mean win r  -2.29%  median r  -5.00%  raw mean    -1.5%  r50 8.0%  r>+20% 5.4%  r<=-20% 3.6%  mean ATRP 0.038
+  2022-23    top: n= 128 mean win r  +5.14%  median r  -9.90%  raw mean   +24.5%  r50 27.3%  r>+20% 20.3%  r<=-20% 14.8%  mean ATRP 0.075
+  2022-23    mid: n= 196 mean win r  +0.47%  median r  -6.90%  raw mean    +0.9%  r50 18.4%  r>+20% 12.8%  r<=-20% 3.6%  mean ATRP 0.054
+  2022-23    bot: n= 122 mean win r  -4.21%  median r  -4.41%  raw mean    -4.3%  r50 4.1%  r>+20% 2.5%  r<=-20% 3.3%  mean ATRP 0.038
+  2024-26    top: n= 212 mean win r  +7.83%  median r  -9.64%  raw mean   +15.2%  r50 34.0%  r>+20% 22.2%  r<=-20% 14.6%  mean ATRP 0.075
+  2024-26    mid: n= 264 mean win r  +2.83%  median r  -8.55%  raw mean    +7.1%  r50 20.8%  r>+20% 15.2%  r<=-20% 10.6%  mean ATRP 0.055
+  2024-26    bot: n= 154 mean win r  -0.76%  median r  -5.54%  raw mean    +0.7%  r50 11.0%  r>+20% 7.8%  r<=-20% 3.9%  mean ATRP 0.039
+top gain features: ATRP 21%, base60 10%, r60 8%, BRD 8%, pos50 7%, atr_ratio 6%, sqz_pct 5%, gap 4%, dd130 4%, pos250 4%
+OLS out ~ top + ATRP z (test, date-clustered): top 6.07 pp t 2.4 | ATRP t 0.4
+corr(score, ATRP) test 0.65

@@ -1,0 +1,36 @@
+small flips with a 60-bar window: 1504
+
+######## S sub-$5 daily flips (label r50, outcome winsorized r): n=1504 train 428 test 1076; label base rate train 0.259 test 0.204; outcome test mean +0.0235
+  LR  BASE              | test 2022+: IC -0.262 AUC 0.670 top-bot +0.030 t+1.2 | 2022-23: IC -0.337 AUC 0.641 top-bot -0.015 t-0.4 | 2024-26: IC -0.210 AUC 0.685 top-bot +0.060 t+1.8 
+  GBM BASE              | test 2022+: IC -0.221 AUC 0.622 top-bot +0.032 t+1.4 | 2022-23: IC -0.312 AUC 0.583 top-bot -0.013 t-0.4 | 2024-26: IC -0.157 AUC 0.642 top-bot +0.059 t+1.8 
+  LR  BRK               | test 2022+: IC -0.186 AUC 0.596 top-bot +0.014 t+0.6 | 2022-23: IC -0.240 AUC 0.602 top-bot +0.012 t+0.3 | 2024-26: IC -0.149 AUC 0.587 top-bot +0.011 t+0.3 
+  GBM BRK               | test 2022+: IC -0.139 AUC 0.625 top-bot +0.071 t+2.7 | 2022-23: IC -0.149 AUC 0.644 top-bot +0.068 t+1.9 | 2024-26: IC -0.128 AUC 0.613 top-bot +0.070 t+2.0 
+  GBM BRK SHUFFLED0     | test 2022+: IC +0.013 AUC 0.517 top-bot +0.027 t+1.2 | 2022-23: IC +0.018 AUC 0.528 top-bot -0.006 t-0.2 | 2024-26: IC +0.012 AUC 0.511 top-bot +0.050 t+1.6 
+  LR  BRK SHUFFLED0     | test 2022+: IC -0.087 AUC 0.519 top-bot -0.023 t-1.0 | 2022-23: IC -0.030 AUC 0.587 top-bot -0.014 t-0.4 | 2024-26: IC -0.122 AUC 0.484 top-bot -0.028 t-0.9 
+  GBM BRK SHUFFLED1     | test 2022+: IC -0.049 AUC 0.507 top-bot -0.002 t-0.1 | 2022-23: IC +0.042 AUC 0.502 top-bot -0.003 t-0.1 | 2024-26: IC -0.109 AUC 0.504 top-bot -0.002 t-0.1 
+  LR  BRK SHUFFLED1     | test 2022+: IC -0.022 AUC 0.469 top-bot -0.005 t-0.2 | 2022-23: IC +0.033 AUC 0.439 top-bot +0.004 t+0.1 | 2024-26: IC -0.061 AUC 0.488 top-bot -0.007 t-0.2 
+  GBM BRK SHUFFLED2     | test 2022+: IC +0.019 AUC 0.476 top-bot -0.004 t-0.2 | 2022-23: IC +0.048 AUC 0.448 top-bot +0.003 t+0.1 | 2024-26: IC -0.009 AUC 0.492 top-bot -0.009 t-0.3 
+  LR  BRK SHUFFLED2     | test 2022+: IC -0.005 AUC 0.454 top-bot -0.022 t-1.0 | 2022-23: IC +0.016 AUC 0.443 top-bot -0.026 t-0.9 | 2024-26: IC -0.023 AUC 0.460 top-bot -0.020 t-0.6 
+  LR  BASE+BRK          | test 2022+: IC -0.202 AUC 0.632 top-bot +0.042 t+1.8 | 2022-23: IC -0.241 AUC 0.646 top-bot +0.045 t+1.2 | 2024-26: IC -0.175 AUC 0.619 top-bot +0.040 t+1.3 
+  GBM BASE+BRK          | test 2022+: IC -0.145 AUC 0.652 top-bot +0.091 t+3.9 | 2022-23: IC -0.165 AUC 0.667 top-bot +0.093 t+2.7 | 2024-26: IC -0.126 AUC 0.642 top-bot +0.086 t+2.8 
+  CNN-BiLSTM (3 seeds)  | test 2022+: IC -0.103 AUC 0.576 top-bot +0.019 t+0.8 | 2022-23: IC -0.135 AUC 0.601 top-bot +0.026 t+1.0 | 2024-26: IC -0.083 AUC 0.560 top-bot +0.008 t+0.2 
+  CNN-BiLSTM SHUFFLED0  | test 2022+: IC -0.025 AUC 0.517 top-bot +0.027 t+1.2 | 2022-23: IC +0.024 AUC 0.515 top-bot -0.003 t-0.1 | 2024-26: IC -0.057 AUC 0.517 top-bot +0.037 t+1.2 
+  CNN-BiLSTM SHUFFLED1  | test 2022+: IC -0.031 AUC 0.527 top-bot -0.006 t-0.3 | 2022-23: IC -0.070 AUC 0.563 top-bot -0.013 t-0.5 | 2024-26: IC -0.004 AUC 0.507 top-bot -0.002 t-0.1 
+large flips with a 60-bar window: 12360
+
+######## L large-cap flips (label top third ret, outcome ret): n=12360 train 2767 test 9593; label base rate train 0.335 test 0.310; outcome test mean +0.0022
+  LR  BASE              | test 2022+: IC -0.062 AUC 0.539 top-bot -0.083pp t-0.7 | 2022-23: IC -0.107 AUC 0.530 top-bot -0.196pp t-1.0 | 2024-26: IC -0.044 AUC 0.542 top-bot -0.032pp t-0.2 
+  GBM BASE              | test 2022+: IC -0.038 AUC 0.550 top-bot -0.033pp t-0.3 | 2022-23: IC -0.065 AUC 0.556 top-bot -0.030pp t-0.2 | 2024-26: IC -0.027 AUC 0.547 top-bot -0.042pp t-0.3 
+  LR  BRK               | test 2022+: IC -0.027 AUC 0.507 top-bot -0.066pp t-0.6 | 2022-23: IC -0.027 AUC 0.505 top-bot -0.188pp t-1.0 | 2024-26: IC -0.028 AUC 0.508 top-bot -0.015pp t-0.1 
+  GBM BRK               | test 2022+: IC -0.026 AUC 0.517 top-bot +0.087pp t+0.7 | 2022-23: IC -0.037 AUC 0.514 top-bot -0.034pp t-0.2 | 2024-26: IC -0.021 AUC 0.518 top-bot +0.129pp t+0.9 
+  GBM BRK SHUFFLED0     | test 2022+: IC +0.003 AUC 0.501 top-bot -0.013pp t-0.1 | 2022-23: IC +0.015 AUC 0.511 top-bot +0.188pp t+1.0 | 2024-26: IC -0.003 AUC 0.497 top-bot -0.098pp t-0.7 
+  LR  BRK SHUFFLED0     | test 2022+: IC +0.016 AUC 0.505 top-bot +0.115pp t+1.1 | 2022-23: IC +0.018 AUC 0.498 top-bot -0.060pp t-0.4 | 2024-26: IC +0.014 AUC 0.508 top-bot +0.183pp t+1.5 
+  GBM BRK SHUFFLED1     | test 2022+: IC -0.021 AUC 0.512 top-bot +0.194pp t+1.8 | 2022-23: IC -0.039 AUC 0.511 top-bot +0.162pp t+0.8 | 2024-26: IC -0.012 AUC 0.514 top-bot +0.214pp t+1.6 
+  LR  BRK SHUFFLED1     | test 2022+: IC -0.014 AUC 0.514 top-bot +0.135pp t+1.2 | 2022-23: IC -0.051 AUC 0.516 top-bot -0.082pp t-0.4 | 2024-26: IC +0.003 AUC 0.514 top-bot +0.231pp t+1.7 
+  GBM BRK SHUFFLED2     | test 2022+: IC -0.005 AUC 0.490 top-bot -0.145pp t-1.3 | 2022-23: IC +0.011 AUC 0.494 top-bot -0.069pp t-0.4 | 2024-26: IC -0.013 AUC 0.488 top-bot -0.182pp t-1.3 
+  LR  BRK SHUFFLED2     | test 2022+: IC +0.049 AUC 0.478 top-bot -0.244pp t-2.1 | 2022-23: IC +0.089 AUC 0.482 top-bot -0.260pp t-1.4 | 2024-26: IC +0.031 AUC 0.476 top-bot -0.248pp t-1.7 
+  LR  BASE+BRK          | test 2022+: IC -0.047 AUC 0.534 top-bot -0.034pp t-0.3 | 2022-23: IC -0.077 AUC 0.535 top-bot -0.179pp t-1.0 | 2024-26: IC -0.036 AUC 0.533 top-bot +0.028pp t+0.2 
+  GBM BASE+BRK          | test 2022+: IC -0.048 AUC 0.544 top-bot +0.054pp t+0.5 | 2022-23: IC -0.066 AUC 0.554 top-bot +0.177pp t+1.0 | 2024-26: IC -0.042 AUC 0.540 top-bot -0.004pp t-0.0 
+  CNN-BiLSTM (3 seeds)  | test 2022+: IC -0.018 AUC 0.513 top-bot -0.007pp t-0.1 | 2022-23: IC -0.032 AUC 0.524 top-bot +0.038pp t+0.2 | 2024-26: IC -0.012 AUC 0.508 top-bot -0.028pp t-0.2 
+  CNN-BiLSTM SHUFFLED0  | test 2022+: IC -0.061 AUC 0.496 top-bot -0.132pp t-1.1 | 2022-23: IC -0.070 AUC 0.510 top-bot +0.018pp t+0.1 | 2024-26: IC -0.056 AUC 0.491 top-bot -0.193pp t-1.3 
+  CNN-BiLSTM SHUFFLED1  | test 2022+: IC -0.030 AUC 0.506 top-bot +0.201pp t+1.9 | 2022-23: IC -0.044 AUC 0.510 top-bot +0.128pp t+0.6 | 2024-26: IC -0.023 AUC 0.505 top-bot +0.231pp t+1.8 
