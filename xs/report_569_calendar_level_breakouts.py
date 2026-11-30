@@ -33,11 +33,11 @@ def book(items, cost, small):
         for t in np.flatnonzero(ok):
             i = np.searchsorted(s10, t + 1); e10 = s10[i] + 1 if i < len(s10) and s10[i] + 1 < n else np.nan
             r10 = o[int(e10)] / o[t + 1] - 1 - cost if e10 == e10 else np.nan; rv = np.nan
-            if flip[t]:
+            if bull[t]:
                 j = np.searchsorted(sv, t + 1)
                 if j < len(sv) and sv[j] + 1 < n: rv = o[sv[j] + 1] / o[t + 1] - 1 - cost
-            rows.append((tk, q.index[t], r10, rv, bool(flip[t]), bool(c5[t]), float(vx[t]), float(atrp[t]), float(ret1[t]), *[bool(ev[k][t]) for k in ev]))
-    D = pd.DataFrame(rows, columns=['tk', 'd', 'r10', 'rv', 'flip', 'c5', 'vx', 'atrp', 'ret1'] + list(ev)); D['era'] = R.eraof(D.d); D['day'] = D.d; return D, list(ev)
+            rows.append((tk, q.index[t], r10, rv, bool(flip[t]), bool(c5[t]), bool(bull[t]), float(vx[t]), float(atrp[t]), float(ret1[t]), *[bool(ev[k][t]) for k in ev]))
+    D = pd.DataFrame(rows, columns=['tk', 'd', 'r10', 'rv', 'flip', 'c5', 'bull', 'vx', 'atrp', 'ret1'] + list(ev)); D['era'] = R.eraof(D.d); D['day'] = D.d; return D, list(ev)
 def win(s, small): 
     if not small: return s
     lo, hi = s.quantile([.05, .95]); return s.clip(lo, hi)

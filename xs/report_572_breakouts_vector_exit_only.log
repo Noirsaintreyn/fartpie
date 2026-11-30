@@ -1,0 +1,34 @@
+
+===== SMALL sub-$5: bull-state bars 74820, names 341
+PDH_1.25 | train: n 2287 raw +1.75pp t+1.2 ctrl -1.82pp t-1.2 med  -3.9% vs  -4.6% | test: n 6005 raw +1.86pp t+3.2 ctrl +1.52pp t+2.3 med  -8.8% vs  -7.5% | 2022-23: n 1878 raw +0.63pp t+0.8 ctrl +1.17pp t+1.3 med  -8.7% vs  -7.6% | 2024-26: n 4127 raw +2.47pp t+3.3 ctrl +1.75pp t+2.0 med  -8.8% vs  -7.4% 
+PDH_1.5  | train: n 1664 raw +3.20pp t+1.8 ctrl -1.46pp t-0.8 med  -3.4% vs  -4.6% | test: n 4378 raw +2.48pp t+3.6 ctrl +2.03pp t+2.7 med  -9.1% vs  -7.5% | 2022-23: n 1354 raw +0.98pp t+1.1 ctrl +1.60pp t+1.5 med  -9.1% vs  -7.7% | 2024-26: n 3024 raw +3.16pp t+3.5 ctrl +2.27pp t+2.3 med  -9.1% vs  -7.5% 
+PWH_1.25 | train: n 1055 raw +2.48pp t+1.1 ctrl -1.66pp t-0.8 med  -2.4% vs  -4.6% | test: n 2701 raw +1.90pp t+2.3 ctrl +1.25pp t+1.4 med  -9.0% vs  -7.6% | 2022-23: n  834 raw +0.20pp t+0.2 ctrl +0.53pp t+0.4 med  -8.5% vs  -7.7% | 2024-26: n 1867 raw +2.67pp t+2.5 ctrl +1.56pp t+1.3 med  -9.4% vs  -7.5% 
+PWH_1.5  | train: n  819 raw +4.38pp t+1.6 ctrl -0.83pp t-0.3 med  -1.4% vs  -4.6% | test: n 2064 raw +2.13pp t+2.2 ctrl +1.27pp t+1.2 med  -9.5% vs  -7.6% | 2022-23: n  633 raw +0.39pp t+0.3 ctrl +0.79pp t+0.6 med  -9.2% vs  -7.7% | 2024-26: n 1431 raw +2.89pp t+2.3 ctrl +1.48pp t+1.1 med  -9.6% vs  -7.5% 
+PMH_1.25 | train: n  548 raw +4.35pp t+1.5 ctrl +0.19pp t+0.1 med  -1.4% vs  -4.6% | test: n 1581 raw +2.19pp t+2.1 ctrl +1.41pp t+1.3 med  -9.0% vs  -7.6% | 2022-23: n  489 raw +2.03pp t+1.4 ctrl +2.56pp t+1.7 med  -8.4% vs  -7.7% | 2024-26: n 1092 raw +2.27pp t+1.7 ctrl +0.97pp t+0.7 med  -9.2% vs  -7.5% 
+PMH_1.5  | train: n  446 raw +5.33pp t+1.6 ctrl -0.08pp t-0.0 med  -2.2% vs  -4.6% | test: n 1250 raw +2.60pp t+2.1 ctrl +1.62pp t+1.3 med  -9.1% vs  -7.6% | 2022-23: n  383 raw +1.73pp t+1.1 ctrl +2.25pp t+1.3 med  -8.5% vs  -7.7% | 2024-26: n  867 raw +2.98pp t+1.9 ctrl +1.37pp t+0.8 med  -9.4% vs  -7.5% 
+upv      | train: n 1597 raw +8.25pp t+4.6 ctrl +1.58pp t+0.8 med  -1.5% vs  -4.6% | test: n 4119 raw +2.55pp t+3.5 ctrl +1.45pp t+1.7 med -10.2% vs  -7.5% | 2022-23: n 1212 raw +0.32pp t+0.3 ctrl +0.87pp t+0.7 med -10.2% vs  -7.6% | 2024-26: n 2907 raw +3.36pp t+3.6 ctrl +1.65pp t+1.5 med -10.2% vs  -7.4% 
+  admit check (ctrl t>=2.7 in test, same sign train/22-23/24-26):
+   PDH_1.25  ctrl test t +2.3 
+   PDH_1.5   ctrl test t +2.7 
+   PWH_1.25  ctrl test t +1.4 
+   PWH_1.5   ctrl test t +1.2 
+   PMH_1.25  ctrl test t +1.3 
+   PMH_1.5   ctrl test t +1.3 
+   upv       ctrl test t +1.7 
+
+===== LARGE 54: bull-state bars 82165, names 66
+PDH_1.25 | train: n 2718 raw +3.32pp t+2.4 ctrl +0.27pp t+0.2 med  -1.6% vs  -1.5% | test: n 4511 raw +3.17pp t+3.8 ctrl +0.56pp t+0.6 med  -3.6% vs  -3.1% | 2022-23: n 1544 raw +5.16pp t+3.0 ctrl +0.23pp t+0.1 med  -2.7% vs  -3.1% | 2024-26: n 2312 raw +2.52pp t+2.3 ctrl +0.90pp t+0.8 med  -3.4% vs  -2.9% 
+PDH_1.5  | train: n 1572 raw +4.16pp t+2.2 ctrl -0.14pp t-0.1 med  -1.6% vs  -1.5% | test: n 2566 raw +3.86pp t+3.4 ctrl -0.17pp t-0.1 med  -3.6% vs  -3.1% | 2022-23: n  888 raw +4.64pp t+2.2 ctrl -2.76pp t-1.1 med  -2.2% vs  -3.1% | 2024-26: n 1292 raw +4.11pp t+2.5 ctrl +1.61pp t+0.9 med  -3.6% vs  -2.9% 
+PWH_1.25 | train: n 1207 raw +3.65pp t+1.7 ctrl +0.31pp t+0.1 med  -1.3% vs  -1.5% | test: n 2078 raw +3.29pp t+2.5 ctrl +0.24pp t+0.2 med  -3.7% vs  -3.1% | 2022-23: n  713 raw +6.14pp t+2.2 ctrl +1.10pp t+0.4 med  -2.8% vs  -3.1% | 2024-26: n 1052 raw +2.47pp t+1.6 ctrl +0.34pp t+0.2 med  -3.4% vs  -2.9% 
+PWH_1.5  | train: n  728 raw +5.70pp t+2.0 ctrl +1.04pp t+0.3 med  -1.2% vs  -1.5% | test: n 1247 raw +3.94pp t+2.3 ctrl -0.54pp t-0.3 med  -3.6% vs  -3.1% | 2022-23: n  432 raw +3.96pp t+1.2 ctrl -3.73pp t-1.1 med  -2.4% vs  -3.1% | 2024-26: n  620 raw +5.15pp t+2.1 ctrl +2.30pp t+0.9 med  -3.4% vs  -2.9% 
+PMH_1.25 | train: n  686 raw +1.67pp t+0.7 ctrl -1.86pp t-0.7 med  -1.2% vs  -1.5% | test: n 1138 raw +2.03pp t+1.3 ctrl -1.00pp t-0.6 med  -3.8% vs  -3.1% | 2022-23: n  374 raw +3.67pp t+1.1 ctrl -2.29pp t-0.7 med  -3.9% vs  -3.1% | 2024-26: n  602 raw +1.72pp t+0.8 ctrl -0.26pp t-0.1 med  -3.5% vs  -2.9% 
+PMH_1.5  | train: n  434 raw +3.47pp t+1.1 ctrl -2.39pp t-0.7 med  -0.5% vs  -1.5% | test: n  711 raw +0.39pp t+0.2 ctrl -4.23pp t-2.1 med  -4.1% vs  -3.1% | 2022-23: n  237 raw -1.98pp t-0.6 ctrl -10.27pp t-2.8 med  -4.2% vs  -3.1% | 2024-26: n  370 raw +2.42pp t+0.8 ctrl -0.61pp t-0.2 med  -3.9% vs  -2.9% 
+upv      | train: n  746 raw +13.22pp t+3.8 ctrl -0.25pp t-0.1 med  -0.6% vs  -1.5% | test: n 1484 raw +7.83pp t+4.6 ctrl -0.95pp t-0.5 med  -3.0% vs  -3.2% | 2022-23: n  529 raw +9.41pp t+3.0 ctrl -5.15pp t-1.4 med  -1.2% vs  -3.1% | 2024-26: n  760 raw +7.49pp t+3.1 ctrl +1.89pp t+0.7 med  -4.0% vs  -2.9% 
+  admit check (ctrl t>=2.7 in test, same sign train/22-23/24-26):
+   PDH_1.25  ctrl test t +0.6 
+   PDH_1.5   ctrl test t -0.1 
+   PWH_1.25  ctrl test t +0.2 
+   PWH_1.5   ctrl test t -0.3 
+   PMH_1.25  ctrl test t -0.6 
+   PMH_1.5   ctrl test t -2.1 
+   upv       ctrl test t -0.5 
