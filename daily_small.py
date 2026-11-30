@@ -127,6 +127,10 @@ def scan(dry=False, asof_check=True):
         try:
             import catalysts as C; a['sc'] = C.scorecard(tk, a['day'], a['F']['ATRP'], shares=a.get('shares')); a['grade'] = a['sc']['grade']
         except Exception as e: a['sc'] = None; a['grade'] = None; print('  ! scorecard', str(e)[:80])
+        try:
+            import ctx_tags; a['ctx'] = ctx_tags.qvwap_z(D[tk], a['day']); a['ctx_line'] = ctx_tags.line(a['ctx'])      # Nov 30 2026: info only, not in the grade or the firing rule
+            if not dry: open(os.path.join(LIVE, 'ctx_log.csv'), 'a').write(f"{tk},{a['day']:%Y-%m-%d},{a['px']:.4f},{(a['ctx'] or {}).get('z', '')},{(a['ctx'] or {}).get('vwap', '')}\n")
+        except Exception as e: a['ctx_line'] = ''; print('  ! ctx', str(e)[:80])
         t = alert_text(a)
         fcard = None
         try:
@@ -144,7 +148,7 @@ def scan(dry=False, asof_check=True):
             try: nm = C.name(tk)
             except Exception: pass
             report_card.make_card(a, rep or '\n\n', D[tk], path, card, REF, name=nm.title() if nm else None)
-            cap = f"\U0001f4c8 DAILY BUY {tk}{' \u00b7 GRADE ' + a['grade'] if a.get('grade') else ''} \u00b7 sub-$5 high-vol group \u00b7 daily flip {a['day']:%a %b %d} close {a['px']:.2f} \u00b7 level {a['lev']:.2f}\n" + __import__('catalysts').SIGN
+            cap = f"\U0001f4c8 DAILY BUY {tk}{' \u00b7 GRADE ' + a['grade'] if a.get('grade') else ''} \u00b7 sub-$5 high-vol group \u00b7 daily flip {a['day']:%a %b %d} close {a['px']:.2f} \u00b7 level {a['lev']:.2f}\n" + (a.get('ctx_line', '') + '\n' if a.get('ctx_line') else '') + __import__('catalysts').SIGN
             pages = ([fcard] if fcard else []) + [card]
             try:
                 import report_pages as RP; p2 = os.path.join(LIVE, f'ctx_{tk}.png'); p3 = os.path.join(LIVE, f'cat_{tk}.png'); RP.context_page(a, D[tk], p2, name=nm.title() if nm else None); RP.catalyst_page(a, rep, p3, name=nm.title() if nm else None); pages += [p2, p3]

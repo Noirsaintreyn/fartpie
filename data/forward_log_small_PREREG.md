@@ -1,0 +1,6 @@
+# Small-cap context log pre-registration (frozen Nov 30 2026, reports 560-562)
+Logged at every sub-$5 daily alert, NOT in the grade, NOT a gate, NOT used to size: C = z of the prior close vs the quarter-anchored VWAP in sigma (ctx_tags.qvwap_z; written to live/ctx_log.csv by daily_small.py; also shown as one info line on the alert).
+Definitions: C_above = 0 < z <= 2 (trade side, within 2 sigma); C_below = z <= 0. Pre-declared direction: C_above better than C_below (research leads: sub-$5 flips 1-2 sigma above quarterly VWAP +6.2pp winsorized r, t+2.5 test; well below worse in 2019-21 and 2022-23; NQ and large caps same sign, none admitted).
+Evaluation happens ONCE when >= 150 closed small-cap flips exist; outcome = r at the vector exit (no time holds), winsorized 5/95 mean and median, plus share reaching +50%; pass = C_above beats C_below on mean AND median, pooled |t| >= 2.0 (one comparison), same sign in >= 3 calendar quarters.
+Breadth-washout lead (report 560: low market breadth better on small caps, same sign in every era, t~2.9 pooled) is NOT wired: the bot has no live market-breadth series (only the count of flips that day). Add as its own dated column once a series exists.
+No definitions change after this date; new ideas get new columns with their own date.
