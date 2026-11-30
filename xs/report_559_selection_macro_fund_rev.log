@@ -1,0 +1,100 @@
+
+===== SMALL sub-$5 daily flips: 1504 flips; tag availability (all eras): M1 100%, M2 100%, M3 43%, M4 100%, E1 62%, E2 75%, R1 68%, F1 58%
+score tercile cuts (train): [0.5   0.667]; n scored 1331
+  M1 train 2019-21  on  275 off  153 | r50 on-off +0.068 (p 0.138) | med r on-off -0.000 (p 1.000) | wins mean r on-off +0.026 (p 0.498) | deep on-off +0.042 (p 0.150) | 
+  M1 test 2022+     on  651 off  425 | r50 on-off +0.046 (p 0.064) | med r on-off +0.017 (p 0.006) | wins mean r on-off +0.026 (p 0.162) | deep on-off +0.014 (p 0.466) | 
+  M2 train 2019-21  on  187 off  241 | r50 on-off -0.033 (p 0.494) | med r on-off -0.006 (p 0.514) | wins mean r on-off -0.047 (p 0.190) | deep on-off +0.011 (p 0.718) | 
+  M2 test 2022+     on  421 off  655 | r50 on-off -0.020 (p 0.438) | med r on-off -0.014 (p 0.046) | wins mean r on-off -0.012 (p 0.526) | deep on-off +0.019 (p 0.308) | 
+  M3 train 2019-21  n/a (on 0/off 0)
+  M3 test 2022+     on  438 off  212 | r50 on-off +0.018 (p 0.600) | med r on-off +0.011 (p 0.232) | wins mean r on-off -0.012 (p 0.610) | deep on-off -0.006 (p 0.900) | 
+  M4 train 2019-21  on  365 off   63 | r50 on-off -0.031 (p 0.650) | med r on-off +0.002 (p 0.890) | wins mean r on-off -0.027 (p 0.560) | deep on-off -0.056 (p 0.206) | 
+  M4 test 2022+     on  796 off  280 | r50 on-off -0.023 (p 0.424) | med r on-off -0.011 (p 0.128) | wins mean r on-off -0.032 (p 0.118) | deep on-off +0.018 (p 0.360) | 
+  E1 train 2019-21  on  135 off  110 | r50 on-off +0.108 (p 0.070) | med r on-off +0.001 (p 0.904) | wins mean r on-off +0.059 (p 0.252) | deep on-off +0.007 (p 1.000) | 
+  E1 test 2022+     on  363 off  321 | r50 on-off +0.007 (p 0.836) | med r on-off +0.000 (p 0.970) | wins mean r on-off -0.001 (p 0.952) | deep on-off -0.026 (p 0.294) | 
+  E2 train 2019-21  on  271 off   31 | r50 on-off -0.067 (p 0.518) | med r on-off +0.019 (p 0.408) | wins mean r on-off -0.089 (p 0.242) | deep on-off -0.016 (p 1.000) | 
+  E2 test 2022+     on  773 off   57 | r50 on-off +0.000 (p 1.000) | med r on-off -0.015 (p 0.270) | wins mean r on-off +0.016 (p 0.682) | deep on-off -0.032 (p 0.540) | 
+  R1 train 2019-21  on   10 off  255 | r50 on-off -0.090 (p 0.726) | med r on-off +0.021 (p 0.516) | wins mean r on-off -0.054 (p 0.696) | deep on-off +0.118 (p 0.200) | 
+  R1 test 2022+     on    9 off  748 | r50 on-off -0.104 (p 0.676) | med r on-off +0.015 (p 0.646) | wins mean r on-off +0.022 (p 0.854) | deep on-off -0.095 (p 0.636) | 
+  F1 train 2019-21  on  124 off   89 | r50 on-off +0.013 (p 0.888) | med r on-off +0.015 (p 0.330) | wins mean r on-off -0.009 (p 0.882) | deep on-off -0.019 (p 0.842) | 
+  F1 test 2022+     on  300 off  363 | r50 on-off -0.074 (p 0.024) | med r on-off +0.020 (p 0.006) | wins mean r on-off -0.014 (p 0.602) | deep on-off -0.097 (p 0.000) | 
+
+  Composite by score tercile (cuts frozen on train):
+   2019-21    top    n=  137 r50=+0.314 med r=-0.068 wins mean r=+0.094 deep=+0.095
+   2019-21    mid    n=   66 r50=+0.273 med r=-0.063 wins mean r=+0.094 deep=+0.106
+   2019-21    bottom n=  126 r50=+0.270 med r=-0.063 wins mean r=+0.112 deep=+0.079
+   2019-21    ALL    n=  329 r50=+0.289 med r=-0.066 wins mean r=+0.101 deep=+0.091
+      top-bottom r50 +0.044 (perm p 0.554)
+      top-bottom med r -0.005 (perm p 0.820)
+   2022-23    top    n=  106 r50=+0.151 med r=-0.083 wins mean r=-0.007 deep=+0.066
+   2022-23    mid    n=   58 r50=+0.207 med r=-0.083 wins mean r=-0.028 deep=+0.138
+   2022-23    bottom n=  208 r50=+0.178 med r=-0.068 wins mean r=+0.006 deep=+0.067
+   2022-23    ALL    n=  372 r50=+0.175 med r=-0.072 wins mean r=-0.003 deep=+0.078
+      top-bottom r50 -0.027 (perm p 0.616)
+      top-bottom med r -0.015 (perm p 0.148)
+   2024-26    top    n=  226 r50=+0.226 med r=-0.063 wins mean r=+0.034 deep=+0.102
+   2024-26    mid    n=  136 r50=+0.221 med r=-0.086 wins mean r=+0.045 deep=+0.088
+   2024-26    bottom n=  268 r50=+0.235 med r=-0.087 wins mean r=+0.034 deep=+0.112
+   2024-26    ALL    n=  630 r50=+0.229 med r=-0.077 wins mean r=+0.036 deep=+0.103
+      top-bottom r50 -0.009 (perm p 0.818)
+      top-bottom med r +0.024 (perm p 0.010)
+   test 2022+ top    n=  332 r50=+0.202 med r=-0.070 wins mean r=+0.021 deep=+0.090
+   test 2022+ mid    n=  194 r50=+0.216 med r=-0.085 wins mean r=+0.023 deep=+0.103
+   test 2022+ bottom n=  476 r50=+0.210 med r=-0.078 wins mean r=+0.022 deep=+0.092
+   test 2022+ ALL    n= 1002 r50=+0.209 med r=-0.076 wins mean r=+0.022 deep=+0.094
+      top-bottom r50 -0.008 (perm p 0.796)
+      top-bottom med r +0.009 (perm p 0.206)
+  Score bucket monotonicity, test 2022+:
+     score (0.0, 0.34]: n=  151 r50=+0.205 med r=-0.082 wins mean r=+0.016 deep=+0.119
+     score (0.34, 0.5]: n=  315 r50=+0.206 med r=-0.078 wins mean r=+0.020 deep=+0.079
+     score (0.5, 0.67]: n=  237 r50=+0.198 med r=-0.080 wins mean r=+0.018 deep=+0.101
+     score (0.67, 1.01]: n=  289 r50=+0.215 med r=-0.069 wins mean r=+0.025 deep=+0.090
+
+===== LARGE-cap flips (54 names): 12360 flips; tag availability (all eras): M1 100%, M2 100%, M3 54%, M4 100%, E1 96%, E2 100%, R1 99%, F1 88%
+score tercile cuts (train): [0.571 0.714]; n scored 12360
+  M1 train 2019-21  on 1290 off 1477 | mean ret on-off +0.001 (p 0.536) | median ret on-off -0.000 (p 0.606) | hit on-off -0.010 (p 0.570) | 
+  M1 test 2022+     on 4205 off 5388 | mean ret on-off +0.002 (p 0.004) | median ret on-off +0.001 (p 0.000) | hit on-off +0.014 (p 0.170) | 
+  M2 train 2019-21  on 1341 off 1426 | mean ret on-off -0.002 (p 0.174) | median ret on-off -0.000 (p 0.582) | hit on-off -0.035 (p 0.050) | 
+  M2 test 2022+     on 3447 off 6146 | mean ret on-off -0.003 (p 0.004) | median ret on-off +0.000 (p 0.298) | hit on-off -0.043 (p 0.000) | 
+  M3 train 2019-21  n/a (on 0/off 0)
+  M3 test 2022+     on 3875 off 2789 | mean ret on-off +0.002 (p 0.100) | median ret on-off +0.001 (p 0.002) | hit on-off -0.015 (p 0.182) | 
+  M4 train 2019-21  on 2185 off  582 | mean ret on-off +0.001 (p 0.696) | median ret on-off +0.000 (p 0.266) | hit on-off -0.050 (p 0.032) | 
+  M4 test 2022+     on 6554 off 3039 | mean ret on-off +0.001 (p 0.198) | median ret on-off +0.002 (p 0.000) | hit on-off -0.001 (p 0.924) | 
+  E1 train 2019-21  on 2081 off  576 | mean ret on-off +0.002 (p 0.220) | median ret on-off +0.002 (p 0.000) | hit on-off +0.021 (p 0.348) | 
+  E1 test 2022+     on 7363 off 1880 | mean ret on-off -0.000 (p 0.802) | median ret on-off +0.001 (p 0.026) | hit on-off +0.007 (p 0.580) | 
+  E2 train 2019-21  on 2548 off  219 | mean ret on-off -0.004 (p 0.212) | median ret on-off +0.001 (p 0.176) | hit on-off +0.011 (p 0.742) | 
+  E2 test 2022+     on 8861 off  732 | mean ret on-off -0.000 (p 0.928) | median ret on-off +0.001 (p 0.002) | hit on-off +0.029 (p 0.100) | 
+  R1 train 2019-21  on  516 off 2171 | mean ret on-off -0.002 (p 0.362) | median ret on-off -0.000 (p 0.326) | hit on-off +0.007 (p 0.744) | 
+  R1 test 2022+     on 1472 off 8121 | mean ret on-off +0.000 (p 0.956) | median ret on-off +0.000 (p 0.422) | hit on-off +0.012 (p 0.360) | 
+  F1 train 2019-21  on 2169 off  191 | mean ret on-off +0.006 (p 0.048) | median ret on-off +0.001 (p 0.106) | hit on-off +0.052 (p 0.154) | 
+  F1 test 2022+     on 8060 off  509 | mean ret on-off +0.001 (p 0.750) | median ret on-off +0.001 (p 0.008) | hit on-off +0.035 (p 0.098) | 
+
+  Composite by score tercile (cuts frozen on train):
+   2019-21    top    n= 1327 mean ret=+0.004 median ret=-0.005 hit=+0.320
+   2019-21    mid    n=  183 mean ret=+0.009 median ret=-0.005 hit=+0.350
+   2019-21    bottom n= 1257 mean ret=+0.004 median ret=-0.005 hit=+0.337
+   2019-21    ALL    n= 2767 mean ret=+0.005 median ret=-0.005 hit=+0.330
+      top-bottom mean ret -0.000 (perm p 0.860)
+      top-bottom median ret +0.000 (perm p 0.302)
+   2022-23    top    n=  863 mean ret=+0.001 median ret=-0.005 hit=+0.292
+   2022-23    mid    n=  117 mean ret=+0.011 median ret=-0.006 hit=+0.410
+   2022-23    bottom n= 2017 mean ret=+0.002 median ret=-0.007 hit=+0.292
+   2022-23    ALL    n= 2997 mean ret=+0.002 median ret=-0.006 hit=+0.297
+      top-bottom mean ret -0.001 (perm p 0.572)
+      top-bottom median ret +0.002 (perm p 0.000)
+   2024-26    top    n= 2694 mean ret=+0.002 median ret=-0.006 hit=+0.306
+   2024-26    mid    n= 1419 mean ret=+0.004 median ret=-0.006 hit=+0.315
+   2024-26    bottom n= 2483 mean ret=+0.002 median ret=-0.007 hit=+0.315
+   2024-26    ALL    n= 6596 mean ret=+0.002 median ret=-0.006 hit=+0.311
+      top-bottom mean ret +0.001 (perm p 0.568)
+      top-bottom median ret +0.001 (perm p 0.000)
+   test 2022+ top    n= 3557 mean ret=+0.002 median ret=-0.006 hit=+0.303
+   test 2022+ mid    n= 1536 mean ret=+0.005 median ret=-0.006 hit=+0.322
+   test 2022+ bottom n= 4500 mean ret=+0.002 median ret=-0.007 hit=+0.304
+   test 2022+ ALL    n= 9593 mean ret=+0.002 median ret=-0.006 hit=+0.307
+      top-bottom mean ret +0.000 (perm p 0.754)
+      top-bottom median ret +0.001 (perm p 0.000)
+  Score bucket monotonicity, test 2022+:
+     score (0.0, 0.34]: n=  670 mean ret=+0.001 median ret=-0.008 hit=+0.310
+     score (0.34, 0.5]: n= 2826 mean ret=+0.002 median ret=-0.007 hit=+0.308
+     score (0.5, 0.67]: n= 2534 mean ret=+0.004 median ret=-0.006 hit=+0.310
+     score (0.67, 1.01]: n= 3557 mean ret=+0.002 median ret=-0.006 hit=+0.303
