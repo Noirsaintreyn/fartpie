@@ -222,11 +222,21 @@ def run_daily_small():
     threading.Thread(target=loop, daemon=True).start(); log('daily small job on')
 
 
+def run_cross_watch():
+    """Dec 1 2026: intraday CROSS alert for the sub-$5 daily vector (cross_watch.py): watch list built before the premarket, Webull quotes polled every ~30 s, one alert per name per day. CROSSWATCH_OFF=1 disables it."""
+    import threading
+    def loop():
+        try:
+            import cross_watch; cross_watch.run_loop()
+        except Exception as e: log('cross watch stopped', str(e)[:120]); notify(f'\u26a0\ufe0f cross watch stopped: {str(e)[:300]}')
+    threading.Thread(target=loop, daemon=True).start()
+
+
 def main():
     setup(); webull_env(); log('screener worker up; args', ARGS)
     run_midsmall()
     if os.environ.get('RUN_BOT') == '1': run_bot()
-    run_site_push(); run_gamma_job(); run_daily_small()
+    run_site_push(); run_gamma_job(); run_daily_small(); run_cross_watch()
     done, warned = None, None
     while True:
         now = dt.datetime.now(ET)
