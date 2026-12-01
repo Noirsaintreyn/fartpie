@@ -1,0 +1,26 @@
+train 428 test 1076
+Brier sum over x (test, lower better): FLAT 1.2584
+  ATRP tercile               1.2926  (+2.7% vs flat)
+  flip-day volume tercile    1.2542  (-0.3% vs flat)
+  candle body tercile        1.2519  (-0.5% vs flat)
+  price grade (tags)         1.2802  (+1.7% vs flat)
+  ATRP x volume 3x3          1.3118  (+4.3% vs flat)
+
+P(peak >= x ATR) by group, TRAIN | TEST   (x = 1, 3, 8 ATR)   -> ordering must match
+ ATRP
+   low    n  143| 317   1 ATR  62| 64%   3 ATR  36| 41%   8 ATR  20| 20%   median PEAK  5.5| 6.3%
+   mid    n  142| 452   1 ATR  63| 66%   3 ATR  44| 44%   8 ATR  21| 23%   median PEAK  9.6|12.1%
+   high   n  143| 307   1 ATR  83| 68%   3 ATR  63| 45%   8 ATR  41| 29%   median PEAK 46.0|19.3%
+ volume at flip
+   low    n  143| 337   1 ATR  67| 62%   3 ATR  38| 38%   8 ATR  23| 18%   median PEAK  8.8| 9.1%
+   mid    n  142| 380   1 ATR  69| 64%   3 ATR  50| 44%   8 ATR  27| 26%   median PEAK 16.9|11.6%
+   high   n  143| 359   1 ATR  72| 71%   3 ATR  55| 48%   8 ATR  31| 28%   median PEAK 18.9|15.8%
+ candle body
+   low    n  143| 273   1 ATR  62| 58%   3 ATR  40| 34%   8 ATR  23| 16%   median PEAK  7.0| 7.0%
+   mid    n  142| 313   1 ATR  73| 65%   3 ATR  47| 42%   8 ATR  29| 25%   median PEAK 15.0|11.6%
+   high   n  143| 490   1 ATR  73| 71%   3 ATR  57| 49%   8 ATR  30| 28%   median PEAK 23.9|15.1%
+ grade tags
+   0 (D)  n  162| 375   1 ATR  58| 62%   3 ATR  33| 39%   8 ATR  18| 19%   median PEAK  5.0| 7.6%
+   1 (C)  n  139| 344   1 ATR  78| 65%   3 ATR  53| 42%   8 ATR  31| 24%   median PEAK 20.2|11.4%
+   2 (B)  n   91| 259   1 ATR  73| 71%   3 ATR  60| 48%   8 ATR  34| 25%   median PEAK 26.4|15.9%
+   3 (A)  n   36|  98   1 ATR  81| 74%   3 ATR  61| 53%   8 ATR  39| 38%   median PEAK 48.1|31.9%
