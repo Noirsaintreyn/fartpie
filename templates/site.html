@@ -70,7 +70,8 @@ td.r,th.r{text-align:right}
 .search input{background:transparent;border:1px solid rgba(201,162,39,.25);color:var(--white);padding:0 12px;min-height:40px;width:120px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;font-family:inherit;border-radius:2px}
 .search label{position:absolute;left:-9999px}
 .chartbox{position:relative;height:520px;background:#080b15;border:1px solid rgba(201,162,39,.12);overflow:hidden;touch-action:none;cursor:crosshair}
-.chartbox canvas{width:100%;height:100%;display:block}
+.flowbox{height:170px;margin-top:6px}.flowlab{position:absolute;left:8px;top:4px;z-index:3;font-size:11px;color:#9a9890;pointer-events:none;letter-spacing:.02em}.flowlab b{color:var(--gold);font-weight:600}.flowlab .on{color:#5fb3a1}.flowlab .off{color:#6b7280}
+.chartbox .tv-lightweight-charts{width:100%;height:100%}
 .chartmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;pointer-events:none;text-align:center;padding:20px}
 .readout{display:flex;flex-wrap:wrap;gap:24px;font-size:13px;color:#c9c7c2}.readout b{color:var(--gold-2);font-weight:500;letter-spacing:.06em;margin-right:6px}
 .note{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.5}
@@ -286,6 +287,7 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
 <button data-ov="vector">Vector</button><button data-ov="thod">THOD / TLOD</button><button data-ov="qr">Quantile regression</button>
 </div>
 <button class="toggle" id="byVec" aria-pressed="true"><i></i>Color candles by vector</button>
+<button class="toggle" id="flowTog" aria-pressed="true"><i></i>Neg-gamma flow</button>
 </div>
 <div class="toolbar">
 <div class="tfs"><span class="lab">Chart</span><div role="group" aria-label="Chart timeframe" id="tfChart" style="display:flex;gap:4px"></div></div>
@@ -294,9 +296,10 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
 <button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Reset view" style="min-width:60px">Reset</button>
 </div>
 </div>
-<div class="chartbox" id="chartbox"><canvas id="chart"></canvas><div class="chartmsg" id="chartMsg">Loading…</div></div>
+<div class="chartbox" id="chartbox"><div class="chartmsg" id="chartMsg">Loading…</div></div>
+<div class="chartbox flowbox" id="flowbox" hidden><div class="flowlab" id="flowLab"></div></div>
 <div class="readout" id="readout"></div>
-<p class="note" style="margin-top:0">Scroll to zoom, drag to pan. Candles are colored by the vector on the vector timeframe you pick — blue bull, pink bear — so a 5m chart can carry the 1h vector.</p>
+<p class="note" style="margin-top:0">Scroll to zoom, drag to pan, drag an axis to stretch it. The strip underneath is the neg-gamma flow indicator: <b>NEG</b> = dealer net GEX below zero at the prior close; <b>FLOW</b> = customer flow (gamma, vanna, vega) in the bottom third of its own year; gold = both on. Names with options history only. Candles are colored by the vector on the vector timeframe you pick — blue bull, pink bear — so a 5m chart can carry the 1h vector.</p>
 </div>
 </section>
 
@@ -379,6 +382,7 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
 </main>
 <div id="cmd"><span class="p">&gt;</span><input id="cmdIn" autocomplete="off" spellcheck="false" aria-label="command" placeholder="type a ticker (chart), a tab name, or ? for help   ( / to focus )"><span id="cmdmsg"></span><span class="r"><span id="cmdTab"></span><span id="clk"></span></span></div>
 
+<script src="/static/lightweight-charts.standalone.production.js"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -783,7 +787,6 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
   $('ovSeg').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var prev = CH.ov; CH.ov = b.dataset.ov; save(); tfButtons(); if (CH.otf.vector !== CH.tf && (prev === 'vector') !== (CH.ov === 'vector')) loadChart(); else loadOverlay(); });
   $('byVec').addEventListener('click', function () { CH.byVec = !CH.byVec; save(); tfButtons(); if (CH.byVec && CH.otf.vector !== CH.tf) loadChart(); else draw(); });
   $('tkForm').addEventListener('submit', function (e) { e.preventDefault(); var t = $('tkInput').value.trim().toUpperCase(); if (t) { CH.tk = t; loadChart(); } });
-  $('zin').addEventListener('click', function () { zoomAt(0.75, 0.5); }); $('zout').addEventListener('click', function () { zoomAt(1.33, 0.5); }); $('zreset').addEventListener('click', function () { CH.view = null; draw(); });
 
   var seq = 0;
   function vtf() { return (CH.ov === 'vector' || CH.byVec) ? CH.otf.vector : CH.tf; }
@@ -792,7 +795,7 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
     getJSON('/api/site/chart?ticker=' + encodeURIComponent(CH.tk) + '&tf=' + CH.tf + '&vtf=' + vtf()).then(function (j) {
       if (my !== seq) return;
       if (!j.success) { CH.data = null; $('chartMsg').textContent = j.error || 'No data'; draw(); return; }
-      CH.data = j; CH.view = null; $('tkLast').textContent = j.last != null ? j.last.toFixed(2) : ''; $('chartMsg').hidden = true; draw(); loadOverlay();
+      CH.data = j; CH.view = null; CH.fit = true; loadFlow(); $('tkLast').textContent = j.last != null ? j.last.toFixed(2) : ''; $('chartMsg').hidden = true; draw(); loadOverlay();
     }).catch(function () { if (my === seq) $('chartMsg').textContent = 'Could not load ' + CH.tk; });
   }
   function loadOverlay() {
@@ -806,87 +809,96 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
     draw();
   }
 
-  var cv = $('chart'), box = $('chartbox');
-  function view() { var n = CH.data ? CH.data.bars.length : 0; if (!CH.view) CH.view = { end: n, count: Math.min(n, 120) }; return CH.view; }
-  function zoomAt(f, frac) {
-    if (!CH.data) return; var v = view(), n = CH.data.bars.length;
-    var anchor = v.end - v.count * (1 - frac), cnt = Math.max(20, Math.min(n, Math.round(v.count * f)));
-    v.end = Math.max(cnt, Math.min(n + 10, Math.round(anchor + cnt * (1 - frac)))); v.count = cnt; draw();
+  var box = $('chartbox'), fbox = $('flowbox'), LW = window.LightweightCharts, C1 = null, C2 = null, SR = {}, plines = [], syncing = false;
+  CH.flow = CH.flow !== false; CH.fd = null; CH.fdTk = null; CH.fit = true;
+  try { var sv2 = JSON.parse(localStorage.getItem('lap_chart') || 'null'); if (sv2 && sv2.flow === false) CH.flow = false; } catch (e) {}
+  var THEME = { layout: { background: { color: '#080b15' }, textColor: '#9a9890', fontFamily: 'Inter, sans-serif', fontSize: 11 }, grid: { vertLines: { color: 'rgba(201,162,39,0.05)' }, horzLines: { color: 'rgba(201,162,39,0.07)' } }, crosshair: { mode: 0 }, rightPriceScale: { borderColor: 'rgba(201,162,39,0.18)', minimumWidth: 72 }, timeScale: { borderColor: 'rgba(201,162,39,0.18)', timeVisible: true, secondsVisible: false, rightOffset: 8 }, autoSize: true };
+  function ensure() {
+    if (C1 || !LW) return !!C1;
+    C1 = LW.createChart(box, THEME);
+    SR.candle = C1.addCandlestickSeries({ upColor: '#6fcf97', downColor: '#eb5757', borderVisible: false, wickUpColor: '#6fcf97', wickDownColor: '#eb5757' });
+    SR.vec = C1.addLineSeries({ lineWidth: 2, lineType: LW.LineType.WithSteps, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
+    C2 = LW.createChart(fbox, Object.assign({}, THEME, { handleScroll: false, handleScale: false, timeScale: Object.assign({}, THEME.timeScale, { visible: false }) }));
+    SR.gex = C2.addHistogramSeries({ priceScaleId: 'gx', priceLineVisible: false, lastValueVisible: false });
+    C2.priceScale('gx').applyOptions({ scaleMargins: { top: 0.06, bottom: 0.52 }, borderVisible: false });
+    SR.flow = C2.addLineSeries({ priceScaleId: 'fl', color: '#e8c15a', lineWidth: 2, lineType: LW.LineType.WithSteps, priceLineVisible: false, lastValueVisible: true, title: 'FLOW', autoscaleInfoProvider: function () { return { priceRange: { minValue: 0, maxValue: 1 } }; } });
+    SR.gp = C2.addLineSeries({ priceScaleId: 'fl', color: '#8d96a8', lineWidth: 1, lineType: LW.LineType.WithSteps, priceLineVisible: false, lastValueVisible: true, title: 'GEX rank', autoscaleInfoProvider: function () { return { priceRange: { minValue: 0, maxValue: 1 } }; } });
+    SR.arm = C2.addHistogramSeries({ priceScaleId: 'ar', priceLineVisible: false, lastValueVisible: false });
+    C2.priceScale('fl').applyOptions({ scaleMargins: { top: 0.5, bottom: 0.06 }, borderColor: 'rgba(201,162,39,0.18)' });
+    C2.priceScale('ar').applyOptions({ scaleMargins: { top: 0, bottom: 0 }, visible: false });
+    SR.flow.createPriceLine({ price: 0.33, color: 'rgba(232,193,90,0.55)', lineWidth: 1, lineStyle: 2, axisLabelVisible: false, title: '.33' });
+    var link = function (src, dst) { src.timeScale().subscribeVisibleLogicalRangeChange(function (r) { if (r) dst.timeScale().setVisibleLogicalRange(r); }); };
+    link(C1, C2);
+    C1.subscribeCrosshairMove(function (p) { if (p && p.time) C2.setCrosshairPosition(NaN, p.time, SR.flow); else C2.clearCrosshairPosition(); });
+    return true;
   }
-  box.addEventListener('wheel', function (e) { e.preventDefault(); var r = box.getBoundingClientRect(); zoomAt(e.deltaY > 0 ? 1.15 : 0.87, Math.min(1, (e.clientX - r.left) / (r.width - 64))); }, { passive: false });
-  var drag = null;
-  box.addEventListener('pointerdown', function (e) { if (!CH.data) return; drag = { x: e.clientX, end: view().end }; box.setPointerCapture(e.pointerId); });
-  box.addEventListener('pointermove', function (e) {
-    if (!drag) return; var v = view(), w = box.getBoundingClientRect().width - 64, per = w / v.count;
-    v.end = Math.max(v.count, Math.min(CH.data.bars.length + 10, Math.round(drag.end - (e.clientX - drag.x) / per))); draw();
-  });
-  box.addEventListener('pointerup', function () { drag = null; });
-  window.addEventListener('resize', function () { draw(); drawStatic(); drawHist(); });
-
+  function zoomAt(f) { if (!C1 || !CH.data) return; var r = C1.timeScale().getVisibleLogicalRange(); if (!r) return; var mid = r.to - (r.to - r.from) * 0.1, w = (r.to - r.from) * f; C1.timeScale().setVisibleLogicalRange({ from: mid - w * 0.9, to: mid + w * 0.1 }); }
+  $('zin').onclick = function () { zoomAt(0.75); }; $('zout').onclick = function () { zoomAt(1.33); }; $('zreset').onclick = function () { CH.fit = true; draw(); };
+  $('flowTog').addEventListener('click', function () { CH.flow = !CH.flow; save2(); loadFlow(); draw(); });
+  function save2() { try { var o = JSON.parse(localStorage.getItem('lap_chart') || '{}'); o.flow = CH.flow; localStorage.setItem('lap_chart', JSON.stringify(o)); } catch (e) {} }
+  function loadFlow() {
+    $('flowTog').setAttribute('aria-pressed', CH.flow);
+    if (!CH.flow) { CH.fd = null; return; }
+    if (CH.fdTk === CH.tk) return; CH.fdTk = CH.tk; CH.fd = null;
+    getJSON('/api/site/flow?ticker=' + encodeURIComponent(CH.tk)).then(function (j) { if (CH.fdTk !== CH.tk) return; CH.fd = j.success ? j : { err: j.error }; draw(); }).catch(function () { CH.fd = { err: 'flow data unavailable' }; draw(); });
+  }
+  function fmtLvl(n, c) { return n == null ? null : { price: n, color: c, lineWidth: 1, lineStyle: 2, axisLabelVisible: true }; }
   function draw() {
-    tfButtons();
-    var r = box.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
-    if (!r.width) return;
-    cv.width = r.width * dpr; cv.height = r.height * dpr; var g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, r.width, r.height);
+    tfButtons(); $('flowTog').setAttribute('aria-pressed', CH.flow);
+    if (!ensure()) { $('chartMsg').textContent = 'Chart library failed to load'; $('chartMsg').hidden = false; return; }
     var ro = [];
-    if (!CH.data) { $('readout').innerHTML = ''; return; }
-    var B = CH.data.bars, v = view(), s0 = Math.max(0, v.end - v.count), s1 = Math.min(B.length, v.end), V = B.slice(s0, s1);
-    var W = r.width - 64, H = r.height - 24, step = W / v.count;
-    var lo = Infinity, hi = -Infinity; V.forEach(function (b) { lo = Math.min(lo, b.l); hi = Math.max(hi, b.h); });
-    var extra = [];
-    if (CH.ov === 'thod' && CH.hl) [1, 2, 3].forEach(function (k) { extra.push(CH.hl.hod[k + 'std'], CH.hl.lod[k + 'std']); });
-    var QW = CH.qr && CH.qr.qr[CH.otf.qr];
-    if (CH.ov === 'qr' && QW) extra = extra.concat(QW.THOD, QW.TLOD);
-    var span0 = hi - lo; extra.forEach(function (x) { if (x > lo - span0 * 1.5 && x < hi + span0 * 1.5) { lo = Math.min(lo, x); hi = Math.max(hi, x); } });
-    var pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
-    var Y = function (p) { return 4 + (H - 8) * (hi - p) / (hi - lo); };
-    // grid + price axis
-    g.font = '11px Inter, sans-serif'; g.textBaseline = 'middle';
-    var stepP = Math.pow(10, Math.floor(Math.log10((hi - lo) / 5))); [1, 2, 5, 10].some(function (m) { if ((hi - lo) / (stepP * m) <= 7) { stepP *= m; return true; } });
-    for (var p = Math.ceil(lo / stepP) * stepP; p <= hi; p += stepP) { var y = Y(p); g.strokeStyle = 'rgba(201,162,39,0.07)'; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); g.fillStyle = '#9a9890'; g.fillText(p.toFixed(stepP < 1 ? 2 : 0), W + 8, y); }
-    // time axis
-    g.textBaseline = 'top'; var lastLab = -1e9;
-    V.forEach(function (b, i) {
-      var x = (i + (v.count - V.length)) * step; if (x - lastLab < 120) return;
-      var d = new Date(b.t * 1000 + new Date(b.t * 1000).getTimezoneOffset() * 60000);
-      var md = d.toLocaleDateString([], { month: 'short', day: 'numeric' }), hm = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
-      var lab = (CH.tf === 'D' || CH.tf === '4h') ? md : md + ' ' + hm;
-      g.fillStyle = '#9a9890'; g.fillText(lab, x, H + 6); lastLab = x;
-    });
-    // overlays under candles
-    var line = function (p, col, dash, lab) { if (p == null || p < lo || p > hi) return; var y = Y(p); g.setLineDash(dash || []); g.strokeStyle = col; g.lineWidth = 1; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); g.setLineDash([]); if (lab) { g.fillStyle = col; g.textBaseline = 'bottom'; g.fillText(lab, 8, y - 2); } };
+    plines.forEach(function (l) { try { SR.candle.removePriceLine(l); } catch (e) {} }); plines = [];
+    if (!CH.data) { SR.candle.setData([]); SR.vec.setData([]); $('readout').innerHTML = ''; fbox.hidden = true; return; }
+    var B = CH.data.bars, n = B.length;
+    SR.candle.setData(B.map(function (b) {
+      var up = b.c >= b.o, col = CH.byVec ? (b.r === 1 ? (up ? '#5b8def' : '#3a62b0') : b.r === -1 ? (up ? '#b24b63' : '#ef6f8a') : '#6b7280') : (up ? '#6fcf97' : '#eb5757');
+      return { time: b.t, open: b.o, high: b.h, low: b.l, close: b.c, color: col, borderColor: col, wickColor: col };
+    }));
+    if (CH.ov === 'vector') {
+      SR.vec.setData(B.map(function (b) { return b.v == null ? { time: b.t } : { time: b.t, value: b.v, color: b.r === 1 ? '#5b8def' : '#ef6f8a' }; }));
+      var L = B[n - 1]; ro.push(['Vector ' + CH.otf.vector, L.r === 1 ? 'bull' : L.r === -1 ? 'bear' : '–'], [L.r === 1 ? 'Stop' : 'Flips above', L.v == null ? '–' : L.v.toFixed(2)]);
+    } else SR.vec.setData([]);
+    var pl = function (p, col, lab, dash) { if (p == null) return; plines.push(SR.candle.createPriceLine({ price: p, color: col, lineWidth: 1, lineStyle: dash || 2, axisLabelVisible: true, title: lab })); };
     if (CH.ov === 'thod' && CH.hl) {
-      [1, 2, 3].forEach(function (k) { line(CH.hl.hod[k + 'std'], 'rgba(235,87,87,' + (1.1 - k * 0.25) + ')', [5, 4], 'THOD ' + k + 'σ ' + CH.hl.hod[k + 'std'].toFixed(2)); line(CH.hl.lod[k + 'std'], 'rgba(111,207,151,' + (1.1 - k * 0.25) + ')', [5, 4], 'TLOD ' + k + 'σ ' + CH.hl.lod[k + 'std'].toFixed(2)); });
+      [1, 2, 3].forEach(function (k) { var a = 1.1 - k * 0.25; pl(CH.hl.hod[k + 'std'], 'rgba(235,87,87,' + a + ')', 'THOD ' + k + 'σ'); pl(CH.hl.lod[k + 'std'], 'rgba(111,207,151,' + a + ')', 'TLOD ' + k + 'σ'); });
       ro.push(['THOD ' + CH.otf.thod, CH.hl.hod['1std'].toFixed(2) + ' / ' + CH.hl.hod['2std'].toFixed(2)], ['TLOD ' + CH.otf.thod, CH.hl.lod['1std'].toFixed(2) + ' / ' + CH.hl.lod['2std'].toFixed(2)]);
     }
+    var QW = CH.qr && CH.qr.qr[CH.otf.qr];
     if (CH.ov === 'qr' && QW) {
-      var band = function (a, b, col) { var y1 = Y(Math.max(a, b)), y2 = Y(Math.min(a, b)); g.fillStyle = col; g.fillRect(0, y1, W, y2 - y1); };
-      band(QW.THOD[0], QW.THOD[1], 'rgba(235,87,87,0.13)'); band(QW.TLOD[0], QW.TLOD[1], 'rgba(111,207,151,0.13)');
-      line(QW.THOD[2], 'rgba(235,87,87,0.8)', [3, 4], 'QR high q95 ' + QW.THOD[2].toFixed(2)); line(QW.TLOD[2], 'rgba(111,207,151,0.8)', [3, 4], 'QR low q95 ' + QW.TLOD[2].toFixed(2));
+      pl(QW.THOD[0], 'rgba(235,87,87,0.5)', 'QR hi lo', 3); pl(QW.THOD[1], 'rgba(235,87,87,0.5)', 'QR hi hi', 3); pl(QW.THOD[2], 'rgba(235,87,87,0.9)', 'QR high q95');
+      pl(QW.TLOD[0], 'rgba(111,207,151,0.5)', 'QR lo hi', 3); pl(QW.TLOD[1], 'rgba(111,207,151,0.5)', 'QR lo lo', 3); pl(QW.TLOD[2], 'rgba(111,207,151,0.9)', 'QR low q95');
       ro.push(['QR ' + CH.otf.qr + ' high', QW.THOD[0].toFixed(2) + ' – ' + QW.THOD[1].toFixed(2)], ['QR ' + CH.otf.qr + ' low', QW.TLOD[1].toFixed(2) + ' – ' + QW.TLOD[0].toFixed(2)]);
     }
-    // candles
-    var off = v.count - V.length, bw = Math.max(1, step * 0.64);
-    V.forEach(function (b, i) {
-      var x = (i + off) * step + step / 2, up = b.c >= b.o, col;
-      if (CH.byVec) col = b.r === 1 ? (up ? '#5b8def' : '#3a62b0') : b.r === -1 ? (up ? '#b24b63' : '#ef6f8a') : '#6b7280';
-      else col = up ? '#6fcf97' : '#eb5757';
-      g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 1;
-      g.beginPath(); g.moveTo(Math.round(x) + 0.5, Y(b.h)); g.lineTo(Math.round(x) + 0.5, Y(b.l)); g.stroke();
-      var y1 = Y(Math.max(b.o, b.c)), y2 = Y(Math.min(b.o, b.c)); g.fillRect(x - bw / 2, y1, bw, Math.max(1, y2 - y1));
-    });
-    // vector line
-    if (CH.ov === 'vector') {
-      g.lineWidth = 2;
-      V.forEach(function (b, i) { if (b.v == null || b.v < lo || b.v > hi) return; var x = (i + off) * step; g.strokeStyle = b.r === 1 ? '#5b8def' : '#ef6f8a'; g.beginPath(); g.moveTo(x, Y(b.v)); g.lineTo(x + step, Y(b.v)); g.stroke(); });
-      var L = B[B.length - 1]; ro.push(['Vector ' + CH.otf.vector, L.r === 1 ? 'bull' : L.r === -1 ? 'bear' : '–'], [L.r === 1 ? 'Stop' : 'Flips above', L.v == null ? '–' : L.v.toFixed(2)]);
-    }
-    // last price
-    var lp = B[B.length - 1].c; if (lp >= lo && lp <= hi) { g.fillStyle = '#c9a227'; g.fillRect(W + 2, Y(lp) - 9, 62, 18); g.fillStyle = '#0a0e1a'; g.textBaseline = 'middle'; g.fillText(lp.toFixed(2), W + 6, Y(lp)); }
-    ro.push(['Chart', CH.tf]);
-    if (CH.err) ro.push(['Note', CH.err]);
+    // neg-gamma flow strip (point-in-time: each bar sees the prior close's value)
+    var fd = CH.flow && CH.fd && CH.fd.rows ? CH.fd : null, mk = [];
+    fbox.hidden = !CH.flow; $('flowLab').innerHTML = '';
+    if (CH.flow && !fd) $('flowLab').innerHTML = '<b>Neg-gamma flow</b> ' + esc((CH.fd && CH.fd.err) || 'loading…');
+    if (fd) {
+      var R = fd.rows, k = 0, last = new Date(R[R.length - 1].d + 'T00:00:00Z').getTime(), gx = [], fl = [], gp = [], ar = [], cur = null;
+      for (var i = 0; i < n; i++) {
+        var dd = new Date(B[i].t * 1000).toISOString().slice(0, 10), bt = new Date(dd + 'T00:00:00Z').getTime();
+        while (k + 1 < R.length && R[k + 1].d < dd) k++;
+        var r = R[k], ok = r && r.d < dd && bt - last < 6 * 864e5 && bt > new Date(R[0].d + 'T00:00:00Z').getTime();
+        if (!ok) { gx.push({ time: B[i].t }); fl.push({ time: B[i].t }); gp.push({ time: B[i].t }); ar.push({ time: B[i].t }); continue; }
+        var armed = r.neg === 1 && r.flow != null && r.flow <= 0.33;
+        gx.push({ time: B[i].t, value: r.gex / 1e9, color: r.neg ? 'rgba(235,87,87,0.75)' : 'rgba(95,179,161,0.45)' });
+        fl.push(r.flow == null ? { time: B[i].t } : { time: B[i].t, value: r.flow }); gp.push(r.gp == null ? { time: B[i].t } : { time: B[i].t, value: r.gp });
+        ar.push({ time: B[i].t, value: armed ? 1 : 0, color: 'rgba(232,193,90,0.22)' }); cur = r;
+        if (i > 0 && B[i].r === 1 && B[i - 1].r !== 1) mk.push({ time: B[i].t, position: 'belowBar', shape: 'arrowUp', color: armed ? '#e8c15a' : '#8d96a8', text: armed ? 'flip·NEG+FLOW' : 'flip', size: armed ? 1.4 : 0.8 });
+      }
+      SR.gex.setData(gx); SR.flow.setData(fl); SR.gp.setData(gp); SR.arm.setData(ar); SR.candle.setMarkers(mk);
+      var lv = fd.levels || {}; if (CH.tf !== 'D' || true) { pl(lv.gamma_flip, '#e8c15a', 'γ flip', 1); pl(lv.call_wall, '#5fb3a1', 'call wall', 1); pl(lv.put_wall, '#ef6f8a', 'put wall', 1); }
+      var lr = R[R.length - 1], stale = (Date.now() - last) / 864e5 > 6;
+      $('flowLab').innerHTML = '<b>Neg-gamma flow</b> · GEX (bn, red = negative) · gold line FLOW rank (≤ .33 = flow) · grey GEX rank · gold shade = NEG &amp; FLOW · data to ' + esc(fd.last) + (stale ? ' <span class="off">(no newer options history — strip is blank after that)</span>' : '') +
+        (cur ? ' · now <span class="' + (cur.neg ? 'on' : 'off') + '">' + (cur.neg ? 'NEG' : 'pos') + '</span> <span class="' + (cur.flow != null && cur.flow <= 0.33 ? 'on' : 'off') + '">FLOW ' + (cur.flow == null ? '–' : cur.flow.toFixed(2)) + '</span>' + (cur.pcr != null ? ' · put/call vol ' + cur.pcr.toFixed(2) : '') + (cur.skew != null ? ' · skew ' + (cur.skew * 100).toFixed(1) : '') : '');
+      SR.flow.setData(fl);
+    } else { SR.candle.setMarkers([]); }
+    if (CH.fit) { CH.fit = false; syncing = true; C1.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - 120), to: n + 8 }); syncing = false; }
+    var cr = C1.timeScale().getVisibleLogicalRange(); if (cr) C2.timeScale().setVisibleLogicalRange(cr);
+    ro.push(['Chart', CH.tf]); if (CH.err) ro.push(['Note', CH.err]);
     $('readout').innerHTML = ro.map(function (x) { return '<span><b>' + esc(x[0]) + '</b>' + esc(x[1]) + '</span>'; }).join('');
   }
+  window.addEventListener('resize', function () { drawStatic(); drawHist(); });
 
   // ---------------------------------------------------------------- boot
   var t0 = 'analysis'; try { t0 = localStorage.getItem('lap_tab') || t0; } catch (e) {}

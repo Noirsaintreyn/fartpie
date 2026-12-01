@@ -254,6 +254,53 @@ def site_read():
         return jsonify({'success': False, 'error': 'The read is still building - refresh in a minute.'})
     return jsonify({'success': True, 'read': _read['data'], 'built': int(_read['t'])})
 
+# ---------------------------------------------------------------- neg-gamma FLOW indicator data (the inputs of the neg-gamma flip model)
+_FLOW = {}
+
+
+def _flow_frame(tk):
+    """per-day, point-in-time (every value is the PRIOR close's): net GEX + own rolling-252d percentile rank, NEG flag (net_gex<0),
+    FLOW score = mean own-252d percentile of customer-flow gamma / vanna / vega (<= .33 = FLOW), put/call volume, 25d skew.
+    Same definitions as xs/report_419 (NEG, rank) and xs/report_427 (FLOW)."""
+    if tk in _FLOW: return _FLOW[tk]
+    f = os.path.join(ROOT, 'xs', 'ext', 'gex', tk + '.csv')
+    if not os.path.exists(f):
+        _FLOW[tk] = None; return None
+    g = pd.read_csv(f, parse_dates=['date']).set_index('date').sort_index()
+    rk = lambda s: s.rolling(252, min_periods=126).apply(lambda w: (w[:-1] < w[-1]).mean(), raw=True)
+    o = pd.DataFrame({'gex': g.net_gex, 'gex_pct': rk(g.net_gex), 'pcr': g.put_vol / g.call_vol.replace(0, np.nan)})
+    try:
+        G = pd.read_parquet(os.path.join(ROOT, 'live_data', 'greeks_daily.parquet')); G = G[G.tk == tk].assign(d=lambda x: pd.to_datetime(x.d)).set_index('d').sort_index()
+        o['flow'] = pd.concat([rk(G.gamma_net), rk(G.vanna_net), rk(G.vega_net)], axis=1).mean(axis=1)
+        o['skew'] = G['skew']
+    except Exception:
+        o['flow'] = np.nan; o['skew'] = np.nan
+    o = o.shift(1)                                                           # known at the prior close
+    o['neg'] = (g.net_gex.shift(1) < 0).astype(float).where(g.net_gex.shift(1).notna())
+    _FLOW[tk] = o; return o
+
+
+@app.route('/api/site/flow')
+def site_flow():
+    e = _need_login()
+    if e: return e
+    tk = request.args.get('ticker', '').strip().upper()
+    o = _flow_frame(tk)
+    if o is None:
+        return jsonify({'success': False, 'error': f'no options-flow history for {tk} (27 names with Theta data)'}), 404
+    o = o.dropna(subset=['gex']).tail(1500)
+    nn = lambda v, k: None if v != v else round(float(v), k)
+    rows = [{'d': str(i.date()), 'gex': float(r['gex']), 'gp': nn(r['gex_pct'], 3), 'pcr': nn(r['pcr'], 3), 'flow': nn(r['flow'], 3), 'skew': nn(r['skew'], 4), 'neg': int(r['neg']) if r['neg'] == r['neg'] else 0}
+            for i, r in o.iterrows()]
+    lv = None
+    try:
+        snap = json.load(open(os.getenv('GREEKS_FILE', '/tmp/site_greeks.json')))['symbols'].get(tk)
+        if snap: lv = {k: snap.get(k) for k in ('gamma_flip', 'call_wall', 'put_wall', 'gex', 'skew', 'iv', 'spot')}
+    except Exception:
+        pass
+    return jsonify({'success': True, 'ticker': tk, 'rows': rows, 'last': rows[-1]['d'] if rows else None, 'levels': lv})
+
+
 
 @app.route('/api/site/greeks', methods=['GET', 'POST'])
 def site_greeks_push():
