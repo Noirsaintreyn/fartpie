@@ -35,48 +35,87 @@ def _rth(df):
     x = df.copy(); x['datetime'] = pd.to_datetime(x.datetime, utc=True).dt.tz_convert(DS.ET).dt.tz_localize(None); x = x.set_index('datetime')[['open', 'high', 'low', 'close', 'volume']]
     m = x.index.hour * 60 + x.index.minute; return x[(m >= 570) & (m < 960)]
 def _bars(x, rule):
-    r = x.resample(rule, origin='start_day', offset='9h30min', label='left', closed='left').agg(dict(open='first', high='max', low='min', close='last', volume='sum')).dropna(subset=['close'])
-    return r
+    return x.resample(rule, origin='start_day', offset='9h30min', label='left', closed='left').agg(dict(open='first', high='max', low='min', close='last', volume='sum')).dropna(subset=['close'])
+_Q = {}                                                                                           # (tk, tf) -> dict(q = completed + forming bar, reg, lev) for the chart cards
 def build_intraday(names, now=None):
-    """{tk: {'1h': lev, '4h': lev}} for names whose 1h / 4h vector is bear with its level above price and within NEAR. Completed bars only."""
-    now = now or DS.now_et(); B = WF.bars15(list(names), count=1200); out = {}
+    """-> (watch, flips). watch {tk: {tf: dict(lev, atr, t)}}: 1h / 4h vector bear with its level above the last COMPLETED bar close and within NEAR.
+    flips {tk: {tf: dict(t, lev, prev, close)}}: the last completed bar CLOSED the vector bull (flip confirmed on the bar close)."""
+    now = now or DS.now_et(); B = WF.bars15(list(names), count=1200); W, Fp = {}, {}
     for tk, df in B.items():
         try:
             x = _rth(df)
             if len(x) < 200: continue
             for tf, rule, hrs in (('1h', '1h', 1), ('4h', '4h', 4)):
-                q = _bars(x, rule); q = q[q.index + pd.Timedelta(hours=hrs) <= now]                         # completed bars only
+                qa = _bars(x, rule); q = qa[qa.index + pd.Timedelta(hours=hrs) <= now]                    # completed bars only
                 if len(q) < 60: continue
-                reg, lev, atr, _ = DS.run_state_machine(q.assign(datetime=q.index)); i = len(q) - 1; c = float(q.close.iat[-1])
+                reg, lev, atr, _ = DS.run_state_machine(q.assign(datetime=q.index)); i = len(q) - 1; c = float(q.close.iat[-1]); _Q[(tk, tf)] = dict(q=qa, reg=np.asarray(reg), lev=np.asarray(lev), nc=len(q))
+                if reg[i] == 1 and reg[i - 1] != 1: Fp.setdefault(tk, {})[tf] = dict(t=str(q.index[-1]), lev=float(lev[i]), prev=float(lev[i - 1]) if lev[i - 1] == lev[i - 1] else float('nan'), close=c)
                 if reg[i] == 1 or lev[i] != lev[i] or lev[i] <= c or lev[i] / c - 1 > NEAR: continue
-                out.setdefault(tk, {})[tf] = float(lev[i])
+                W.setdefault(tk, {})[tf] = dict(lev=float(lev[i]), atr=float(atr[i]), t=str(q.index[-1]))
         except Exception as e: log('intraday skip', tk, str(e)[:60])
-    return out
-def alert_tf(tk, tf, p, lev, L):
-    return (f"\u26a1 {tf.upper()} CROSS {tk} {p:.2f} \u2014 through its {tf} vector level {lev:.2f} ({p / lev - 1:+.1%}) at {DS.now_et():%H:%M} ET.\n"
-            f"{tf} flips are confirmed on the {tf} bar close and this cross can fail before it. Not backtested as an alert (earlier = noisier). "
-            f"ATRP {L['atrp']:.1%} \u00b7 20d median volume ${L['dv'] / 1e6:.1f}M \u00b7 daily close {L['px']:.2f}. Thin book: use a limit.")
+    return W, Fp
+def _tags(tk, tf, upto):
+    """price-grade tags on the signal bar (qa up to and including it), cuts from the daily 2019-21 flips"""
+    import flip_card as FC
+    k = _Q[(tk, tf)]; q = k['q'].iloc[:upto]; a = DS.run_state_machine(q.assign(datetime=q.index))[2]; t, F, cuts = FC.tags(q, a[-1]); return q, t, F, cuts
+def _daily_ctx(tk, L):
+    if tk in L: return f"daily vector still BEAR, level {L[tk]['lev']:.2f} ({L[tk]['lev'] / L[tk]['px'] - 1:+.0%} from the last close {L[tk]['px']:.2f}): this is an {'intraday' } move inside a daily downtrend"
+    return 'daily vector is not on the bear watch list (already bull, or level more than 25% away)'
+def alert_tf(tk, tf, p, info, L, G):
+    import intraday_card as IC
+    k = _Q[(tk, tf)]; q, t, F, cuts = _tags(tk, tf, k['nc'] + 1 if len(k['q']) > k['nc'] else k['nc'])                  # include the forming bar if there is one
+    pts = sum(t.values()); gr = 'ABCD'[3 - pts]; lev = info['lev']; rtxt, _ = IC.ribbon_state(q.assign(close=np.r_[q.close.values[:-1], p]))
+    png = IC.card(tk, tf, 'CROSS', q, k['reg'], k['lev'], t, F, cuts, lev, live=p, daily=_daily_ctx(tk, L))
+    tag = lambda ok, s: ('● ' if ok else '○ ') + s
+    txt = (f"⚡ {tk} · {tf.upper()} CROSS · provisional grade {gr} ({pts}/3)\n"
+           f"Trading {p:.4g}, {p / lev - 1:+.1%} through the {tf} vector level {lev:.4g} at {DS.now_et():%H:%M} ET. The {tf} bar is still open: this becomes a signal only if it CLOSES above the level, and a confirmation post follows. It can fail before then.\n"
+           f"Tags: {tag(t['HA'], f'ATR {F['ATRP']:.1%}')} · {tag(t['V'], f'volume {F['VOLR']:.1f}x (bar still building)')} · {tag(t['F'], f'body {F['BODY']:.2f} ATR')}. Cuts are daily-calibrated, so read the grade loosely on {tf}.\n"
+           f"Ribbon: {rtxt}.\n{_daily_ctx(tk, L)}.\nPlan: wait for the close; if it confirms, entry next bar open, exit when the {tf} vector flips back bear. Use a limit order, the book is thin. Not backtested as an alert.")
+    return txt, png
+def alert_close(tk, tf, fl, L, G):
+    import intraday_card as IC
+    k = _Q[(tk, tf)]; q, t, F, cuts = _tags(tk, tf, k['nc']); pts = sum(t.values()); gr = 'ABCD'[3 - pts]; c = fl['close']; rtxt, _ = IC.ribbon_state(q)
+    png = IC.card(tk, tf, 'CLOSE', q, k['reg'], k['lev'], t, F, cuts, fl['prev'] if fl['prev'] == fl['prev'] else fl['lev'], daily=_daily_ctx(tk, L))
+    tag = lambda ok, s: ('● ' if ok else '○ ') + s
+    txt = (f"✅ {tk} · {tf.upper()} FLIP CONFIRMED · grade {gr} ({pts}/3)\n"
+           f"The {tf} bar ending {pd.Timestamp(fl['t']) + pd.Timedelta(hours=1 if tf == '1h' else 4):%H:%M} ET closed {c:.4g}, above the old {tf} level {fl['prev']:.4g}; the vector is now bull with its level at {fl['lev']:.4g} ({fl['lev'] / c - 1:+.1%} from the close). That level is the exit: a {tf} bear flip ends the trade.\n"
+           f"Tags: {tag(t['HA'], f'ATR {F['ATRP']:.1%}')} · {tag(t['V'], f'volume {F['VOLR']:.1f}x')} · {tag(t['F'], f'body {F['BODY']:.2f} ATR')} (daily cuts: ATR>{cuts['ATRP']:.1%}, vol>{cuts['VOLR']:.1f}x, body>{cuts['BODY']:.2f}).\n"
+           f"Ribbon: {rtxt}.\n{_daily_ctx(tk, L)}.\nEntry next bar open (limit). Not backtested as an alert; 1h/4h flips grade on uncalibrated cuts.")
+    return txt, png
 def alert(tk, p, L):
     n = DS.now_et()
     return (f"⚡ CROSSING {tk} {p:.2f} — through its daily vector level {L['lev']:.2f} ({p / L['lev'] - 1:+.1%}) at {n:%H:%M} ET (prior close {L['px']:.2f}).\n"
             f"Early warning only: the daily flip is confirmed on the CLOSE and an intraday cross can fail by then; the after-close alert is the backtested signal. "
             f"ATRP {L['atr' if 'atr' in L else 'atrp']:.1%} · 20d median volume ${L['dv'] / 1e6:.1f}M. Late fills here are thin: use a limit.")
 def poll(lv, st, dry=False):
-    L = lv.get('levels', {}); G = lv.get('gate', {}); I = lv.get('intra', {})
-    todo = [(t, 'D', L[t]['lev']) for t in L if f"{t}|{lv['built']}" not in st['seen']]
+    L = lv.get('levels', {}); G = lv.get('gate', {}); I = lv.get('intra', {}); FL = lv.get('flips', {}); hit = []
+    def send(txt, png):
+        log(txt.split('\n')[0])
+        if not dry: DS.post(txt, path=png)
+    for tk, d in FL.items():                                                                          # CLOSE: the completed bar closed the vector bull
+        for tf, fl in d.items():
+            k = f"{tk}|{tf}|C|{fl['t']}"
+            if k in st['seen']: continue
+            st['seen'].append(k)
+            try: send(*alert_close(tk, tf, fl, L, G)); hit.append(f'{tk}:{tf}:close')
+            except Exception as e: log('close alert error', tk, tf, str(e)[:100])
+    todo = [(t, 'D', L[t]['lev'], None) for t in L if f"{t}|{lv['built']}" not in st['seen']]
     for t, d in I.items():
-        for tf, lev in d.items():
-            k = f"{t}|{tf}|{lv['built']}|{lev:.4f}"                                                  # re-arms when the tf level changes
-            if k not in st['seen']: todo.append((t, tf, lev))
-    if not todo: return []
-    P = WF.prices(sorted({t for t, _, _ in todo})); hit = []
-    for tk, tf, lev in todo:
+        for tf, info in d.items():
+            k = f"{t}|{tf}|X|{info['lev']:.4f}"                                                        # re-arms when the tf level changes
+            if k not in st['seen']: todo.append((t, tf, info['lev'], info))
+    if not todo: return hit
+    P = WF.prices(sorted({t for t, _, _, _ in todo}))
+    for tk, tf, lev, info in todo:
         p = P.get(tk)
-        if p is None or p != p or p <= lev: continue
-        if tf == 'D': st['seen'].append(f"{tk}|{lv['built']}"); t = alert(tk, p, L[tk])
-        else: st['seen'].append(f"{tk}|{tf}|{lv['built']}|{lev:.4f}"); t = alert_tf(tk, tf, p, lev, {**G.get(tk, dict(atrp=0, dv=0, px=0)), 'px': G.get(tk, {}).get('px', 0)})
-        log(t.split('\n')[0]); hit.append(f'{tk}:{tf}')
-        if not dry: DS.post(t)
+        if p is None or p != p or p <= lev + (0.1 * info['atr'] if info else 0): continue                  # a wick that barely tags the level is not a cross: >= 0.1 ATR through it
+        if tf == 'D': st['seen'].append(f"{tk}|{lv['built']}"); log(alert(tk, p, L[tk]).split('\n')[0]); hit.append(f'{tk}:D')
+        else:
+            st['seen'].append(f"{tk}|{tf}|X|{lev:.4f}")
+            try: send(*alert_tf(tk, tf, p, info, L, G)); hit.append(f'{tk}:{tf}')
+            except Exception as e: log('cross alert error', tk, tf, str(e)[:100])
+            continue
+        if not dry: DS.post(alert(tk, p, L[tk]))
     return hit
 def run_loop():
     if os.getenv('CROSSWATCH_OFF') == '1': return log('off (CROSSWATCH_OFF=1)')
@@ -88,8 +127,8 @@ def run_loop():
             if n.weekday() >= 5 or not (235 <= m < 1200): time.sleep(300); continue
             lv = _load(LV_F, {})
             if lv.get('built') != str(n.date()): lv = build_levels()
-            if lv.get('gate') and time.time() - lv.get('intra_t', 0) > 300 and 570 <= m < 965:
-                lv['intra'] = build_intraday(lv['gate'].keys()); lv['intra_t'] = time.time(); json.dump(lv, open(LV_F, 'w'))
+            if lv.get('gate') and time.time() - lv.get('intra_t', 0) > (45 if m % 30 < 4 else 300) and 570 <= m < 965:   # right after each :00/:30 bar close, refresh fast so the CLOSE confirmation is on time
+                lv['intra'], lv['flips'] = build_intraday(lv['gate'].keys()); lv['intra_t'] = time.time(); json.dump(lv, open(LV_F, 'w'))
                 log(f"intraday watch: {sum(len(v) for v in lv['intra'].values())} levels on {len(lv['intra'])} names")
             st = _load(ST_F, {'seen': []}); hit = poll(lv, st); st['seen'] = st['seen'][-800:]; json.dump(st, open(ST_F, 'w'))
             if not WF.enabled(): log('Webull feed went off (not subscribed?)'); time.sleep(900)
