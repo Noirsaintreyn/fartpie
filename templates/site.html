@@ -931,7 +931,7 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
     }
     g.font = '10px Inter, sans-serif'; g.textBaseline = 'bottom'; g.fillStyle = 'rgba(232,193,90,.9)'; g.textAlign = 'left';
     var LAB = { gamma: 'dealer gamma', vanna: 'dealer vanna', charm: 'dealer charm', vega: 'dealer vega', pcv: 'put/call volume (calls minus puts)' }, S_ = P.sum || {}, fm = function (v) { if (v == null) return '–'; var a = Math.abs(v), t = a >= 1e9 ? (a / 1e9).toFixed(1) + 'B' : a >= 1e6 ? (a / 1e6).toFixed(1) + 'M' : a >= 1e3 ? (a / 1e3).toFixed(0) + 'K' : a.toFixed(0); return (v < 0 ? '-' : '') + t; };
-    g.fillText('Options by strike · ' + (LAB[CH.zlay]) + ' · ' + (P.asof || '') + ' · red = negative / put-heavy, teal = positive / call-heavy', 8, 14);
+    g.fillText('Options by strike · ' + (LAB[CH.zlay]) + ' · ' + (P.asof || '') + (P.closed ? ' close' : '') + ' · red = negative / put-heavy, teal = positive / call-heavy', 8, 14);
     if (P.sum) { g.fillStyle = 'rgba(201,199,194,.85)'; g.fillText('chain now: GEX ' + fm(S_.gex) + ' · vanna ' + fm(S_.vanna) + ' · charm ' + fm(S_.charm) + ' · vega ' + fm(S_.vega) + ' · P/C vol ' + (S_.pcv == null ? '–' : S_.pcv.toFixed(2)) + ' · P/C OI ' + (S_.pcoi == null ? '–' : S_.pcoi.toFixed(2)) + ' · skew ' + (S_.skew == null ? '–' : (S_.skew * 100).toFixed(1)) + ' · IV ' + (S_.iv == null ? '–' : (S_.iv * 100).toFixed(0) + '%'), 8, 28); }
   }
   (function zloop() { try { zoneDraw(false); } catch (e) {} requestAnimationFrame(zloop); })();

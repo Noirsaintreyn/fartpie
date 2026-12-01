@@ -330,10 +330,12 @@ def site_gexprofile():
     except Exception:
         d = {}
     p = d.get(tk)
-    fresh = p and (time.time() - p.get('_t', 0)) < 900
+    fresh = p and (time.time() - p.get('_t', 0)) < (900 if _mkt_open() else 6 * 3600)   # nights/weekends: the last close is the latest there is
     if not fresh and _live_ok():                                             # pull the chain from Webull right here (read-only), in the background
         _live_start(tk, f)
-        if not p: return jsonify({'success': False, 'loading': True, 'error': 'loading the Webull options chain…'}), 202
+        if not p:
+            if _LIVE_ERR.get(tk) and time.time() - _LIVE_ERR[tk][0] < 300: return jsonify({'success': False, 'error': _LIVE_ERR[tk][1]}), 404
+            return jsonify({'success': False, 'loading': True, 'error': 'loading the Webull options chain…'}), 202
     if not p:
         return jsonify({'success': False, 'error': f'no options profile for {tk} (Webull keys not set on this service)'}), 404
     return jsonify({'success': True, 'ticker': tk, **p})
@@ -342,6 +344,12 @@ def site_gexprofile():
 # live Webull chain -> profile (same chain + math as the Discord heatmap), cached 15 min per name; read-only market data
 _LIVE = {}
 _LIVE_LOCK = threading.Lock()
+_LIVE_ERR = {}
+
+
+def _mkt_open():
+    n = pd.Timestamp.now(tz='America/New_York'); m = n.hour * 60 + n.minute
+    return n.weekday() < 5 and 570 <= m < 960
 
 
 def _live_ok():
@@ -365,9 +373,12 @@ def _live_run(tk, f):
         for s in ss:
             c = by.get(WL.osym(s), {})
             flat.append({'asof': str(now), 'underlying': tk, 'spot': last, **{'c_' + k: v for k, v in c.items() if not isinstance(v, (dict, list))}, **{k: v for k, v in s.items() if not isinstance(v, (dict, list))}})
+        if not flat: raise RuntimeError(f'Webull returned no option snapshots for {tk}')
         p = PG.pack(tk, pd.DataFrame(flat), now); p['_t'] = time.time()
+        if not p.get('strikes'): raise RuntimeError(f'no usable strikes for {tk}')
+        p['closed'] = not _mkt_open()                                        # after hours: the last close's chain as Webull holds it
         try: old = json.load(open(f))['symbols']
         except Exception: old = {}
         old[tk] = p; json.dump({'symbols': old}, open(f, 'w'))
     except BaseException as ex:
-        print('live chain failed', tk, repr(ex)[:200], flush=True)
+        _LIVE_ERR[tk] = (time.time(), 'Webull chain unavailable for ' + tk + ': ' + repr(ex)[:90]); print('live chain failed', tk, repr(ex)[:200], flush=True)
