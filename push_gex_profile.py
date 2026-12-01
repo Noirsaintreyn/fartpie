@@ -1,21 +1,29 @@
-"""Push the GEX-by-strike profile (same numbers as the Discord heatmap, discord_bot/gexchart.profile) to the site chart. Read-only; no orders.
-Run on the Mac where Theta data lives (after gexchart.refresh), e.g. 16:20 ET:   python3 push_gex_profile.py QQQ SPY TSLA AAPL
-Needs BACKEND_URL and SITE_TOKEN in .env.  The chart draws it as zone bands + a volume-profile-style bar column (red = dealer short gamma at that strike)."""
-import os, sys, json, requests, numpy as np
+"""Push the GEX-by-strike profile (the SAME Webull option chain + math as the Discord heatmap, gex_heatmap.py / webull_greeks.py) to the site chart.
+Read-only; no orders. gex_heatmap.py calls push_df() after every heatmap, so the site updates whenever the Discord heatmap does. Standalone:
+  python3 push_gex_profile.py QQQ SPY TSLA        (needs the chain files from webull_options_log.py; BACKEND_URL and SITE_TOKEN in the environment)
+Chart draws it as zone bands + a volume-profile-style bar column (red = dealers short gamma at that strike)."""
+import os, sys, requests, numpy as np, pandas as pd
 try:
-    from dotenv import load_dotenv; load_dotenv()
+    from dotenv import load_dotenv; load_dotenv('.env'); load_dotenv('discord_bot/.env')
 except Exception: pass
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'discord_bot'))
-import gexchart as GX
-def pack(tk):
-    P = GX.profile(tk); G = P['G']; spot = P['spot']; G = G[(G.index > spot * .8) & (G.index < spot * 1.2)]
-    f = lambda v: None if v != v else round(float(v), 2)
-    return dict(asof=str(P['asof'].date()), spot=f(spot), zero_gamma=f(P['zero_gamma']), call_wall=f(P['call_wall']), put_wall=f(P['put_wall']),
-                strikes=[round(float(k), 2) for k in G.index], net=[round(float(v), 0) for v in G.net], call=[round(float(v), 0) for v in G.call], put=[round(float(v), 0) for v in G.put])
+import webull_greeks as WG
+def pack(sym, df, now):
+    d = WG.chain(df); S = float(df['spot'].iloc[0]); g = WG.greeks(d, S, now); g['gex'] = g.sgn * g.gamma * g.oi * 100 * S * S * 0.01
+    g = g[g.exp.dt.normalize() >= now.normalize()]; g = g[(g.K > S * .85) & (g.K < S * 1.15)]
+    net = g.groupby('K').gex.sum(); call = g[g.call].groupby('K').gex.sum().reindex(net.index).fillna(0.0); put = g[~g.call].groupby('K').gex.sum().reindex(net.index).fillna(0.0)
+    sm = WG.summarize(sym, df, now); f = lambda v: None if v is None or v != v else round(float(v), 2)
+    return dict(asof=str(now.date()), spot=f(S), zero_gamma=f(sm.get('gamma_flip')), call_wall=f(sm.get('call_wall')), put_wall=f(sm.get('put_wall')),
+                strikes=[round(float(k), 2) for k in net.index], net=[round(float(v), 0) for v in net], call=[round(float(v), 0) for v in call], put=[round(float(v), 0) for v in put])
+def send(symbols):
+    url, tok = os.environ.get('BACKEND_URL', '').rstrip('/'), os.environ.get('SITE_TOKEN', '')
+    if not url or not tok: print('gex profile push off (BACKEND_URL / SITE_TOKEN not set)'); return
+    r = requests.post(url + '/api/site/gexprofile', json={'symbols': symbols}, headers={'X-Site-Token': tok}, timeout=30); print('gex profile push', r.status_code, r.text[:100])
+def push_df(sym, df, now):
+    try: send({sym.upper(): pack(sym, df, now)})
+    except Exception as e: print('gex profile push failed', sym, repr(e)[:120])
 if __name__ == '__main__':
-    out = {}
-    for tk in (sys.argv[1:] or ['QQQ', 'SPY']):
-        try: out[tk.upper()] = pack(tk)
-        except Exception as e: print('skip', tk, str(e)[:100])
-    r = requests.post(os.environ['BACKEND_URL'].rstrip('/') + '/api/site/gexprofile', json={'symbols': out}, headers={'X-Site-Token': os.environ['SITE_TOKEN']}, timeout=30)
-    print(r.status_code, r.text[:200])
+    now = pd.Timestamp.now(tz='America/New_York').tz_localize(None); out = {}
+    for sym in (sys.argv[1:] or ['QQQ', 'SPY']):
+        try: df, f = WG.load(sym.upper()); out[sym.upper()] = pack(sym.upper(), df, now)
+        except BaseException as e: print('skip', sym, str(e)[:100])
+    if out: send(out)

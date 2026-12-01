@@ -126,11 +126,46 @@ def _sym(tk):
     return tk + '=F' if tk in FUT else tk
 
 
+def _webull_bars(tk, tf):
+    """15m / 1h / 4h bars from the Webull market-data API (same read-only feed the screener uses; WEBULL_APP_KEY / WEBULL_APP_SECRET in this service's env).
+    1h and 4h are built from the 15m bars. None = not available here -> the caller falls back to Yahoo."""
+    if tf not in ('15m', '1h', '4h') or tk in FUT or os.getenv('SITE_WEBULL', '1') == '0':
+        return None
+    try:
+        import webull_feed as WF
+        if not WF.enabled(): return None
+        d = WF.bars15([_sym(tk)], count=int(os.getenv('SITE_WEBULL_BARS', '1000'))).get(_sym(tk))
+        if d is None or not len(d): return None
+        return _wb_frame(d, tf)
+    except Exception as ex:
+        print('webull chart bars failed:', str(ex)[:120]); return None
+
+
+def _wb_frame(d, tf):
+    t = pd.to_datetime(d['datetime'])
+    t = t.dt.tz_convert('America/New_York').dt.tz_localize(None) if getattr(t.dt, 'tz', None) is not None else t
+    df = pd.DataFrame({'dt': t.values, 'open': d['open'].values, 'high': d['high'].values, 'low': d['low'].values, 'close': d['close'].values}).dropna().sort_values('dt').drop_duplicates('dt')
+    mm = df.dt.dt.hour * 60 + df.dt.dt.minute; df = df[(mm >= 240) & (mm < 960) & (df.dt.dt.dayofweek < 5)]            # premarket + RTH, like the bot
+    if tf == '15m' or not len(df): return df.reset_index(drop=True)
+    if tf == '1h':                                                                       # premarket on the hour, RTH from 09:30 (like Yahoo's 1h bars)
+        m = df.dt.dt.hour * 60 + df.dt.dt.minute; k = np.where(m < 570, (m // 60) * 60, 570 + ((m - 570) // 60) * 60)
+        df = df.assign(dt=df.dt.dt.normalize() + pd.to_timedelta(k, unit='m'))
+        r = df.groupby('dt').agg(open=('open', 'first'), high=('high', 'max'), low=('low', 'min'), close=('close', 'last')).dropna()
+        return r.reset_index().sort_values('dt').reset_index(drop=True)
+    x = df.set_index('dt')
+    g = x.groupby([x.index.normalize(), pd.Grouper(freq='240min', origin='start_day', offset='9h30min')])
+    r = g.agg(open=('open', 'first'), high=('high', 'max'), low=('low', 'min'), close=('close', 'last')).dropna()
+    r.index = r.index.get_level_values(1); return r.reset_index().rename(columns={'dt': 'dt', r.index.name or 'index': 'dt'}).sort_values('dt').drop_duplicates('dt').reset_index(drop=True)
+
+
 def _bars(tk, tf):
     key = (tk, tf)
     hit = _bar_cache.get(key)
     if hit and time.time() - hit[0] < 120:
         return hit[1]
+    wb = _webull_bars(tk, tf)
+    if wb is not None:
+        _bar_cache[key] = (time.time(), wb); return wb
     import yfinance as yf
     interval, period, resample, _ = TF[tf]
     intraday = interval != '1d'
