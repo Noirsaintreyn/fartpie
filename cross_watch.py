@@ -100,10 +100,7 @@ def poll(lv, st, dry=False):
             try: send(*alert_close(tk, tf, fl, L, G)); hit.append(f'{tk}:{tf}:close')
             except Exception as e: log('close alert error', tk, tf, str(e)[:100])
     todo = [(t, 'D', L[t]['lev'], None) for t in L if f"{t}|{lv['built']}" not in st['seen']]
-    for t, d in I.items():
-        for tf, info in d.items():
-            k = f"{t}|{tf}|X|{info['lev']:.4f}"                                                        # re-arms when the tf level changes
-            if k not in st['seen']: todo.append((t, tf, info['lev'], info))
+    # 1h/4h: CLOSE confirmations only (Rey, Dec 1: 'I don't need crosses, just closed above'); alert_tf (the intrabar cross post) is kept but not sent
     if not todo: return hit
     P = WF.prices(sorted({t for t, _, _, _ in todo}))
     for tk, tf, lev, info in todo:
