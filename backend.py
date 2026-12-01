@@ -8882,6 +8882,20 @@ def get_level_constrained_hod_lod():
             print(f"⚠ Invalid sigma_price: {sigma_price}, recalculating")
             sigma_price = (session_vol_pct / 100) * current_price
         
+        if request.args.get('lean') == '1':
+            # lean THOD/TLOD for the new site: the sigma bands only (same numbers, Hurst adjustment included), no level clustering
+            try:
+                hd = calculate_hurst_exponent(closes)
+                if hd and 'hurst' in hd:
+                    h2 = current_price + 2.0 * sigma_price; l2 = current_price - 2.0 * sigma_price
+                    a2, b2 = fractional_brownian_adjustment(h2, l2, hd['hurst'], sigma_price)
+                    if abs(a2 - h2) > sigma_price * 0.1: sigma_price = (a2 - b2) / 4.0
+            except Exception as e:
+                print(f"lean THOD: Hurst adjustment skipped: {e}")
+            return jsonify({'success': True, 'ticker': ticker, 'timeframe': timeframe, 'currentPrice': float(current_price), 'stdDev': float(session_vol_pct / 100.0), 'method': method,
+                            'hod': {'1std': float(current_price + sigma_price), '2std': float(current_price + 2 * sigma_price), '3std': float(current_price + 3 * sigma_price)},
+                            'lod': {'1std': float(current_price - sigma_price), '2std': float(current_price - 2 * sigma_price), '3std': float(current_price - 3 * sigma_price)}})
+
         # 2. Get microstructure state (affects how we weight levels)
         returns = np.log(closes[1:] / closes[:-1]) * 100
         microstructure_state = detect_market_microstructure_state(closes, volumes, returns, highs, lows)

@@ -804,7 +804,7 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
     CH.hl = null; CH.qr = null; CH.err = '';
     if (CH.ov === 'thod') {
       var tf = CH.otf.thod === 'D' ? '1d' : CH.otf.thod;
-      getJSON('/api/level-constrained-hod-lod?ticker=' + encodeURIComponent(/^(NQ|ES|YM|RTY|GC|SI|CL|NG|ZB|ZN)$/.test(CH.tk) ? CH.tk + '=F' : CH.tk) + '&timeframe=' + tf).then(function (j) { if (j.success) CH.hl = j; else CH.err = j.error || 'THOD/TLOD unavailable'; draw(); }).catch(function () { CH.err = 'THOD/TLOD unavailable'; draw(); });
+      getJSON('/api/level-constrained-hod-lod?ticker=' + encodeURIComponent(/^(NQ|ES|YM|RTY|GC|SI|CL|NG|ZB|ZN)$/.test(CH.tk) ? CH.tk + '=F' : CH.tk) + '&timeframe=' + tf + '&lean=1').then(function (j) { if (j.success) CH.hl = j; else CH.err = j.error || 'THOD/TLOD unavailable'; draw(); }).catch(function () { CH.err = 'THOD/TLOD unavailable'; draw(); });
     } else if (CH.ov === 'qr') {
       getJSON('/api/site/qr?ticker=' + encodeURIComponent(CH.tk)).then(function (j) { if (j.success) CH.qr = j; else CH.err = j.error || 'QR unavailable'; draw(); }).catch(function () { CH.err = 'QR unavailable'; draw(); });
     }
