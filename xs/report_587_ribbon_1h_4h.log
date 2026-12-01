@@ -1,0 +1,48 @@
+
+=== 1h V1 ===
+  2023  n    0 (too few)
+  2024  n  919 win  33%  mean  +1.0%  med  -0.8%  avgW   +8% avgL   -3%  PF 1.57  held med   7 bars
+  2025  n 1282 win  31%  mean  +0.5%  med  -0.9%  avgW   +7% avgL   -3%  PF 1.31  held med   6 bars
+  2026  n  950 win  31%  mean  -0.2%  med  -0.8%  avgW   +5% avgL   -3%  PF 0.91  held med   6 bars
+  ALL  n 3151 win  32%  mean  +0.5%  med  -0.8%  avgW   +7% avgL   -3%  PF 1.27  held med   6 bars
+  mean CI [+0.1%, +0.9%]
+
+=== 1h V2 ===
+  2023  n    0 (too few)
+  2024  n 2326 win  33%  mean  +0.8%  med  -0.8%  avgW   +7% avgL   -2%  PF 1.52  held med   8 bars
+  2025  n 2905 win  32%  mean  +0.6%  med  -0.9%  avgW   +7% avgL   -2%  PF 1.36  held med   7 bars
+  2026  n 2450 win  31%  mean  +0.2%  med  -0.9%  avgW   +6% avgL   -3%  PF 1.11  held med   7 bars
+  ALL  n 7681 win  32%  mean  +0.5%  med  -0.9%  avgW   +7% avgL   -2%  PF 1.32  held med   7 bars
+  mean CI [+0.2%, +0.8%]
+
+=== 1h V3 ===
+  2023  n    0 (too few)
+  2024  n 1953 win  33%  mean  +0.9%  med  -1.0%  avgW   +8% avgL   -3%  PF 1.51  held med  10 bars
+  2025  n 2477 win  33%  mean  +0.7%  med  -0.9%  avgW   +8% avgL   -3%  PF 1.41  held med   9 bars
+  2026  n 2045 win  32%  mean  +0.2%  med  -1.1%  avgW   +7% avgL   -3%  PF 1.10  held med   9 bars
+  ALL  n 6475 win  32%  mean  +0.6%  med  -1.0%  avgW   +8% avgL   -3%  PF 1.33  held med   9 bars
+  mean CI [+0.2%, +1.0%]
+
+=== 4h V1 ===
+  2023  n    0 (too few)
+  2024  n  183 win  32%  mean  +1.6%  med  -1.7%  avgW  +16% avgL   -5%  PF 1.44  held med   7 bars
+  2025  n  340 win  38%  mean  +2.3%  med  -1.3%  avgW  +13% avgL   -4%  PF 1.81  held med   7 bars
+  2026  n  198 win  27%  mean  -1.6%  med  -2.9%  avgW   +9% avgL   -5%  PF 0.60  held med   5 bars
+  ALL  n  721 win  33%  mean  +1.0%  med  -1.8%  avgW  +13% avgL   -5%  PF 1.32  held med   6 bars
+  mean CI [-0.5%, +2.5%]
+
+=== 4h V2 ===
+  2023  n    0 (too few)
+  2024  n  509 win  31%  mean  +4.2%  med  -2.0%  avgW  +25% avgL   -5%  PF 2.28  held med   7 bars
+  2025  n  875 win  33%  mean  +0.9%  med  -1.6%  avgW  +11% avgL   -4%  PF 1.30  held med   7 bars
+  2026  n  674 win  28%  mean  -0.7%  med  -2.1%  avgW  +10% avgL   -5%  PF 0.80  held med   7 bars
+  ALL  n 2058 win  31%  mean  +1.2%  med  -1.8%  avgW  +14% avgL   -5%  PF 1.38  held med   7 bars
+  mean CI [-0.2%, +2.8%]
+
+=== 4h V3 ===
+  2023  n    0 (too few)
+  2024  n  404 win  32%  mean  +5.5%  med  -1.9%  avgW  +29% avgL   -5%  PF 2.52  held med   9 bars
+  2025  n  715 win  36%  mean  +1.3%  med  -1.6%  avgW  +12% avgL   -5%  PF 1.43  held med   9 bars
+  2026  n  548 win  26%  mean  -0.8%  med  -2.8%  avgW  +12% avgL   -5%  PF 0.78  held med   8 bars
+  ALL  n 1667 win  32%  mean  +1.6%  med  -2.1%  avgW  +16% avgL   -5%  PF 1.47  held med   9 bars
+  mean CI [+0.1%, +3.5%]

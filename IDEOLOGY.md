@@ -1632,3 +1632,6 @@ Sub-$5 daily flips, test 2022+ (n 1,076; 2018 absent). SPY>21EMA and IWM>21EMA: 
 
 ## 585 (Dec 1 2026) floor after a drop (overreaction)
 Events: sub-$5, DD60<=-50%, close >=3 ATR below EMA20, $vol>=1M (678; test 2018+2022+ n475). Result: NO reliable floor. From the event close the median further drop to the low (before vector turns bull) is -22% (worst quarter -39%+), stable by era. Climax-day low (volume>=3x) is undercut 85%; -1 ATR 72%; -2 ATR 48%; -3 ATR 33% (never <26% in any bucket). Bigger extension (E 6+) looks safer but n=11. The collapse stays an open knife until the vector flips; extension/volume climax do not mark the bottom. xs/report_585_floor_after_drop.py
+
+## 586/587 (Dec 1 2026) EMA ribbon alignment (SMA 20/50/100/200), daily / 1h / 4h
+Entry next open after alignment first forms (V1 full stack, V2 close>20>50, V3 = V2 + vector bull), exit next open when alignment breaks, sub-$5. Daily test (2018+2022+): V1 mean -0.2% (CI -1.7/+1.3), V2 +1.3% (CI -0.1/+3.0), 2026 negative (PF 0.4-0.7). 1h (3y, 317 names): mean +0.5-0.6%/trade, win ~32%, PF 1.3, fading by year (2024 +1.0 -> 2026 +0.2). 4h: +1.0-1.6% (V3 CI +0.1/+3.5), 2024 +5.5 -> 2026 -0.8. Real but thin and decaying; below sub-$5 costs on 1h. No train split on 1h/4h (3y only). xs/report_586*, 587*
