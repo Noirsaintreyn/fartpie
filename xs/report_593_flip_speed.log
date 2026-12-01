@@ -1,0 +1,15 @@
+train 428 test 1076  FLAT 1.2584
+  VOLR   1.2542 (-0.33%)
+  BODY   1.2519 (-0.52%)
+  SPD1   1.2504 (-0.63%)
+  SPD3   1.2758 (+1.39%)
+  SPD5   1.2607 (+0.18%)
+  ACC    1.2549 (-0.28%)
+  LEG    1.2584 (+0.00%)
+  VB     1.2666 (+0.66%)
+  VS     1.2812 (+1.82%)
+ SPD1  P(>=3ATR) train|test low/mid/high:  42| 37   46| 42   56| 50    P(>=8ATR):  26| 20   25| 23   31| 28
+ SPD3  P(>=3ATR) train|test low/mid/high:  54| 40   40| 41   50| 49    P(>=8ATR):  32| 20   22| 24   28| 26
+ SPD5  P(>=3ATR) train|test low/mid/high:  50| 38   45| 44   48| 48    P(>=8ATR):  27| 22   26| 23   29| 26
+ ACC  P(>=3ATR) train|test low/mid/high:  42| 39   49| 44   52| 47    P(>=8ATR):  24| 20   30| 24   28| 28
+ LEG  P(>=3ATR) train|test low/mid/high:  48| 43  nan|nan  nan|nan    P(>=8ATR):  27| 24  nan|nan  nan|nan
