@@ -1,0 +1,62 @@
+Crumb fetch rate-limited (HTTP 429), continuing without crumb
+flips 1504 (test pool 2022+ 1076) | rel-strength cuts (train) lo +0.01 hi +0.12 | DD60 deep cut -0.21
+
+H1 SPY above 21 EMA
+   2019-21 train  yes n 361 reach20  44%  reach50  27%  exit med   -5%  giveback med  24%
+                  no  n  67 reach20  37%  reach50  19%  exit med   -6%  giveback med  18%
+   2022           yes n  92 reach20  37%  reach50  20%  exit med   -6%  giveback med  22%
+                  no  n  76 reach20  41%  reach50  20%  exit med   -6%  giveback med  22%
+   2023-25        yes n 745 reach20  37%  reach50  20%  exit med   -7%  giveback med  22%
+                  no  n 123 reach20  33%  reach50  21%  exit med   -8%  giveback med  24%
+   2026           yes n  28 reach20  43%  reach50  21%  exit med   -6%  giveback med  28%
+                  no  n  12 reach20  58%  reach50  33%  exit med   -9%  giveback med  37%
+   TEST 2022+ yes-minus-no: reach20 -0.2pts CI [-7.2,+7.1] | median exit +1.0pts CI [-1.1,+2.3]
+
+H2 IWM above 21 EMA
+   2019-21 train  yes n 352 reach20  45%  reach50  29%  exit med   -5%  giveback med  24%
+                  no  n  76 reach20  36%  reach50  12%  exit med   -6%  giveback med  17%
+   2022           yes n  99 reach20  38%  reach50  22%  exit med   -6%  giveback med  23%
+                  no  n  69 reach20  39%  reach50  16%  exit med   -8%  giveback med  20%
+   2023-25        yes n 663 reach20  37%  reach50  20%  exit med   -7%  giveback med  22%
+                  no  n 205 reach20  36%  reach50  21%  exit med   -8%  giveback med  23%
+   2026           yes n  32 reach20  50%  reach50  28%  exit med   -5%  giveback med  30%
+                  no  n   8 reach20  38%  reach50  12%  exit med  -10%  giveback med  33%
+   TEST 2022+ yes-minus-no: reach20 +1.0pts CI [-7.6,+9.3] | median exit +1.0pts CI [-1.2,+2.4]
+
+H3 stock outrunning IWM (top third 20d rel)
+   2019-21 train  yes n 143 reach20  56%  reach50  36%  exit med   -9%  giveback med  38%
+                  no  n 285 reach20  36%  reach50  21%  exit med   -4%  giveback med  17%
+   2022           yes n  66 reach20  44%  reach50  24%  exit med  -10%  giveback med  28%
+                  no  n 102 reach20  35%  reach50  17%  exit med   -6%  giveback med  18%
+   2023-25        yes n 345 reach20  43%  reach50  27%  exit med  -10%  giveback med  29%
+                  no  n 523 reach20  32%  reach50  16%  exit med   -6%  giveback med  18%
+   2026           yes n  14 reach20  57%  reach50  36%  exit med  -10%  giveback med  44%
+                  no  n  26 reach20  42%  reach50  19%  exit med   -6%  giveback med  22%
+   TEST 2022+ yes-minus-no: reach20 +10.3pts CI [+4.8,+15.9] | median exit -3.5pts CI [-4.5,-2.2]
+
+H3b stock lagging IWM (bottom third)
+   2019-21 train  yes n 143 reach20  38%  reach50  23%  exit med   -4%  giveback med  16%
+                  no  n 285 reach20  46%  reach50  27%  exit med   -6%  giveback med  25%
+   2022           yes n  42 reach20  33%  reach50  12%  exit med   -6%  giveback med  20%
+                  no  n 126 reach20  40%  reach50  22%  exit med   -7%  giveback med  22%
+   2023-25        yes n 241 reach20  30%  reach50  15%  exit med   -6%  giveback med  18%
+                  no  n 627 reach20  39%  reach50  22%  exit med   -8%  giveback med  24%
+   2026           yes n  15 reach20  40%  reach50   7%  exit med   -9%  giveback med  20%
+                  no  n  25 reach20  52%  reach50  36%  exit med   -5%  giveback med  32%
+   TEST 2022+ yes-minus-no: reach20 -8.4pts CI [-14.3,-2.2] | median exit +1.8pts CI [+0.7,+2.8]
+
+H4 deep drop (DD60 worst third)
+   2019-21 train  yes n 143 reach20  60%  reach50  43%  exit med   -3%  giveback med  40%
+                  no  n 285 reach20  34%  reach50  18%  exit med   -6%  giveback med  18%
+   2022           yes n  48 reach20  27%  reach50  10%  exit med  -10%  giveback med  18%
+                  no  n 120 reach20  43%  reach50  23%  exit med   -5%  giveback med  22%
+   2023-25        yes n 191 reach20  40%  reach50  27%  exit med   -9%  giveback med  27%
+                  no  n 677 reach20  36%  reach50  18%  exit med   -7%  giveback med  21%
+   2026           yes n7 (too few)
+                  no  n  33 reach20  48%  reach50  24%  exit med   -5%  giveback med  30%
+   TEST 2022+ yes-minus-no: reach20 +0.2pts CI [-7.2,+8.0] | median exit -3.0pts CI [-4.0,-1.7]
+
+Combined (test 2022+): SPY>EMA & IWM>EMA vs both below
+  both up   n 763 reach20  37%  reach50  20%  exit med   -7%  giveback med  22%
+  both down n 180 reach20  33%  reach50  17%  exit med   -8%  giveback med  22%
+  split     n 133 reach20  47%  reach50  29%  exit med   -5%  giveback med  26%
