@@ -1617,3 +1617,6 @@ Daily bars, point in time (session before the flip day): z vs anchored VWAP for 
 
 ## Report 580 (Nov 30 2026): news-driven vs unexplained falls into a flip - NULL, not the declared direction
 Rey's hypothesis: fall with no filing = technical, reverts; fall with news = real. Flips after a 60-session fall (large dd<=-10%: 5,678; small dd<=-20%: 323). NEWS_WORST (biggest down day has an 8-K that day/prior): large -0.02pp t-0.1 (test); small +9.7pp t+1.8 (opposite sign, median worse). NEWS_ANY (any 8-K in fall) is 88% of large falls (earnings always land in 60d), +0.36pp t+1.9 wrong sign. Not admitted. Caveat: 8-K only sees company filings, not downgrades, sector/macro or rumor drops; 'no 8-K' is not proof of 'no reason'.
+
+## Report 581 (Nov 30 2026): prop daily loss stop $400 (20 NQ pts) and funded day lock +$150 (7.5 pts) - NOT ADOPTED
+Net $/eval (2018-21 / 2022-25): baseline ($1,000 stop) 2,082 / 3,119; stop $400 2,375 / 2,405 (helps early, hurts late, paid-once 80/57 vs 78/61); lock +$150 only 751 / 1,928; stop $400 + lock 888 / 1,196; stop+lock+eval cap 1,080 / ?. Day lock cuts payout size (avg payout $677-745 vs $1,207) and payouts/eval; fails the both-eras rule. Reading of Rey's '>7.5' as the $150 qualifying day is an assumption.

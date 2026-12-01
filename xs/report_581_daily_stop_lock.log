@@ -1,0 +1,27 @@
+  NZ engine: 2956 trades; pts/day (1 contract) 2014-21 +2.12 | 2022-26 +5.02
+    long: 1464 trades, avg +4.24 pts | 2014-21 +2.39 | 2022-26 +7.93
+    short: 1492 trades, avg +2.27 pts | 2014-21 +2.12 | 2022-26 +2.53
+  S1 up-lever days (low vanna or room>0.5ATR) in regime-ON trades: 61 of 193 | IFVG near-wall trades: 248 of 656
+  S1 regime-ON trades: below/at ON VWAP 48 above 145 no data 0
+  V15a LVR train 2/3 cut 0.254 high-LVR trades 343 of 1058
+  ACCD cut 0.38 IFVG high-acceptance trades 186 of 656 | LON_R cut 0.362 S1 regime-ON high-London trades 61 of 193
+  tp168 rows 656 IFVG rows 656 date match True R2 vs pts max diff 0.0
+  corrected FIG-V trades 635 original 656
+  V15a stop (0.15 ADR) median 21.3 pts; contracts at $100: (array([ 1.,  2.,  3.,  4.,  5.,  6.,  7.,  8.,  9., 10., 11., 12., 13.]), array([474, 102,  78,  58,  82,  55,  94,  32,  23,  25,  16,  14,   5]))
+
+=== report 581: daily loss stop $400 / day lock +$150 (Rey Nov 30: 400 or 20 points loss, target >7.5 points; read as $400 = 20 NQ pts, +7.5 pts = $150 = the funded qualifying day) ===
+  BASELINE (daily loss stop $1,000, no lock)
+    2018-21 starts: pass 94% | paid once 78% | payouts/eval 1.80 (0.56 evals per payout) | avg payout $1,207 | net $2,082/eval | days: start->pass 58, funded->1st payout 14, start->1st payout 85, between 17
+    2022-25 starts: pass 82% | paid once 61% | payouts/eval 2.06 (0.48 evals per payout) | avg payout $1,553 | net $3,119/eval | days: start->pass 27, funded->1st payout 12, start->1st payout 41, between 13
+  daily loss stop $400 (=20 NQ pts)
+    2018-21 starts: pass 94% | paid once 80% | payouts/eval 1.99 (0.50 evals per payout) | avg payout $1,241 | net $2,375/eval | days: start->pass 57, funded->1st payout 15, start->1st payout 84, between 16
+    2022-25 starts: pass 84% | paid once 57% | payouts/eval 1.67 (0.60 evals per payout) | avg payout $1,490 | net $2,405/eval | days: start->pass 34, funded->1st payout 13, start->1st payout 46, between 13
+  funded day lock +$150 (=7.5 pts) only
+    2018-21 starts: pass 94% | paid once 77% | payouts/eval 1.24 (0.81 evals per payout) | avg payout $677 | net $751/eval | days: start->pass 58, funded->1st payout 16, start->1st payout 88, between 17
+    2022-25 starts: pass 82% | paid once 62% | payouts/eval 1.58 (0.63 evals per payout) | avg payout $1,276 | net $1,928/eval | days: start->pass 27, funded->1st payout 12, start->1st payout 41, between 11
+  daily loss stop $400 OR funded day lock +$150
+    2018-21 starts: pass 94% | paid once 79% | payouts/eval 1.38 (0.72 evals per payout) | avg payout $706 | net $888/eval | days: start->pass 57, funded->1st payout 18, start->1st payout 86, between 17
+    2022-25 starts: pass 84% | paid once 58% | payouts/eval 1.22 (0.82 evals per payout) | avg payout $1,056 | net $1,196/eval | days: start->pass 34, funded->1st payout 12, start->1st payout 46, between 10
+  daily loss stop $400 + funded lock +$150 + eval cap +$1,500
+    2018-21 starts: pass 94% | paid once 82% | payouts/eval 1.57 (0.64 evals per payout) | avg payout $745 | net $1,080/eval | days: start->pass 56, funded->1st payout 19, start->1st payout 84, between 17
+    2022-25 starts: pass 84% | paid once 62% | payouts/eval 1.31 (0.76 evals per payout) | avg payout $1,079 | net $1,324/eval | days: start->pass 33, funded->1st payout 12, start->1st payout 48, between 9
