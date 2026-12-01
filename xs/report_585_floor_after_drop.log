@@ -1,0 +1,25 @@
+events 678 | censored (never went bull) 10% | climax share 29% | by yr {2018: 25, 2019: 30, 2020: 164, 2021: 9, 2022: 103, 2023: 71, 2024: 73, 2025: 94, 2026: 109}
+
+== TRAIN 2019-21 ==
+  all                    n 203 further drop med  -26% p75-worst  -49% | undercut: -1ATR  59% -2ATR  39% -3ATR  25% capLow  83% (n47) low20  98%
+  E 3-4                  n 114 further drop med  -21% p75-worst  -45% | undercut: -1ATR  61% -2ATR  36% -3ATR  27% capLow 100% (n15) low20  96%
+  E 4-6                  n  83 further drop med  -28% p75-worst  -50% | undercut: -1ATR  59% -2ATR  43% -3ATR  22% capLow  71% (n28) low20 100%
+  E 6+                   n6 (too few)
+  climax day             n  47 further drop med  -35% p75-worst  -59% | undercut: -1ATR  55% -2ATR  38% -3ATR  28% capLow  83% (n47) low20 100%
+  no climax              n 156 further drop med  -22% p75-worst  -46% | undercut: -1ATR  60% -2ATR  39% -3ATR  24% capLow nan% (n0) low20  97%
+
+== TEST 2018+2022+ ==
+  all                    n 475 further drop med  -22% p75-worst  -39% | undercut: -1ATR  72% -2ATR  48% -3ATR  33% capLow  85% (n148) low20  98%
+  E 3-4                  n 373 further drop med  -22% p75-worst  -38% | undercut: -1ATR  75% -2ATR  51% -3ATR  34% capLow  87% (n75) low20  98%
+  E 4-6                  n  91 further drop med  -23% p75-worst  -41% | undercut: -1ATR  63% -2ATR  42% -3ATR  30% capLow  86% (n64) low20  98%
+  E 6+                   n  11 further drop med  -18% p75-worst  -35% | undercut: -1ATR  45% -2ATR  18% -3ATR   9% capLow  67% (n9) low20 100%
+  climax day             n 148 further drop med  -26% p75-worst  -43% | undercut: -1ATR  63% -2ATR  39% -3ATR  26% capLow  85% (n148) low20  99%
+  no climax              n 327 further drop med  -21% p75-worst  -37% | undercut: -1ATR  76% -2ATR  53% -3ATR  36% capLow nan% (n0) low20  98%
+
+TEST: capLow undercut rate (climax events) minus -1ATR undercut rate (no-climax): +9.0 pts CI [+1.2,+16.1]
+
+By era (test), further drop median and capLow undercut:
+  2018                   n  25 further drop med  -17% p75-worst  -39% | undercut: -1ATR  60% -2ATR  40% -3ATR  28% capLow  83% (n6) low20 100%
+  2022                   n 103 further drop med  -24% p75-worst  -38% | undercut: -1ATR  78% -2ATR  53% -3ATR  35% capLow  79% (n24) low20  98%
+  2023-25                n 238 further drop med  -22% p75-worst  -39% | undercut: -1ATR  74% -2ATR  49% -3ATR  32% capLow  92% (n79) low20  99%
+  2026                   n 109 further drop med  -20% p75-worst  -39% | undercut: -1ATR  64% -2ATR  44% -3ATR  33% capLow  74% (n39) low20  96%

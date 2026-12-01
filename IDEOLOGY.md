@@ -1629,3 +1629,6 @@ Sub-$5 daily vector flips (1,504, 2019-01..2026-02; 2018 absent so test = 2022+)
 
 ## 584 (Dec 1 2026) flip context: SPY/IWM vs 21 EMA, stock vs IWM, drop
 Sub-$5 daily flips, test 2022+ (n 1,076; 2018 absent). SPY>21EMA and IWM>21EMA: no effect (reach20 -0.2 / +1.0 pts, CIs span 0). Stock outrunning IWM (top third 20d rel): reach20 +10 pts (CI +5/+16) but median exit -3.5 pts (it runs then gives back; giveback 29% vs 18%). Lagging IWM: -8 pts reach20 (CI -14/-2). Deep drop: reach20 flat, exit -3 pts. Market regime not a gate; relative strength raises the pop but not the keep. xs/report_584_flip_context_spy_iwm.py
+
+## 585 (Dec 1 2026) floor after a drop (overreaction)
+Events: sub-$5, DD60<=-50%, close >=3 ATR below EMA20, $vol>=1M (678; test 2018+2022+ n475). Result: NO reliable floor. From the event close the median further drop to the low (before vector turns bull) is -22% (worst quarter -39%+), stable by era. Climax-day low (volume>=3x) is undercut 85%; -1 ATR 72%; -2 ATR 48%; -3 ATR 33% (never <26% in any bucket). Bigger extension (E 6+) looks safer but n=11. The collapse stays an open knife until the vector flips; extension/volume climax do not mark the bottom. xs/report_585_floor_after_drop.py
