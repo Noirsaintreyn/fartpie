@@ -1,0 +1,29 @@
+
+===== SMALL sub-$5 (flip_history): flips 1504, days 824, names 238, mean +4.55%
+  best 5% of days (41) hold 97% of total net return (42% of gross positive)
+  best 5% of tks (12) hold 33% of total net return (22% of gross positive)
+  adj R2 of return on day dummies 0.103 (n 1042, groups 362); shuffled-label control -0.005
+  adj R2 of return on tk dummies 0.030 (n 1457, groups 191); shuffled-label control 0.003
+  -- day measures, top minus bottom tercile (cuts frozen on 2019-21), pp of net return per flip; (clustered t)
+   breadth | train: n  288  -7.74pp t -1.1 | test: n  689  -1.54pp t -0.6 | 2018: n/a | 2022-23: n  318  -3.65pp t -0.8 | 2024-26: n  371  -2.52pp t -0.7 
+   vix     | train: n  294 +28.48pp t +5.2 | test: n  713  +3.04pp t +0.8 | 2018: n/a | 2022-23: n  261  +1.95pp t +0.4 | 2024-26: n  452 +11.04pp t +1.3 
+   vix5    | train: n  282  -2.61pp t -0.4 | test: n  610  -2.21pp t -0.8 | 2018: n/a | 2022-23: n  220  -0.17pp t -0.0 | 2024-26: n  390  -4.45pp t -1.1 
+   hy5     | train: n/a | test: n/a | 2018: n/a | 2022-23: n/a | 2024-26: n/a 
+   idx_dd  | train: n  284  -5.87pp t -0.8 | test: n  879  +0.77pp t +0.4 | 2018: n/a | 2022-23: n/a | 2024-26: n  438  -2.27pp t -0.7 
+   nfl     | train: n  428 +11.48pp t +2.5 | test: n 1076  -3.49pp t -1.6 | 2018: n/a | 2022-23: n  446  +0.41pp t +0.2 | 2024-26: n  630  -6.49pp t -2.0 
+   ATRP    | train: n  286 +19.98pp t +3.7 | test: n  624  +3.43pp t +1.4 | 2018: n/a | 2022-23: n  263  -1.71pp t -0.5 | 2024-26: n  361  +6.91pp t +2.0 
+
+===== LARGE 54 (b302 15m): flips 12360, days 1842, names 54, mean +0.27%
+  best 5% of days (92) hold 138% of total net return (49% of gross positive)
+  best 5% of tks (3) hold 28% of total net return (25% of gross positive)
+  adj R2 of return on day dummies 0.109 (n 12153, groups 1635); shuffled-label control 0.003
+  adj R2 of return on tk dummies 0.003 (n 12360, groups 54); shuffled-label control -0.001
+  -- day measures, top minus bottom tercile (cuts frozen on 2019-21), pp of net return per flip; (clustered t)
+   breadth | train: n 1851  -0.05pp t -0.2 | test: n 5414  -0.21pp t -1.4 | 2018: n/a | 2022-23: n 2287  -0.49pp t -2.5 | 2024-26: n 3127  -0.17pp t -0.8 
+   vix     | train: n 1849  +0.44pp t +1.7 | test: n 6802  +0.29pp t +1.5 | 2018: n/a | 2022-23: n 2063  -0.02pp t -0.1 | 2024-26: n 4739  +0.67pp t +1.9 
+   vix5    | train: n 1840  +0.02pp t +0.1 | test: n 5472  -0.37pp t -2.1 | 2018: n/a | 2022-23: n 1769  -0.41pp t -1.7 | 2024-26: n 3703  -0.36pp t -1.5 
+   hy5     | train: n/a | test: n/a | 2018: n/a | 2022-23: n/a | 2024-26: n/a 
+   idx_dd  | train: n 1848  -0.46pp t -1.8 | test: n 8028  -0.27pp t -2.1 | 2018: n/a | 2022-23: n/a | 2024-26: n 5031  -0.40pp t -2.4 
+   nfl     | train: n 2192  +0.59pp t +2.5 | test: n 8344  +0.56pp t +4.0 | 2018: n/a | 2022-23: n 2466  +0.53pp t +2.7 | 2024-26: n 5878  +0.58pp t +2.7 
+   ATRP    | train: n 1846  +0.61pp t +2.9 | test: n 6437  +0.02pp t +0.2 | 2018: n/a | 2022-23: n 2000  +0.25pp t +1.3 | 2024-26: n 4437  -0.09pp t -0.6 
+   >> ADMIT nfl test t +4.0
