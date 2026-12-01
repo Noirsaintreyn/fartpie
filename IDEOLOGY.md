@@ -1638,3 +1638,11 @@ Entry next open after alignment first forms (V1 full stack, V2 close>20>50, V3 =
 
 ## 588 (Dec 1 2026) flips vs ribbon timing: EMAs about to flip, and entering before the flip
 A (flip day, 2022+): ribbon ABOUT (close>20, 20 within 3% under 50, rising) vs others: reach20 +3.8 pts CI [-3,+12], median exit +1.0 pts CI [-1,+4]: no effect. B (before the flip: bear vector, close within 5% under level and above SMA20; exit = vector flips or close < prior 20d low): n 1460 test, flips first 72%, win 69%, median +4.9%, mean +1.4% CI [+0.3,+2.2]; ABOUT vs other no consistent difference. Buying the approach beats buying the flip on median (flip entries median -5 to -7%) but the exit at the flip caps the winner and losers are larger. xs/report_588_flip_vs_ribbon_timing.py
+
+## 589/590 (Dec 1 2026) wave model (Rey: the vector is a median, price moves in waves, ATRP sets the wave size)
+Wave = bear leg (high at the start of the bear regime to the lowest low), flip starts the up wave, size = PEAK. 1,500 sub-$5 daily flips.
+W1 size scales with volatility: median peak in ATR multiples is 2.0-2.5 ATR in ATRP quintiles 1-4 and 3.3 in Q5 (median wave ~ 2-3 ATR), but the tail is superlinear: mean 5.7 -> 15.7 ATR and P(peak>=50%) 6.7% -> 41% from Q1 to Q5. The typical wave scales with ATR, the runner state does not (a mixture, not c x ATR).
+W2 Fibonacci preferred ratios of the retracement: NO (train 17.0% vs null p95 18.4%; test 13.9% vs null mean 15.8%).
+W3 entry phase (position in the bear wave) vs peak in ATR multiples within ATRP quintile: rho +0.01 train / +0.07 test: no effect. Leg size: -0.08 / +0.01.
+590 wave-3 setup (flip after a 38-79% correction of the prior bull wave): train +12.1 pts P(>=50%) within ATRP quintile (n114), test -6.0 pts (n277): sign flips, fails the both-era rule. Era note: train includes the 2020 speculative wave.
+Read: wave amplitude is set by volatility at the median; wave-theory structure (Fibonacci ratios, phase, wave-3 corrections) adds nothing. The open problem is the state (corrective vs impulse), which volatility, flip-gap history (GAPS) and PLOW already mark. xs/report_589_wave_model.py, xs/report_590_wave3_setup.py

@@ -1,0 +1,15 @@
+flips with a previous bull wave: 1498 of 1504
+
+train 2019-21
+  SHALLOW  n  18  P(peak>=50%) 22.2%  P(>=100%) 11.1%  median PEAK  16.3%  median PA  4.6
+  HEALTHY  n 114  P(peak>=50%) 33.3%  P(>=100%) 23.7%  median PEAK  26.3%  median PA  4.4
+  DEEP     n  79  P(peak>=50%) 26.6%  P(>=100%) 17.7%  median PEAK   8.8%  median PA  1.8
+  FAIL     n 212  P(peak>=50%) 22.6%  P(>=100%) 15.6%  median PEAK  11.7%  median PA  2.2
+  HEALTHY minus others, P(>=50%) within ATRP quintile: mean +12.1 pts over 5 quintiles (+1 +17 +32 +3 +7)
+
+test 2022+
+  SHALLOW  n  29  P(peak>=50%) 24.1%  P(>=100%) 10.3%  median PEAK   9.1%  median PA  1.8
+  HEALTHY  n 277  P(peak>=50%) 15.9%  P(>=100%)  7.2%  median PEAK  10.0%  median PA  1.7
+  DEEP     n 204  P(peak>=50%) 22.5%  P(>=100%) 14.7%  median PEAK  13.7%  median PA  3.0
+  FAIL     n 565  P(peak>=50%) 21.8%  P(>=100%) 12.0%  median PEAK  11.6%  median PA  2.3
+  HEALTHY minus others, P(>=50%) within ATRP quintile: mean -6.0 pts over 5 quintiles (+4 -11 -12 +1 -11)

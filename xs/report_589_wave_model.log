@@ -1,0 +1,22 @@
+flips with a measurable bear leg 1500 of 1504
+
+W1: peak in ATR multiples (PEAK/ATRP) by ATRP quintile (all eras): median | mean | P(peak>=50%)
+  Q1 ATRP 0.028  n 300  median PA   2.0  mean PA    5.7  median PEAK   5.3%  P(>=50%)  6.7%
+  Q2 ATRP 0.043  n 300  median PA   2.4  mean PA    6.3  median PEAK  10.1%  P(>=50%) 13.0%
+  Q3 ATRP 0.055  n 300  median PA   2.1  mean PA    9.9  median PEAK  11.5%  P(>=50%) 22.7%
+  Q4 ATRP 0.067  n 300  median PA   2.5  mean PA   15.7  median PEAK  16.3%  P(>=50%) 26.7%
+  Q5 ATRP 0.090  n 300  median PA   3.3  mean PA   13.6  median PEAK  29.7%  P(>=50%) 41.3%
+  median PA spread across quintiles: 53% of the mean (W1 prediction <25%)
+
+W2: share of flips whose peak retracement R sits within +-3% of a Fibonacci ratio (null = DOWN legs shuffled inside ATRP quintile)
+  train 2019-21  n 424  observed 17.0%  null mean 15.7%  null p95 18.4%  p(obs>=null) 0.243
+  test 2022+     n1076  observed 13.9%  null mean 15.8%  null p95 17.6%  p(obs>=null) 0.968
+
+W3: phase E (entry position in the bear wave) vs peak in ATR multiples, Spearman within ATRP quintile (mean of the 5)
+  train 2019-21  E vs PA rho +0.010 (by quintile +0.08 +0.02 +0.04 -0.08 -0.01) | leg size DOWN/price vs PA rho -0.077
+  test 2022+     E vs PA rho +0.069 (by quintile +0.13 -0.01 +0.11 +0.10 +0.02) | leg size DOWN/price vs PA rho +0.013
+
+E (entry phase) terciles on train cuts, 2022+: reach +50% / median PEAK
+  E low (near the wave low)  n 329  P(>=50%) 17.3%  median PEAK   9.2%  median PA   1.8
+  E mid                      n 337  P(>=50%) 21.7%  median PEAK  12.2%  median PA   2.5
+  E high (far off the low)   n 410  P(>=50%) 22.0%  median PEAK  12.6%  median PA   2.7
