@@ -1620,3 +1620,6 @@ Rey's hypothesis: fall with no filing = technical, reverts; fall with news = rea
 
 ## Report 581 (Nov 30 2026): prop daily loss stop $400 (20 NQ pts) and funded day lock +$150 (7.5 pts) - NOT ADOPTED
 Net $/eval (2018-21 / 2022-25): baseline ($1,000 stop) 2,082 / 3,119; stop $400 2,375 / 2,405 (helps early, hurts late, paid-once 80/57 vs 78/61); lock +$150 only 751 / 1,928; stop $400 + lock 888 / 1,196; stop+lock+eval cap 1,080 / ?. Day lock cuts payout size (avg payout $677-745 vs $1,207) and payouts/eval; fails the both-eras rule. Reading of Rey's '>7.5' as the $150 qualifying day is an assumption.
+
+## Report 582 (Dec 1 2026): flat vs cushion-scaled daily loss stop on the prop sim - no stop beats $1,000 in both eras
+Net $/eval (2018-21 / 2022-25), paid-once (%): flat $1,000 2,082 / 3,119 (78/61); flat $750 2,307 / 2,753 (78/62); flat $600 2,366 / 2,856 (80/63); cushion 30% 2,362 / 2,512 (79/57); 40% 2,280 / 2,674 (79/57); 50% 2,151 / 3,090 (79/61). Pass rate unchanged (94 / 81-85). Tighter stops help 2018-21 by ~$200-300 and cost 2022-25 $30-600; fails both-eras rule. Flat $600 is the least costly (+284 / -263, paid-once up in both eras) but is not an admit.
