@@ -1,0 +1,51 @@
+flips 1504 | DD60 deep cut (train worst third) -0.21 | deep share 0.26 | grade dist {'A': 134, 'B': 350, 'C': 483, 'D': 537}
+
+=== DEEP vs rest, by era ===
+  all flips
+    2019-21 (train)  DEEP n 143 reach20/50/100  60/ 43/ 32%  exit mean   +60% med   -3%  giveback med  40%  pushed20->ended<=0  33%
+    2019-21 (train)  rest n 285 reach20/50/100  34/ 18/ 11%  exit mean   +30% med   -6%  giveback med  18%  pushed20->ended<=0  29%
+    2022             DEEP n  48 reach20/50/100  27/ 10/  6%  exit mean    -2% med  -10%  giveback med  18%  pushed20->ended<=0  62%
+    2022             rest n 120 reach20/50/100  43/ 23/ 10%  exit mean    +4% med   -5%  giveback med  22%  pushed20->ended<=0  29%
+    2023-25          DEEP n 191 reach20/50/100  40/ 27/ 17%  exit mean   +21% med   -9%  giveback med  27%  pushed20->ended<=0  37%
+    2023-25          rest n 677 reach20/50/100  36/ 18/ 10%  exit mean    +5% med   -7%  giveback med  21%  pushed20->ended<=0  37%
+    2026 (to Feb)    DEEP n   7  (too few)
+    2026 (to Feb)    rest n  33 reach20/50/100  48/ 24/  6%  exit mean    +4% med   -5%  giveback med  30%  pushed20->ended<=0  44%
+
+=== test pool 2022+ , DEEP minus rest (month-block bootstrap 95% CI) ===
+  reach20 diff             +0.2 pts  CI [-7.5, +7.4]
+  median exit diff         -3.0 pts  CI [-4.1, -1.6]
+  median giveback diff     +3.9 pts  CI [+0.7, +7.5]
+
+=== GRADE x DEEP (2022+ test pool) ===
+  grade A DEEP n  33 reach20/50/100  58/ 36/ 24%  exit mean   +18% med  -18%  giveback med  48%  pushed20->ended<=0  47%
+  grade A rest n  65 reach20/50/100  58/ 46/ 25%  exit mean   +11% med  -16%  giveback med  54%  pushed20->ended<=0  50%
+  grade B DEEP n  60 reach20/50/100  48/ 32/ 23%  exit mean   +14% med  -10%  giveback med  31%  pushed20->ended<=0  41%
+  grade B rest n 199 reach20/50/100  43/ 23/ 16%  exit mean    +8% med  -10%  giveback med  27%  pushed20->ended<=0  36%
+  grade C DEEP n 105 reach20/50/100  30/ 22/ 12%  exit mean   +24% med  -10%  giveback med  21%  pushed20->ended<=0  34%
+  grade C rest n 239 reach20/50/100  38/ 21/ 11%  exit mean    +5% med   -8%  giveback med  22%  pushed20->ended<=0  37%
+  grade D DEEP n  48 reach20/50/100  25/ 10/  2%  exit mean    +0% med   -7%  giveback med  17%  pushed20->ended<=0  42%
+  grade D rest n 327 reach20/50/100  29/ 11/  4%  exit mean    +2% med   -5%  giveback med  14%  pushed20->ended<=0  28%
+
+=== market context at the flip (SPY vs 200d), 2022+ ===
+  SPY above 200d DEEP n 184 reach20/50/100  38/ 26/ 14%  exit mean   +19% med   -9%  giveback med  26%  pushed20->ended<=0  36%
+  SPY above 200d rest n 694 reach20/50/100  35/ 18/ 10%  exit mean    +4% med   -7%  giveback med  21%  pushed20->ended<=0  38%
+  SPY below 200d DEEP n  62 reach20/50/100  37/ 19/ 16%  exit mean    +8% med  -10%  giveback med  24%  pushed20->ended<=0  52%
+  SPY below 200d rest n 136 reach20/50/100  47/ 25/ 12%  exit mean    +9% med   -5%  giveback med  24%  pushed20->ended<=0  28%
+
+=== THIS YEAR (2026, flips to Feb 26; later flips not in this file) by grade ===
+  grade A n   2  (too few)
+  grade B n  13 reach20/50/100  38/ 15/  8%  exit mean    -3% med  -12%  giveback med  28%  pushed20->ended<=0  60%
+  grade C n  14 reach20/50/100  57/ 21/  0%  exit mean    -1% med   -7%  giveback med  31%  pushed20->ended<=0  50%
+  grade D n  11 reach20/50/100  36/ 27/  9%  exit mean    +3% med   -5%  giveback med  25%  pushed20->ended<=0  25%
+  all     n  40 reach20/50/100  48/ 25/  8%  exit mean    +4% med   -7%  giveback med  30%  pushed20->ended<=0  42%
+  2025 all n 288 reach20/50/100  41/ 25/ 16%  exit mean   +11% med   -8%  giveback med  24%  pushed20->ended<=0  37%
+
+=== AVERAGE FLIP AFTER A PUSH UP (PEAK >= +20%), by grade, 2022+ and 2026 ===
+  2022+ grade A pushed>=20% n 57: median peak   81%  median exit  +10%  gave back  73% of the run  ended<=0  49%
+  2022+ grade B pushed>=20% n114: median peak   63%  median exit   +8%  gave back  54% of the run  ended<=0  38%
+  2022+ grade C pushed>=20% n123: median peak   59%  median exit  +11%  gave back  49% of the run  ended<=0  37%
+  2022+ grade D pushed>=20% n107: median peak   40%  median exit  +10%  gave back  33% of the run  ended<=0  30%
+  2026  grade A pushed>=20% n  2: median peak  328%  median exit  +87%  gave back 241% of the run  ended<=0   0%
+  2026  grade B pushed>=20% n  5: median peak   40%  median exit   -4%  gave back  43% of the run  ended<=0  60%
+  2026  grade C pushed>=20% n  8: median peak   39%  median exit   +0%  gave back  39% of the run  ended<=0  50%
+  2026  grade D pushed>=20% n  4: median peak   68%  median exit  +22%  gave back  46% of the run  ended<=0  25%
