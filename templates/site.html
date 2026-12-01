@@ -925,6 +925,7 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
     var ref = P && P.strikes ? P.strikes[0] : 0, y0 = SR.candle.priceToCoordinate(ref || 1), y1 = SR.candle.priceToCoordinate((ref || 1) * 1.01), sig = [r.width | 0, r.height | 0, CH.zones, !!(P && P.strikes), y0 == null ? 'n' : Math.round(y0), y1 == null ? 'n' : Math.round(y1)].join();
     if (!force && sig === zsig) return; zsig = sig;
     cv.width = r.width * dpr; cv.height = r.height * dpr; var g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, r.width, r.height);
+    if (CH.zones && (!P || !P.strikes)) { g.fillStyle = 'rgba(232,193,90,.95)'; g.font = '11px sans-serif'; g.fillText('Options zones: ' + (P ? (P.err || 'no data') : 'loading…'), 8, 14); return; }
     if (!CH.zones || !P || !P.strikes) return;
     var K = P.strikes, N = CH.zlay === 'pcv' ? (P.cvol || []).map(function (v, i) { return v - (P.pvol || [])[i]; }) : (P[CH.zlay === 'gamma' ? 'net' : CH.zlay] || P.net), mx = 0; N.forEach(function (v) { mx = Math.max(mx, Math.abs(v)); }); if (!mx) return;
     var axW = C1.priceScale('right').width(), W = r.width - axW, H = r.height - 26, barMax = W * 0.2;
