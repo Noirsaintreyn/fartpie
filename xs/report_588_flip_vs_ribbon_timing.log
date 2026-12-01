@@ -1,0 +1,28 @@
+=== A: vector FLIP day, ribbon state ===
+  2019-21 train  ABOUT    n  55 reach20/50  29/ 16%  exit med   -5% mean  +13%  giveback med  16%
+  2019-21 train  ALIGNED  n 156 reach20/50  44/ 24%  exit med   -5% mean  +34%  giveback med  23%
+  2019-21 train  FAR      n 217 reach20/50  46/ 30%  exit med   -5% mean  +51%  giveback med  25%
+  2022           ABOUT    n  24 reach20/50  54/ 29%  exit med   -3% mean   +7%  giveback med  21%
+  2022           ALIGNED  n  64 reach20/50  45/ 23%  exit med   -6% mean   +3%  giveback med  26%
+  2022           FAR      n  80 reach20/50  29/ 14%  exit med   -7% mean   +0%  giveback med  19%
+  2023-25        ABOUT    n 139 reach20/50  37/ 18%  exit med   -7% mean   +4%  giveback med  21%
+  2023-25        ALIGNED  n 318 reach20/50  36/ 19%  exit med   -8% mean   +7%  giveback med  22%
+  2023-25        FAR      n 411 reach20/50  37/ 22%  exit med   -7% mean  +12%  giveback med  23%
+  2026           ABOUT    n5 (few)
+  2026           ALIGNED  n  13 reach20/50  46/ 23%  exit med   -5% mean   -3%  giveback med  30%
+  2026           FAR      n  22 reach20/50  45/ 23%  exit med  -10% mean   +4%  giveback med  31%
+  TEST ABOUT minus others: reach20 +3.8pts CI [-3.0,+12.3] | median exit +1.0pts CI [-0.9,+3.8]
+
+=== B: BEFORE the flip (bear, within 5% under level, close>SMA20): vector flips before the 20d low breaks ===
+  2019-21 train  ABOUT  n   37 flips-first  70%  win  65%  mean  +3.1% med  +5.8%
+  2019-21 train  other  n  372 flips-first  78%  win  73%  mean  +3.3% med  +5.7%
+  2018           ABOUT  n7 (few)
+  2018           other  n   73 flips-first  63%  win  58%  mean  +0.7% med  +3.6%
+  2022           ABOUT  n   22 flips-first  82%  win  77%  mean  +1.0% med  +4.6%
+  2022           other  n  172 flips-first  70%  win  66%  mean  -1.1% med  +4.8%
+  2023-25        ABOUT  n  102 flips-first  81%  win  78%  mean  +4.1% med  +6.3%
+  2023-25        other  n  817 flips-first  74%  win  71%  mean  +1.9% med  +4.9%
+  2026           ABOUT  n   35 flips-first  63%  win  60%  mean  -1.1% med  +4.9%
+  2026           other  n  232 flips-first  71%  win  67%  mean  +1.0% med  +4.8%
+  TEST all n 1460 flips-first  72%  win  69%  mean  +1.4% med  +4.9%
+  TEST mean trade CI [+0.3%, +2.2%]
