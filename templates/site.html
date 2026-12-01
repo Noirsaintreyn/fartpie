@@ -916,7 +916,7 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
   function loadZones() {
     $('zoneTog').setAttribute('aria-pressed', CH.zones);
     if (!CH.zones || CH.gpTk === CH.tk) return; CH.gpTk = CH.tk; CH.gp = null;
-    getJSON('/api/site/gexprofile?ticker=' + encodeURIComponent(CH.tk)).then(function (j) { if (CH.gpTk !== CH.tk) return; CH.gp = j.success ? j : { err: j.error }; zoneDraw(true); draw(); if (j.loading) { CH.gpTk = null; setTimeout(function () { if (CH.zones) loadZones(); }, 6000); } }).catch(function (e) { CH.gp = { err: 'GEX profile unavailable: ' + ((e && e.message) || e) }; try { zoneDraw(true); } catch (x) {} console.error('zones', e); });
+    getJSON('/api/site/gexprofile?ticker=' + encodeURIComponent(CH.tk)).then(function (j) { if (CH.gpTk !== CH.tk) return; CH.gp = j.success ? j : { err: j.error }; CH.gpDbg = ''; var dbg = function (nm, f) { try { f(); } catch (e) { CH.gpDbg += nm + ': ' + ((e && e.message) || e) + ' @ ' + (((e && e.stack) || '').split('\n').slice(1, 3).join(' ').replace(/https?:\/\/[^ )]*\//g, '').slice(0, 150)) + '  '; console.error('zones', nm, e); } }; dbg('draw', draw); dbg('zoneDraw', function () { zsig = ''; zoneDraw(true); }); if (j.loading) { CH.gpTk = null; setTimeout(function () { if (CH.zones) loadZones(); }, 6000); } }).catch(function (e) { CH.gp = { err: 'GEX profile unavailable: ' + ((e && e.message) || e) }; try { zoneDraw(true); } catch (x) {} console.error('zones', e); });
   }
   var zsig = '';
   function zoneDraw(force) {
@@ -925,6 +925,7 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
     var ref = P && P.strikes ? P.strikes[0] : 0, y0 = SR.candle.priceToCoordinate(ref || 1), y1 = SR.candle.priceToCoordinate((ref || 1) * 1.01), sig = [r.width | 0, r.height | 0, CH.zones, !!(P && P.strikes), y0 == null ? 'n' : Math.round(y0), y1 == null ? 'n' : Math.round(y1)].join();
     if (!force && sig === zsig) return; zsig = sig;
     cv.width = r.width * dpr; cv.height = r.height * dpr; var g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, r.width, r.height);
+    if (CH.gpDbg) { g.fillStyle = 'rgba(239,111,138,.95)'; g.font = '10px sans-serif'; g.fillText(CH.gpDbg.slice(0, 220), 8, r.height - 34); }
     if (CH.zones && (!P || !P.strikes)) { g.fillStyle = 'rgba(232,193,90,.95)'; g.font = '11px sans-serif'; g.fillText('Options zones: ' + (P ? (P.err || 'no data') : 'loading…'), 8, 14); return; }
     if (!CH.zones || !P || !P.strikes) return;
     var K = P.strikes, N = CH.zlay === 'pcv' ? (P.cvol || []).map(function (v, i) { return v - (P.pvol || [])[i]; }) : (P[CH.zlay === 'gamma' ? 'net' : CH.zlay] || P.net), mx = 0; N.forEach(function (v) { mx = Math.max(mx, Math.abs(v)); }); if (!mx) return;
