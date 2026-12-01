@@ -916,7 +916,7 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
   function loadZones() {
     $('zoneTog').setAttribute('aria-pressed', CH.zones);
     if (!CH.zones || CH.gpTk === CH.tk) return; CH.gpTk = CH.tk; CH.gp = null;
-    getJSON('/api/site/gexprofile?ticker=' + encodeURIComponent(CH.tk)).then(function (j) { if (CH.gpTk !== CH.tk) return; CH.gp = j.success ? j : { err: j.error }; zoneDraw(true); draw(); if (j.loading) { CH.gpTk = null; setTimeout(function () { if (CH.zones) loadZones(); }, 6000); } }).catch(function () { CH.gp = { err: 'GEX profile unavailable' }; });
+    getJSON('/api/site/gexprofile?ticker=' + encodeURIComponent(CH.tk)).then(function (j) { if (CH.gpTk !== CH.tk) return; CH.gp = j.success ? j : { err: j.error }; zoneDraw(true); draw(); if (j.loading) { CH.gpTk = null; setTimeout(function () { if (CH.zones) loadZones(); }, 6000); } }).catch(function (e) { CH.gp = { err: 'GEX profile unavailable: ' + ((e && e.message) || e) }; try { zoneDraw(true); } catch (x) {} console.error('zones', e); });
   }
   var zsig = '';
   function zoneDraw(force) {
