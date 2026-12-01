@@ -328,7 +328,46 @@ def site_gexprofile():
     try:
         d = json.load(open(f))['symbols']
     except Exception:
-        return jsonify({'success': False, 'error': 'no GEX profile pushed yet'}), 404
-    if tk not in d:
-        return jsonify({'success': False, 'error': f'no GEX profile for {tk} (have: {", ".join(sorted(d)) or "none"})'}), 404
-    return jsonify({'success': True, 'ticker': tk, **d[tk]})
+        d = {}
+    p = d.get(tk)
+    fresh = p and (time.time() - p.get('_t', 0)) < 900
+    if not fresh and _live_ok():                                             # pull the chain from Webull right here (read-only), in the background
+        _live_start(tk, f)
+        if not p: return jsonify({'success': False, 'loading': True, 'error': 'loading the Webull options chain…'}), 202
+    if not p:
+        return jsonify({'success': False, 'error': f'no options profile for {tk} (Webull keys not set on this service)'}), 404
+    return jsonify({'success': True, 'ticker': tk, **p})
+
+
+# live Webull chain -> profile (same chain + math as the Discord heatmap), cached 15 min per name; read-only market data
+_LIVE = {}
+_LIVE_LOCK = threading.Lock()
+
+
+def _live_ok():
+    return bool(os.getenv('WEBULL_APP_KEY')) and bool(os.getenv('WEBULL_APP_SECRET'))
+
+
+def _live_start(tk, f):
+    with _LIVE_LOCK:
+        t = _LIVE.get(tk)
+        if t and t.is_alive(): return
+        t = threading.Thread(target=_live_run, args=(tk, f), daemon=True); _LIVE[tk] = t; t.start()
+
+
+def _live_run(tk, f):
+    try:
+        import webull_options_log as WL, push_gex_profile as PG
+        dc = WL.client(); last = WL.spot(dc, tk)
+        cs = WL.contracts(dc, tk, last, 35, 0.10)
+        ss = WL.snap(dc, [WL.osym(c) for c in cs if WL.osym(c)])
+        by = {WL.osym(c): c for c in cs}; now = WL.now_et(); flat = []
+        for s in ss:
+            c = by.get(WL.osym(s), {})
+            flat.append({'asof': str(now), 'underlying': tk, 'spot': last, **{'c_' + k: v for k, v in c.items() if not isinstance(v, (dict, list))}, **{k: v for k, v in s.items() if not isinstance(v, (dict, list))}})
+        p = PG.pack(tk, pd.DataFrame(flat), now); p['_t'] = time.time()
+        try: old = json.load(open(f))['symbols']
+        except Exception: old = {}
+        old[tk] = p; json.dump({'symbols': old}, open(f, 'w'))
+    except BaseException as ex:
+        print('live chain failed', tk, repr(ex)[:200], flush=True)
