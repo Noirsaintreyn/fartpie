@@ -1,0 +1,12 @@
+
+===== LARGE 54: 12360 flips; with dividend history 100%; payer-window 42%; RAISE 7.5% CUT 0.8% FLAT 2.5%
+   RAISE | train: on  197/ 2767  -0.07pp t -0.3 med  -0.5/ -0.5 | test: on  733/ 9593  +0.04pp t +0.3 med  -0.5/ -0.6 | 2022-23: on  204/ 2997  -0.14pp t -0.8 med  -0.6/ -0.6 | 2024-26: on  529/ 6596  +0.11pp t +0.7 med  -0.5/ -0.6 
+   CUT   | train: on   39/ 2767  +0.02pp t +0.0 med  -0.6/ -0.5 | test: on   66/ 9593  +0.14pp t +0.3 med  -0.9/ -0.6 | 2022-23: n_on=11 | 2024-26: on   55/ 6596  +0.32pp t +0.6 med  -0.8/ -0.6 
+   FLAT  | train: on   76/ 2767  +0.10pp t +0.2 med  -0.6/ -0.5 | test: on  229/ 9593  +0.55pp t +1.5 med  -0.5/ -0.6 | 2022-23: on   49/ 2997  +0.56pp t +0.5 med  -0.5/ -0.7 | 2024-26: on  180/ 6596  +0.54pp t +1.5 med  -0.5/ -0.6 
+   PAYER | train: on 1170/ 2767  +0.25pp t +1.5 med  -0.4/ -0.6 | test: on 4083/ 9593  +0.07pp t +0.9 med  -0.6/ -0.7 | 2022-23: on 1054/ 2997  +0.13pp t +1.0 med  -0.6/ -0.7 | 2024-26: on 3029/ 6596  +0.05pp t +0.4 med  -0.5/ -0.7 
+
+===== SMALL sub-$5: 1504 flips; with dividend history 100%; payer-window 5%; RAISE 0.1% CUT 0.5% FLAT 0.5%
+   RAISE | train: n_on=0 | test: n_on=1 | 2022-23: n_on=0 | 2024-26: n_on=1 
+   CUT   | train: n_on=3 | test: n_on=4 | 2022-23: n_on=2 | 2024-26: n_on=2 
+   FLAT  | train: n_on=3 | test: n_on=4 | 2022-23: n_on=0 | 2024-26: n_on=4 
+   PAYER | train: on   24/  428  +1.65pp t +0.2 med  -8.3/ -5.0 | test: on   58/ 1076  -1.13pp t -0.3 med  -6.3/ -7.2 | 2022-23: n_on=15 | 2024-26: on   43/  630  -1.47pp t -0.3 med  -6.9/ -7.8 
