@@ -267,7 +267,8 @@ def _flow_frame(tk):
     FLOW score = mean own-252d percentile of customer-flow gamma / vanna / vega (<= .33 = FLOW), put/call volume, 25d skew.
     Same definitions as xs/report_419 (NEG, rank) and xs/report_427 (FLOW)."""
     if tk in _FLOW: return _FLOW[tk]
-    f = os.path.join(ROOT, 'xs', 'ext', 'gex', tk + '.csv')
+    f = os.path.join(ROOT, 'live_data', 'gex', tk + '.csv')
+    if not os.path.exists(f): f = os.path.join(ROOT, 'xs', 'ext', 'gex', tk + '.csv')
     if not os.path.exists(f):
         _FLOW[tk] = None; return None
     g = pd.read_csv(f, parse_dates=['date']).set_index('date').sort_index()
