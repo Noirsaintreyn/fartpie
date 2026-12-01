@@ -288,7 +288,8 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
 </div>
 <button class="toggle" id="byVec" aria-pressed="true"><i></i>Color candles by vector</button>
 <button class="toggle" id="flowTog" aria-pressed="true"><i></i>Neg-gamma flow</button>
-<button class="toggle" id="zoneTog" aria-pressed="true"><i></i>GEX zones</button>
+<button class="toggle" id="zoneTog" aria-pressed="true"><i></i>Options zones</button>
+<div class="seg" role="group" aria-label="Zone layer" id="zLay"><button data-z="gamma">Gamma</button><button data-z="vanna">Vanna</button><button data-z="charm">Charm</button><button data-z="vega">Vega</button><button data-z="pcv">Put/Call vol</button></div>
 </div>
 <div class="toolbar">
 <div class="tfs"><span class="lab">Chart</span><div role="group" aria-label="Chart timeframe" id="tfChart" style="display:flex;gap:4px"></div></div>
@@ -901,7 +902,9 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
   }
 
   // ---- GEX zones: per-strike dealer gamma from the Discord heatmap's data, drawn as zone bands + a volume-profile-style bar column
-  CH.zones = true; CH.gp = null; CH.gpTk = null; try { var sv3 = JSON.parse(localStorage.getItem('lap_chart') || 'null'); if (sv3 && sv3.zones === false) CH.zones = false; } catch (e) {}
+  CH.zones = true; CH.zlay = 'gamma'; CH.gp = null; CH.gpTk = null; try { var zl = localStorage.getItem('lap_zlay'); if (zl) CH.zlay = zl; } catch (e) {}
+  function zLayBtns() { document.querySelectorAll('#zLay button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.z === CH.zlay); }); } zLayBtns();
+  $('zLay').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; CH.zlay = b.dataset.z; try { localStorage.setItem('lap_zlay', CH.zlay); } catch (x) {} zLayBtns(); zsig = ''; zoneDraw(true); }); try { var sv3 = JSON.parse(localStorage.getItem('lap_chart') || 'null'); if (sv3 && sv3.zones === false) CH.zones = false; } catch (e) {}
   $('zoneTog').addEventListener('click', function () { CH.zones = !CH.zones; try { var o = JSON.parse(localStorage.getItem('lap_chart') || '{}'); o.zones = CH.zones; localStorage.setItem('lap_chart', JSON.stringify(o)); } catch (e) {} $('zoneTog').setAttribute('aria-pressed', CH.zones); loadZones(); zoneDraw(true); });
   function loadZones() {
     $('zoneTog').setAttribute('aria-pressed', CH.zones);
@@ -916,7 +919,7 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
     if (!force && sig === zsig) return; zsig = sig;
     cv.width = r.width * dpr; cv.height = r.height * dpr; var g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, r.width, r.height);
     if (!CH.zones || !P || !P.strikes) return;
-    var K = P.strikes, N = P.net, mx = 0; N.forEach(function (v) { mx = Math.max(mx, Math.abs(v)); }); if (!mx) return;
+    var K = P.strikes, N = CH.zlay === 'pcv' ? (P.cvol || []).map(function (v, i) { return v - (P.pvol || [])[i]; }) : (P[CH.zlay === 'gamma' ? 'net' : CH.zlay] || P.net), mx = 0; N.forEach(function (v) { mx = Math.max(mx, Math.abs(v)); }); if (!mx) return;
     var axW = C1.priceScale('right').width(), W = r.width - axW, H = r.height - 26, barMax = W * 0.2;
     for (var i = 0; i < K.length; i++) {
       var ya = SR.candle.priceToCoordinate(K[i]); if (ya == null) continue;
@@ -927,7 +930,9 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
       g.fillStyle = 'rgba(' + c + ',' + (0.35 + 0.4 * f).toFixed(3) + ')'; g.fillRect(W - barMax * f, ya - hh / 2, barMax * f, Math.max(1, hh - 1));   // profile bar
     }
     g.font = '10px Inter, sans-serif'; g.textBaseline = 'bottom'; g.fillStyle = 'rgba(232,193,90,.9)'; g.textAlign = 'left';
-    g.fillText('GEX by strike · ' + (P.asof || '') + ' · red = dealers short gamma (moves extend), teal = long gamma (pins)', 8, 14);
+    var LAB = { gamma: 'dealer gamma', vanna: 'dealer vanna', charm: 'dealer charm', vega: 'dealer vega', pcv: 'put/call volume (calls minus puts)' }, S_ = P.sum || {}, fm = function (v) { if (v == null) return '–'; var a = Math.abs(v), t = a >= 1e9 ? (a / 1e9).toFixed(1) + 'B' : a >= 1e6 ? (a / 1e6).toFixed(1) + 'M' : a >= 1e3 ? (a / 1e3).toFixed(0) + 'K' : a.toFixed(0); return (v < 0 ? '-' : '') + t; };
+    g.fillText('Options by strike · ' + (LAB[CH.zlay]) + ' · ' + (P.asof || '') + ' · red = negative / put-heavy, teal = positive / call-heavy', 8, 14);
+    if (P.sum) { g.fillStyle = 'rgba(201,199,194,.85)'; g.fillText('chain now: GEX ' + fm(S_.gex) + ' · vanna ' + fm(S_.vanna) + ' · charm ' + fm(S_.charm) + ' · vega ' + fm(S_.vega) + ' · P/C vol ' + (S_.pcv == null ? '–' : S_.pcv.toFixed(2)) + ' · P/C OI ' + (S_.pcoi == null ? '–' : S_.pcoi.toFixed(2)) + ' · skew ' + (S_.skew == null ? '–' : (S_.skew * 100).toFixed(1)) + ' · IV ' + (S_.iv == null ? '–' : (S_.iv * 100).toFixed(0) + '%'), 8, 28); }
   }
   (function zloop() { try { zoneDraw(false); } catch (e) {} requestAnimationFrame(zloop); })();
   window.addEventListener('resize', function () { drawStatic(); drawHist(); zoneDraw(true); });

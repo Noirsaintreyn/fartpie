@@ -55,6 +55,7 @@ def chain(df):
     d = pd.DataFrame({'K': pd.to_numeric(K, errors='coerce'), 'call': k.astype(str).str.upper().str.startswith('C'), 'exp': pd.to_datetime(e, errors='coerce'), 'iv': pd.to_numeric(iv, errors='coerce'), 'oi': pd.to_numeric(oi, errors='coerce')})
     for key in ('delta', 'gamma', 'vega'):
         v = pick(df, key); d['w_' + key] = pd.to_numeric(v, errors='coerce') if v is not None else np.nan
+    vv = pick(df, 'vol'); d['vol'] = pd.to_numeric(vv, errors='coerce').fillna(0.0) if vv is not None else 0.0          # contract volume (put/call volume layer)
     d = d.dropna(subset=['K', 'exp', 'iv', 'oi']); d = d[(d.oi > 0) & (d.iv > 0)]
     if d.iv.median() > 3: d['iv'] = d.iv / 100                                 # percent -> decimal
     return d.reset_index(drop=True)
