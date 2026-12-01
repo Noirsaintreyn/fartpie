@@ -1,0 +1,10 @@
+===== SMALL: flips 1504, dd252 coverage 100%, share within 5% of 252d high 2%
+   deeper drawdown (winsor)  | train: n  286  +7.60pp t +1.4 | test: n  682  -0.74pp t -0.3 | 2022-23: n  316  -2.95pp t -1.2 | 2024-26: n  366  +1.28pp t +0.4 
+   deeper drawdown (raw)     | train: n  286 +16.49pp t +1.2 med  -7.6/ -4.2 <=-20% 16%/3% | test: n  682  +5.96pp t +0.9 med  -9.7/ -4.5 <=-20% 15%/2% | 2022-23: n  316  +7.45pp t +0.6 med -10.0/ -4.2 <=-20% 11%/1% | 2024-26: n  366  +4.68pp t +0.9 med  -9.5/ -5.3 <=-20% 18%/2% 
+
+===== LARGE 54: flips 12360, dd252 coverage 100%, PE-z coverage 85%, share within 5% of 252d high 23%
+   deeper drawdown           | train: n 1846  -0.19pp t -0.8 | test: n 7162  -0.20pp t -1.6 | 2022-23: n 2371  -0.12pp t -0.6 | 2024-26: n 4791  -0.21pp t -1.3 
+   cheaper vs own PE history | train: n 1510  -0.17pp t -0.8 | test: n 4638  -0.18pp t -1.4 | 2022-23: n 1416  -0.09pp t -0.5 | 2024-26: n 3222  -0.20pp t -1.3 
+   at-the-highs flag (within 5% of 252d high) vs not:
+   SMALL | train: n=4 | test: n=19 | 2022-23: n=3 | 2024-26: n=16 
+   LARGE | train: n_hi  822 at-high minus other  +0.32pp t +1.8 | test: n_hi 1976 at-high minus other  +0.27pp t +2.5 | 2022-23: n_hi  510 at-high minus other  +0.09pp t +0.5 | 2024-26: n_hi 1466 at-high minus other  +0.33pp t +2.5 
