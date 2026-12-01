@@ -72,15 +72,21 @@ def alert_tf(tk, tf, p, info, L, G):
            f"Tags: {tag(t['HA'], f'ATR {F['ATRP']:.1%}')} · {tag(t['V'], f'volume {F['VOLR']:.1f}x (bar still building)')} · {tag(t['F'], f'body {F['BODY']:.2f} ATR')}. Cuts are daily-calibrated, so read the grade loosely on {tf}.\n"
            f"Ribbon: {rtxt}.\n{_daily_ctx(tk, L)}.\nPlan: wait for the close; if it confirms, entry next bar open, exit when the {tf} vector flips back bear. Use a limit order, the book is thin. Not backtested as an alert.")
     return txt, png
+def _ladder(tk, tf, F, G, entry):
+    import json, os
+    try: P = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'atr_ladder.json')))['p']
+    except Exception: return None
+    a = G[tk]['atrp'] * G[tk]['px'] if tk in G else F['ATRP'] * entry
+    return [(float(x), entry + float(x) * a, p) for x, p in P.items() if float(x) <= 8]
 def alert_close(tk, tf, fl, L, G):
     import intraday_card as IC
     k = _Q[(tk, tf)]; q, t, F, cuts = _tags(tk, tf, k['nc']); pts = sum(t.values()); gr = 'ABCD'[3 - pts]; c = fl['close']; rtxt, _ = IC.ribbon_state(q)
-    png = IC.card(tk, tf, 'CLOSE', q, k['reg'], k['lev'], t, F, cuts, fl['prev'] if fl['prev'] == fl['prev'] else fl['lev'], daily=_daily_ctx(tk, L))
+    png = IC.card(tk, tf, 'CLOSE', q, k['reg'], k['lev'], t, F, cuts, fl['prev'] if fl['prev'] == fl['prev'] else fl['lev'], daily=_daily_ctx(tk, L), ladder=_ladder(tk, tf, F, G, c))
     tag = lambda ok, s: ('● ' if ok else '○ ') + s
     txt = (f"✅ {tk} · {tf.upper()} FLIP CONFIRMED · grade {gr} ({pts}/3)\n"
            f"The {tf} bar ending {pd.Timestamp(fl['t']) + pd.Timedelta(hours=1 if tf == '1h' else 4):%H:%M} ET closed {c:.4g}, above the old {tf} level {fl['prev']:.4g}; the vector is now bull with its level at {fl['lev']:.4g} ({fl['lev'] / c - 1:+.1%} from the close). That level is the exit: a {tf} bear flip ends the trade.\n"
            f"Tags: {tag(t['HA'], f'ATR {F['ATRP']:.1%}')} · {tag(t['V'], f'volume {F['VOLR']:.1f}x')} · {tag(t['F'], f'body {F['BODY']:.2f} ATR')} (daily cuts: ATR>{cuts['ATRP']:.1%}, vol>{cuts['VOLR']:.1f}x, body>{cuts['BODY']:.2f}).\n"
-           f"Ribbon: {rtxt}.\n{_daily_ctx(tk, L)}.\nEntry next bar open (limit). Not backtested as an alert; 1h/4h flips grade on uncalibrated cuts.")
+           f"Ribbon: {rtxt}.\n{_daily_ctx(tk, L)}.\nEntry next bar open (limit). Targets are in the chart: chance the run reaches each one.\nNot backtested as an alert; 1h/4h flips grade on uncalibrated cuts.")
     return txt, png
 def alert(tk, p, L):
     n = DS.now_et()

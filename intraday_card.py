@@ -12,7 +12,7 @@ def ribbon_state(q):
     near = m[50] == m[50] and p > m[20] and m[20] < m[50] and m[20] / m[50] - 1 > -.03
     txt = 'FULL STACK (price > 20 > 50 > 100 > 200)' if full else 'short stack (price > 20 > 50)' if short else 'converging: 20 within 3% under the 50, price above the 20' if near else 'not aligned: price above ' + (', '.join(map(str, above)) if above else 'none') + ' of the 20/50/100/200'
     return txt, m
-def card(tk, tf, kind, q, reg, lev, tags, F, cuts, level, live=None, daily=None, out=None):
+def card(tk, tf, kind, q, reg, lev, tags, F, cuts, level, live=None, daily=None, out=None, ladder=None):
     """q: OHLCV (last row = the signal bar; for a CROSS it is the still-forming bar). reg/lev: vector arrays for the completed bars (padded to len(q) here). level: the bear level that was crossed."""
     N = 80; n0 = len(q); reg = np.r_[np.asarray(reg), np.full(n0 - len(reg), np.asarray(reg)[-1])]; lev = np.r_[np.asarray(lev), np.full(n0 - len(lev), np.nan)]
     w = q.iloc[-N:]; x = np.arange(len(w)); pts = int(sum(tags.values())); grade = 'ABCD'[3 - pts]; rtxt, m = ribbon_state(q); px = float(live if live is not None else q.close.iloc[-1])
@@ -24,6 +24,8 @@ def card(tk, tf, kind, q, reg, lev, tags, F, cuts, level, live=None, daily=None,
     lw_, rw_ = np.asarray(lev[-N:]), np.asarray(reg[-N:]); ax.step(x, np.where(rw_ == 1, lw_, np.nan), color=GOOD, lw=1.7, where='post', label='vector bull'); ax.step(x, np.where(rw_ != 1, lw_, np.nan), color=BAD, lw=1.7, where='post', label='vector bear')
     ax.axhline(level, color=BAD, lw=.8, ls=':'); ax.scatter([len(w) - 1], [px], s=150, color=T1, zorder=5, marker='^' if kind == 'CLOSE' else 'D')
     ax.annotate(('CLOSE ' if kind == 'CLOSE' else 'CROSS ') + f'{px:.4g}', (len(w) - 1, px), xytext=(-78, 24), textcoords='offset points', color=T1, fontsize=10, fontweight='bold', arrowprops=dict(arrowstyle='-', color=T2, lw=.8))
+    for (xa, tp, pr) in (ladder or []): ax.axhline(tp, color=AMB, lw=.7, ls='--', alpha=.8); ax.text(len(w) - .4, tp, f' {xa:g} ATR {tp:.4g} · {pr:.0%}', color=AMB, fontsize=7.5, va='center', ha='left')
+    if ladder: ax.set_xlim(-1, len(w) + 9); ax.set_ylim(min(ax.get_ylim()[0], lev[-N:][~np.isnan(lev[-N:])].min() if np.isfinite(lev[-N:]).any() else 1e9), max(ax.get_ylim()[1], ladder[min(3, len(ladder) - 1)][1] * 1.01))
     ax.legend(loc='upper left', fontsize=7.5, facecolor=PANEL, edgecolor=GRID, labelcolor=T2, ncol=6); ax.tick_params(colors=T2, labelsize=8); plt.setp(ax.get_xticklabels(), visible=False); ax.set_ylabel('price', color=T2, fontsize=8)
     av.bar(x, w.volume.values.astype(float), color=[GOOD if c >= o else BAD for c, o in zip(w.close, w.open)], width=.7); av.plot(x, q.volume.rolling(20).mean().iloc[-N:].values, color=AMB, lw=1); av.set_ylabel('volume', color=T2, fontsize=8); av.tick_params(colors=T2, labelsize=8)
     lab = [d.strftime('%b %d %H:%M') for d in w.index]; av.set_xticks(x[::12]); av.set_xticklabels([lab[i] for i in x[::12]], fontsize=7)
@@ -43,6 +45,10 @@ def card(tk, tf, kind, q, reg, lev, tags, F, cuts, level, live=None, daily=None,
     for ln in __import__('textwrap').wrap(rtxt, 46): line(ln, T1, 9.5, False, .03)
     y[0] -= .018; line('CONTEXT', T2, 8.5, True, .03)
     for ln in __import__('textwrap').wrap(daily or 'daily vector: see the daily watch list', 50): line(ln, T1, 9, False, .03)
+    if ladder:
+        y[0] -= .018; line('TARGETS  (chance the run reaches it)', T2, 8.5, True, .03)
+        for (xa, tp, pr) in ladder: line(f'{xa:g} ATR  {tp:.4g}  ({tp / px - 1:+.0%})   {pr:.0%}', T1, 9, False, .028)
+        line('daily ATR, sub-$5 flips 2022+; not conditioned on ATRP', MUT, 7.5, False, .03)
     y[0] -= .018; line('PLAN', T2, 8.5, True, .03)
     for ln in __import__('textwrap').wrap(('Confirmed: entry next bar open; exit = the ' + tf + ' vector flipping back bear.') if kind == 'CLOSE' else ('Early warning. It is a signal only if the ' + tf + ' bar CLOSES above ' + f'{level:.4g}' + '; a confirmation follows. Limit order, not market.'), 50): line(ln, T1, 9, False, .03)
     line('Not backtested as an alert; 1h/4h ribbon research (587): thin, fading edge.', MUT, 7.5, False, .03)
