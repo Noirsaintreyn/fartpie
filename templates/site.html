@@ -288,6 +288,7 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
 </div>
 <button class="toggle" id="byVec" aria-pressed="true"><i></i>Color candles by vector</button>
 <button class="toggle" id="flowTog" aria-pressed="true"><i></i>Neg-gamma flow</button>
+<button class="toggle" id="zoneTog" aria-pressed="true"><i></i>GEX zones</button>
 </div>
 <div class="toolbar">
 <div class="tfs"><span class="lab">Chart</span><div role="group" aria-label="Chart timeframe" id="tfChart" style="display:flex;gap:4px"></div></div>
@@ -296,7 +297,7 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
 <button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Reset view" style="min-width:60px">Reset</button>
 </div>
 </div>
-<div class="chartbox" id="chartbox"><div class="chartmsg" id="chartMsg">Loading…</div></div>
+<div class="chartbox" id="chartbox"><div class="chartmsg" id="chartMsg">Loading…</div><canvas id="zoneCv" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2"></canvas></div>
 <div class="chartbox flowbox" id="flowbox" hidden><div class="flowlab" id="flowLab"></div></div>
 <div class="readout" id="readout"></div>
 <p class="note" style="margin-top:0">Scroll to zoom, drag to pan, drag an axis to stretch it. The strip underneath is the neg-gamma flow indicator: <b>NEG</b> = dealer net GEX below zero at the prior close; <b>FLOW</b> = customer flow (gamma, vanna, vega) in the bottom third of its own year; gold = both on. Names with options history only. Candles are colored by the vector on the vector timeframe you pick — blue bull, pink bear — so a 5m chart can carry the 1h vector.</p>
@@ -795,7 +796,7 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
     getJSON('/api/site/chart?ticker=' + encodeURIComponent(CH.tk) + '&tf=' + CH.tf + '&vtf=' + vtf()).then(function (j) {
       if (my !== seq) return;
       if (!j.success) { CH.data = null; $('chartMsg').textContent = j.error || 'No data'; draw(); return; }
-      CH.data = j; CH.view = null; CH.fit = true; loadFlow(); $('tkLast').textContent = j.last != null ? j.last.toFixed(2) : ''; $('chartMsg').hidden = true; draw(); loadOverlay();
+      CH.data = j; CH.view = null; CH.fit = true; loadFlow(); loadZones(); $('tkLast').textContent = j.last != null ? j.last.toFixed(2) : ''; $('chartMsg').hidden = true; draw(); loadOverlay();
     }).catch(function () { if (my === seq) $('chartMsg').textContent = 'Could not load ' + CH.tk; });
   }
   function loadOverlay() {
@@ -887,7 +888,7 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
         if (i > 0 && B[i].r === 1 && B[i - 1].r !== 1) mk.push({ time: B[i].t, position: 'belowBar', shape: 'arrowUp', color: armed ? '#e8c15a' : '#8d96a8', text: armed ? 'flip·NEG+FLOW' : 'flip', size: armed ? 1.4 : 0.8 });
       }
       SR.gex.setData(gx); SR.flow.setData(fl); SR.gp.setData(gp); SR.arm.setData(ar); SR.candle.setMarkers(mk);
-      var lv = fd.levels || {}; if (CH.tf !== 'D' || true) { pl(lv.gamma_flip, '#e8c15a', 'γ flip', 1); pl(lv.call_wall, '#5fb3a1', 'call wall', 1); pl(lv.put_wall, '#ef6f8a', 'put wall', 1); }
+      var lv = (CH.gp && CH.gp.strikes ? { gamma_flip: CH.gp.zero_gamma, call_wall: CH.gp.call_wall, put_wall: CH.gp.put_wall } : fd.levels) || {}; if (true) { pl(lv.gamma_flip, '#e8c15a', 'γ flip', 1); pl(lv.call_wall, '#5fb3a1', 'call wall', 1); pl(lv.put_wall, '#ef6f8a', 'put wall', 1); }
       var lr = R[R.length - 1], stale = (Date.now() - last) / 864e5 > 6;
       $('flowLab').innerHTML = '<b>Neg-gamma flow</b> · GEX (bn, red = negative) · gold line FLOW rank (≤ .33 = flow) · grey GEX rank · gold shade = NEG &amp; FLOW · data to ' + esc(fd.last) + (stale ? ' <span class="off">(no newer options history — strip is blank after that)</span>' : '') +
         (cur ? ' · now <span class="' + (cur.neg ? 'on' : 'off') + '">' + (cur.neg ? 'NEG' : 'pos') + '</span> <span class="' + (cur.flow != null && cur.flow <= 0.33 ? 'on' : 'off') + '">FLOW ' + (cur.flow == null ? '–' : cur.flow.toFixed(2)) + '</span>' + (cur.pcr != null ? ' · put/call vol ' + cur.pcr.toFixed(2) : '') + (cur.skew != null ? ' · skew ' + (cur.skew * 100).toFixed(1) : '') : '');
@@ -898,7 +899,38 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
     ro.push(['Chart', CH.tf]); if (CH.err) ro.push(['Note', CH.err]);
     $('readout').innerHTML = ro.map(function (x) { return '<span><b>' + esc(x[0]) + '</b>' + esc(x[1]) + '</span>'; }).join('');
   }
-  window.addEventListener('resize', function () { drawStatic(); drawHist(); });
+
+  // ---- GEX zones: per-strike dealer gamma from the Discord heatmap's data, drawn as zone bands + a volume-profile-style bar column
+  CH.zones = true; CH.gp = null; CH.gpTk = null; try { var sv3 = JSON.parse(localStorage.getItem('lap_chart') || 'null'); if (sv3 && sv3.zones === false) CH.zones = false; } catch (e) {}
+  $('zoneTog').addEventListener('click', function () { CH.zones = !CH.zones; try { var o = JSON.parse(localStorage.getItem('lap_chart') || '{}'); o.zones = CH.zones; localStorage.setItem('lap_chart', JSON.stringify(o)); } catch (e) {} $('zoneTog').setAttribute('aria-pressed', CH.zones); loadZones(); zoneDraw(true); });
+  function loadZones() {
+    $('zoneTog').setAttribute('aria-pressed', CH.zones);
+    if (!CH.zones || CH.gpTk === CH.tk) return; CH.gpTk = CH.tk; CH.gp = null;
+    getJSON('/api/site/gexprofile?ticker=' + encodeURIComponent(CH.tk)).then(function (j) { if (CH.gpTk !== CH.tk) return; CH.gp = j.success ? j : { err: j.error }; zoneDraw(true); draw(); }).catch(function () { CH.gp = { err: 'GEX profile unavailable' }; });
+  }
+  var zsig = '';
+  function zoneDraw(force) {
+    var cv = $('zoneCv'), r = box.getBoundingClientRect(), dpr = window.devicePixelRatio || 1, P = CH.gp;
+    if (!C1 || !SR.candle) return;
+    var ref = P && P.strikes ? P.strikes[0] : 0, y0 = SR.candle.priceToCoordinate(ref || 1), y1 = SR.candle.priceToCoordinate((ref || 1) * 1.01), sig = [r.width | 0, r.height | 0, CH.zones, !!(P && P.strikes), y0 == null ? 'n' : Math.round(y0), y1 == null ? 'n' : Math.round(y1)].join();
+    if (!force && sig === zsig) return; zsig = sig;
+    cv.width = r.width * dpr; cv.height = r.height * dpr; var g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, r.width, r.height);
+    if (!CH.zones || !P || !P.strikes) return;
+    var K = P.strikes, N = P.net, mx = 0; N.forEach(function (v) { mx = Math.max(mx, Math.abs(v)); }); if (!mx) return;
+    var axW = C1.priceScale('right').width(), W = r.width - axW, H = r.height - 26, barMax = W * 0.2;
+    for (var i = 0; i < K.length; i++) {
+      var ya = SR.candle.priceToCoordinate(K[i]); if (ya == null) continue;
+      var up = i + 1 < K.length ? SR.candle.priceToCoordinate(K[i + 1]) : null, dn = i > 0 ? SR.candle.priceToCoordinate(K[i - 1]) : null;
+      var hh = Math.max(2, Math.min(40, Math.abs((up != null ? up : ya - 4) - (dn != null ? dn : ya + 4)) / 2 - 0.5)); if (ya < -10 || ya > H + 10) continue;
+      var f = Math.abs(N[i]) / mx, neg = N[i] < 0, c = neg ? '235,87,87' : '95,179,161';
+      g.fillStyle = 'rgba(' + c + ',' + (0.025 + 0.11 * f).toFixed(3) + ')'; g.fillRect(0, ya - hh / 2, W, hh);                                   // zone band
+      g.fillStyle = 'rgba(' + c + ',' + (0.35 + 0.4 * f).toFixed(3) + ')'; g.fillRect(W - barMax * f, ya - hh / 2, barMax * f, Math.max(1, hh - 1));   // profile bar
+    }
+    g.font = '10px Inter, sans-serif'; g.textBaseline = 'bottom'; g.fillStyle = 'rgba(232,193,90,.9)'; g.textAlign = 'left';
+    g.fillText('GEX by strike · ' + (P.asof || '') + ' · red = dealers short gamma (moves extend), teal = long gamma (pins)', 8, 14);
+  }
+  (function zloop() { try { zoneDraw(false); } catch (e) {} requestAnimationFrame(zloop); })();
+  window.addEventListener('resize', function () { drawStatic(); drawHist(); zoneDraw(true); });
 
   // ---------------------------------------------------------------- boot
   var t0 = 'analysis'; try { t0 = localStorage.getItem('lap_tab') || t0; } catch (e) {}

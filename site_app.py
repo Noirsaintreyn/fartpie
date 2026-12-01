@@ -300,6 +300,35 @@ def site_flow():
         pass
     return jsonify({'success': True, 'ticker': tk, 'rows': rows, 'last': rows[-1]['d'] if rows else None, 'levels': lv})
 
+# ---------------------------------------------------------------- GEX-by-strike profile (the Discord heatmap's data) pushed from the Mac: push_gex_profile.py
+@app.route('/api/site/gexprofile', methods=['GET', 'POST'])
+def site_gexprofile():
+    f = os.getenv('GEXPROF_FILE', '/tmp/site_gexprofile.json')
+    if request.method == 'POST':
+        tok = os.getenv('SITE_TOKEN', '')
+        if not tok or request.headers.get('X-Site-Token', '') != tok:
+            return jsonify({'success': False, 'error': 'forbidden'}), 403
+        data = request.get_json(silent=True)
+        if not isinstance(data, dict) or not isinstance(data.get('symbols'), dict):
+            return jsonify({'success': False, 'error': 'bad payload'}), 400
+        try:
+            old = json.load(open(f))['symbols']
+        except Exception:
+            old = {}
+        old.update(data['symbols'])                                          # a push of some names keeps the others
+        json.dump({'symbols': old}, open(f, 'w'))
+        return jsonify({'success': True, 'names': sorted(old)})
+    e = _need_login()
+    if e: return e
+    tk = request.args.get('ticker', '').strip().upper()
+    try:
+        d = json.load(open(f))['symbols']
+    except Exception:
+        return jsonify({'success': False, 'error': 'no GEX profile pushed yet'}), 404
+    if tk not in d:
+        return jsonify({'success': False, 'error': f'no GEX profile for {tk} (have: {", ".join(sorted(d)) or "none"})'}), 404
+    return jsonify({'success': True, 'ticker': tk, **d[tk]})
+
 
 
 @app.route('/api/site/greeks', methods=['GET', 'POST'])
