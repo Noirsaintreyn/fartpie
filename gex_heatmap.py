@@ -83,6 +83,9 @@ def main():
             M, S, lv = matrix(df, now); asof = os.path.basename(f)[:10]; p = f'{LIVE}/gex_{sym}.png'; render(sym, M, S, lv, p, asof); ng[sym] = lv['net']
             print(sym, f"net GEX {fmt(lv['net'])}/1%  CW {lv['cw']} PW {lv['pw']} VT {lv['vt']}  -> {p}")
             if a.post: post_image(p)
+            try:
+                import push_gex_profile as PG; PG.push_df(sym, df, now)                 # same chain -> the site chart's options zones
+            except Exception as e: print(sym, 'site push skipped:', repr(e)[:100])
         except SystemExit as e: print(sym, 'skipped:', e)
         except Exception as e: print(sym, 'failed:', repr(e)[:200])
     json.dump(ng, open(f'{LIVE}/neg_gamma.json', 'w'), indent=1); print(f'wrote {LIVE}/neg_gamma.json')

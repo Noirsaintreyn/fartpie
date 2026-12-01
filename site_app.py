@@ -126,11 +126,46 @@ def _sym(tk):
     return tk + '=F' if tk in FUT else tk
 
 
+def _webull_bars(tk, tf):
+    """15m / 1h / 4h bars from the Webull market-data API (same read-only feed the screener uses; WEBULL_APP_KEY / WEBULL_APP_SECRET in this service's env).
+    1h and 4h are built from the 15m bars. None = not available here -> the caller falls back to Yahoo."""
+    if tf not in ('15m', '1h', '4h') or tk in FUT or os.getenv('SITE_WEBULL', '1') == '0':
+        return None
+    try:
+        import webull_feed as WF
+        if not WF.enabled(): return None
+        d = WF.bars15([_sym(tk)], count=int(os.getenv('SITE_WEBULL_BARS', '1000'))).get(_sym(tk))
+        if d is None or not len(d): return None
+        return _wb_frame(d, tf)
+    except Exception as ex:
+        print('webull chart bars failed:', str(ex)[:120]); return None
+
+
+def _wb_frame(d, tf):
+    t = pd.to_datetime(d['datetime'])
+    t = t.dt.tz_convert('America/New_York').dt.tz_localize(None) if getattr(t.dt, 'tz', None) is not None else t
+    df = pd.DataFrame({'dt': t.values, 'open': d['open'].values, 'high': d['high'].values, 'low': d['low'].values, 'close': d['close'].values}).dropna().sort_values('dt').drop_duplicates('dt')
+    mm = df.dt.dt.hour * 60 + df.dt.dt.minute; df = df[(mm >= 240) & (mm < 960) & (df.dt.dt.dayofweek < 5)]            # premarket + RTH, like the bot
+    if tf == '15m' or not len(df): return df.reset_index(drop=True)
+    if tf == '1h':                                                                       # premarket on the hour, RTH from 09:30 (like Yahoo's 1h bars)
+        m = df.dt.dt.hour * 60 + df.dt.dt.minute; k = np.where(m < 570, (m // 60) * 60, 570 + ((m - 570) // 60) * 60)
+        df = df.assign(dt=df.dt.dt.normalize() + pd.to_timedelta(k, unit='m'))
+        r = df.groupby('dt').agg(open=('open', 'first'), high=('high', 'max'), low=('low', 'min'), close=('close', 'last')).dropna()
+        return r.reset_index().sort_values('dt').reset_index(drop=True)
+    x = df.set_index('dt')
+    g = x.groupby([x.index.normalize(), pd.Grouper(freq='240min', origin='start_day', offset='9h30min')])
+    r = g.agg(open=('open', 'first'), high=('high', 'max'), low=('low', 'min'), close=('close', 'last')).dropna()
+    r.index = r.index.get_level_values(1); return r.reset_index().rename(columns={'dt': 'dt', r.index.name or 'index': 'dt'}).sort_values('dt').drop_duplicates('dt').reset_index(drop=True)
+
+
 def _bars(tk, tf):
     key = (tk, tf)
     hit = _bar_cache.get(key)
     if hit and time.time() - hit[0] < 120:
         return hit[1]
+    wb = _webull_bars(tk, tf)
+    if wb is not None:
+        _bar_cache[key] = (time.time(), wb); return wb
     import yfinance as yf
     interval, period, resample, _ = TF[tf]
     intraday = interval != '1d'
@@ -221,3 +256,79 @@ def site_qr():
     if not d:
         return jsonify({'success': False, 'error': 'no QR bands for today yet'}), 400
     return jsonify({'success': True, 'ticker': tk, 'qr': d, 'taus': QZ.TAUS})
+
+
+# ---------------------------------------------------------------- neg-gamma FLOW indicator data (the inputs of the neg-gamma flip model)
+_FLOW = {}
+
+
+def _flow_frame(tk):
+    """per-day, point-in-time (every value is the PRIOR close's): net GEX + own rolling-252d percentile rank, NEG flag (net_gex<0),
+    FLOW score = mean own-252d percentile of customer-flow gamma / vanna / vega (<= .33 = FLOW), put/call volume, 25d skew.
+    Same definitions as xs/report_419 (NEG, rank) and xs/report_427 (FLOW)."""
+    if tk in _FLOW: return _FLOW[tk]
+    f = os.path.join(ROOT, 'xs', 'ext', 'gex', tk + '.csv')
+    if not os.path.exists(f):
+        _FLOW[tk] = None; return None
+    g = pd.read_csv(f, parse_dates=['date']).set_index('date').sort_index()
+    rk = lambda s: s.rolling(252, min_periods=126).apply(lambda w: (w[:-1] < w[-1]).mean(), raw=True)
+    o = pd.DataFrame({'gex': g.net_gex, 'gex_pct': rk(g.net_gex), 'pcr': g.put_vol / g.call_vol.replace(0, np.nan)})
+    try:
+        G = pd.read_parquet(os.path.join(ROOT, 'live_data', 'greeks_daily.parquet')); G = G[G.tk == tk].assign(d=lambda x: pd.to_datetime(x.d)).set_index('d').sort_index()
+        o['flow'] = pd.concat([rk(G.gamma_net), rk(G.vanna_net), rk(G.vega_net)], axis=1).mean(axis=1)
+        o['skew'] = G['skew']
+    except Exception:
+        o['flow'] = np.nan; o['skew'] = np.nan
+    o = o.shift(1)                                                           # known at the prior close
+    o['neg'] = (g.net_gex.shift(1) < 0).astype(float).where(g.net_gex.shift(1).notna())
+    _FLOW[tk] = o; return o
+
+
+@app.route('/api/site/flow')
+def site_flow():
+    e = _need_login()
+    if e: return e
+    tk = request.args.get('ticker', '').strip().upper()
+    o = _flow_frame(tk)
+    if o is None:
+        return jsonify({'success': False, 'error': f'no options-flow history for {tk} (27 names with Theta data)'}), 404
+    o = o.dropna(subset=['gex']).tail(1500)
+    nn = lambda v, k: None if v != v else round(float(v), k)
+    rows = [{'d': str(i.date()), 'gex': float(r['gex']), 'gp': nn(r['gex_pct'], 3), 'pcr': nn(r['pcr'], 3), 'flow': nn(r['flow'], 3), 'skew': nn(r['skew'], 4), 'neg': int(r['neg']) if r['neg'] == r['neg'] else 0}
+            for i, r in o.iterrows()]
+    lv = None
+    try:
+        snap = json.load(open(os.getenv('GREEKS_FILE', '/tmp/site_greeks.json')))['symbols'].get(tk)
+        if snap: lv = {k: snap.get(k) for k in ('gamma_flip', 'call_wall', 'put_wall', 'gex', 'skew', 'iv', 'spot')}
+    except Exception:
+        pass
+    return jsonify({'success': True, 'ticker': tk, 'rows': rows, 'last': rows[-1]['d'] if rows else None, 'levels': lv})
+
+# ---------------------------------------------------------------- GEX-by-strike profile (the Discord heatmap's data) pushed from the Mac: push_gex_profile.py
+@app.route('/api/site/gexprofile', methods=['GET', 'POST'])
+def site_gexprofile():
+    f = os.getenv('GEXPROF_FILE', '/tmp/site_gexprofile.json')
+    if request.method == 'POST':
+        tok = os.getenv('SITE_TOKEN', '')
+        if not tok or request.headers.get('X-Site-Token', '') != tok:
+            return jsonify({'success': False, 'error': 'forbidden'}), 403
+        data = request.get_json(silent=True)
+        if not isinstance(data, dict) or not isinstance(data.get('symbols'), dict):
+            return jsonify({'success': False, 'error': 'bad payload'}), 400
+        try:
+            old = json.load(open(f))['symbols']
+        except Exception:
+            old = {}
+        old.update(data['symbols'])                                          # a push of some names keeps the others
+        json.dump({'symbols': old}, open(f, 'w'))
+        return jsonify({'success': True, 'names': sorted(old)})
+    e = _need_login()
+    if e: return e
+    tk = request.args.get('ticker', '').strip().upper()
+    try:
+        d = json.load(open(f))['symbols']
+    except Exception:
+        return jsonify({'success': False, 'error': 'no GEX profile pushed yet'}), 404
+    if tk not in d:
+        return jsonify({'success': False, 'error': f'no GEX profile for {tk} (have: {", ".join(sorted(d)) or "none"})'}), 404
+    return jsonify({'success': True, 'ticker': tk, **d[tk]})
