@@ -365,11 +365,12 @@ def _live_start(tk, f):
 
 
 def _live_run(tk, f):
+    step = 'setup'
     try:
         import webull_options_log as WL, push_gex_profile as PG
-        dc = WL.client(); last = WL.spot(dc, tk)
-        cs = WL.contracts(dc, tk, last, 35, 0.10)
-        ss = WL.snap(dc, [WL.osym(c) for c in cs if WL.osym(c)])
+        step = 'client'; dc = WL.client(); step = 'stock snapshot'; last = WL.spot(dc, tk)
+        step = 'option contracts'; cs = WL.contracts(dc, tk, last, 35, 0.10)
+        step = f'option snapshot ({len(cs)} contracts)'; ss = WL.snap(dc, [WL.osym(c) for c in cs if WL.osym(c)]); step = 'pack'
         by = {WL.osym(c): c for c in cs}; now = WL.now_et(); flat = []
         for s in ss:
             c = by.get(WL.osym(s), {})
@@ -382,4 +383,4 @@ def _live_run(tk, f):
         except Exception: old = {}
         old[tk] = p; json.dump({'symbols': old}, open(f, 'w'))
     except BaseException as ex:
-        _LIVE_ERR[tk] = (time.time(), 'Webull chain unavailable for ' + tk + ': ' + repr(ex)[:90]); print('live chain failed', tk, repr(ex)[:200], flush=True)
+        _LIVE_ERR[tk] = (time.time(), f'Webull chain unavailable for {tk} at {step}: ' + (str(ex) or repr(ex))[:170]); print('live chain failed', tk, step, (str(ex) or repr(ex))[:300], flush=True)
