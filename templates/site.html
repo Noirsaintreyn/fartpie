@@ -832,7 +832,7 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
     SR.flow.createPriceLine({ price: 0.33, color: 'rgba(232,193,90,0.55)', lineWidth: 1, lineStyle: 2, axisLabelVisible: false, title: '.33' });
     var link = function (src, dst) { src.timeScale().subscribeVisibleLogicalRangeChange(function (r) { if (r) dst.timeScale().setVisibleLogicalRange(r); }); };
     link(C1, C2);
-    C1.subscribeCrosshairMove(function (p) { if (p && p.time) C2.setCrosshairPosition(NaN, p.time, SR.flow); else C2.clearCrosshairPosition(); });
+    C1.subscribeCrosshairMove(function (p) { try { if (CH.flow && p && p.time) C2.setCrosshairPosition(NaN, p.time, SR.flow); else C2.clearCrosshairPosition(); } catch (e) {} });
     return true;
   }
   function zoomAt(f) { if (!C1 || !CH.data) return; var r = C1.timeScale().getVisibleLogicalRange(); if (!r) return; var mid = r.to - (r.to - r.from) * 0.1, w = (r.to - r.from) * f; C1.timeScale().setVisibleLogicalRange({ from: mid - w * 0.9, to: mid + w * 0.1 }); }

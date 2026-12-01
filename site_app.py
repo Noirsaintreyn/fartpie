@@ -338,7 +338,7 @@ def site_gexprofile():
             if _LIVE_ERR.get(tk) and time.time() - _LIVE_ERR[tk][0] < 300: return jsonify({'success': False, 'error': _LIVE_ERR[tk][1]}), 404
             return jsonify({'success': False, 'loading': True, 'error': 'loading the Webull options chain…'}), 202
     if not p:
-        return jsonify({'success': False, 'error': f'no options profile for {tk} (Webull keys not set on this service)'}), 404
+        return jsonify({'success': False, 'error': _BLOCK_MSG if time.time() <= _LIVE_BLOCK[0] else f'no options profile for {tk} (Webull keys not set on this service)'}), 404
     return jsonify({'success': True, 'ticker': tk, **p})
 
 
@@ -353,8 +353,12 @@ def _mkt_open():
     return n.weekday() < 5 and 570 <= m < 960
 
 
+_LIVE_BLOCK = [0.0]                                                          # Webull 417 VERIFY_FAILURE_EXCEED_LIMIT: stop calling for hours (every retry adds to the lockout)
+_BLOCK_MSG = 'Webull login on the website service is locked (verification failed 5 times). Retries are paused. Approve the pending login in the Webull app, or run /gex on the Discord bot: it pushes the chain here.'
+
+
 def _live_ok():
-    return bool(os.getenv('WEBULL_APP_KEY')) and bool(os.getenv('WEBULL_APP_SECRET'))
+    return bool(os.getenv('WEBULL_APP_KEY')) and bool(os.getenv('WEBULL_APP_SECRET')) and time.time() > _LIVE_BLOCK[0]
 
 
 def _live_start(tk, f):
@@ -383,4 +387,5 @@ def _live_run(tk, f):
         except Exception: old = {}
         old[tk] = p; json.dump({'symbols': old}, open(f, 'w'))
     except BaseException as ex:
+        if 'VERIFY_FAILURE' in str(ex) or 'HTTP Status: 417' in str(ex): _LIVE_BLOCK[0] = time.time() + 6 * 3600
         _LIVE_ERR[tk] = (time.time(), f'Webull chain unavailable for {tk} at {step}: ' + (str(ex) or repr(ex))[:170]); print('live chain failed', tk, step, (str(ex) or repr(ex))[:300], flush=True)
