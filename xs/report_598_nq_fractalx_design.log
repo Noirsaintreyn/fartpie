@@ -1,0 +1,19 @@
+sessions 2288 train 750 test 1419
+
+T1 Brier sum over rungs on test (lower better); by era
+ all     n 1288  FLAT(a) 0.9339  own-raw-% (b) 0.9724 (+4.1%)  own-ADR (c) 0.9348 (+0.1%)
+ 2018    n   76  FLAT(a) 0.8881  own-raw-% (b) 0.9675 (+8.9%)  own-ADR (c) 0.8903 (+0.3%)
+ 2022-23 n  496  FLAT(a) 0.9062  own-raw-% (b) 0.9383 (+3.5%)  own-ADR (c) 0.9050 (-0.1%)
+ 2024+   n  716  FLAT(a) 0.9580  own-raw-% (b) 0.9965 (+4.0%)  own-ADR (c) 0.9602 (+0.2%)
+
+T2 open prior highs/lows (20 sessions) as magnets / walls
+ train hi: n  569  reach obs 43.8% vs ladder 44.4%   | given reached (n 249) continue +.25 obs 67.1% vs ladder 63.6%
+ train lo: n  706  reach obs 33.3% vs ladder 33.9%   | given reached (n 235) continue +.25 obs 69.4% vs ladder 70.8%
+ test  hi: n 1178  reach obs 40.2% vs ladder 43.6%   | given reached (n 474) continue +.25 obs 66.5% vs ladder 63.3%
+ test  lo: n 1324  reach obs 36.9% vs ladder 34.9%   | given reached (n 488) continue +.25 obs 72.1% vs ladder 70.8%
+
+T3 arrival-time tercile of the +0.5 ADR touch -> P(reach +1.0 ADR by close)
+ bins: 0 = touched at the open (gap), 1 = first hour, 2 = hours 2-3, 3 = after 12:30
+  train: bin0: 58% (n 213)  bin1: 36% (n 74)  bin2: 17% (n 41)  bin3: 8% (n 51)
+  test: bin0: 61% (n 344)  bin1: 38% (n 154)  bin2: 22% (n 98)  bin3: 14% (n 80)
+  Brier on test: flat 0.2471  by-bin 0.2153
