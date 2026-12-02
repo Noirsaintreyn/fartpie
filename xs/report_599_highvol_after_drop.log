@@ -1,0 +1,35 @@
+flips 1504  train cut DROP>=1.0 ATR, VOLR>=1.73, BUYV>=1.31; corr(DROP,VOLR) 0.13
+ V high volume  (cell/rest)
+    19-21: n 143 P3  55/ 44 P8  31/ 25 win  36/ 31 med r  -7.1/ -4.8 mean r +61.0/+29.3
+    22-23: n 117 P3  46/ 41 P8  24/ 20 win  24/ 23 med r  -9.4/ -5.6 mean r  -1.5/ +9.0
+    24+: n 242 P3  48/ 41 P8  29/ 24 win  29/ 25 med r -10.0/ -7.0 mean r +14.2/ +4.5
+ B high buy-vol proxy  (cell/rest)
+    19-21: n 143 P3  50/ 47 P8  30/ 26 win  33/ 32 med r  -7.6/ -4.7 mean r +59.4/+30.1
+    22-23: n 126 P3  48/ 41 P8  22/ 20 win  22/ 24 med r -11.0/ -5.2 mean r  -3.4/+10.0
+    24+: n 242 P3  52/ 39 P8  31/ 22 win  31/ 24 med r -10.0/ -7.1 mean r +14.8/ +4.2
+ A after a drop  (cell/rest)
+    19-21: n 143 P3  46/ 49 P8  28/ 27 win  30/ 34 med r  -5.3/ -5.3 mean r +65.2/+27.2
+    22-23: n 124 P3  36/ 45 P8  17/ 22 win  21/ 25 med r  -6.1/ -6.6 mean r +17.8/ +1.8
+    24+: n 217 P3  38/ 47 P8  20/ 29 win  23/ 29 med r  -7.7/ -7.7 mean r  +2.2/+11.4
+ C CMF3 high  (cell/rest)
+    19-21: n 143 P3  45/ 49 P8  25/ 28 win  31/ 33 med r  -6.2/ -4.8 mean r +17.0/+51.3
+    22-23: n 190 P3  43/ 43 P8  18/ 23 win  21/ 26 med r  -9.2/ -5.2 mean r  +0.3/+10.7
+    24+: n 275 P3  53/ 37 P8  33/ 21 win  31/ 23 med r  -7.9/ -7.6 mean r +10.9/ +6.2
+ V&A volume after drop  (cell/rest)
+    19-21: n  39 P3  46/ 48 P8  21/ 28 win  26/ 33 med r  -8.4/ -5.0 mean r +145.2/+29.3
+    22-23: n  22 P3  32/ 43 P8  14/ 21 win  18/ 24 med r  -8.9/ -6.3 mean r  -4.9/ +6.8
+    24+: n  68 P3  41/ 44 P8  19/ 27 win  25/ 27 med r -12.1/ -7.6 mean r  +4.1/ +8.8
+ B&A buy-vol after drop  (cell/rest)
+    19-21: n  28 P3  50/ 48 P8  25/ 28 win  32/ 32 med r  -7.5/ -5.2 mean r +201.7/+28.5
+    22-23: n  12 P3  33/ 43 P8   8/ 21 win  17/ 24 med r -10.3/ -6.4 mean r  -9.7/ +6.7
+    24+: n  63 P3  43/ 44 P8  21/ 26 win  25/ 27 med r -13.5/ -7.6 mean r  +5.6/ +8.6
+ C&A  (cell/rest)
+    19-21: n  25 P3  52/ 48 P8  36/ 27 win  36/ 32 med r  -3.0/ -5.4 mean r +31.2/+40.4
+    22-23: n  38 P3  42/ 43 P8  11/ 22 win  21/ 24 med r  -6.5/ -6.4 mean r  -2.8/ +7.1
+    24+: n  65 P3  48/ 44 P8  23/ 26 win  26/ 27 med r  -9.2/ -7.6 mean r  +0.7/ +9.1
+ B&V&A  (cell/rest)
+    19-21: n  24 P3  46/ 48 P8  21/ 28 win  29/ 33 med r  -8.0/ -5.1 mean r +229.1/+28.6
+    22-23: n  11 P3  27/ 43 P8   0/ 21 win   9/ 24 med r -11.4/ -6.4 mean r -13.4/ +6.7
+    24+: n  60 P3  42/ 44 P8  20/ 26 win  25/ 27 med r -13.7/ -7.6 mean r  +5.2/ +8.6
+
+Brier test FLAT 1.2584: V 1.2558 (-0.2%)  B 1.2541 (-0.3%)  A 1.2569 (-0.1%)  C 1.2668 (+0.7%)  VA 1.2579 (-0.0%)  BA 1.2584 (+0.0%)  CA 1.2680 (+0.8%)  BVA 1.2578 (-0.0%)
