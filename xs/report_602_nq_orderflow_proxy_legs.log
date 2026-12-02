@@ -1,0 +1,53 @@
+1m->5m close match with the ET 5m file: 1.0 over 205278 bars
+trades 2242 {'M1': 462, 'R1': 74, 'RA': 329, 'RULES': 319, 'V15a': 1058}
+
+rows 1929; flag rates EXH 30% ABS 1%; FLOW terciles cuts [0.053 0.208]
+
+PER LEG, flagged vs rest, eras A(2018-21) | B(2022+) as "flagged|rest": mean pts, t
+ POOLED (n 1929): all A +11.56 B +24.39
+   FLOW top third vs bottom   A: n 329 vs 345  mean  +8.49 vs +13.06  t(a) +3.6
+   FLOW top third vs bottom   B: n 314 vs 298  mean +25.37 vs +16.22  t(a) +4.8
+   EXH exhaustion vs rest     A: n 321 vs 677  mean +14.68 vs +10.08  t(a) +5.2
+   EXH exhaustion vs rest     B: n 254 vs 677  mean +17.60 vs +26.94  t(a) +4.0
+   ABS absorption vs rest     A: n   9 vs 989  mean +12.46 vs +11.55  t(a) +1.0
+   ABS absorption vs rest     B: n   2 vs 929  mean +118.75 vs +24.19  t(a) +nan
+ M1 (n 458): all A +29.08 B +46.71
+   FLOW top third vs bottom   A: n  52 vs 107  mean +23.89 vs +25.13  t(a) +4.5
+   FLOW top third vs bottom   B: n  71 vs  70  mean +60.52 vs +27.62  t(a) +5.9
+   EXH exhaustion vs rest     A: n  73 vs 166  mean +32.79 vs +27.45  t(a) +5.4
+   EXH exhaustion vs rest     B: n  47 vs 172  mean +48.81 vs +46.14  t(a) +4.0
+   ABS absorption vs rest     A: n   2 vs 237  mean +48.75 vs +28.92  t(a) +nan
+   ABS absorption vs rest     B: n   0 vs 219  mean   +nan vs +46.71  t(a) +nan
+ R1 (n 74): all A +11.67 B +34.72
+   FLOW top third vs bottom   A: n   3 vs  27  mean  +7.01 vs +21.88  t(a) +0.5
+   FLOW top third vs bottom   B: n   0 vs  26  mean   +nan vs +32.00  t(a) +nan
+   EXH exhaustion vs rest     A: n   3 vs  35  mean +15.37 vs +11.35  t(a) +1.7
+   EXH exhaustion vs rest     B: n   8 vs  28  mean +51.63 vs +29.89  t(a) +6.7
+   ABS absorption vs rest     A: n   0 vs  38  mean   +nan vs +11.67  t(a) +nan
+   ABS absorption vs rest     B: n   0 vs  36  mean   +nan vs +34.72  t(a) +nan
+ RA (n 326): all A +8.63 B +11.45
+   FLOW top third vs bottom   A: n  52 vs  46  mean +12.98 vs  +9.96  t(a) +2.1
+   FLOW top third vs bottom   B: n  57 vs  55  mean  +7.79 vs  +6.92  t(a) +1.0
+   EXH exhaustion vs rest     A: n  52 vs  97  mean +11.87 vs  +6.89  t(a) +1.8
+   EXH exhaustion vs rest     B: n  52 vs 125  mean +11.95 vs +11.25  t(a) +1.6
+   ABS absorption vs rest     A: n   0 vs 149  mean   +nan vs  +8.63  t(a) +nan
+   ABS absorption vs rest     B: n   1 vs 176  mean +74.00 vs +11.10  t(a) +nan
+ RULES (n 318): all A +5.87 B +14.85
+   FLOW top third vs bottom   A: n  52 vs  70  mean  +7.24 vs  +3.89  t(a) +6.8
+   FLOW top third vs bottom   B: n  50 vs  57  mean +16.20 vs +11.54  t(a) +17.9
+   EXH exhaustion vs rest     A: n  47 vs 121  mean  +6.38 vs  +5.67  t(a) +4.8
+   EXH exhaustion vs rest     B: n  46 vs 104  mean +16.61 vs +14.08  t(a) +24.9
+   ABS absorption vs rest     A: n   3 vs 165  mean  -3.59 vs  +6.04  t(a) -0.3
+   ABS absorption vs rest     B: n   0 vs 150  mean   +nan vs +14.85  t(a) +nan
+ V15a (n 753): all A +4.62 B +19.98
+   FLOW top third vs bottom   A: n 170 vs  95  mean  +2.81 vs  +5.22  t(a) +0.8
+   FLOW top third vs bottom   B: n 136 vs  90  mean +17.77 vs +11.46  t(a) +1.8
+   EXH exhaustion vs rest     A: n 146 vs 258  mean  +9.28 vs  +1.98  t(a) +1.9
+   EXH exhaustion vs rest     B: n 101 vs 248  mean  +3.74 vs +26.59  t(a) +0.5
+   ABS absorption vs rest     A: n   4 vs 400  mean  +6.35 vs  +4.60  t(a) +0.5
+   ABS absorption vs rest     B: n   1 vs 348  mean +163.50 vs +19.57  t(a) +nan
+
+POOLED by era (flagged vs comparison), mean pts / n
+ FLOW top vs bottom: 19-21: +10.78 (n 231) vs +12.53  2018: +3.08 (n 98) vs +14.92  22-23: +25.82 (n 186) vs +16.60  24+: +24.72 (n 128) vs +15.91
+ EXH vs rest: 19-21: +16.21 (n 241) vs +10.30  2018: +10.06 (n 80) vs +9.39  22-23: +18.26 (n 148) vs +25.73  24+: +16.68 (n 106) vs +28.18
+ ABS vs rest: 19-21: +8.82 (n 5) vs +12.21  2018: +17.01 (n 4) vs +9.49  22-23: +118.75 (n 2) vs +23.09  24+: +nan (n 0) vs +25.41
