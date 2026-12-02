@@ -255,8 +255,11 @@ def main():
         SCREENER_RUNNING['on'] = False
         if os.environ.get('WEBULL_APP_KEY') and os.environ.get('WEBULL_APP_SECRET'):      # Nov 26 2026: today's option volume from the Webull API, after the close
             try:
-                rc, tail = run_tail([sys.executable, '-u', 'tools/webull_optvol.py']); log('webull optvol rc', rc, tail[-200:])
-                if rc != 0: notify(f'⚠️ Webull option-volume pull failed (exit {rc}):\n```{tail[-600:]}```')
+                for k in range(4):                                    # Dec 2 2026: the token check hit Webull's 429 (rate limit) at 16:16; wait and retry before bothering Discord
+                    rc, tail = run_tail([sys.executable, '-u', 'tools/webull_optvol.py']); log('webull optvol rc', rc, 'try', k + 1, tail[-200:])
+                    if rc == 0 or not ('429' in tail or 'TOO_MANY' in tail): break
+                    time.sleep(300)
+                if rc != 0: notify(f'⚠️ Webull option-volume pull failed (exit {rc}, {k + 1} tries):\n```{tail[-600:]}```')
             except Exception as e: log('webull optvol error', str(e)[:100])
         done = dt.datetime.now(ET).date()
         if os.environ.get('SERVICE_ONCE'): return

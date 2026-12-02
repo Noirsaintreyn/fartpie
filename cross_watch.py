@@ -128,6 +128,7 @@ def run_loop():
         try:
             n = DS.now_et(); m = n.hour * 60 + n.minute
             if n.weekday() >= 5 or not (235 <= m < 1200): time.sleep(300); continue
+            if 963 <= m < 985: time.sleep(60); continue                  # Dec 2 2026: stay off the Webull API 16:03-16:25 so the after-close option-volume pull gets its token check (it hit 429)
             lv = _load(LV_F, {})
             if lv.get('built') != str(n.date()): lv = build_levels()
             if lv.get('gate') and time.time() - lv.get('intra_t', 0) > (45 if m % 30 < 4 else 300) and 570 <= m < 965:   # right after each :00/:30 bar close, refresh fast so the CLOSE confirmation is on time
