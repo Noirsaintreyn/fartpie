@@ -152,7 +152,7 @@ def scan(dry=False, asof_check=True):
             print(cap); sent = True if dry else post(cap, pages)
         except Exception as e: print('  ! report card', str(e)[:100])
         if not sent: full = t + ('\n\n' + sc_text(a) if a.get('sc') else '') + ('\n\n' + rep if rep else ''); print(full); (None if dry else post(full, ([fcard] if fcard else []) + ([path] if path else []) or None))
-        st['pos'][tk] = dict(px=a['px'], day=str(a['day']), lev=a['lev'])
+        st['pos'][tk] = dict(px=a['px'], day=str(a['day']), lev=a['lev'], atrp=float(a['F']['ATRP']))
     print(f'daily_small: {len(D)} names, {len(fired)} alerts, {len(exits)} exits')
     if not dry: save_state(st)
     return fired, exits

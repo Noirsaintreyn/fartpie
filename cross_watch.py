@@ -93,6 +93,50 @@ def alert(tk, p, L):
     return (f"⚡ CROSSING {tk} {p:.2f} — through its daily vector level {L['lev']:.2f} ({p / L['lev'] - 1:+.1%}) at {n:%H:%M} ET (prior close {L['px']:.2f}).\n"
             f"Early warning only: the daily flip is confirmed on the CLOSE and an intraday cross can fail by then; the after-close alert is the backtested signal. "
             f"ATRP {L['atr' if 'atr' in L else 'atrp']:.1%} · 20d median volume ${L['dv'] / 1e6:.1f}M. Late fills here are thin: use a limit.")
+
+# ---------------------------------------------------------------- Dec 2 2026: next-rung updates (Rey: 'add the probability we reach next target')
+# Reports 595/596: after a flip has run y ATR it goes on to the next rung ~55-80% of the time (stable across eras, age-free), so the useful update is the
+# chance of the NEXT rung given the run so far. Rungs are daily-ATR multiples from the entry; the exit stays the vector. Tracks daily after-close positions
+# (live/daily_small_state.json 'pos', entry = flip close, needs 'atrp') and 1h/4h CLOSE alerts sent from here. RUNG_OFF=1 disables.
+RUNG_F = f'{LIVE}/rung_state.json'; RUNGS = [1, 2, 3, 5, 8, 13]
+def _lad():
+    try: return {float(k): v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'atr_ladder.json')))['p'].items()}
+    except Exception: return None
+def rung_add(R, tk, src, entry, atr, lev):
+    k = f'{tk}|{src}'
+    if k not in R and atr and atr == atr and atr > 0: R[k] = dict(tk=tk, src=src, entry=float(entry), atr=float(atr), lev=float(lev) if lev == lev else None, t0=time.time(), posted=[])
+def rung_text(r, p, e, S):
+    i = RUNGS.index(r); nxt = [x for x in RUNGS[i + 1:i + 3]]; cond = lambda x: S[x] / S[r] if S.get(r) else float('nan')
+    px = lambda x: e['entry'] + x * e['atr']
+    src = {'D': 'daily flip', '1h': '1h flip', '4h': '4h flip'}.get(e['src'], e['src'])
+    t = f"\U0001fa9c {e['tk']} +{r:g} ATR \u2014 {p:.2f} ({p / e['entry'] - 1:+.0%} from the {src} entry {e['entry']:.2f})\n"
+    t += f"Where it stands: {S[r]:.0%} of sub-$5 flips get this far (2022+ daily history)."
+    if nxt: t += "\nFrom here: " + ', '.join(f"{cond(x):.0%} reach {x:g} ATR ({px(x):.2f})" for x in nxt) + ". Each rung reached has kept going most of the time, so the return sits in the tail."
+    t += "\n" + (f"No fixed target: the exit is still the vector, bear flip on a close below {e['lev']:.2f}." if e['lev'] else "No fixed target: the exit is still the vector bear flip.") + " Pooled history (not name-specific); rungs are daily-ATR multiples."
+    return t
+def rung_check(st, dry=False):
+    if os.getenv('RUNG_OFF') == '1': return []
+    S = _lad()
+    if not S: return []
+    R = _load(RUNG_F, {}); out = []
+    try:
+        for tk, p in (_load(f'{LIVE}/daily_small_state.json', {}).get('pos') or {}).items():                 # daily after-close positions (entry = flip close)
+            if p.get('atrp'): rung_add(R, tk, 'D', p['px'], p['atrp'] * p['px'], p.get('lev', float('nan')))
+        live = set((_load(f'{LIVE}/daily_small_state.json', {}).get('pos') or {}))
+        for k in [k for k, e in R.items() if (e['src'] == 'D' and e['tk'] not in live) or time.time() - e['t0'] > 40 * 86400 or 13 in e['posted']]: R.pop(k)     # exited / old / done
+        if not R: json.dump(R, open(RUNG_F, 'w')); return []
+        P = WF.prices(sorted({e['tk'] for e in R.values()}))
+        for k, e in list(R.items()):
+            p = P.get(e['tk'])
+            if p is None or p != p: continue
+            if e['lev'] and p < e['lev'] and e['src'] != 'D': R.pop(k); continue                              # lost the vector level: stop (daily positions stop when the daily job posts the SELL)
+            hit = [r for r in RUNGS if p >= e['entry'] + r * e['atr']]
+            if not hit or hit[-1] in e['posted'] or hit[-1] not in S: continue
+            r = hit[-1]; e['posted'] += [x for x in RUNGS if x <= r and x not in e['posted']]
+            txt = rung_text(r, p, e, S); log(txt.split('\n')[0]); out.append(f"{e['tk']}:+{r:g}ATR")
+            if not dry: DS.post(txt)
+    finally: json.dump(R, open(RUNG_F, 'w'))
+    return out
 def poll(lv, st, dry=False):
     L = lv.get('levels', {}); G = lv.get('gate', {}); I = lv.get('intra', {}); FL = lv.get('flips', {}); hit = []
     def send(txt, png):
@@ -103,10 +147,15 @@ def poll(lv, st, dry=False):
             k = f"{tk}|{tf}|C|{fl['t']}"
             if k in st['seen']: continue
             st['seen'].append(k)
-            try: send(*alert_close(tk, tf, fl, L, G)); hit.append(f'{tk}:{tf}:close')
+            try:
+                send(*alert_close(tk, tf, fl, L, G)); hit.append(f'{tk}:{tf}:close')
+                if not dry and tk in G:
+                    R = _load(RUNG_F, {}); rung_add(R, tk, tf, fl['close'], (G[tk].get('atrp') or G[tk].get('atr')) * G[tk]['px'], fl.get('lev', float('nan'))); json.dump(R, open(RUNG_F, 'w'))
             except Exception as e: log('close alert error', tk, tf, str(e)[:100])
     todo = [(t, 'D', L[t]['lev'], None) for t in L if f"{t}|{lv['built']}" not in st['seen']]
     # 1h/4h: CLOSE confirmations only (Rey, Dec 1: 'I don't need crosses, just closed above'); alert_tf (the intrabar cross post) is kept but not sent
+    try: hit += rung_check(st, dry)
+    except Exception as e: log('rung check error', str(e)[:100])
     if not todo: return hit
     P = WF.prices(sorted({t for t, _, _, _ in todo}))
     for tk, tf, lev, info in todo:
