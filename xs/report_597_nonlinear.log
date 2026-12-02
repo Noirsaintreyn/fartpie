@@ -1,0 +1,28 @@
+
+FORWARD (train 2019-21 -> test 2022+): train 428 test 1076
+  PA>=1    Brier flat 0.2256  linear 0.2300 (+2.0%)  GBM 0.2343 (+3.8%)
+  PA>=2    Brier flat 0.2509  linear 0.2537 (+1.1%)  GBM 0.2617 (+4.3%)
+  PA>=3    Brier flat 0.2477  linear 0.2501 (+1.0%)  GBM 0.2527 (+2.0%)
+  PA>=5    Brier flat 0.2198  linear 0.2236 (+1.8%)  GBM 0.2217 (+0.9%)
+  PA>=8    Brier flat 0.1826  linear 0.1848 (+1.2%)  GBM 0.1856 (+1.7%)
+  PA>=13   Brier flat 0.1319  linear 0.1343 (+1.8%)  GBM 0.1355 (+2.8%)
+  win      Brier flat 0.1941  linear 0.1989 (+2.5%)  GBM 0.2027 (+4.5%)
+  SUM      flat 1.4524  linear 1.4755 (+1.59%)  GBM 1.4943 (+2.88%)
+  permutation importance (Brier up when shuffled; PA>=3 + win): SPD1 +0.0083, DIST +0.0048, ACC +0.0019, VOLR +0.0015, ATRP +0.0005, BODY +0.0001, WK +0.0000
+
+REVERSE (train 2022+ -> test 2019-21): train 1076 test 428
+  PA>=1    Brier flat 0.2136  linear 0.2165 (+1.4%)  GBM 0.2224 (+4.2%)
+  PA>=2    Brier flat 0.2481  linear 0.2476 (-0.2%)  GBM 0.2505 (+1.0%)
+  PA>=3    Brier flat 0.2515  linear 0.2536 (+0.9%)  GBM 0.2511 (-0.1%)
+  PA>=5    Brier flat 0.2336  linear 0.2359 (+1.0%)  GBM 0.2315 (-0.9%)
+  PA>=8    Brier flat 0.1999  linear 0.2021 (+1.1%)  GBM 0.1983 (-0.8%)
+  PA>=13   Brier flat 0.1612  linear 0.1629 (+1.1%)  GBM 0.1597 (-0.9%)
+  win      Brier flat 0.2245  linear 0.2306 (+2.7%)  GBM 0.2250 (+0.2%)
+  SUM      flat 1.5323  linear 1.5492 (+1.11%)  GBM 1.5385 (+0.40%)
+  permutation importance (Brier up when shuffled; PA>=3 + win): DIST +0.0164, ATRP +0.0031, ACC +0.0005, BODY +0.0001, SPD1 +0.0000, VOLR -0.0004, WK -0.0005
+
+Partial dependence P(PA>=3) (full-data fit, shape only):
+  BODY  at deciles 10/30/50/70/90: 40%  43%  46%  46%  47%
+  VOLR  at deciles 10/30/50/70/90: 43%  46%  46%  46%  47%
+  SPD1  at deciles 10/30/50/70/90: 45%  45%  44%  46%  46%
+  ATRP  at deciles 10/30/50/70/90: 42%  44%  44%  45%  47%

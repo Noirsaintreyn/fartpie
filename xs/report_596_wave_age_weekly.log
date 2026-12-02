@@ -1,0 +1,12 @@
+flips 1504  corr(my PA path peak, PEAK/ATRP) = 1.0  median 2.33 2.47
+
+A) continuation by arrival age (age terciles from train); P(next rung | reached y)
+ 1->2: age cuts [2. 4.]  P(next) fast/mid/slow train 79/79/85  test 80/79/80  n_te 710  Brier flat 0.1637 age 0.1644 (+0.4%)
+ 2->3: age cuts [4. 9.]  P(next) fast/mid/slow train 83/92/89  test 84/89/81  n_te 564  Brier flat 0.1332 age 0.1335 (+0.2%)
+ 3->5: age cuts [ 7. 15.]  P(next) fast/mid/slow train 86/72/77  test 79/76/68  n_te 476  Brier flat 0.1922 age 0.1931 (+0.5%)
+ 5->8: age cuts [11. 24.]  P(next) fast/mid/slow train 78/70/68  test 73/67/77  n_te 354  Brier flat 0.1990 age 0.2013 (+1.1%)
+
+B) weekly vector state at the flip (1=bull)
+ Brier FLAT 1.2584  weekly 1.2663 (+0.63%)  share weekly-bull: train 25% test 21%
+  weekly bear: n 320|852  P(>=3ATR) 49|43%  P(>=8ATR) 28|24%  median r -0.048|-0.075
+  weekly bull: n 108|224  P(>=3ATR) 44|44%  P(>=8ATR) 24|25%  median r -0.064|-0.056
