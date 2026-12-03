@@ -1,0 +1,36 @@
+
+===== SPY from 1993-02-01: 8517 days, 94 round trips
+  FULL     CAGR strat  +5.09% vs BH +10.66% | maxDD  -47.1% vs  -55.4% (ratio 0.85) | Calmar  0.11 vs  0.19 | in mkt  73%  
+  2000-09  CAGR strat  +2.57% vs BH  +7.64% | maxDD  -47.1% vs  -55.4% (ratio 0.85) | Calmar  0.05 vs  0.14 | in mkt  66%  
+  2010-17  CAGR strat  +5.43% vs BH +13.78% | maxDD  -19.3% vs  -20.1% (ratio 0.96) | Calmar  0.28 vs  0.68 | in mkt  83%  
+  2018     CAGR strat -10.03% vs BH  -6.44% | maxDD  -15.7% vs  -19.0% (ratio 0.83) | Calmar -0.64 vs -0.34 | in mkt  43%  
+  2019-21  CAGR strat +20.18% vs BH +26.72% | maxDD   -9.4% vs  -32.0% (ratio 0.29) | Calmar  2.15 vs  0.83 | in mkt  84%  
+  2022-23  CAGR strat  -4.72% vs BH  +1.14% | maxDD  -24.9% vs  -26.3% (ratio 0.95) | Calmar -0.19 vs  0.04 | in mkt  67%  
+  2024-26  CAGR strat +17.70% vs BH +17.92% | maxDD   -9.1% vs  -19.8% (ratio 0.46) | Calmar  1.94 vs  0.91 | in mkt  87%  PASS
+   2018: strat  -10.0% (DD -15.7) vs BH   -6.4% (DD -19.0)  in mkt  43%
+   2019: strat  +14.2% (DD  -6.6) vs BH  +34.0% (DD  -6.6)  in mkt  80%
+   2020: strat  +22.1% (DD  -9.4) vs BH  +18.2% (DD -32.0)  in mkt  75%
+   2021: strat  +24.6% (DD  -4.8) vs BH  +28.6% (DD  -5.0)  in mkt  96%
+   2022: strat  -22.7% (DD -23.2) vs BH  -18.0% (DD -26.3)  in mkt  45%
+   2023: strat  +17.6% (DD  -8.8) vs BH  +24.7% (DD  -9.6)  in mkt  90%
+   2024: strat  +26.4% (DD  -9.1) vs BH  +26.4% (DD  -9.1)  in mkt 100%
+   2025: strat  +17.7% (DD  -5.5) vs BH  +17.7% (DD -19.8)  in mkt  80%
+   2026: strat   +7.8% (DD  -5.0) vs BH   +8.5% (DD  -9.7)  in mkt  81%
+
+===== QQQ from 1999-03-10: 6976 days, 78 round trips
+  FULL     CAGR strat  +9.42% vs BH +10.40% | maxDD  -45.3% vs  -83.1% (ratio 0.55) | Calmar  0.21 vs  0.13 | in mkt  68%  PASS
+  2000-09  CAGR strat  +8.89% vs BH  -0.65% | maxDD  -45.3% vs  -83.1% (ratio 0.55) | Calmar  0.20 vs -0.01 | in mkt  52%  PASS
+  2010-17  CAGR strat  +8.32% vs BH +17.76% | maxDD  -19.3% vs  -17.4% (ratio 1.11) | Calmar  0.43 vs  1.02 | in mkt  81%  
+  2018     CAGR strat  -0.69% vs BH  -2.75% | maxDD  -11.4% vs  -22.1% (ratio 0.51) | Calmar -0.06 vs -0.12 | in mkt  63%  PASS
+  2019-21  CAGR strat +19.68% vs BH +39.06% | maxDD  -13.8% vs  -27.6% (ratio 0.50) | Calmar  1.42 vs  1.42 | in mkt  82%  
+  2022-23  CAGR strat  +1.03% vs BH  +1.58% | maxDD  -24.8% vs  -36.3% (ratio 0.68) | Calmar  0.04 vs  0.04 | in mkt  57%  
+  2024-26  CAGR strat +13.98% vs BH +19.15% | maxDD  -15.6% vs  -24.2% (ratio 0.64) | Calmar  0.90 vs  0.79 | in mkt  85%  
+   2018: strat   -0.7% (DD -11.4) vs BH   -2.7% (DD -22.1)  in mkt  63%
+   2019: strat  +15.6% (DD  -9.3) vs BH  +43.2% (DD -10.0)  in mkt  81%
+   2020: strat  +32.2% (DD -13.8) vs BH  +47.8% (DD -27.6)  in mkt  77%
+   2021: strat  +12.2% (DD -12.7) vs BH  +27.2% (DD  -9.0)  in mkt  88%
+   2022: strat  -22.9% (DD -23.6) vs BH  -32.2% (DD -36.3)  in mkt  24%
+   2023: strat  +32.4% (DD -12.2) vs BH  +52.1% (DD -10.3)  in mkt  90%
+   2024: strat  +20.6% (DD -15.6) vs BH  +27.5% (DD -15.6)  in mkt  94%
+   2025: strat  +15.7% (DD -10.3) vs BH  +21.2% (DD -24.2)  in mkt  82%
+   2026: strat   +4.7% (DD  -9.5) vs BH   +7.7% (DD -18.9)  in mkt  78%
