@@ -1,0 +1,20 @@
+
+===== SMALL gated daily flips (net per trade, on minus off): n 638; prevalence C1 67% C2 20% C3 56% C4 15% CONS3 18% CONS 1%
+  CONS  | train: n/a (on 0) | test: n/a (on 9) | 22-23: n/a (on 8) | 24-26: n/a (on 1) 
+  CONS3 | train: on   17  -32.51pp t -0.9 | test: on  101   +1.25pp t +0.1 | 22-23: on   38   -9.04pp t -0.5 | 24-26: on   61   -3.31pp t -0.4 
+  C1    | train: on  112  +10.73pp t +0.5 | test: on  314  -11.97pp t -0.7 | 22-23: on  111  -33.57pp t -0.9 | 24-26: on  197   -3.49pp t -0.4 
+  C2    | train: on   23  +41.49pp t +0.6 | test: on  107   -1.70pp t -0.1 | 22-23: on   37  -13.86pp t -0.8 | 24-26: on   69   -5.32pp t -0.6 
+  C3    | train: on   87  -54.89pp t -1.5 | test: on  272  +11.73pp t +1.2 | 22-23: on  100  +30.15pp t +1.5 | 24-26: on  167   -6.23pp t -0.8 
+  C4    | train: on   27  +28.77pp t +0.5 | test: on   69  -16.26pp t -2.2 | 22-23: on   38  -17.27pp t -1.0 | 24-26: on   30  -10.57pp t -1.8 
+
+===== LARGE b302 (return per flip, on minus off): n 12360; prevalence C1 68% C2 25% C3 43% C4 36% CONS3 24% CONS 4%
+  CONS  | train: on  137   +0.60pp t +1.8 | test: on  367   -0.18pp t -1.0 | 22-23: on   91   +0.29pp t +0.7 | 24-26: on  276   -0.34pp t -1.8 
+  CONS3 | train: on  697   +0.08pp t +0.4 | test: on 2217   +0.01pp t +0.1 | 22-23: on  615   +0.10pp t +0.6 | 24-26: on 1602   -0.03pp t -0.2 
+  C1    | train: on 1907   +0.27pp t +1.5 | test: on 6533   -0.04pp t -0.5 | 22-23: on 2026   +0.07pp t +0.5 | 24-26: on 4507   -0.10pp t -0.9 
+  C2    | train: on  715   +0.10pp t +0.5 | test: on 2418   +0.04pp t +0.4 | 22-23: on  703   +0.22pp t +1.4 | 24-26: on 1715   -0.03pp t -0.2 
+  C3    | train: on 1226   +0.06pp t +0.3 | test: on 4050   +0.01pp t +0.1 | 22-23: on 1107   +0.09pp t +0.8 | 24-26: on 2943   -0.03pp t -0.2 
+  C4    | train: on 1076   +0.29pp t +1.5 | test: on 3431   -0.07pp t -0.6 | 22-23: on  996   -0.15pp t -0.8 | 24-26: on 2435   -0.04pp t -0.3 
+  after chop, from CONS3       n   26 net  +28.69% med -12.25% win  27%
+  after chop, not CONS3        n   97 net  +32.21% med -14.09% win  34%
+  not after chop, CONS3        n   92 net  +16.79% med -12.93% win  24%
+  not after chop, not CONS3    n  423 net  +33.19% med -10.43% win  32%
