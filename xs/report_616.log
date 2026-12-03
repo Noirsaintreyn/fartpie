@@ -1,0 +1,25 @@
+flips 638 | whipsaw rate of E1 exits (price closes back above the bull line within 10 sessions): 51% | by era {'2018': 0.56, '2019-21': 0.59, '2022-23': 0.53, '2024-26': 0.46}
+
+== ALL n 638: E1 net +30.49% med -11.03%
+   E2: net  +29.66% med -11.87% win  30%  paired diff  -0.83pp t -1.2  confirmed on 94% of trades
+   E3: net  +29.32% med -11.84% win  31%  paired diff  -1.17pp t -5.5  confirmed on 94% of trades
+   E4: net  +28.79% med -12.32% win  30%  paired diff  -1.71pp t -4.0  confirmed on 48% of trades
+
+== 2019-21 n 175: E1 net +73.33% med -4.74%
+   E2: net  +71.55% med  -5.66% win  45%  paired diff  -1.78pp t -0.9  confirmed on 93% of trades
+   E3: net  +71.74% med  -5.49% win  45%  paired diff  -1.59pp t -2.9  confirmed on 93% of trades
+   E4: net  +71.64% med  -6.74% win  43%  paired diff  -1.69pp t -1.2  confirmed on 47% of trades
+
+== 2022-23 n 175: E1 net +12.02% med -13.98%
+   E2: net  +11.36% med -13.78% win  22%  paired diff  -0.65pp t -0.8  confirmed on 95% of trades
+   E3: net  +10.74% med -14.03% win  21%  paired diff  -1.27pp t -2.9  confirmed on 92% of trades
+   E4: net  +10.49% med -15.03% win  21%  paired diff  -1.53pp t -2.3  confirmed on 50% of trades
+
+== 2024-26 n 279: E1 net +12.78% med -11.79%
+   E2: net  +11.98% med -12.76% win  27%  paired diff  -0.80pp t -2.2  confirmed on 95% of trades
+   E3: net  +11.89% med -12.93% win  28%  paired diff  -0.89pp t -6.0  confirmed on 96% of trades
+   E4: net  +10.93% med -13.21% win  26%  paired diff  -1.85pp t -7.5  confirmed on 48% of trades
+
+SPY long-only 2018-2026 CAGR / maxDD: E1 +9.71% / -24.9%  E2 +9.50% / -22.3%  E3 +9.90% / -24.1%  E4 +9.09% / -24.3%  BH +13.76% / -32.0%
+
+QQQ long-only 2018-2026 CAGR / maxDD: E1 +11.06% / -25.3%  E2 +10.14% / -28.1%  E3 +10.01% / -25.3%  E4 +10.35% / -28.1%  BH +18.41% / -36.7%
