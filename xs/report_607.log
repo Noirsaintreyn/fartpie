@@ -1,0 +1,43 @@
+trades 3421; per tf {'1h': 2745, '4h': 676}; names 220; years {2024: 1099, 2025: 1283, 2026: 1039}
+
+===== 1h: ALL flips
+  ALL        n 2745  gross  +3.08%  net  +2.08% (t +3.1)  median net  -4.99%  win(net>0)  26%  peak  20.9%  bars 51.1
+ by grade (pooled):
+  A          n    5  gross -11.21%  net -12.21% (t +nan)  median net -12.58%  win(net>0)  20%  peak  13.3%  bars 35.8
+  B          n  883  gross  +5.91%  net  +4.91% (t +2.8)  median net  -6.39%  win(net>0)  30%  peak  29.4%  bars 60.4
+  C          n  975  gross  +1.41%  net  +0.41% (t +0.6)  median net  -5.18%  win(net>0)  27%  peak  17.9%  bars 51.3
+  D          n  882  gross  +2.16%  net  +1.16% (t +1.6)  median net  -4.30%  win(net>0)  21%  peak  15.8%  bars 41.7
+ by grade and year (net mean, n):
+  A: 2024: -13.75% (n   2)  2025: -11.19% (n   3)  2026:   +nan% (n   0)
+  B: 2024:  +8.36% (n 303)  2025:  +7.25% (n 328)  2026:  -2.29% (n 252)
+  C: 2024:  +1.36% (n 297)  2025:  +1.68% (n 355)  2026:  -1.86% (n 323)
+  D: 2024:  -0.48% (n 262)  2025:  +3.98% (n 354)  2026:  -0.97% (n 266)
+ tags alone, ON vs OFF (net mean, n):
+  HA: ON -11.42% (n 13) | OFF  +2.14% (n 2732)  by year ON-OFF: 2024: -16.87  2025: -14.63  2026: -9.38
+  V: ON  +3.89% (n 1168) | OFF  +0.73% (n 1577)  by year ON-OFF: 2024: +6.16  2025: +2.68  2026: -0.02
+  F: ON  +2.85% (n 1575) | OFF  +1.03% (n 1170)  by year ON-OFF: 2024: +5.72  2025: +1.41  2026: -1.38
+  grade A+B vs C+D: +4.81% (n 888) vs +0.77% (n 1857); by year 2024: +8.22|+0.50  2025: +7.08|+2.83  2026: -2.29|-1.46
+ daily vector BEAR at the flip vs not:
+  dbear      n 1922  gross  +2.61%  net  +1.61% (t +1.9)  median net  -4.92%  win(net>0)  26%  peak  20.1%  bars 49.8
+  notbear    n  823  gross  +4.16%  net  +3.16% (t +3.0)  median net  -5.22%  win(net>0)  26%  peak  22.8%  bars 54.2
+
+===== 4h: ALL flips
+  ALL        n  676  gross +10.48%  net  +9.48% (t +3.7)  median net  -8.76%  win(net>0)  26%  peak  54.4%  bars 52.1
+ by grade (pooled):
+  A          n   43  gross +19.86%  net +18.86% (t +1.2)  median net -14.26%  win(net>0)  37%  peak  84.3%  bars 64.5
+  B          n  227  gross +16.26%  net +15.26% (t +3.0)  median net -12.00%  win(net>0)  30%  peak  75.3%  bars 63.7
+  C          n  204  gross  +8.07%  net  +7.07% (t +1.6)  median net  -9.73%  win(net>0)  25%  peak  45.0%  bars 49.3
+  D          n  202  gross  +4.42%  net  +3.42% (t +1.4)  median net  -7.49%  win(net>0)  20%  peak  34.0%  bars 39.3
+ by grade and year (net mean, n):
+  A: 2024:  +7.48% (n  17)  2025: +62.21% (n  13)  2026:  -9.61% (n  13)
+  B: 2024: +15.49% (n  78)  2025: +25.10% (n  86)  2026:  +1.53% (n  63)
+  C: 2024:  +1.11% (n  68)  2025: +22.65% (n  72)  2026:  -4.13% (n  64)
+  D: 2024:  -0.27% (n  72)  2025: +13.15% (n  72)  2026:  -4.10% (n  58)
+ tags alone, ON vs OFF (net mean, n):
+  HA: ON +25.26% (n 86) | OFF  +7.18% (n 590)  by year ON-OFF: 2024: +7.85  2025: +40.64  2026: +0.33
+  V: ON +10.72% (n 319) | OFF  +8.36% (n 357)  by year ON-OFF: 2024: +8.25  2025: -1.70  2026: -1.96
+  F: ON +13.64% (n 382) | OFF  +4.07% (n 294)  by year ON-OFF: 2024: +9.23  2025: +15.32  2026: +5.43
+  grade A+B vs C+D: +15.83% (n 270) vs +5.25% (n 406); by year 2024: +14.06|+0.40  2025: +29.98|+17.90  2026: -0.38|-4.12
+ daily vector BEAR at the flip vs not:
+  dbear      n  504  gross  +9.83%  net  +8.83% (t +2.9)  median net  -9.22%  win(net>0)  24%  peak  54.1%  bars 51.1
+  notbear    n  172  gross +12.37%  net +11.37% (t +2.7)  median net  -7.63%  win(net>0)  33%  peak  55.4%  bars 55.1
