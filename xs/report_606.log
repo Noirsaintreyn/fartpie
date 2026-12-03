@@ -1,0 +1,61 @@
+SMALL flips 1504; px matches flip-day close in 100% of 300 checked; coverage R5 100% R20 100% E20 100% E50 100% V20 100% IDX20 100%
+  -- SMALL target P(PA>=3), top minus bottom third (pp); eras train | test | 22-23 | 24-26
+   R5    | train: n  286 +11.19pp t +1.8 | test: n  717 +12.61pp t +3.4 | 22-23: n  291 +11.98pp t +2.0 | 24-26: n  426 +13.20pp t +2.9 
+   >> ADMIT R5 on P3: test t +3.4
+   R20   | train: n  286 +11.19pp t +1.7 | test: n  726  +7.37pp t +2.0 | 22-23: n  299  -0.55pp t -0.1 | 24-26: n  427 +12.98pp t +2.7 
+   E20   | train: n  286  +2.80pp t +0.4 | test: n  698 +11.52pp t +3.1 | 22-23: n  278  +6.65pp t +1.1 | 24-26: n  420 +14.65pp t +3.1 
+   >> ADMIT E20 on P3: test t +3.1
+   E50   | train: n  286  -2.80pp t -0.5 | test: n  675 +13.09pp t +3.3 | 22-23: n  267  +9.13pp t +1.5 | 24-26: n  408 +15.61pp t +3.1 
+   V20   | train: n  286  +3.50pp t +0.5 | test: n  692  +9.54pp t +2.5 | 22-23: n  279  +4.98pp t +0.8 | 24-26: n  413 +12.94pp t +2.6 
+   IDX20 | train: n  287 +12.90pp t +1.9 | test: n  642  +3.59pp t +0.8 | 22-23: n  323  +9.52pp t +1.5 | 24-26: n  319  -4.18pp t -0.7 
+  -- SMALL target winsorized r, top minus bottom third (pp); eras train | test | 22-23 | 24-26
+   R5    | train: n  286  +6.02pp t +1.3 | test: n  717  +3.49pp t +1.5 | 22-23: n  291  -1.86pp t -0.5 | 24-26: n  426  +6.88pp t +2.2 
+   R20   | train: n  286  +1.00pp t +0.2 | test: n  726  +4.27pp t +2.0 | 22-23: n  299  +0.59pp t +0.2 | 24-26: n  427  +6.78pp t +2.3 
+   E20   | train: n  286  -2.18pp t -0.5 | test: n  698  +1.52pp t +0.7 | 22-23: n  278  -0.87pp t -0.3 | 24-26: n  420  +2.99pp t +1.0 
+   E50   | train: n  286  -2.92pp t -0.6 | test: n  675  +1.86pp t +0.8 | 22-23: n  267  -2.46pp t -0.8 | 24-26: n  408  +4.37pp t +1.4 
+   V20   | train: n  286  -2.30pp t -0.5 | test: n  692  +1.82pp t +0.8 | 22-23: n  279  -1.50pp t -0.5 | 24-26: n  413  +4.40pp t +1.4 
+   IDX20 | train: n  287 +12.78pp t +2.4 | test: n  642  +1.89pp t +0.7 | 22-23: n  323  +2.32pp t +0.6 | 24-26: n  319  +1.49pp t +0.4 
+  -- SMALL target P(>=2 | reached 1), top minus bottom third (pp); eras train | test | 22-23 | 24-26
+   R5    | train: n  198  +0.89pp t +0.2 | test: n  475  +5.93pp t +1.5 | 22-23: n  191  +5.81pp t +1.0 | 24-26: n  284  +6.52pp t +1.3 
+   R20   | train: n  204  -0.58pp t -0.1 | test: n  492  +0.34pp t +0.1 | 22-23: n  205  -5.21pp t -1.0 | 24-26: n  287  +4.70pp t +0.9 
+   E20   | train: n  193  -0.86pp t -0.2 | test: n  455  +0.15pp t +0.0 | 22-23: n  178  -6.27pp t -1.1 | 24-26: n  277  +4.26pp t +0.9 
+   E50   | train: n  187  -3.76pp t -0.7 | test: n  440  +3.07pp t +0.8 | 22-23: n  173  -3.93pp t -0.7 | 24-26: n  267  +8.37pp t +1.5 
+   V20   | train: n  191  +1.22pp t +0.2 | test: n  452  +1.09pp t +0.3 | 22-23: n  179  -6.65pp t -1.2 | 24-26: n  273  +6.02pp t +1.3 
+   IDX20 | train: n  200  +8.56pp t +1.5 | test: n  418  +5.09pp t +1.2 | 22-23: n  212  +2.27pp t +0.4 | 24-26: n  206  +6.28pp t +0.9 
+  -- SMALL target P(>=3 | reached 2), top minus bottom third (pp); eras train | test | 22-23 | 24-26
+   R5    | train: n  167  +7.84pp t +1.4 | test: n  370  +9.07pp t +2.3 | 22-23: n  154  +5.27pp t +0.8 | 24-26: n  216 +11.61pp t +2.3 
+   R20   | train: n  168 +12.94pp t +2.4 | test: n  390  +5.54pp t +1.4 | 22-23: n  169  -0.30pp t -0.0 | 24-26: n  221  +9.73pp t +1.8 
+   E20   | train: n  160  +5.00pp t +1.0 | test: n  355  +8.98pp t +2.2 | 22-23: n  138  +3.38pp t +0.5 | 24-26: n  217 +12.27pp t +2.5 
+   E50   | train: n  157  -4.01pp t -0.8 | test: n  352  +9.70pp t +2.3 | 22-23: n  143  +8.52pp t +1.2 | 24-26: n  209  +9.22pp t +1.8 
+   V20   | train: n  160  +4.08pp t +0.8 | test: n  357  +7.80pp t +1.9 | 22-23: n  142  +2.64pp t +0.4 | 24-26: n  215 +11.46pp t +2.3 
+   IDX20 | train: n  164  +2.54pp t +0.5 | test: n  330  +0.40pp t +0.1 | 22-23: n  175  +7.19pp t +1.2 | 24-26: n  155  -7.72pp t -1.1 
+  -- SMALL target P(>=5 | reached 3), top minus bottom third (pp); eras train | test | 22-23 | 24-26
+   R5    | train: n  144  +2.50pp t +0.3 | test: n  307  -1.67pp t -0.3 | 22-23: n  125 -12.99pp t -1.6 | 24-26: n  182  +5.51pp t +0.8 
+   R20   | train: n  144  -1.88pp t -0.3 | test: n  318  +2.31pp t +0.5 | 22-23: n  133  +7.63pp t +0.9 | 24-26: n  185  -3.42pp t -0.5 
+   E20   | train: n  140  -8.74pp t -1.1 | test: n  290  +0.86pp t +0.2 | 22-23: n  106  -4.60pp t -0.5 | 24-26: n  184  +2.97pp t +0.5 
+   E50   | train: n  134  -7.49pp t -0.9 | test: n  296  -2.09pp t -0.4 | 22-23: n  113  -5.26pp t -0.6 | 24-26: n  183  -1.17pp t -0.2 
+   V20   | train: n  139  -9.87pp t -1.2 | test: n  297  +0.76pp t +0.1 | 22-23: n  113  -2.92pp t -0.3 | 24-26: n  184  +3.06pp t +0.5 
+   IDX20 | train: n  139 +10.55pp t +1.2 | test: n  268  -2.93pp t -0.4 | 22-23: n  139 -10.55pp t -1.1 | 24-26: n  129 +10.24pp t +1.4 
+
+  LOGISTIC Brier vs FLAT pooled ladder (fit 2019-21, scored on 2018 + 2022+; negative = better):
+  ATRP + VOLR (592-type baseline)    test Brier sum vs FLAT: 1:+2.1% 2:+2.0% 3:+2.5% 5:+2.6% 8:+1.2%  ALL +2.13%  (n test 1076)
+  6 new (RS, EMA, VWAP, IDX)         test Brier sum vs FLAT: 1:-0.1% 2:+0.3% 3:+0.7% 5:+1.6% 8:+0.9%  ALL +0.67%  (n test 1076)
+  baseline + 6 new                   test Brier sum vs FLAT: 1:+2.1% 2:+2.2% 3:+3.2% 5:+2.7% 8:+0.9%  ALL +2.29%  (n test 1076)
+  relative strength vs IWM only      test Brier sum vs FLAT: 1:-0.4% 2:-0.4% 3:-0.6% 5:-0.3% 8:-0.3%  ALL -0.39%  (n test 1076)
+  EMA + VWAP position only           test Brier sum vs FLAT: 1:+0.0% 2:+0.4% 3:+1.1% 5:+1.3% 8:+0.5%  ALL +0.66%  (n test 1076)
+
+LARGE flips 12360; coverage R5 100% R20 100% E20 100% E50 100% V20 100% IDX20 100%
+  -- LARGE target return per flip, top minus bottom third (pp)
+   R5    | train: n 1846  +0.09pp t +0.5 | test: n 7006  +0.01pp t +0.1 | 22-23: n 2151  +0.02pp t +0.1 | 24-26: n 4855  +0.02pp t +0.1 
+   R20   | train: n 1846  +0.00pp t +0.0 | test: n 6693  +0.22pp t +2.0 | 22-23: n 2009  +0.03pp t +0.2 | 24-26: n 4684  +0.30pp t +2.2 
+   E20   | train: n 1846  +0.01pp t +0.0 | test: n 6597  +0.19pp t +1.5 | 22-23: n 2136  +0.14pp t +0.7 | 24-26: n 4461  +0.21pp t +1.3 
+   E50   | train: n 1846  -0.22pp t -1.0 | test: n 6823  +0.12pp t +1.0 | 22-23: n 2196  +0.08pp t +0.4 | 24-26: n 4627  +0.14pp t +0.9 
+   V20   | train: n 1846  +0.09pp t +0.4 | test: n 6649  +0.15pp t +1.2 | 22-23: n 2147  +0.18pp t +0.8 | 24-26: n 4502  +0.13pp t +0.9 
+   IDX20 | train: n 1849  -0.51pp t -1.9 | test: n 6865  +0.15pp t +1.0 | 22-23: n 2574  +0.06pp t +0.3 | 24-26: n 4291  +0.17pp t +0.9 
+  -- LARGE target share positive, top minus bottom third (pp)
+   R5    | train: n 1846  -3.03pp t -1.3 | test: n 7006  -1.94pp t -1.6 | 22-23: n 2151  -2.72pp t -1.2 | 24-26: n 4855  -1.53pp t -1.0 
+   R20   | train: n 1846  -0.54pp t -0.2 | test: n 6693  +1.28pp t +1.0 | 22-23: n 2009  -1.07pp t -0.4 | 24-26: n 4684  +2.38pp t +1.5 
+   E20   | train: n 1846  -2.17pp t -0.7 | test: n 6597  +0.25pp t +0.2 | 22-23: n 2136  -0.74pp t -0.3 | 24-26: n 4461  +0.63pp t +0.3 
+   E50   | train: n 1846  -3.36pp t -1.2 | test: n 6823  +0.55pp t +0.3 | 22-23: n 2196  -0.02pp t -0.0 | 24-26: n 4627  +0.61pp t +0.3 
+   V20   | train: n 1846  +0.33pp t +0.1 | test: n 6649  -0.01pp t -0.0 | 22-23: n 2147  -1.11pp t -0.4 | 24-26: n 4502  +0.42pp t +0.2 
+   IDX20 | train: n 1849  -7.64pp t -2.3 | test: n 6865  +1.18pp t +0.6 | 22-23: n 2574  +1.41pp t +0.5 | 24-26: n 4291  +0.53pp t +0.2 
