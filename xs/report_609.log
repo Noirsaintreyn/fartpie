@@ -1,0 +1,16 @@
+trades {'1D': 311, '1h': 2745, '4h': 676}
+
+== 1h: n 2745 (947/yr) net +2.08% (t +3.1) gross +3.08% med -4.99% win 26% peak 20.9% capture 15% hold 10d
+   by year: 2024: n 864 net  +3.22% med  -5.01% sumNet   +2785%  2025: n 1040 net  +4.18% med  -4.72% sumNet   +4348%  2026: n 841 net  -1.71% med  -5.39% sumNet   -1437%
+
+== 4h: n 676 (233/yr) net +9.48% (t +3.7) gross +10.48% med -8.76% win 26% peak 54.4% capture 19% hold 38d
+   by year: 2024: n 235 net  +5.92% med  -8.74% sumNet   +1392%  2025: n 243 net +22.82% med  -6.86% sumNet   +5546%  2026: n 198 net  -2.68% med -10.36% sumNet    -531%
+
+== 1D: n 311 (107/yr) net +12.07% (t +2.8) gross +13.07% med -11.47% win 28% peak 82.6% capture 16% hold 71d
+   by year: 2024: n 126 net  +4.87% med -11.92% sumNet    +614%  2025: n 113 net +33.10% med  -9.39% sumNet   +3740%  2026: n  72 net  -8.36% med -12.16% sumNet    -602%
+
+4h minus 1D per-trade net by year: 2024: +1.05pp  2025: -10.28pp  2026: +5.68pp
+   pooled difference -2.59pp cluster t -0.68
+
+1h minus 1D per-trade net by year: 2024: -1.65pp  2025: -28.92pp  2026: +6.65pp
+   pooled difference -9.99pp cluster t -2.34
