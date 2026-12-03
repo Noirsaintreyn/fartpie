@@ -332,7 +332,7 @@ def get_motivewave_data(ticker: str, timeframe: str) -> pd.DataFrame | None:
             return resample_ohlcv(df1h, '4h')
     return None
 
-app.secret_key = "degen-discovery-secret-key-2024"
+app.secret_key = os.environ.get("SECRET_KEY") or "2257c2848b97de9f257efeca1d1fe9e0961c0d3f209044903809ab80eba0d198"  # rotated Dec 3 2026 (logs everyone out); set SECRET_KEY in Render to keep it out of the repo
 
 # Session cookie configuration - different for production vs development
 IS_PROD = (
@@ -958,8 +958,8 @@ def init_db():
             c.execute("DELETE FROM users WHERE username IN ('test1', 'test2')")
             conn.commit()
             
-            # Account 2: user1 / pw
-            user1_password = hash_password('pw')
+            # Account 2: user1 / 67
+            user1_password = hash_password('67')
             try:
                 c.execute("INSERT INTO users (username, email, password, is_admin) VALUES (?, ?, ?, ?)",
                           ('user1', 'user1@degendiscovery.com', user1_password, 0))
@@ -970,8 +970,8 @@ def init_db():
                 conn.commit()
                 print("✓ Account (user1) already exists, password updated")
             
-            # Account 3: user2 / 67
-            user2_password = hash_password('67')
+            # Account 3: user2 / pw
+            user2_password = hash_password('pw')
             try:
                 c.execute("INSERT INTO users (username, email, password, is_admin) VALUES (?, ?, ?, ?)",
                           ('user2', 'user2@degendiscovery.com', user2_password, 0))
