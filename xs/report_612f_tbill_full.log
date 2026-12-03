@@ -1,0 +1,15 @@
+Report 612f: daily vector long-only + 3-month T-bill (^IRX) when out, vs buy-and-hold (price+dividends), cost 0.02%/side, by window
+
+SPY: CAGR strat+Tbill | BH ; maxDD strat | BH (ratio) ; Sharpe over T-bill strat | BH ; avg T-bill in the window
+  FULL     CAGR  +5.77% | +10.66%   maxDD  -43.3% |  -55.4% (0.78)   Sharpe 0.33 | 0.51   T-bill avg 2.49%  in mkt 73%
+  2000-09  CAGR  -1.62% |  -1.02%   maxDD  -42.8% |  -55.4% (0.77)   Sharpe -0.36 | -0.05   T-bill avg 2.68%  in mkt 54%
+  2010-17  CAGR  +5.44% | +13.78%   maxDD  -19.2% |  -20.1% (0.96)   Sharpe 0.54 | 0.96   T-bill avg 0.20%  in mkt 83%
+  2018-26  CAGR +10.30% | +13.76%   maxDD  -24.1% |  -32.0% (0.75)   Sharpe 0.64 | 0.65   T-bill avg 2.67%  in mkt 76%
+  2022-26  CAGR  +8.70% | +10.79%   maxDD  -24.1% |  -26.3% (0.92)   Sharpe 0.42 | 0.45   T-bill avg 3.96%  in mkt 79%
+
+QQQ: CAGR strat+Tbill | BH ; maxDD strat | BH (ratio) ; Sharpe over T-bill strat | BH ; avg T-bill in the window
+  FULL     CAGR +10.04% | +10.40%   maxDD  -40.4% |  -83.1% (0.49)   Sharpe 0.55 | 0.42   T-bill avg 2.02%  in mkt 69%
+  2000-09  CAGR  +4.27% |  -6.79%   maxDD  -40.4% |  -83.1% (0.49)   Sharpe 0.17 | -0.09   T-bill avg 2.68%  in mkt 53%
+  2010-17  CAGR  +8.35% | +17.76%   maxDD  -19.3% |  -17.4% (1.11)   Sharpe 0.68 | 1.05   T-bill avg 0.20%  in mkt 81%
+  2018-26  CAGR +11.69% | +18.41%   maxDD  -24.1% |  -36.7% (0.66)   Sharpe 0.59 | 0.73   T-bill avg 2.67%  in mkt 75%
+  2022-26  CAGR  +9.37% | +11.67%   maxDD  -23.6% |  -36.3% (0.65)   Sharpe 0.39 | 0.42   T-bill avg 3.96%  in mkt 74%
