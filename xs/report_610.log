@@ -1,0 +1,46 @@
+flips 638 | by era {'2024-26': 279, '2022-23': 175, '2019-21': 175, '2018': 9} | vector mean hold 85 days
+
+===== ALL (n 638)
+  V    n  638 net  +30.49% med  -11.03% win  31%  capture   29%  paired diff vs V   +0.00pp (t +nan)
+  T2   n  638 net   -2.06% med   -6.49% win  32%  capture   -1%  paired diff vs V  -32.55pp (t -5.0)   trail hit  91%
+  H2   n  638 net  +14.22% med   -8.28% win  34%  capture   14%  paired diff vs V  -16.28pp (t -5.0)
+  T3   n  638 net   +1.63% med   -8.26% win  37%  capture    2%  paired diff vs V  -28.87pp (t -4.6)   trail hit  74%
+  H3   n  638 net  +16.06% med   -8.65% win  36%  capture   16%  paired diff vs V  -14.43pp (t -4.6)
+  T4   n  638 net  +11.07% med   -8.34% win  37%  capture   11%  paired diff vs V  -19.43pp (t -3.6)   trail hit  63%
+  H4   n  638 net  +20.78% med   -9.61% win  35%  capture   20%  paired diff vs V   -9.71pp (t -3.6)
+
+===== 2018 (n 9)
+  V    n    9 net +106.04% med  -11.06% win  33%  capture   47%  paired diff vs V   +0.00pp (t +nan)
+  T2   n    9 net   +4.39% med   -4.96% win  44%  capture    2%  paired diff vs V -101.65pp (t -1.5)   trail hit  89%
+  H2   n    9 net  +55.22% med   -4.96% win  33%  capture   25%  paired diff vs V  -50.83pp (t -1.5)
+  T3   n    9 net  +19.98% med   -3.60% win  33%  capture    9%  paired diff vs V  -86.06pp (t -1.6)   trail hit  67%
+  H3   n    9 net  +63.01% med   -4.96% win  33%  capture   28%  paired diff vs V  -43.03pp (t -1.6)
+  T4   n    9 net  +99.22% med   -4.96% win  22%  capture   44%  paired diff vs V   -6.82pp (t -0.2)   trail hit  67%
+  H4   n    9 net +102.63% med   -8.37% win  33%  capture   46%  paired diff vs V   -3.41pp (t -0.2)
+
+===== 2019-21 (n 175)
+  V    n  175 net  +73.33% med   -4.74% win  46%  capture   40%  paired diff vs V   +0.00pp (t +nan)
+  T2   n  175 net   +0.88% med   -1.67% win  45%  capture    1%  paired diff vs V  -72.44pp (t -4.3)   trail hit  93%
+  H2   n  175 net  +37.11% med   -1.61% win  47%  capture   20%  paired diff vs V  -36.22pp (t -4.3)
+  T3   n  175 net   +7.40% med   -0.16% win  50%  capture    4%  paired diff vs V  -65.93pp (t -4.1)   trail hit  80%
+  H3   n  175 net  +40.36% med   -1.18% win  49%  capture   22%  paired diff vs V  -32.96pp (t -4.1)
+  T4   n  175 net  +22.79% med   +0.39% win  50%  capture   13%  paired diff vs V  -50.54pp (t -3.8)   trail hit  74%
+  H4   n  175 net  +48.06% med   -0.70% win  50%  capture   26%  paired diff vs V  -25.27pp (t -3.8)
+
+===== 2022-23 (n 175)
+  V    n  175 net  +12.02% med  -13.98% win  21%  capture   19%  paired diff vs V   +0.00pp (t +nan)
+  T2   n  175 net   -4.54% med   -7.50% win  25%  capture   -5%  paired diff vs V  -16.56pp (t -1.3)   trail hit  91%
+  H2   n  175 net   +3.74% med   -9.86% win  27%  capture    7%  paired diff vs V   -8.28pp (t -1.3)
+  T3   n  175 net   -1.65% med   -9.83% win  31%  capture   -1%  paired diff vs V  -13.67pp (t -1.1)   trail hit  69%
+  H3   n  175 net   +5.18% med  -10.33% win  27%  capture    9%  paired diff vs V   -6.83pp (t -1.1)
+  T4   n  175 net   +0.55% med   -9.94% win  31%  capture    2%  paired diff vs V  -11.47pp (t -1.0)   trail hit  51%
+  H4   n  175 net   +6.28% med  -11.63% win  26%  capture   11%  paired diff vs V   -5.74pp (t -1.0)
+
+===== 2024-26 (n 279)
+  V    n  279 net  +12.78% med  -11.79% win  28%  capture   17%  paired diff vs V   +0.00pp (t +nan)
+  T2   n  279 net   -2.55% med   -7.47% win  29%  capture   -2%  paired diff vs V  -15.33pp (t -3.2)   trail hit  90%
+  H2   n  279 net   +5.11% med   -9.21% win  32%  capture    7%  paired diff vs V   -7.67pp (t -3.2)
+  T3   n  279 net   -0.53% med   -9.44% win  33%  capture    1%  paired diff vs V  -13.31pp (t -2.9)   trail hit  74%
+  H3   n  279 net   +6.13% med  -10.01% win  33%  capture    9%  paired diff vs V   -6.65pp (t -2.9)
+  T4   n  279 net   +7.47% med  -10.01% win  34%  capture   10%  paired diff vs V   -5.31pp (t -1.5)   trail hit  62%
+  H4   n  279 net  +10.12% med  -10.77% win  32%  capture   14%  paired diff vs V   -2.66pp (t -1.5)
