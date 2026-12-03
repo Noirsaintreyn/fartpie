@@ -1,0 +1,15 @@
+Report 612e: Sharpe / Sortino of the daily vector long-only vs buy-and-hold, 2018-01-02..Nov 2026, open-to-open daily returns, 0.02%/side cost, annualised x sqrt(252). (a) rf=0, (b) rf = 3-month T-bill (^IRX) with the strategy earning it while in cash, buy-and-hold excess return over it.
+
+SPY 2018-2026 (2241 days)   Sharpe | Sortino | CAGR | maxDD | ann.vol
+  (a) strat rf=0                0.81 |  0.91 |  +9.71% |  -24.9% |  12.4%
+  (a) BH rf=0                   0.80 |  0.98 | +13.76% |  -32.0% |  18.2%
+  (b) strat + T-bill in cash    0.64 |  0.72 | +10.30% |  -24.1% |  12.4%
+  (b) BH excess over T-bill     0.65 |  0.80 | +13.76% |  -32.0% |  18.2%
+  by year Sharpe (a) strat vs BH: 2018: -1.22|-0.30  2019: +1.38|+2.62  2020: +1.20|+0.71  2021: +1.90|+2.11  2022: -1.75|-0.70  2023: +1.36|+1.72  2024: +1.92|+1.92  2025: +1.54|+0.91  2026: +0.88|+0.71
+
+QQQ 2018-2026 (2241 days)   Sharpe | Sortino | CAGR | maxDD | ann.vol
+  (a) strat rf=0                0.72 |  0.81 | +11.06% |  -25.3% |  16.5%
+  (a) BH rf=0                   0.84 |  1.10 | +18.41% |  -36.7% |  23.3%
+  (b) strat + T-bill in cash    0.59 |  0.66 | +11.69% |  -24.1% |  16.5%
+  (b) BH excess over T-bill     0.73 |  0.96 | +18.41% |  -36.7% |  23.3%
+  by year Sharpe (a) strat vs BH: 2018: +0.02|-0.00  2019: +1.18|+2.48  2020: +1.33|+1.37  2021: +0.79|+1.46  2022: -1.86|-1.05  2023: +1.75|+2.42  2024: +1.20|+1.46  2025: +1.01|+0.91  2026: +0.39|+0.48
