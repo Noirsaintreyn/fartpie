@@ -1,0 +1,12 @@
+small-cap daily flips with a prior trade: 424; chop share 29%
+  after CHOP n  123 net  +31.47% med -12.95% win  33% t +2.3
+  other      n  301 net  +25.17% med  -9.81% win  33% t +2.7
+  diff +6.30pp cluster t +0.46
+  2018-21: CHOP n 26 +115.69% (win 54%) | other n 66  +73.64% (win 50%) | diff +42.05pp
+  2022-23: CHOP n 35   -2.29% (win 26%) | other n 77   +4.48% (win 25%) | diff -6.78pp
+  2024-26: CHOP n 62  +15.20% (win 27%) | other n 158  +15.01% (win 30%) | diff +0.20pp
+  by number of consecutive chop-outs before the trade (k):
+  k=0        n  301 net  +25.17% med  -9.81% win  33% t +2.7
+  k=1        n  101 net  +36.64% med -11.83% win  36% t +2.5
+  k=2        n   17 net   +4.46% med -16.58% win  12% t +0.2
+  k=>=3      n    5 net  +18.85% med -10.15% win  40% t +nan
