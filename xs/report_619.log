@@ -1,0 +1,68 @@
+
+SPY: levered to buy-and-hold maxDD, financing T-bill + 0.5%  (L = leverage, CAGR vs BH, Sharpe over T-bill)
+  FULL     BH: CAGR  10.66% maxDD  -55.4% Sharpe 0.51
+     V24 + T-bill             L  1.33x  CAGR   6.37% ( -4.29pp vs BH)  maxDD  -55.4%  Sharpe 0.32  unlevered  5.77% / -43.3%
+     VON + T-bill (0.0 bp)    L  3.65x  CAGR  23.38% (+12.72pp vs BH)  maxDD  -55.4%  Sharpe 0.90  unlevered  8.86% / -16.9%
+     VON + T-bill (0.5 bp)    L  3.41x  CAGR  14.73% ( +4.08pp vs BH)  maxDD  -55.4%  Sharpe 0.62  unlevered  6.89% / -18.3%
+     VON + T-bill (1.0 bp)    L  2.65x  CAGR   7.17% ( -3.49pp vs BH)  maxDD  -55.4%  Sharpe 0.34  unlevered  4.95% / -22.8%
+  2018-26  BH: CAGR  13.76% maxDD  -32.0% Sharpe 0.65
+     V24 + T-bill             L  1.34x  CAGR  12.42% ( -1.34pp vs BH)  maxDD  -32.0%  Sharpe 0.63  unlevered 10.30% / -24.1%
+     VON + T-bill (0.0 bp)    L  1.89x  CAGR  16.61% ( +2.85pp vs BH)  maxDD  -32.0%  Sharpe 0.97  unlevered 10.39% / -16.9%
+     VON + T-bill (0.5 bp)    L  1.75x  CAGR  11.85% ( -1.91pp vs BH)  maxDD  -32.0%  Sharpe 0.71  unlevered  8.29% / -18.3%
+     VON + T-bill (1.0 bp)    L  1.64x  CAGR   7.86% ( -5.89pp vs BH)  maxDD  -32.0%  Sharpe 0.46  unlevered  6.22% / -19.7%
+  2022-26  BH: CAGR  10.79% maxDD  -26.3% Sharpe 0.45
+     V24 + T-bill             L  1.09x  CAGR   9.01% ( -1.78pp vs BH)  maxDD  -26.3%  Sharpe 0.42  unlevered  8.70% / -24.1%
+     VON + T-bill (0.0 bp)    L  1.56x  CAGR   9.07% ( -1.72pp vs BH)  maxDD  -26.3%  Sharpe 0.47  unlevered  7.60% / -16.6%
+     VON + T-bill (0.5 bp)    L  1.45x  CAGR   5.71% ( -5.08pp vs BH)  maxDD  -26.3%  Sharpe 0.20  unlevered  5.48% / -17.9%
+     VON + T-bill (1.0 bp)    L  1.36x  CAGR   2.84% ( -7.94pp vs BH)  maxDD  -26.3%  Sharpe -0.06  unlevered  3.40% / -19.2%
+
+SPY: levered to buy-and-hold maxDD, financing T-bill + 1.5%  (L = leverage, CAGR vs BH, Sharpe over T-bill)
+  FULL     BH: CAGR  10.66% maxDD  -55.4% Sharpe 0.51
+     V24 + T-bill             L  1.31x  CAGR   6.01% ( -4.64pp vs BH)  maxDD  -55.4%  Sharpe 0.30  unlevered  5.77% / -43.3%
+     VON + T-bill (0.0 bp)    L  3.52x  CAGR  19.66% ( +9.00pp vs BH)  maxDD  -55.4%  Sharpe 0.79  unlevered  8.86% / -16.9%
+     VON + T-bill (0.5 bp)    L  3.30x  CAGR  11.82% ( +1.17pp vs BH)  maxDD  -55.4%  Sharpe 0.51  unlevered  6.89% / -18.3%
+     VON + T-bill (1.0 bp)    L  2.26x  CAGR   5.42% ( -5.24pp vs BH)  maxDD  -55.4%  Sharpe 0.26  unlevered  4.95% / -22.8%
+  2018-26  BH: CAGR  13.76% maxDD  -32.0% Sharpe 0.65
+     V24 + T-bill             L  1.33x  CAGR  11.98% ( -1.77pp vs BH)  maxDD  -32.0%  Sharpe 0.61  unlevered 10.30% / -24.1%
+     VON + T-bill (0.0 bp)    L  1.84x  CAGR  15.32% ( +1.57pp vs BH)  maxDD  -32.0%  Sharpe 0.91  unlevered 10.39% / -16.9%
+     VON + T-bill (0.5 bp)    L  1.72x  CAGR  10.89% ( -2.87pp vs BH)  maxDD  -32.0%  Sharpe 0.66  unlevered  8.29% / -18.3%
+     VON + T-bill (1.0 bp)    L  1.61x  CAGR   7.14% ( -6.62pp vs BH)  maxDD  -32.0%  Sharpe 0.41  unlevered  6.22% / -19.7%
+  2022-26  BH: CAGR  10.79% maxDD  -26.3% Sharpe 0.45
+     V24 + T-bill             L  1.09x  CAGR   8.90% ( -1.88pp vs BH)  maxDD  -26.3%  Sharpe 0.41  unlevered  8.70% / -24.1%
+     VON + T-bill (0.0 bp)    L  1.53x  CAGR   8.43% ( -2.36pp vs BH)  maxDD  -26.3%  Sharpe 0.42  unlevered  7.60% / -16.6%
+     VON + T-bill (0.5 bp)    L  1.43x  CAGR   5.25% ( -5.54pp vs BH)  maxDD  -26.3%  Sharpe 0.16  unlevered  5.48% / -17.9%
+     VON + T-bill (1.0 bp)    L  1.35x  CAGR   2.51% ( -8.27pp vs BH)  maxDD  -26.3%  Sharpe -0.10  unlevered  3.40% / -19.2%
+
+QQQ: levered to buy-and-hold maxDD, financing T-bill + 0.5%  (L = leverage, CAGR vs BH, Sharpe over T-bill)
+  FULL     BH: CAGR  10.40% maxDD  -83.1% Sharpe 0.42
+     V24 + T-bill             L  2.70x  CAGR  16.86% ( +6.46pp vs BH)  maxDD  -83.1%  Sharpe 0.53  unlevered 10.04% / -40.4%
+     VON + T-bill (0.0 bp)    L  5.87x  CAGR  49.80% (+39.40pp vs BH)  maxDD  -83.1%  Sharpe 1.01  unlevered 11.44% / -15.0%
+     VON + T-bill (0.5 bp)    L  5.65x  CAGR  34.56% (+24.17pp vs BH)  maxDD  -83.1%  Sharpe 0.81  unlevered  9.52% / -15.9%
+     VON + T-bill (1.0 bp)    L  5.45x  CAGR  21.76% (+11.36pp vs BH)  maxDD  -83.1%  Sharpe 0.61  unlevered  7.64% / -17.9%
+  2018-26  BH: CAGR  18.41% maxDD  -36.7% Sharpe 0.73
+     V24 + T-bill             L  1.56x  CAGR  15.34% ( -3.07pp vs BH)  maxDD  -36.7%  Sharpe 0.58  unlevered 11.69% / -24.1%
+     VON + T-bill (0.0 bp)    L  2.43x  CAGR  21.09% ( +2.68pp vs BH)  maxDD  -36.7%  Sharpe 0.81  unlevered 11.01% / -15.0%
+     VON + T-bill (0.5 bp)    L  2.29x  CAGR  15.06% ( -3.35pp vs BH)  maxDD  -36.7%  Sharpe 0.62  unlevered  8.92% / -15.9%
+     VON + T-bill (1.0 bp)    L  2.01x  CAGR   9.61% ( -8.80pp vs BH)  maxDD  -36.7%  Sharpe 0.43  unlevered  6.87% / -17.9%
+  2022-26  BH: CAGR  11.67% maxDD  -36.3% Sharpe 0.42
+     V24 + T-bill             L  1.58x  CAGR  10.94% ( -0.73pp vs BH)  maxDD  -36.3%  Sharpe 0.38  unlevered  9.37% / -23.6%
+     VON + T-bill (0.0 bp)    L  2.59x  CAGR  14.40% ( +2.73pp vs BH)  maxDD  -36.3%  Sharpe 0.49  unlevered  9.14% / -13.6%
+     VON + T-bill (0.5 bp)    L  2.48x  CAGR   8.99% ( -2.68pp vs BH)  maxDD  -36.3%  Sharpe 0.31  unlevered  7.13% / -14.4%
+     VON + T-bill (1.0 bp)    L  2.33x  CAGR   4.31% ( -7.36pp vs BH)  maxDD  -36.3%  Sharpe 0.13  unlevered  5.17% / -15.2%
+
+QQQ: levered to buy-and-hold maxDD, financing T-bill + 1.5%  (L = leverage, CAGR vs BH, Sharpe over T-bill)
+  FULL     BH: CAGR  10.40% maxDD  -83.1% Sharpe 0.42
+     V24 + T-bill             L  2.64x  CAGR  14.87% ( +4.47pp vs BH)  maxDD  -83.1%  Sharpe 0.49  unlevered 10.04% / -40.4%
+     VON + T-bill (0.0 bp)    L  5.51x  CAGR  40.99% (+30.59pp vs BH)  maxDD  -83.1%  Sharpe 0.92  unlevered 11.44% / -15.0%
+     VON + T-bill (0.5 bp)    L  5.32x  CAGR  27.70% (+17.30pp vs BH)  maxDD  -83.1%  Sharpe 0.72  unlevered  9.52% / -15.9%
+     VON + T-bill (1.0 bp)    L  5.13x  CAGR  16.40% ( +6.00pp vs BH)  maxDD  -83.1%  Sharpe 0.52  unlevered  7.64% / -17.9%
+  2018-26  BH: CAGR  18.41% maxDD  -36.7% Sharpe 0.73
+     V24 + T-bill             L  1.54x  CAGR  14.61% ( -3.80pp vs BH)  maxDD  -36.7%  Sharpe 0.56  unlevered 11.69% / -24.1%
+     VON + T-bill (0.0 bp)    L  2.35x  CAGR  18.97% ( +0.56pp vs BH)  maxDD  -36.7%  Sharpe 0.75  unlevered 11.01% / -15.0%
+     VON + T-bill (0.5 bp)    L  2.18x  CAGR  13.26% ( -5.15pp vs BH)  maxDD  -36.7%  Sharpe 0.56  unlevered  8.92% / -15.9%
+     VON + T-bill (1.0 bp)    L  1.93x  CAGR   8.42% ( -9.99pp vs BH)  maxDD  -36.7%  Sharpe 0.38  unlevered  6.87% / -17.9%
+  2022-26  BH: CAGR  11.67% maxDD  -36.3% Sharpe 0.42
+     V24 + T-bill             L  1.56x  CAGR  10.28% ( -1.39pp vs BH)  maxDD  -36.3%  Sharpe 0.36  unlevered  9.37% / -23.6%
+     VON + T-bill (0.0 bp)    L  2.51x  CAGR  12.48% ( +0.81pp vs BH)  maxDD  -36.3%  Sharpe 0.44  unlevered  9.14% / -13.6%
+     VON + T-bill (0.5 bp)    L  2.39x  CAGR   7.44% ( -4.22pp vs BH)  maxDD  -36.3%  Sharpe 0.25  unlevered  7.13% / -14.4%
+     VON + T-bill (1.0 bp)    L  2.26x  CAGR   3.10% ( -8.57pp vs BH)  maxDD  -36.3%  Sharpe 0.07  unlevered  5.17% / -15.2%
