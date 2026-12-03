@@ -1,0 +1,19 @@
+
+===== LARGE 54 (b302): flips 12360; coverage LO_V 100% LO_E 100% HI_V 100% HI_E 100%
+  -- target y (top third minus bottom third, pp)
+   LO_V   | train: n 1846  +0.02pp t +0.1 | test: n 6477  +0.03pp t +0.2 | 22-23: n 2091  +0.13pp t +0.6 | 24-26: n 4386  -0.02pp t -0.1  [cuts -0.64,+0.39]
+   LO_E   | train: n 1846  -0.07pp t -0.3 | test: n 6670  +0.08pp t +0.7 | 22-23: n 2154  +0.14pp t +0.7 | 24-26: n 4516  +0.05pp t +0.3  [cuts -0.47,+0.53]
+   HI_V   | train: n 1846  +0.08pp t +0.4 | test: n 6528  +0.10pp t +0.8 | 22-23: n 2069  +0.20pp t +1.0 | 24-26: n 4459  +0.04pp t +0.3  [cuts -1.00,-0.05]
+   HI_E   | train: n 1846  +0.14pp t +0.7 | test: n 6589  +0.09pp t +0.7 | 22-23: n 2097  +0.25pp t +1.1 | 24-26: n 4492  +0.02pp t +0.1  [cuts -1.20,-0.23]
+
+===== SMALL sub-$5: flips 1504; coverage LO_V 100% LO_E 100% HI_V 100% HI_E 100%
+  -- target y (top third minus bottom third, pp)
+   LO_V   | train: n  286  -2.98pp t -0.6 | test: n  677  +2.05pp t +0.9 | 22-23: n  276  +1.11pp t +0.4 | 24-26: n  401  +2.97pp t +0.9  [cuts +0.29,+1.17]
+   LO_E   | train: n  286  -6.36pp t -1.2 | test: n  692  +1.33pp t +0.6 | 22-23: n  279  +0.48pp t +0.2 | 24-26: n  413  +2.30pp t +0.7  [cuts +0.58,+1.43]
+   HI_V   | train: n  286  -4.71pp t -1.1 | test: n  664  +2.89pp t +1.2 | 22-23: n  266  +3.56pp t +1.2 | 24-26: n  398  +2.77pp t +0.8  [cuts +0.02,+1.05]
+   HI_E   | train: n  286  -4.82pp t -1.2 | test: n  679  +1.71pp t +0.8 | 22-23: n  273  +2.53pp t +0.9 | 24-26: n  406  +1.42pp t +0.5  [cuts -0.15,+0.90]
+  -- target r50 (top third minus bottom third, pp)
+   LO_V   | train: n  286  -0.70pp t -0.1 | test: n  677  +0.37pp t +0.1 | 22-23: n  276  -0.40pp t -0.1 | 24-26: n  401  +1.43pp t +0.4  [cuts +0.29,+1.17]
+   LO_E   | train: n  286  -4.20pp t -0.7 | test: n  692  +1.47pp t +0.5 | 22-23: n  279  +1.05pp t +0.2 | 24-26: n  413  +2.42pp t +0.6  [cuts +0.58,+1.43]
+   HI_V   | train: n  286  -3.50pp t -0.7 | test: n  664  +2.25pp t +0.7 | 22-23: n  266  +2.49pp t +0.5 | 24-26: n  398  +2.65pp t +0.6  [cuts +0.02,+1.05]
+   HI_E   | train: n  286  -2.80pp t -0.6 | test: n  679  +1.89pp t +0.6 | 22-23: n  273  +2.37pp t +0.5 | 24-26: n  406  +2.01pp t +0.5  [cuts -0.15,+0.90]
