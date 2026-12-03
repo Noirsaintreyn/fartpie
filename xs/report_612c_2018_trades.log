@@ -1,0 +1,17 @@
+Vector long-only trades touching 2018 (signal at close, fill next open, exit signal at close fills next open; dividend-adjusted prices; return before the 0.02%/side cost)
+
+SPY
+  2016-11-08 @  181.64 -> 2018-02-06 @  227.64  +25.33%  (455d)
+  2018-02-27 @  243.55 -> 2018-03-01 @  237.68   -2.41%  (2d)
+  2018-03-12 @  244.50 -> 2018-03-20 @  238.22   -2.57%  (8d)
+  2018-06-07 @  244.38 -> 2018-06-26 @  239.91   -1.83%  (19d)
+  2018-07-16 @  246.97 -> 2018-10-11 @  245.82   -0.47%  (87d)
+  compounded, trades entered in 2018: -7.1%  vs buy-and-hold 2018 open->2019 open
+  buy-and-hold: first open of 2018 234.56 -> first open of 2019 219.50 = -6.4%
+
+QQQ
+  2017-07-13 @  132.67 -> 2018-02-09 @  147.19  +10.94%  (211d)
+  2018-02-15 @  155.24 -> 2018-03-26 @  153.20   -1.31%  (39d)
+  2018-05-11 @  160.50 -> 2018-10-11 @  162.65   +1.34%  (153d)
+  compounded, trades entered in 2018: +0.0%  vs buy-and-hold 2018 open->2019 open
+  buy-and-hold: first open of 2018 148.08 -> first open of 2019 144.01 = -2.7%
