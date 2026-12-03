@@ -1,0 +1,5 @@
+Report 612b: same as 612 but window 2018-01-02 .. 2026 (Rey: "Daily 2018-2026"); (a) state machine warmed on full history then sliced, (b) fresh start Jan 2018 (state resets). cost .02%/side, cash 0.
+SPY (a) warmed      strat CAGR  +9.71% total  +128.0% maxDD  -24.9% Calmar 0.39 | BH CAGR +13.76% total  +214.6% maxDD  -32.0% Calmar 0.43 | DD ratio 0.78 CAGR ratio 0.71 in mkt 76% trips 17
+SPY (b) fresh 2018  strat CAGR  +9.71% total  +128.0% maxDD  -24.9% Calmar 0.39 | BH CAGR +13.76% total  +214.6% maxDD  -32.0% Calmar 0.43 | DD ratio 0.78 CAGR ratio 0.71 in mkt 76% trips 17
+QQQ (a) warmed      strat CAGR +11.06% total  +154.2% maxDD  -25.3% Calmar 0.44 | BH CAGR +18.41% total  +349.4% maxDD  -36.7% Calmar 0.50 | DD ratio 0.69 CAGR ratio 0.60 in mkt 75% trips 27
+QQQ (b) fresh 2018  strat CAGR +11.06% total  +154.2% maxDD  -25.3% Calmar 0.44 | BH CAGR +18.41% total  +349.4% maxDD  -36.7% Calmar 0.50 | DD ratio 0.69 CAGR ratio 0.60 in mkt 75% trips 27
