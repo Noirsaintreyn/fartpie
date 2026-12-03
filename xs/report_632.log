@@ -1,0 +1,32 @@
+names 25
+book n 1170 (train 291, test 879); base train +97.9bp test +20.7bp
+
+== tercile tables: mean bp (n), train | test; T1=low T3=high; selected if train best-worst |t|>=1.5
+tod     T1   +132 (115) |    +33 (299)  T2    +81 ( 80) |    +15 (253)  T3    +71 ( 96) |    +14 (327)  | train good=T1 t +0.7 
+atrp    T1    +43 ( 97) |     +6 (198)  T2    +56 ( 97) |    +12 (439)  T3   +195 ( 97) |    +48 (242)  | train good=T3 t +1.6 SELECT
+gap     T1    +11 ( 97) |     +5 (310)  T2    +72 ( 97) |     +8 (299)  T3   +211 ( 97) |    +52 (270)  | train good=T3 t +2.1 SELECT
+dayret  T1   +149 ( 97) |    +17 (220)  T2    +64 ( 97) |    +16 (357)  T3    +81 ( 97) |    +29 (302)  | train good=T1 t +0.7 
+vwapd   T1   +164 ( 97) |    +20 (250)  T2    +47 ( 97) |    +22 (319)  T3    +82 ( 97) |    +20 (310)  | train good=T1 t +0.8 
+rvol    T1    +67 ( 97) |    +10 (317)  T2    +81 ( 97) |    +30 (272)  T3   +146 ( 97) |    +24 (290)  | train good=T3 t +0.9 
+body    T1    +81 ( 97) |    +20 (267)  T2   +102 ( 97) |    +27 (317)  T3   +111 ( 97) |    +15 (295)  | train good=T3 t +0.3 
+r5      T1   +174 ( 98) |     -5 (366)  T2    +88 ( 96) |    +34 (268)  T3    +31 ( 97) |    +44 (245)  | train good=T1 t +1.6 SELECT
+ddh     T1   +180 ( 97) |    +21 (397)  T2    +43 ( 97) |    +13 (306)  T3    +70 ( 97) |    +32 (176)  | train good=T1 t +1.2 
+ratio   T1    +86 ( 97) |     -6 (246)  T2    +46 ( 97) |    +47 (195)  T3   +162 ( 97) |    +24 (438)  | train good=T3 t +1.0 
+gxr     T1   +106 ( 97) |    +34 (220)  T2   +116 ( 97) |     +9 (349)  T3    +72 ( 97) |    +25 (310)  | train good=T1 t +0.5 
+nflip   first flip of day +104 (276) vs later -14 (15) train, t +2.2 | test +23 vs -3
+
+selected GOOD tags: [('atrp', 'T3'), ('gap', 'T3'), ('r5', 'T1'), ('nflip', 'first flip')] | BAD tags: ['HOT', 'TINV', 'XSKEWHI', 'CHMLO']
+
+== GRADE = good tags present - bad tags present; mean bp (n) win%
+TRAIN: G+0: +64 (49) | G+1: +57 (141) | G+2: +61 (55) | G+3: +411 (20)
+TEST: G-2: -42 (36) | G-1: -24 (96) | G+0: -12 (174) | G+1: +31 (293) | G+2: +58 (166) | G+3: +63 (76) | G+4: -29 (28)
+TEST by era, grade bands (<=-1 | 0 | 1 | >=2):
+  18: 1 +67 (25) | >=2 -43 (18)
+  22-23: <=-1 -34 (82) | 0 -15 (89) | 1 +27 (149) | >=2 +93 (154)
+  24-26: <=-1 -20 (58) | 0 -13 (84) | 1 +29 (119) | >=2 +1 (98)
+
+== winner/loser anatomy, TEST: share of trades >=+150bp (big win) and <=-100bp (big loss), win rate, by grade band
+  G<=-1  n  142  big win 10.6%  big loss 30.3%  win 23.9%  mean -19bp median -63bp
+  G 0    n  174  big win 14.4%  big loss 24.1%  win 30.5%  mean -12bp median -53bp
+  G 1    n  293  big win 18.8%  big loss 24.6%  win 33.1%  mean +31bp median -45bp
+  G>=2   n  270  big win 23.0%  big loss 37.8%  win 34.4%  mean +51bp median -66bp
