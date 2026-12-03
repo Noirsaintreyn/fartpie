@@ -1,0 +1,49 @@
+Report 617c: full stats, vector long-only with 3-month T-bill when out. V24 = hold 24h while bull (cost 0.02%/side per entry/exit); VON = hold overnight only while bull (cost per side as shown, 2 sides per held night); BH = buy-and-hold 24h. Causal gate reg[t-1]==1.
+
+SPY FULL (8517 days, gate invested 73% of days, round trips 94):
+                              CAGR    Vol Sharpe Sortino   MaxDD Calmar  BestYr  WorstYr %PosYrs
+  BH 24h                    10.66%  18.4%   0.51    0.65  -55.4%   0.19   37.4%   -36.8%     79%
+  V24 + T-bill               5.77%  11.7%   0.33    0.36  -43.3%   0.13   37.4%   -25.2%     68%
+  VON + T-bill (0.0 bp)      8.86%   6.5%   0.95    1.02  -16.9%   0.53   46.0%    -9.0%     79%
+  VON + T-bill (0.5 bp)      6.89%   6.5%   0.67    0.72  -18.3%   0.38   42.5%   -10.0%     74%
+  VON + T-bill (1.0 bp)      4.95%   6.5%   0.39    0.42  -22.8%   0.22   39.1%   -11.0%     68%
+
+SPY 2018-2026 (2241 days, gate invested 76% of days, round trips 17):
+                              CAGR    Vol Sharpe Sortino   MaxDD Calmar  BestYr  WorstYr %PosYrs
+  BH 24h                    13.76%  18.2%   0.65    0.80  -32.0%   0.43   34.0%   -18.0%     78%
+  V24 + T-bill              10.30%  12.4%   0.64    0.72  -24.1%   0.43   26.4%   -21.9%     78%
+  VON + T-bill (0.0 bp)     10.39%   7.5%   1.00    1.12  -16.9%   0.62   26.6%    -9.0%     89%
+  VON + T-bill (0.5 bp)      8.29%   7.5%   0.74    0.83  -18.3%   0.45   24.2%   -10.0%     78%
+  VON + T-bill (1.0 bp)      6.22%   7.5%   0.49    0.55  -19.7%   0.32   21.9%   -11.0%     67%
+
+SPY 2022-2026 (1233 days, gate invested 79% of days, round trips 9):
+                              CAGR    Vol Sharpe Sortino   MaxDD Calmar  BestYr  WorstYr %PosYrs
+  BH 24h                    10.79%  17.6%   0.45    0.60  -26.3%   0.41   26.4%   -18.0%     80%
+  V24 + T-bill               8.70%  12.2%   0.42    0.50  -24.1%   0.36   26.4%   -21.9%     80%
+  VON + T-bill (0.0 bp)      7.60%   7.4%   0.49    0.56  -16.6%   0.46   25.4%    -9.0%     80%
+  VON + T-bill (0.5 bp)      5.48%   7.4%   0.22    0.25  -17.9%   0.31   22.2%   -10.0%     60%
+  VON + T-bill (1.0 bp)      3.40%   7.4%  -0.05   -0.05  -19.2%   0.18   19.2%   -11.0%     60%
+
+QQQ FULL (6976 days, gate invested 68% of days, round trips 78):
+                              CAGR    Vol Sharpe Sortino   MaxDD Calmar  BestYr  WorstYr %PosYrs
+  BH 24h                    10.40%  27.4%   0.42    0.55  -83.1%   0.13   88.1%   -41.8%     79%
+  V24 + T-bill              10.20%  15.9%   0.56    0.60  -40.4%   0.25   83.6%   -21.8%     71%
+  VON + T-bill (0.0 bp)     11.41%   8.7%   1.06    1.16  -15.0%   0.76   71.1%    -7.4%     86%
+  VON + T-bill (0.5 bp)      9.52%   8.6%   0.86    0.94  -15.9%   0.60   68.6%    -7.9%     79%
+  VON + T-bill (1.0 bp)      7.66%   8.6%   0.66    0.73  -17.9%   0.43   66.2%    -8.5%     71%
+
+QQQ 2018-2026 (2241 days, gate invested 75% of days, round trips 27):
+                              CAGR    Vol Sharpe Sortino   MaxDD Calmar  BestYr  WorstYr %PosYrs
+  BH 24h                    18.41%  23.3%   0.73    0.96  -36.7%   0.50   52.1%   -32.2%     78%
+  V24 + T-bill              11.69%  16.5%   0.59    0.66  -24.1%   0.49   33.1%   -21.8%     89%
+  VON + T-bill (0.0 bp)     11.01%   9.9%   0.84    0.93  -15.0%   0.74   34.1%    -7.4%     78%
+  VON + T-bill (0.5 bp)      8.92%   9.9%   0.65    0.72  -15.9%   0.56   31.5%    -7.9%     78%
+  VON + T-bill (1.0 bp)      6.87%   9.9%   0.45    0.50  -17.9%   0.38   29.0%    -8.5%     67%
+
+QQQ 2022-2026 (1233 days, gate invested 74% of days, round trips 16):
+                              CAGR    Vol Sharpe Sortino   MaxDD Calmar  BestYr  WorstYr %PosYrs
+  BH 24h                    11.67%  23.5%   0.42    0.58  -36.3%   0.32   52.1%   -32.2%     80%
+  V24 + T-bill               9.37%  16.0%   0.39    0.44  -23.6%   0.40   33.1%   -21.8%     80%
+  VON + T-bill (0.0 bp)      9.14%  10.1%   0.53    0.59  -13.6%   0.67   26.4%    -7.4%     60%
+  VON + T-bill (0.5 bp)      7.13%  10.1%   0.34    0.39  -14.4%   0.50   23.5%    -7.9%     60%
+  VON + T-bill (1.0 bp)      5.17%  10.1%   0.16    0.18  -15.2%   0.34   20.6%    -8.5%     60%
