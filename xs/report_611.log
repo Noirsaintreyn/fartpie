@@ -1,0 +1,40 @@
+CL bars 6599 2000-08-23 2026-12-03 min close -37.630001068115234
+reg values [-1  0  1] bear share 0.43
+
+===== SHORT: 72 trades
+  ALL       n   72  mean  +0.20  med  -2.45  win  19%  t +0.2  hold   57d  sum   +14.5
+  2000-07   n   28  mean  -2.08  med  -2.41  win  11%  t -3.7  hold   33d  sum   -58.3
+  2008-17   n   22  mean  +4.16  med  -2.40  win  27%  t +1.1  hold   76d  sum   +91.5
+  2018      n    2  mean  +1.56  med  +1.56  win  50%  t +nan  hold   66d  sum    +3.1
+  2019-21   n    6  mean  +1.36  med  -3.42  win  17%  t +nan  hold   74d  sum    +8.1
+  2022-23   n    4  mean  +1.73  med  -0.08  win  50%  t +nan  hold  109d  sum    +6.9
+  2024-26   n   10  mean  -3.69  med  -3.49  win  10%  t -2.9  hold   49d  sum   -36.9
+  -- without the Feb-May 2020 episode:
+  ALL ex20  n   71  mean  -0.15  med  -2.48  win  18%  t -0.1  hold   56d  sum   -10.6
+  2019-21   n    5  mean  -3.40  med  -3.63  win   0%  t +nan  hold   63d  sum   -17.0
+  TEST      n   16  mean  -1.68  med  -2.55  win  25%  t -1.2  hold   66d  sum   -26.8
+
+===== LONG: 72 trades
+  ALL       n   72  mean  +0.89  med  -2.00  win  35%  t +1.0  hold   75d  sum   +63.8
+  2000-07   n   28  mean  +0.06  med  -1.90  win  32%  t +0.1  hold   60d  sum    +1.8
+  2008-17   n   22  mean  +2.89  med  -0.70  win  45%  t +1.8  hold   96d  sum   +63.6
+  2018      n    1  mean  -5.30  med  -5.30  win   0%  t +nan  hold  130d  sum    -5.3
+  2019-21   n    7  mean  +6.56  med  +3.91  win  71%  t +nan  hold  116d  sum   +45.9
+  2022-23   n    3  mean  -3.07  med  -3.03  win   0%  t +nan  hold   39d  sum    -9.2
+  2024-26   n   11  mean  -3.00  med  -5.01  win   9%  t -1.2  hold   49d  sum   -33.0
+  -- without the Feb-May 2020 episode:
+  ALL ex20  n   71  mean  +0.84  med  -2.05  win  34%  t +1.0  hold   74d  sum   +59.9
+  2019-21   n    6  mean  +7.01  med  +4.50  win  67%  t +nan  hold  116d  sum   +42.0
+  TEST      n   15  mean  -3.17  med  -4.40  win   7%  t -1.8  hold   52d  sum   -47.5
+
+Feb-May 2020 short trades:
+         t          x   pts  hold
+2020-01-13 2020-05-19 25.15   126
+
+largest 5 short trades:
+         t          x   pts  hold
+2008-08-06 2009-03-24 64.92   229
+2014-07-28 2015-04-08 48.37   253
+2020-01-13 2020-05-19 25.15   126
+2015-07-06 2016-03-07 16.50   244
+2022-07-22 2023-04-13 11.83   262
