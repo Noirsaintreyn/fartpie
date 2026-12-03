@@ -1,0 +1,24 @@
+names with filings 53 of 54; quality available from 2017-06-01; median names/day 51
+
+TEST 1: 1282 flips with a quality tercile; hold median 31d
+  HIGH n  442 net  +7.60% med -3.09% win  31% hold   32d
+   MID n  408 net  +7.17% med -3.58% win  28% hold   29d
+   LOW n  432 net  +7.87% med -3.68% win  30% hold   31d
+  HIGH minus LOW (pp per trade, t): | all -1.26 (-0.4) | test 2018+22+ +2.02 (+0.4) | 2019-21 -6.47 (-1.3) | 2022-23 +0.88 (+0.1) | 2024-26 +6.21 (+0.8) 
+
+TEST 2: equal-weight strategies (from first quality date), BUY&HOLD vs VECTOR-GATED (cash 0%), 5bp/switch
+ALL           B&H  CAGR +26.1% maxDD  -39.9% Sharpe 1.09
+              VEC  CAGR +15.0% maxDD  -18.0% Sharpe 1.24 time in mkt  60%
+                2018-21: B&H CAGR +32.4% maxDD  -39.9% Sharpe 1.24 | VEC CAGR +16.9% maxDD  -18.0% Sharpe 1.30
+                2022-23: B&H CAGR +10.6% maxDD  -31.8% Sharpe 0.50 | VEC CAGR  +7.6% maxDD  -15.5% Sharpe 0.66
+                2024-26: B&H CAGR +25.8% maxDD  -25.2% Sharpe 1.22 | VEC CAGR +15.7% maxDD  -13.3% Sharpe 1.38
+HIGH quality  B&H  CAGR +25.3% maxDD  -35.3% Sharpe 1.00
+              VEC  CAGR +15.5% maxDD  -22.7% Sharpe 1.07 time in mkt  63%
+                2018-21: B&H CAGR +36.7% maxDD  -35.3% Sharpe 1.28 | VEC CAGR +20.7% maxDD  -19.3% Sharpe 1.28
+                2022-23: B&H CAGR  +9.1% maxDD  -31.9% Sharpe 0.44 | VEC CAGR  +5.5% maxDD  -19.0% Sharpe 0.45
+                2024-26: B&H CAGR +22.0% maxDD  -26.7% Sharpe 0.97 | VEC CAGR +16.1% maxDD  -14.6% Sharpe 1.17
+LOW quality   B&H  CAGR +29.7% maxDD  -44.9% Sharpe 1.19
+              VEC  CAGR +17.1% maxDD  -18.3% Sharpe 1.28 time in mkt  59%
+                2018-21: B&H CAGR +37.5% maxDD  -44.9% Sharpe 1.30 | VEC CAGR +21.4% maxDD  -18.3% Sharpe 1.41
+                2022-23: B&H CAGR +18.4% maxDD  -26.7% Sharpe 0.77 | VEC CAGR +14.0% maxDD  -15.8% Sharpe 1.01
+                2024-26: B&H CAGR +21.4% maxDD  -24.3% Sharpe 1.09 | VEC CAGR +10.2% maxDD  -15.0% Sharpe 0.97
