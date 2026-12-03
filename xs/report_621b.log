@@ -1,0 +1,74 @@
+===== LARGE daily: 1878 events, 1875 resolved; P(FT) 49.7% (null ~33%); by era {'2018': '54% n320', '2019-21': '51% n610', '2022-23': '45% n387', '2024-26': '48% n558'}
+  S       P(FT) lo/mid/hi 47.8/49.4/51.8% | train  +3.6pp t+0.7 | test  +4.4pp t+1.2 | 22-23  +2.8pp t+0.4 | 24-26  +4.3pp t+0.9
+  CLV     P(FT) lo/mid/hi 49.3/49.4/50.4% | train  +4.0pp t+0.7 | test  -0.4pp t-0.1 | 22-23  +5.8pp t+0.7 | 24-26  -1.3pp t-0.2
+  X       P(FT) lo/mid/hi 50.2/48.3/50.6% | train  +4.5pp t+0.9 | test  -1.8pp t-0.5 | 22-23  -4.2pp t-0.7 | 24-26  -1.6pp t-0.3
+  BASE    P(FT) lo/mid/hi 49.4/50.4/49.3% | train  +1.4pp t+0.3 | test  -0.9pp t-0.2 | 22-23  -0.3pp t-0.0 | 24-26  -2.2pp t-0.4
+  RVOL    P(FT) lo/mid/hi 50.1/50.1/49.0% | train  -5.3pp t-0.9 | test  +0.8pp t+0.2 | 22-23  -5.1pp t-0.8 | 24-26  +6.7pp t+1.2
+  AVWAP   P(FT) lo/mid/hi 50.4/48.2/50.6% | train  +5.0pp t+0.9 | test  -2.1pp t-0.6 | 22-23  -2.8pp t-0.4 | 24-26  -5.0pp t-1.1
+  H1_POS  P(FT) lo/mid/hi 48.2/49.9/50.6% | train  +0.6pp t+0.1 | test  +2.4pp t+0.6 | 22-23 -10.9pp t-1.5 | 24-26  +7.2pp t+1.3
+  H1_T    P(FT) lo/mid/hi 47.9/51.7/49.1% | train  -2.8pp t-0.5 | test  +2.6pp t+0.7 | 22-23 -10.0pp t-1.7 | 24-26  +8.8pp t+1.6
+  H2_POS  P(FT) lo/mid/hi 44.9/50.5/51.1% | train  +1.6pp t+0.3 | test  +7.4pp t+1.7 | 22-23  -4.3pp t-0.6 | 24-26 +11.2pp t+2.1
+  RS      P(FT) lo/mid/hi 47.5/52.5/48.1% | train  +5.5pp t+1.3 | test  -1.8pp t-0.5 | 22-23  +4.3pp t+0.7 | 24-26  -4.2pp t-0.9
+  logistic train(2019-21) n600 -> test n1098 AUC: strength-only 0.474 | all 0.474
+  std coefs: S:-0.09 CLV:+0.02 X:+0.27 BASE:+0.08 RVOL:-0.18 AVWAP:-0.11 H1_POS:+0.12 H1_T:-0.29 H2_POS:+0.05 RS:+0.10
+===== SMALL daily: 690 events, 686 resolved; P(FT) 45.5% (null ~33%); by era {'2018': '60% n5', '2019-21': '50% n167', '2022-23': '46% n178', '2024-26': '43% n336'}
+  S       P(FT) lo/mid/hi 44.1/43.0/49.3% | train  -2.2pp t-0.2 | test  +8.3pp t+1.6 | 22-23 +10.9pp t+1.2 | 24-26  +7.8pp t+1.2
+  CLV     P(FT) lo/mid/hi 44.5/50.9/41.0% | train -13.5pp t-1.8 | test  +0.4pp t+0.1 | 22-23  -1.7pp t-0.2 | 24-26  +2.0pp t+0.3
+  X       P(FT) lo/mid/hi 45.0/44.7/46.7% | train  -7.4pp t-0.7 | test  +4.9pp t+1.0 | 22-23  -4.1pp t-0.5 | 24-26  +9.9pp t+1.8
+  BASE    P(FT) lo/mid/hi 43.7/43.9/48.9% | train -12.6pp t-2.0 | test +10.2pp t+2.3 | 22-23 +16.0pp t+2.1 | 24-26  +7.6pp t+1.4
+  RVOL    P(FT) lo/mid/hi 43.2/45.6/47.6% | train -11.1pp t-0.8 | test  +9.8pp t+1.9 | 22-23 +10.6pp t+1.1 | 24-26 +10.2pp t+1.6
+  AVWAP   P(FT) lo/mid/hi 41.0/46.1/49.3% | train  -4.9pp t-0.6 | test +12.1pp t+2.6 | 22-23 +14.8pp t+1.9 | 24-26 +10.1pp t+1.7
+  H1_POS  P(FT) lo/mid/hi 43.7/44.7/47.8% | train -14.3pp t-1.4 | test +10.7pp t+1.8 | 22-23 +11.0pp t+0.9 | 24-26 +11.9pp t+1.7
+  H1_T    P(FT) lo/mid/hi 42.4/44.7/49.1% | train -13.2pp t-1.3 | test +14.3pp t+2.2 | 22-23 +20.0pp t+1.5 | 24-26 +12.1pp t+1.5
+  H2_POS  P(FT) lo/mid/hi 42.2/44.9/48.9% | train  -9.6pp t-1.1 | test +12.0pp t+2.1 | 22-23 +29.5pp t+2.4 | 24-26  +7.5pp t+1.1
+  RS      P(FT) lo/mid/hi 42.4/43.9/50.2% | train  -1.4pp t-0.1 | test +11.0pp t+2.2 | 22-23  +5.3pp t+0.6 | 24-26 +13.2pp t+2.2
+  logistic train(2019-21) n166 -> test n509 AUC: strength-only 0.484 | all 0.450
+  std coefs: S:-0.05 CLV:-0.26 X:+0.10 BASE:-0.03 RVOL:-0.45 AVWAP:+0.08 H1_POS:-0.21 H1_T:-0.07 H2_POS:+0.02 RS:-0.20
+===== SMALL 1h (price<5): 9530 events, 9522 resolved; P(FT) 42.6% (null ~33%); by era {'2024': '44% n3003', '2025': '42% n3583', '2026': '42% n2936'}
+  S       P(FT) lo/mid/hi 42.4/41.6/43.8% | train24  -1.1pp t-0.4 | test25+  +2.5pp t+1.7 | 2025  +4.6pp t+2.4 | 2026  -0.0pp t-0.0
+  CLV     P(FT) lo/mid/hi 42.3/42.8/42.7% | train24  -2.7pp t-1.5 | test25+  +1.8pp t+1.1 | 2025  +0.7pp t+0.3 | 2026  +3.1pp t+1.5
+  X       P(FT) lo/mid/hi 42.5/41.9/43.3% | train24  +0.6pp t+0.2 | test25+  +0.8pp t+0.7 | 2025  +1.3pp t+0.9 | 2026  +0.3pp t+0.1
+  BASE    P(FT) lo/mid/hi 42.8/43.5/41.5% | train24  +0.7pp t+0.3 | test25+  -2.3pp t-1.2 | 2025  -5.5pp t-2.2 | 2026  +1.5pp t+0.6
+  RVOL    P(FT) lo/mid/hi 41.8/42.6/43.5% | train24  +4.0pp t+1.5 | test25+  +0.5pp t+0.3 | 2025  +1.1pp t+0.5 | 2026  -0.3pp t-0.1
+  AVWAP   P(FT) lo/mid/hi 43.9/41.6/42.3% | train24  -1.4pp t-0.8 | test25+  -1.8pp t-1.4 | 2025  -3.6pp t-2.1 | 2026  +0.5pp t+0.3
+  H1_POS  P(FT) lo/mid/hi 41.6/42.9/43.4% | train24  +1.9pp t+0.6 | test25+  +1.8pp t+0.8 | 2025  +0.4pp t+0.1 | 2026  +3.5pp t+1.1
+  H1_T    P(FT) lo/mid/hi 40.9/43.7/43.3% | train24  +3.6pp t+1.1 | test25+  +1.9pp t+0.9 | 2025  -0.4pp t-0.1 | 2026  +4.7pp t+1.8
+  H2_POS  P(FT) lo/mid/hi 41.6/43.0/43.3% | train24  +3.2pp t+1.2 | test25+  +1.1pp t+0.5 | 2025  -0.4pp t-0.1 | 2026  +2.8pp t+1.1
+  logistic train(2024) n2975 -> test n6517 AUC: strength-only 0.488 | all 0.512
+  std coefs: S:-0.02 CLV:-0.03 X:-0.01 BASE:-0.04 RVOL:+0.05 AVWAP:+0.01 H1_POS:+0.06 H1_T:+0.03 H2_POS:-0.03
+===== SMALL 4h (price<5): 2560 events, 2558 resolved; P(FT) 44.2% (null ~33%); by era {'2024': '45% n750', '2025': '44% n1024', '2026': '44% n784'}
+  S       P(FT) lo/mid/hi 42.7/44.4/45.5% | train24  +2.8pp t+0.7 | test25+  +2.8pp t+0.8 | 2025  +3.7pp t+0.9 | 2026  +1.7pp t+0.2
+  CLV     P(FT) lo/mid/hi 45.4/44.5/42.7% | train24  +7.8pp t+2.2 | test25+  -6.9pp t-3.3 | 2025  -8.2pp t-3.1 | 2026  -5.4pp t-1.6
+  X       P(FT) lo/mid/hi 44.2/44.8/43.5% | train24  -0.5pp t-0.1 | test25+  -1.0pp t-0.3 | 2025  -1.9pp t-0.5 | 2026  +0.1pp t+0.0
+  BASE    P(FT) lo/mid/hi 43.6/43.1/45.8% | train24  -3.0pp t-0.7 | test25+  +4.6pp t+1.1 | 2025  +6.3pp t+1.2 | 2026  +2.1pp t+0.3
+  RVOL    P(FT) lo/mid/hi 43.6/43.8/45.2% | train24  +2.6pp t+0.5 | test25+  +0.9pp t+0.2 | 2025  +4.3pp t+0.8 | 2026  -3.6pp t-0.7
+  AVWAP   P(FT) lo/mid/hi 44.5/44.5/43.5% | train24  -5.6pp t-0.8 | test25+  +0.8pp t+0.3 | 2025  -2.7pp t-0.8 | 2026  +5.2pp t+1.3
+  H1_POS  P(FT) lo/mid/hi 44.9/44.0/43.6% | train24  -3.9pp t-0.6 | test25+  -0.2pp t-0.1 | 2025  -1.4pp t-0.2 | 2026  +1.3pp t+0.4
+  H1_T    P(FT) lo/mid/hi 44.3/45.1/43.1% | train24  -1.1pp t-0.2 | test25+  -1.2pp t-0.4 | 2025  -0.8pp t-0.2 | 2026  -2.2pp t-0.6
+  H2_POS  P(FT) lo/mid/hi 45.4/44.6/43.0% | train24  -2.0pp t-0.2 | test25+  -2.6pp t-0.8 | 2025  -3.8pp t-0.9 | 2026  -1.4pp t-0.3
+  logistic train(2024) n650 -> test n1800 AUC: strength-only 0.480 | all 0.484
+  std coefs: S:+0.15 CLV:+0.13 X:+0.06 BASE:+0.06 RVOL:-0.02 AVWAP:-0.10 H1_POS:+0.07 H1_T:-0.06 H2_POS:-0.02
+===== LARGE 1h (730d): 4119 events, 4109 resolved; P(FT) 44.7% (null ~33%); by era {'2024': '47% n1447', '2025': '44% n1419', '2026': '43% n1243'}
+  S       P(FT) lo/mid/hi 46.4/44.9/42.7% | train24  -5.6pp t-1.1 | test25+  -2.5pp t-0.9 | 2025  -8.2pp t-2.6 | 2026  +4.2pp t+1.2
+  CLV     P(FT) lo/mid/hi 45.0/44.0/44.9% | train24  -0.3pp t-0.1 | test25+  -0.1pp t-0.0 | 2025  -2.6pp t-0.6 | 2026  +2.7pp t+0.9
+  X       P(FT) lo/mid/hi 45.8/44.3/43.9% | train24  -4.1pp t-1.0 | test25+  -0.6pp t-0.2 | 2025  -6.6pp t-1.6 | 2026  +6.2pp t+1.4
+  BASE    P(FT) lo/mid/hi 42.9/45.7/45.3% | train24  +3.4pp t+0.9 | test25+  +1.9pp t+0.8 | 2025  +0.3pp t+0.1 | 2026  +3.6pp t+0.9
+  RVOL    P(FT) lo/mid/hi 46.6/44.8/42.6% | train24  +1.4pp t+0.4 | test25+  -6.9pp t-2.7 | 2025  -9.2pp t-2.3 | 2026  -4.0pp t-1.3
+  AVWAP   P(FT) lo/mid/hi 43.9/46.3/43.7% | train24  -1.7pp t-0.5 | test25+  +0.6pp t+0.2 | 2025  -3.5pp t-0.9 | 2026  +5.3pp t+1.1
+  H1_POS  P(FT) lo/mid/hi 44.9/45.1/44.0% | train24  -1.7pp t-0.5 | test25+  -0.6pp t-0.2 | 2025  +4.8pp t+0.9 | 2026  -6.8pp t-1.4
+  H1_T    P(FT) lo/mid/hi 45.1/44.5/44.3% | train24  -2.5pp t-0.7 | test25+  -0.1pp t-0.0 | 2025  +5.9pp t+1.0 | 2026  -6.3pp t-1.7
+  H2_POS  P(FT) lo/mid/hi 44.8/45.4/43.9% | train24  -2.4pp t-0.6 | test25+  -0.3pp t-0.1 | 2025  +3.3pp t+0.5 | 2026  -4.7pp t-0.9
+  logistic train(2024) n1419 -> test n2662 AUC: strength-only 0.508 | all 0.510
+  std coefs: S:-0.09 CLV:-0.03 X:+0.10 BASE:+0.08 RVOL:-0.01 AVWAP:-0.11 H1_POS:+0.09 H1_T:-0.01 H2_POS:-0.12
+===== LARGE 4h (730d): 1263 events, 1260 resolved; P(FT) 44.2% (null ~33%); by era {'2024': '45% n400', '2025': '47% n481', '2026': '40% n379'}
+  S       P(FT) lo/mid/hi 45.7/44.0/42.9% | train24  -1.9pp t-0.3 | test25+  -3.2pp t-0.8 | 2025  -3.9pp t-0.8 | 2026  -0.5pp t-0.1
+  CLV     P(FT) lo/mid/hi 45.5/41.9/45.2% | train24  -3.5pp t-0.5 | test25+  +1.4pp t+0.4 | 2025  +3.4pp t+0.5 | 2026  -1.0pp t-0.3
+  X       P(FT) lo/mid/hi 46.2/40.2/46.2% | train24  -1.2pp t-0.2 | test25+  +0.6pp t+0.1 | 2025  +1.8pp t+0.3 | 2026  +0.2pp t+0.0
+  BASE    P(FT) lo/mid/hi 43.1/46.2/43.3% | train24  -7.0pp t-1.3 | test25+  +3.5pp t+0.7 | 2025  -5.6pp t-0.8 | 2026 +13.3pp t+1.9
+  RVOL    P(FT) lo/mid/hi 42.1/45.0/45.5% | train24  +9.5pp t+1.5 | test25+  +0.3pp t+0.1 | 2025  -0.2pp t-0.0 | 2026  +1.3pp t+0.2
+  AVWAP   P(FT) lo/mid/hi 44.5/43.6/44.5% | train24 -10.1pp t-1.5 | test25+  +4.3pp t+0.9 | 2025  -5.3pp t-1.0 | 2026 +16.1pp t+2.5
+  H1_POS  P(FT) lo/mid/hi 42.6/42.9/47.1% | train24  -8.5pp t-1.2 | test25+ +10.4pp t+3.1 | 2025 +17.5pp t+3.8 | 2026  -0.0pp t-0.0
+  H1_T    P(FT) lo/mid/hi 43.6/45.0/44.0% | train24 -12.0pp t-2.8 | test25+  +5.5pp t+1.4 | 2025 +14.7pp t+3.4 | 2026  -4.7pp t-0.8
+  H2_POS  P(FT) lo/mid/hi 42.2/46.0/43.9% | train24  -4.0pp t-0.7 | test25+  +4.1pp t+0.7 | 2025 +10.2pp t+1.5 | 2026  -4.4pp t-0.5
+  logistic train(2024) n348 -> test n860 AUC: strength-only 0.497 | all 0.488
+  std coefs: S:-0.12 CLV:-0.04 X:-0.05 BASE:-0.08 RVOL:+0.15 AVWAP:-0.10 H1_POS:-0.05 H1_T:+0.07 H2_POS:-0.07

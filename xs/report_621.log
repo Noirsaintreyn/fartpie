@@ -1,0 +1,36 @@
+Crumb fetch rate-limited (HTTP 429), continuing without crumb
+
+===== LARGE (54 names): 1878 events, 1870 resolved; P(FT) 44.2% ; by era {'2018': '49% (n 319)', '2019-21': '45% (n 608)', '2022-23': '40% (n 387)', '2024-26': '45% (n 556)'}
+  diagnostic: next bar green  P(FT) 62.7% (n 947) vs next bar red 25.2% (n 923) [uses info after the break close: not a feature]
+  S     P(FT) low/mid/high 37.5/42.9/52.3% | train +10.3pp t+2.2 | test +17.3pp t+4.8 | 22-23 +14.3pp t+1.9 | 24-26 +18.8pp t+3.7
+   >> ADMIT S high-minus-low: test t +4.8
+  CLV   P(FT) low/mid/high 42.3/45.6/44.8% | train  +8.1pp t+1.6 | test  -0.2pp t-0.1 | 22-23  +5.3pp t+0.7 | 24-26  -2.6pp t-0.4
+  GAP   P(FT) low/mid/high 38.6/40.8/53.3% | train +14.7pp t+2.9 | test +14.6pp t+3.7 | 22-23 +21.2pp t+3.6 | 24-26  +6.8pp t+1.1
+   >> ADMIT GAP high-minus-low: test t +3.7
+  X     P(FT) low/mid/high 31.1/41.9/59.7% | train +35.2pp t+6.3 | test +25.3pp t+7.0 | 22-23 +20.1pp t+3.4 | 24-26 +25.7pp t+4.3
+   >> ADMIT X high-minus-low: test t +7.0
+  BASE  P(FT) low/mid/high 47.0/44.8/40.9% | train  -9.8pp t-1.8 | test  -4.3pp t-1.0 | 22-23  -3.3pp t-0.4 | 24-26  -7.1pp t-1.3
+  VOLR  P(FT) low/mid/high 37.8/42.5/52.3% | train +11.8pp t+2.0 | test +15.8pp t+4.1 | 22-23  +9.8pp t+1.4 | 24-26 +21.8pp t+3.9
+   >> ADMIT VOLR high-minus-low: test t +4.1
+  RS    P(FT) low/mid/high 37.8/46.9/46.7% | train  +9.4pp t+1.9 | test  +8.7pp t+2.5 | 22-23  +6.1pp t+0.9 | 24-26 +10.0pp t+2.2
+  T50   P(FT) low/mid/high 40.9/45.9/45.9% | train  +3.7pp t+0.7 | test  +5.6pp t+1.8 | 22-23  -3.5pp t-0.7 | 24-26 +13.0pp t+2.7
+  logistic train 2019-21 -> test AUC: strength-only (S, CLV) 0.558 | all 8 0.609   (0.5 = none)
+  std coefs: S:-0.21 CLV:+0.06 GAP:+0.01 X:+0.89 BASE:-0.12 VOLR:-0.11 RS:+0.19 T50:-0.32
+
+===== SMALL gated sub-$5: 690 events, 685 resolved; P(FT) 39.7% ; by era {'2018': '60% (n 5)', '2019-21': '46% (n 167)', '2022-23': '35% (n 178)', '2024-26': '39% (n 335)'}
+  diagnostic: next bar green  P(FT) 64.0% (n 333) vs next bar red 16.8% (n 352) [uses info after the break close: not a feature]
+  S     P(FT) low/mid/high 32.8/36.0/50.4% | train +19.8pp t+2.1 | test +17.2pp t+3.3 | 22-23 +17.3pp t+1.9 | 24-26 +17.2pp t+2.6
+   >> ADMIT S high-minus-low: test t +3.3
+  CLV   P(FT) low/mid/high 39.7/44.3/35.1% | train -15.9pp t-1.9 | test  -0.1pp t-0.0 | 22-23  -4.4pp t-0.6 | 24-26  +3.3pp t+0.5
+  GAP   P(FT) low/mid/high 37.6/36.0/45.6% | train  -1.9pp t-0.2 | test +10.3pp t+1.9 | 22-23 +15.1pp t+1.4 | 24-26  +8.1pp t+1.2
+  X     P(FT) low/mid/high 27.5/37.3/54.4% | train +26.0pp t+2.2 | test +27.0pp t+5.5 | 22-23 +27.3pp t+3.1 | 24-26 +27.2pp t+4.5
+   >> ADMIT X high-minus-low: test t +5.5
+  BASE  P(FT) low/mid/high 39.3/35.5/44.3% | train -12.6pp t-1.5 | test  +8.9pp t+2.1 | 22-23 +13.8pp t+1.5 | 24-26  +6.0pp t+1.3
+  VOLR  P(FT) low/mid/high 32.8/36.8/49.6% | train  +2.4pp t+0.2 | test +22.0pp t+4.5 | 22-23 +23.4pp t+2.9 | 24-26 +21.5pp t+3.3
+   >> ADMIT VOLR high-minus-low: test t +4.5
+  RS    P(FT) low/mid/high 29.7/39.9/49.6% | train +19.7pp t+2.1 | test +19.8pp t+4.3 | 22-23 +22.1pp t+2.0 | 24-26 +17.5pp t+3.5
+   >> ADMIT RS high-minus-low: test t +4.3
+  T50   P(FT) low/mid/high 31.0/39.0/49.1% | train +13.6pp t+2.0 | test +19.9pp t+4.9 | 22-23 +23.7pp t+2.7 | 24-26 +18.1pp t+3.8
+   >> ADMIT T50 high-minus-low: test t +4.9
+  logistic train 2019-21 -> test AUC: strength-only (S, CLV) 0.555 | all 8 0.605   (0.5 = none)
+  std coefs: S:-0.28 CLV:-0.44 GAP:-0.36 X:+1.44 BASE:+0.08 VOLR:-0.65 RS:+0.05 T50:-0.27
