@@ -31,3 +31,4 @@ discord_bot/worker/node_modules/
 /data/
 data/yahoo/
 xs/fetch_1h_lowpx.log
+catboost_info/
