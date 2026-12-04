@@ -1,0 +1,24 @@
+
+##### LARGE-15m: n 6977 train 1728 test 5249; base train +50.0 test +25.3bp
+model                       IC top-bot bp     t | by era top-bot bp (18 | 22-23 | 24-26)
+CatBoost                -0.010      +18.1  +1.1 |     -- |     +27 |     +13
+LightGBM                +0.003      +10.5  +0.6 |     -- |     +29 |      +8
+Ridge                   -0.037      +17.3  +1.2 |     -- |      +7 |     +22
+grade (4 bad flags)     +0.040      +23.3  +2.3 |     -- |     +10 |     +31
+PCV z (633)             -0.024      +17.6  +1.4 |     -- |     +25 |     +17
+  null (permuted-label CatBoost) IC: mean +0.001 95th pct +0.059 max +0.064
+  top CatBoost importances: spy_dd 9, r_short_share 7, charm_r 6, atrp 6, r_iv30 6, spy_r5 5, pcv_r 5, zsk 4
+  walk-forward (expanding from 2019, predict next year; CatBoost top-bottom bp, IC):
+   2021: -7 (grade +13, IC +0.04) | 2022: +51 (grade -4, IC +0.08) | 2023: +30 (grade +10, IC +0.01) | 2024: +14 (grade +12, IC -0.03) | 2025: +10 (grade +24, IC -0.02) | 2026: +7 (grade +49, IC -0.07)
+
+##### LARGE-1h: n 2891 train 750 test 2141; base train +90.4 test +34.6bp
+model                       IC top-bot bp     t | by era top-bot bp (18 | 22-23 | 24-26)
+CatBoost                -0.004      +34.4  +1.2 |     -- |     +54 |     +25
+LightGBM                +0.035      +45.5  +1.6 |     -- |     +80 |     +25
+Ridge                   +0.045      +75.2  +2.8 |     -- |     +69 |     +81
+grade (4 bad flags)     +0.034      +55.6  +3.2 |     -- |     +43 |     +62
+PCV z (633)             -0.052      -22.1  -0.8 |     -- |      +8 |     -31
+  null (permuted-label CatBoost) IC: mean -0.012 95th pct +0.038 max +0.126
+  top CatBoost importances: r1 15, term 10, atrp 7, zpcv 7, spy_dd 5, pcv_r 5, r_vanna 5, r5 4
+  walk-forward (expanding from 2019, predict next year; CatBoost top-bottom bp, IC):
+   2022: +22 (grade +15, IC +0.03) | 2023: +85 (grade +90, IC +0.05) | 2024: -1 (grade +56, IC -0.00) | 2025: +62 (grade +112, IC +0.10) | 2026: -36 (grade +83, IC -0.00)
