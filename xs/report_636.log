@@ -1,0 +1,63 @@
+AAPL 2 s 2410
+ABNB 4 s 4142
+ADBE 7 s 6687
+AMD 10 s 9143
+AMZN 14 s 11600
+APP 17 s 13118
+AVGO 22 s 15630
+BA 25 s 18147
+BKNG 27 s 20711
+CAT 32 s 23249
+COST 34 s 25689
+CRM 36 s 28175
+CSCO 38 s 30619
+CVX 41 s 33249
+DIS 43 s 35774
+GE 45 s 38119
+HD 48 s 40577
+IBM 52 s 43083
+MCD 55 s 45575
+MMM 57 s 48129
+NKE 59 s 50639
+NVDA 62 s 53170
+ORCL 64 s 55628
+PEP 66 s 58259
+PFE 68 s 60633
+QQQ 70 s 63100
+SBUX 72 s 65650
+TGT 74 s 68152
+TSLA 77 s 70552
+UNH 79 s 73096
+UPS 81 s 75678
+V 83 s 78254
+WMT 85 s 80669
+
+events 80669; share where HI already bull at LO flip (nothing to promote): 5m->15m 42% | 15m->1h 45% | 1h->4h 45% | 4h->1D 42%
+
+##### 5m -> 15m: n 32285 (train 10525, test 21760); base P(promote) 18 43% (n 3492) | 19-21 44% (n 10525) | 22-23 42% (n 7728) | 24-26 45% (n 10540)
+  TEST AUC full 0.765 | D only 0.763 | by era (full/D): 18 0.758/0.754 | 22-23 0.768/0.767 | 24-26 0.765/0.763
+  coef (std units): D -1.21, SLOPE -0.03, AGE -0.01, STR +0.23, RVOL +0.00, POS -0.08
+  P(promote) by distance tercile (train cuts: <=0.51, <=2.44 ATR): near: train 72% test 73% (n 6961) | mid: train 39% test 39% (n 7221) | far: train 21% test 21% (n 7578)
+  test by era near/far: 18 70%/20% | 22-23 72%/20% | 24-26 74%/22%
+  top-20% predicted: realized 81% vs rest 34%
+
+##### 15m -> 1h: n 9983 (train 3019, test 6964); base P(promote) 18 39% (n 1133) | 19-21 42% (n 3019) | 22-23 39% (n 2402) | 24-26 38% (n 3429)
+  TEST AUC full 0.767 | D only 0.765 | by era (full/D): 18 0.790/0.791 | 22-23 0.760/0.761 | 24-26 0.765/0.760
+  coef (std units): D -1.24, SLOPE -0.08, AGE +0.03, STR +0.24, RVOL +0.16, POS -0.00
+  P(promote) by distance tercile (train cuts: <=0.74, <=2.44 ATR): near: train 71% test 67% (n 2089) | mid: train 37% test 37% (n 2145) | far: train 20% test 18% (n 2730)
+  test by era near/far: 18 68%/14% | 22-23 66%/19% | 24-26 68%/19%
+  top-20% predicted: realized 76% vs rest 29%
+
+##### 1h -> 4h: n 2750 (train 825, test 1925); base P(promote) 18 40% (n 292) | 19-21 49% (n 825) | 22-23 40% (n 719) | 24-26 41% (n 914)
+  TEST AUC full 0.733 | D only 0.742 | by era (full/D): 18 0.745/0.748 | 22-23 0.748/0.754 | 24-26 0.719/0.733
+  coef (std units): D -1.02, SLOPE -0.01, AGE +0.15, STR +0.36, RVOL +0.27, POS -0.07
+  P(promote) by distance tercile (train cuts: <=0.50, <=2.05 ATR): near: train 79% test 72% (n 538) | mid: train 41% test 35% (n 638) | far: train 28% test 23% (n 749)
+  test by era near/far: 18 73%/23% | 22-23 73%/20% | 24-26 71%/25%
+  top-20% predicted: realized 71% vs rest 33%
+
+##### 4h -> 1D: n 893 (train 274, test 619); base P(promote) 18 72% (n 82) | 19-21 66% (n 274) | 22-23 62% (n 219) | 24-26 61% (n 318)
+  TEST AUC full 0.757 | D only 0.776 | by era (full/D): 22-23 0.745/0.751 | 24-26 0.778/0.799
+  coef (std units): D -1.03, SLOPE -0.29, AGE +0.05, STR +0.21, RVOL +0.02, POS +0.41
+  P(promote) by distance tercile (train cuts: <=-0.24, <=1.13 ATR): near: train 89% test 92% (n 199) | mid: train 67% test 59% (n 200) | far: train 41% test 40% (n 220)
+  test by era near/far: 18 90%/50% | 22-23 91%/42% | 24-26 94%/36%
+  top-20% predicted: realized 92% vs rest 56%
