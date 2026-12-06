@@ -1,0 +1,25 @@
+SPY 15m RTH 2018-01-02 09:30:00 2026-08-14 15:45:00 56118
+window 2018-02-12 -> 2026-08-14 (2138 sessions)
+       cagr    vol  sharpe  sortino    mdd  calmar    expo  beta  alpha  talpha
+lab                                                                            
+A      5.00  11.73    0.47     0.52 -34.84    0.14   75.21  0.37   0.11    0.03
+B      6.22   9.79    0.67     0.65 -17.94    0.35   53.18  0.26   2.71    0.93
+C      6.85   9.09    0.77     0.75 -13.40    0.51   48.36  0.22   3.76    1.37
+D      9.97  11.43    0.89     0.96 -16.27    0.61   70.91  0.36   4.94    1.58
+D-VT   5.89   9.32    0.66     0.66 -13.75    0.43   70.91  0.27   2.19    0.82
+SPY   13.68  19.14    0.77     0.94 -34.23    0.40  100.00  1.00  -0.00   -2.18
+
+Sharpe by era (rf 0):
+  A     18 -0.35 | 19-21 +0.80 | 22-23 -0.50 | 24-26 +1.16
+  B     18 -0.48 | 19-21 +1.15 | 22-23 +0.02 | 24-26 +0.86
+  C     18 -0.81 | 19-21 +1.12 | 22-23 +0.35 | 24-26 +0.91
+  D     18 -0.47 | 19-21 +1.33 | 22-23 +0.04 | 24-26 +1.31
+  D-VT  18 -0.55 | 19-21 +0.99 | 22-23 +0.12 | 24-26 +0.93
+  SPY   18 -0.34 | 19-21 +1.07 | 22-23 +0.10 | 24-26 +1.30
+
+MATCHED RISK (scale factor k applied to daily strategy returns; k*r, no financing cost) vs SPY CAGR 13.7%, vol 19.1%, maxDD -34.2%:
+  A     vol-matched k=1.63: CAGR +7.5%, maxDD -51.0% | DD-matched k=0.96: CAGR +4.8%
+  B     vol-matched k=1.96: CAGR +11.5%, maxDD -33.2% | DD-matched k=2.02: CAGR +11.8%
+  C     vol-matched k=2.11: CAGR +13.9%, maxDD -27.2% | DD-matched k=2.70: CAGR +17.3%
+  D     vol-matched k=1.67: CAGR +16.4%, maxDD -26.5% | DD-matched k=2.20: CAGR +21.1%
+  D-VT  vol-matched k=2.05: CAGR +11.4%, maxDD -27.0% | DD-matched k=2.66: CAGR +14.2%
