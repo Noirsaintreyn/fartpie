@@ -705,6 +705,7 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
       lis([sp.length ? '<b>' + sp.length + ' of ' + (SC.slots || 6) + ' slots held</b>: ' + sp.map(function (p) { return esc(p.tk) + ' ' + (p.pnl > 0 ? '+' : '') + p.pnl + '% (room to stop ' + p.room + '%)'; }).join(', ') : 'No positions in the snapshot.',
         SC.events && SC.events.length ? '<b>Event risk for the whole book</b>: ' + SC.events.map(esc).join('; ') : 'No high-impact US releases ahead this week.',
         q.size ? '<b>Market range</b> expected ' + q.size.toFixed(2) + '× a normal day (QQQ), so stops get tested ' + (q.size > 1.25 ? 'more' : q.size < .8 ? 'less' : 'about as often as usual') + '.' : '']) +
+      ((SC.company_events || []).length ? lis(SC.company_events.map(function (c) { return '<b>' + esc(c.tk) + ' scheduled</b>: ' + c.lines.map(esc).join('; '); })) : '') +
       ((SC.held_news || []).length ? lis(SC.held_news.map(function (n) { return '<b>' + esc(n.tk) + '</b> ' + esc(n.title); })) : '') + '</div>';
     var FU = R.futures || {};
     h += '<div class="essay brief"><h3>What it means for futures</h3>' + lis((FU.lines || []).map(esc)) + '<p class="sub"><a href="#" onclick="return window.__tab(\'futures\')" style="color:var(--gold)">Full NQ plan →</a></p></div>';
