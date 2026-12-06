@@ -332,7 +332,7 @@ def get_motivewave_data(ticker: str, timeframe: str) -> pd.DataFrame | None:
             return resample_ohlcv(df1h, '4h')
     return None
 
-app.secret_key = os.environ.get("SECRET_KEY") or "2257c2848b97de9f257efeca1d1fe9e0961c0d3f209044903809ab80eba0d198"  # rotated Dec 3 2026 (logs everyone out); set SECRET_KEY in Render to keep it out of the repo
+app.secret_key = os.environ.get("SECRET_KEY") or "7b4699b27d4cebb890f49587a588bd027c9802c79fe875f99f3694863963694f"  # rotated Dec 6 2026 (logs everyone out); set SECRET_KEY in Render to keep it out of the repo
 
 # Session cookie configuration - different for production vs development
 IS_PROD = (
@@ -940,47 +940,18 @@ def init_db():
 
             conn.commit()
             
-            # Admin account: rey / admin
-            rey_password = hash_password('admin')
+            # Dec 6 2026: ONE account only: reyni (admin). Every other account (rey, user1, user2, anything else) is deleted at each start.
+            reyni_password = hash_password('valiant')
             try:
-                c.execute("INSERT INTO users (username, email, password, is_admin) VALUES (?, ?, ?, ?)",
-                          ('rey', 'rey@degendiscovery.com', rey_password, 1))
-                conn.commit()
-                print("✓ Admin account (rey) created")
+                c.execute("INSERT INTO users (username, email, password, is_admin, is_active) VALUES (?, ?, ?, ?, 1)",
+                          ('reyni', 'reyni@degendiscovery.com', reyni_password, 1))
+                print("✓ Account (reyni) created")
             except sqlite3.IntegrityError:
-                # Update existing admin password if it exists
-                c.execute("UPDATE users SET password = ? WHERE username = 'rey' AND is_admin = 1", (rey_password,))
-                conn.commit()
-                print("✓ Admin account (rey) already exists, password updated")
-            
-            # Remove old admin and test accounts if they exist
-            c.execute("DELETE FROM users WHERE username = 'admin' AND is_admin = 1")
-            c.execute("DELETE FROM users WHERE username IN ('test1', 'test2')")
+                c.execute("UPDATE users SET password = ?, is_admin = 1, is_active = 1 WHERE username = 'reyni'", (reyni_password,))
+                print("✓ Account (reyni) already exists, password updated")
+            c.execute("DELETE FROM users WHERE username != 'reyni'")
             conn.commit()
             
-            # Account 2: user1 / 67
-            user1_password = hash_password('67')
-            try:
-                c.execute("INSERT INTO users (username, email, password, is_admin) VALUES (?, ?, ?, ?)",
-                          ('user1', 'user1@degendiscovery.com', user1_password, 0))
-                conn.commit()
-                print("✓ Account (user1) created")
-            except sqlite3.IntegrityError:
-                c.execute("UPDATE users SET password = ? WHERE username = 'user1'", (user1_password,))
-                conn.commit()
-                print("✓ Account (user1) already exists, password updated")
-            
-            # Account 3: user2 / pw
-            user2_password = hash_password('pw')
-            try:
-                c.execute("INSERT INTO users (username, email, password, is_admin) VALUES (?, ?, ?, ?)",
-                          ('user2', 'user2@degendiscovery.com', user2_password, 0))
-                conn.commit()
-                print("✓ Account (user2) created")
-            except sqlite3.IntegrityError:
-                c.execute("UPDATE users SET password = ? WHERE username = 'user2'", (user2_password,))
-                conn.commit()
-                print("✓ Account (user2) already exists, password updated")
         # Connection auto-closes here via context manager
         
         conn.close()
