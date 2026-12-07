@@ -1,0 +1,134 @@
+
+########## BULL flips: false% (top tercile of feature) minus (bottom tercile), pp. train 2019-21 | test 2018+2022+ [t]. * = same sign and |t_test|>=2
+
+--- 5m: n train 19111, test 36711; false% train 33.4 test 32.4
+* EXT    train  -18.6  test  -17.3 [-27.0]  (n test top 12635/bot 11590)
+* RNG    train  -15.6  test  -14.7 [-22.1]  (n test top 12570/bot 11543)
+* BODY   train   -3.0  test   -3.3 [ -4.9]  (n test top 10737/bot 13017)
+* VOL    train   -9.5  test   -8.8 [-12.7]  (n test top 11562/bot 12678)
+  PLEN   train   -2.8  test   -1.1 [ -1.7]  (n test top 12924/bot 11916)
+  CHOP   train   +1.1  test   +0.3 [ +0.6]  (n test top 15819/bot 20892)
+* VOLR   train   -2.4  test   -2.8 [ -3.4]  (n test top 12535/bot 12355)
+* TREND  train   -5.8  test   -5.1 [ -7.8]  (n test top 11999/bot 12158)
+  HDIST  train   +3.8  test   +0.9 [ +1.4]  (n test top 10900/bot 13348)
+* TOD    train   +4.0  test   +4.9 [ +6.0]  (n test top 12282/bot 12401)
+  HTF    train   +2.8  test   +0.3 [ +0.6]  (n test top 14930/bot 21781)
+  LOGIT train->test AUC 0.598; test false% best tercile 23.5 worst tercile 40.5; coefs EXT-0.29, RNG-0.17, BODY+0.01, VOL-0.01, PLEN-0.02, CHOP-0.01, VOLR+0.03, TREND-0.01, HDIST-0.03, TOD-0.04, HTF+0.07
+
+--- 15m: n train 6057, test 12217; false% train 30.8 test 31.2
+* EXT    train  -16.4  test  -14.5 [-12.3]  (n test top 4205/bot 3890)
+* RNG    train  -12.4  test  -11.3 [ -9.8]  (n test top 4283/bot 3972)
+* BODY   train   -3.4  test   -6.3 [ -6.2]  (n test top 4010/bot 4000)
+* VOL    train   -9.1  test   -6.4 [ -5.6]  (n test top 3684/bot 4315)
+  PLEN   train   -3.2  test   -0.8 [ -0.6]  (n test top 4494/bot 4136)
+  CHOP   train   +2.7  test   +1.0 [ +1.0]  (n test top 4801/bot 7416)
+  VOLR   train   -4.4  test   -0.7 [ -0.5]  (n test top 4114/bot 4152)
+* TREND  train   -4.2  test   -4.7 [ -4.1]  (n test top 4092/bot 3838)
+  HDIST  train   +4.4  test   +1.4 [ +1.2]  (n test top 3396/bot 4876)
+* TOD    train   +8.0  test   +6.0 [ +5.7]  (n test top 4521/bot 4487)
+  HTF    train   +2.7  test   +1.0 [ +1.1]  (n test top 5220/bot 6997)
+  LOGIT train->test AUC 0.580; test false% best tercile 23.5 worst tercile 37.0; coefs EXT-0.38, RNG-0.03, BODY+0.01, VOL+0.08, PLEN-0.03, CHOP-0.02, VOLR-0.01, TREND+0.00, HDIST+0.03, TOD+0.04, HTF+0.01
+
+--- 1h: n train 1656, test 3318; false% train 29.5 test 30.5
+* EXT    train  -19.2  test  -17.0 [ -7.8]  (n test top 1186/bot 1084)
+* RNG    train  -16.3  test  -11.6 [ -5.4]  (n test top 1250/bot 1037)
+* BODY   train   -4.9  test   -6.4 [ -3.6]  (n test top 1195/bot 1048)
+* VOL    train  -11.1  test   -9.1 [ -4.4]  (n test top 1059/bot 1082)
+  PLEN   train   -2.8  test   -1.9 [ -1.0]  (n test top 1302/bot 1017)
+  CHOP   train   +1.3  test   +0.5 [ +0.3]  (n test top 1451/bot 1867)
+  VOLR   train   -2.7  test   +2.5 [ +1.1]  (n test top 1201/bot 931)
+  TREND  train   -5.8  test   -3.5 [ -1.6]  (n test top 1176/bot 1004)
+  HDIST  train   +3.1  test   -4.6 [ -2.2]  (n test top 886/bot 1369)
+* TOD    train  +10.8  test   +8.9 [ +4.5]  (n test top 1261/bot 1614)
+  HTF    train   +3.3  test   -5.6 [ -3.1]  (n test top 1388/bot 1930)
+  LOGIT train->test AUC 0.581; test false% best tercile 23.1 worst tercile 37.2; coefs EXT-0.32, RNG-0.10, BODY-0.05, VOL-0.16, PLEN-0.14, CHOP-0.07, VOLR+0.03, TREND+0.07, HDIST+0.04, TOD+0.01, HTF+0.00
+
+--- 4h: n train 554, test 1011; false% train 31.6 test 32.5
+* EXT    train  -24.3  test  -12.6 [ -3.6]  (n test top 397/bot 298)
+  RNG    train  -18.9  test   -7.4 [ -2.0]  (n test top 370/bot 306)
+* BODY   train   -8.6  test  -12.1 [ -3.3]  (n test top 436/bot 305)
+  VOL    train  -18.9  test   -1.6 [ -0.4]  (n test top 347/bot 337)
+  PLEN   train   -8.9  test   -4.0 [ -0.8]  (n test top 396/bot 243)
+  CHOP   train   +5.7  test   +3.7 [ +1.1]  (n test top 460/bot 551)
+  VOLR   train   +7.5  test   +1.5 [ +0.3]  (n test top 348/bot 296)
+  TREND  train  -16.2  test   +0.1 [ +0.0]  (n test top 388/bot 284)
+  HDIST  train   +9.2  test   +5.8 [ +1.4]  (n test top 227/bot 413)
+  HTF    train   +6.9  test   +4.8 [ +1.5]  (n test top 392/bot 619)
+  LOGIT train->test AUC 0.560; test false% best tercile 28.2 worst tercile 38.0; coefs EXT-0.43, RNG-0.01, BODY-0.15, VOL-0.04, PLEN-0.04, CHOP-0.12, VOLR+0.12, TREND-0.24, HDIST+0.17, HTF-0.03
+
+--- 1D: n train 286, test 545; false% train 29.4 test 34.3
+  EXT    train  -24.0  test   -9.3 [ -1.5]  (n test top 166/bot 160)
+  RNG    train  -15.6  test   -5.1 [ -1.0]  (n test top 191/bot 141)
+  BODY   train  -10.4  test   -6.9 [ -1.5]  (n test top 209/bot 159)
+  VOL    train  -10.4  test   -3.8 [ -0.9]  (n test top 186/bot 160)
+  PLEN   train   -1.0  test   -5.3 [ -1.2]  (n test top 230/bot 169)
+  CHOP   train   +4.7  test   +2.9 [ +0.8]  (n test top 277/bot 268)
+  VOLR   train   +9.1  test   +1.4 [ +0.2]  (n test top 183/bot 176)
+  TREND  train  -15.6  test   -1.5 [ -0.3]  (n test top 177/bot 163)
+
+########## BEAR flips: false% (top tercile of feature) minus (bottom tercile), pp. train 2019-21 | test 2018+2022+ [t]. * = same sign and |t_test|>=2
+
+--- 5m: n train 19128, test 36693; false% train 33.3 test 32.6
+* EXT    train  -16.2  test  -15.6 [-26.4]  (n test top 12750/bot 11954)
+* RNG    train  -13.9  test  -13.5 [-20.6]  (n test top 12810/bot 11734)
+* BODY   train   -2.6  test   -3.6 [ -6.2]  (n test top 10984/bot 13033)
+* VOL    train   -7.2  test   -7.8 [-11.5]  (n test top 11963/bot 12942)
+* PLEN   train   -2.4  test   -2.9 [ -4.0]  (n test top 12335/bot 11994)
+* CHOP   train   +1.7  test   +2.1 [ +3.1]  (n test top 15312/bot 21381)
+* VOLR   train   -4.4  test   -3.9 [ -5.7]  (n test top 12508/bot 12409)
+* TREND  train   -5.6  test   -5.2 [ -6.7]  (n test top 12256/bot 11921)
+* HDIST  train   +1.8  test   +1.7 [ +2.7]  (n test top 13397/bot 11363)
+* TOD    train   +6.3  test   +5.8 [ +7.1]  (n test top 11995/bot 12795)
+  HTF    train   +0.4  test   +0.6 [ +1.2]  (n test top 14005/bot 22688)
+  LOGIT train->test AUC 0.594; test false% best tercile 24.2 worst tercile 40.5; coefs EXT-0.26, RNG-0.14, BODY+0.02, VOL+0.01, PLEN-0.02, CHOP-0.02, VOLR+0.06, TREND-0.01, HDIST+0.00, TOD+0.06, HTF-0.02
+
+--- 15m: n train 6079, test 12204; false% train 33.0 test 32.0
+* EXT    train  -15.9  test  -16.1 [-14.0]  (n test top 4161/bot 3986)
+* RNG    train  -11.2  test  -12.6 [-10.6]  (n test top 4164/bot 4081)
+* BODY   train   -6.3  test   -4.3 [ -3.8]  (n test top 4012/bot 3939)
+* VOL    train   -6.8  test   -8.5 [ -6.7]  (n test top 3795/bot 4401)
+* PLEN   train   -1.1  test   -2.5 [ -2.1]  (n test top 3634/bot 4352)
+* CHOP   train   +1.4  test   +2.1 [ +2.3]  (n test top 4752/bot 7452)
+* VOLR   train   -0.9  test   -5.5 [ -4.5]  (n test top 4215/bot 4020)
+* TREND  train   -3.2  test   -5.4 [ -5.5]  (n test top 3953/bot 4218)
+  HDIST  train   -1.1  test   +1.7 [ +1.4]  (n test top 4869/bot 3614)
+* TOD    train   +4.6  test   +8.9 [ +7.1]  (n test top 4364/bot 4197)
+  HTF    train   -1.8  test   +1.6 [ +1.6]  (n test top 4594/bot 7609)
+  LOGIT train->test AUC 0.590; test false% best tercile 23.5 worst tercile 39.2; coefs EXT-0.24, RNG-0.15, BODY-0.07, VOL+0.05, PLEN-0.01, CHOP+0.01, VOLR+0.04, TREND+0.01, HDIST-0.02, TOD+0.03, HTF-0.05
+
+--- 1h: n train 1640, test 3355; false% train 37.1 test 31.6
+* EXT    train  -12.1  test  -15.8 [ -8.4]  (n test top 1195/bot 1100)
+* RNG    train  -10.8  test  -11.1 [ -5.8]  (n test top 1191/bot 1127)
+* BODY   train   -7.9  test   -8.0 [ -3.8]  (n test top 1243/bot 1039)
+* VOL    train   -9.7  test   -6.8 [ -3.3]  (n test top 1097/bot 1189)
+  PLEN   train   -0.4  test   +1.2 [ +0.6]  (n test top 1036/bot 1208)
+  CHOP   train   +0.6  test   -1.9 [ -1.1]  (n test top 1373/bot 1982)
+  VOLR   train   -0.4  test   -3.8 [ -1.4]  (n test top 1290/bot 938)
+  TREND  train   -0.2  test   -1.4 [ -0.6]  (n test top 1105/bot 1191)
+  HDIST  train   +7.5  test   -0.8 [ -0.4]  (n test top 1386/bot 968)
+* TOD    train   +6.5  test   +7.0 [ +3.4]  (n test top 1312/bot 1540)
+  HTF    train   +4.8  test   -0.2 [ -0.1]  (n test top 1277/bot 2078)
+  LOGIT train->test AUC 0.583; test false% best tercile 24.3 worst tercile 38.3; coefs EXT-0.14, RNG+0.03, BODY-0.17, VOL-0.13, PLEN-0.02, CHOP+0.03, VOLR+0.08, TREND+0.06, HDIST-0.01, TOD+0.14, HTF+0.10
+
+--- 4h: n train 535, test 1035; false% train 40.4 test 29.7
+* EXT    train  -20.7  test  -11.3 [ -2.9]  (n test top 338/bot 318)
+  RNG    train  -23.5  test   -4.8 [ -1.2]  (n test top 323/bot 375)
+* BODY   train   -1.7  test   -8.5 [ -2.5]  (n test top 415/bot 332)
+  VOL    train  -16.8  test   +4.1 [ +1.1]  (n test top 294/bot 426)
+  PLEN   train   -8.4  test   -0.6 [ -0.2]  (n test top 279/bot 375)
+  CHOP   train   +8.2  test   +2.0 [ +0.8]  (n test top 478/bot 557)
+  VOLR   train   -6.9  test   -5.3 [ -1.4]  (n test top 347/bot 276)
+  TREND  train   -2.8  test   -0.4 [ -0.1]  (n test top 331/bot 393)
+  HDIST  train   -1.7  test   +0.2 [ +0.0]  (n test top 435/bot 217)
+  HTF    train   +0.1  test   +0.9 [ +0.3]  (n test top 334/bot 701)
+  LOGIT train->test AUC 0.549; test false% best tercile 25.7 worst tercile 32.4; coefs EXT-0.34, RNG-0.23, BODY+0.08, VOL-0.08, PLEN-0.06, CHOP+0.01, VOLR-0.04, TREND+0.05, HDIST-0.01, HTF-0.07
+
+--- 1D: n train 268, test 570; false% train 40.7 test 33.0
+* EXT    train  -23.3  test  -18.7 [ -3.5]  (n test top 172/bot 221)
+  RNG    train  -21.1  test   -9.6 [ -1.8]  (n test top 160/bot 249)
+* BODY   train   -7.8  test  -14.6 [ -3.6]  (n test top 217/bot 169)
+  VOL    train   -1.1  test   -2.9 [ -0.6]  (n test top 137/bot 266)
+  PLEN   train   -3.9  test   -9.4 [ -1.5]  (n test top 168/bot 193)
+  CHOP   train   -0.3  test   +5.4 [ +1.1]  (n test top 271/bot 299)
+* VOLR   train   -1.8  test  -11.7 [ -2.2]  (n test top 254/bot 188)
+  TREND  train  -10.0  test   -7.0 [ -1.5]  (n test top 182/bot 212)
