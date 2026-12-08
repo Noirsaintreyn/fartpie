@@ -27,3 +27,11 @@
     2018-21 starts: pass 100% | paid once 87% | payouts/eval 2.65 (0.38 evals per payout) | avg payout $1,167 | net $3,010/eval | days: start->pass 70, funded->1st payout 19, start->1st payout 101, between 18
     2022-25 starts: pass 82% | paid once 61% | payouts/eval 1.94 (0.51 evals per payout) | avg payout $1,425 | net $2,680/eval | days: start->pass 32, funded->1st payout 13, start->1st payout 48, between 15
   RAND HALF seed 2
+    2018-21 starts: pass 94% | paid once 81% | payouts/eval 1.58 (0.63 evals per payout) | avg payout $970 | net $1,443/eval | days: start->pass 64, funded->1st payout 21, start->1st payout 102, between 20
+    2022-25 starts: pass 86% | paid once 74% | payouts/eval 2.30 (0.43 evals per payout) | avg payout $1,435 | net $3,218/eval | days: start->pass 35, funded->1st payout 12, start->1st payout 50, between 13
+  RAND HALF seed 3
+    2018-21 starts: pass 100% | paid once 93% | payouts/eval 2.64 (0.38 evals per payout) | avg payout $1,181 | net $3,026/eval | days: start->pass 70, funded->1st payout 20, start->1st payout 101, between 20
+    2022-25 starts: pass 87% | paid once 70% | payouts/eval 2.29 (0.44 evals per payout) | avg payout $1,457 | net $3,256/eval | days: start->pass 37, funded->1st payout 12, start->1st payout 49, between 14
+  RAND HALF seed 4
+    2018-21 starts: pass 97% | paid once 85% | payouts/eval 2.21 (0.45 evals per payout) | avg payout $950 | net $2,013/eval | days: start->pass 82, funded->1st payout 24, start->1st payout 118, between 18
+    2022-25 starts: pass 86% | paid once 73% | payouts/eval 2.48 (0.40 evals per payout) | avg payout $1,480 | net $3,584/eval | days: start->pass 37, funded->1st payout 13, start->1st payout 54, between 14
