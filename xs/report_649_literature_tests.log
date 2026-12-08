@@ -1,0 +1,37 @@
+events long 2686 short 2661, names 154
+
+== A hedge/alpha (LONG flips): beta from train, alpha = raw - beta*mk, in R
+beta of trade return on EW market over the hold (train) 1.61
+  train: raw R +3.30  alpha R -1.35 [t -1.2] n 861
+  test: raw R +0.72  alpha R -0.40 [t -1.4] n 1825
+  alpha R by era: 18 +0.93 | 19-21 -1.35 | 22-23 +0.21 | 24-26 -0.96
+
+== B convexity: top vs bottom tercile (train cuts) of entry regime, LONG
+  VOLP: train: meanR top +5.44 bot +0.62 diff +4.82 | P(R>=3) top 28.1% bot 17.1% || test: meanR top +1.06 bot +0.85 diff +0.22 [t +0.3] | P(R>=3) top 18.0% bot 15.5%
+  VR: train: meanR top +3.50 bot +1.99 diff +1.51 | P(R>=3) top 24.7% bot 20.9% || test: meanR top +0.53 bot +0.62 diff -0.08 [t -0.2] | P(R>=3) top 16.9% bot 13.7%
+
+== C MAX (LONG): top minus bottom tercile of trailing 21d max daily return (hyp: negative)
+  all (n 2686): train +5.33 | test +0.31 [t +0.5]   by era diff: 18 -1.23 19-21 +5.33 22-23 -0.06 24-26 +0.44
+  px<10 (n 214): train +28.62 | test +4.57 [t +2.0]   by era diff: 18 +nan 19-21 +28.62 22-23 +5.97 24-26 +2.80
+
+== D Osler: near round number (<=0.25 ATR) or near 60d high (<=0.25 ATR) vs not; LONG and SHORT
+  LONG round#: train: near +3.78 (n 123, 14%) far +3.22 diff +0.56 || test: near +1.03 (n 318, 17%) far +0.65 diff +0.38 [t +0.4]
+  LONG 60d high: train: near +2.73 (n 3, 0%) far +3.30 diff -0.57 || test: near +1.37 (n 6, 0%) far +0.72 diff +0.65
+  SHORT round#: train: near +0.03 (n 149, 18%) far -0.54 diff +0.57 || test: near -0.93 (n 349, 19%) far -0.69 diff -0.24 [t -1.2]
+  SHORT 60d high: train: near -0.55 (n 26, 3%) far -0.44 diff -0.11 || test: near -0.50 (n 60, 3%) far -0.75 diff +0.25 [t +0.4]
+
+== E Gao intraday on NQ 5m (points): first half-hour (prior close->10:00) vs last half-hour (15:30->16:00)
+  first    train: n 749 slope -0.003 pts/pt corr -0.007 [t -0.1]
+  first    test: n 1490 slope -0.027 pts/pt corr -0.075 [t -2.2]
+  first_id train: n 749 slope -0.029 pts/pt corr -0.032 [t -0.8]
+  first_id test: n 1490 slope -0.024 pts/pt corr -0.034 [t -0.9]
+  test high-vol: n 1004 slope -0.026 corr -0.072 [t -2.0]
+  test low-vol: n 265 slope +0.062 corr +0.152 [t +1.5]
+  by year corr(first,last): 2017 -0.09 2018 -0.03 2019 -0.06 2020 +0.07 2021 -0.15 2022 -0.12 2023 -0.06 2024 -0.09 2025 -0.11 2026 +0.01
+
+== F order-flow imbalance on MNQ 1m (Dec 2024-Nov 2025)
+  H1: contemp R2 raw OFI 0.523, OFI/depth 0.619; corr(OFI, next-5m move) +0.004
+  H2: contemp R2 raw OFI 0.566, OFI/depth 0.641; corr(OFI, next-5m move) +0.013
+  slope by depth tercile (hyp: falls with depth): thin: slope -4.08 ticks-pts per 100 contracts | mid: slope -2.43 ticks-pts per 100 contracts | deep: slope -1.50 ticks-pts per 100 contracts
+
+G insiders: not testable here (no Form 4 data).
