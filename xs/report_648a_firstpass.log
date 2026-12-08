@@ -1,0 +1,21 @@
+names 154 events 5964 (long 2994, short 2970)
+BASELINE net bp per trade by era (vector-only exit): 18: long -376 (n 60) short -157 (n 85) | 19-21: long +2101 (n 951) short -189 (n 916) | 22-23: long +210 (n 889) short -208 (n 830) | 24-26: long +446 (n 1094) short -508 (n 1139)
+ALL: long +885bp win 28% | short -316bp win 22% | long+short pooled +287bp
+
+Top minus bottom tercile of signed score (higher = hypothesised better), direction-adjusted net bp: train | test [t]
+  MOM12_1 LONG:  -2890 |   +292 [+0.8]   SHORT:   +245 |   +301 [+2.4]   POOLED:   -331 |   +195 [+0.9]
+  H52     LONG:  -4803 |   -109 [-0.4]   SHORT:    +74 |   -329 [-3.6]   POOLED:   +838 |   +581 [+3.3]
+  RS3M    LONG:  -1013 |   +104 [+0.4]   SHORT:   -150 |    -56 [-0.5]   POOLED:  -1111 |   -119 [-0.8]
+  VOL60   LONG:  -4974 |   -373 [-1.2]   SHORT:    -53 |   -329 [-2.8]   POOLED:  -3341 |   -790 [-3.3]
+  REV1M   LONG:  -3641 |   -277 [-0.9]   SHORT:    +62 |   +368 [+3.7]   POOLED:  -1803 |    +43 [+0.2]
+  MKT     LONG:  -2373 |   +354 [+0.7]   SHORT:   -235 |   -100 [-0.4]   POOLED:  +1704 |   +799 [+4.4]
+
+PASS? (pooled same sign train/test, |t_test|>=2.5, long and short same sign in test)
+  MOM12_1 no
+  H52     no
+  RS3M    no
+  VOL60   PASS
+  REV1M   no
+  MKT     no
+
+By era, top minus bottom tercile pooled (bp): MOM12_1: 18 -365 19-21 -331 22-23 +341 24-26 +95 || H52: 18 -324 19-21 +838 22-23 +476 24-26 +896 || RS3M: 18 +40 19-21 -1111 22-23 +312 24-26 -351 || VOL60: 18 +159 19-21 -3341 22-23 -439 24-26 -1283 || REV1M: 18 +245 19-21 -1803 22-23 +419 24-26 -247 || MKT: 18 -381 19-21 +1704 22-23 +966 24-26 +505
