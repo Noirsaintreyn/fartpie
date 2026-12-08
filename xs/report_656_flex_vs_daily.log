@@ -1,0 +1,38 @@
+  NZ engine: 2956 trades; pts/day (1 contract) 2014-21 +2.12 | 2022-26 +5.02
+    long: 1464 trades, avg +4.24 pts | 2014-21 +2.39 | 2022-26 +7.93
+    short: 1492 trades, avg +2.27 pts | 2014-21 +2.12 | 2022-26 +2.53
+  S1 up-lever days (low vanna or room>0.5ATR) in regime-ON trades: 61 of 193 | IFVG near-wall trades: 248 of 656
+  S1 regime-ON trades: below/at ON VWAP 48 above 145 no data 0
+  V15a LVR train 2/3 cut 0.254 high-LVR trades 343 of 1058
+  ACCD cut 0.38 IFVG high-acceptance trades 186 of 656 | LON_R cut 0.362 S1 regime-ON high-London trades 61 of 193
+  tp168 rows 656 IFVG rows 656 date match True R2 vs pts max diff 0.0
+  corrected FIG-V trades 635 original 656
+  V15a stop (0.15 ADR) median 21.3 pts; contracts at $100: (array([ 1.,  2.,  3.,  4.,  5.,  6.,  7.,  8.,  9., 10., 11., 12., 13.]), array([474, 102,  78,  58,  82,  55,  94,  32,  23,  25,  16,  14,   5]))
+
+=== consistency 50% ===
+  FLEX (EOD, $89)
+    2018-21: pass 94% | passed by 30/60/90d 7%/28%/51%, eval still running 91%/68%/43% | funded alive 30/60/90d after funding 69%/49%/30% | paid once 78% | payouts/eval 1.80, avg $1,207 | net within 90/180/365d of start $132/$1,183/$2,081 | lifetime net/eval $2,081 | median days start->1st payout 123, between payouts 25
+    2022-25H1: pass 82% | passed by 30/60/90d 33%/57%/70%, eval still running 61%/30%/14% | funded alive 30/60/90d after funding 66%/49%/40% | paid once 61% | payouts/eval 2.06, avg $1,553 | net within 90/180/365d of start $1,326/$2,914/$3,118 | lifetime net/eval $3,118 | median days start->1st payout 58, between payouts 19
+    one account at a time 2018-02..2026-01: 51 payouts (0.53/mo), paid $73,833, fees $2,136, net $71,697, longest gap 305 days | by year 2018:$1.7k 2019:$5.0k 2020:$7.7k 2021:$2.5k 2022:$8.6k 2023:$6.8k 2024:$15.4k 2025:$26.1k
+  DAILY-EOD (EOD both, $85)
+    2018-21: pass 94% | passed by 30/60/90d 7%/28%/51%, eval still running 91%/68%/43% | funded alive 30/60/90d after funding 87%/61%/55% | paid once 72% | payouts/eval 4.76, avg $915 | net within 90/180/365d of start $129/$1,428/$3,466 | lifetime net/eval $4,267 | median days start->1st payout 145, between payouts 10
+    2022-25H1: pass 82% | passed by 30/60/90d 33%/57%/70%, eval still running 61%/30%/14% | funded alive 30/60/90d after funding 62%/47%/13% | paid once 59% | payouts/eval 3.04, avg $1,070 | net within 90/180/365d of start $1,636/$3,099/$3,170 | lifetime net/eval $3,170 | median days start->1st payout 61, between payouts 6
+    one account at a time 2018-02..2026-01: 95 payouts (0.99/mo), paid $93,901, fees $2,040, net $91,861, longest gap 379 days | by year 2018:$1.4k 2019:$4.7k 2020:$10.0k 2021:$8.2k 2022:$20.1k 2023:$14.6k 2024:$19.1k 2025:$15.9k
+  DAILY-ID (intraday both, $66, optimistic trail)
+    2018-21: pass 94% | passed by 30/60/90d 8%/29%/51%, eval still running 90%/66%/43% | funded alive 30/60/90d after funding 90%/61%/55% | paid once 72% | payouts/eval 4.72, avg $909 | net within 90/180/365d of start $152/$1,426/$3,395 | lifetime net/eval $4,221 | median days start->1st payout 143, between payouts 10
+    2022-25H1: pass 82% | passed by 30/60/90d 32%/57%/70%, eval still running 61%/31%/14% | funded alive 30/60/90d after funding 61%/45%/12% | paid once 59% | payouts/eval 2.97, avg $1,077 | net within 90/180/365d of start $1,659/$3,072/$3,137 | lifetime net/eval $3,137 | median days start->1st payout 61, between payouts 6
+    one account at a time 2018-02..2026-01: 92 payouts (0.96/mo), paid $90,944, fees $1,518, net $89,426, longest gap 379 days | by year 2018:$1.4k 2019:$4.7k 2020:$10.0k 2021:$8.5k 2022:$20.1k 2023:$14.7k 2024:$18.9k 2025:$12.7k
+
+=== consistency 40% ===
+  FLEX (EOD, $89)
+    2018-21: pass 94% | passed by 30/60/90d 4%/19%/44%, eval still running 94%/78%/50% | funded alive 30/60/90d after funding 67%/45%/28% | paid once 75% | payouts/eval 1.68, avg $1,199 | net within 90/180/365d of start $30/$1,036/$1,924 | lifetime net/eval $1,924 | median days start->1st payout 134, between payouts 26
+    2022-25H1: pass 81% | passed by 30/60/90d 22%/45%/63%, eval still running 72%/42%/20% | funded alive 30/60/90d after funding 64%/44%/36% | paid once 59% | payouts/eval 1.89, avg $1,561 | net within 90/180/365d of start $1,025/$2,482/$2,854 | lifetime net/eval $2,854 | median days start->1st payout 68, between payouts 20
+    one account at a time 2018-02..2026-01: 45 payouts (0.47/mo), paid $65,240, fees $2,047, net $63,193, longest gap 305 days | by year 2018:$1.7k 2019:$5.0k 2020:$7.7k 2021:$1.4k 2022:$7.9k 2023:$8.0k 2024:$15.4k 2025:$18.2k
+  DAILY-EOD (EOD both, $85)
+    2018-21: pass 94% | passed by 30/60/90d 4%/19%/44%, eval still running 94%/78%/50% | funded alive 30/60/90d after funding 83%/56%/51% | paid once 68% | payouts/eval 4.44, avg $908 | net within 90/180/365d of start $36/$1,153/$3,143 | lifetime net/eval $3,945 | median days start->1st payout 154, between payouts 11
+    2022-25H1: pass 81% | passed by 30/60/90d 22%/45%/63%, eval still running 72%/42%/20% | funded alive 30/60/90d after funding 61%/47%/12% | paid once 51% | payouts/eval 2.72, avg $1,035 | net within 90/180/365d of start $1,186/$2,597/$2,730 | lifetime net/eval $2,730 | median days start->1st payout 71, between payouts 6
+    one account at a time 2018-02..2026-01: 89 payouts (0.93/mo), paid $85,411, fees $1,870, net $83,541, longest gap 379 days | by year 2018:$1.4k 2019:$4.7k 2020:$10.0k 2021:$10.8k 2022:$18.3k 2023:$8.8k 2024:$17.3k 2025:$14.3k
+  DAILY-ID (intraday both, $66, optimistic trail)
+    2018-21: pass 94% | passed by 30/60/90d 5%/21%/45%, eval still running 92%/75%/49% | funded alive 30/60/90d after funding 81%/56%/52% | paid once 68% | payouts/eval 4.44, avg $903 | net within 90/180/365d of start $65/$1,179/$3,112 | lifetime net/eval $3,938 | median days start->1st payout 152, between payouts 11
+    2022-25H1: pass 81% | passed by 30/60/90d 21%/46%/63%, eval still running 72%/42%/20% | funded alive 30/60/90d after funding 60%/45%/12% | paid once 52% | payouts/eval 2.67, avg $1,045 | net within 90/180/365d of start $1,189/$2,588/$2,722 | lifetime net/eval $2,722 | median days start->1st payout 71, between payouts 6
+    one account at a time 2018-02..2026-01: 80 payouts (0.83/mo), paid $78,147, fees $1,386, net $76,761, longest gap 379 days | by year 2018:$1.4k 2019:$4.7k 2020:$10.0k 2021:$5.2k 2022:$18.3k 2023:$11.6k 2024:$17.0k 2025:$10.0k
