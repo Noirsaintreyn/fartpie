@@ -1,0 +1,148 @@
+shock rows 25359 names 1761
+
+===== DAY shocks >= 3 ATR (stocks) =====
+  ALL STOCKS                   n 16713 aligned  53.1% vs exp  50.7% ( +2.4) [z +1.2] | up: long 60% vs 51% | down: short 46% vs 50% | train +5.2 test +1.0 | era 18 -1 19-21 +5 22-23 -2 24-26 +2 | net +0.30 ATR
+  SUB5 (screener gate)         n  1123 aligned  52.6% vs exp  48.0% ( +4.6) [z +2.1] | up: long 51% vs 44% | down: short 56% vs 58% | train +13.9 test +2.1 | era 18 +nan 19-21 +14 22-23 -8 24-26 +5 | net +0.24 ATR
+  MIDSMALL book (px>=5)        n  5489 aligned  54.2% vs exp  51.0% ( +3.2) [z +1.4] | up: long 59% vs 49% | down: short 49% vs 53% | train +6.6 test +1.5 | era 18 +nan 19-21 +7 22-23 -2 24-26 +3 | net +0.42 ATR
+  SP500 (large-cap universe)   n   889 aligned  53.0% vs exp  51.7% ( +1.3) [z +0.6] | up: long 68% vs 60% | down: short 35% vs 42% | train +1.3 test +1.2 | era 18 -1 19-21 +1 22-23 -1 24-26 +2 | net +0.35 ATR
+  SP500 tech/comm (NDX-ish)    n 3 (too few)
+  $vol < 20M                   n  8863 aligned  52.6% vs exp  50.9% ( +1.8) [z +0.9] | up: long 57% vs 50% | down: short 48% vs 51% | train +4.1 test +0.4 | era 18 +nan 19-21 +4 22-23 -2 24-26 +2 | net +0.23 ATR
+  $vol 20-200M                 n  6831 aligned  53.8% vs exp  50.6% ( +3.2) [z +1.3] | up: long 63% vs 52% | down: short 45% vs 49% | train +7.1 test +1.4 | era 18 -5 19-21 +7 22-23 -2 24-26 +3 | net +0.36 ATR
+  $vol > 200M                  n  1019 aligned  52.8% vs exp  49.8% ( +3.0) [z +1.3] | up: long 69% vs 56% | down: short 36% vs 43% | train +4.2 test +2.5 | era 18 +2 19-21 +4 22-23 -1 24-26 +4 | net +0.42 ATR
+  NDX MEGA (fixed list)        n   331 aligned  57.1% vs exp  52.3% ( +4.8) [z +1.7] | up: long 73% vs 61% | down: short 34% vs 39% | train +4.4 test +4.9 | era 18 -1 19-21 +4 22-23 +8 24-26 +4 | net +0.74 ATR
+  OPTIONS univ (38)            n   316 aligned  50.0% vs exp  49.8% ( +0.2) [z +0.1] | up: long 69% vs 60% | down: short 33% vs 40% | train +2.2 test -0.9 | era 18 -4 19-21 +2 22-23 +0 24-26 -1 | net +0.14 ATR
+  OPTIONS neg gamma            n    35 aligned  42.9% vs exp  44.5% ( -1.6) [z -0.1] | up: long 56% vs 57% | down: short 38% vs 40% | train +26.7 test -14.6 | era 18 +nan 19-21 +27 22-23 -7 24-26 -17 | net -0.89 ATR
+  OPTIONS pos gamma            n   189 aligned  50.3% vs exp  51.3% ( -1.0) [z -0.3] | up: long 69% vs 60% | down: short 28% vs 42% | train -1.3 test -0.8 | era 18 -0 19-21 -1 22-23 -1 24-26 -1 | net +0.28 ATR
+  SECTOR CONSUMER              n  1568 aligned  53.3% vs exp  50.9% ( +2.4) [z +1.2] | up: long 59% vs 50% | down: short 47% vs 52% | train +6.8 test +0.2 | era 18 +nan 19-21 +7 22-23 -3 24-26 +1 | net +0.31 ATR
+  SECTOR ENERGY                n   378 aligned  50.5% vs exp  50.7% ( -0.2) [z -0.0] | up: long 47% vs 50% | down: short 54% vs 51% | train +4.5 test -3.2 | era 18 +nan 19-21 +4 22-23 -19 24-26 +1 | net +0.26 ATR
+  SECTOR FIN/REIT              n  2649 aligned  57.8% vs exp  50.1% ( +7.7) [z +1.3] | up: long 64% vs 52% | down: short 53% vs 48% | train +11.2 test +5.4 | era 18 +nan 19-21 +11 22-23 -0 24-26 +8 | net +0.65 ATR
+  SECTOR HEALTH                n  3089 aligned  51.9% vs exp  50.8% ( +1.1) [z +0.9] | up: long 58% vs 51% | down: short 45% vs 51% | train +1.4 test +0.9 | era 18 +nan 19-21 +1 22-23 -3 24-26 +3 | net +0.22 ATR
+  SECTOR MINING/METALS         n   564 aligned  52.7% vs exp  49.8% ( +2.9) [z +1.2] | up: long 62% vs 52% | down: short 42% vs 48% | train +3.6 test +2.4 | era 18 +nan 19-21 +4 22-23 +5 24-26 +1 | net +0.21 ATR
+  SECTOR OTHER                 n  2154 aligned  52.1% vs exp  51.3% ( +0.8) [z +0.4] | up: long 60% vs 54% | down: short 43% vs 49% | train +3.4 test -0.5 | era 18 +nan 19-21 +3 22-23 -2 24-26 +0 | net +0.13 ATR
+  SECTOR TECH/COMM/AUTO        n  4566 aligned  51.8% vs exp  51.1% ( +0.7) [z +0.6] | up: long 59% vs 50% | down: short 43% vs 52% | train +3.3 test -0.4 | era 18 +nan 19-21 +3 22-23 -3 24-26 +1 | net +0.21 ATR
+  SECTOR UNKNOWN               n  1441 aligned  53.4% vs exp  49.6% ( +3.8) [z +1.1] | up: long 64% vs 55% | down: short 44% vs 45% | train +6.3 test +2.3 | era 18 -1 19-21 +6 22-23 -1 24-26 +4 | net +0.40 ATR
+  SECTOR UTIL                  n   304 aligned  52.0% vs exp  49.9% ( +2.1) [z +0.6] | up: long 58% vs 55% | down: short 47% vs 46% | train +6.6 test -1.3 | era 18 +nan 19-21 +7 22-23 +6 24-26 -4 | net +0.16 ATR
+  --- IDIO only (stock-specific days) ---
+  ALL STOCKS                   n 13547 aligned  51.3% vs exp  51.3% ( -0.0) [z -0.0] | up: long 60% vs 51% | down: short 41% vs 51% | train -0.2 test +0.0 | era 18 +12 19-21 -0 22-23 -2 24-26 +1 | net +0.16 ATR
+  SUB5 (screener gate)         n   978 aligned  51.1% vs exp  47.6% ( +3.6) [z +1.6] | up: long 52% vs 44% | down: short 50% vs 58% | train +11.7 test +1.7 | era 18 +nan 19-21 +12 22-23 -9 24-26 +5 | net +0.14 ATR
+  MIDSMALL book (px>=5)        n  4474 aligned  52.5% vs exp  51.6% ( +1.0) [z +1.1] | up: long 60% vs 49% | down: short 45% vs 54% | train +1.6 test +0.7 | era 18 +nan 19-21 +2 22-23 -1 24-26 +2 | net +0.29 ATR
+  SP500 (large-cap universe)   n   713 aligned  53.7% vs exp  52.9% ( +0.9) [z +0.5] | up: long 69% vs 60% | down: short 33% vs 44% | train -0.6 test +1.6 | era 18 +12 19-21 -1 22-23 -0 24-26 +2 | net +0.40 ATR
+  SP500 tech/comm (NDX-ish)    n 2 (too few)
+  $vol < 20M                   n  7311 aligned  51.0% vs exp  51.3% ( -0.3) [z -0.4] | up: long 57% vs 50% | down: short 43% vs 52% | train -0.6 test -0.1 | era 18 +nan 19-21 -1 22-23 -2 24-26 +1 | net +0.11 ATR
+  $vol 20-200M                 n  5439 aligned  51.2% vs exp  51.3% ( -0.1) [z -0.1] | up: long 63% vs 52% | down: short 39% vs 50% | train +0.1 test -0.2 | era 18 +2 19-21 +0 22-23 -1 24-26 +0 | net +0.18 ATR
+  $vol > 200M                  n   797 aligned  54.2% vs exp  51.3% ( +2.9) [z +1.6] | up: long 71% vs 56% | down: short 33% vs 45% | train +3.7 test +2.6 | era 18 +19 19-21 +4 22-23 -1 24-26 +4 | net +0.53 ATR
+  NDX MEGA (fixed list)        n   279 aligned  59.5% vs exp  53.7% ( +5.8) [z +1.8] | up: long 75% vs 61% | down: short 34% vs 41% | train +4.9 test +6.1 | era 18 +22 19-21 +5 22-23 +8 24-26 +5 | net +0.93 ATR
+  OPTIONS univ (38)            n   241 aligned  52.3% vs exp  52.0% ( +0.2) [z +0.1] | up: long 71% vs 60% | down: short 31% vs 43% | train -1.0 test +0.8 | era 18 +12 19-21 -1 22-23 +0 24-26 +0 | net +0.29 ATR
+  OPTIONS neg gamma            n 19 (too few)
+  OPTIONS pos gamma            n   158 aligned  50.0% vs exp  52.4% ( -2.4) [z -0.7] | up: long 67% vs 59% | down: short 27% vs 43% | train -6.6 test -0.4 | era 18 +20 19-21 -7 22-23 -1 24-26 -2 | net +0.24 ATR
+  SECTOR CONSUMER              n  1336 aligned  50.7% vs exp  51.1% ( -0.5) [z -0.3] | up: long 58% vs 49% | down: short 43% vs 53% | train +2.3 test -1.7 | era 18 +nan 19-21 +2 22-23 -3 24-26 -1 | net +0.10 ATR
+  SECTOR ENERGY                n   270 aligned  44.1% vs exp  51.0% ( -7.0) [z -2.2] | up: long 52% vs 51% | down: short 34% vs 51% | train -2.4 test -9.5 | era 18 +nan 19-21 -2 22-23 -21 24-26 -5 | net -0.31 ATR
+  SECTOR FIN/REIT              n  1714 aligned  51.0% vs exp  51.5% ( -0.5) [z -0.3] | up: long 62% vs 52% | down: short 41% vs 51% | train -4.6 test +1.3 | era 18 +nan 19-21 -5 22-23 +1 24-26 +2 | net +0.12 ATR
+  SECTOR HEALTH                n  2736 aligned  51.8% vs exp  51.0% ( +0.7) [z +0.6] | up: long 59% vs 51% | down: short 43% vs 52% | train -0.3 test +1.2 | era 18 +nan 19-21 -0 22-23 -3 24-26 +3 | net +0.24 ATR
+  SECTOR MINING/METALS         n   482 aligned  51.5% vs exp  49.7% ( +1.8) [z +0.7] | up: long 63% vs 51% | down: short 37% vs 48% | train +0.8 test +2.4 | era 18 +nan 19-21 +1 22-23 +6 24-26 +1 | net +0.13 ATR
+  SECTOR OTHER                 n  1783 aligned  51.5% vs exp  51.9% ( -0.4) [z -0.3] | up: long 61% vs 54% | down: short 40% vs 50% | train -0.1 test -0.5 | era 18 +nan 19-21 -0 22-23 -2 24-26 +0 | net +0.10 ATR
+  SECTOR TECH/COMM/AUTO        n  3971 aligned  51.1% vs exp  51.3% ( -0.2) [z -0.2] | up: long 59% vs 50% | down: short 41% vs 53% | train +1.1 test -0.7 | era 18 +nan 19-21 +1 22-23 -2 24-26 +0 | net +0.17 ATR
+  SECTOR UNKNOWN               n  1019 aligned  53.4% vs exp  51.8% ( +1.6) [z +1.1] | up: long 65% vs 55% | down: short 40% vs 48% | train +0.1 test +2.3 | era 18 +12 19-21 +0 22-23 +2 24-26 +2 | net +0.34 ATR
+  SECTOR UTIL                  n   236 aligned  50.4% vs exp  50.9% ( -0.4) [z -0.1] | up: long 57% vs 54% | down: short 45% vs 48% | train -0.0 test -0.7 | era 18 +nan 19-21 -0 22-23 +7 24-26 -5 | net +0.05 ATR
+
+===== EXTREME >= 5 ATR (stocks) =====
+  ALL STOCKS                   n  4061 aligned  53.0% vs exp  51.4% ( +1.5) [z +1.1] | up: long 62% vs 51% | down: short 43% vs 52% | train +2.9 test +1.0 | era 18 -22 19-21 +3 22-23 -4 24-26 +3 | net +0.47 ATR
+  SUB5 (screener gate)         n   267 aligned  51.3% vs exp  46.9% ( +4.4) [z +1.4] | up: long 51% vs 42% | down: short 53% vs 59% | train +14.5 test +2.5 | era 18 +nan 19-21 +15 22-23 -7 24-26 +5 | net +0.23 ATR
+  MIDSMALL book (px>=5)        n  1390 aligned  53.2% vs exp  51.5% ( +1.7) [z +0.9] | up: long 61% vs 49% | down: short 46% vs 54% | train +5.9 test +0.0 | era 18 +nan 19-21 +6 22-23 -5 24-26 +2 | net +0.60 ATR
+  SP500 (large-cap universe)   n   177 aligned  58.8% vs exp  54.0% ( +4.7) [z +1.6] | up: long 72% vs 60% | down: short 41% vs 45% | train -1.3 test +7.8 | era 18 -22 19-21 -1 22-23 +4 24-26 +11 | net +1.17 ATR
+  SP500 tech/comm (NDX-ish)    n 1 (too few)
+  $vol < 20M                   n  2278 aligned  51.4% vs exp  50.9% ( +0.5) [z +0.4] | up: long 57% vs 50% | down: short 44% vs 52% | train +0.8 test +0.4 | era 18 +nan 19-21 +1 22-23 -3 24-26 +2 | net +0.25 ATR
+  $vol 20-200M                 n  1614 aligned  53.7% vs exp  52.1% ( +1.6) [z +0.9] | up: long 66% vs 53% | down: short 41% vs 52% | train +5.4 test +0.3 | era 18 -52 19-21 +5 22-23 -7 24-26 +3 | net +0.57 ATR
+  $vol > 200M                  n   169 aligned  66.9% vs exp  52.5% (+14.4) [z +3.4] | up: long 80% vs 57% | down: short 51% vs 47% | train +17.2 test +13.6 | era 18 -7 19-21 +17 22-23 +25 24-26 +11 | net +2.36 ATR
+  NDX MEGA (fixed list)        n    61 aligned  62.3% vs exp  55.2% ( +7.1) [z +1.3] | up: long 72% vs 62% | down: short 45% vs 42% | train +3.3 test +8.2 | era 18 -44 19-21 +3 22-23 +20 24-26 +6 | net +1.68 ATR
+  OPTIONS univ (38)            n    50 aligned  60.0% vs exp  54.0% ( +6.0) [z +1.1] | up: long 77% vs 59% | down: short 35% vs 47% | train -0.1 test +8.1 | era 18 -7 19-21 -0 22-23 +18 24-26 +4 | net +1.41 ATR
+  OPTIONS neg gamma            n 5 (too few)
+  OPTIONS pos gamma            n    36 aligned  66.7% vs exp  55.1% (+11.6) [z +1.8] | up: long 83% vs 59% | down: short 33% vs 48% | train +9.5 test +12.3 | era 18 +30 19-21 +9 22-23 +9 24-26 +13 | net +2.44 ATR
+  SECTOR CONSUMER              n   406 aligned  53.9% vs exp  51.0% ( +2.9) [z +1.1] | up: long 60% vs 50% | down: short 46% vs 53% | train +1.8 test +3.5 | era 18 +nan 19-21 +2 22-23 -3 24-26 +6 | net +0.49 ATR
+  SECTOR ENERGY                n    48 aligned  66.7% vs exp  52.6% (+14.0) [z +1.1] | up: long 57% vs 51% | down: short 76% vs 54% | train +24.9 test +4.1 | era 18 +nan 19-21 +25 22-23 -4 24-26 +7 | net +2.72 ATR
+  SECTOR FIN/REIT              n   450 aligned  58.0% vs exp  51.0% ( +7.0) [z +1.1] | up: long 69% vs 51% | down: short 45% vs 50% | train +4.3 test +8.2 | era 18 +nan 19-21 +4 22-23 +2 24-26 +10 | net +0.90 ATR
+  SECTOR HEALTH                n   913 aligned  51.2% vs exp  51.1% ( +0.1) [z +0.0] | up: long 58% vs 50% | down: short 43% vs 52% | train -3.0 test +1.1 | era 18 +nan 19-21 -3 22-23 -6 24-26 +4 | net +0.34 ATR
+  SECTOR MINING/METALS         n   103 aligned  53.4% vs exp  49.2% ( +4.2) [z +0.9] | up: long 58% vs 52% | down: short 48% vs 47% | train +4.7 test +3.7 | era 18 +nan 19-21 +5 22-23 -4 24-26 +6 | net +0.40 ATR
+  SECTOR OTHER                 n   574 aligned  49.3% vs exp  52.3% ( -3.0) [z -1.6] | up: long 59% vs 54% | down: short 38% vs 50% | train -3.7 test -2.7 | era 18 +nan 19-21 -4 22-23 -1 24-26 -3 | net -0.12 ATR
+  SECTOR TECH/COMM/AUTO        n  1262 aligned  51.2% vs exp  51.8% ( -0.6) [z -0.4] | up: long 61% vs 50% | down: short 40% vs 53% | train +4.6 test -2.5 | era 18 +nan 19-21 +5 22-23 -7 24-26 -1 | net +0.34 ATR
+  SECTOR UNKNOWN               n   252 aligned  62.3% vs exp  51.3% (+11.0) [z +2.1] | up: long 73% vs 55% | down: short 51% vs 47% | train +17.0 test +8.0 | era 18 -22 19-21 +17 22-23 +3 24-26 +10 | net +1.58 ATR
+  SECTOR UTIL                  n    53 aligned  58.5% vs exp  50.4% ( +8.1) [z +1.2] | up: long 75% vs 56% | down: short 45% vs 46% | train +13.7 test +5.0 | era 18 +nan 19-21 +14 22-23 +20 24-26 -1 | net +0.77 ATR
+  --- IDIO only (stock-specific days) ---
+  ALL STOCKS                   n  3490 aligned  52.0% vs exp  51.6% ( +0.4) [z +0.4] | up: long 61% vs 51% | down: short 41% vs 52% | train +1.3 test +0.1 | era 18 -22 19-21 +1 22-23 -4 24-26 +2 | net +0.38 ATR
+  SUB5 (screener gate)         n   233 aligned  51.1% vs exp  46.6% ( +4.5) [z +1.2] | up: long 52% vs 42% | down: short 49% vs 59% | train +15.0 test +2.7 | era 18 +nan 19-21 +15 22-23 -7 24-26 +5 | net +0.26 ATR
+  MIDSMALL book (px>=5)        n  1174 aligned  52.1% vs exp  51.8% ( +0.3) [z +0.2] | up: long 60% vs 49% | down: short 44% vs 55% | train +4.0 test -1.1 | era 18 +nan 19-21 +4 22-23 -4 24-26 -0 | net +0.49 ATR
+  SP500 (large-cap universe)   n   154 aligned  58.4% vs exp  54.3% ( +4.1) [z +1.2] | up: long 70% vs 61% | down: short 41% vs 45% | train -2.4 test +7.5 | era 18 -22 19-21 -2 22-23 +4 24-26 +10 | net +1.09 ATR
+  SP500 tech/comm (NDX-ish)    n 1 (too few)
+  $vol < 20M                   n  1959 aligned  50.5% vs exp  51.2% ( -0.7) [z -0.5] | up: long 57% vs 50% | down: short 42% vs 53% | train -1.2 test -0.4 | era 18 +nan 19-21 -1 22-23 -4 24-26 +2 | net +0.14 ATR
+  $vol 20-200M                 n  1383 aligned  52.7% vs exp  52.2% ( +0.6) [z +0.4] | up: long 65% vs 53% | down: short 40% vs 52% | train +4.7 test -0.8 | era 18 -52 19-21 +5 22-23 -6 24-26 +1 | net +0.51 ATR
+  $vol > 200M                  n   148 aligned  66.2% vs exp  52.4% (+13.8) [z +3.2] | up: long 80% vs 58% | down: short 49% vs 46% | train +15.5 test +13.4 | era 18 -7 19-21 +15 22-23 +28 24-26 +11 | net +2.33 ATR
+  NDX MEGA (fixed list)        n    53 aligned  64.2% vs exp  56.4% ( +7.8) [z +1.2] | up: long 71% vs 63% | down: short 50% vs 43% | train +6.2 test +8.3 | era 18 -44 19-21 +6 22-23 +20 24-26 +6 | net +1.91 ATR
+  OPTIONS univ (38)            n    46 aligned  58.7% vs exp  54.2% ( +4.5) [z +0.8] | up: long 75% vs 58% | down: short 33% vs 48% | train -0.1 test +6.3 | era 18 -7 19-21 -0 22-23 +16 24-26 +3 | net +1.22 ATR
+  OPTIONS neg gamma            n 5 (too few)
+  OPTIONS pos gamma            n    33 aligned  63.6% vs exp  54.9% ( +8.7) [z +1.3] | up: long 82% vs 59% | down: short 27% vs 47% | train +9.5 test +8.4 | era 18 +30 19-21 +9 22-23 +5 24-26 +9 | net +2.05 ATR
+  SECTOR CONSUMER              n   356 aligned  52.8% vs exp  51.1% ( +1.7) [z +0.7] | up: long 60% vs 50% | down: short 44% vs 53% | train +2.6 test +1.3 | era 18 +nan 19-21 +3 22-23 -4 24-26 +3 | net +0.33 ATR
+  SECTOR ENERGY                n    31 aligned  54.8% vs exp  51.5% ( +3.4) [z +0.4] | up: long 56% vs 50% | down: short 54% vs 54% | train +5.6 test +2.3 | era 18 +nan 19-21 +6 22-23 -4 24-26 +5 | net +1.31 ATR
+  SECTOR FIN/REIT              n   318 aligned  52.8% vs exp  51.3% ( +1.6) [z +0.6] | up: long 66% vs 51% | down: short 41% vs 51% | train -0.6 test +2.4 | era 18 +nan 19-21 -1 22-23 +3 24-26 +2 | net +0.33 ATR
+  SECTOR HEALTH                n   821 aligned  52.1% vs exp  51.1% ( +1.0) [z +0.5] | up: long 59% vs 50% | down: short 44% vs 52% | train -2.6 test +2.4 | era 18 +nan 19-21 -3 22-23 -6 24-26 +6 | net +0.52 ATR
+  SECTOR MINING/METALS         n    92 aligned  53.3% vs exp  49.0% ( +4.3) [z +0.9] | up: long 60% vs 51% | down: short 45% vs 46% | train +4.5 test +4.0 | era 18 +nan 19-21 +5 22-23 -4 24-26 +7 | net +0.42 ATR
+  SECTOR OTHER                 n   494 aligned  50.0% vs exp  52.6% ( -2.6) [z -1.2] | up: long 60% vs 54% | down: short 38% vs 51% | train -2.0 test -2.9 | era 18 +nan 19-21 -2 22-23 -2 24-26 -3 | net -0.02 ATR
+  SECTOR TECH/COMM/AUTO        n  1137 aligned  50.8% vs exp  51.8% ( -1.0) [z -0.6] | up: long 61% vs 51% | down: short 39% vs 53% | train +3.8 test -2.7 | era 18 +nan 19-21 +4 22-23 -7 24-26 -1 | net +0.32 ATR
+  SECTOR UNKNOWN               n   191 aligned  58.6% vs exp  53.0% ( +5.6) [z +1.8] | up: long 71% vs 55% | down: short 42% vs 50% | train +6.7 test +5.1 | era 18 -22 19-21 +7 22-23 +4 24-26 +6 | net +1.08 ATR
+  SECTOR UTIL                  n    50 aligned  58.0% vs exp  51.2% ( +6.8) [z +1.0] | up: long 74% vs 56% | down: short 44% vs 47% | train +13.1 test +3.6 | era 18 +nan 19-21 +13 22-23 +20 24-26 -3 | net +0.71 ATR
+
+===== GAP >= 2 ATR (stocks) =====
+  ALL STOCKS                   n 16276 aligned  51.1% vs exp  50.7% ( +0.3) [z +0.2] | up: long 57% vs 52% | down: short 45% vs 50% | train +4.2 test -1.8 | era 18 +nan 19-21 +4 22-23 -2 24-26 -2 | net +0.08 ATR
+  SUB5 (screener gate)         n   967 aligned  51.1% vs exp  49.2% ( +1.9) [z +0.7] | up: long 49% vs 44% | down: short 54% vs 57% | train +12.9 test -1.9 | era 18 +nan 19-21 +13 22-23 -7 24-26 -1 | net +0.09 ATR
+  MIDSMALL book (px>=5)        n  5261 aligned  50.7% vs exp  51.1% ( -0.4) [z -0.2] | up: long 56% vs 49% | down: short 46% vs 53% | train +2.6 test -1.8 | era 18 +nan 19-21 +3 22-23 -1 24-26 -2 | net +0.10 ATR
+  SP500 (large-cap universe)   n   171 aligned  50.3% vs exp  52.1% ( -1.8) [z -0.4] | up: long 69% vs 67% | down: short 29% vs 35% | train -2.7 test -0.1 | era 18 +nan 19-21 -3 22-23 -9 24-26 +2 | net +0.19 ATR
+  SP500 tech/comm (NDX-ish)    n 5 (too few)
+  $vol < 20M                   n  8594 aligned  50.8% vs exp  50.8% ( -0.0) [z -0.0] | up: long 55% vs 51% | down: short 46% vs 51% | train +2.6 test -1.7 | era 18 +nan 19-21 +3 22-23 -2 24-26 -2 | net +0.03 ATR
+  $vol 20-200M                 n  7117 aligned  51.4% vs exp  50.8% ( +0.6) [z +0.2] | up: long 60% vs 53% | down: short 43% vs 49% | train +5.9 test -1.8 | era 18 +nan 19-21 +6 22-23 -2 24-26 -2 | net +0.12 ATR
+  $vol > 200M                  n   565 aligned  50.6% vs exp  48.1% ( +2.5) [z +0.5] | up: long 64% vs 54% | down: short 42% vs 44% | train +14.0 test -2.2 | era 18 +nan 19-21 +14 22-23 -3 24-26 -2 | net +0.17 ATR
+  NDX MEGA (fixed list)        n    42 aligned  50.0% vs exp  46.2% ( +3.8) [z +0.7] | up: long 84% vs 59% | down: short 22% vs 35% | train -0.9 test +6.5 | era 18 +nan 19-21 -1 22-23 +22 24-26 +4 | net -0.02 ATR
+  OPTIONS univ (38)            n    34 aligned  55.9% vs exp  46.2% ( +9.7) [z +1.1] | up: long 79% vs 64% | down: short 40% vs 33% | train +9.5 test +9.9 | era 18 +nan 19-21 +9 22-23 +50 24-26 +7 | net +0.56 ATR
+  OPTIONS neg gamma            n 1 (too few)
+  OPTIONS pos gamma            n 7 (too few)
+  SECTOR CONSUMER              n  1712 aligned  52.9% vs exp  51.0% ( +1.9) [z +1.1] | up: long 57% vs 50% | down: short 49% vs 52% | train +4.7 test +0.4 | era 18 +nan 19-21 +5 22-23 -1 24-26 +1 | net +0.20 ATR
+  SECTOR ENERGY                n   455 aligned  46.2% vs exp  50.9% ( -4.7) [z -1.0] | up: long 46% vs 51% | down: short 46% vs 51% | train +5.5 test -10.2 | era 18 +nan 19-21 +5 22-23 -13 24-26 -9 | net -0.17 ATR
+  SECTOR FIN/REIT              n  2611 aligned  53.6% vs exp  50.5% ( +3.1) [z +0.7] | up: long 61% vs 53% | down: short 47% vs 48% | train +6.6 test +0.8 | era 18 +nan 19-21 +7 22-23 -1 24-26 +2 | net +0.17 ATR
+  SECTOR HEALTH                n  3125 aligned  50.1% vs exp  50.7% ( -0.6) [z -0.5] | up: long 57% vs 51% | down: short 43% vs 51% | train +1.0 test -1.4 | era 18 +nan 19-21 +1 22-23 -3 24-26 -1 | net +0.08 ATR
+  SECTOR MINING/METALS         n   668 aligned  50.1% vs exp  49.8% ( +0.3) [z +0.1] | up: long 59% vs 53% | down: short 40% vs 46% | train +7.3 test -5.0 | era 18 +nan 19-21 +7 22-23 -7 24-26 -4 | net -0.06 ATR
+  SECTOR OTHER                 n  2023 aligned  50.0% vs exp  51.4% ( -1.4) [z -0.7] | up: long 57% vs 54% | down: short 42% vs 48% | train +3.0 test -4.0 | era 18 +nan 19-21 +3 22-23 +2 24-26 -6 | net +0.00 ATR
+  SECTOR TECH/COMM/AUTO        n  4698 aligned  51.4% vs exp  51.0% ( +0.4) [z +0.3] | up: long 57% vs 50% | down: short 45% vs 52% | train +2.3 test -0.5 | era 18 +nan 19-21 +2 22-23 -1 24-26 -0 | net +0.09 ATR
+  SECTOR UNKNOWN               n   658 aligned  48.2% vs exp  48.7% ( -0.5) [z -0.1] | up: long 70% vs 56% | down: short 41% vs 46% | train +13.6 test -11.0 | era 18 +nan 19-21 +14 22-23 -16 24-26 -10 | net -0.08 ATR
+  SECTOR UTIL                  n   326 aligned  46.3% vs exp  48.8% ( -2.4) [z -0.7] | up: long 58% vs 53% | down: short 38% vs 45% | train +8.2 test -8.9 | era 18 +nan 19-21 +8 22-23 -10 24-26 -9 | net -0.22 ATR
+  --- IDIO only (stock-specific days) ---
+  ALL STOCKS                   n 13564 aligned  49.0% vs exp  51.2% ( -2.2) [z -3.3] | up: long 57% vs 52% | down: short 40% vs 51% | train -1.8 test -2.4 | era 18 +nan 19-21 -2 22-23 -2 24-26 -3 | net -0.03 ATR
+  SUB5 (screener gate)         n   825 aligned  49.0% vs exp  48.9% ( +0.0) [z +0.0] | up: long 50% vs 43% | down: short 47% vs 58% | train +7.3 test -1.9 | era 18 +nan 19-21 +7 22-23 -6 24-26 -1 | net -0.02 ATR
+  MIDSMALL book (px>=5)        n  4500 aligned  49.5% vs exp  51.5% ( -2.0) [z -2.6] | up: long 56% vs 49% | down: short 43% vs 53% | train -1.7 test -2.1 | era 18 +nan 19-21 -2 22-23 -1 24-26 -2 | net +0.05 ATR
+  SP500 (large-cap universe)   n   139 aligned  53.2% vs exp  53.8% ( -0.5) [z -0.1] | up: long 70% vs 67% | down: short 30% vs 35% | train -1.1 test +0.3 | era 18 +nan 19-21 -1 22-23 -4 24-26 +1 | net +0.39 ATR
+  SP500 tech/comm (NDX-ish)    n 4 (too few)
+  $vol < 20M                   n  7272 aligned  48.9% vs exp  51.1% ( -2.2) [z -2.9] | up: long 55% vs 51% | down: short 42% vs 52% | train -2.2 test -2.3 | era 18 +nan 19-21 -2 22-23 -2 24-26 -3 | net -0.07 ATR
+  $vol 20-200M                 n  5877 aligned  49.3% vs exp  51.3% ( -2.0) [z -2.4] | up: long 60% vs 53% | down: short 39% vs 50% | train -1.2 test -2.3 | era 18 +nan 19-21 -1 22-23 -2 24-26 -2 | net +0.03 ATR
+  $vol > 200M                  n   415 aligned  46.5% vs exp  50.0% ( -3.5) [z -1.5] | up: long 62% vs 54% | down: short 34% vs 47% | train +1.6 test -4.4 | era 18 +nan 19-21 +2 22-23 -6 24-26 -4 | net +0.00 ATR
+  NDX MEGA (fixed list)        n    34 aligned  52.9% vs exp  48.9% ( +4.1) [z +0.6] | up: long 82% vs 58% | down: short 24% vs 40% | train +1.1 test +5.0 | era 18 +nan 19-21 +1 22-23 +14 24-26 +4 | net +0.12 ATR
+  OPTIONS univ (38)            n 21 (too few)
+  OPTIONS neg gamma            n 0 (too few)
+  OPTIONS pos gamma            n 6 (too few)
+  SECTOR CONSUMER              n  1465 aligned  50.9% vs exp  51.2% ( -0.3) [z -0.2] | up: long 56% vs 50% | down: short 45% vs 53% | train -0.6 test -0.2 | era 18 +nan 19-21 -1 22-23 -2 24-26 +1 | net +0.09 ATR
+  SECTOR ENERGY                n   358 aligned  42.7% vs exp  51.1% ( -8.4) [z -2.1] | up: long 51% vs 51% | down: short 36% vs 51% | train -1.6 test -10.9 | era 18 +nan 19-21 -2 22-23 -15 24-26 -9 | net -0.44 ATR
+  SECTOR FIN/REIT              n  1904 aligned  48.0% vs exp  51.0% ( -3.0) [z -2.3] | up: long 59% vs 53% | down: short 38% vs 49% | train -5.4 test -1.9 | era 18 +nan 19-21 -5 22-23 -1 24-26 -2 | net -0.13 ATR
+  SECTOR HEALTH                n  2754 aligned  49.3% vs exp  50.9% ( -1.5) [z -1.6] | up: long 57% vs 51% | down: short 41% vs 51% | train -1.8 test -1.4 | era 18 +nan 19-21 -2 22-23 -2 24-26 -1 | net +0.07 ATR
+  SECTOR MINING/METALS         n   559 aligned  48.3% vs exp  49.9% ( -1.6) [z -0.6] | up: long 59% vs 53% | down: short 34% vs 46% | train +4.8 test -6.0 | era 18 +nan 19-21 +5 22-23 -6 24-26 -6 | net -0.14 ATR
+  SECTOR OTHER                 n  1723 aligned  48.9% vs exp  51.8% ( -2.9) [z -2.2] | up: long 58% vs 55% | down: short 39% vs 49% | train -1.6 test -3.5 | era 18 +nan 19-21 -2 22-23 +2 24-26 -7 | net -0.02 ATR
+  SECTOR TECH/COMM/AUTO        n  4109 aligned  50.5% vs exp  51.4% ( -0.8) [z -1.1] | up: long 57% vs 50% | down: short 43% vs 52% | train -1.6 test -0.5 | era 18 +nan 19-21 -2 22-23 -1 24-26 -0 | net +0.05 ATR
+  SECTOR UNKNOWN               n   422 aligned  39.8% vs exp  52.9% (-13.1) [z -3.4] | up: long 63% vs 55% | down: short 31% vs 52% | train -6.0 test -15.3 | era 18 +nan 19-21 -6 22-23 -16 24-26 -15 | net -0.61 ATR
+  SECTOR UTIL                  n   270 aligned  43.0% vs exp  49.1% ( -6.2) [z -1.9] | up: long 56% vs 53% | down: short 32% vs 46% | train +0.7 test -9.3 | era 18 +nan 19-21 +1 22-23 -9 24-26 -9 | net -0.39 ATR
+
+===== INDEXES (>= 2 ATR day, >= 2 ATR gap) =====
+  SPY day                      n    34 aligned  32.4% vs exp  39.1% ( -6.7) [z -1.0] | up: long 60% vs 72% | down: short 21% vs 25% | train -8.1 test -5.3 | era 18 -10 19-21 -8 22-23 +0 24-26 -6 | net -1.13 ATR
+  SPY gap                      n 1 (too few)
+  QQQ day                      n    31 aligned  41.9% vs exp  40.8% ( +1.2) [z +0.2] | up: long 73% vs 78% | down: short 25% vs 20% | train +8.4 test -4.8 | era 18 -50 19-21 +8 22-23 -8 24-26 +7 | net -0.63 ATR
+  QQQ gap                      n 1 (too few)
+  IWM day                      n    29 aligned  55.2% vs exp  45.0% (+10.2) [z +0.9] | up: long 70% vs 61% | down: short 47% vs 37% | train +19.6 test +3.5 | era 18 +59 19-21 +20 22-23 -26 24-26 -4 | net +0.23 ATR
+  IWM gap                      n 0 (too few)
+  RSP day                      n    31 aligned  41.9% vs exp  42.4% ( -0.4) [z -0.0] | up: long 44% vs 68% | down: short 41% vs 32% | train +9.3 test -18.0 | era 18 -11 19-21 +9 22-23 -22 24-26 -20 | net -0.52 ATR
+  RSP gap                      n 7 (too few)
+  NQ day                       n    34 aligned  29.4% vs exp  36.0% ( -6.6) [z -0.8] | up: long 38% vs 71% | down: short 27% vs 25% | train +6.7 test -17.2 | era 18 -11 19-21 +7 22-23 -50 24-26 -8 | net -1.12 ATR
+  NQ gap                       n 7 (too few)
