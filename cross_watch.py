@@ -12,6 +12,29 @@ import daily_small as DS
 import webull_feed as WF
 LIVE = DS.LIVE; LV_F = f'{LIVE}/cross_levels.json'; ST_F = f'{LIVE}/cross_state.json'; NEAR = 0.25; POLL = int(os.getenv('CROSSWATCH_POLL', '30'))
 CUT = json.load(open(os.path.join(DS.HERE, 'flip_card_cuts.json')))['ATRP']
+_SRC = {'yahoo': False}
+def yahoo_bars15(names, chunk=40):
+    """Dec 7 2026 fallback: 15m bars from Yahoo (60d) in the frame the Webull feed returns ({tk: df with a UTC 'datetime' column}), used when the Webull feed is off or returns nothing."""
+    import yfinance as yf; out = {}; names = list(names)
+    for i in range(0, len(names), chunk):
+        ch = names[i:i + chunk]
+        try: X = yf.download(ch, period='60d', interval='15m', group_by='ticker', progress=False, auto_adjust=False, threads=False)
+        except Exception as e: log('yahoo bars error', str(e)[:80]); continue
+        for tk in ch:
+            try:
+                x = (X[tk] if len(ch) > 1 else X).dropna(subset=['Close']).rename(columns=str.lower)[['open', 'high', 'low', 'close', 'volume']]
+                if len(x): x = x.reset_index(); x.columns = ['datetime'] + list(x.columns[1:]); x['datetime'] = pd.to_datetime(x.datetime, utc=True); out[tk] = x
+            except Exception: pass
+        time.sleep(1)
+    return out
+def _bars15(names):
+    B = {}
+    if WF.enabled():
+        try: B = WF.bars15(names, count=1200)
+        except Exception as e: log('webull bars error', str(e)[:80])
+    if B: _SRC['yahoo'] = False; return B
+    if not _SRC['yahoo']: log('Webull bars unavailable: using Yahoo 15m for the 1h/4h watch and close confirmations')
+    _SRC['yahoo'] = True; return yahoo_bars15(names)
 def log(*a): print(DS.now_et().strftime('%H:%M:%S ET'), 'cross_watch', *a, flush=True)
 def _load(f, d):
     try: return json.load(open(f))
@@ -40,13 +63,14 @@ _Q = {}                                                                         
 def build_intraday(names, now=None):
     """-> (watch, flips). watch {tk: {tf: dict(lev, atr, t)}}: 1h / 4h vector bear with its level above the last COMPLETED bar close and within NEAR.
     flips {tk: {tf: dict(t, lev, prev, close)}}: the last completed bar CLOSED the vector bull (flip confirmed on the bar close)."""
-    now = now or DS.now_et(); B = WF.bars15(list(names), count=1200); W, Fp = {}, {}
+    now = now or DS.now_et(); B = _bars15(list(names)); W, Fp = {}, {}
     for tk, df in B.items():
         try:
             x = _rth(df)
             if len(x) < 200: continue
             for tf, rule, hrs in (('1h', '1h', 1), ('4h', '4h', 4)):
                 qa = _bars(x, rule); q = qa[qa.index + pd.Timedelta(hours=hrs) <= now]                    # completed bars only
+                if _SRC['yahoo'] and len(q) and x.index[-1] < min(q.index[-1] + pd.Timedelta(hours=hrs), q.index[-1].normalize() + pd.Timedelta(hours=16)) - pd.Timedelta(minutes=15): q = q.iloc[:-1]   # Yahoo may lag: bar is complete only if its last 15m sub-bar is in
                 if len(q) < 60: continue
                 reg, lev, atr, _ = DS.run_state_machine(q.assign(datetime=q.index)); i = len(q) - 1; c = float(q.close.iat[-1]); _Q[(tk, tf)] = dict(q=qa, reg=np.asarray(reg), lev=np.asarray(lev), nc=len(q))
                 if reg[i] == 1 and reg[i - 1] != 1: Fp.setdefault(tk, {})[tf] = dict(t=str(q.index[-1]), lev=float(lev[i]), prev=float(lev[i - 1]) if lev[i - 1] == lev[i - 1] else float('nan'), close=c)
@@ -125,6 +149,7 @@ def rung_check(st, dry=False):
         live = set((_load(f'{LIVE}/daily_small_state.json', {}).get('pos') or {}))
         for k in [k for k, e in R.items() if (e['src'] == 'D' and e['tk'] not in live) or time.time() - e['t0'] > 40 * 86400 or 13 in e['posted']]: R.pop(k)     # exited / old / done
         if not R: json.dump(R, open(RUNG_F, 'w')); return []
+        if not WF.enabled(): return []
         P = WF.prices(sorted({e['tk'] for e in R.values()}))
         for k, e in list(R.items()):
             p = P.get(e['tk'])
@@ -157,6 +182,7 @@ def poll(lv, st, dry=False):
     try: hit += rung_check(st, dry)
     except Exception as e: log('rung check error', str(e)[:100])
     if not todo: return hit
+    if not WF.enabled(): return hit                                                                 # intrabar crosses need the Webull quote feed; 1h/4h CLOSE confirmations above do not
     P = WF.prices(sorted({t for t, _, _, _ in todo}))
     for tk, tf, lev, info in todo:
         p = P.get(tk)
@@ -171,7 +197,7 @@ def poll(lv, st, dry=False):
     return hit
 def run_loop():
     if os.getenv('CROSSWATCH_OFF') == '1': return log('off (CROSSWATCH_OFF=1)')
-    if not WF.enabled(): return log('off: Webull keys not set on this service (WEBULL_APP_KEY / WEBULL_APP_SECRET)')
+    if not WF.enabled(): log('Webull keys not usable on this service: running on Yahoo bars (1h/4h close confirmations only, no intrabar crosses)')
     log('up')
     while True:
         try:
@@ -180,11 +206,10 @@ def run_loop():
             if 963 <= m < 985: time.sleep(60); continue                  # Dec 2 2026: stay off the Webull API 16:03-16:25 so the after-close option-volume pull gets its token check (it hit 429)
             lv = _load(LV_F, {})
             if lv.get('built') != str(n.date()): lv = build_levels()
-            if lv.get('gate') and time.time() - lv.get('intra_t', 0) > (45 if m % 30 < 4 else 300) and 570 <= m < 965:   # right after each :00/:30 bar close, refresh fast so the CLOSE confirmation is on time
+            if lv.get('gate') and time.time() - lv.get('intra_t', 0) > ((90 if _SRC['yahoo'] else 45) if m % 30 < 4 else 300) and 570 <= m < 965:   # right after each :00/:30 bar close, refresh fast so the CLOSE confirmation is on time
                 lv['intra'], lv['flips'] = build_intraday(lv['gate'].keys()); lv['intra_t'] = time.time(); json.dump(lv, open(LV_F, 'w'))
                 log(f"intraday watch: {sum(len(v) for v in lv['intra'].values())} levels on {len(lv['intra'])} names")
             st = _load(ST_F, {'seen': []}); hit = poll(lv, st); st['seen'] = st['seen'][-800:]; json.dump(st, open(ST_F, 'w'))
-            if not WF.enabled(): log('Webull feed went off (not subscribed?)'); time.sleep(900)
         except Exception as e: log('error', str(e)[:120])
         time.sleep(POLL)
 def selftest():
@@ -192,7 +217,7 @@ def selftest():
     c = 2.0 * np.exp(np.cumsum(rng.normal(-0.003, 0.05, len(idx)))); q = pd.DataFrame(dict(open=c, high=c * 1.04, low=c * .96, close=c, volume=3e6), index=idx)
     d = build_levels({'TST': q}); print('selftest levels', d['levels'])
     if d['levels']:
-        L = d['levels']['TST']; WF.prices = lambda s: {'TST': L['lev'] * 1.01}; st = {'seen': []}; print('hit', poll(d, st, dry=True)); print('again', poll(d, st, dry=True))
+        L = d['levels']['TST']; WF.enabled = lambda: True; WF.prices = lambda s: {'TST': L['lev'] * 1.01}; st = {'seen': []}; print('hit', poll(d, st, dry=True)); print('again', poll(d, st, dry=True))
 if __name__ == '__main__':
     if '--selftest' in sys.argv: selftest()
     elif '--levels' in sys.argv: d = build_levels(); print(json.dumps(d['levels'], indent=0)[:1500])
