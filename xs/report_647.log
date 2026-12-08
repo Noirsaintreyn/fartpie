@@ -1,0 +1,29 @@
+PART A  survivors entering at i+2: 5m n 54392 +2.8bp false 33% | 15m n 17805 +16.1bp false 32% | 1h n 4911 +65.7bp false 31%
+
+== V1: top minus bottom tercile (cuts from train); net bp | false pp ; train | test [t test] | strat-by-EXT test bp
+  5m  train       +8.4bp -11.5pp | test      +1.9bp  -9.9pp [+0.7] | strat   -1.0bp
+  15m train      +18.7bp  -7.4pp | test     -10.5bp  -8.2pp [-1.1] | strat  -16.4bp
+  1h  train     +100.9bp  -8.7pp | test      -9.6bp  -8.1pp [-0.3] | strat  -18.4bp
+
+== SP1: top minus bottom tercile (cuts from train); net bp | false pp ; train | test [t test] | strat-by-EXT test bp
+  5m  train       +6.2bp -10.2pp | test      +4.7bp -10.4pp [+1.8] | strat   +3.0bp
+  15m train       +7.9bp  -5.6pp | test      -5.5bp  -5.4pp [-0.7] | strat   -3.4bp
+  1h  train      +28.8bp  -6.1pp | test     +27.1bp  -3.9pp [+1.0] | strat  +34.1bp
+
+== DIR1: top minus bottom tercile (cuts from train); net bp | false pp ; train | test [t test] | strat-by-EXT test bp
+  5m  train       +0.6bp -14.9pp | test      +3.4bp -14.1pp [+1.3] | strat   +3.0bp
+  15m train      +13.5bp -17.0pp | test     +17.2bp -15.0pp [+2.5] | strat  +15.6bp
+  1h  train      +38.7bp -13.3pp | test     -12.3bp -13.2pp [-0.4] | strat  -16.7bp
+
+== VFADE: top minus bottom tercile (cuts from train); net bp | false pp ; train | test [t test] | strat-by-EXT test bp
+  5m  train       -4.4bp  +1.4pp | test      -1.3bp  +1.6pp [-0.5] | strat   -0.8bp
+  15m train      -18.6bp  +2.3pp | test      -3.4bp  +1.1pp [-0.5] | strat   -1.7bp
+  1h  train      -35.4bp +11.6pp | test     -14.1bp  +4.2pp [-0.4] | strat  -18.1bp
+
+== PASS? (same sign train/test on 15m and 1h, |t_test|>=2 on one, strat same sign)
+  V1     no
+  SP1    no
+  DIR1   no
+  VFADE  no
+
+PART B NQ 15m flips with tape data (Dec 2024-Nov 2025), n 53, mean +38.0pt false 21% (entering at i+2, points per contract, one year, descriptive)
