@@ -39,6 +39,11 @@ def log(*a): print(DS.now_et().strftime('%H:%M:%S ET'), 'cross_watch', *a, flush
 def _load(f, d):
     try: return json.load(open(f))
     except Exception: return d
+def _save(f, d):                                                                                  # Dec 8 2026: atomic write (tmp + replace) so a crash mid-write cannot leave a truncated state file
+    tmp = f + '.tmp'
+    with open(tmp, 'w') as h: json.dump(d, h)
+    os.replace(tmp, f)
+_SENT = set()                                                                                     # Dec 8 2026: in-process dedupe that survives a lost/unsaved state file (CAPR 1h close posted ~20x)
 def build_levels(D=None):
     today = DS.now_et().normalize(); tks = DS.universe(); D = D if D is not None else DS.get_daily(tks); out = {}; gate = {}
     for tk, q in D.items():
@@ -170,8 +175,9 @@ def poll(lv, st, dry=False):
     for tk, d in FL.items():                                                                          # CLOSE: the completed bar closed the vector bull
         for tf, fl in d.items():
             k = f"{tk}|{tf}|C|{fl['t']}"
-            if k in st['seen']: continue
-            st['seen'].append(k)
+            if k in st['seen'] or k in _SENT: continue
+            st['seen'].append(k); _SENT.add(k)
+            if not dry: _save(ST_F, st)                                                             # write-ahead: mark as sent BEFORE posting, so a later error in this poll cannot cause a re-post
             try:
                 send(*alert_close(tk, tf, fl, L, G)); hit.append(f'{tk}:{tf}:close')
                 if not dry and tk in G:
@@ -183,17 +189,21 @@ def poll(lv, st, dry=False):
     except Exception as e: log('rung check error', str(e)[:100])
     if not todo: return hit
     if not WF.enabled(): return hit                                                                 # intrabar crosses need the Webull quote feed; 1h/4h CLOSE confirmations above do not
-    P = WF.prices(sorted({t for t, _, _, _ in todo}))
+    try: P = WF.prices(sorted({t for t, _, _, _ in todo}))
+    except Exception as e: log('price snapshot error', str(e)[:100]); return hit
     for tk, tf, lev, info in todo:
         p = P.get(tk)
         if p is None or p != p or p <= lev + (0.1 * info['atr'] if info else 0): continue                  # a wick that barely tags the level is not a cross: >= 0.1 ATR through it
-        if tf == 'D': st['seen'].append(f"{tk}|{lv['built']}"); log(alert(tk, p, L[tk]).split('\n')[0]); hit.append(f'{tk}:D')
+        key = f"{tk}|{lv['built']}" if tf == 'D' else f"{tk}|{tf}|X|{lev:.4f}"
+        if key in _SENT: continue
+        _SENT.add(key)
+        if tf == 'D': st['seen'].append(key); log(alert(tk, p, L[tk]).split('\n')[0]); hit.append(f'{tk}:D')
         else:
-            st['seen'].append(f"{tk}|{tf}|X|{lev:.4f}")
+            st['seen'].append(key)
             try: send(*alert_tf(tk, tf, p, info, L, G)); hit.append(f'{tk}:{tf}')
             except Exception as e: log('cross alert error', tk, tf, str(e)[:100])
             continue
-        if not dry: DS.post(alert(tk, p, L[tk]))
+        if not dry: _save(ST_F, st); DS.post(alert(tk, p, L[tk]))
     return hit
 def run_loop():
     if os.getenv('CROSSWATCH_OFF') == '1': return log('off (CROSSWATCH_OFF=1)')
@@ -209,7 +219,9 @@ def run_loop():
             if lv.get('gate') and time.time() - lv.get('intra_t', 0) > ((90 if _SRC['yahoo'] else 45) if m % 30 < 4 else 300) and 570 <= m < 965:   # right after each :00/:30 bar close, refresh fast so the CLOSE confirmation is on time
                 lv['intra'], lv['flips'] = build_intraday(lv['gate'].keys()); lv['intra_t'] = time.time(); json.dump(lv, open(LV_F, 'w'))
                 log(f"intraday watch: {sum(len(v) for v in lv['intra'].values())} levels on {len(lv['intra'])} names")
-            st = _load(ST_F, {'seen': []}); hit = poll(lv, st); st['seen'] = st['seen'][-800:]; json.dump(st, open(ST_F, 'w'))
+            st = _load(ST_F, {'seen': []})
+            try: hit = poll(lv, st)
+            finally: st['seen'] = st['seen'][-800:]; _save(ST_F, st)                              # always persist what was marked sent, even if poll raised
         except Exception as e: log('error', str(e)[:120])
         time.sleep(POLL)
 def selftest():
