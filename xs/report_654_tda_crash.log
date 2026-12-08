@@ -1,0 +1,24 @@
+days 2393 2017-08-11..2026-11-19; corr(L1, vol^2) 0.26
+crash days share (>=10% SPY drawdown within 60d): 2017 0% 2018 25% 2019 6% 2020 20% 2021 5% 2022 36% 2023 0% 2024 0% 2025 22% 2026 0%
+
+P1 AUC for a >=10% drawdown in the next 60 sessions: train | test
+  L1     0.102 | 0.517
+  L2     0.114 | 0.528
+  vol    0.456 | 0.682
+  shape  0.291 | 0.338
+  pct    0.184 | 0.455
+  episodes: TDA L1 pct and vol pct 20 sessions before each crash start (first day dd60<=-10% after 30 clear days):
+    2018-01-26: L1 pct nan -> nan; vol pct nan -> nan
+    2018-09-19: L1 pct 0.74 -> 0.42; vol pct 0.38 -> 0.48
+    2019-12-11: L1 pct 0.32 -> 0.03; vol pct 0.00 -> 0.10
+    2020-09-02: L1 pct 0.79 -> 1.00; vol pct 0.24 -> 0.20
+    2021-12-07: L1 pct 0.60 -> 0.32; vol pct 0.05 -> 0.83
+    2025-01-16: L1 pct 0.26 -> 0.37; vol pct 0.66 -> 0.65
+
+P2 flips: TDA pct top tercile minus bottom tercile (>=2/3 vs <=1/3), mean R
+  LONG: train hi +7.40 (n 322) lo +0.65 (n 276) diff +6.74 [t +2.6] | test hi +0.55 (n 604) lo +0.82 (n 762) diff -0.27 [t -0.3]   era 18 +0.97 19-21 +6.74 22-23 +1.07 24-26 -1.62
+    within vol terciles (test) TDA hi minus lo: vol1 +0.23 vol2 +0.93 vol3 -1.70
+    vol pct top minus bottom (test, baseline): +0.35 [t +0.5]
+  SHORT: train hi -1.22 (n 291) lo +0.44 (n 381) diff -1.66 [t -4.0] | test hi -0.71 (n 595) lo -0.75 (n 785) diff +0.04 [t +0.1]   era 18 -1.53 19-21 -1.66 22-23 +0.06 24-26 +0.04
+    within vol terciles (test) TDA hi minus lo: vol1 +0.22 vol2 -0.64 vol3 +0.64
+    vol pct top minus bottom (test, baseline): -0.22 [t -0.6]
