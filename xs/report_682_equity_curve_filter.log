@@ -1,0 +1,25 @@
+28813 of 28813 flips rebuilt; max |net mismatch| 0.00e+00
+
+=== ALL book: 28813 trades; ungated: ann +5.5% vol 19.5% Sharpe 0.37 maxDD -42.5%
+  EMA: gate on 63% of days, took 19881 / skipped 8932 trades | taken mean R +0.37 win 25% vs skipped +0.47 win 27% | taken-skipped -0.10 [t -0.4]
+     train -0.20 [t -0.4] | test -0.18 [t -0.6] | eras -0.36 -0.20 -0.67 +0.27
+     book: ann +7.4% vol 20.6% Sharpe 0.45 maxDD -41.2%   (ungated +5.5% / 0.37 / -42.5%)
+     placebo (shuffled runs): test Sharpe gated -0.04 vs ungated -0.04, placebo 50/95% -0.04 / 0.07 -> pct 50% | maxDD gated -41.2% vs placebo median -42.4%
+     by year book return gated / ungated: 2017: +10%/+13% 2018: -6%/-8% 2019: +26%/+25% 2020: +43%/+21% 2021: +27%/+26% 2022: -25%/-21% 2023: +17%/+16% 2024: +20%/+19% 2025: +17%/+15% 2026: -32%/-33%
+  VEC: gate on 66% of days, took 18151 / skipped 10662 trades | taken mean R +0.17 win 23% vs skipped +0.80 win 28% | taken-skipped -0.63 [t -1.8]
+     train -1.33 [t -2.3] | test -0.38 [t -0.9] | eras -0.43 -1.33 -0.31 -0.81
+     book: ann +9.0% vol 21.4% Sharpe 0.51 maxDD -44.9%   (ungated +5.5% / 0.37 / -42.5%)
+     placebo (shuffled runs): test Sharpe gated -0.02 vs ungated -0.04, placebo 50/95% -0.04 / 0.15 -> pct 58% | maxDD gated -44.9% vs placebo median -42.6%
+     by year book return gated / ungated: 2017: +10%/+13% 2018: -5%/-8% 2019: +20%/+25% 2020: +68%/+21% 2021: +28%/+26% 2022: -12%/-21% 2023: +13%/+16% 2024: +20%/+19% 2025: +12%/+15% 2026: -38%/-33%
+
+=== HV book: 1875 trades; ungated: ann +18.5% vol 47.8% Sharpe 0.59 maxDD -74.2%
+  EMA: gate on 57% of days, took 1181 / skipped 694 trades | taken mean R +1.19 win 25% vs skipped +0.98 win 28% | taken-skipped +0.21 [t +0.3]
+     train -0.54 [t -0.4] | test +0.12 [t +0.2] | eras -2.34 -0.54 -0.18 +0.38
+     book: ann +10.3% vol 51.9% Sharpe 0.44 maxDD -82.4%   (ungated +18.5% / 0.59 / -74.2%)
+     placebo (shuffled runs): test Sharpe gated 0.37 vs ungated 0.50, placebo 50/95% 0.43 / 0.74 -> pct 36% | maxDD gated -82.4% vs placebo median -74.0%
+     by year book return gated / ungated: 2017: +187%/+198% 2018: -50%/-7% 2019: +3%/+63% 2020: +23%/+25% 2021: +22%/+21% 2022: -68%/-46% 2023: +47%/+47% 2024: +71%/+53% 2025: +118%/+90% 2026: -41%/-64%
+  VEC: gate on 60% of days, took 840 / skipped 1035 trades | taken mean R +0.77 win 24% vs skipped +1.39 win 28% | taken-skipped -0.61 [t -0.8]
+     train -2.23 [t -1.9] | test +0.64 [t +1.1] | eras +0.07 -2.23 -0.31 +0.75
+     book: ann +5.2% vol 51.9% Sharpe 0.35 maxDD -90.0%   (ungated +18.5% / 0.59 / -74.2%)
+     placebo (shuffled runs): test Sharpe gated 0.40 vs ungated 0.50, placebo 50/95% 0.41 / 0.77 -> pct 49% | maxDD gated -90.0% vs placebo median -74.9%
+     by year book return gated / ungated: 2017: +108%/+198% 2018: +4%/-7% 2019: -13%/+63% 2020: -4%/+25% 2021: +18%/+21% 2022: -67%/-46% 2023: -4%/+47% 2024: +82%/+53% 2025: +135%/+90% 2026: -44%/-64%
