@@ -1,0 +1,19 @@
+DAILY: 28813 flips; flip-day GAP in ATR: median +0.21, 10/90% -0.13 / +1.04
+  ALL GAP (gap DOWN (short inventory) minus gap UP (long); cuts +0.12/+0.39): train -0.43 [t -0.7] | test -0.22 [t -1.3] n 7958/5808 | eras +0.06 -0.43 -0.63 -0.03 | bottom third mean R +0.24 win 25% vs top +0.58 win 26% | PASS=False
+  ALL ONSH (overnight-light minus overnight-heavy (10d); cuts -1.27/+0.60): train -0.20 [t -0.5] | test -0.31 [t -2.1] n 8086/5682 | eras +0.21 -0.20 -0.76 -0.14 | bottom third mean R +0.28 win 25% vs top +0.62 win 26% | PASS=False
+    ALL GAP thirds mean R: bottom +0.24 | middle +0.40 | top +0.56
+  HV GAP (gap DOWN (short inventory) minus gap UP (long); cuts +0.19/+0.52): train -0.72 [t -0.6] | test +0.59 [t +1.4] n 631/289 | eras +nan -0.72 -0.10 +1.31 | bottom third mean R +1.01 win 26% vs top +1.28 win 26% | PASS=False
+  HV ONSH (overnight-light minus overnight-heavy (10d); cuts -1.07/+0.76): train +1.00 [t +1.4] | test +0.15 [t +0.3] n 560/347 | eras -1.28 +1.00 -0.14 +0.66 | bottom third mean R +1.06 win 27% vs top +0.87 win 26% | PASS=False
+    HV GAP thirds mean R: bottom +0.56 | middle +1.61 | top +1.17
+$GEV: 1h data not available for startTime=1711546200 and endTime=1796801975. The requested range must be within the last 730 days.
+$RDDT: 1h data not available for startTime=1711027800 and endTime=1796801992. The requested range must be within the last 730 days.
+
+2 Failed downloads:
+['GEV']: 1h data not available for startTime=1711546200 and endTime=1796801975. The requested range must be within the last 730 days.
+['RDDT']: 1h data not available for startTime=1711027800 and endTime=1796801992. The requested range must be within the last 730 days.
+
+1H: 4720 flips on 96 names (2024-02-12 -> 2026-12-07); POS known for 99%
+  all flips GAP (gap down minus gap up; cuts +0.06/+0.34): -0.26 [t -0.8] n 1574/1574 | by year 2024:-0.38 2025:-0.16 2026:-0.32 | short-inv mean R +0.12 win 26% vs long-inv +0.39 win 27%
+  all flips POS (open near premarket LOW minus near premarket HIGH; cuts +0.46/+0.80): -0.08 [t -0.2] n 1559/1559 | by year 2024:-0.35 2025:-0.47 2026:+0.53 | short-inv mean R +0.37 win 26% vs long-inv +0.44 win 27%
+  morning flips (09:30 / 10:30 bars) GAP (gap down minus gap up; cuts +0.15/+0.44): +0.16 [t +0.4] n 1017/1017 | by year 2024:-0.37 2025:+0.34 2026:+0.41 | short-inv mean R +0.31 win 29% vs long-inv +0.15 win 27%
+  morning flips (09:30 / 10:30 bars) POS (open near premarket LOW minus near premarket HIGH; cuts +0.53/+0.83): +0.50 [t +1.3] n 1010/1010 | by year 2024:+0.01 2025:+0.03 2026:+1.27 | short-inv mean R +0.75 win 29% vs long-inv +0.25 win 28%
