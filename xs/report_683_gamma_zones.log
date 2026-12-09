@@ -1,0 +1,24 @@
+
+A daily bull flips, 15 options-ratio names: 339 flips with a profile; ZONE 1%, ZONE_UP 0%; all flips mean R +1.94
+  ZONE_UP: 1 flips mean R -4.31 win 0% median -1236bp | rest +1.96 win 30% | diff +nan [t +nan]
+     train +nan [t +nan] | test +nan [t +nan] | eras 18 +nan 19-21 +nan 22-23 +nan 24-26 +nan
+  ZONE: 4 flips mean R -2.63 win 0% median -845bp | rest +2.00 win 31% | diff +nan [t +nan]
+     train +nan [t +nan] | test +nan [t +nan] | eras 18 +nan 19-21 +nan 22-23 +nan 24-26 +nan
+  mechanism: ZONE_UP flips that traded up to the zone top before the vector exit 0% (median room 2.11 ATR) vs other flips reaching the same ATR distance 53%
+  by name ZONE_UP diff: 
+
+B 15m bull flips, AAPL/AMD/MSFT/NVDA: 1995 flips with a profile; ZONE 6%, ZONE_UP 0%; all flips mean R +0.59
+  ZONE_UP: 7 flips mean R -0.43 win 14% median -183bp | rest +0.60 win 30% | diff +nan [t +nan]
+     train +nan [t +nan] | test +nan [t +nan] | eras 18 +nan 19-21 +nan 22-23 +nan 24-26 +nan
+  ZONE: 117 flips mean R +0.25 win 25% median -97bp | rest +0.62 win 31% | diff -0.36 [t -0.7]
+     train -2.59 [t -3.9] | test +0.51 [t +0.7] | eras 18 -0.42 19-21 -2.59 22-23 +0.04 24-26 +1.60
+  mechanism: ZONE_UP flips that traded up to the zone top before the vector exit 29% (median room 2.74 ATR) vs other flips reaching the same ATR distance 48%
+
+C 1h bull flips (Yahoo), 15 names: 576 flips with a profile; ZONE 2%, ZONE_UP 1%; all flips mean R +0.86
+  ZONE_UP: 4 flips mean R -1.99 win 0% median -201bp | rest +0.88 win 32% | diff +nan [t +nan]
+     by year 2024 +nan (n 1) 2025 +nan (n 2) 2026 +nan (n 1)
+  ZONE: 14 flips mean R +3.01 win 14% median -199bp | rest +0.81 win 32% | diff +2.19 [t +0.5]
+     by year 2024 +nan (n 4) 2025 +nan (n 5) 2026 +nan (n 5)
+  mechanism: ZONE_UP flips that traded up to the zone top before the vector exit 25% (median room 2.36 ATR) vs other flips reaching the same ATR distance 59%
+
+PASS = False  (A test +nan t +nan, train +nan, eras 0/4 positive; B test +nan)
