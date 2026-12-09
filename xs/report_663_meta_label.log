@@ -1,0 +1,80 @@
+
+######## HV (high-vol gate): n 1874, win rate train|test 34%|22%, R +2.49|+0.26
+  single features, top minus bottom tercile (train cuts): win-rate pp and R, train | test [t]
+    XH      +8pp R +0.03 | +3pp R +0.41 [t +1.0]
+    XG      +0pp R -0.05 | -1pp R +0.18 [t +0.4]
+    GKP     +7pp R +0.98 | -0pp R -0.27 [t -0.6]
+    A5_60   +4pp R -0.54 | +2pp R +0.15 [t +0.2]
+    D200    +11pp R +0.86 | +8pp R -0.34 [t -0.5]
+    SL50    +3pp R -0.64 | -0pp R -0.25 [t -0.2]
+    ADX     -0pp R -0.75 | -2pp R +0.12 [t +0.3]
+    WK      +0pp R -0.15 | +0pp R -0.14 [t -1.0]
+    BEARLEN -11pp R -1.13 | -2pp R +0.36 [t +0.6]
+    NFL60   +4pp R -0.38 | +3pp R -0.13 [t -0.3]
+    DH60    -7pp R +1.14 | +2pp R +0.57 [t +0.8]
+    VR      -0pp R +0.31 | +0pp R -0.43 [t -1.0]
+    RNG     +8pp R +0.66 | +1pp R -0.12 [t -0.2]
+    MARG    -1pp R -0.70 | +4pp R +0.01 [t +0.0]
+    SPY20   -19pp R -1.64 | -7pp R -0.79 [t -1.2]
+    VW_D    +10pp R -0.12 | +3pp R -0.40 [t -0.8]
+    VW_W    -14pp R -1.49 | +3pp R +0.12 [t +0.4]
+    VW_M    -10pp R -0.48 | +1pp R -0.14 [t -0.3]
+    VW_Q    -7pp R -0.09 | +0pp R +0.34 [t +0.6]
+    VW_Y    +6pp R -0.59 | +1pp R -0.38 [t -0.8]
+    VWN     +6pp R +1.00 | +3pp R -0.09 [t -0.3]
+  META [base15] label=WIN logit: fixed test AUC(WIN) 0.600 | taken +0.32 R (n 698, win 26%) vs skipped +0.18 (n 514) vs all +0.26: diff +0.14 [t +0.3] | era taken/skipped 18 +1.87/-1.23 22-23 -0.36/-0.41 24-26 +0.66/+0.77
+      walk-forward (taken - skipped R by year): 2021:-0.59(n76) 2022:-0.21(n142) 2023:-0.42(n84) 2024:+0.61(n107) 2025:-1.36(n117) 2026:+0.40(n113)  -> positive 2/6
+  META [base15] label=WIN gbm  : fixed test AUC(WIN) 0.513 | taken +0.09 R (n 807, win 22%) vs skipped +0.59 (n 405) vs all +0.26: diff -0.49 [t -1.2] | era taken/skipped 18 +1.60/-2.12 22-23 -0.34/-0.47 24-26 +0.32/+1.42
+      walk-forward (taken - skipped R by year): 2021:-0.04(n76) 2022:-0.01(n180) 2023:-1.56(n113) 2024:+0.28(n120) 2025:-2.70(n134) 2026:+0.18(n120)  -> positive 2/6
+  META [base15] label=RUN logit: fixed test AUC(RUN) 0.555 | taken +0.39 R (n 704, win 24%) vs skipped +0.08 (n 508) vs all +0.26: diff +0.32 [t +0.8] | era taken/skipped 18 +1.25/+1.08 22-23 -0.33/-0.46 24-26 +0.90/+0.44
+      walk-forward (taken - skipped R by year): 2021:-0.19(n31) 2022:-0.70(n176) 2023:-0.87(n111) 2024:-0.27(n82) 2025:+0.42(n112) 2026:+0.22(n119)  -> positive 2/6
+  META [base15] label=RUN gbm  : fixed test AUC(RUN) 0.538 | taken +0.21 R (n 700, win 22%) vs skipped +0.33 (n 512) vs all +0.26: diff -0.12 [t -0.3] | era taken/skipped 18 +0.76/+1.84 22-23 -0.46/-0.27 24-26 +0.73/+0.67
+      walk-forward (taken - skipped R by year): 2021:-0.36(n44) 2022:-0.87(n184) 2023:-0.52(n118) 2024:-1.03(n134) 2025:-1.52(n112) 2026:-0.06(n115)  -> positive 0/6
+  META [base+VWAP] label=WIN logit: fixed test AUC(WIN) 0.594 | taken +0.33 R (n 622, win 26%) vs skipped +0.18 (n 590) vs all +0.26: diff +0.14 [t +0.4] | era taken/skipped 18 +0.77/+2.36 22-23 -0.38/-0.39 24-26 +0.79/+0.61
+      walk-forward (taken - skipped R by year): 2021:-1.14(n71) 2022:+0.26(n130) 2023:-0.53(n84) 2024:-1.02(n91) 2025:-0.65(n128) 2026:+0.13(n108)  -> positive 2/6
+  META [base+VWAP] label=WIN gbm  : fixed test AUC(WIN) 0.515 | taken +0.11 R (n 708, win 23%) vs skipped +0.47 (n 504) vs all +0.26: diff -0.37 [t -0.9] | era taken/skipped 18 +1.13/+1.56 22-23 -0.53/-0.15 24-26 +0.57/+0.86
+      walk-forward (taken - skipped R by year): 2021:+0.46(n87) 2022:+0.08(n191) 2023:-0.96(n100) 2024:-0.65(n113) 2025:-1.71(n124) 2026:+0.27(n113)  -> positive 3/6
+  META [base+VWAP] label=RUN logit: fixed test AUC(RUN) 0.557 | taken +0.39 R (n 717, win 25%) vs skipped +0.07 (n 495) vs all +0.26: diff +0.32 [t +0.8] | era taken/skipped 18 +1.43/+0.64 22-23 -0.50/-0.21 24-26 +1.01/+0.26
+      walk-forward (taken - skipped R by year): 2021:-0.08(n27) 2022:-0.05(n176) 2023:-0.50(n97) 2024:-0.89(n94) 2025:+0.50(n115) 2026:-0.32(n116)  -> positive 1/6
+  META [base+VWAP] label=RUN gbm  : fixed test AUC(RUN) 0.545 | taken -0.01 R (n 708, win 22%) vs skipped +0.64 (n 504) vs all +0.26: diff -0.65 [t -1.7] | era taken/skipped 18 +0.43/+3.27 22-23 -0.74/+0.20 24-26 +0.59/+0.84
+      walk-forward (taken - skipped R by year): 2021:-0.46(n50) 2022:-0.42(n192) 2023:+0.25(n106) 2024:-1.76(n111) 2025:-0.30(n125) 2026:-0.10(n106)  -> positive 1/6
+
+######## ALL: n 28798, win rate train|test 30%|24%, R +0.97|+0.15
+  single features, top minus bottom tercile (train cuts): win-rate pp and R, train | test [t]
+    XH      -3pp R -1.34 | +4pp R +0.04 [t +0.2]
+    XG      -5pp R -0.85 | -4pp R -0.10 [t -0.4]
+    GKP     +8pp R +1.11 | +1pp R -0.11 [t -0.5]
+    A5_60   +5pp R -0.12 | +4pp R +0.30 [t +0.9]
+    D200    +2pp R -0.48 | +3pp R +0.30 [t +1.8]
+    SL50    -2pp R -0.18 | -1pp R -0.05 [t -0.2]
+    ADX     -1pp R -0.50 | +2pp R +0.22 [t +1.4]
+    WK      -3pp R -1.02 | -0pp R +0.13 [t +1.0]
+    BEARLEN -0pp R -0.11 | +0pp R +0.01 [t +0.1]
+    NFL60   +1pp R +0.23 | -0pp R -0.08 [t -0.6]
+    DH60    -3pp R +0.22 | -3pp R -0.06 [t -0.5]
+    VR      +3pp R +0.16 | +4pp R +0.17 [t +1.5]
+    RNG     +6pp R +0.11 | +6pp R +0.05 [t +0.5]
+    MARG    +4pp R +0.23 | +3pp R +0.01 [t +0.1]
+    SPY20   -8pp R -0.64 | -2pp R -0.11 [t -0.3]
+    VW_D    +6pp R -0.04 | +7pp R +0.09 [t +0.8]
+    VW_W    -4pp R -1.06 | +5pp R +0.17 [t +1.3]
+    VW_M    +4pp R +0.10 | +2pp R +0.04 [t +0.2]
+    VW_Q    +3pp R +0.17 | +4pp R +0.32 [t +1.1]
+    VW_Y    +1pp R -0.48 | +1pp R +0.33 [t +1.8]
+    VWN     +3pp R -0.04 | +2pp R +0.17 [t +1.4]
+  META [base15] label=WIN logit: fixed test AUC(WIN) 0.529 | taken +0.14 R (n 11530, win 25%) vs skipped +0.17 (n 8557) vs all +0.15: diff -0.03 [t -0.1] | era taken/skipped 18 +0.38/+0.38 22-23 +0.10/-0.15 24-26 +0.08/+0.41
+      walk-forward (taken - skipped R by year): 2019:-0.34(n1417) 2020:+0.92(n1502) 2021:+0.08(n1236) 2022:+0.05(n2055) 2023:+0.32(n1765) 2024:-0.16(n1780) 2025:-0.10(n1788) 2026:+0.08(n1654)  -> positive 5/8
+  META [base15] label=WIN gbm  : fixed test AUC(WIN) 0.513 | taken +0.08 R (n 11382, win 24%) vs skipped +0.26 (n 8705) vs all +0.15: diff -0.18 [t -1.0] | era taken/skipped 18 +0.28/+0.48 22-23 +0.03/-0.09 24-26 +0.04/+0.45
+      walk-forward (taken - skipped R by year): 2019:+0.07(n956) 2020:+0.31(n1749) 2021:-0.05(n1476) 2022:+0.29(n2274) 2023:+1.03(n1639) 2024:-0.49(n1687) 2025:-0.80(n1685) 2026:-0.11(n1720)  -> positive 4/8
+  META [base15] label=RUN logit: fixed test AUC(RUN) 0.531 | taken +0.12 R (n 12389, win 25%) vs skipped +0.21 (n 7698) vs all +0.15: diff -0.09 [t -0.6] | era taken/skipped 18 +0.52/+0.11 22-23 -0.02/-0.03 24-26 +0.07/+0.46
+      walk-forward (taken - skipped R by year): 2019:-0.66(n1427) 2020:+1.45(n1439) 2021:-0.05(n1453) 2022:-0.25(n1903) 2023:-0.41(n2325) 2024:+0.24(n1747) 2025:-0.14(n1812) 2026:-0.28(n1523)  -> positive 2/8
+  META [base15] label=RUN gbm  : fixed test AUC(RUN) 0.523 | taken +0.15 R (n 12441, win 25%) vs skipped +0.16 (n 7646) vs all +0.15: diff -0.02 [t -0.1] | era taken/skipped 18 +0.39/+0.37 22-23 +0.02/-0.09 24-26 +0.16/+0.29
+      walk-forward (taken - skipped R by year): 2019:-0.64(n1144) 2020:+0.64(n1347) 2021:-0.17(n1388) 2022:-0.05(n2009) 2023:+0.25(n2078) 2024:-0.49(n1827) 2025:-0.25(n1736) 2026:-0.45(n1546)  -> positive 2/8
+  META [base+VWAP] label=WIN logit: fixed test AUC(WIN) 0.526 | taken +0.16 R (n 11519, win 25%) vs skipped +0.15 (n 8568) vs all +0.15: diff +0.01 [t +0.1] | era taken/skipped 18 +0.35/+0.43 22-23 +0.03/-0.08 24-26 +0.17/+0.27
+      walk-forward (taken - skipped R by year): 2019:-0.21(n1397) 2020:+0.90(n1418) 2021:+0.22(n1205) 2022:+0.14(n2083) 2023:+0.30(n1611) 2024:-0.12(n1745) 2025:+0.22(n1934) 2026:+0.02(n1595)  -> positive 6/8
+  META [base+VWAP] label=WIN gbm  : fixed test AUC(WIN) 0.515 | taken +0.14 R (n 11335, win 25%) vs skipped +0.17 (n 8752) vs all +0.15: diff -0.03 [t -0.2] | era taken/skipped 18 +0.39/+0.37 22-23 +0.06/-0.14 24-26 +0.12/+0.33
+      walk-forward (taken - skipped R by year): 2019:-0.08(n1013) 2020:-0.44(n1786) 2021:-0.11(n1438) 2022:+0.35(n2295) 2023:+0.89(n1617) 2024:-0.26(n1644) 2025:-0.32(n1778) 2026:-0.03(n1667)  -> positive 2/8
+  META [base+VWAP] label=RUN logit: fixed test AUC(RUN) 0.531 | taken +0.10 R (n 12166, win 25%) vs skipped +0.23 (n 7921) vs all +0.15: diff -0.13 [t -0.8] | era taken/skipped 18 +0.45/+0.24 22-23 -0.10/+0.07 24-26 +0.11/+0.37
+      walk-forward (taken - skipped R by year): 2019:-0.54(n1487) 2020:+0.89(n1369) 2021:+0.01(n1346) 2022:-0.34(n1841) 2023:-0.46(n2146) 2024:-0.06(n1679) 2025:+0.25(n1882) 2026:-0.24(n1449)  -> positive 3/8
+  META [base+VWAP] label=RUN gbm  : fixed test AUC(RUN) 0.526 | taken +0.14 R (n 12389, win 25%) vs skipped +0.18 (n 7698) vs all +0.15: diff -0.05 [t -0.4] | era taken/skipped 18 +0.43/+0.30 22-23 -0.03/-0.02 24-26 +0.15/+0.31
+      walk-forward (taken - skipped R by year): 2019:-0.59(n1188) 2020:-0.25(n1260) 2021:-0.30(n1366) 2022:-0.30(n1979) 2023:+0.22(n2075) 2024:-0.09(n1751) 2025:-0.21(n1764) 2026:-0.31(n1522)  -> positive 1/8
