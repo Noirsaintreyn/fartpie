@@ -72,14 +72,6 @@ def tags(tk, track='15m', max_age_days=5):
 
 LABEL = dict(NEG='NEG γ', PCV='P/C VOL', PCZ='P/C VOL z>1', SKW='SKEW', CHM='CHARM')
 
-# Dec 9 2026 (Rey): the signal-model channel posts ONLY these model / timeframe pairs. Card lift over every other flip (model_stats): P/C VOL 15m +1bp,
-# P/C z>1 15m +9, SKEW 15m +10, CHARM 1h +22 kept; NEG gamma 15m -6 / 1h -9, CHARM 15m -5, SKEW 1h -1 dropped. Report 681: the charm 1h lift did not
-# hold in a retest (test 2018+2022+ -0.08R, 2024 reversed) - kept on Rey's call. Override on Render without a deploy, e.g. NG_MODELS=PCV:15m,PCZ:15m,SKW:15m
-CHANNEL = {tuple(x.strip().split(':')) for x in os.getenv('NG_MODELS', 'PCV:15m,PCZ:15m,SKW:15m,CHM:1h').split(',') if ':' in x}
-def channel(tg, track):
-    """keep only the flags the signal-model channel posts for this timeframe."""
-    return [k for k in tg if (k, track) in CHANNEL]
-
 def update():
     os.makedirs(f'{LIVE}/opt_feat', exist_ok=True); n = 0
     for tk in NAMES:
