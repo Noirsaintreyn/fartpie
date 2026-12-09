@@ -1,0 +1,16 @@
+HV flips 1874; gate cut XH 0.602; gated share 44%; +3 ATR reached by 42% (gated 46%, ungated 40%)
+train 2019-21 (n 662): BASE exp +2.61 tot +1728 win 34% DD -449 | CTRL exp +1.68 tot +1112 win 47% DD -341 | GATED exp +2.29 tot +1517 win 37% DD -424 | RAND tot +1438
+   paired totals: GATED-CTRL +405 [t +3.5]  CTRL-BASE -616 [t -3.5]  GATED-BASE -212 [t -2.7]  GATED-RAND +79
+test 2018+2022+ (n 1212): BASE exp +0.30 tot +358 win 22% DD -498 | CTRL exp +0.21 tot +249 win 38% DD -320 | GATED exp +0.23 tot +275 win 31% DD -408 | RAND tot +297
+   paired totals: GATED-CTRL +27 [t +0.3]  CTRL-BASE -110 [t -0.7]  GATED-BASE -83 [t -0.8]  GATED-RAND -22
+era 18 (n 37): BASE exp +1.20 tot +44 win 35% DD -21 | CTRL exp +0.73 tot +27 win 43% DD -17 | GATED exp +1.18 tot +44 win 43% DD -17 | RAND tot +37
+   paired totals: GATED-CTRL +16 [t +1.8]  CTRL-BASE -17 [t -1.2]  GATED-BASE -1 [t -0.1]  GATED-RAND +7
+era 19-21 (n 662): BASE exp +2.61 tot +1728 win 34% DD -449 | CTRL exp +1.68 tot +1112 win 47% DD -341 | GATED exp +2.29 tot +1517 win 37% DD -424 | RAND tot +1438
+   paired totals: GATED-CTRL +405 [t +3.5]  CTRL-BASE -616 [t -3.5]  GATED-BASE -212 [t -2.7]  GATED-RAND +79
+era 22-23 (n 513): BASE exp -0.34 tot -177 win 17% DD -496 | CTRL exp -0.13 tot -64 win 37% DD -318 | GATED exp -0.26 tot -131 win 27% DD -406 | RAND tot -123
+   paired totals: GATED-CTRL -67 [t -1.7]  CTRL-BASE +112 [t +1.6]  GATED-BASE +46 [t +1.0]  GATED-RAND -8
+era 24-26 (n 662): BASE exp +0.74 tot +490 win 25% DD -148 | CTRL exp +0.43 tot +286 win 38% DD -117 | GATED exp +0.55 tot +363 win 32% DD -125 | RAND tot +383
+   paired totals: GATED-CTRL +77 [t +1.3]  CTRL-BASE -205 [t -1.8]  GATED-BASE -128 [t -1.5]  GATED-RAND -21
+
+PASS? GATED-CTRL test +27 t +0.3 (need >0, t>=3): False; eras positive 3/4 (need >=3): True; GATED >= BASE test: False; GATED > RAND: False
+Banked-half detail (flips that hit +3 ATR): what the banked half gave up vs riding = mean of (vector-exit R - 3 ATR-fill R) on hit flips, gated vs ungated, test: gated +0.62 R (n 267) | ungated +0.25 R (n 215)
