@@ -119,6 +119,27 @@ plt.tight_layout(rect=(0, .012, 1, .985)); plt.savefig(OUT, facecolor=BG); print
 pd.DataFrame(rows_out).to_csv(OUT.replace('.png', '.csv'), index=False)
 
 
+
+def x5_trades(V, step, X):
+    """15m/1h vector levels acted on with 5m closes (report 673): buy at the first 5m close above the last completed TF bar's bull trigger while that bar is not bull;
+    if the TF bar then closes without flipping, sell at its close (failed break); once flipped, sell at the first 5m close below the last completed TF bar's stop."""
+    starts = pd.DatetimeIndex(V.dt); ends = pd.DatetimeIndex(np.minimum((starts + step).values, (starts.normalize() + pd.Timedelta('16h')).values))
+    r, trg, stp = V.reg.values, V.trig.values, V.stop.values; t5 = X.index; e5 = t5 + pd.Timedelta('5min'); c5 = X.close.values
+    K = np.searchsorted(ends.values, t5.values, side='right') - 1; Cb = np.searchsorted(starts.values, t5.values, side='right') - 1
+    out, pos = [], None
+    for j in range(len(t5)):
+        k, cb = K[j], Cb[j]
+        if k < 1 or cb < 0: continue
+        if pos is None and r[k] != 1 and c5[j] > trg[k]: pos = dict(t_in=e5[j], p_in=c5[j], bar=cb, conf=False)
+        if pos is not None:
+            if not pos['conf']:
+                if e5[j] >= ends[pos['bar']]:
+                    if r[pos['bar']] == 1: pos['conf'] = True
+                    else: out.append(dict(pos, t_out=e5[j], p_out=c5[j], kind='failed')); pos = None
+            elif r[k] == 1 and c5[j] < stp[k] and e5[j] > pos['t_in']: out.append(dict(pos, t_out=e5[j], p_out=c5[j], kind='stop')); pos = None
+    if pos is not None: out.append(dict(pos, t_out=None, p_out=np.nan, kind='open'))
+    return out
+
 # ---------------------------------------------------------------- one picture per flip (Rey, Dec 9): flip date + vector timeframe in the title, the vector LEVEL drawn like the indicator
 if SINGLE:
     import os; os.makedirs(SINGLE, exist_ok=True); paths = []
@@ -145,12 +166,24 @@ if SINGLE:
         ax.plot(x, np.where(rg != 1, lvv, np.nan), color=BEAR, lw=2.0, drawstyle='steps-post', zorder=6, label=f'{r.tf} vector level (bear: ceiling)')
         ax.plot(x, np.where(rg != 1, trg, np.nan), color=BEAR, lw=.9, ls='--', drawstyle='steps-post', zorder=6, label='bull-flip trigger (level + 0.35 ATR)')
         for (nn, s_), c in zip(sma.items(), SMAC): ax.plot(x, s_.reindex(X.index).values, color=c, lw=.7, alpha=.7, zorder=2, label=f'5m SMA {nn}')
+        step_ = pd.Timedelta('15min') if r.tf == '15m' else pd.Timedelta('1h')
+        tf_ = 'bar-close'
         pe_ = X.index.searchsorted(r.entry_t) - 1 if r.entry_t is not None and not pd.isna(r.entry_t) else None
-        if pe_ is not None and 0 <= pe_ < n: ax.scatter([pe_], [r.entry], marker='^', s=110, color='#22c55e', zorder=8, edgecolor='white', lw=.8); ax.annotate(f'buy {r.entry:.2f}', (pe_, r.entry), xytext=(6, -14), textcoords='offset points', color='#22c55e', fontsize=8.5)
+        if pe_ is not None and 0 <= pe_ < n: ax.scatter([pe_], [r.entry], marker='^', s=120, facecolor='none', edgecolor='#86efac', lw=1.4, zorder=8, label=f'{r.tf}-close buy / sell (hollow)')
         closed = r.exit == r.exit
         if closed and r.exit_t is not None:
             px_ = X.index.searchsorted(r.exit_t) - 1
-            if 0 <= px_ < n: ax.scatter([px_], [r.exit], marker='v', s=110, color=BEAR, zorder=8, edgecolor='white', lw=.8); ax.annotate(f'sell {r.exit:.2f}', (px_, r.exit), xytext=(6, 8), textcoords='offset points', color=BEAR, fontsize=8.5)
+            if 0 <= px_ < n: ax.scatter([px_], [r.exit], marker='v', s=120, facecolor='none', edgecolor='#fda4af', lw=1.4, zorder=8)
+        XT = x5_trades(V, step_, X); main5 = None
+        for tr_ in XT:
+            bi = X.index.searchsorted(tr_['t_in']) - 1
+            if 0 <= bi < n: ax.scatter([bi], [tr_['p_in']], marker='^', s=95, color='#22c55e', edgecolor='white', lw=.7, zorder=9)
+            if tr_['t_out'] is not None:
+                so = X.index.searchsorted(tr_['t_out']) - 1
+                if 0 <= so < n: ax.scatter([so], [tr_['p_out']], marker='v', s=95, color='#f43f5e' if tr_['kind'] == 'stop' else '#f59e0b', edgecolor='white', lw=.7, zorder=9)
+            if tr_['t_in'] <= r.known and (main5 is None or tr_['t_in'] > main5['t_in']): main5 = tr_
+        ax.scatter([], [], marker='^', s=60, color='#22c55e', edgecolor='white', label='5m-close buy'); ax.scatter([], [], marker='v', s=60, color='#f43f5e', edgecolor='white', label='5m-close sell (below stop)')
+        ax.scatter([], [], marker='v', s=60, color='#f59e0b', edgecolor='white', label=f'{r.tf} closed without flipping (failed break)')
         av.bar(x, X.volume.values, color=np.where(rg == 1, BULL, BEAR), width=.8, alpha=.75)
         ds = sorted(set(X.index.normalize()))
         for d in ds[1:]:
@@ -163,10 +196,14 @@ if SINGLE:
         tfw = '15-minute' if r.tf == '15m' else '1-hour'
         both_ = ' (1h and 15m both flipped that day)' if r.tk in both else ''
         fig.suptitle(f'{r.tk}  |  {tfw} vector BULL FLIP  |  flip bar {r.flip:%a %b %d %Y %H:%M} ET (closed {r.known:%H:%M}){both_}', color=T1, fontsize=13.5, x=.06, ha='left', y=.975)
-        ax.set_title(f"daily ATRP {r.atrp:.1%}  |  bought at the flip-bar close {r.entry_t:%a %b %d %H:%M} @ {r.entry:.2f}  |  " + (f"sold at the close below the stop {r.exit_t:%a %b %d %H:%M} @ {r.exit:.2f} ({ret:+.1%}, {ret / r.atrp:+.1f} ATR)" if closed else f"still bull at the Dec 08 close ({ret:+.1%}, {ret / r.atrp:+.1f} ATR)") + "   |   5m candles, RTH",
-                     color=T2, fontsize=9.5, loc='left')
+        if main5 is not None:
+            r5 = ((main5['p_out'] if main5['t_out'] is not None else r.last) / main5['p_in'] - 1)
+            s5 = f"5m close: bought {main5['t_in']:%a %H:%M} @ {main5['p_in']:.2f}, " + (f"sold {main5['t_out']:%a %b %d %H:%M} @ {main5['p_out']:.2f} ({r5:+.1%})" if main5['t_out'] is not None else f"still in ({r5:+.1%})")
+        else: s5 = '5m close: no early entry'
+        sb = f"{r.tf} close: bought {r.entry_t:%a %H:%M} @ {r.entry:.2f}, " + (f"sold {r.exit_t:%a %b %d %H:%M} @ {r.exit:.2f} ({ret:+.1%})" if closed else f"still in ({ret:+.1%})")
+        ax.set_title(f"ATRP {r.atrp:.1%}  |  {s5}  |  {sb}", color=T2, fontsize=9.2, loc='left')
         ax.legend(loc='upper left', fontsize=7.5, facecolor=PANEL, edgecolor=GRID, labelcolor=T2, ncol=4)
-        fig.text(.06, .012, f"Candles: {r.tf} vector regime of the {r.tf} bar they sit in (blue bull, rose bear). Green band = {r.tf} flip bar. Buy = flip-bar close; sell = close of the first {r.tf} bar below the stop (level - 0.35 ATR). No options-ratio gate.", color=MUT, fontsize=8)
+        fig.text(.06, .012, f"Solid markers = acting on 5m closes through the {r.tf} trigger / stop; hollow = waiting for the {r.tf} close. Green band = {r.tf} flip bar. Stop = level - 0.35 ATR. No options-ratio gate.", color=MUT, fontsize=8)
         fig.subplots_adjust(left=.06, right=.985, top=.9, bottom=.07)
         pth = os.path.join(SINGLE, f"{k + 1:02d}_{r.tk}_{r.tf}_{r.flip:%Y%m%d_%H%M}.png"); fig.savefig(pth, facecolor=BG); plt.close(fig); paths.append(pth)
     print('\n'.join(paths))
