@@ -37,7 +37,7 @@ def get_daily(tks):
             D = yf.download(ch, period='2y', interval='1d', group_by='ticker', progress=False, auto_adjust=False, threads=False)
             for tk in ch:
                 try:
-                    q = (D[tk] if len(ch) > 1 else D).dropna(subset=['Close']).rename(columns=str.lower)[['open', 'high', 'low', 'close', 'volume']]; q.index = pd.DatetimeIndex(pd.to_datetime(q.index).date)
+                    q = (D[tk] if isinstance(D.columns, pd.MultiIndex) else D).dropna(subset=['Close']).rename(columns=str.lower)[['open', 'high', 'low', 'close', 'volume']]; q.index = pd.DatetimeIndex(pd.to_datetime(q.index).date)
                     if len(q) > 150: out[tk] = q[~q.index.duplicated()]
                 except Exception: pass
         except Exception as e: print('  ! download', str(e)[:80])

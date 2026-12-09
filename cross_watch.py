@@ -65,13 +65,14 @@ def _rth(df):
 def _bars(x, rule):
     return x.resample(rule, origin='start_day', offset='9h30min', label='left', closed='left').agg(dict(open='first', high='max', low='min', close='last', volume='sum')).dropna(subset=['close'])
 _Q = {}                                                                                           # (tk, tf) -> dict(q = completed + forming bar, reg, lev) for the chart cards
+_RAW15 = {'x': {}, 't': 0}                                                                       # latest RTH 15m bars per watch-list name (read by fast_watch)
 def build_intraday(names, now=None):
     """-> (watch, flips). watch {tk: {tf: dict(lev, atr, t)}}: 1h / 4h vector bear with its level above the last COMPLETED bar close and within NEAR.
     flips {tk: {tf: dict(t, lev, prev, close)}}: the last completed bar CLOSED the vector bull (flip confirmed on the bar close)."""
-    now = now or DS.now_et(); B = _bars15(list(names)); W, Fp = {}, {}
+    now = now or DS.now_et(); B = _bars15(list(names)); W, Fp = {}, {}; raw = {}
     for tk, df in B.items():
         try:
-            x = _rth(df)
+            x = _rth(df); raw[tk] = x
             if len(x) < 200: continue
             for tf, rule, hrs in (('1h', '1h', 1), ('4h', '4h', 4)):
                 qa = _bars(x, rule); q = qa[qa.index + pd.Timedelta(hours=hrs) <= now]                    # completed bars only
@@ -82,6 +83,7 @@ def build_intraday(names, now=None):
                 if reg[i] == 1 or lev[i] != lev[i] or lev[i] <= c or lev[i] / c - 1 > NEAR: continue
                 W.setdefault(tk, {})[tf] = dict(lev=float(lev[i]), atr=float(atr[i]), t=str(q.index[-1]))
         except Exception as e: log('intraday skip', tk, str(e)[:60])
+    _RAW15.update(x=raw, t=time.time())                                                        # Dec 9 2026: shared with fast_watch (small-cap 5m-close signals) so it does not re-download
     return W, Fp
 def _tags(tk, tf, upto):
     """price-grade tags on the signal bar (qa up to and including it), cuts from the daily 2019-21 flips"""
@@ -184,6 +186,7 @@ def poll(lv, st, dry=False):
                     R = _load(RUNG_F, {}); rung_add(R, tk, tf, fl['close'], (G[tk].get('atrp') or G[tk].get('atr')) * G[tk]['px'], fl.get('lev', float('nan'))); json.dump(R, open(RUNG_F, 'w'))
             except Exception as e: log('close alert error', tk, tf, str(e)[:100])
     todo = [(t, 'D', L[t]['lev'], None) for t in L if f"{t}|{lv['built']}" not in st['seen']]
+    if os.getenv('FASTWATCH_OFF') != '1' and os.getenv('FASTWATCH_SC', '1') != '0': todo = []      # Dec 9 2026 (Rey): the daily cross is now the 5m-CLOSE signal in fast_watch (small-cap book)
     # 1h/4h: CLOSE confirmations only (Rey, Dec 1: 'I don't need crosses, just closed above'); alert_tf (the intrabar cross post) is kept but not sent
     try: hit += rung_check(st, dry)
     except Exception as e: log('rung check error', str(e)[:100])
