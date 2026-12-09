@@ -8,7 +8,8 @@ import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 warnings.filterwarnings('ignore'); sys.path.insert(0, 'xs'); from vector_pine import run_state_machine
 from vector_core import BREAK_ATR
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 15; OUT = sys.argv[2] if len(sys.argv) > 2 else 'recent_flips.png'
-SETTLED = len(sys.argv) > 3 and sys.argv[3] == 'settled'   # only flips known before the latest session's open (>= 1 full session of follow-through)
+SETTLED = len(sys.argv) > 3 and sys.argv[3] == 'settled'
+SINGLE = sys.argv[4] if len(sys.argv) > 4 else None   # output folder: one PNG per flip   # only flips known before the latest session's open (>= 1 full session of follow-through)
 ET = 'America/New_York'
 SP = json.load(open('sp500_tickers.json')); SP = [t.replace('.', '-') for t in (SP if isinstance(SP, list) else list(SP))]
 
@@ -36,7 +37,8 @@ print(f'S&P names with daily data {len(A)}; top-fifth ATRP cut {cut:.2%}; {len(H
 def vec(H):
     H = H.reset_index().rename(columns={H.index.name or 'index': 'dt'})
     reg, lv, atr, _ = run_state_machine(H[['open', 'high', 'low', 'close']].assign(datetime=H.dt))
-    H['reg'], H['stop'] = np.asarray(reg), np.asarray(lv) - BREAK_ATR * np.asarray(atr); return H
+    H['reg'], H['stop'] = np.asarray(reg), np.asarray(lv) - BREAK_ATR * np.asarray(atr)
+    H['lv'], H['trig'] = np.asarray(lv), np.asarray(lv) + BREAK_ATR * np.asarray(atr); return H
 def to_1h(q):
     g = q.groupby([q.index.normalize(), pd.Grouper(freq='1h', origin='start_day', offset='9h30min')])
     r = g.agg(open=('open', 'first'), high=('high', 'max'), low=('low', 'min'), close=('close', 'last'), volume=('volume', 'sum')).dropna()
@@ -115,3 +117,56 @@ fig.text(.5, .003, 'Blue candles = that timeframe\'s vector bull in force, red =
          color=T2, fontsize=9, ha='center')
 plt.tight_layout(rect=(0, .012, 1, .985)); plt.savefig(OUT, facecolor=BG); print('saved', OUT)
 pd.DataFrame(rows_out).to_csv(OUT.replace('.png', '.csv'), index=False)
+
+
+# ---------------------------------------------------------------- one picture per flip (Rey, Dec 9): flip date + vector timeframe in the title, the vector LEVEL drawn like the indicator
+if SINGLE:
+    import os; os.makedirs(SINGLE, exist_ok=True); paths = []
+    for k, r in F1.iterrows():
+        b = B5.get(r.tk)
+        if b is None: continue
+        b = b[(b.index.hour * 60 + b.index.minute >= 570) & (b.index.hour * 60 + b.index.minute < 960)]
+        sma = {n: b.close.rolling(n).mean() for n in (20, 50, 100, 200)}
+        days = sorted(set(b.index.normalize())); fd = r.flip.normalize(); prev = [d for d in days if d < fd]
+        X = b[b.index.normalize() >= (prev[-1] if prev else days[0])]
+        V = VEC[(r.tk, r.tf)].reset_index(drop=True); vt = V.dt.values
+        ci = np.searchsorted(vt, X.index.values, side='right') - 1                 # the timeframe bar each 5m candle belongs to (as TradingView colours it)
+        ok = ci >= 0; rg = np.where(ok, V.reg.values[np.clip(ci, 0, None)], 0); lvv = np.where(ok, V.lv.values[np.clip(ci, 0, None)], np.nan); trg = np.where(ok, V.trig.values[np.clip(ci, 0, None)], np.nan)
+        n = len(X); x = np.arange(n); up = X.close.values >= X.open.values
+        fig, (ax, av) = plt.subplots(2, 1, figsize=(13, 7.4), dpi=140, facecolor=BG, gridspec_kw=dict(height_ratios=[5, 1.1], hspace=.04))
+        for a in (ax, av): a.set_facecolor(PANEL); [s_.set_color(GRID) for s_ in a.spines.values()]; a.tick_params(colors=MUT, labelsize=8); a.grid(color=GRID, lw=.5, alpha=.7)
+        fb = (X.index >= r.flip) & (X.index < r.known)
+        if fb.any(): ax.axvspan(np.where(fb)[0][0] - .5, np.where(fb)[0][-1] + .5, color='#22c55e', alpha=.13, zorder=1, lw=0)
+        for i in range(n):
+            c = BULL if rg[i] == 1 else BEAR
+            ax.plot([i, i], [X.low.iat[i], X.high.iat[i]], color=c, lw=.8, zorder=3)
+            ax.add_patch(plt.Rectangle((i - .36, min(X.open.iat[i], X.close.iat[i])), .72, max(abs(X.close.iat[i] - X.open.iat[i]), 1e-6), facecolor=c if up[i] else PANEL, edgecolor=c, lw=.6, zorder=4))
+        ax.plot(x, np.where(rg == 1, lvv, np.nan), color=LVL, lw=2.0, drawstyle='steps-post', zorder=6, label=f'{r.tf} vector level (bull: floor)')
+        ax.plot(x, np.where(rg != 1, lvv, np.nan), color=BEAR, lw=2.0, drawstyle='steps-post', zorder=6, label=f'{r.tf} vector level (bear: ceiling)')
+        ax.plot(x, np.where(rg != 1, trg, np.nan), color=BEAR, lw=.9, ls='--', drawstyle='steps-post', zorder=6, label='bull-flip trigger (level + 0.35 ATR)')
+        for (nn, s_), c in zip(sma.items(), SMAC): ax.plot(x, s_.reindex(X.index).values, color=c, lw=.7, alpha=.7, zorder=2, label=f'5m SMA {nn}')
+        pe_ = X.index.searchsorted(r.entry_t) if r.entry_t is not None and not pd.isna(r.entry_t) else None
+        if pe_ is not None and pe_ < n: ax.scatter([pe_], [r.entry], marker='^', s=110, color='#22c55e', zorder=8, edgecolor='white', lw=.8); ax.annotate(f'entry {r.entry:.2f}', (pe_, r.entry), xytext=(6, -14), textcoords='offset points', color='#22c55e', fontsize=8.5)
+        closed = r.exit == r.exit
+        if closed and r.exit_t is not None:
+            px_ = X.index.searchsorted(r.exit_t)
+            if px_ < n: ax.scatter([px_], [r.exit], marker='v', s=110, color=BEAR, zorder=8, edgecolor='white', lw=.8); ax.annotate(f'exit {r.exit:.2f}', (px_, r.exit), xytext=(6, 8), textcoords='offset points', color=BEAR, fontsize=8.5)
+        av.bar(x, X.volume.values, color=np.where(rg == 1, BULL, BEAR), width=.8, alpha=.75)
+        ds = sorted(set(X.index.normalize()))
+        for d in ds[1:]:
+            j = X.index.searchsorted(d) - .5; ax.axvline(j, color=MUT, lw=.6, alpha=.6); av.axvline(j, color=MUT, lw=.6, alpha=.6)
+        tk_ = [i for i, t in enumerate(X.index) if t.minute == 30 and t.hour in (9, 11, 13)]
+        av.set_xticks(tk_); av.set_xticklabels([f"{X.index[i]:%a %b %d}" if X.index[i].hour == 9 else f"{X.index[i]:%H:%M}" for i in tk_], fontsize=8, color=T2); ax.set_xticks(tk_); ax.set_xticklabels([])
+        for a in (ax, av): a.set_xlim(-1, n + 1)
+        lo, hi = X.low.min(), X.high.max(); ax.set_ylim(lo - (hi - lo) * .05, hi + (hi - lo) * .16)
+        ret = (r.exit if closed else r.last) / r.entry - 1 if r.entry == r.entry else np.nan
+        tfw = '15-minute' if r.tf == '15m' else '1-hour'
+        both_ = ' (1h and 15m both flipped that day)' if r.tk in both else ''
+        fig.suptitle(f'{r.tk}  |  {tfw} vector BULL FLIP  |  flip bar {r.flip:%a %b %d %Y %H:%M} ET (closed {r.known:%H:%M}){both_}', color=T1, fontsize=13.5, x=.06, ha='left', y=.975)
+        ax.set_title(f"daily ATRP {r.atrp:.1%}  |  entry next {r.tf} open {r.entry_t:%a %b %d %H:%M} @ {r.entry:.2f}  |  " + (f"exited {r.exit_t:%a %b %d %H:%M} @ {r.exit:.2f} ({ret:+.1%}, {ret / r.atrp:+.1f} ATR)" if closed else f"still bull at the Dec 08 close ({ret:+.1%}, {ret / r.atrp:+.1f} ATR)") + "   |   5m candles, RTH",
+                     color=T2, fontsize=9.5, loc='left')
+        ax.legend(loc='upper left', fontsize=7.5, facecolor=PANEL, edgecolor=GRID, labelcolor=T2, ncol=4)
+        fig.text(.06, .012, f"Candles coloured by the {r.tf} vector regime of the {r.tf} bar they belong to (blue bull, rose bear); green band = the {r.tf} flip bar. Ungated (no options-ratio filter); exit = next {r.tf} open after the {r.tf} bear flip.", color=MUT, fontsize=8)
+        fig.subplots_adjust(left=.06, right=.985, top=.9, bottom=.07)
+        pth = os.path.join(SINGLE, f"{k + 1:02d}_{r.tk}_{r.tf}_{r.flip:%Y%m%d_%H%M}.png"); fig.savefig(pth, facecolor=BG); plt.close(fig); paths.append(pth)
+    print('\n'.join(paths))
