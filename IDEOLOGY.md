@@ -2261,3 +2261,16 @@ T1 (primary): 15m bull flips on RTH bars of the 4 names with 15m history 2018-20
 T2: 1h bull flips, Yahoo RTH 1h Dec 2024 -> Sep 2026 (features end there), the 54 option-model names; by year.
 Stats: mean R by grade; (A or B) minus C and A minus C, day-clustered t; same on the subset that would reach the channel (any model incl. NEG fired). Caveat: both components were found on data that overlaps these windows, so this checks whether they STACK, it is not a clean holdout; the clean test is the forward log.
 PASS (letter shown on alerts): T1 test (A or B) - C > 0 with t >= 2, train same sign, T2 same sign. FAIL -> alerts carry the labels only, no letter. Forward-logged either way.
+
+## 680 (Dec 9 2026) A bottom half for the large-cap / neg-gamma flips (Rey: "see if any conditions signal bad flips or find a bottom half")
+DECLARED BEFORE RESULTS (xs/report_680_bottom_half.py). No new features: only the bad sides earlier reports already named, directions fixed from them, no cuts fit here (signs and counts only).
+  GAPDN  flip-day open below the prior close (632: gap-up flips were the good side on the neg-gamma 15m book; 678 daily: gap-up flips better)
+  R5UP   prior 5-session return > 0, i.e. not beaten down (632: R5 low was the good side)
+  LATER  not the name's first bull flip of the day (632: first flip of the day good; 643: later flips more often false)
+  ABOVE  15m only: flip close above the 1h SMA 100 of completed 1h bars (460: above did 29bp worse, t -3.55)
+BAD = count of these (0-4 on 15m, 0-3 on 1h). BOTTOM HALF = BAD >= 2. Secondary, options names only: CHMLO (charm rank bottom third, 629) and XSKEWHI (cross-sectional skew top third that day, 629). HOT / TINV (629-631, the strongest earlier bottom) need IV term structure, which this repo's data does not have: not testable here.
+T1 15m bull flips, AAPL/AMD/MSFT/NVDA 2018 -> Oct 2026 (qr_bars, the 679 set): train 2019-21 / test 2018 + 2022+, eras; also inside prior-close net gamma < 0.
+T2 1h bull flips, 54 option-model names, Yahoo RTH Dec 2024 -> Dec 2026, by year.
+T3 15m bull flips, the same 54 names, Yahoo RTH 15m Sep -> Dec 2026: a window none of 460 / 629-632 / 643 / 678 saw.
+Buy the flip close, sell at the close that ends the bull state, 3bp/side, R = net / ATRP, day-clustered t.
+PASS (a 'bottom half' warning goes on the alerts): T1 test bottom minus top < 0 with t <= -2, T1 train same sign, T2 and T3 same sign. Report each flag alone too.
