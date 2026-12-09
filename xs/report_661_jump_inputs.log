@@ -1,0 +1,10 @@
+=== B options snapshot
+  names 225; listed options 223 (99%); with a usable ATM IV 222; current price < $5 among optioned 140
+  Spearman IV vs annualized ATRP +0.51, IV vs 21d RV +0.40, ATRP vs RV +0.86; median IV 119% vs ATRP-ann 119%
+
+=== C tape after the 1h flip (5m, last 60 days)
+  gated 1h flips in window 220 on 101 names
+  flips with 5m tape 185
+  TV: top tercile P(pk>=1) 24% P(pk>=3) 8% final -1.02 ATR (n 62) | bottom 31% 6% -0.49 (n 62) | Spearman with final -0.18, with peak -0.02
+  TR: top tercile P(pk>=1) 44% P(pk>=3) 15% final -0.79 ATR (n 62) | bottom 27% 3% -0.74 (n 62) | Spearman with final -0.15, with peak +0.17
+  all: P(pk>=1) 33% P(pk>=3) 9% final -0.63 ATR (median -0.71)
