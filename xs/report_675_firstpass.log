@@ -1,0 +1,23 @@
+DAILY: 640 bull flips on 27 names 2018-2025 (NEG 34); mean R all +1.29, mean % +5.86
+=== reference: NEG (prior-day net GEX < 0) minus not NEG, all flips
+  NEG - not NEG, R                           train -1.02 [t -0.6] n 15/235 | test +0.33 [t +0.2] n 19/371 | eras +nan -1.02 +1.01 +nan | PASS=False
+  NEG - not NEG, % return                    train -0.12 [t -1.6] n 15/235 | test +0.00 [t +0.1] n 19/371 | eras +nan -0.12 +0.00 +nan | PASS=False
+=== within NEG flips (n 34): better tercile minus worse tercile (cuts from 2019-21 NEG flips)
+  low IV/HAR (cheap options) - high, R       train +nan [t +nan] n 5/5 | test +nan [t +nan] n 9/5 | eras +nan +nan +nan +nan | PASS=False
+  low IV/HAR (cheap options) - high, % return train +nan [t +nan] n 5/5 | test +nan [t +nan] n 9/5 | eras +nan +nan +nan +nan | PASS=False
+      IVH better third: n 14 win 29% mean +0.02% median -3.15% mean R +0.54
+      IVH worse third: n 10 win 10% mean -3.98% median -3.27% mean R -1.21
+  high ATRP - low, R                         train +nan [t +nan] n 5/5 | test +nan [t +nan] n 5/4 | eras +nan +nan +nan +nan | PASS=False
+  high ATRP - low, % return                  train +nan [t +nan] n 5/5 | test +nan [t +nan] n 5/4 | eras +nan +nan +nan +nan | PASS=False
+      ATRP better third: n 10 win 30% mean +2.60% median -6.83% mean R +1.65
+      ATRP worse third: n 9 win 56% mean +6.71% median +1.12% mean R +4.04
+  high HAR/ATRP (expansion) - low, R         train +nan [t +nan] n 5/5 | test +nan [t +nan] n 9/3 | eras +nan +nan +nan +nan | PASS=False
+  high HAR/ATRP (expansion) - low, % return  train +nan [t +nan] n 5/5 | test +nan [t +nan] n 9/3 | eras +nan +nan +nan +nan | PASS=False
+      XH better third: n 14 win 29% mean -0.23% median -2.43% mean R -0.11
+      XH worse third: n 8 win 0% mean -4.48% median -3.01% mean R -1.29
+
+1H (descriptive, 2024-01 -> 2025-12): 1023 RTH bull flips on 26 names, NEG 259; all mean -0.041% win 29%
+  NEG -0.133% (win 29%) vs not NEG -0.010% (win 29%)
+  NEG 1h flips by IVH: better third n 99 mean -0.119% win 24% | worse third n 136 mean -0.220% win 32%
+  NEG 1h flips by ATRP: better third n 90 mean -0.138% win 28% | worse third n 52 mean +0.214% win 38%
+  NEG 1h flips by XH: better third n 76 mean +0.094% win 28% | worse third n 108 mean -0.606% win 24%
