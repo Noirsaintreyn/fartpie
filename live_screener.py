@@ -1182,14 +1182,16 @@ def stamp(path, left, right, out):
     c.save(out); return out
 
 def post_neg_gamma(r, path):
-    """The signal-models channel (Nov 24 2026). Same flip as the main screener, posted here when at least one option model fires: NEG (negative gamma, 15m), PCV (put/call volume, 15m), SKW (skew), CHM (charm); caption names the models. Top-left of the chart: model + its backtest (all names); top-right: the same model on this ticker. P/C VOL signals swap the heatmap for the put/call volume chart. See option_models.py."""
+    """The signal-models channel (Nov 24 2026). Same flip as the main screener, posted here when at least one option model fires. Dec 9 2026 (Rey): only PCV / PCZ (put/call volume, z>1) and SKW (skew) on 15m, CHM (charm) on 1h; NEG gamma, skew 1h and charm 15m dropped (option_models.CHANNEL, env NG_MODELS); caption names the models. Top-left of the chart: model + its backtest (all names); top-right: the same model on this ticker. P/C VOL signals swap the heatmap for the put/call volume chart. See option_models.py."""
     tgt = os.getenv('NEGGAMMA_CHANNEL_ID'); hook = os.getenv('NEGGAMMA_WEBHOOK_URL')
     if not (tgt or hook): return
     try:
         import option_models as OM
         base = r.get('base') or r['ticker']; track = r.get('track', '15m'); tg = []
-        if track == '15m' and neg_gamma_ok(base): tg.append('NEG')
+        ng = neg_gamma_ok(base)                                           # also loads today's options ratios (NEGG) for the gate below
+        if track == '15m' and ng: tg.append('NEG')
         if (NEGG['ratio'].get(base) or 0) >= 1.5: tg += OM.tags(base, track)
+        tg = OM.channel(tg, track)                                        # Dec 9 2026 (Rey): only P/C VOL, P/C z>1, SKEW on 15m and CHARM on 1h post here
         if not tg: return
         files = path if isinstance(path, list) else [path]; L = []; R = []
         for k in tg:

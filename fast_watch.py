@@ -5,8 +5,9 @@ Books
   LC  large cap    the large-cap screener's OPTIONS-RATIO names (live_screener's own rule), 15m and 1h vectors on premarket + RTH 15m bars read from
                    the screener's own store (live/{tk}_15m.parquet, same levels as #large-cap). Posts to #large-cap (LARGECAP_CHANNEL_ID).
                    No NEW buys from 14:00 ET (live_screener.pm_blocked rule).
-  NG  neg gamma    an LC early buy whose name/timeframe passes the signal-model gates (NEG: 15m, 20d options ratio >= 2 and prior-close net gamma < 0;
-                   PCV / P/C z / SKEW / CHARM via option_models.tags) is ALSO posted to the neg-gamma channel (NEGGAMMA_CHANNEL_ID), follow-ups too.
+  NG  neg gamma    an LC early buy whose name/timeframe passes the signal-model gates is ALSO posted to the neg-gamma channel (NEGGAMMA_CHANNEL_ID),
+                   follow-ups too. Dec 9 2026 (Rey): only P/C VOL, P/C z>1 and SKEW on 15m, CHARM on 1h (option_models.CHANNEL / env NG_MODELS);
+                   NEG gamma no longer posts on its own.
   SC  small cap    the sub-$5 watch list cross_watch builds each morning (price < $5, 20d median $vol >= $500k, ATRP >= the top-third cut), DAILY, 1h and
                    4h vectors on RTH bars. Posts to the small-cap channel (daily_small's channel). Open positions from the after-close daily BUY alert are
                    tracked too, so a 5m close below the daily stop posts a sell. cross_watch's intrabar daily CROSSING alert is replaced by the 5m-close one.
@@ -238,9 +239,10 @@ def ng_tags(tk, tf):
     """neg-gamma channel gates for an LC name/timeframe (same calls live_screener.post_neg_gamma makes)."""
     try:
         import live_screener as LS, option_models as OM
-        tg = ['NEG'] if tf == '15m' and LS.neg_gamma_ok(tk) else []
+        ng = LS.neg_gamma_ok(tk)                                          # also loads today's options ratios (NEGG) for the gate below
+        tg = ['NEG'] if tf == '15m' and ng else []
         if (LS.NEGG['ratio'].get(tk) or 0) >= 1.5: tg += OM.tags(tk, tf)
-        return [OM.LABEL.get(k, k) for k in tg]
+        return [OM.LABEL.get(k, k) for k in OM.channel(tg, tf)]          # Dec 9 2026 (Rey): P/C VOL, P/C z>1, SKEW 15m and CHARM 1h only
     except Exception as e: log('ng tags', tk, str(e)[:60]); return []
 
 # ---------------------------------------------------------------- data
