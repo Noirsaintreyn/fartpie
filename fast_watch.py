@@ -1,5 +1,5 @@
-"""Dec 9 2026 (Rey: "send the signal when a 5m close and signal when 15m close"): 5m-CLOSE signals on the 15m and 1h vectors of the most volatile
-S&P 500 names. Alerts only, never an order.
+"""Dec 9 2026 (Rey: "send the signal when a 5m close and signal when 15m close"): 5m-CLOSE signals on the 15m and 1h vectors of the
+options-ratio large caps. Alerts only, never an order.
 
 Why (report 673, Oct 7 - Dec 8 2026, 100 names, fills at closes): acting on the first 5m close through the 1h vector trigger / stop beat waiting
 for the 1h close by ~2% per name (t 3.3, 74% of names, both halves); on the 15m vector it was a tie. One 9-week falling tape: a lead, not a proven edge.
@@ -12,13 +12,14 @@ Per name and timeframe (15m and 1h vector, levels from the last COMPLETED 15m / 
   SELL       once bull, a 5m bar closes below the stop (level - 0.35 ATR of the last completed bar), or the 15m (1h) bar closes the vector bear.
 Follow-ups are posted as replies to the buy post. Positions carry overnight like the vector.
 
-Universe: S&P 500 names in the top fifth by daily ATR14/close at the last completed session (FASTWATCH_TOPQ, default 0.8), or the FASTWATCH_TOPN highest-ATRP names;
-rebuilt each weekday ~09:00 ET. No NEW buys from 14:00 ET (FASTWATCH_PM_CUT, minutes; same rule as live_screener.pm_blocked), exits always run.
+Universe (Rey, Dec 9): the large-cap screener's OPTIONS-RATIO names (live_screener's own rule), rebuilt each weekday ~09:00 ET.
+Bars (Rey, Dec 9): premarket + RTH 15m bars like the #large-cap screener (read from the screener's own live/{tk}_15m.parquet store; FASTWATCH_SESSION=rth for RTH only).
+5m-close signals only fire 09:35-16:00. Report 673 was measured on RTH-only bars over S&P high-ATRP names, so this exact setup is NOT backtested. No NEW buys from 14:00 ET (FASTWATCH_PM_CUT, minutes; same rule as live_screener.pm_blocked), exits always run.
 Replay check (Dec 9): over the last 10 sessions the live rules reproduce report 673's 5m-close trades exactly (1h 42/42, 15m 69/69 on 30 names).
 Data: 15m bars from the Webull feed when it works, else Yahoo 15m (60 days); 5m closes = Webull snapshot at the 5m boundary, else the Yahoo 5m bar.
-Discord: FASTWATCH_CHANNEL_ID (else LARGECAP_CHANNEL_ID / VECTOR_CHANNEL_ID). FASTWATCH_OFF=1 disables. FASTWATCH_CHARTS=0 posts text only.
+Discord: FASTWATCH_CHANNEL_ID only (unset = signals are logged, not posted). FASTWATCH_OFF=1 disables. FASTWATCH_CHARTS=0 posts text only.
   python3 fast_watch.py --universe       build and print today's universe
-  python3 fast_watch.py --replay DAYS    replay the rules over the last DAYS sessions from Yahoo 5m bars (no posts) and print the trades
+  python3 fast_watch.py --replay DAYS    replay the rules over the last DAYS sessions from Yahoo RTH 5m bars (no posts): checks the rule logic, not the premarket bars
 """
 import json, os, sys, time
 import numpy as np, pandas as pd, requests
@@ -27,7 +28,6 @@ import webull_feed as WF
 import cross_watch as CW                      # _bars15 (Webull or Yahoo 15m), _rth, _bars (09:30-anchored resample)
 BREAK = 0.35; NEAR_ATR = 1.5
 LIVE = DS.LIVE; ST_F = f'{LIVE}/fast_state.json'; UNI_F = f'{LIVE}/fast_universe.json'
-TOPQ = float(os.getenv('FASTWATCH_TOPQ', '0.8')); TOPN = int(os.getenv('FASTWATCH_TOPN', '0'))   # TOPN > 0: the N highest-ATRP names instead of the top fifth
 PM_CUT = int(os.getenv('FASTWATCH_PM_CUT', '840'))   # no NEW buys from 14:00 ET (same rule as live_screener.pm_blocked; exits still run)
 CHARTS = os.getenv('FASTWATCH_CHARTS', '1') != '0'
 STEP = {'15m': pd.Timedelta('15min'), '1h': pd.Timedelta('1h')}
@@ -41,11 +41,11 @@ def _save(f, d):
     os.replace(tmp, f)
 
 # ---------------------------------------------------------------- Discord (bot token, replies supported)
-def _channel(): return os.getenv('FASTWATCH_CHANNEL_ID') or os.getenv('LARGECAP_CHANNEL_ID') or os.getenv('VECTOR_CHANNEL_ID')
+def _channel(): return os.getenv('FASTWATCH_CHANNEL_ID')                                   # Rey: its own channel; unset = log only (never falls back to #large-cap)
 def post(text, path=None, reply_to=None):
     """-> message id (str) or None. Text over 1,900 chars is cut (these posts are short)."""
     ch, tok = _channel(), os.getenv('DISCORD_TOKEN')
-    if not (ch and tok): log('no channel/token: not posted'); return None
+    if not (ch and tok): log('FASTWATCH_CHANNEL_ID / DISCORD_TOKEN not set: logged, not posted'); return None
     body = {'content': text[:1900]}
     if reply_to: body['message_reference'] = {'message_id': str(reply_to), 'fail_if_not_exists': False}
     url = f'https://discord.com/api/v10/channels/{ch}/messages'; H = {'Authorization': f'Bot {tok}'}
@@ -63,22 +63,25 @@ def post(text, path=None, reply_to=None):
 
 # ---------------------------------------------------------------- universe
 def build_universe(today=None):
-    import yfinance as yf
+    """Rey (Dec 9): the large-cap screener's OPTIONS-RATIO universe, built with live_screener's own rule (S&P member with 252d-median
+    option/stock volume >= OPT_CUT2, plus the original 8 names at >= 1.5; no ETFs), so the two lists cannot drift. Daily ATRP is for the post text only."""
+    import yfinance as yf, live_screener as LS
     today = today or DS.now_et().normalize()
-    sp = [t.replace('.', '-') for t in json.load(open(os.path.join(DS.HERE, 'sp500_tickers.json')))]
-    D = yf.download(sp, period='3mo', interval='1d', group_by='ticker', progress=False, auto_adjust=False, threads=True); A = {}
-    for t in sp:
-        try:
-            q = D[t].dropna(subset=['Close']); q = q[q.index.tz_localize(None) < today] if q.index.tz is not None else q[q.index < today]   # completed sessions only
-            if len(q) < 30: continue
-            tr = np.maximum(q.High - q.Low, np.maximum((q.High - q.Close.shift()).abs(), (q.Low - q.Close.shift()).abs()))
-            A[t] = float((tr.ewm(alpha=1 / 14, adjust=False).mean() / q.Close).iat[-1])
-        except Exception: pass
-    if len(A) < 300:
+    R, thru = LS.options_ratio(); last = R.attrs.get('now', R.ffill().iloc[-1]); now = DS.now_et()
+    names = sorted(t for t in R.columns if t not in LS.NO_ETF and ((last.get(t, 0) >= LS.CUT2 and LS.in_sp(t, now)) or (t in LS.OLD_UNIVERSE and last.get(t, 0) >= 1.5)))
+    if not names:
         old = _load(UNI_F, {})
-        if old.get('names'): log(f'universe build got only {len(A)} names: keeping the last list ({old.get("day")})'); return old
-    s = pd.Series(A).sort_values(ascending=False); cut = float(s.iloc[TOPN - 1]) if TOPN > 0 else float(s.quantile(TOPQ)); names = {k: round(v, 5) for k, v in s[s >= cut].items()}
-    U = dict(day=str(today.date()), cut=cut, names=names); _save(UNI_F, U); log(f'universe: {len(names)} S&P names with daily ATRP >= {cut:.2%}'); return U
+        if old.get('names'): log('options-ratio universe came back empty: keeping the last list'); return old
+    A = {}
+    try:
+        ys = {LS.YF_SYM.get(t, t): t for t in names}
+        D = yf.download(list(ys), period='3mo', interval='1d', group_by='ticker', progress=False, auto_adjust=False, threads=True)
+        for sy, t in ys.items():
+            q = (D[sy] if isinstance(D.columns, pd.MultiIndex) else D).dropna(subset=['Close']); q = q[q.index.tz_localize(None) < today] if q.index.tz is not None else q[q.index < today]
+            tr = np.maximum(q.High - q.Low, np.maximum((q.High - q.Close.shift()).abs(), (q.Low - q.Close.shift()).abs())); A[t] = round(float((tr.ewm(alpha=1 / 14, adjust=False).mean() / q.Close).iat[-1]), 5)
+    except Exception as e: log('daily ATRP fetch failed', str(e)[:80])
+    U = dict(day=str(today.date()), ratio_thru=str(thru.date()), names={t: A.get(t, float('nan')) for t in names}); _save(UNI_F, U)
+    log(f'universe: {len(names)} options-ratio names (ratio data through {thru:%Y-%m-%d})'); return U
 
 # ---------------------------------------------------------------- vector state on completed 15m / 1h bars
 def tf_bars(x15, tf):
@@ -140,7 +143,7 @@ def text(kind, tk, tf, price, B, S, pos, atrp):
         return (f"⚡ EARLY BUY {tk} · {tfw} vector · 5m close {price:.2f} at {B:%H:%M} ET\n"
                 f"Closed above the {tfw} bull trigger {S['trig']:.2f} (level {S['lev']:.2f} + 0.35 ATR). Not confirmed: the {tfw} bar closes at {pd.Timestamp(pos['bar_end']):%H:%M}. "
                 f"If it closes without flipping, sell at that close (failed break). Once confirmed, sell on a 5m close below the stop.\n"
-                f"Daily ATRP {atrp:.1%} ({'one of the ' + str(TOPN) + ' most volatile S&P names' if TOPN > 0 else 'top fifth of the S&P 500 by volatility'}). Report 673: on the 1h vector the 5m close beat waiting for the 1h close by ~2%/stock over 9 weeks; on 15m it was a tie. Alerts only.")
+                f"Options-ratio name, daily ATRP {atrp:.1%}. Levels use premarket + regular bars like #large-cap. Report 673: on the 1h vector the 5m close beat waiting for the 1h close by ~2%/stock over 9 weeks; on 15m it was a tie. Alerts only.")
     if kind == 'CONFIRMED':
         return f"✅ CONFIRMED {tk} · {tfw} vector flipped bull on the {S['end']:%H:%M} close {price:.2f} ({r:+.1%} from the 5m buy). Stop: a 5m close below {S['stop']:.2f}."
     if kind == 'FLIP':
@@ -156,8 +159,9 @@ def chart(tk, tf, S, kind, price, B, pos):
     """5m candles (today + prior session, Yahoo) with the tf vector level / trigger and the signal marker. -> png path or None"""
     if not CHARTS: return None
     try:
-        import yfinance as yf, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-        b = yf.download(tk, period='5d', interval='5m', prepost=False, progress=False, auto_adjust=False, threads=False)
+        import yfinance as yf, live_screener as LS
+        from matplotlib.figure import Figure; from matplotlib.patches import Rectangle          # no pyplot: other watchers draw charts in parallel threads
+        b = yf.download(LS.YF_SYM.get(tk, tk), period='5d', interval='5m', prepost=False, progress=False, auto_adjust=False, threads=False)
         if isinstance(b.columns, pd.MultiIndex): b.columns = b.columns.get_level_values(0)
         b = b.dropna(subset=['Close']).rename(columns=str.lower); b.index = b.index.tz_convert(DS.ET).tz_localize(None); b = b[b.index < B]
         days = sorted(set(b.index.normalize()))[-2:]; X = b[b.index.normalize().isin(days)]
@@ -166,10 +170,10 @@ def chart(tk, tf, S, kind, price, B, pos):
         rg = np.where(ok, S['regs'][np.clip(ci, 0, None)], 0); lv = np.where(ok, S['levs'][np.clip(ci, 0, None)], np.nan); tg = lv + BREAK * np.where(ok, S['atrs'][np.clip(ci, 0, None)], np.nan)
         BG, PANEL, GRID, T1, T2 = '#080c16', '#0f1626', '#1b2438', '#f1f5f9', '#94a3b8'; BULL, BEAR, LVL = '#3b82f6', '#fb7185', '#a3e635'
         n = len(X); x = np.arange(n); up = X.close.values >= X.open.values
-        fig, ax = plt.subplots(figsize=(11, 5.6), dpi=130, facecolor=BG); ax.set_facecolor(PANEL); [s.set_color(GRID) for s in ax.spines.values()]; ax.tick_params(colors=T2, labelsize=8); ax.grid(color=GRID, lw=.5)
+        fig = Figure(figsize=(11, 5.6), dpi=130, facecolor=BG); ax = fig.add_subplot(111); ax.set_facecolor(PANEL); [s.set_color(GRID) for s in ax.spines.values()]; ax.tick_params(colors=T2, labelsize=8); ax.grid(color=GRID, lw=.5)
         for i in range(n):
             c = BULL if rg[i] == 1 else BEAR
-            ax.plot([i, i], [X.low.iat[i], X.high.iat[i]], color=c, lw=.8); ax.add_patch(plt.Rectangle((i - .36, min(X.open.iat[i], X.close.iat[i])), .72, max(abs(X.close.iat[i] - X.open.iat[i]), 1e-6), facecolor=c if up[i] else PANEL, edgecolor=c, lw=.6))
+            ax.plot([i, i], [X.low.iat[i], X.high.iat[i]], color=c, lw=.8); ax.add_patch(Rectangle((i - .36, min(X.open.iat[i], X.close.iat[i])), .72, max(abs(X.close.iat[i] - X.open.iat[i]), 1e-6), facecolor=c if up[i] else PANEL, edgecolor=c, lw=.6))
         ax.plot(x, np.where(rg == 1, lv, np.nan), color=LVL, lw=2, drawstyle='steps-post', label=f'{tf} vector level (floor)')
         ax.plot(x, np.where(rg != 1, lv, np.nan), color=BEAR, lw=2, drawstyle='steps-post', label=f'{tf} vector level (ceiling)')
         ax.plot(x, np.where(rg != 1, tg, np.nan), color=BEAR, lw=.9, ls='--', drawstyle='steps-post', label='bull trigger')
@@ -183,17 +187,49 @@ def chart(tk, tf, S, kind, price, B, pos):
         lo, hi = X.low.min(), X.high.max(); ax.set_ylim(lo - (hi - lo) * .05, hi + (hi - lo) * .12); ax.set_xlim(-1, n + 1)
         ax.set_title(f'{tk}  |  {tf} vector  |  {kind} {price:.2f} at {B:%a %b %d %H:%M} ET  |  5m candles', color=T1, fontsize=12, loc='left')
         ax.legend(loc='upper left', fontsize=7.5, facecolor=PANEL, edgecolor=GRID, labelcolor=T2)
-        fig.tight_layout(); out = f'{LIVE}/fast_{tk}_{tf}_{kind}.png'; fig.savefig(out, facecolor=BG); plt.close(fig); return out
+        fig.tight_layout(); out = f'{LIVE}/fast_{tk}_{tf}_{kind}.png'; fig.savefig(out, facecolor=BG); return out
     except Exception as e: log('chart error', tk, str(e)[:80]); return None
 
 # ---------------------------------------------------------------- data
+SESSION_FIRST = 240 if os.getenv('FASTWATCH_SESSION', 'pre') == 'pre' else 570     # Rey (Dec 9): premarket + RTH bars like the #large-cap screener (SCREENER_SESSION=pre)
+def _sess(x):
+    m = x.index.hour * 60 + x.index.minute; return x[(m >= SESSION_FIRST) & (m < 960) & (x.index.dayofweek < 5)]
+def _et(df):
+    x = df.copy(); x['datetime'] = pd.to_datetime(x.datetime, utc=True).dt.tz_convert(DS.ET).dt.tz_localize(None)
+    return x.drop_duplicates('datetime', keep='last').set_index('datetime').sort_index()[['open', 'high', 'low', 'close', 'volume']]
 def x15_all(names, B):
-    out = {}
-    for tk, df in CW._bars15(list(names)).items():
+    """completed 15m bars at B. First choice: the bars the large-cap screener stores (live/{tk}_15m.parquet, same feed and history as #large-cap);
+    names whose file is missing or more than one bar stale are fetched here (Webull, else Yahoo with premarket)."""
+    out, need = {}, []
+    for tk in names:
         try:
-            x = CW._rth(df); x = x[x.index + pd.Timedelta('15min') <= B]                          # completed 15m bars only
-            if len(x) >= 300: out[tk] = x
+            x = _sess(_et(pd.read_parquet(f'live/{tk}_15m.parquet'))); x = x[x.index + pd.Timedelta('15min') <= B]
+            if len(x) >= 300 and x.index[-1] + pd.Timedelta('30min') >= B.floor('15min'): out[tk] = x; continue
         except Exception: pass
+        need.append(tk)
+    if need:
+        got = {}
+        if WF.enabled():
+            try: got = {tk: df for tk, df in WF.bars15(need, count=1200).items()}
+            except Exception as e: log('webull bars error', str(e)[:80])
+        rest = [t for t in need if t not in got]
+        if rest:
+            import yfinance as yf, live_screener as LS
+            for i in range(0, len(rest), 40):
+                ch = rest[i:i + 40]; ys = {LS.YF_SYM.get(t, t): t for t in ch}
+                try: X = yf.download(list(ys), period='60d', interval='15m', prepost=SESSION_FIRST < 570, group_by='ticker', progress=False, auto_adjust=False, threads=False)
+                except Exception as e: log('yahoo 15m error', str(e)[:80]); continue
+                for sy, tk in ys.items():
+                    try:
+                        y = (X[sy] if isinstance(X.columns, pd.MultiIndex) else X).dropna(subset=['Close']).rename(columns=str.lower)[['open', 'high', 'low', 'close', 'volume']]
+                        y = y.reset_index(); y.columns = ['datetime'] + list(y.columns[1:]); got[tk] = y
+                    except Exception: pass
+                time.sleep(1)
+        for tk, df in got.items():
+            try:
+                x = _sess(_et(df)); x = x[x.index + pd.Timedelta('15min') <= B]
+                if len(x) >= 300: out[tk] = x
+            except Exception: pass
     return out
 def p5_all(names, B):
     """close of the 5m bar ending at B: Webull snapshot taken right after B, else the Yahoo 5m bar [B-5m, B)."""
@@ -204,14 +240,14 @@ def p5_all(names, B):
             P = WF.prices(names)
             if P: return {k: float(v) for k, v in P.items() if v == v}
         except Exception as e: log('webull snapshot error', str(e)[:80])
-    import yfinance as yf; out = {}
+    import yfinance as yf, live_screener as LS; out = {}
     for i in range(0, len(names), 40):
-        ch = names[i:i + 40]
-        try: X = yf.download(ch, period='1d', interval='5m', group_by='ticker', progress=False, auto_adjust=False, threads=False)
+        ch = names[i:i + 40]; ys = {LS.YF_SYM.get(t, t): t for t in ch}
+        try: X = yf.download(list(ys), period='1d', interval='5m', group_by='ticker', progress=False, auto_adjust=False, threads=False)
         except Exception as e: log('yahoo 5m error', str(e)[:80]); continue
-        for tk in ch:
+        for sy, tk in ys.items():
             try:
-                x = (X[tk] if isinstance(X.columns, pd.MultiIndex) else X).dropna(subset=['Close']); x.index = x.index.tz_convert(DS.ET).tz_localize(None)
+                x = (X[sy] if isinstance(X.columns, pd.MultiIndex) else X).dropna(subset=['Close']); x.index = x.index.tz_convert(DS.ET).tz_localize(None)
                 k = B - pd.Timedelta('5min')
                 if k in x.index: out[tk] = float(x.Close.at[k])
             except Exception: pass
@@ -231,48 +267,55 @@ def step(B, U, st, X15, dry=False, p5_fn=p5_all, post_fn=post, sink=None, state_
     cand = {tk for (tk, tf), S in states.items() if f'{tk}|{tf}' in st['pos'] or (S['reg'] != 1 and (opening or px15.get(tk, S['close']) >= S['trig'] - NEAR_ATR * S['atr']))}
     P = p5_fn(cand, B) if cand else {}
     for (tk, tf), S in states.items():
-        key = f'{tk}|{tf}'; pos = st['pos'].get(key); atrp = U['names'].get(tk, float('nan'))
-        fb = f"{key}|{S['start']}"; ev, new = decide(tk, tf, S, B, P.get(tk), pos, atrp, flip_done=fb in st.setdefault('flipbars', []), pm_cut=pm_cut)
-        if any(k in ('CONFIRMED', 'FLIP') for k, _, _ in ev): st['flipbars'].append(fb)
-        for kind, price, SS in ev:
-            sk = f"{key}|{kind}|{B}"
-            if sk in st['seen']: continue
-            st['seen'].append(sk)
-            ref = new if kind in ('EARLY', 'FLIP') else pos
-            if sink is not None: sink.append(dict(tk=tk, tf=tf, kind=kind, t=B, price=float(price), p_in=(ref or {}).get('p_in')))
-            if dry: continue
-            _save(ST_F, dict(st, pos={**st['pos'], **({key: new} if new else {})}))                  # write-ahead: never re-post after a crash
-            mid = post_fn(text(kind, tk, tf, float(price), B, SS, ref, atrp), chart(tk, tf, SS, kind, float(price), B, ref), reply_to=(pos or {}).get('msg') if kind not in ('EARLY', 'FLIP') else None)
-            if kind in ('EARLY', 'FLIP') and new is not None: new['msg'] = mid
-            log(kind, tk, tf, f'{price:.2f}')
-        if new is None: st['pos'].pop(key, None)
-        else: st['pos'][key] = new
+        try:
+            key = f'{tk}|{tf}'; pos = st['pos'].get(key); atrp = U['names'].get(tk, float('nan'))
+            fb = f"{key}|{S['start']}"; ev, new = decide(tk, tf, S, B, P.get(tk), pos, atrp, flip_done=fb in st.setdefault('flipbars', []), pm_cut=pm_cut)
+            if any(k in ('CONFIRMED', 'FLIP') for k, _, _ in ev): st['flipbars'].append(fb)
+            for kind, price, SS in ev:
+                sk = f"{key}|{kind}|{B}"
+                if sk in st['seen']: continue
+                st['seen'].append(sk)
+                ref = new if kind in ('EARLY', 'FLIP') else pos
+                if sink is not None: sink.append(dict(tk=tk, tf=tf, kind=kind, t=B, price=float(price), p_in=(ref or {}).get('p_in')))
+                if dry: continue
+                _save(ST_F, dict(st, pos={**st['pos'], **({key: new} if new else {})}))                  # write-ahead: never re-post after a crash
+                mid = post_fn(text(kind, tk, tf, float(price), B, SS, ref, atrp), chart(tk, tf, SS, kind, float(price), B, ref), reply_to=(pos or {}).get('msg') if kind not in ('EARLY', 'FLIP') else None)
+                if kind in ('EARLY', 'FLIP') and new is not None: new['msg'] = mid
+                log(kind, tk, tf, f'{price:.2f}')
+            if new is None: st['pos'].pop(key, None)
+            else: st['pos'][key] = new
+        except Exception as e: log('step error', tk, tf, str(e)[:100])
     st['seen'] = st['seen'][-3000:]; st['flipbars'] = st.get('flipbars', [])[-3000:]
     return states
 
 def run_loop():
     if os.getenv('FASTWATCH_OFF') == '1': return log('off (FASTWATCH_OFF=1)')
-    log('up', 'webull feed' if WF.enabled() else 'Yahoo bars (Webull feed off)')
-    done = None; X15, x15_t = {}, None
+    log('up', 'webull feed' if WF.enabled() else 'Yahoo bars (Webull feed off)', '| channel', _channel() or 'NOT SET (log only)')
+    done = None; X15, x15_t, u_try = {}, None, 0
     while True:
         try:
             n = DS.now_et(); m = n.hour * 60 + n.minute
             if n.weekday() >= 5 or not (540 <= m <= 965): time.sleep(60); continue
             U = _load(UNI_F, {})
-            if U.get('day') != str(n.date()): U = build_universe()
+            if U.get('day') != str(n.date()) and time.time() - u_try > 600:                         # at most one rebuild try per 10 min
+                u_try = time.time(); U = build_universe() or U
+            if not U.get('names'): time.sleep(30); continue
             B = n.floor('5min'); bm = B.hour * 60 + B.minute
             lag = 15 if WF.enabled() else 45
             if 575 <= bm <= 960 and B != done and (n - B).total_seconds() >= lag:
-                if x15_t is None or B.minute % 15 == 0 or B - x15_t >= pd.Timedelta('15min'):
-                    X15 = x15_all(U['names'].keys(), B); x15_t = B
-                    last = max((x.index[-1] for x in X15.values()), default=None)
-                    if last is not None and B.minute % 15 == 0 and last + pd.Timedelta('15min') < B and (n - B).total_seconds() < 150:
-                        log(f'15m bar ending {B:%H:%M} not published yet: retry'); x15_t = None; time.sleep(20); continue
                 st = _load(ST_F, {'pos': {}, 'seen': []})
+                names = set(U['names']) | {k.split('|')[0] for k in st.get('pos', {})}                # keep managing open positions even if a name leaves the list
+                newest = max((x.index[-1] for x in X15.values()), default=None)
+                stale = newest is None or newest + pd.Timedelta('15min') < B.floor('15min')            # the 15m bar that should be complete is missing
+                if x15_t is None or B.minute % 15 == 0 or stale or B - x15_t >= pd.Timedelta('15min'):
+                    X15 = x15_all(names, B); x15_t = B
+                    newest = max((x.index[-1] for x in X15.values()), default=None)
+                    if B.minute % 15 == 0 and (newest is None or newest + pd.Timedelta('15min') < B) and (n - B).total_seconds() < 150:
+                        log(f'15m bar ending {B:%H:%M} not published yet: retry'); time.sleep(20); continue
                 try: step(B, U, st, X15)
                 finally: _save(ST_F, st)
                 done = B
-        except Exception as e: log('error', str(e)[:150])
+        except Exception as e: log('error', str(e)[:150]); time.sleep(30)
         time.sleep(5)
 
 # ---------------------------------------------------------------- replay (validation against report 673, no posts)
