@@ -1,0 +1,17 @@
+universe 100 names, 5m data for 100
+window 2026-09-16 .. 2026-12-08 (11.9 weeks), 100 names; open (unscored) trades: {'V5': 64, 'V15': 37, 'V60': 33, 'V15x5': 36, 'V60x5': 28}; 3bp/side
+
+=== per rule (completed trades)
+  V5     trades  4861 (4.1/name/wk) win 24% mean -0.127% median -0.714% hold 3.7h (mean 19.1h) worst -19.8% best +70.1% | total per name -6.2% (median -5.2%) | halves mean/trade H1 -0.116% H2 -0.141%
+  V15    trades  1368 (1.2/name/wk) win 26% mean -0.504% median -1.371% hold 24.5h (mean 58.6h) worst -16.7% best +64.8% | total per name -6.9% (median -8.0%) | halves mean/trade H1 -0.336% H2 -0.673%
+  V60    trades   271 (0.2/name/wk) win 9% mean -3.743% median -3.891% hold 70.0h (mean 131.0h) worst -20.9% best +41.9% | total per name -10.2% (median -9.6%) | halves mean/trade H1 -2.723% H2 -4.241%
+  V15x5  trades  1765 (1.5/name/wk) win 20% mean -0.395% median -0.970% hold 19.3h (mean 41.8h) worst -17.5% best +65.4% | total per name -7.0% (median -5.3%) | halves mean/trade H1 -0.307% H2 -0.486% | failed-break exits 23%
+  V60x5  trades   439 (0.4/name/wk) win 6% mean -1.833% median -1.790% hold 22.2h (mean 73.3h) worst -18.2% best +44.4% | total per name -8.0% (median -8.2%) | halves mean/trade H1 -1.086% H2 -2.176% | failed-break exits 37%
+
+=== paired comparisons: total net % per name over the window (t across names; names are correlated, so t is optimistic) and per-trade means (day-clustered t)
+  V15x5  - V15   : total/name -0.1% [t -0.1] | per trade +0.109% [t +1.2] | halves total/name H1 -0.5% H2 +0.4% | names ahead 58%
+  V60x5  - V60   : total/name +2.1% [t +4.3] | per trade +1.909% [t +7.9] | halves total/name H1 +1.5% H2 +1.3% | names ahead 74%
+  V5     - V15   : total/name +0.7% [t +0.5] | per trade +0.377% [t +1.6] | halves total/name H1 -0.7% H2 +1.4% | names ahead 52%
+  V5     - V60   : total/name +4.0% [t +2.1] | per trade +3.615% [t +7.8] | halves total/name H1 +1.3% H2 +6.0% | names ahead 55%
+  V15    - V60   : total/name +3.4% [t +1.9] | per trade +3.238% [t +6.3] | halves total/name H1 +1.5% H2 +4.4% | names ahead 56%
+  V15x5  - V60x5 : total/name +1.1% [t +0.7] | per trade +1.438% [t +4.3] | halves total/name H1 -0.0% H2 +3.0% | names ahead 54%
