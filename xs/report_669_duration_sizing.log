@@ -1,0 +1,22 @@
+=== A: R per 100 unit-days by predicted duration (Cox on ID60, RESMOM, XH fit on train)
+  HV train      SHORT n 192 R/trade +1.78 hold 20 R/100ud +3.04 | LONG n 192 R/trade +3.65 hold 46 R/100ud +4.23 | monthly diff +1.65 [t +0.4]
+  HV test       SHORT n 279 R/trade +0.11 hold 18 R/100ud +0.30 | LONG n 240 R/trade +0.70 hold 34 R/100ud +1.37 | monthly diff -1.39 [t -0.6]
+  HV era 18     SHORT n 1 R/trade +5.88 hold 98 R/100ud +6.00 | LONG n 4 R/trade +3.60 hold 48 R/100ud +7.42 | monthly diff +3.81 [t +nan]
+  HV era 19-21  SHORT n 192 R/trade +1.78 hold 20 R/100ud +3.04 | LONG n 192 R/trade +3.65 hold 46 R/100ud +4.23 | monthly diff +1.65 [t +0.4]
+  HV era 22-23  SHORT n 75 R/trade -0.55 hold 13 R/100ud -1.81 | LONG n 105 R/trade -0.50 hold 25 R/100ud -1.24 | monthly diff -2.84 [t -0.8]
+  HV era 24-26  SHORT n 203 R/trade +0.33 hold 18 R/100ud +0.81 | LONG n 131 R/trade +1.57 hold 44 R/100ud +2.66 | monthly diff -1.13 [t -0.4]
+  ALL train      SHORT n 2754 R/trade +0.65 hold 19 R/100ud +1.35 | LONG n 2754 R/trade +1.36 hold 37 R/100ud +2.11 | monthly diff -3.12 [t -3.8]
+  ALL test       SHORT n 4369 R/trade -0.08 hold 18 R/100ud -0.19 | LONG n 7294 R/trade +0.34 hold 23 R/100ud +0.70 | monthly diff -2.70 [t -1.7]
+  ALL era 18     SHORT n 13 R/trade +5.97 hold 21 R/100ud +5.85 | LONG n 159 R/trade +0.18 hold 12 R/100ud +0.41 | monthly diff +2.07 [t +0.7]
+  ALL era 19-21  SHORT n 2754 R/trade +0.65 hold 19 R/100ud +1.35 | LONG n 2754 R/trade +1.36 hold 37 R/100ud +2.11 | monthly diff -3.12 [t -3.8]
+  ALL era 22-23  SHORT n 1327 R/trade -0.64 hold 18 R/100ud -1.78 | LONG n 3639 R/trade +0.33 hold 26 R/100ud +0.67 | monthly diff -4.66 [t -1.8]
+  ALL era 24-26  SHORT n 3029 R/trade +0.15 hold 18 R/100ud +0.35 | LONG n 3496 R/trade +0.36 hold 22 R/100ud +0.75 | monthly diff -0.15 [t -0.2]
+
+=== B: sizing, HV flips, 20 slots, 5% base, gross <= 100%, 15bp/side
+   EQUAL      train CAGR +23.4% DD -31% Sh 0.89 gross 0.72 | test CAGR +2.1% DD -58% Sh 0.25 gross 0.75 | 18 CAGR +4.4% DD -23% Sh 0.38 gross 0.26 | 22-23 CAGR +11.8% DD -36% Sh 0.47 gross 0.89 | 24-26 CAGR -5.1% DD -58% Sh 0.10 gross 0.92
+   ATR        train CAGR +24.6% DD -29% Sh 0.95 gross 0.73 | test CAGR +1.0% DD -57% Sh 0.21 gross 0.74 | 18 CAGR +3.8% DD -23% Sh 0.35 gross 0.25 | 22-23 CAGR +6.5% DD -35% Sh 0.36 gross 0.88 | 24-26 CAGR -3.9% DD -57% Sh 0.12 gross 0.92
+   HAR        train CAGR +21.4% DD -26% Sh 0.88 gross 0.72 | test CAGR +0.3% DD -58% Sh 0.19 gross 0.73 | 18 CAGR +4.9% DD -23% Sh 0.46 gross 0.23 | 22-23 CAGR +5.4% DD -35% Sh 0.33 gross 0.87 | 24-26 CAGR -5.4% DD -58% Sh 0.08 gross 0.91
+   GJR        train CAGR +24.6% DD -27% Sh 0.97 gross 0.72 | test CAGR +4.2% DD -53% Sh 0.29 gross 0.73 | 18 CAGR +3.5% DD -23% Sh 0.35 gross 0.21 | 22-23 CAGR +6.3% DD -36% Sh 0.35 gross 0.86 | 24-26 CAGR +3.2% DD -53% Sh 0.28 gross 0.92
+PASS B True
+
+HOLDOUT CUTS: RESMOM terciles -0.6439 / -0.0670 (ALL flips, train); HV losers = PRET20 < 0.1943; ID20 continuous <= -0.1000, discrete >= 0.0000
