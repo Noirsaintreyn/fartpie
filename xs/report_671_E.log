@@ -1,0 +1,15 @@
+=== E out-of-universe daily vector flips: per class x side
+  ETF_SECTOR  LONG  n   987 names  30 win 28% meanR +0.93 medR -1.32 top10%share  183% placeboR +1.23 | train R +1.57 flip-placebo +0.23 [t +0.4] | test R +0.68 flip-placebo -0.51 [t -2.0] | eras flip-placebo -0.45 +0.23 -0.97 -0.17 | PASS=False
+  ETF_SECTOR  SHORT n   987 names  30 win 14% meanR -1.04 medR -1.57 top10%share  nan% placeboR -0.72 | train R -0.63 flip-placebo -0.00 [t -0.0] | test R -1.19 flip-placebo -0.44 [t -2.7] | eras flip-placebo -0.65 -0.00 +0.17 -0.71 | PASS=False
+  ETF_COUNTRY LONG  n  1142 names  27 win 28% meanR +0.50 medR -1.09 top10%share  280% placeboR +0.86 | train R +0.39 flip-placebo -0.50 [t -1.0] | test R +0.54 flip-placebo -0.31 [t -0.9] | eras flip-placebo +0.01 -0.50 -0.99 -0.09 | PASS=False
+  ETF_COUNTRY SHORT n  1144 names  27 win 18% meanR -0.79 medR -1.43 top10%share  nan% placeboR -0.47 | train R -0.32 flip-placebo +0.04 [t +0.1] | test R -0.98 flip-placebo -0.46 [t -2.2] | eras flip-placebo -0.41 +0.04 +0.23 -1.03 | PASS=False
+  ETF_MACRO   LONG  n   714 names  19 win 24% meanR +0.57 medR -1.29 top10%share  286% placeboR +0.68 | train R +0.31 flip-placebo -0.34 [t -1.0] | test R +0.68 flip-placebo -0.01 [t -0.1] | eras flip-placebo -0.33 -0.34 -0.25 +0.40 | PASS=False
+  ETF_MACRO   SHORT n   708 names  19 win 19% meanR -0.46 medR -1.47 top10%share  nan% placeboR -0.61 | train R +0.49 flip-placebo +1.02 [t +1.7] | test R -0.86 flip-placebo -0.22 [t -1.1] | eras flip-placebo +0.09 +1.02 +0.60 -0.91 | PASS=False
+  FUTURES     LONG  n   920 names  28 win 26% meanR +0.38 medR -1.45 top10%share  400% placeboR +0.61 | train R +1.06 flip-placebo +0.37 [t +0.7] | test R +0.12 flip-placebo -0.46 [t -1.9] | eras flip-placebo -0.55 +0.37 -0.73 -0.17 | PASS=False
+  FUTURES     SHORT n   913 names  28 win 22% meanR -0.46 medR -1.57 top10%share  nan% placeboR -0.36 | train R +0.13 flip-placebo +0.44 [t +0.9] | test R -0.69 flip-placebo -0.31 [t -2.0] | eras flip-placebo -0.09 +0.44 +0.11 -0.85 | PASS=False
+  INTL_INDEX  LONG  n   646 names  18 win 28% meanR +0.70 medR -1.35 top10%share  221% placeboR +1.13 | train R +1.08 flip-placebo -0.36 [t -0.5] | test R +0.56 flip-placebo -0.46 [t -1.3] | eras flip-placebo -0.84 -0.36 -0.77 +0.38 | PASS=False
+  INTL_INDEX  SHORT n   644 names  18 win 13% meanR -1.10 medR -1.76 top10%share  nan% placeboR -0.62 | train R -0.42 flip-placebo +0.19 [t +0.2] | test R -1.34 flip-placebo -0.72 [t -3.6] | eras flip-placebo -0.60 +0.19 -0.62 -0.96 | PASS=False
+  INTL_STOCK  LONG  n  1844 names  57 win 30% meanR +1.26 medR -1.23 top10%share  150% placeboR +1.58 | train R +1.24 flip-placebo -0.61 [t -1.6] | test R +1.26 flip-placebo -0.22 [t -1.0] | eras flip-placebo +0.03 -0.61 -0.82 +0.05 | PASS=False
+  INTL_STOCK  SHORT n  1843 names  57 win 16% meanR -1.04 medR -1.57 top10%share  nan% placeboR -0.81 | train R -0.77 flip-placebo +0.04 [t +0.1] | test R -1.14 flip-placebo -0.32 [t -2.5] | eras flip-placebo -0.24 +0.04 -0.25 -0.46 | PASS=False
+
+  reference, the US stock panel (e669, long only): n 28798 win 26% meanR +0.40 medR -1.43

@@ -1,0 +1,31 @@
+R&D names with 10-K R&D: 294 of 350
+
+=== F Health Care: R&D/ME top vs bottom tercile (train cuts 0.017 / 0.054), flips with R&D 2831, names 143
+  RDME R                             train -0.28 [t -0.3] n 261/261 | test +0.71 [t +2.0] n 1125/435 | eras +1.88 -0.28 +0.54 +0.90 (3/4 same sign as test)
+  RDME REACH3                        train -0.04 [t -0.8] n 261/261 | test +0.04 [t +1.2] n 1125/435 | eras +0.16 -0.04 +0.02 +0.03 (3/4 same sign as test)
+    train R RDME top-bottom controlling log ATRP + XH + era FE: -0.71 [t -0.9] n 522
+    train REACH3 RDME top-bottom controlling log ATRP + XH + era FE: -0.07 [t -1.2] n 522
+    test R RDME top-bottom controlling log ATRP + XH + era FE: +0.58 [t +1.4] n 1560
+    test REACH3 RDME top-bottom controlling log ATRP + XH + era FE: +0.02 [t +0.6] n 1560
+  abnormal R&D increase (EMS) flips 768 of 2831
+  EMS increase vs other R&D flips, R train +0.72 [t +1.1] n 162/619 | test +0.32 [t +1.1] n 606/1444 | eras +0.36 +0.72 +0.59 +0.22 (4/4 same sign as test)
+  EMS increase, REACH3               train +0.02 [t +0.3] n 162/619 | test -0.02 [t -0.6] n 606/1444 | eras -0.02 +0.02 +0.01 -0.03 (2/4 same sign as test)
+    top RDME       n  1386 mean R +0.45 mean MAE -2.12 R per unit MAE +0.21 | test R +0.34
+    bottom RDME    n   696 mean R +0.22 mean MAE -1.98 R per unit MAE +0.11 | test R -0.38
+    EMS            n   768 mean R +0.36 mean MAE -2.17 R per unit MAE +0.17 | test R +0.12
+    all R&D flips  n  2831 mean R +0.12 mean MAE -2.10 R per unit MAE +0.06 | test R -0.11
+
+=== F Information Technology: R&D/ME top vs bottom tercile (train cuts 0.022 / 0.049), flips with R&D 3266, names 139
+  RDME R                             train +0.89 [t +1.2] n 309/309 | test +0.16 [t +0.5] n 896/752 | eras +0.30 +0.89 -0.36 +0.51 (3/4 same sign as test)
+  RDME REACH3                        train +0.00 [t +0.0] n 309/309 | test +0.04 [t +1.2] n 896/752 | eras +0.06 +0.00 +0.02 +0.05 (4/4 same sign as test)
+    train R RDME top-bottom controlling log ATRP + XH + era FE: +0.64 [t +0.8] n 618
+    train REACH3 RDME top-bottom controlling log ATRP + XH + era FE: -0.01 [t -0.2] n 618
+    test R RDME top-bottom controlling log ATRP + XH + era FE: +0.16 [t +0.5] n 1648
+    test REACH3 RDME top-bottom controlling log ATRP + XH + era FE: +0.03 [t +1.1] n 1648
+  abnormal R&D increase (EMS) flips 651 of 3266
+  EMS increase vs other R&D flips, R train -1.04 [t -1.8] n 130/797 | test -0.44 [t -1.3] n 521/1818 | eras +1.53 -1.04 -0.62 -0.73 (3/4 same sign as test)
+  EMS increase, REACH3               train +0.04 [t +0.8] n 130/797 | test +0.01 [t +0.2] n 521/1818 | eras +0.14 +0.04 -0.04 -0.01 (2/4 same sign as test)
+    top RDME       n  1205 mean R +0.88 mean MAE -2.06 R per unit MAE +0.43 | test R +0.46
+    bottom RDME    n  1061 mean R +0.56 mean MAE -1.89 R per unit MAE +0.30 | test R +0.30
+    EMS            n   651 mean R +0.28 mean MAE -1.95 R per unit MAE +0.14 | test R +0.19
+    all R&D flips  n  3266 mean R +0.81 mean MAE -1.95 R per unit MAE +0.42 | test R +0.53

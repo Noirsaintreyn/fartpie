@@ -1,0 +1,81 @@
+OVH (share of 60d profile volume above the close) median 0.203 | AHEAD (within +2 ATR) median 0.14
+
+=== B2 OVH: MORE overhead (top tercile) minus LESS (bottom), sign not assumed; cuts 0.092/0.343
+  ALL R                              train +0.15 [t +0.5] n 2904/2904 | test +0.01 [t +0.1] n 6453/6815 | eras -0.01 +0.15 +0.06 -0.02 (2/4 same sign as test)
+  ALL REACH3                         train -0.04 [t -1.2] n 2904/2904 | test -0.04 [t -2.3] n 6453/6815 | eras -0.07 -0.04 -0.04 -0.02 (4/4 same sign as test)
+  HV R                               train +2.18 [t +1.7] n 279/112 | test -0.18 [t -0.3] n 515/321 | eras -0.01 +2.18 -0.34 -0.44 (3/4 same sign as test)
+  HV REACH3                          train -0.07 [t -0.9] n 279/112 | test -0.09 [t -2.3] n 515/321 | eras -0.46 -0.07 -0.09 -0.08 (4/4 same sign as test)
+      interaction (subgroup x more-overhead) train +2.24 [t +2.0] test -0.20 [t -0.3]  COUNTS=False
+  non-HV R                           train -0.06 [t -0.2] n 2625/2792 | test +0.01 [t +0.1] n 5938/6494 | eras -0.02 -0.06 +0.10 -0.04 (1/4 same sign as test)
+  non-HV REACH3                      train -0.04 [t -1.2] n 2625/2792 | test -0.03 [t -2.0] n 5938/6494 | eras -0.06 -0.04 -0.03 -0.02 (4/4 same sign as test)
+      interaction (subgroup x more-overhead) train -2.24 [t -2.0] test +0.20 [t +0.3]  COUNTS=False
+  $vol Q1-2 R                        train +0.36 [t +0.8] n 1135/1199 | test +0.12 [t +0.5] n 2633/3133 | eras -0.14 +0.36 +0.27 +0.04 (3/4 same sign as test)
+  $vol Q1-2 REACH3                   train -0.03 [t -0.9] n 1135/1199 | test -0.04 [t -1.8] n 2633/3133 | eras -0.12 -0.03 -0.02 -0.03 (4/4 same sign as test)
+      interaction (subgroup x more-overhead) train +0.34 [t +0.9] test +0.20 [t +0.7]  COUNTS=False
+  $vol Q3 R                          train +0.23 [t +0.5] n 556/620 | test +0.21 [t +0.8] n 1029/1071 | eras +0.44 +0.23 +0.18 +0.16 (4/4 same sign as test)
+  $vol Q3 REACH3                     train +0.00 [t +0.0] n 556/620 | test -0.05 [t -2.0] n 1029/1071 | eras -0.04 +0.00 -0.10 -0.00 (3/4 same sign as test)
+      interaction (subgroup x more-overhead) train +0.11 [t +0.2] test +0.24 [t +0.8]  COUNTS=False
+  $vol Q4-5 R                        train -0.11 [t -0.4] n 1213/1085 | test -0.21 [t -0.9] n 2791/2611 | eras -0.09 -0.11 -0.37 -0.14 (4/4 same sign as test)
+  $vol Q4-5 REACH3                   train -0.08 [t -2.1] n 1213/1085 | test -0.03 [t -1.4] n 2791/2611 | eras -0.01 -0.08 -0.03 -0.03 (4/4 same sign as test)
+      interaction (subgroup x more-overhead) train -0.43 [t -1.1] test -0.34 [t -1.2]  COUNTS=False
+  Health Care R                      train +0.42 [t +0.9] n 391/380 | test -0.21 [t -0.7] n 853/1006 | eras -0.62 +0.42 +0.00 -0.27 (2/4 same sign as test)
+  Health Care REACH3                 train +0.02 [t +0.4] n 391/380 | test -0.08 [t -2.6] n 853/1006 | eras -0.13 +0.02 -0.06 -0.07 (3/4 same sign as test)
+      interaction (subgroup x more-overhead) train +0.30 [t +0.6] test -0.25 [t -0.7]  COUNTS=False
+  Info Tech R                        train +0.13 [t +0.2] n 377/356 | test -0.13 [t -0.3] n 984/992 | eras +0.04 +0.13 +0.37 -0.53 (1/4 same sign as test)
+  Info Tech REACH3                   train -0.03 [t -0.6] n 377/356 | test -0.05 [t -1.9] n 984/992 | eras -0.15 -0.03 -0.05 -0.03 (4/4 same sign as test)
+      interaction (subgroup x more-overhead) train -0.02 [t -0.0] test -0.16 [t -0.4]  COUNTS=False
+  rest sectors R                     train +0.10 [t +0.3] n 2136/2168 | test +0.08 [t +0.5] n 4616/4817 | eras +0.08 +0.10 +0.01 +0.13 (4/4 same sign as test)
+  rest sectors REACH3                train -0.05 [t -1.4] n 2136/2168 | test -0.02 [t -1.3] n 4616/4817 | eras -0.04 -0.05 -0.03 -0.01 (4/4 same sign as test)
+      interaction (subgroup x more-overhead) train -0.19 [t -0.4] test +0.23 [t +0.9]  COUNTS=False
+  bear run > 18d R                   train +0.34 [t +0.8] n 729/2083 | test -0.07 [t -0.4] n 1854/4902 | eras -0.06 +0.34 +0.08 -0.19 (2/4 same sign as test)
+  bear run > 18d REACH3              train -0.06 [t -1.2] n 729/2083 | test -0.03 [t -1.5] n 1854/4902 | eras -0.10 -0.06 +0.00 -0.04 (3/4 same sign as test)
+      interaction (subgroup x more-overhead) train +0.48 [t +0.9] test -0.13 [t -0.6]  COUNTS=False
+  bear run <= 18d R                  train -0.14 [t -0.3] n 2175/821 | test +0.07 [t +0.3] n 4599/1913 | eras -0.36 -0.14 +0.13 +0.20 (2/4 same sign as test)
+  bear run <= 18d REACH3             train -0.04 [t -1.1] n 2175/821 | test -0.04 [t -2.2] n 4599/1913 | eras -0.07 -0.04 -0.06 -0.02 (4/4 same sign as test)
+      interaction (subgroup x more-overhead) train -0.48 [t -0.9] test +0.13 [t +0.6]  COUNTS=False
+  below 200d avg R                   train +0.93 [t +1.8] n 907/938 | test +0.17 [t +0.8] n 2342/2420 | eras -0.77 +0.93 +0.34 +0.34 (3/4 same sign as test)
+  below 200d avg REACH3              train +0.00 [t +0.1] n 907/938 | test -0.02 [t -1.3] n 2342/2420 | eras -0.10 +0.00 -0.03 +0.01 (2/4 same sign as test)
+      interaction (subgroup x more-overhead) train +1.13 [t +2.4] test +0.25 [t +1.2]  COUNTS=False
+  above 200d avg R                   train -0.21 [t -0.7] n 1997/1966 | test -0.08 [t -0.5] n 4111/4395 | eras +0.27 -0.21 -0.10 -0.20 (3/4 same sign as test)
+  above 200d avg REACH3              train -0.06 [t -2.5] n 1997/1966 | test -0.04 [t -2.4] n 4111/4395 | eras -0.05 -0.06 -0.04 -0.04 (4/4 same sign as test)
+      interaction (subgroup x more-overhead) train -1.13 [t -2.4] test -0.25 [t -1.2]  COUNTS=False
+
+=== B2 AHEAD: MORE overhead (top tercile) minus LESS (bottom), sign not assumed; cuts 0.067/0.240
+  ALL R                              train -0.11 [t -0.3] n 2904/2904 | test +0.08 [t +0.5] n 6300/6717 | eras +0.13 -0.11 +0.17 -0.01 (2/4 same sign as test)
+  ALL REACH3                         train -0.03 [t -0.8] n 2904/2904 | test -0.02 [t -1.6] n 6300/6717 | eras -0.05 -0.03 -0.02 -0.02 (4/4 same sign as test)
+  HV R                               train +0.48 [t +0.3] n 178/233 | test -0.47 [t -0.9] n 414/307 | eras +0.12 +0.48 +0.13 -1.19 (1/4 same sign as test)
+  HV REACH3                          train -0.01 [t -0.1] n 178/233 | test -0.10 [t -2.4] n 414/307 | eras -0.50 -0.01 -0.02 -0.14 (4/4 same sign as test)
+      interaction (subgroup x more-overhead) train +0.61 [t +0.4] test -0.58 [t -1.0]  COUNTS=False
+  non-HV R                           train -0.14 [t -0.4] n 2726/2671 | test +0.11 [t +0.7] n 5886/6410 | eras +0.12 -0.14 +0.17 +0.06 (3/4 same sign as test)
+  non-HV REACH3                      train -0.03 [t -0.9] n 2726/2671 | test -0.02 [t -1.3] n 5886/6410 | eras -0.04 -0.03 -0.02 -0.02 (4/4 same sign as test)
+      interaction (subgroup x more-overhead) train -0.61 [t -0.4] test +0.58 [t +1.0]  COUNTS=False
+  $vol Q1-2 R                        train -0.12 [t -0.2] n 1057/1237 | test +0.15 [t +0.7] n 2510/3082 | eras +0.21 -0.12 +0.18 +0.03 (3/4 same sign as test)
+  $vol Q1-2 REACH3                   train -0.03 [t -0.7] n 1057/1237 | test -0.03 [t -1.3] n 2510/3082 | eras -0.10 -0.03 -0.01 -0.01 (4/4 same sign as test)
+      interaction (subgroup x more-overhead) train -0.01 [t -0.0] test +0.12 [t +0.6]  COUNTS=False
+  $vol Q3 R                          train +0.13 [t +0.3] n 544/609 | test +0.34 [t +1.3] n 991/1052 | eras +0.15 +0.13 +0.50 +0.27 (4/4 same sign as test)
+  $vol Q3 REACH3                     train +0.02 [t +0.4] n 544/609 | test -0.04 [t -1.6] n 991/1052 | eras -0.04 +0.02 -0.05 -0.03 (3/4 same sign as test)
+      interaction (subgroup x more-overhead) train +0.31 [t +0.7] test +0.30 [t +1.0]  COUNTS=False
+  $vol Q4-5 R                        train -0.25 [t -0.6] n 1303/1058 | test -0.11 [t -0.5] n 2799/2583 | eras +0.08 -0.25 -0.16 -0.13 (3/4 same sign as test)
+  $vol Q4-5 REACH3                   train -0.06 [t -1.5] n 1303/1058 | test -0.02 [t -0.9] n 2799/2583 | eras +0.02 -0.06 -0.01 -0.03 (3/4 same sign as test)
+      interaction (subgroup x more-overhead) train -0.21 [t -0.5] test -0.30 [t -1.4]  COUNTS=False
+  Health Care R                      train +0.37 [t +0.8] n 399/366 | test -0.08 [t -0.2] n 780/1007 | eras +0.24 +0.37 +0.30 -0.58 (1/4 same sign as test)
+  Health Care REACH3                 train +0.04 [t +1.2] n 399/366 | test -0.06 [t -2.4] n 780/1007 | eras -0.11 +0.04 -0.03 -0.08 (3/4 same sign as test)
+      interaction (subgroup x more-overhead) train +0.55 [t +1.1] test -0.18 [t -0.5]  COUNTS=False
+  Info Tech R                        train -0.32 [t -0.4] n 369/353 | test -0.07 [t -0.2] n 933/977 | eras +0.10 -0.32 +0.41 -0.45 (2/4 same sign as test)
+  Info Tech REACH3                   train -0.05 [t -0.8] n 369/353 | test -0.05 [t -1.8] n 933/977 | eras -0.11 -0.05 -0.04 -0.05 (4/4 same sign as test)
+      interaction (subgroup x more-overhead) train -0.23 [t -0.3] test -0.18 [t -0.4]  COUNTS=False
+  rest sectors R                     train -0.16 [t -0.4] n 2136/2185 | test +0.14 [t +0.8] n 4587/4733 | eras +0.12 -0.16 +0.07 +0.18 (3/4 same sign as test)
+  rest sectors REACH3                train -0.04 [t -0.9] n 2136/2185 | test -0.01 [t -0.7] n 4587/4733 | eras -0.03 -0.04 -0.01 -0.01 (4/4 same sign as test)
+      interaction (subgroup x more-overhead) train -0.18 [t -0.4] test +0.19 [t +0.7]  COUNTS=False
+  bear run > 18d R                   train -0.22 [t -0.4] n 566/2172 | test -0.05 [t -0.2] n 1510/4975 | eras +0.30 -0.22 +0.07 -0.28 (2/4 same sign as test)
+  bear run > 18d REACH3              train -0.01 [t -0.2] n 566/2172 | test -0.02 [t -0.9] n 1510/4975 | eras -0.07 -0.01 +0.02 -0.05 (3/4 same sign as test)
+      interaction (subgroup x more-overhead) train +0.30 [t +0.6] test -0.27 [t -1.0]  COUNTS=False
+  bear run <= 18d R                  train -0.52 [t -1.0] n 2338/732 | test +0.22 [t +1.0] n 4790/1742 | eras -0.12 -0.52 +0.31 +0.28 (2/4 same sign as test)
+  bear run <= 18d REACH3             train -0.05 [t -1.2] n 2338/732 | test -0.03 [t -1.4] n 4790/1742 | eras -0.04 -0.05 -0.03 -0.02 (4/4 same sign as test)
+      interaction (subgroup x more-overhead) train -0.30 [t -0.6] test +0.27 [t +1.0]  COUNTS=False
+  below 200d avg R                   train +0.31 [t +0.4] n 665/1110 | test +0.15 [t +0.7] n 1838/2605 | eras -0.60 +0.31 +0.32 +0.24 (3/4 same sign as test)
+  below 200d avg REACH3              train -0.00 [t -0.1] n 665/1110 | test -0.01 [t -0.3] n 1838/2605 | eras -0.08 -0.00 -0.01 +0.02 (3/4 same sign as test)
+      interaction (subgroup x more-overhead) train +0.59 [t +0.8] test +0.14 [t +0.6]  COUNTS=False
+  above 200d avg R                   train -0.28 [t -1.0] n 2239/1794 | test +0.01 [t +0.1] n 4462/4112 | eras +0.39 -0.28 +0.01 -0.14 (2/4 same sign as test)
+  above 200d avg REACH3              train -0.05 [t -2.0] n 2239/1794 | test -0.04 [t -2.0] n 4462/4112 | eras -0.03 -0.05 -0.02 -0.04 (4/4 same sign as test)
+      interaction (subgroup x more-overhead) train -0.59 [t -0.8] test -0.14 [t -0.6]  COUNTS=False

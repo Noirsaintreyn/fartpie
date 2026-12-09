@@ -1,0 +1,21 @@
+$vol quintile cuts (train, $M): ['7.5', '32.8', '88.2', '200.0']
+
+=== D ALL: by 20d median $vol quintile (1 = least liquid)
+  Q1 n  5728 AR spread med    50bp, cost/ATR 0.21 | train gross +1.68 net +1.43 win 29% reach3 46% MAE -2.01 | test gross +0.53 net +0.31 win 24% reach3 43% MAE -2.11 | eras net +0.51 +1.43 -0.17 +0.71
+  Q2 n  6356 AR spread med    34bp, cost/ATR 0.15 | train gross +0.57 net +0.36 win 26% reach3 43% MAE -1.95 | test gross -0.17 net -0.36 win 21% reach3 39% MAE -2.08 | eras net +0.34 +0.36 -0.72 -0.33
+  Q3 n  4932 AR spread med    24bp, cost/ATR 0.13 | train gross +0.83 net +0.64 win 29% reach3 47% MAE -1.88 | test gross -0.10 net -0.28 win 22% reach3 40% MAE -2.01 | eras net +0.28 +0.64 -0.41 -0.49
+  Q4 n  5120 AR spread med    21bp, cost/ATR 0.13 | train gross +0.96 net +0.76 win 30% reach3 46% MAE -1.79 | test gross +0.38 net +0.18 win 25% reach3 42% MAE -1.91 | eras net -0.07 +0.76 +0.30 +0.20
+  Q5 n  6662 AR spread med    29bp, cost/ATR 0.16 | train gross +0.96 net +0.72 win 31% reach3 46% MAE -1.81 | test gross +0.28 net +0.08 win 24% reach3 40% MAE -1.89 | eras net -0.05 +0.72 +0.16 +0.07
+
+=== D HV: by 20d median $vol quintile (1 = least liquid)
+  Q1 n   713 AR spread med   114bp, cost/ATR 0.16 | train gross +3.53 net +3.31 win 40% reach3 52% MAE -1.70 | test gross +0.94 net +0.76 win 25% reach3 47% MAE -2.03 | eras net +0.12 +3.31 -0.21 +1.84
+  Q2 n   496 AR spread med    13bp, cost/ATR 0.03 | train gross +2.15 net +1.94 win 31% reach3 50% MAE -1.70 | test gross +0.05 net -0.10 win 20% reach3 41% MAE -1.94 | eras net +4.24 +1.94 -0.93 +0.17
+  Q3 n   261 AR spread med    44bp, cost/ATR 0.08 | train gross +1.86 net +1.67 win 29% reach3 47% MAE -1.55 | test gross -0.16 net -0.30 win 16% reach3 37% MAE -1.89 | eras net -1.86 +1.67 -0.49 -0.09
+  Q4 n   164 AR spread med     2bp, cost/ATR 0.02 | train gross +3.55 net +3.41 win 31% reach3 45% MAE -1.51 | test gross -0.11 net -0.25 win 20% reach3 37% MAE -1.80 | eras net +0.67 +3.41 -0.94 +0.28
+  Q5 n   240 AR spread med    17bp, cost/ATR 0.04 | train gross +0.75 net +0.57 win 27% reach3 44% MAE -1.52 | test gross -0.74 net -0.91 win 15% reach3 27% MAE -1.88 | eras net -2.02 +0.57 -0.58 -1.05
+
+=== D 20-slot RAND book (20 seeds, 10bp/side), by allowed liquidity
+  all flips              train CAGR +18.5% DD -32% Sh 0.89 | test CAGR -4.3% DD -52% Sh -0.11 | 18 CAGR +5.5% DD -21% Sh 0.41 | 19-21 CAGR +18.5% DD -32% Sh 0.89 | 22-23 CAGR -13.0% DD -35% Sh -0.56 | 24-26 CAGR -2.9% DD -44% Sh -0.03 | test Sh seed range -0.44..0.31
+  top 3 $vol quintiles   train CAGR +23.8% DD -30% Sh 1.15 | test CAGR -3.3% DD -42% Sh -0.11 | 18 CAGR -0.2% DD -17% Sh 0.05 | 19-21 CAGR +23.8% DD -30% Sh 1.15 | 22-23 CAGR -2.0% DD -25% Sh -0.03 | 24-26 CAGR -5.7% DD -42% Sh -0.25 | test Sh seed range -0.45..0.26
+  top 2 $vol quintiles   train CAGR +22.7% DD -29% Sh 1.10 | test CAGR +0.4% DD -37% Sh 0.10 | 18 CAGR +3.4% DD -17% Sh 0.33 | 19-21 CAGR +22.7% DD -29% Sh 1.10 | 22-23 CAGR -1.1% DD -24% Sh 0.03 | 24-26 CAGR -0.1% DD -36% Sh 0.06 | test Sh seed range -0.15..0.42
+  bottom 2 quintiles     train CAGR +32.1% DD -33% Sh 1.13 | test CAGR +0.0% DD -50% Sh 0.12 | 18 CAGR +21.2% DD -22% Sh 1.14 | 19-21 CAGR +32.1% DD -33% Sh 1.13 | 22-23 CAGR -7.4% DD -35% Sh -0.17 | 24-26 CAGR -4.8% DD -44% Sh -0.08 | test Sh seed range -0.22..0.36

@@ -1,0 +1,57 @@
+sector counts (flips): {'Financials': 4160, 'Information Technology': 4097, 'Health Care': 3902, 'Consumer Discretionary': 3659, 'Industrials': 3331, 'Real Estate': 2307, 'Energy': 1672, 'Materials': 1644, 'Communication Services': 1476, 'Consumer Staples': 1472, 'Utilities': 1071, '?': 7}
+sub-industry counts: {'biopharma': 2117, 'software': 1436, 'semis': 838}
+
+=== C H1 RESMOM top-bottom, R
+  ALL                                train +0.87 [t +2.5] n 2754/2754 | test +0.46 [t +1.4] n 7243/4335 | eras -5.16 +0.87 +0.93 +0.32 (3/4 same sign as test)
+  Health Care                        train +0.23 [t +0.3] n 444/193 | test +0.24 [t +0.7] n 1087/480 | eras +nan +0.23 +0.46 +0.13 (3/4 same sign as test)
+  Info Tech                          train +0.83 [t +1.3] n 337/410 | test +1.67 [t +2.8] n 1032/669 | eras +nan +0.83 +0.93 +2.33 (3/4 same sign as test)
+  rest                               train +1.01 [t +2.5] n 1973/2151 | test +0.26 [t +0.8] n 5124/3186 | eras -6.75 +1.01 +1.00 -0.05 (2/4 same sign as test)
+  biopharma (SIC)                    train -0.36 [t -0.5] n 229/94 | test +0.29 [t +0.6] n 629/252 | eras +nan -0.36 +0.73 +0.18 (2/4 same sign as test)
+  semis (SIC)                        train -0.05 [t -0.0] n 88/94 | test +1.54 [t +1.4] n 196/148 | eras +nan -0.05 +1.40 +2.68 (2/4 same sign as test)
+  software (SIC)                     train +1.90 [t +1.7] n 92/108 | test +1.61 [t +2.7] n 377/266 | eras +nan +1.90 +1.72 +1.15 (3/4 same sign as test)
+  interaction lead x Health Care              train -0.74 [t -1.0] | test -0.26 [t -0.9]  PASS=False
+  interaction lead x Information Technology   train -0.07 [t -0.1] | test +1.42 [t +3.0]  PASS=False
+
+=== C H2 continuous-discrete loser (HV), R
+  ALL                                train -1.73 [t -2.3] n 172/146 | test -0.81 [t -1.8] n 340/297 | eras +3.07 -1.73 -1.45 -0.56 (3/4 same sign as test)
+  Health Care                        train +0.48 [t +0.6] n 42/41 | test -0.62 [t -0.8] n 108/107 | eras +3.85 +0.48 -1.05 -0.85 (2/4 same sign as test)
+  Info Tech                          train +1.60 [t +0.6] n 21/23 | test +0.02 [t +0.0] n 82/60 | eras +nan +1.60 -1.17 +0.31 (2/4 same sign as test)
+  rest                               train -3.56 [t -2.7] n 109/82 | test -1.35 [t -2.0] n 150/130 | eras +nan -3.56 -1.88 -0.85 (3/4 same sign as test)
+  biopharma (SIC)                    train +0.44 [t +0.6] n 31/35 | test -0.70 [t -0.7] n 81/94 | eras +nan +0.44 -0.91 -0.98 (2/4 same sign as test)
+  semis (SIC)                        train +nan [t +nan] n 4/5 | test +0.07 [t +0.0] n 15/16 | eras +nan +nan +nan -1.59 (0/4 same sign as test)
+  software (SIC)                     train -1.28 [t -0.5] n 11/10 | test +0.34 [t +0.2] n 29/20 | eras +nan -1.28 -1.90 +2.05 (1/4 same sign as test)
+  interaction lead x Health Care              train +3.12 [t +2.0] | test +0.31 [t +0.3]  PASS=False
+  interaction lead x Information Technology   train +3.79 [t +1.2] | test +1.03 [t +1.0]  PASS=False
+
+=== C H3 long-short predicted hold, R/100ud
+  ALL                                train +0.76 [t +1.5] n 2754/2754 | test +0.89 [t +1.3] n 7294/4369 | eras -5.44 +0.76 +2.45 +0.40 (3/4 same sign as test)
+  Health Care                        train -0.07 [t -0.1] n 441/194 | test +0.45 [t +0.6] n 1111/475 | eras +nan -0.07 +1.13 +0.22 (2/4 same sign as test)
+  Info Tech                          train +0.44 [t +0.6] n 336/411 | test +3.28 [t +2.3] n 1024/705 | eras +nan +0.44 +2.39 +4.29 (3/4 same sign as test)
+  rest                               train +0.97 [t +1.7] n 1977/2149 | test +0.55 [t +0.8] n 5159/3189 | eras -5.28 +0.97 +2.67 -0.26 (2/4 same sign as test)
+  biopharma (SIC)                    train -0.75 [t -0.5] n 226/95 | test +0.36 [t +0.4] n 641/245 | eras +nan -0.75 +2.22 -0.05 (1/4 same sign as test)
+  semis (SIC)                        train -0.81 [t -0.4] n 81/97 | test +2.38 [t +0.8] n 194/153 | eras +nan -0.81 +4.10 +3.69 (2/4 same sign as test)
+  software (SIC)                     train +1.58 [t +0.8] n 95/106 | test +4.81 [t +3.4] n 383/276 | eras +nan +1.58 +4.71 +3.72 (3/4 same sign as test)
+  interaction lead x Health Care              train -0.95 [t -0.8] | test -0.53 [t -0.8]  PASS=False
+  interaction lead x Information Technology   train -0.39 [t -0.5] | test +2.77 [t +2.2]  PASS=False
+
+=== C XH top-bottom, R
+  ALL                                train -1.34 [t -3.3] n 2904/2904 | test +0.04 [t +0.2] n 7975/5022 | eras -0.21 -1.34 +0.46 -0.42 (1/4 same sign as test)
+  Health Care                        train -1.00 [t -1.7] n 412/313 | test +0.23 [t +0.7] n 1175/617 | eras -0.35 -1.00 +0.80 -0.16 (1/4 same sign as test)
+  Info Tech                          train -2.19 [t -4.6] n 274/495 | test -0.18 [t -0.4] n 803/1091 | eras +0.37 -2.19 +0.46 -0.95 (2/4 same sign as test)
+  rest                               train -1.20 [t -2.4] n 2218/2096 | test +0.13 [t +0.8] n 5997/3314 | eras -0.34 -1.20 +0.43 -0.22 (1/4 same sign as test)
+  biopharma (SIC)                    train -0.04 [t -0.1] n 205/188 | test +0.55 [t +1.3] n 591/377 | eras +0.60 -0.04 +0.95 +0.07 (3/4 same sign as test)
+  semis (SIC)                        train -0.93 [t -0.6] n 28/142 | test +0.52 [t +0.5] n 112/260 | eras +1.07 -0.93 -1.65 +2.35 (2/4 same sign as test)
+  software (SIC)                     train -1.46 [t -2.0] n 95/136 | test +0.11 [t +0.2] n 324/392 | eras -1.66 -1.46 +0.60 -0.28 (1/4 same sign as test)
+  interaction lead x Health Care              train +0.37 [t +0.6] | test +0.20 [t +0.5]  PASS=False
+  interaction lead x Information Technology   train -1.01 [t -1.8] | test -0.32 [t -0.7]  PASS=False
+
+=== C XH top-bottom, REACH3
+  ALL                                train +0.04 [t +0.8] n 2904/2904 | test +0.08 [t +4.1] n 7975/5022 | eras +0.10 +0.04 +0.09 +0.05 (4/4 same sign as test)
+  Health Care                        train +0.04 [t +0.7] n 412/313 | test +0.11 [t +3.3] n 1175/617 | eras +0.16 +0.04 +0.11 +0.08 (4/4 same sign as test)
+  Info Tech                          train +0.02 [t +0.5] n 274/495 | test +0.11 [t +3.5] n 803/1091 | eras +0.17 +0.02 +0.14 +0.05 (4/4 same sign as test)
+  rest                               train +0.04 [t +0.8] n 2218/2096 | test +0.06 [t +3.2] n 5997/3314 | eras +0.07 +0.04 +0.08 +0.04 (4/4 same sign as test)
+  biopharma (SIC)                    train +0.07 [t +1.2] n 205/188 | test +0.13 [t +3.4] n 591/377 | eras +0.18 +0.07 +0.14 +0.11 (4/4 same sign as test)
+  semis (SIC)                        train +0.19 [t +1.9] n 28/142 | test +0.19 [t +3.5] n 112/260 | eras +0.19 +0.19 +0.15 +0.26 (4/4 same sign as test)
+  software (SIC)                     train -0.05 [t -0.9] n 95/136 | test +0.05 [t +1.1] n 324/392 | eras +0.05 -0.05 +0.08 -0.01 (2/4 same sign as test)
+  interaction lead x Health Care              train -0.00 [t -0.0] | test +0.04 [t +1.1]  PASS=False
+  interaction lead x Information Technology   train -0.02 [t -0.4] | test +0.04 [t +1.3]  PASS=False
