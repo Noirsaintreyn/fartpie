@@ -1,0 +1,15 @@
+HV flips 1874; adds triggered 930 (50%); median add offset 6 sessions; gap-through-stop exits among adds 0% (their mean R_risk -1.14)
+train 2019-21 (flips 662, adds 347): ADD own R_atr +3.93 (win 47%) vs placebo +3.89 -> diff +0.03 [t +0.0] | R_risk +1.29 vs placebo +1.95 -> diff -0.66 [t -2.6] | gap-throughs 0%
+     BASE tot +1728 DD -449 tot/|DD| 3.85 R per 100 unit-days +3.91 || PYR tot +3092 DD -646 tot/|DD| 4.78 R per 100 unit-days +3.77
+test 2018+2022+ (flips 1212, adds 583): ADD own R_atr +0.56 (win 33%) vs placebo +0.46 -> diff +0.10 [t +0.3] | R_risk +0.19 vs placebo +0.23 -> diff -0.04 [t -0.4] | gap-throughs 0%
+     BASE tot +358 DD -494 tot/|DD| 0.72 R per 100 unit-days +0.72 || PYR tot +686 DD -835 tot/|DD| 0.82 R per 100 unit-days +0.79
+era 18 (flips 37, adds 17): ADD own R_atr +2.02 (win 59%) vs placebo +1.27 -> diff +0.74 [t +0.6] | R_risk +0.62 vs placebo +0.61 -> diff +0.01 [t +0.0] | gap-throughs 6%
+     BASE tot +44 DD -21 tot/|DD| 2.06 R per 100 unit-days +2.59 || PYR tot +79 DD -32 tot/|DD| 2.42 R per 100 unit-days +2.60
+era 19-21 (flips 662, adds 347): ADD own R_atr +3.93 (win 47%) vs placebo +3.89 -> diff +0.03 [t +0.0] | R_risk +1.29 vs placebo +1.95 -> diff -0.66 [t -2.6] | gap-throughs 0%
+     BASE tot +1728 DD -449 tot/|DD| 3.85 R per 100 unit-days +3.91 || PYR tot +3092 DD -646 tot/|DD| 4.78 R per 100 unit-days +3.77
+era 22-23 (flips 513, adds 245): ADD own R_atr -0.48 (win 25%) vs placebo -0.30 -> diff -0.18 [t -0.4] | R_risk -0.06 vs placebo -0.09 -> diff +0.02 [t +0.2] | gap-throughs 0%
+     BASE tot -177 DD -492 tot/|DD| -0.36 R per 100 unit-days -0.94 || PYR tot -294 DD -831 tot/|DD| -0.35 R per 100 unit-days -0.89
+era 24-26 (flips 662, adds 321): ADD own R_atr +1.28 (win 37%) vs placebo +1.00 -> diff +0.28 [t +0.5] | R_risk +0.36 vs placebo +0.46 -> diff -0.10 [t -0.7] | gap-throughs 0%
+     BASE tot +490 DD -148 tot/|DD| 3.32 R per 100 unit-days +1.70 || PYR tot +902 DD -217 tot/|DD| 4.16 R per 100 unit-days +1.77
+
+PASS? test add-placebo R_atr +0.10 t +0.3 and R_risk -0.04 t -0.4 (need >0, t>=2 both): False; eras positive 3 (need >=3): True; PYR tot/|DD| 0.82 >= BASE 0.72: True
