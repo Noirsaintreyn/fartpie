@@ -22,7 +22,7 @@ def yahoo_bars15(names, chunk=40):
         except Exception as e: log('yahoo bars error', str(e)[:80]); continue
         for tk in ch:
             try:
-                x = (X[tk] if len(ch) > 1 else X).dropna(subset=['Close']).rename(columns=str.lower)[['open', 'high', 'low', 'close', 'volume']]
+                x = (X[tk] if isinstance(X.columns, pd.MultiIndex) else X).dropna(subset=['Close']).rename(columns=str.lower)[['open', 'high', 'low', 'close', 'volume']]   # Dec 9 2026: a 1-name chunk also comes back MultiIndex (was silently dropped)
                 if len(x): x = x.reset_index(); x.columns = ['datetime'] + list(x.columns[1:]); x['datetime'] = pd.to_datetime(x.datetime, utc=True); out[tk] = x
             except Exception: pass
         time.sleep(1)

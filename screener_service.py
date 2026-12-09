@@ -232,11 +232,21 @@ def run_cross_watch():
     threading.Thread(target=loop, daemon=True).start()
 
 
+def run_fast_watch():
+    """Dec 9 2026: 5m-close signals on the 15m / 1h vectors of the most volatile S&P names (fast_watch.py). FASTWATCH_OFF=1 disables it."""
+    import threading
+    def loop():
+        try:
+            import fast_watch; fast_watch.run_loop()
+        except Exception as e: log('fast watch stopped', str(e)[:120]); notify(f'\u26a0\ufe0f fast watch stopped: {str(e)[:300]}')
+    threading.Thread(target=loop, daemon=True).start()
+
+
 def main():
     setup(); webull_env(); log('screener worker up; args', ARGS)
     run_midsmall()
     if os.environ.get('RUN_BOT') == '1': run_bot()
-    run_site_push(); run_gamma_job(); run_daily_small(); run_cross_watch()
+    run_site_push(); run_gamma_job(); run_daily_small(); run_cross_watch(); run_fast_watch()
     done, warned = None, None
     while True:
         now = dt.datetime.now(ET)
