@@ -1,0 +1,18 @@
+
+=== HV book: 1874 flips; survive 5 sessions 76%
+  train 2019-21    BASE n 662 R/trade +2.61 tot +1728 R/100ud +3.91 DD -449 tot/|DD| 3.85 || DELAY n 489 R/trade +3.63 tot +1775 R/100ud +4.31 DD -202 tot/|DD| 8.79 || monthly R/100ud diff -0.39 [t -0.5] || skipped early exits -268 R, missed first week on survivors +188 R
+  test 2018+2022+  BASE n 1212 R/trade +0.30 tot +358 R/100ud +0.72 DD -494 tot/|DD| 0.72 || DELAY n 931 R/trade +0.32 tot +297 R/100ud +0.68 DD -345 tot/|DD| 0.86 || monthly R/100ud diff -1.40 [t -1.3] || skipped early exits -463 R, missed first week on survivors +475 R
+  era 18           BASE n 37 R/trade +1.20 tot +44 R/100ud +2.59 DD -21 tot/|DD| 2.06 || DELAY n 30 R/trade +0.81 tot +24 R/100ud +1.57 DD -18 tot/|DD| 1.32 || monthly R/100ud diff -9.15 [t -1.7] || skipped early exits -10 R, missed first week on survivors +23 R
+  era 19-21        BASE n 662 R/trade +2.61 tot +1728 R/100ud +3.91 DD -449 tot/|DD| 3.85 || DELAY n 489 R/trade +3.63 tot +1775 R/100ud +4.31 DD -202 tot/|DD| 8.79 || monthly R/100ud diff -0.39 [t -0.5] || skipped early exits -268 R, missed first week on survivors +188 R
+  era 22-23        BASE n 513 R/trade -0.34 tot -177 R/100ud -0.94 DD -492 tot/|DD| -0.36 || DELAY n 382 R/trade -0.23 tot -87 R/100ud -0.53 DD -353 tot/|DD| -0.25 || monthly R/100ud diff +0.71 [t +0.9] || skipped early exits -232 R, missed first week on survivors +147 R
+  era 24-26        BASE n 662 R/trade +0.74 tot +490 R/100ud +1.70 DD -148 tot/|DD| 3.32 || DELAY n 519 R/trade +0.69 tot +360 R/100ud +1.39 DD -149 tot/|DD| 2.41 || monthly R/100ud diff -0.78 [t -1.5] || skipped early exits -221 R, missed first week on survivors +304 R
+
+=== ALL flips: 28798 flips; survive 5 sessions 77%
+  train 2019-21    BASE n 8711 R/trade +1.00 tot +8725 R/100ud +1.92 DD -2105 tot/|DD| 4.14 || DELAY n 6735 R/trade +1.18 tot +7924 R/100ud +1.91 DD -1296 tot/|DD| 6.11 || monthly R/100ud diff -0.24 [t -0.6] || skipped early exits -3405 R, missed first week on survivors +3932 R
+  test 2018+2022+  BASE n 20087 R/trade +0.18 tot +3582 R/100ud +0.42 DD -6309 tot/|DD| 0.57 || DELAY n 15540 R/trade +0.24 tot +3677 R/100ud +0.49 DD -5289 tot/|DD| 0.70 || monthly R/100ud diff -0.37 [t -1.2] || skipped early exits -7895 R, missed first week on survivors +7732 R
+  era 18           BASE n 3453 R/trade +0.39 tot +1352 R/100ud +0.85 DD -1106 tot/|DD| 1.22 || DELAY n 2732 R/trade +0.49 tot +1339 R/100ud +0.93 DD -842 tot/|DD| 1.59 || monthly R/100ud diff -0.69 [t -1.3] || skipped early exits -1290 R, missed first week on survivors +1271 R
+  era 19-21        BASE n 8711 R/trade +1.00 tot +8725 R/100ud +1.92 DD -2105 tot/|DD| 4.14 || DELAY n 6735 R/trade +1.18 tot +7924 R/100ud +1.91 DD -1296 tot/|DD| 6.11 || monthly R/100ud diff -0.24 [t -0.6] || skipped early exits -3405 R, missed first week on survivors +3932 R
+  era 22-23        BASE n 7235 R/trade -0.00 tot -10 R/100ud -0.00 DD -6240 tot/|DD| -0.00 || DELAY n 5581 R/trade +0.03 tot +157 R/100ud +0.06 DD -5239 tot/|DD| 0.03 || monthly R/100ud diff -0.53 [t -1.0] || skipped early exits -2815 R, missed first week on survivors +2691 R
+  era 24-26        BASE n 9399 R/trade +0.24 tot +2240 R/100ud +0.58 DD -2528 tot/|DD| 0.89 || DELAY n 7227 R/trade +0.30 tot +2182 R/100ud +0.63 DD -1891 tot/|DD| 1.15 || monthly R/100ud diff +0.06 [t +0.3] || skipped early exits -3789 R, missed first week on survivors +3770 R
+
+PASS (HV)? R/100ud diff test -1.40 t -1.3 (need >0, t>=2): False; tot/|DD| DELAY 0.86 >= BASE 0.72: True; eras ahead 2/4 (need >=3): False
