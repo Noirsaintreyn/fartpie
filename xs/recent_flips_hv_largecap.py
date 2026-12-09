@@ -1,0 +1,117 @@
+"""Last N bull vector flips on 15m and 1h in high-ATRP S&P 500 names, drawn on 5m candles (Rey, Dec 9 2026).
+Universe: current sp500_tickers.json, daily ATR14/close in the top fifth of the S&P 500 at the latest daily close (yfinance).
+Bars: yfinance 15m RTH (60 days); 1h = 15m resampled from 09:30 like live_screener.resample_1h; vector = xs/vector_pine.run_state_machine.
+One flip per ticker (its most recent 15m or 1h bull flip). Entry = next bar open on that timeframe; exit = next open after that timeframe's bear flip.
+Ungated: no options-ratio gate (no options data after Oct 2026). Usage: python3 xs/recent_flips_hv_largecap.py [N] [out.png]"""
+import sys, json, numpy as np, pandas as pd, warnings, yfinance as yf
+import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+warnings.filterwarnings('ignore'); sys.path.insert(0, 'xs'); from vector_pine import run_state_machine
+from vector_core import BREAK_ATR
+N = int(sys.argv[1]) if len(sys.argv) > 1 else 15; OUT = sys.argv[2] if len(sys.argv) > 2 else 'recent_flips.png'
+SETTLED = len(sys.argv) > 3 and sys.argv[3] == 'settled'   # only flips known before the latest session's open (>= 1 full session of follow-through)
+ET = 'America/New_York'
+SP = json.load(open('sp500_tickers.json')); SP = [t.replace('.', '-') for t in (SP if isinstance(SP, list) else list(SP))]
+
+def dl(tks, interval, period):
+    D = yf.download(tks, period=period, interval=interval, prepost=False, group_by='ticker', threads=True, progress=False, auto_adjust=False)
+    out = {}
+    for t in tks:
+        try: q = D[t] if isinstance(D.columns, pd.MultiIndex) else D
+        except KeyError: continue
+        q = q.dropna(subset=['Close']).rename(columns=str.lower)[['open', 'high', 'low', 'close', 'volume']]
+        if not len(q): continue
+        if q.index.tz is not None: q.index = q.index.tz_convert(ET).tz_localize(None)
+        out[t] = q[~q.index.duplicated()]
+    return out
+
+# 1) high-ATRP large caps from daily bars
+Dd = dl(SP, '1d', '6mo'); atrp = {}
+for t, q in Dd.items():
+    if len(q) < 30: continue
+    tr = np.maximum(q.high - q.low, np.maximum((q.high - q.close.shift()).abs(), (q.low - q.close.shift()).abs()))
+    atrp[t] = (tr.ewm(alpha=1 / 14, adjust=False).mean() / q.close).iloc[-1]
+A = pd.Series(atrp).dropna(); cut = A.quantile(0.8); HV = A[A >= cut].sort_values(ascending=False)
+print(f'S&P names with daily data {len(A)}; top-fifth ATRP cut {cut:.2%}; {len(HV)} names (median ATRP {HV.median():.2%})', flush=True)
+
+def vec(H):
+    H = H.reset_index().rename(columns={H.index.name or 'index': 'dt'})
+    reg, lv, atr, _ = run_state_machine(H[['open', 'high', 'low', 'close']].assign(datetime=H.dt))
+    H['reg'], H['stop'] = np.asarray(reg), np.asarray(lv) - BREAK_ATR * np.asarray(atr); return H
+def to_1h(q):
+    g = q.groupby([q.index.normalize(), pd.Grouper(freq='1h', origin='start_day', offset='9h30min')])
+    r = g.agg(open=('open', 'first'), high=('high', 'max'), low=('low', 'min'), close=('close', 'last'), volume=('volume', 'sum')).dropna()
+    r.index = r.index.get_level_values(1); r.index.name = 'dt'; return r
+
+# 2) flips on 15m and 1h
+B15 = dl(list(HV.index), '15m', '60d'); FL = []; VEC = {}
+for t, q in B15.items():
+    q = q[(q.index.hour * 60 + q.index.minute >= 570) & (q.index.hour * 60 + q.index.minute < 960)]
+    if len(q) < 300: continue
+    for tf, bars, step in (('15m', q, pd.Timedelta('15min')), ('1h', to_1h(q), pd.Timedelta('1h'))):
+        V = vec(bars); VEC[(t, tf)] = V; r = V.reg.values
+        for i in np.where((r[1:] == 1) & (r[:-1] != 1))[0] + 1:
+            if i < 60: continue
+            e = i + 1 if i + 1 < len(V) else None
+            x = next((j for j in range(i + 1, len(V)) if r[j] != 1), None)
+            FL.append(dict(tk=t, tf=tf, flip=V.dt.iat[i], known=V.dt.iat[i] + step, i=i, entry_t=V.dt.iat[e] if e else None, entry=V.open.iat[e] if e else np.nan,
+                           exit_t=V.dt.iat[x + 1] if x is not None and x + 1 < len(V) else (V.dt.iat[x] + step if x is not None else None),
+                           exit=V.open.iat[x + 1] if x is not None and x + 1 < len(V) else (V.close.iat[x] if x is not None else np.nan), last=V.close.iat[-1], atrp=HV[t],
+                           stop=V.stop.iat[i], fatr=None))
+F = pd.DataFrame(FL); F['known'] = [min(k, f.normalize() + pd.Timedelta('16h')) for k, f in zip(F.known, F.flip)]   # last 1h bar of the day is 15:30-16:00
+F = F.sort_values('known', ascending=False)
+LAST = max(q.index.max() for q in B15.values()).normalize()
+if SETTLED: F = F[F.known <= LAST + pd.Timedelta('9h30min')]
+F1 = F.drop_duplicates('tk').head(N).reset_index(drop=True)                 # one signal per asset, its most recent flip
+both = {t for t in F1.tk if F[(F.tk == t)].groupby('tf').known.max().reindex(['15m', '1h']).notna().all() and abs(F[(F.tk == t) & (F.tf == '15m')].known.max() - F[(F.tk == t) & (F.tf == '1h')].known.max()) <= pd.Timedelta('1d')}
+print(F1[['tk', 'tf', 'flip', 'entry_t', 'entry', 'exit_t', 'exit', 'last', 'atrp']].to_string(), flush=True)
+
+# 3) 5m candles
+B5 = dl(list(F1.tk), '5m', '15d')
+BG, PANEL, GRID, T1, T2, MUT = '#080c16', '#0f1626', '#1b2438', '#f1f5f9', '#94a3b8', '#56627a'
+BULL, BEAR, LVL = '#3b82f6', '#fb7185', '#a3e635'; SMAC = ['#e2e8f0', '#fcd34d', '#fb923c', '#c084fc']
+cols = 3; rows = int(np.ceil(len(F1) / cols))
+fig, axs = plt.subplots(rows, cols, figsize=(7.2 * cols, 4.3 * rows), facecolor=BG, dpi=110); axs = np.atleast_1d(axs).ravel()
+fig.suptitle(f'Last {len(F1)} bull vector flips (15m / 1h) in high-ATRP S&P 500 names (top fifth, ATRP >= {cut:.1%}) {" with at least one full session since" if SETTLED else ""} - 5m candles, RTH - through the {LAST:%a %b %d} close',
+             color=T1, fontsize=14, y=.995)
+rows_out = []
+for k, r in F1.iterrows():
+    ax = axs[k]; ax.set_facecolor(PANEL); [s.set_color(GRID) for s in ax.spines.values()]; ax.tick_params(colors=MUT, labelsize=7); ax.grid(color=GRID, lw=.5, alpha=.7)
+    b = B5.get(r.tk)
+    if b is None: ax.set_title(f'{r.tk}: no 5m data', color=T2); continue
+    b = b[(b.index.hour * 60 + b.index.minute >= 570) & (b.index.hour * 60 + b.index.minute < 960)]
+    sma = {n: b.close.rolling(n).mean() for n in (20, 50, 100, 200)}
+    days = sorted(set(b.index.normalize())); fd = r.flip.normalize(); prev = [d for d in days if d < fd]
+    start = prev[-1] if prev else days[0]; X = b[b.index.normalize() >= start]
+    if len(X) > 78 * 5: X = X[X.index.normalize() >= sorted(set(X.index.normalize()))[-5]]
+    V = VEC[(r.tk, r.tf)].set_index('dt'); step = pd.Timedelta('15min') if r.tf == '15m' else pd.Timedelta('1h')
+    known = pd.Series(V.reg.values, index=V.index + step); stopk = pd.Series(V.stop.values, index=V.index + step)
+    rg = known.reindex(X.index + pd.Timedelta('5min'), method='ffill').values; st = stopk.reindex(X.index + pd.Timedelta('5min'), method='ffill').values
+    n = len(X); x = np.arange(n); up = X.close.values >= X.open.values
+    for i in range(n):
+        c = BULL if rg[i] == 1 else BEAR
+        ax.plot([i, i], [X.low.iat[i], X.high.iat[i]], color=c, lw=.7, zorder=3)
+        ax.add_patch(plt.Rectangle((i - .35, min(X.open.iat[i], X.close.iat[i])), .7, max(abs(X.close.iat[i] - X.open.iat[i]), 1e-6), facecolor=c if up[i] else PANEL, edgecolor=c, lw=.5, zorder=4))
+    ax.plot(x, np.where(rg == 1, st, np.nan), color=LVL, lw=1.3, zorder=5, drawstyle='steps-post', label=f'{r.tf} vector stop')
+    for (nn, s), c in zip(sma.items(), SMAC): ax.plot(x, s.reindex(X.index).values, color=c, lw=.7, alpha=.75, zorder=2, label=f'SMA {nn}')
+    def pos(ts):
+        if ts is None or pd.isna(ts): return None
+        j = X.index.searchsorted(ts); return j if j < n else None
+    pe = pos(r.entry_t); px_ = pos(r.exit_t) if r.exit_t is not None else None
+    if pe is not None: ax.scatter([pe], [r.entry], marker='^', s=70, color='#22c55e', zorder=7, edgecolor='white', lw=.6); ax.axvline(pe, color='#22c55e', lw=.6, ls=':', zorder=1)
+    if px_ is not None and r.exit == r.exit: ax.scatter([px_], [r.exit], marker='v', s=70, color=BEAR, zorder=7, edgecolor='white', lw=.6)
+    for d in sorted(set(X.index.normalize()))[1:]: ax.axvline(X.index.searchsorted(d) - .5, color=MUT, lw=.5, alpha=.5)
+    tl = [X.index.searchsorted(d) for d in sorted(set(X.index.normalize()))]; ax.set_xticks(tl); ax.set_xticklabels([f'{d:%a %b %d}' for d in sorted(set(X.index.normalize()))], fontsize=7)
+    ax.set_xlim(-1, n + 1)
+    lo, hi = X.low.min(), X.high.max(); ax.set_ylim(lo - (hi - lo) * .05, hi + (hi - lo) * .12)
+    closed = r.exit == r.exit; pxe = r.exit if closed else r.last; ret = pxe / r.entry - 1 if r.entry == r.entry else np.nan
+    ratr = ret / r.atrp if ret == ret else np.nan
+    status = f'exited {r.exit_t:%b %d %H:%M}' if closed else 'still bull'
+    tag = ' (15m + 1h)' if r.tk in both else ''
+    ax.set_title(f'{r.tk} {r.tf} flip {r.known:%a %b %d %H:%M}{tag}  |  ATRP {r.atrp:.1%}  |  {ret:+.1%} ({ratr:+.1f} ATR)  |  {status}', color=T1, fontsize=9.5, loc='left')
+    rows_out.append(dict(tk=r.tk, tf=r.tf, flip_close=f'{r.known:%a %b %d %H:%M}', both=bool(tag), atrp=r.atrp, entry=r.entry, result=ret, atr=ratr, status=status))
+    if k == 0: ax.legend(loc='upper left', fontsize=6.5, facecolor=PANEL, edgecolor=GRID, labelcolor=T2, ncol=5)
+for j in range(len(F1), len(axs)): axs[j].set_visible(False)
+fig.text(.5, .003, 'Blue candles = that timeframe\'s vector bull in force, red = not bull. Green triangle = entry (next bar open after the flip bar), red triangle = exit (next open after the bear flip on the same timeframe). Ungated (no options-ratio filter). Lime = vector stop.',
+         color=T2, fontsize=9, ha='center')
+plt.tight_layout(rect=(0, .012, 1, .985)); plt.savefig(OUT, facecolor=BG); print('saved', OUT)
+pd.DataFrame(rows_out).to_csv(OUT.replace('.png', '.csv'), index=False)
