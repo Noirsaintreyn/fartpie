@@ -1,0 +1,65 @@
+flips 29013 (HV 1879); name-days 2528316 (bull share 55%)
+
+=== T1 ALL event (flip day) vs state (random bull day k in 1..20, same vector exit), market-adjusted R
+  share of flips still bull at k: 66%
+  train A n 8765 R/trade -0.04 R/100ud -0.08 | B n~5949 R/trade -0.04 R/100ud -0.06 | A-B R/trade -0.00 [median t -0.0, seeds -0.3..+0.5] | R/100ud monthly diff median t -0.4
+  test  A n 20248 R/trade -0.43 R/100ud -1.01 | B n~13341 R/trade -0.53 R/100ud -1.02 | A-B R/trade +0.11 [median t +1.9, seeds +1.4..+2.3] | R/100ud monthly diff median t +0.2
+  eras A-B R/trade: -0.01 +0.00 +0.25 +0.04
+
+=== T1 ALL event (flip day) vs state (random bull day k in 1..20, same vector exit), RAW R
+  share of flips still bull at k: 66%
+  train A n 8765 R/trade +0.98 R/100ud +1.88 | B n~5949 R/trade +1.23 R/100ud +1.90 | A-B R/trade -0.26 [median t -1.4, seeds -1.6..-1.1] | R/100ud monthly diff median t +1.0
+  test  A n 20248 R/trade +0.17 R/100ud +0.40 | B n~13341 R/trade +0.23 R/100ud +0.45 | A-B R/trade -0.06 [median t -0.7, seeds -0.9..-0.4] | R/100ud monthly diff median t -0.3
+  eras A-B R/trade: -0.19 -0.25 +0.12 -0.15
+
+--- T1 ALL descriptive: market-adjusted R between flip entry and later entry (first k sessions), surviving draws
+  k  1- 5 train mean +0.14 R (n draws 38258) |  k  1- 5 test  mean +0.17 R (n draws 87609) |
+  k  6-10 train mean +0.56 R (n draws 30651) |  k  6-10 test  mean +0.60 R (n draws 68703) |
+  k 11-20 train mean +1.09 R (n draws 50062) |  k 11-20 test  mean +1.17 R (n draws 110503) |
+
+--- T3 ALL flips vs random ANY-date same-hold entries, market-adjusted (671 E2 re-check)
+  train: flip -0.04 vs any-date -0.19 -> +0.15 [t +0.7]
+  test: flip -0.43 vs any-date -0.09 -> -0.34 [t -4.5]
+  eras: -0.04 +0.15 -0.43 -0.39
+
+=== T1 HV event (flip day) vs state (random bull day k in 1..20, same vector exit), market-adjusted R
+  share of flips still bull at k: 66%
+  train A n 665 R/trade +1.14 R/100ud +1.70 | B n~449 R/trade +1.60 R/100ud +1.83 | A-B R/trade -0.46 [median t -1.5, seeds -2.3..-1.2] | R/100ud monthly diff median t +1.0
+  test  A n 1214 R/trade -0.19 R/100ud -0.47 | B n~800 R/trade -0.22 R/100ud -0.44 | A-B R/trade +0.02 [median t +0.2, seeds -0.9..+1.5] | R/100ud monthly diff median t +1.0
+  eras A-B R/trade: -0.25 -0.46 +0.10 +0.00
+
+=== T1 HV event (flip day) vs state (random bull day k in 1..20, same vector exit), RAW R
+  share of flips still bull at k: 66%
+  train A n 665 R/trade +2.57 R/100ud +3.84 | B n~449 R/trade +3.64 R/100ud +4.17 | A-B R/trade -1.08 [median t -2.0, seeds -2.6..-1.7] | R/100ud monthly diff median t +1.4
+  test  A n 1214 R/trade +0.26 R/100ud +0.63 | B n~800 R/trade +0.34 R/100ud +0.69 | A-B R/trade -0.09 [median t -0.6, seeds -1.8..+0.1] | R/100ud monthly diff median t +1.1
+  eras A-B R/trade: -0.44 -1.07 +0.08 -0.17
+
+--- T1 HV descriptive: market-adjusted R between flip entry and later entry (first k sessions), surviving draws
+  k  1- 5 train mean +0.05 R (n draws 2882) |  k  1- 5 test  mean +0.17 R (n draws 5280) |
+  k  6-10 train mean +0.60 R (n draws 2216) |  k  6-10 test  mean +0.64 R (n draws 4088) |
+  k 11-20 train mean +1.09 R (n draws 3875) |  k 11-20 test  mean +1.25 R (n draws 6623) |
+
+--- T3 HV flips vs random ANY-date same-hold entries, market-adjusted (671 E2 re-check)
+  train: flip +1.14 vs any-date -0.26 -> +1.40 [t +2.1]
+  test: flip -0.19 vs any-date +0.15 -> -0.34 [t -1.6]
+  eras: +0.32 +1.40 -0.55 -0.21
+
+=== T2 ALL per-day R (next open-to-open / ATRP), bull vs not-bull, market-adjusted
+  train bull -0.19 [t -0.3] not-bull +0.30 [t +0.3] (R x100 per day) | bull minus not-bull -0.48 [t -0.5] | n bull 453632 not 278638
+  test  bull -0.59 [t -1.3] not-bull -0.30 [t -0.7] (R x100 per day) | bull minus not-bull -0.29 [t -0.9] | n bull 942754 not 853292
+  eras bull minus not-bull (x100): -0.36 -0.48 -0.39 -0.16 | bull alone: -0.48 -0.19 -0.52 -0.68
+
+=== T2 ALL per-day R (next open-to-open / ATRP), bull vs not-bull, RAW
+  train bull +2.71 [t +2.3] not-bull +3.56 [t +1.4] (R x100 per day) | bull minus not-bull -0.85 [t -0.4] | n bull 453632 not 278638
+  test  bull +0.66 [t +0.8] not-bull +1.07 [t +1.3] (R x100 per day) | bull minus not-bull -0.41 [t -0.8] | n bull 942754 not 853292
+  eras bull minus not-bull (x100): +0.69 -0.85 -1.82 -0.19 | bull alone: +1.26 +2.71 -1.08 +1.35
+
+=== T2 HV days per-day R (next open-to-open / ATRP), bull vs not-bull, market-adjusted
+  train bull +1.52 [t +1.0] not-bull +0.24 [t +0.1] (R x100 per day) | bull minus not-bull +1.28 [t +0.6] | n bull 26945 not 46551
+  test  bull +0.63 [t +1.0] not-bull +0.30 [t +0.6] (R x100 per day) | bull minus not-bull +0.33 [t +0.5] | n bull 59478 not 111464
+  eras bull minus not-bull (x100): +0.45 +1.28 -0.61 +0.57 | bull alone: +3.21 +1.52 -0.82 +1.07
+
+=== T2 HV days per-day R (next open-to-open / ATRP), bull vs not-bull, RAW
+  train bull +3.64 [t +2.0] not-bull +3.59 [t +0.8] (R x100 per day) | bull minus not-bull +0.04 [t +0.0] | n bull 26945 not 46551
+  test  bull +1.65 [t +1.8] not-bull +1.57 [t +1.8] (R x100 per day) | bull minus not-bull +0.08 [t +0.1] | n bull 59478 not 111464
+  eras bull minus not-bull (x100): +0.71 +0.04 -1.12 +0.14 | bull alone: +2.92 +3.64 -0.51 +2.49
