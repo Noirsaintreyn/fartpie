@@ -1,0 +1,17 @@
+DAILY (proxy gate): 786 bull flips on 35 names 2018-06 -> 2026-10 (NEG_P 78); mean R +1.28, mean % +5.45
+=== reference: NEG_P minus not
+  NEG_P - not, R                             train -1.81 [t -1.8] n 28/277 | test +0.20 [t +0.1] n 50/431 | eras +nan -1.81 +0.41 -0.86 | PASS=False
+  NEG_P - not, % return                      train -0.04 [t -0.6] n 28/277 | test +0.11 [t +0.8] n 50/431 | eras +nan -0.04 +0.23 -0.03 | PASS=False
+=== within NEG_P flips (n 78): better tercile minus worse (cuts from 2019-21 NEG_P flips)
+  low IV/HAR (cheap options) - high, R       train +1.50 [t +1.5] n 9/9 | test -1.50 [t -0.3] n 10/15 | eras +nan +1.50 +nan +nan | PASS=False
+  low IV/HAR (cheap options) - high, % return train +0.10 [t +1.3] n 9/9 | test -0.41 [t -0.8] n 10/15 | eras +nan +0.10 +nan +nan | PASS=False
+      IVH better third: n 19 win 37% mean +6.36% median -1.73% mean R +1.21
+      IVH worse third: n 24 win 21% mean +28.05% median -3.35% mean R +1.69
+  high ATRP - low, R                         train +4.56 [t +3.9] n 10/10 | test +3.70 [t +0.8] n 14/19 | eras +nan +4.56 +7.68 +nan | PASS=False
+  high ATRP - low, % return                  train +0.22 [t +2.6] n 10/10 | test +0.49 [t +1.0] n 14/19 | eras +nan +0.22 +0.79 +nan | PASS=False
+      ATRP better third: n 24 win 42% mean +36.37% median -3.09% mean R +3.35
+      ATRP worse third: n 29 win 14% mean -1.44% median -3.10% mean R -0.56
+  high HAR/ATRP (expansion) - low, R         train -1.63 [t -1.4] n 10/10 | test -2.19 [t -0.5] n 17/16 | eras +nan -1.63 -8.45 +nan | PASS=False
+  high HAR/ATRP (expansion) - low, % return  train -0.14 [t -1.8] n 10/10 | test -0.41 [t -0.9] n 17/16 | eras +nan -0.14 -0.82 +nan | PASS=False
+      XH better third: n 27 win 33% mean +2.09% median -1.90% mean R +0.84
+      XH worse third: n 26 win 27% mean +32.40% median -3.18% mean R +2.79
