@@ -1,0 +1,29 @@
+693: news 8-Ks (items ['1.01', '1.02', '2.01', '2.02', '7.01', '8.01']): 124,405 filings, 1349 names
+  panel: 28727 flips; up gap >= 0.5 ATR in push 40.0% (held 82%, out-of-range open 31%); DRY 63%, EXP 47%, DRY&EXP 21.9%; EP 3.05% (n 876), EPX 4.33% (n 1244); names with news data 1081
+  holdout: 6288 flips; up gap >= 0.5 ATR in push 43.1% (held 83%, out-of-range open 30%); DRY 64%, EXP 46%, DRY&EXP 22.4%; EP 3.07% (n 193), EPX 4.17% (n 262); names with news data 221
+
+T1 ACCEPTANCE (flips with an up gap >= 0.5 ATR in the push)
+  T1 held vs filled              [R] +0.650 (n 9385) vs +0.474 (n 2106) | diff +0.177 [t +0.9] | train +0.466 [t +1.4] | test +0.030 [t +0.1] | eras +0.130 +0.466 +0.526 -0.323 | hyp + -> fail
+  T1 per unit of risk            [RET_Rc] +0.417 (n 9385) vs +0.273 (n 2106) | diff +0.144 [t +1.1] | train +0.324 [t +1.4] | test +0.050 [t +0.3] | eras +0.233 +0.324 +0.349 -0.191 | hyp + -> fail
+  T1b out-of-range & held vs rest [R] +0.672 (n 3152) vs +0.598 (n 8339) | diff +0.074 [t +0.3] | train -0.062 [t -0.1] | test +0.146 [t +0.4] | eras -0.460 -0.062 +0.354 +0.181 | hyp + -> fail
+
+T2 SUPPLY ABSORPTION (volume dry-up, then expansion)
+  T2 dry&exp vs rest             [R] +0.419 (n 6295) vs +0.396 (n 22432) | diff +0.022 [t +0.2] | train -0.458 [t -2.1] | test +0.251 [t +2.0] | eras -0.244 -0.458 +0.634 +0.139 | hyp + -> fail
+  T2 per unit of risk            [RET_Rc] +0.252 (n 6295) vs +0.264 (n 22432) | diff -0.012 [t -0.2] | train -0.337 [t -2.1] | test +0.144 [t +1.7] | eras -0.156 -0.337 +0.407 +0.053 | hyp + -> fail
+  T2b dry&exp vs exp only        [R] +0.419 (n 6295) vs +0.455 (n 7071) | diff -0.036 [t -0.2] | train -0.381 [t -1.4] | test +0.120 [t +0.6] | eras -0.400 -0.381 +0.149 +0.279 | hyp + -> fail
+
+T3 FULL EPISODIC PIVOT (names with news-8-K data)
+  T3 EP vs rest                  [R] +0.579 (n 876) vs +0.383 (n 25299) | diff +0.196 [t +0.8] | train -0.555 [t -1.0] | test +0.500 [t +1.8] | eras -0.278 -0.555 +1.956 -0.056 | hyp + -> fail
+  T3 per unit of risk            [RET_Rc] +0.385 (n 876) vs +0.252 (n 25299) | diff +0.132 [t +0.9] | train -0.310 [t -0.9] | test +0.328 [t +2.1] | eras -0.162 -0.310 +1.273 -0.041 | hyp + -> fail
+  T3b EP vs plain gap-built      [R] +0.579 (n 876) vs +0.637 (n 6548) | diff -0.057 [t -0.2] | train -0.710 [t -1.5] | test +0.242 [t +0.8] | eras -0.112 -0.710 +1.545 -0.337 | hyp + -> fail
+  T3 descr. EPX (no catalyst) vs rest [R] +0.617 (n 1244) vs +0.392 (n 27483) | diff +0.225 [t +0.6] | train +0.343 [t +0.3] | test +0.248 [t +1.1] | eras -0.102 +0.343 +1.434 -0.277 | hyp + -> fail
+
+HOLDOUT (276 fresh names; one-sided t >= 1.65 and >= 3 of 4 eras)
+  T1 held vs filled                  [R] +0.760 (n 2260) vs +0.578 (n 452) | diff +0.183 [t +0.5] | eras -0.867 +0.514 +0.669 -0.157 | hyp + -> fail
+  T1b out-of-range & held            [R] +0.811 (n 705) vs +0.701 (n 2007) | diff +0.110 [t +0.4] | eras +0.291 -0.759 +0.933 +0.265 | hyp + -> fail
+  T2 dry&exp vs rest                 [R] +0.536 (n 1411) vs +0.432 (n 4877) | diff +0.105 [t +0.5] | eras +0.504 +0.055 +0.370 -0.170 | hyp + -> fail
+  T2b dry&exp vs exp only            [R] +0.536 (n 1411) vs +0.487 (n 1473) | diff +0.049 [t +0.2] | eras +0.808 -0.225 +0.061 -0.028 | hyp + -> fail
+  T3 EP vs rest                      [R] +0.200 (n 193) vs +0.395 (n 4736) | diff -0.195 [t -0.5] | eras -1.295 -1.049 +1.679 -0.005 | hyp + -> fail
+  T3 descr. EPX vs rest              [R] +0.428 (n 262) vs +0.456 (n 6026) | diff -0.029 [t -0.1] | eras -0.652 +0.097 +1.266 -0.275 | hyp + -> fail
+
+VERDICT 693: panel T1 HELD vs FILLED fail, T1b OUT&HELD vs rest fail, T2 DRY&EXP vs rest fail, T2b DRY&EXP vs EXP only fail, T3 EP vs rest fail, T3b EP vs plain gap-built fail | holdout T1 fail, T2 fail, T3 fail
