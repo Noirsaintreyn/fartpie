@@ -16,8 +16,11 @@ def client():
     from webull.core.client import ApiClient; from webull.data.data_client import DataClient
     os.environ.setdefault('WEBULL_OPENAPI_TOKEN_DIR', 'live/webull_token')
     if not os.getenv('WEBULL_APP_KEY') or not os.getenv('WEBULL_APP_SECRET'): sys.exit('WEBULL_APP_KEY / WEBULL_APP_SECRET not set')
+    sys.path.insert(0, ROOT); import webull_guard as G                      # Dec 10 2026: shared login gate - no login attempt while locked / broken
+    G.gate(False)
     api = ApiClient(os.environ['WEBULL_APP_KEY'], os.environ['WEBULL_APP_SECRET'], 'us'); api.add_endpoint('us', os.getenv('WEBULL_API_HOST', 'api.webull.com'))
-    return DataClient(api)
+    try: dc = DataClient(api); G.good(); return dc
+    except Exception as e: G.bad(e); raise
 def jsn(res, what, tries=4):
     for k in range(tries):
         if res.status_code == 200:

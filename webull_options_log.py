@@ -30,14 +30,16 @@ def client(interactive=False):
     approval, so every pull failed silently from Dec 2. interactive=True (Rey's own /gex): drop the stale token file and retry - Webull then sends a fresh
     approval request to the Webull app and the SDK waits up to 5 minutes for it. Scheduled jobs (interactive=False) never start a login request on their own:
     unattended, unapproved requests count toward Webull's 5-failure lockout (417 VERIFY_FAILURE_EXCEED_LIMIT)."""
+    import webull_guard as G                                                  # Dec 10 2026: shared login gate (417 hold, background callers wait for a good login)
     from webull.core.client import ApiClient
     from webull.data.data_client import DataClient
     os.environ.setdefault('WEBULL_OPENAPI_TOKEN_DIR', f'{LIVE}/webull_token')
+    G.gate(interactive)
     if not interactive and not os.path.exists(token_file()):
         raise RuntimeError('NO_TOKEN no approved Webull login saved - run /gex in Discord and approve the request in the Webull app')
     def make():
         api = ApiClient(os.environ['WEBULL_APP_KEY'], os.environ['WEBULL_APP_SECRET'], 'us'); api.add_endpoint('us', os.getenv('WEBULL_API_HOST', 'api.webull.com'))
-        return DataClient(api)
+        dc = DataClient(api); G.good(); return dc
     try:
         return make()
     except Exception as e:
@@ -46,11 +48,14 @@ def client(interactive=False):
             try: os.remove(token_file())
             except FileNotFoundError: pass
             log('webull: saved login token was expired/invalid - removed it; a new approval request goes to the Webull app (5 minutes to approve)')
-            return make()
-        raise
+            try: return make()
+            except Exception as e2: G.bad(e2); raise
+        G.bad(e); raise
 def webull_reason(e):
     """one-line, token-free reason for a failed live pull (shown under /gex)."""
     m = str(e)
+    if 'LOCKED_WAIT' in m: return 'Webull login is LOCKED - the bot is ' + m.split('LOCKED_WAIT ', 1)[1] + '; run /gex after that and approve the request in the Webull app'
+    if 'LOGIN_BROKEN' in m: return 'Webull login not working - run /gex and approve the request in the Webull app'
     if 'NO_TOKEN' in m: return 'no approved Webull login saved'
     if '417' in m or 'VERIFY_FAILURE' in m: return 'Webull login is LOCKED after failed verifications - wait a few hours before /gex again'
     if 'ERROR_INIT_TOKEN' in m or 'PENDING' in m: return 'the approval request was not approved within 5 minutes - run /gex again and approve it in the Webull app'

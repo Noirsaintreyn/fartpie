@@ -16,14 +16,23 @@ ET = 'America/New_York'; LIVE = os.getenv('LIVE_DIR', 'live')
 import logging
 for _n in ('webull', 'webull.core', 'webull.core.client'): logging.getLogger(_n).setLevel(logging.CRITICAL)   # the SDK logs request headers (incl. your access token) on errors: keep that out of logs/pastes
 _DC = {}
-def enabled(): return not _DC.get('off') and os.getenv('WEBULL_FEED', '1') != '0' and bool(os.getenv('WEBULL_APP_KEY')) and bool(os.getenv('WEBULL_APP_SECRET'))
+def enabled():
+    """Dec 10 2026: also false while the shared Webull login gate says no (locked / broken login) - callers use Yahoo, and no login attempt is made.
+    Re-checked on every call, so the feed comes back by itself once a /gex login succeeds."""
+    if _DC.get('off') or os.getenv('WEBULL_FEED', '1') == '0' or not os.getenv('WEBULL_APP_KEY') or not os.getenv('WEBULL_APP_SECRET'): return False
+    if 'c' in _DC: return True
+    try: import webull_guard as G; return G.allowed(False)
+    except Exception: return True
 def client():
     if 'c' not in _DC:
+        import webull_guard as G
         from webull.core.client import ApiClient
         from webull.data.data_client import DataClient
         os.environ.setdefault('WEBULL_OPENAPI_TOKEN_DIR', f'{LIVE}/webull_token')
+        G.gate(False)                                                         # no login attempt while locked / broken (each failed login extends Webull's lock)
         api = ApiClient(os.environ['WEBULL_APP_KEY'], os.environ['WEBULL_APP_SECRET'], 'us'); api.add_endpoint('us', os.getenv('WEBULL_API_HOST', 'api.webull.com'))
-        _DC['c'] = DataClient(api)
+        try: _DC['c'] = DataClient(api); G.good()
+        except Exception as e: G.bad(e); raise
     return _DC['c']
 def _json(res):
     if res.status_code != 200: raise RuntimeError(f'HTTP {res.status_code} {res.text[:160]}')
