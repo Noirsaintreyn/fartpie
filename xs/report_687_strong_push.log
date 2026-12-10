@@ -1,0 +1,36 @@
+
+A daily bull flips (677 set): 28813 flips; STRONG = PUSH_Z >= 1.42 sigma (10485 flips): mean R +0.49, losing 74% vs rest +0.35, losing 75% | strong minus rest +0.14 [t +0.9]
+  RVOL      (top vs bottom): +0.75R lose 73% (n 3648) vs +0.32R lose 76% (n 3187) | diff +0.43 [t +1.9] | train +0.31 [t +0.5] | test +0.53 [t +2.7] | eras -0.34 +0.31 +1.03 +0.43
+  GAPSHARE  (top vs bottom): +0.89R lose 73% (n 3122) vs +0.12R lose 75% (n 4046) | diff +0.76 [t +2.4] | train +0.95 [t +1.2] | test +0.60 [t +2.6] | eras -0.17 +0.95 +1.30 +0.37
+  CLOSELOC  (top vs bottom): +0.25R lose 73% (n 3609) vs +0.57R lose 76% (n 3249) | diff -0.32 [t -1.5] | train -0.27 [t -0.6] | test -0.29 [t -1.5] | eras -0.54 -0.27 -0.22 -0.28
+  VOLSURP   (top (bad) vs bottom): +0.78R lose 71% (n 3898) vs +0.45R lose 76% (n 3028) | diff +0.33 [t +1.2] | train +0.54 [t +0.6] | test +0.35 [t +1.6] | eras -0.28 +0.54 +1.03 +0.07
+  MKT       (SPY bull vs not): +0.37R lose 75% (n 8370) vs +0.94R lose 69% (n 2115) | diff -0.56 [t -1.2] | train -0.97 [t -1.0] | test -0.45 [t -0.9] | eras +0.62 -0.97 -0.66 -1.07
+  COMP      (score>=3 vs <=1): +0.63R lose 73% (n 3313) vs +0.50R lose 72% (n 2658) | diff +0.12 [t +0.5] | train -0.03 [t -0.1] | test +0.11 [t +0.6] | eras -0.04 -0.03 +0.31 +0.04
+  composite GOOD score: 0: +1.27R lose 63% n 312 | 1: +0.40R lose 74% n 2346 | 2: +0.38R lose 75% n 4514 | 3: +0.61R lose 74% n 2861 | 4: +0.73R lose 70% n 440 | 5: +0.58R lose 58% n 12
+
+B 15m bull flips, AAPL AMD MSFT NVDA QQQ 2018-2026: 2828 flips; STRONG = PUSH_Z >= 0.83 sigma (944 flips): mean R +0.89, losing 66% vs rest +0.43, losing 71% | strong minus rest +0.46 [t +1.5]
+  RVOL      (top vs bottom): +0.69R lose 64% (n 325) vs +1.40R lose 65% (n 288) | diff -0.71 [t -1.2] | train -1.14 [t -1.2] | test -0.45 [t -0.6] | eras +1.51 -1.14 +0.34 -1.57
+  GAPSHARE  (top vs bottom): +0.96R lose 69% (n 291) vs +0.63R lose 65% (n 333) | diff +0.33 [t +0.6] | train +0.41 [t +0.4] | test +0.24 [t +0.3] | eras -0.54 +0.41 +0.10 +0.55
+  CLOSELOC  (top vs bottom): +0.38R lose 66% (n 341) vs +0.94R lose 70% (n 306) | diff -0.57 [t -1.0] | train +0.39 [t +0.5] | test -1.02 [t -1.5] | eras -1.67 +0.39 -0.86 -0.93
+  VOLSURP   (top (bad) vs bottom): +0.57R lose 63% (n 336) vs +1.57R lose 65% (n 282) | diff -1.00 [t -1.5] | train -0.75 [t -0.8] | test -1.13 [t -1.3] | eras +0.97 -0.75 -0.45 -2.25
+  MKT       (SPY bull vs not): +1.01R lose 66% (n 702) vs +0.53R lose 66% (n 242) | diff +0.49 [t +0.8] | train -1.18 [t -0.8] | test +0.98 [t +1.4] | eras +1.15 -1.18 -0.78 +2.96
+  COMP      (score>=3 vs <=1): +0.76R lose 67% (n 289) vs +0.86R lose 63% (n 239) | diff -0.11 [t -0.2] | train -0.04 [t -0.0] | test -0.14 [t -0.2] | eras +0.75 -0.04 -1.46 +0.42
+  composite GOOD score: 0: -1.31R lose 75% n 36 | 1: +1.25R lose 61% n 203 | 2: +0.99R lose 67% n 416 | 3: +0.68R lose 68% n 251 | 4: +1.10R lose 59% n 37 | 5: +6.20R lose 0% n 1
+
+
+C 1h bull flips, 53 names, 2024-26: 2485 flips; STRONG = PUSH_Z >= 1.51 sigma (877 flips): mean R +0.64, losing 71% vs rest +0.18, losing 73% | strong minus rest +0.46 [t +1.4]
+  RVOL      (top vs bottom): +0.71R lose 69% (n 265) vs +0.89R lose 68% (n 291) | diff -0.18 [t -0.3] | by year 2024 +1.10 2025 -0.21 2026 -1.23
+  GAPSHARE  (top vs bottom): +1.03R lose 66% (n 278) vs +0.20R lose 73% (n 283) | diff +0.83 [t +1.3] | by year 2024 +1.70 2025 +1.21 2026 -0.15
+  CLOSELOC  (top vs bottom): +0.71R lose 69% (n 310) vs +1.00R lose 70% (n 274) | diff -0.29 [t -0.4] | by year 2024 -0.57 2025 -0.92 2026 +0.89
+  VOLSURP   (top (bad) vs bottom): +0.93R lose 66% (n 322) vs +0.22R lose 76% (n 253) | diff +0.71 [t +1.1] | by year 2024 +0.08 2025 +2.00 2026 +0.39
+  MKT       (SPY bull vs not): +0.88R lose 69% (n 718) vs -0.45R lose 78% (n 159) | diff +1.33 [t +2.3] | by year 2024 +nan 2025 +1.79 2026 -0.01
+  COMP      (score>=3 vs <=1): +1.21R lose 65% (n 268) vs +0.54R lose 73% (n 237) | diff +0.67 [t +0.9] | by year 2024 +0.26 2025 +0.32 2026 -0.16
+  composite GOOD score: 0: +0.67R lose 53% n 17 | 1: +0.53R lose 74% n 220 | 2: +0.29R lose 73% n 372 | 3: +1.08R lose 65% n 217 | 4: +2.27R lose 59% n 46 | 5: -2.79R lose 100% n 5
+
+PASS per tell (A rule + B/C same sign):
+  RVOL: A False (test +0.53 t +2.7) | B same sign False | C same sign False -> PASS False
+  GAPSHARE: A False (test +0.60 t +2.6) | B same sign True | C same sign True -> PASS False
+  CLOSELOC: A False (test -0.29 t -1.5) | B same sign False | C same sign False -> PASS False
+  VOLSURP: A False (test +0.35 t +1.6) | B same sign True | C same sign False -> PASS False
+  MKT: A False (test -0.45 t -0.9) | B same sign True | C same sign True -> PASS False
+  COMP: A False (test +0.11 t +0.6) | B same sign False | C same sign True -> PASS False
