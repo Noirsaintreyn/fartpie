@@ -16,15 +16,19 @@ def available():
     try: return sorted(d for d in os.listdir(WG.OPT) if os.path.isdir(f'{WG.OPT}/{d}'))
     except Exception: return []
 
+LAST_ERR = {}                                                         # Dec 10 2026: why the live Webull pull failed, per symbol (shown under /gex)
 def build(sym):
     """-> (summary dict, heatmap PNG bytes, asof 'YYYY-MM-DD', file name). Raises SystemExit if no chain was logged for sym."""
     import webull_greeks as WG, gex_heatmap as GH
     sym = sym.strip().upper(); now = pd.Timestamp.now(tz='America/New_York').tz_localize(None)
+    LAST_ERR[sym] = ''
     try:                                                              # Nov 24 2026 (Rey): any time, any optionable ticker - pull the chain live from Webull; after hours it returns the last close
         import webull_options_log as WL
-        df = WL.fetch_flat(sym, days=21, band=.08); f = 'live'; asof = f'{now:%Y-%m-%d}'
+        df = WL.fetch_flat(sym, days=21, band=.08, interactive=True); f = 'live'; asof = f'{now:%Y-%m-%d}'   # Dec 10 2026: interactive = may renew the Webull login (approve in the app)
     except BaseException as e:                                        # live pull failed -> the last saved chain (previous day's)
-        print(f'  ! /gex live chain {sym}: {str(e)[:80]}; using saved chain', flush=True)
+        try: import webull_options_log as WL; LAST_ERR[sym] = WL.webull_reason(e)
+        except Exception: LAST_ERR[sym] = str(e)[:120]
+        print(f'  ! /gex live chain {sym}: {LAST_ERR[sym]}; using saved chain', flush=True)
         df, f = WG.load(sym); asof = os.path.basename(f)[:10]
     s = WG.summarize(sym, df, now); M, S, lv = GH.matrix(df, now)
     p = os.path.join(tempfile.gettempdir(), f'gex_{sym}.png'); GH.render(sym, M, S, lv, p, asof)

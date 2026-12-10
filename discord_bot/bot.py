@@ -230,7 +230,8 @@ async def gex_cmd(inter: discord.Interaction, ticker: str = 'QQQ'):
         return await inter.followup.send(f'Could not pull an option chain for {t} (no live data and none saved). Saved: ' + (', '.join(have) if have else 'none'))
     except Exception as e: return await inter.followup.send(f'Could not build {t} greeks: {str(e)[:200]}')
     stale = (datetime.now(NYTZ).date() - datetime.strptime(asof, '%Y-%m-%d').date()).days > 3
-    await inter.followup.send(gexcmd.text(t, s, asof + (' (live)' if fn == 'live' else ' (saved chain)')) + ('\n:warning: chain is more than 3 days old' if stale else ''), file=discord.File(io.BytesIO(png), filename=f'{t}_gex.png'))
+    why = '' if fn == 'live' else (getattr(gexcmd, 'LAST_ERR', {}).get(t) or '')          # Dec 10 2026: say WHY the live Webull pull failed
+    await inter.followup.send(gexcmd.text(t, s, asof + (' (live)' if fn == 'live' else ' (saved chain)')) + ('\n:warning: chain is more than 3 days old' if stale else '') + (f'\n:no_entry: live Webull pull failed: {why}' if why else ''), file=discord.File(io.BytesIO(png), filename=f'{t}_gex.png'))
 
 
 @tree.command(name='pcv', description='Put/call volume chart, rank, z-score and whether the P/C VOL signal is on, with backtest')

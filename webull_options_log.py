@@ -11,7 +11,7 @@ RUN:
   python3 webull_options_log.py --oi-refresh        08:30 ET next morning: re-pull and save <date>_oi.csv with the prior-close open interest (what the model needs at 09:30)
 SCHEDULE (Mac): launchd / cron  10 16 * * 1-5  and  30 8 * * 1-5  (ET).
 Limits: snapshot = 20 option symbols per request, so a 45-day +-12% QQQ chain is a few hundred calls; the script paces itself and retries."""
-import argparse, gzip, json, os, sys, time
+import argparse, gzip, json, os, re, sys, time
 import pandas as pd
 from dotenv import load_dotenv
 load_dotenv()
@@ -23,12 +23,42 @@ def log(m):
     with open(f'{LIVE}/webull_options_log.log', 'a') as f: f.write(line + '\n')
 import logging
 for _n in ('webull', 'webull.core', 'webull.core.client'): logging.getLogger(_n).setLevel(logging.CRITICAL)   # SDK error logs echo request headers incl. the access token
-def client():
+def token_file():
+    return os.path.join(os.environ.get('WEBULL_OPENAPI_TOKEN_DIR', f'{LIVE}/webull_token'), 'token.txt')
+def client(interactive=False):
+    """Dec 10 2026: the SDK sends the SAVED token to Webull first; if Webull marks it EXPIRED / INVALID the SDK raises at once and never asks for a new
+    approval, so every pull failed silently from Dec 2. interactive=True (Rey's own /gex): drop the stale token file and retry - Webull then sends a fresh
+    approval request to the Webull app and the SDK waits up to 5 minutes for it. Scheduled jobs (interactive=False) never start a login request on their own:
+    unattended, unapproved requests count toward Webull's 5-failure lockout (417 VERIFY_FAILURE_EXCEED_LIMIT)."""
     from webull.core.client import ApiClient
     from webull.data.data_client import DataClient
     os.environ.setdefault('WEBULL_OPENAPI_TOKEN_DIR', f'{LIVE}/webull_token')
-    api = ApiClient(os.environ['WEBULL_APP_KEY'], os.environ['WEBULL_APP_SECRET'], 'us'); api.add_endpoint('us', os.getenv('WEBULL_API_HOST', 'api.webull.com'))
-    return DataClient(api)
+    if not interactive and not os.path.exists(token_file()):
+        raise RuntimeError('NO_TOKEN no approved Webull login saved - run /gex in Discord and approve the request in the Webull app')
+    def make():
+        api = ApiClient(os.environ['WEBULL_APP_KEY'], os.environ['WEBULL_APP_SECRET'], 'us'); api.add_endpoint('us', os.getenv('WEBULL_API_HOST', 'api.webull.com'))
+        return DataClient(api)
+    try:
+        return make()
+    except Exception as e:
+        m = str(e)
+        if interactive and ('EXPIRED' in m or 'INVALID' in m) and '417' not in m and 'VERIFY_FAILURE' not in m:
+            try: os.remove(token_file())
+            except FileNotFoundError: pass
+            log('webull: saved login token was expired/invalid - removed it; a new approval request goes to the Webull app (5 minutes to approve)')
+            return make()
+        raise
+def webull_reason(e):
+    """one-line, token-free reason for a failed live pull (shown under /gex)."""
+    m = str(e)
+    if 'NO_TOKEN' in m: return 'no approved Webull login saved'
+    if '417' in m or 'VERIFY_FAILURE' in m: return 'Webull login is LOCKED after failed verifications - wait a few hours before /gex again'
+    if 'ERROR_INIT_TOKEN' in m or 'PENDING' in m: return 'the approval request was not approved within 5 minutes - run /gex again and approve it in the Webull app'
+    if 'EXPIRED' in m or 'INVALID' in m: return 'Webull login token expired/invalid'
+    if 'WEBULL_APP_KEY' in m or 'WEBULL_APP_SECRET' in m: return 'Webull API keys are not set on this server'
+    if '401' in m or '403' in m: return 'Webull rejected the API key (401/403) - check WEBULL_APP_KEY / SECRET'
+    if '429' in m: return 'Webull rate limit (429) - try again in a minute'
+    return re.sub(r'token:\S+', 'token:***', m)[:120]
 def js(res, what, tries=4):
     for k in range(tries):
         if res.status_code == 200:
@@ -71,9 +101,11 @@ def snap(dc, syms):
     return out
 
 _DC = {}
-def fetch_flat(sym, days=14, band=.07):
-    """Nov 24 2026: live chain for ONE name, same flat schema as the daily CSV (used to draw the heatmap at signal time). Narrower than the daily log (default 14 days, +-7%) so it stays quick."""
-    dc = _DC.get('dc') or _DC.setdefault('dc', client())
+def fetch_flat(sym, days=14, band=.07, interactive=False):
+    """Nov 24 2026: live chain for ONE name, same flat schema as the daily CSV (used to draw the heatmap at signal time). Narrower than the daily log (default 14 days, +-7%) so it stays quick.
+    Dec 10 2026: interactive=True from /gex (see client()); a failed pull drops the cached client so the next call logs in again."""
+    try: dc = _DC.get('dc') or _DC.setdefault('dc', client(interactive))
+    except BaseException: _DC.pop('dc', None); raise
     last = spot(dc, sym); cs = contracts(dc, sym, last, days, band)
     if not cs: raise RuntimeError(f'no contracts for {sym}')
     ss = snap(dc, [osym(c) for c in cs if osym(c)]); by = {osym(c): c for c in cs}; asof = now_et().strftime('%Y-%m-%d %H:%M:%S')
