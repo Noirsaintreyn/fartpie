@@ -1,0 +1,13 @@
+
+A 15m, AAPL AMD MSFT NVDA QQQ 2018 -> 2026-10: real 25919 / placebo 22126 first touches (fixed race)
+  daily z:  |z| 0.5: real 50% vs random 48% (+2.2 pts, t +2.2)  |z| 1: real 47% vs random 48% (-1.4 pts, t -1.4)  |z| 1.5: real 49% vs random 50% (-0.8 pts, t -0.7)  |z| 2: real 48% vs random 48% (-0.4 pts, t -0.3)  |z| 2.5: real 54% vs random 48% (+5.7 pts, t +2.8)  |z| 3: real 48% vs random 46% (+2.0 pts, t +0.7)
+     real minus random: |z|>=2 +1.8 pts [t +1.6] | |z|<=1 +0.7 pts [t +1.0] | real |z|>=2 minus real |z|<=1: +0.8 pts | train 19-21 |z|>=2 edge +1.8 [t +1.0] | test 18+22+ |z|>=2 edge +1.8 [t +1.3]
+  weekly z:  |z| 0.5: real 43% vs random 46% (-2.4 pts, t -1.2)  |z| 1: real 48% vs random 44% (+3.6 pts, t +1.7)  |z| 1.5: real 47% vs random 47% (+0.0 pts, t +0.0)  |z| 2: real 51% vs random 48% (+3.2 pts, t +0.9)  |z| 2.5: real 57% vs random 45% (+11.1 pts, t +2.3)  |z| 3: real 50% vs random 47% (+2.7 pts, t +0.4)
+     real minus random: |z|>=2 +5.5 pts [t +2.1] | |z|<=1 +0.0 pts [t +0.0] | real |z|>=2 minus real |z|<=1: +7.6 pts | train 19-21 |z|>=2 edge +6.3 [t +1.5] | test 18+22+ |z|>=2 edge +4.8 [t +1.4]
+
+
+B Yahoo 1h, 53 names, 2024-26: real 91572 / placebo 77584 first touches (fixed race)
+  daily z:  |z| 0.5: real 50% vs random 49% (+0.2 pts, t +0.3)  |z| 1: real 50% vs random 50% (+0.2 pts, t +0.3)  |z| 1.5: real 51% vs random 50% (+0.9 pts, t +1.3)  |z| 2: real 51% vs random 51% (+0.2 pts, t +0.2)  |z| 2.5: real 50% vs random 49% (+1.2 pts, t +1.0)  |z| 3: real 49% vs random 52% (-3.0 pts, t -1.8)
+     real minus random: |z|>=2 +0.0 pts [t +0.0] | |z|<=1 +0.1 pts [t +0.3] | real |z|>=2 minus real |z|<=1: +0.6 pts
+  weekly z:  |z| 0.5: real 47% vs random 46% (+0.9 pts, t +0.8)  |z| 1: real 48% vs random 47% (+1.4 pts, t +1.3)  |z| 1.5: real 45% vs random 48% (-2.4 pts, t -1.8)  |z| 2: real 42% vs random 46% (-4.6 pts, t -2.7)  |z| 2.5: real 42% vs random 44% (-1.1 pts, t -0.5)  |z| 3: real 42% vs random 45% (-3.9 pts, t -1.3)
+     real minus random: |z|>=2 -3.4 pts [t -2.7] | |z|<=1 +1.0 pts [t +1.4] | real |z|>=2 minus real |z|<=1: -5.6 pts
