@@ -1,0 +1,53 @@
+689: 28813 daily bull flips; TURN available on 84% (24173); median TURN 0.0081/day
+All flips: NEXT mean +0.012 ATR (share negative 49%), R mean +0.40; train NEXT +0.037 | test +0.001
+  ATRP terciles (train cuts 0.02465 / 0.03932): NEXT +0.009 / +0.006 / +0.020 | R +0.22 / +0.23 / +0.78
+  ABVOL terciles (train cuts 0.8672 / 1.275): NEXT +0.009 / +0.011 / +0.015 | R +0.31 / +0.42 / +0.47
+  TURN terciles (train cuts 0.005951 / 0.01025): NEXT +0.014 / +0.001 / +0.015 | R +0.28 / +0.32 / +0.56
+
+H1 (lead): high ATRP & high ABVOL (A) vs low ATRP & low ABVOL (B); hypothesis A - B < 0
+  H1 [NEXT] A +0.025 (n 4228) vs B +0.000 (n 3300) | diff +0.025 [t +0.8] | train +0.087 [t +1.0] | test +0.003 [t +0.1] | eras +0.115 +0.087 +0.031 -0.045 | hyp sign - -> fail
+  H1 [R] A +0.754 (n 4228) vs B +0.227 (n 3300) | diff +0.528 [t +1.6] | train +1.572 [t +1.8] | test +0.154 [t +0.6] | eras +0.299 +1.572 +0.213 +0.255 | hyp sign - -> fail
+  also high ATRP & high ABVOL vs all other flips:
+  H1b [NEXT] A +0.025 (n 4228) vs B +0.009 (n 24585) | diff +0.016 [t +0.6] | train +0.069 [t +0.9] | test -0.002 [t -0.1] | eras +0.110 +0.069 +0.023 -0.041 | hyp sign - -> fail
+  H1b [R] A +0.754 (n 4228) vs B +0.339 (n 24585) | diff +0.416 [t +1.9] | train +1.081 [t +1.8] | test +0.209 [t +1.1] | eras +0.539 +1.081 -0.176 +0.454 | hyp sign - -> fail
+
+H2 (paper): inside the top ATRP third, LOW TURN (A) vs HIGH TURN (B); hypothesis A - B < 0
+  H2 [NEXT] A +0.022 (n 1279) vs B +0.025 (n 4479) | diff -0.002 [t -0.1] | train +0.074 [t +0.8] | test -0.039 [t -1.1] | eras -0.118 +0.074 -0.010 -0.061 | hyp sign - -> fail
+  H2 [R] A +0.532 (n 1279) vs B +0.871 (n 4479) | diff -0.339 [t -1.3] | train -0.906 [t -1.8] | test -0.151 [t -0.6] | eras +0.903 -0.906 -0.391 +0.072 | hyp sign - -> fail
+
+Grids, TEST (2018 + 2022+):
+  grid ATRP (rows low/mid/high) x ABVOL (cols low/mid/high), mean NEXT  [n]
+    -0.004 [2256] | -0.000 [2518] | +0.014 [1832]
+    +0.010 [2211] | -0.018 [2509] | -0.013 [2562]
+    +0.011 [1499] | +0.027 [1627] | -0.001 [3088]
+  grid ATRP (rows low/mid/high) x ABVOL (cols low/mid/high), mean R  [n]
+    +0.165 [2256] | +0.243 [2518] | +0.317 [1832]
+    -0.262 [2211] | -0.009 [2509] | +0.174 [2562]
+    +0.148 [1499] | +0.154 [1627] | +0.319 [3088]
+  grid ATRP (rows low/mid/high) x TURN (cols low/mid/high), mean NEXT  [n]
+    +0.004 [2664] | -0.009 [2222] | +0.004 [759]
+    -0.018 [1465] | -0.009 [2328] | -0.005 [2468]
+    -0.012 [864] | +0.012 [931] | +0.026 [3155]
+  grid ATRP (rows low/mid/high) x TURN (cols low/mid/high), mean R  [n]
+    +0.143 [2664] | +0.277 [2222] | +0.690 [759]
+    +0.019 [1465] | -0.100 [2328] | -0.038 [2468]
+    +0.132 [864] | +0.292 [931] | +0.283 [3155]
+Grids, TRAIN (2019-21):
+  grid ATRP (rows low/mid/high) x ABVOL (cols low/mid/high), mean NEXT  [n]
+    +0.010 [1044] | +0.045 [1088] | +0.017 [772]
+    +0.052 [941] | +0.032 [970] | +0.045 [992]
+    -0.013 [919] | +0.027 [845] | +0.097 [1140]
+  grid ATRP (rows low/mid/high) x ABVOL (cols low/mid/high), mean R  [n]
+    +0.360 [1044] | +0.349 [1088] | -0.299 [772]
+    +0.863 [941] | +0.811 [970] | +0.863 [992]
+    +1.636 [919] | +2.320 [845] | +1.933 [1140]
+  grid ATRP (rows low/mid/high) x TURN (cols low/mid/high), mean NEXT  [n]
+    +0.033 [1361] | -0.012 [781] | +0.057 [307]
+    +0.070 [663] | +0.045 [979] | +0.019 [808]
+    +0.095 [415] | +0.007 [679] | +0.021 [1324]
+  grid ATRP (rows low/mid/high) x TURN (cols low/mid/high), mean R  [n]
+    +0.161 [1361] | -0.083 [781] | +0.039 [307]
+    +1.114 [663] | +0.911 [979] | +0.728 [808]
+    +1.365 [415] | +1.530 [679] | +2.271 [1324]
+
+VERDICT 689: H1 NEXT fail, H1 R fail, H2 NEXT fail, H2 R fail
