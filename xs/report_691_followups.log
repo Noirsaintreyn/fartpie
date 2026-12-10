@@ -1,0 +1,113 @@
+691: 28813 flips matched; R reproduces 677: corr 1.0000, max abs diff 0.000
+cuts: GAPSHARE top third >= 0.493, RVOL top third >= 1.114; base P(RUN3) 42.1%, mean R +0.40
+
+A  GAP SIGN (any cause, +-1 ATR in the 5 sessions to the flip)
+  DGAP on 4.0% of flips, UGAP on 15.2%
+  H_A1 DGAP vs rest              [R] +0.179 (n 1152) vs +0.409 (n 27661) | diff -0.230 [t -0.8] | train -0.793 [t -1.2] | test -0.001 [t -0.0] | eras -0.012 -0.793 -0.136 +0.050 | hyp - -> fail
+  H_A2 UGAP vs rest              [R] +0.766 (n 4375) vs +0.334 (n 24438) | diff +0.432 [t +1.5] | train +0.690 [t +0.8] | test +0.380 [t +1.8] | eras -0.474 +0.690 +0.967 +0.263 | hyp + -> fail
+  descriptive: down gaps on earnings days -0.07R (n 344) vs non-earnings down gaps +0.10R (n 651); no DGAP +0.41R
+
+B  DAYS SINCE EVENT: mean R [95% CI] (n), all years | test only
+  earnings, gap up:
+    lag  0: +0.39 [-0.20, +0.98] (n 1748) | test +0.23 [-0.40, +0.85] (n 1302)
+    lag  1: +1.46 [+0.57, +2.35] (n 444) | test +1.07 [+0.08, +2.07] (n 325)
+    lag  2: +0.89 [-0.26, +2.04] (n 252) | test +0.60 [-0.53, +1.74] (n 180)
+    lag  3: +1.12 [-0.20, +2.45] (n 222) | test +1.43 [-0.26, +3.11] (n 164)
+    lag  4: +0.91 [-0.23, +2.04] (n 190) | test +0.65 [-0.72, +2.02] (n 127)
+    lag  5: +0.42 [-0.47, +1.31] (n 232) | test -0.02 [-1.04, +1.01] (n 161)
+    lag  6: +0.53 [-0.60, +1.66] (n 183) | test +0.05 [-1.20, +1.30] (n 123)
+    lag  7: +1.38 [-0.29, +3.05] (n 184) | test +1.07 [-0.97, +3.10] (n 116)
+    lag  8: +0.61 [-0.58, +1.80] (n 195) | test +0.33 [-1.13, +1.80] (n 126)
+    lag  9: +1.69 [+0.13, +3.26] (n 158) | test +1.11 [-0.60, +2.81] (n 107)
+    lag 10: +0.11 [-0.71, +0.93] (n 175) | test +0.09 [-0.93, +1.11] (n 125)
+  earnings, gap down:
+    lag  0: -0.34 [-1.00, +0.32] (n 238) | test -0.49 [-1.25, +0.26] (n 177)
+    lag  1: +0.27 [-0.61, +1.14] (n 197) | test +0.05 [-1.01, +1.11] (n 136)
+    lag  2: +0.55 [-0.58, +1.68] (n 190) | test -0.35 [-1.16, +0.45] (n 132)
+    lag  3: +0.51 [-0.44, +1.45] (n 194) | test +0.04 [-0.93, +1.01] (n 134)
+    lag  4: -0.03 [-1.00, +0.95] (n 188) | test -0.01 [-1.20, +1.17] (n 136)
+    lag  5: +0.25 [-0.57, +1.06] (n 209) | test +0.14 [-0.88, +1.17] (n 153)
+    lag  6: +1.00 [-0.44, +2.44] (n 181) | test +0.65 [-0.40, +1.69] (n 113)
+    lag  7: +1.30 [+0.07, +2.52] (n 204) | test +1.21 [-0.29, +2.70] (n 158)
+    lag  8: +0.36 [-0.97, +1.68] (n 180) | test -0.56 [-1.19, +0.06] (n 116)
+    lag  9: +0.59 [-0.84, +2.02] (n 168) | test +0.49 [-1.37, +2.35] (n 126)
+    lag 10: +0.47 [-0.40, +1.34] (n 184) | test +0.48 [-0.68, +1.65] (n 129)
+  any gap >= +1 ATR:
+    lag  0: +0.74 [-0.03, +1.52] (n 3035) | test +0.45 [-0.12, +1.03] (n 2186)
+    lag  1: +1.07 [+0.16, +1.98] (n 586) | test +0.75 [-0.22, +1.72] (n 439)
+    lag  2: +0.90 [-0.27, +2.07] (n 294) | test +0.64 [-0.63, +1.91] (n 212)
+    lag  3: +0.20 [-0.88, +1.27] (n 271) | test +0.03 [-1.14, +1.21] (n 228)
+    lag  4: +0.79 [-0.63, +2.22] (n 189) | test +0.10 [-1.03, +1.23] (n 132)
+    lag  5: +0.87 [-0.36, +2.10] (n 239) | test +0.12 [-0.77, +1.01] (n 163)
+    lag  6: +0.25 [-0.78, +1.29] (n 190) | test +0.34 [-0.92, +1.61] (n 129)
+    lag  7: +1.18 [-0.37, +2.74] (n 188) | test +1.35 [-0.53, +3.24] (n 135)
+    lag  8: +0.72 [-0.27, +1.71] (n 194) | test +0.70 [-0.57, +1.96] (n 135)
+    lag  9: +1.01 [-0.05, +2.08] (n 159) | test +0.77 [-0.37, +1.91] (n 115)
+    lag 10: +0.62 [-0.33, +1.58] (n 173) | test +0.40 [-0.79, +1.59] (n 126)
+  any gap <= -1 ATR:
+    lag  0: -0.13 [-1.64, +1.38] (n 61) | test +0.25 [-1.83, +2.34] (n 41)
+    lag  1: -0.30 [-1.69, +1.08] (n 276) | test +0.67 [-0.51, +1.84] (n 144)
+    lag  2: +0.03 [-0.72, +0.77] (n 249) | test +0.15 [-0.83, +1.13] (n 165)
+    lag  3: +0.66 [-0.31, +1.64] (n 313) | test +0.08 [-0.72, +0.88] (n 185)
+    lag  4: +0.33 [-0.72, +1.38] (n 253) | test -0.25 [-1.18, +0.68] (n 179)
+    lag  5: -0.23 [-1.00, +0.55] (n 261) | test -0.26 [-1.08, +0.56] (n 173)
+    lag  6: -0.08 [-0.74, +0.57] (n 268) | test +0.06 [-0.74, +0.87] (n 172)
+    lag  7: +0.52 [-0.33, +1.37] (n 290) | test +0.20 [-0.62, +1.01] (n 180)
+    lag  8: +0.69 [-0.74, +2.12] (n 252) | test +0.18 [-1.60, +1.96] (n 166)
+    lag  9: +0.27 [-0.84, +1.39] (n 216) | test +0.55 [-0.95, +2.05] (n 155)
+    lag 10: +0.80 [+0.03, +1.58] (n 222) | test +0.64 [-0.38, +1.66] (n 154)
+
+C  OVERLAP between flags: P(column | row) and phi
+                  F_GAP           F_SD          F_EUP          F_VOL   share of flips
+  F_GAP    100% phi+1.00     4% phi-0.05    20% phi+0.22    40% phi+0.06   28.6%
+  F_SD      20% phi-0.05   100% phi+1.00    19% phi+0.08    58% phi+0.12   6.5%
+  F_EUP     59% phi+0.22    13% phi+0.08   100% phi+1.00    75% phi+0.27   9.9%
+  F_VOL     33% phi+0.06    11% phi+0.12    21% phi+0.27   100% phi+1.00   35.0%
+  train OLS R ~ flags: F_GAP +0.28 [t +0.9], F_SD +0.18 [t +0.4], F_EUP +0.26 [t +0.7], F_VOL -0.33 [t -1.0]
+  kept (train): ['F_GAP', 'F_EUP', 'F_SD']; score distribution 0: 62.7% R +0.28, 1: 30.1% R +0.51, 2: 6.6% R +0.92, 3: 0.6% R +1.63
+  C score>=2 vs 0                [R] +0.980 (n 2077) vs +0.281 (n 18072) | diff +0.699 [t +2.4] | train +0.877 [t +1.2] | test +0.699 [t +2.4] | eras -0.248 +0.877 +1.582 +0.414 | hyp + -> fail
+
+D  TAIL TARGET P(run >= 3 ATR during the trade)
+  D F_GAP                        [RUN3] +0.405 (n 8245) vs +0.427 (n 20568) | diff -0.021 [t -1.5] | train -0.019 [t -0.6] | test -0.025 [t -1.6] | eras -0.033 -0.019 -0.003 -0.036 | hyp + -> fail
+  D F_SD                         [RUN3] +0.509 (n 1884) vs +0.415 (n 26929) | diff +0.094 [t +5.6] | train +0.114 [t +3.1] | test +0.091 [t +5.0] | eras +0.067 +0.114 +0.105 +0.090 | hyp + -> PASS
+  D F_EUP                        [RUN3] +0.447 (n 2856) vs +0.418 (n 25957) | diff +0.029 [t +1.6] | train +0.017 [t +0.6] | test +0.037 [t +1.5] | eras +0.004 +0.017 +0.067 +0.026 | hyp + -> fail
+  D F_VOL                        [RUN3] +0.435 (n 10098) vs +0.413 (n 18715) | diff +0.022 [t +1.8] | train +0.011 [t +0.3] | test +0.029 [t +2.3] | eras +0.028 +0.011 +0.066 +0.003 | hyp + -> fail
+  D UGAP                         [RUN3] +0.425 (n 4375) vs +0.420 (n 24438) | diff +0.005 [t +0.3] | train +0.018 [t +0.3] | test +0.003 [t +0.2] | eras -0.009 +0.018 +0.032 -0.008 | hyp + -> fail
+  D DGAP                         [RUN3] +0.369 (n 1152) vs +0.423 (n 27661) | diff -0.054 [t -1.6] | train -0.131 [t -2.1] | test -0.014 [t -0.4] | eras +0.010 -0.131 -0.098 +0.026 | hyp - -> fail
+
+E  EVENT PATHS: mean (close_k - close_flip) / ATR at k = -10 -5 -1 0 +1 +2 +5 +10 | +1..+10 overnight sum, intraday sum
+  all flips      -1.77 -1.79 -1.13 +0.00 +0.01 +0.01 +0.03 +0.11 | ON +0.18 ID -0.07 (n 28772)
+  gap-built on   -1.83 -1.84 -1.32 +0.00 +0.03 +0.01 +0.02 +0.16 | ON +0.24 ID -0.08 (n 8232)
+  gap-built off  -1.74 -1.77 -1.05 +0.00 +0.00 +0.02 +0.03 +0.09 | ON +0.16 ID -0.07 (n 20540)
+  sweep+disp on  -2.44 -2.83 -1.99 +0.00 +0.01 -0.03 -0.06 +0.03 | ON +0.19 ID -0.16 (n 1883)
+  sweep+disp off -1.72 -1.71 -1.07 +0.00 +0.01 +0.02 +0.03 +0.12 | ON +0.18 ID -0.06 (n 26889)
+  up gap on      -2.57 -2.66 -2.06 +0.00 +0.05 +0.02 +0.04 +0.12 | ON +0.18 ID -0.06 (n 4366)
+  up gap off     -1.62 -1.63 -0.96 +0.00 +0.01 +0.01 +0.02 +0.11 | ON +0.18 ID -0.07 (n 24406)
+  down gap on    -0.31 -0.29 -1.33 +0.00 -0.10 -0.08 -0.18 -0.43 | ON -0.23 ID -0.20 (n 1152)
+  down gap off   -1.83 -1.85 -1.12 +0.00 +0.02 +0.02 +0.03 +0.13 | ON +0.20 ID -0.06 (n 27620)
+  all, test      -1.81 -1.83 -1.14 +0.00 +0.00 -0.01 -0.00 +0.06 | ON +0.13 ID -0.07 (n 20061)
+  chart: /tmp/claude-0/-home-claude/6d3c83e1-1a4a-5a0a-8647-c2590d1d30a4/scratchpad/report691_paths.png
+
+F  OVERNIGHT vs INTRADAY inside trades by 20-session median $vol quintile (train cuts): bp per session, train | test; breakeven per side for nights only
+  Q1 ($0M+): train night +17.4 day -1.4 (breakeven 8.7bp/side, 95,850 sessions) | test night +9.4 day -1.9 (breakeven 4.7bp/side, 179,959 sessions)
+  Q2 ($8M+): train night +12.0 day -5.5 (breakeven 6.0bp/side, 82,721 sessions) | test night +3.1 day -3.6 (breakeven 1.5bp/side, 183,693 sessions)
+  Q3 ($33M+): train night +9.2 day -2.8 (breakeven 4.6bp/side, 90,065 sessions) | test night +1.9 day -3.4 (breakeven 1.0bp/side, 128,028 sessions)
+  Q4 ($88M+): train night +8.4 day -1.6 (breakeven 4.2bp/side, 92,934 sessions) | test night +3.8 day -1.7 (breakeven 1.9bp/side, 151,770 sessions)
+  Q5 ($200M+): train night +8.4 day -2.1 (breakeven 4.2bp/side, 92,107 sessions) | test night +2.9 day -1.5 (breakeven 1.5bp/side, 204,910 sessions)
+
+G  DAILY CONTEXT AT THE PRIOR SESSION CLOSE ON INTRADAY FLIPS
+  15m (5 names, 2018-26): 2828 flips with daily context; on-rates D_GAP 21%, D_VOL 16%, D_BULL 70%
+  G D_GAP                        [R] +0.479 (n 583) vs +0.609 (n 2245) | diff -0.130 [t -0.4] | train -0.150 [t -0.3] | test -0.184 [t -0.5] | eras -0.210 -0.150 -0.093 -0.244 | hyp + -> fail
+  G D_VOL                        [R] +0.013 (n 445) vs +0.689 (n 2383) | diff -0.675 [t -2.1] | train -0.809 [t -1.3] | test -0.653 [t -1.7] | eras -0.348 -0.809 -1.229 -0.384 | hyp + -> fail
+  G D_BULL                       [R] +0.558 (n 1973) vs +0.638 (n 855) | diff -0.080 [t -0.3] | train +0.201 [t +0.3] | test -0.309 [t -0.8] | eras -0.555 +0.201 -0.070 -0.501 | hyp + -> fail
+  1h (53 names, 2024-26): 2485 flips with daily context; on-rates D_GAP 20%, D_VOL 14%, D_BULL 49%
+  G D_GAP                        [R] -0.118 (n 498) vs +0.460 (n 1987) | diff -0.578 [t -1.6] | by year 2024 -0.672 2025 -0.475 2026 -0.638
+  G D_VOL                        [R] +0.178 (n 355) vs +0.372 (n 2130) | diff -0.194 [t -0.5] | by year 2024 -0.556 2025 -0.606 2026 +0.599
+  G D_BULL                       [R] +0.509 (n 1222) vs +0.184 (n 1263) | diff +0.325 [t +0.7] | by year 2024 +1.179 2025 +0.499 2026 -0.725
+
+H  ATTENTION WITHOUT NEWS: ABVOL top third & |flip-day move| top third, no earnings reaction in [t-4, t] vs with one (hyp: no-news worse)
+  cuts ABVOL >= 1.27, |move| >= 1.21 ATR: 6070 attention flips, 36% with earnings
+  H no-news vs news              [R] +0.483 (n 3871) vs +0.556 (n 2199) | diff -0.073 [t -0.3] | train +0.122 [t +0.2] | test -0.198 [t -0.8] | eras +0.790 +0.122 -0.546 -0.319 | hyp - -> fail
+  H (tail) no-news vs news       [RUN3] +0.473 (n 3871) vs +0.467 (n 2199) | diff +0.007 [t +0.3] | train +0.037 [t +0.9] | test -0.007 [t -0.3] | eras +0.038 +0.037 -0.043 +0.001 | hyp - -> fail
+
+VERDICT 691: A1 DGAP fail, A2 UGAP fail, C score fail, D F_GAP fail, D F_SD PASS, D F_EUP fail, D F_VOL fail, D UGAP fail, D DGAP fail, G 15m D_GAP fail, G 15m D_VOL fail, G 15m D_BULL fail, H attention fail

@@ -1,0 +1,17 @@
+691b: 28813 flips; RISK (ATR) median 1.42; F_SD 2.06 vs rest 1.38
+(1) RUN3 by RISK tercile (train cuts 1.17 / 1.61); base rate by tercile 34% / 40% / 50%; F_SD share by tercile 0.0% / 1.3% / 16.6%
+  RISK T1 F_SD vs not            [RUN3] +nan (n 0) vs +0.341 (n 8524) | diff +nan [t +nan] | train +nan [t +nan] | test +nan [t +nan] | eras +nan +nan +nan +nan | hyp + -> fail
+  RISK T2 F_SD vs not            [RUN3] +0.439 (n 123) vs +0.404 (n 9546) | diff +0.035 [t +0.9] | train +0.009 [t +0.1] | test +0.047 [t +1.0] | eras +0.024 +0.009 +0.039 +0.065 | hyp + -> fail
+  RISK T3 F_SD vs not            [RUN3] +0.514 (n 1761) vs +0.497 (n 8859) | diff +0.017 [t +1.0] | train +0.041 [t +1.2] | test +0.010 [t +0.5] | eras -0.027 +0.041 +0.036 +0.006 | hyp + -> fail
+(2) linear probability RUN3 ~ F_SD + RISK + RISK^2, month-clustered
+  all  : F_SD +0.013 [t +0.8], RISK +0.173 [t +10.3] (n 28813)
+  train: F_SD +0.035 [t +1.1], RISK +0.146 [t +3.9] (n 8711)
+  test : F_SD +0.007 [t +0.4], RISK +0.194 [t +11.9] (n 20102)
+  era 17-18: F_SD -0.015
+  era 19-21: F_SD +0.035
+  era 22-23: F_SD +0.024
+  era 24-26: F_SD +0.002
+(3) risk-scaled targets
+  P(peak >= 2x initial risk)     [RUN2R] +0.398 (n 1884) vs +0.414 (n 26929) | diff -0.017 [t -1.0] | train -0.022 [t -0.6] | test -0.011 [t -0.7] | eras -0.017 -0.022 -0.008 -0.010 | hyp + -> fail
+  trade return / initial risk    [RET_Rc] +0.402 (n 1884) vs +0.251 (n 26929) | diff +0.151 [t +1.4] | train -0.178 [t -0.8] | test +0.309 [t +2.8] | eras +0.375 -0.178 +0.442 +0.185 | hyp + -> fail
+  P(peak >= 1x risk): F_SD 57% vs 58%; >= 3x: 29% vs 32%
