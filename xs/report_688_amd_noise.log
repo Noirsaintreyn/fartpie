@@ -1,0 +1,18 @@
+
+A 15m, AAPL AMD MSFT NVDA QQQ 2018-2026: 1992 bull flips (from the 2nd bar of the session); after a same-day noise-band sweep (M) 34%, flip closes above the band 30%, both (AMD) 6%
+  H1 after a sweep under the band vs not: +0.39R lose 71% (n 675) vs +0.45R lose 71% | diff -0.05 [t -0.1] | train -0.78 [t -1.4] | test +0.29 [t +0.6] | eras +1.38 -0.78 -0.21 +0.28
+  H2 sweep + close above the band vs all others: -0.01R lose 70% (n 112) vs +0.45R lose 71% | diff -0.46 [t -0.9] | train +0.62 [t +0.5] | test -1.03 [t -2.2] | eras -1.74 +0.62 -0.48 -1.10
+  (context) flip closes above the band vs not: +0.40R lose 70% (n 603) vs +0.44R lose 72% | diff -0.04 [t -0.1] | train +0.59 [t +0.9] | test -0.30 [t -0.7] | eras -1.78 +0.59 +0.39 -0.32
+    AAPL: M diff -0.61
+    AMD: M diff +0.84
+    MSFT: M diff -0.36
+    NVDA: M diff -0.54
+    QQQ: M diff +0.43
+
+
+B 1h, 53 names, 2024-26: 1265 bull flips (from the 2nd bar of the session); after a same-day noise-band sweep (M) 18%, flip closes above the band 55%, both (AMD) 5%
+  H1 after a sweep under the band vs not: +0.31R lose 75% (n 225) vs +0.34R lose 74% | diff -0.03 [t -0.1] | by year 2024 +0.38 2025 -0.17 2026 -0.18
+  H2 sweep + close above the band vs all others: +0.20R lose 73% (n 63) vs +0.34R lose 74% | diff -0.14 [t -0.1] | by year 2024 -0.01 2025 -0.09 2026 -0.22
+  (context) flip closes above the band vs not: +0.35R lose 74% (n 692) vs +0.31R lose 74% | diff +0.04 [t +0.1] | by year 2024 -0.09 2025 -0.24 2026 +0.54
+
+PASS = False
