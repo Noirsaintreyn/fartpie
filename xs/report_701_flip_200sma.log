@@ -1,0 +1,38 @@
+
+DAILY S&P px>=5 (high-prob universe): 13490 flips | X200 29.8%  ABOVE 39.7%  BELOW 30.5%
+  X200  n   4024 mean +3.29% median -3.28% win 30.7% | per risk +0.57
+  ABOVE n   5350 mean +1.92% median -3.12% win 27.7% | per risk +0.43
+  BELOW n   4116 mean +2.42% median -3.81% win 25.6% | per risk +0.31
+  X200 minus rest: train +1.84% [t +1.4] | test +0.93% [t +1.3] | all +1.15% [t +1.8] | eras 2018 -0.51% 19-21 +1.84% 22-23 +1.43% 24-26 +0.73%
+  -> fail
+
+DAILY all names in the 695 table: 28727 flips | X200 29.5%  ABOVE 33.0%  BELOW 37.5%
+  X200  n   8474 mean +2.62% median -4.10% win 27.0% | per risk +0.33
+  ABOVE n   9484 mean +1.78% median -3.58% win 25.5% | per risk +0.26
+  BELOW n  10769 mean +3.45% median -5.01% win 23.4% | per risk +0.21
+  X200 minus rest: train +0.33% [t +0.1] | test +0.00% [t +0.0] | all -0.04% [t -0.0] | eras 2018 -0.58% 19-21 +0.33% 22-23 +0.78% 24-26 -0.75%
+  -> fail
+
+DAILY fresh-name holdout (692): 6288 flips | X200 29.3%  ABOVE 32.6%  BELOW 38.0%
+  X200  n   1845 mean +2.51% median -4.20% win 28.6% | per risk +0.40
+  ABOVE n   2052 mean +2.35% median -3.66% win 27.2% | per risk +0.40
+  BELOW n   2391 mean +1.96% median -5.04% win 23.5% | per risk +0.19
+  X200 minus rest: train -0.92% [t -0.5] | test +1.06% [t +1.1] | all +0.37% [t +0.4] | eras 2018 -1.57% 19-21 -0.92% 22-23 -0.18% 24-26 +3.26%
+  -> holdout confirm: no
+
+sub-$5 coverage: 79% of 1504 flips have 200+ days of bars
+
+SUB-$5 DAILY ALERT (winsorized 1/99): 1184 flips | X200 26.0%  ABOVE 15.1%  BELOW 58.9%
+  X200  n    308 mean +10.15% median -6.92% win 28.2%
+  ABOVE n    179 mean +11.89% median -5.83% win 26.8%
+  BELOW n    697 mean +11.43% median -7.62% win 26.7%
+  X200 minus rest: train -6.58% [t -0.7] | test +0.85% [t +0.2] | all -1.38% [t -0.4] | eras 2018 +nan% 19-21 -6.58% 22-23 -1.27% 24-26 +1.52%
+  -> fail
+
+1h large caps are 2024-26 only (no train years): descriptive
+  X200  n   6794 mean +0.03% median -1.42% win 26.6% per risk +0.00
+  ABOVE n  29837 mean +0.08% median -1.51% win 24.8% per risk +0.05
+  BELOW n  21363 mean +0.31% median -2.14% win 25.2% per risk +0.08
+  X200 minus rest -0.15% [t -1.2]
+
+VERDICT 701: daily S&P px>=5 fail, daily all fail, holdout no, sub-$5 fail
