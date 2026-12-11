@@ -163,7 +163,7 @@ def chart(tk, q, info, kind, out):
 
 def score_line(r, sel):
     if sel == 'online':
-        return (f"Online score {r['oscore']:.2f} (cut {r['ocut']:.2f} = the top 20% of the model's scores over the last year; refit today on the last 300 exited S&P flips, 35 features) "
+        return (f"Online score {r['oscore']:.2f} (cut {r['ocut']:.2f} = the top 20% of the model's scores over the last year; refit today on the last 300 exited S&P flips, 36 features incl. the stock's own shrunk win rate) "
                 f"· frozen 2019-21 score {r['score']:.2f} (its cut {REF['cut']:.2f})")
     return f"Frozen score {r['score']:.2f} (cut {REF['cut']:.2f}; the top 20% of daily S&P flips) · {sel}"
 
@@ -257,7 +257,7 @@ def scan(mode='close', dry=False, any_day=False):
                    + score_line(r, SEL) + "\n"
                    f"Exit = the daily vector's bear flip: a close below {info['stop']:.2f} today ({risk:.1%} under; the line ratchets up). No other stop.\n"
                    f"{RG.vix_line(gate)}\n"
-                   + (f"Backtest 2017-12 to 2026-10 (705b), {K} slots + VIX gate: +16.4%/yr, Sharpe 0.95, max DD -27.5% (frozen selector +15.8%, 0.87, -35.1%)." if SEL == 'online' else
+                   + (f"Backtest 2018-07 to 2026-10 (708 POOL), {K} slots + VIX gate: +19.4%/yr, Sharpe 1.06, max DD -22.6%, 41% of trades green (without the stock win rate +17.2%, 0.98, -27.5%)." if SEL == 'online' else
                       f"Backtest 2018-26, {K} slots + VIX gate: {bt['book6']['cagr']:+.1%}/yr, max DD {bt['book6']['maxdd']:.1%}, {bt['book6']['win']:.0%} of trades green."))
             if post(txt, [png] if png else None, dry=dry):
                 st['seen'].append(key)

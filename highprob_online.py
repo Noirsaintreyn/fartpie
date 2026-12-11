@@ -1,4 +1,4 @@
-"""Dec 10 2026: ONLINE high-prob selector (research report 705b 'W_O300'; Rey: "this is the current top model").
+"""Dec 10 2026: ONLINE high-prob selector (research report 705b 'W_O300'; Rey: "this is the current top model"). Dec 11 2026: + PRATE (708 POOL, replaced W_O300 by the declared rule).
 Every run it rebuilds the S&P daily bull flips of the last ~3 years from the same daily bars the bot downloads, computes ~35 features per flip
 (all known at that flip's close), and for each day refits a logistic regression (C=0.1, standardized on the window) on the 300 most recently EXITED flips,
 then scores that day's flips. Today's flip qualifies when its score >= the 80th percentile of the model's own scores over the prior 365 days
@@ -15,7 +15,8 @@ import highprob as HP
 HERE = os.path.dirname(os.path.abspath(__file__))
 SECT = {k.replace('.', '-'): v for k, v in json.load(open(os.path.join(HERE, 'sp500_sectors.json'))).items()}
 F9 = HP.REF['features']
-FW = F9 + ['VIXREL', 'VIXZ', 'SPYRV', 'SPYCTA', 'SPYDCTA', 'N1', 'RVR', 'SBULL', 'SREL', 'NEG', 'PCZ', 'SKZ', 'HASOPT', 'LDV', 'HWIN', 'HN', 'WDAY', 'MSIN', 'MCOS', 'WBULL', 'WD', 'OWNCTA', 'CORR', 'BETA', 'NFL', 'FL60']
+FW = F9 + ['VIXREL', 'VIXZ', 'SPYRV', 'SPYCTA', 'SPYDCTA', 'N1', 'RVR', 'SBULL', 'SREL', 'NEG', 'PCZ', 'SKZ', 'HASOPT', 'LDV', 'HWIN', 'HN', 'WDAY', 'MSIN', 'MCOS', 'WBULL', 'WD', 'OWNCTA', 'CORR', 'BETA', 'NFL', 'FL60',
+                'PRATE']   # Dec 11 2026 (708 POOL): the stock's own win rate over ALL its exited flips, shrunk to the market rate: (wins + 20 x pooled) / (n + 20)
 WINDOW, C_REG, COST = 300, 0.1, 0.0004
 RX_CACHE = os.path.join(HP.LIVE, 'earn_rx'); os.makedirs(RX_CACHE, exist_ok=True)
 
@@ -106,7 +107,13 @@ def build(D, vix, today, need_earn=True, days_back=800):
         ex = g[g.exit.notna()].sort_values('exit')
         for ix, t in zip(g.index, g.t):
             m = ex[ex.exit < t].tail(10); hw.append((ix, m.y.mean() if len(m) else np.nan)); hn.append((ix, float(len(m))))
-    Z['HWIN'] = pd.Series(dict(hw)); Z['HN'] = pd.Series(dict(hn)); Z = Z[Z.get('old', pd.Series(False, index=Z.index)).ne(True)].copy()
+    Z['HWIN'] = pd.Series(dict(hw)); Z['HN'] = pd.Series(dict(hn))
+    ev = Z[Z.exit.notna()].sort_values('exit')[['exit', 'tk', 'y']].values; sw, sn, pr = {}, {}, {}; gw = gn = 0.0; p = 0   # PRATE (708 POOL), point in time
+    for ix in Z.sort_values('t').index:
+        t = Z.at[ix, 't']
+        while p < len(ev) and ev[p][0] < t: sw[ev[p][1]] = sw.get(ev[p][1], 0.0) + ev[p][2]; sn[ev[p][1]] = sn.get(ev[p][1], 0.0) + 1; gw += ev[p][2]; gn += 1; p += 1
+        tk = Z.at[ix, 'tk']; pr[ix] = (sw.get(tk, 0.0) + 20 * (gw / gn if gn else 0.3)) / (sn.get(tk, 0.0) + 20)
+    Z['PRATE'] = pd.Series(pr); Z = Z[Z.get('old', pd.Series(False, index=Z.index)).ne(True)].copy()
     X = Z[FW].astype(float).replace([np.inf, -np.inf], np.nan).clip(-50, 50); Z[FW] = X.fillna(X.median())
     return Z.sort_values('t').reset_index(drop=True)
 
