@@ -356,8 +356,12 @@ def step(B, U, st, X15, book='LC', dry=False, p5_fn=p5_all, post_fn=post, sink=N
                 _save(ST_F, dict(st, pos={**st['pos'], **({key: new} if new else {})}))          # write-ahead: never re-post after a crash
                 txt = text(book, kind, tk, tf, float(price), B, SS, ref, atrp); png = chart(tk, tf, SS, kind, float(price), B, ref)
                 if kind == 'EARLY':                                                                # Dec 10 2026: VIX gate state shown (not blocking: the 5m alerts are untested, report 699)
-                    try: import risk_gate as RG; txt += '\n' + RG.vix_line()
-                    except Exception as e: log('vix gate line', str(e)[:60])
+                    try:
+                        import risk_gate as RG; txt += '\n' + RG.vix_line()
+                        if book == 'SC':                                                           # Dec 10 2026 (Rey): SPY CTA flow tag on the small-cap book (703), prior close
+                            cg = RG.spy_cta(B, same_close=False); txt += '\n' + RG.cta_line(cg)
+                            if not dry: RG.log_cta_tag(tk, B, float(price), cg, f'fast_watch_{tf}')
+                    except Exception as e: log('gate / cta line', str(e)[:60])
                 mid = post_fn(txt, png, reply_to=(pos or {}).get('msg') if kind != 'EARLY' else None, channel=ch)
                 if kind == 'EARLY' and new is not None:
                     new['msg'] = mid

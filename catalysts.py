@@ -243,6 +243,13 @@ def scorecard(tk, asof, atrp, gr=None, shares=None):
     rows.append(('Short interest', 'unavailable' if si is None or si.get('pct') is None else f"{si['pct']:.0%} of shares short" + (f" · {si['dtc']:.1f} days to cover" if si.get('dtc') == si.get('dtc') else '') + (' · HIGH' if hs else ''), '+' if hs else '0', ((_s2('si') + ' vs regular ' + (f"{sf['all']['reg']['reach']:.0%}")) if hs else ('regular sub-$5: ' + _s2('reg'))) + ' · no points yet' if sf and si is not None and si.get('pct') is not None else ''))
     sim = filing_change(tk, asof); ft = FS.get('filing', {}); ch = sim is not None and sim <= ft.get('cut', 0)
     rows.append(('Filing text vs last year', 'unavailable' if sim is None else (f"CHANGED (similarity {sim:.3f})" if ch else f"similar ({sim:.3f})"), '0', ('changed: ' + _st(ft.get('changed')) + ' vs same: ' + _st(ft.get('same')) + ' · no edge, not graded') if ft else ''))
+    try:                                                                   # Dec 10 2026 (Rey: 'add it to the grade'): SPY CTA proxy cutting -> -1 point (report 703; lead, 94 flips)
+        import risk_gate as RG
+        now = pd.Timestamp.now(tz='America/New_York').tz_localize(None); live = asof.normalize() == now.normalize() and now.hour * 60 + now.minute < 16 * 60 + 5
+        cg = RG.spy_cta(asof, same_close=not live); cut = cg['state'] == 'cutting'; pts -= cut
+        rows.append(('SPY CTA flow', 'unknown' if cg['state'] == 'unknown' else f"{cg['state'].upper()} ({cg['prev']:+.2f} -> {cg['pos']:+.2f})", '-' if cut else ('+' if cg['state'] == 'adding' else '0'),
+                     'cutting days: -1.2% avg, 21% reached +30% (94 flips) vs +11% / 32% otherwise · -1 point, lead (703)' if cut else 'cutting days avg -1.2% (94 flips); flat +11%, adding +15% · no points unless cutting'))
+    except Exception as e: print(f'  ! cta grade: {str(e)[:60]}')
     grd = 'A' if pts >= 2 else ('B' if pts == 1 else ('C' if pts == 0 else 'D'))
     return dict(grade=grd, pts=int(pts), cohort=FS.get('grades', {}).get(grd), cohort_test=FS.get('grades_test', {}).get(grd), rows=rows)
 

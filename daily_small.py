@@ -146,6 +146,10 @@ def scan(dry=False, asof_check=True):
             report_card.make_card(a, rep or '\n\n', D[tk], path, card, REF, name=nm.title() if nm else None)
             try: import risk_gate as RG; gl = RG.vix_line(RG.vix_gate(a['day'])) + ' (shown only: report 699 found no gate that helps the sub-$5 flips)\n'   # Dec 10 2026
             except Exception: gl = ''
+            try:                                                                                                       # Dec 10 2026 (Rey): SPY CTA flow tag, report 703 (tag + forward log, not a rule)
+                import risk_gate as RG; cg = RG.spy_cta(a['day'], same_close=True); gl += RG.cta_line(cg) + '\n'
+                if not dry: RG.log_cta_tag(tk, a['day'], a['px'], cg, 'daily_small')
+            except Exception as e: print('  ! cta tag', str(e)[:60])
             cap = f"\U0001f4c8 DAILY BUY {tk}{' \u00b7 GRADE ' + a['grade'] if a.get('grade') else ''} \u00b7 sub-$5 high-vol group \u00b7 daily flip {a['day']:%a %b %d} close {a['px']:.2f} \u00b7 level {a['lev']:.2f}\n" + gl + __import__('catalysts').SIGN
             pages = ([fcard] if fcard else []) + [card]
             try:
@@ -153,7 +157,7 @@ def scan(dry=False, asof_check=True):
             except Exception as e: print('  ! pages 2-3', str(e)[:100])
             print(cap); sent = True if dry else post(cap, pages)
         except Exception as e: print('  ! report card', str(e)[:100])
-        if not sent: full = t + ('\n\n' + sc_text(a) if a.get('sc') else '') + ('\n\n' + rep if rep else ''); print(full); (None if dry else post(full, ([fcard] if fcard else []) + ([path] if path else []) or None))
+        if not sent: full = t + ('\n' + gl.rstrip() if 'gl' in dir() and gl else '') + ('\n\n' + sc_text(a) if a.get('sc') else '') + ('\n\n' + rep if rep else ''); print(full); (None if dry else post(full, ([fcard] if fcard else []) + ([path] if path else []) or None))
         st['pos'][tk] = dict(px=a['px'], day=str(a['day']), lev=a['lev'], atrp=float(a['F']['ATRP']))
     print(f'daily_small: {len(D)} names, {len(fired)} alerts, {len(exits)} exits')
     if not dry: save_state(st)
