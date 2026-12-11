@@ -7,7 +7,8 @@
 
 Where a gate BLOCKS new entries (passed its declared test):
   VIX relief  -> signal-model posts CHM / NEG / PCZ / SKW (699) and the high-prob daily bot (697 B3)
-  Name relief -> the large-cap book (live_screener allocate, 404)
+  Name relief -> the large-cap book (live_screener allocate, 404) ONLY with NAMEGATE=1: off by default since the Dec 10 re-check on the
+                 current universe (ratio >= 1.5): 2019-21 DD -7.6% vs -23.4%, but 2024-26 CAGR +11.7% vs +31.5% and 2026 YTD +14.2% vs +33.5%
 Where the gate is only SHOWN on the alert (failed or untested): PCV, the sub-$5 daily alert, the 5m fast-watch alerts.
 Fails open: if VIX cannot be read the state is 'unknown' and nothing is blocked. RISKGATE_OFF=1 turns every block off (states still shown)."""
 import json, os, time

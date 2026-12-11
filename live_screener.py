@@ -342,7 +342,7 @@ def replay_track(H, elig, track='15m', carry=None):
     for t in T: t['track'] = track
     return T
 
-NAMEGATE = os.getenv('NAMEGATE', '1') == '1'                                     # Dec 10 2026 (Rey: 'rewire the risk management'): report 404 N2 own-vol relief
+NAMEGATE = os.getenv('NAMEGATE', '0') == '1'                                     # Dec 10 2026: report 404 N2 own-vol relief. OFF by default: on the current universe (S&P, ratio >= 1.5) it cut 2019-23 drawdowns but cost 2024-26 (CAGR +11.7% vs +31.5%, 2026 YTD +14.2% vs +33.5%); NAMEGATE=1 turns it on (Rey decides)
 NAMEGATE_START = pd.Timestamp(os.getenv('NAMEGATE_START', '2026-12-11 04:00'))      # gate new entries from here (earlier trades are not re-judged)
 NAME_STATES = {}                                                                  # tk -> risk_gate.name_rv_states(15m bars), filled by scan()
 def name_gate_blocks(t):
