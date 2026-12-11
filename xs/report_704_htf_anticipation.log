@@ -1,0 +1,26 @@
+704: 12164 daily bull flips with the weekly not bull (1136 names); promoted 30%; by era 2018 30% 19-21 35% 22-23 27% 24-26 23%
+
+A  promotion odds: TEST AUC full 0.755 vs distance only 0.761; by era (full/D): 2018 0.701/0.708 19-21 0.734/0.723 22-23 0.755/0.758 24-26 0.758/0.766
+   coef (std units): D -1.07, SLOPE +0.18, AGE +0.06, STR +0.17, RVOL +0.04, MKT -0.01, POS -0.15
+   P(weekly flips) by distance tercile (cuts 0.94 / 2.38 weekly ATR): near train 55% test 51% | mid train 32% test 23% | far train 17% test 10%
+   STR high vs low (test, inside each distance tercile): near 55% vs 45% | mid 25% vs 20% | far 11% vs 9%
+   RVOL high vs low (test, inside each distance tercile): near 54% vs 47% | mid 25% vs 21% | far 11% vs 9%
+   MKT high vs low (test, inside each distance tercile): near 50% vs 52% | mid 22% vs 29% | far 9% vs 14%
+
+B  better entry: ANT (buy the daily flip, weekly exit if the weekly flips) vs WAIT (buy the weekly flip) vs DAILY (daily exit)
+  [near] n 3928 promoted 52% | mean ANT +0.88% WAIT +0.96% DAILY +1.32% | win ANT 16% | days held ANT 165 WAIT 149 DAILY 67 | promoted: entry +4.9% cheaper (median), ANT +8.15% vs WAIT +1.84%; not promoted ANT -6.99%
+    ANT - WAIT             n   3928 | train +0.82% [t +1.1] test -0.45% [t -1.1] all -0.08% | eras 2018 -1.22% 19-21 +0.82% 22-23 +0.29% 24-26 -1.44% -> fail
+    ANT - DAILY            n   3928 | train -0.28% [t -0.2] test -0.51% [t -0.6] all -0.44% | eras 2018 +0.39% 19-21 -0.28% 22-23 +2.09% 24-26 -3.37% -> fail
+  [mid] n 3962 promoted 26% | mean ANT +0.27% WAIT +0.06% DAILY +0.98% | win ANT 21% | days held ANT 108 WAIT 76 DAILY 63 | promoted: entry +16.8% cheaper (median), ANT +20.08% vs WAIT +0.25%; not promoted ANT -6.65%
+    ANT - WAIT             n   3962 | train +3.75% [t +2.5] test -1.24% [t -2.6] all +0.20% | eras 2018 -1.33% 19-21 +3.75% 22-23 -0.50% 24-26 -2.53% -> fail
+    ANT - DAILY            n   3962 | train -0.60% [t -0.5] test -0.75% [t -2.5] all -0.71% | eras 2018 -0.57% 19-21 -0.60% 22-23 -0.16% 24-26 -1.53% -> fail
+  [far] n 4170 promoted 12% | mean ANT +1.43% WAIT +1.22% DAILY +0.06% | win ANT 21% | days held ANT 81 WAIT 36 DAILY 59 | promoted: entry +30.4% cheaper (median), ANT +56.74% vs WAIT +10.20%; not promoted ANT -6.09%
+    ANT - WAIT             n   4170 | train +4.54% [t +1.7] test -1.43% [t -1.6] all +0.21% | eras 2018 +0.64% 19-21 +4.54% 22-23 -0.53% 24-26 -2.81% -> fail
+    ANT - DAILY            n   4170 | train -0.26% [t -0.3] test +1.99% [t +1.7] all +1.37% | eras 2018 +1.46% 19-21 -0.26% 22-23 +4.59% 24-26 -0.28% -> fail
+  [all] n 12060 promoted 30% | mean ANT +0.87% WAIT +0.75% DAILY +0.77% | win ANT 19% | days held ANT 117 WAIT 86 DAILY 63 | promoted: entry +9.5% cheaper (median), ANT +18.38% vs WAIT +2.55%; not promoted ANT -6.48%
+    ANT - WAIT             n  12060 | train +3.04% [t +1.9] test -1.05% [t -2.0] all +0.11% | eras 2018 -0.71% 19-21 +3.04% 22-23 -0.28% 24-26 -2.32% -> fail
+    ANT - DAILY            n  12060 | train -0.38% [t -0.4] test +0.29% [t +0.5] all +0.10% | eras 2018 +0.39% 19-21 -0.38% 22-23 +2.22% 24-26 -1.59% -> fail
+  S&P names only, near:
+    ANT - WAIT (S&P)       n   1803 | train +1.43% [t +1.5] test +0.41% [t +1.0] all +0.73% | eras 2018 -0.96% 19-21 +1.43% 22-23 +1.44% 24-26 -0.87% -> fail
+
+VERDICT 704: primary (near tercile, ANT - WAIT) fail
