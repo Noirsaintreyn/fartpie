@@ -11,6 +11,7 @@ Rule (frozen in live_data/highprob_ref.json, fit on 2019-21 only):
   fills     buy at the flip close, sell at the close that ends the bull state (Rey's fills) -> a 15:40 ET PREVIEW (flip forming, use a
             market-on-close order) and a 16:20 ET CONFIRM on the final bar.
 Backtest (697 B3, 2018-26, 6 slots): +15.6%/yr, Sharpe 0.88, max DD -28.6%, trade win rate 40%; without the gate +7.3%, DD -35.8%.
+Dec 10 2026 (Rey): the selector is now the ONLINE 300-flip learner (highprob_online.py, report 705b W_O300); the frozen 695 score is shown and used only if the online model fails.
 Discord: HIGHPROB_CHANNEL_ID (falls back to OPS_CHANNEL_ID, then the large-cap channel with a [HIGH-PROB] prefix).
   python3 highprob.py --mode close --dry       scan the last completed bar, print only
   python3 highprob.py --mode preview --dry     scan the forming bar (during the session)"""
@@ -160,10 +161,17 @@ def chart(tk, q, info, kind, out):
     fig.tight_layout(); fig.savefig(out, dpi=110, facecolor=BG); plt.close(fig); return out
 
 
+def score_line(r, sel):
+    if sel == 'online':
+        return (f"Online score {r['oscore']:.2f} (cut {r['ocut']:.2f} = the top 20% of the model's scores over the last year; refit today on the last 300 exited S&P flips, 35 features) "
+                f"· frozen 2019-21 score {r['score']:.2f} (its cut {REF['cut']:.2f})")
+    return f"Frozen score {r['score']:.2f} (cut {REF['cut']:.2f}; the top 20% of daily S&P flips) · {sel}"
+
+
 def scan(mode='close', dry=False, any_day=False):
     """mode 'preview': the forming bar at ~15:40 ET (posts 'flip forming' / 'exit likely'); 'close': the final bar (books entries/exits)."""
     t0 = time.time(); today = now_et().normalize(); st = load_state(); st.setdefault('preview', {})
-    names = universe(); D = get_daily(names + ['SPY', 'IWM'])
+    names = universe(); D = get_daily(names + ['SPY', 'IWM'], period='10y')                 # Dec 10 2026: 10y so the online model's weekly vector / stock history are warmed up
     if 'SPY' not in D or 'IWM' not in D: raise RuntimeError('SPY/IWM daily bars missing')
     if not any_day and D['SPY'].index[-1] != today: print(f"  last bar {D['SPY'].index[-1]:%Y-%m-%d} is not today: nothing to do"); return None
     spy_reg = pd.Series(np.asarray(run_state_machine(D['SPY'][['open', 'high', 'low', 'close']].assign(datetime=D['SPY'].index))[0]), index=D['SPY'].index)
@@ -186,9 +194,20 @@ def scan(mode='close', dry=False, any_day=False):
         q = D[tk]
         try:
             F, info = features(tk, q, spy_reg, iwm, earnings_reactions(tk, q.index)); s = score(F); rows.append(dict(tk=tk, score=s, F=F, info=info))
-            print(f"  flip {tk:6s} score {s:.3f} {'QUALIFIES' if s >= REF['cut'] else ''}  " + ' '.join(f'{k} {v:.2f}' for k, v in F.items() if v == v))
+            print(f"  flip {tk:6s} score {s:.3f} {'frozen-qualifies' if s >= REF['cut'] else ''}  " + ' '.join(f'{k} {v:.2f}' for k, v in F.items() if v == v))
         except Exception as e: print(f'  ! features {tk}: {str(e)[:70]}')
-    top = sorted([r for r in rows if r['score'] >= REF['cut']], key=lambda r: -r['score'])
+    SEL = 'online'; oinfo = {}
+    try:                                                                                     # Dec 10 2026 (Rey): the online 300-flip learner (705b W_O300) is the selector; frozen score shown
+        import highprob_online as HO
+        OT, oinfo = HO.online(D, day); om = {r.tk: r for r in OT.itertuples()} if len(OT) else {}
+        for r in rows:
+            o = om.get(r['tk']); r['oscore'] = float(o.score) if o is not None and o.score == o.score else np.nan; r['ocut'] = oinfo.get('cut', np.nan)
+        top = sorted([r for r in rows if r['oscore'] == r['oscore'] and r['oscore'] >= r['ocut']], key=lambda r: -r['oscore'])
+        print(f"  online model: refit on the last {HO.WINDOW} exited flips (from {oinfo.get('window_from')}), cut {oinfo.get('cut', float('nan')):.3f}, {oinfo.get('secs')}s; " + ', '.join(f"{r['tk']} {r['oscore']:.3f}" for r in rows))
+    except Exception as e:
+        SEL = 'frozen (online model failed: ' + str(e)[:60] + ')'; print('  ! online model failed, using the frozen selector:', str(e)[:120])
+        for r in rows: r['oscore'] = np.nan; r['ocut'] = np.nan
+        top = sorted([r for r in rows if r['score'] >= REF['cut']], key=lambda r: -r['score'])
     print(f"highprob {mode} {day:%Y-%m-%d}: {len(D) - 2} names, {len(flips)} daily flips, {len(top)} qualify, {len(exits)} exits; {RG.vix_line(gate)}; {time.time() - t0:.0f}s")
     dk = f'{day:%Y-%m-%d}'
     # ---------------- exits (always, gate or not)
@@ -209,7 +228,7 @@ def scan(mode='close', dry=False, any_day=False):
     if top and gate['open'] is False and RG.blocks(gate):
         key = f'GATE|{mode}|{dk}'
         if key not in st['seen'] and post(f"⏸️ HIGH-PROB: {len(top)} flip(s) qualified {'(forming)' if mode == 'preview' else 'on the close'} but the {RG.vix_line(gate)}. No buys today: "
-                                          + ', '.join(f"{r['tk'].replace('-', '.')} {r['score']:.2f}" for r in top) + ". (697: the gate took the book from +7.3% to +15.6% a year.)", dry=dry): st['seen'].append(key)
+                                          + ', '.join(f"{r['tk'].replace('-', '.')} {r['oscore'] if r['oscore'] == r['oscore'] else r['score']:.2f}" for r in top) + ". (697: the gate took the book from +7.3% to +15.6% a year.)", dry=dry): st['seen'].append(key)
         if not dry: save_state(st)
         return top, exits
     for k, r in enumerate(top):
@@ -223,9 +242,9 @@ def scan(mode='close', dry=False, any_day=False):
             except Exception as e: print('  ! chart', str(e)[:80])
             txt = (f"\U0001f3af HIGH-PROB {name}: daily vector flip FORMING ({info['px']:.2f} at {now_et():%H:%M} ET). "
                    + (f"If it holds, the rule BUYS AT THE CLOSE (market-on-close); slot {held + k + 1}/{K}.\n" if slot else f"All {K} slots are full: tracked, not bought.\n")
-                   + f"Score {r['score']:.2f} (cut {REF['cut']:.2f}; the top 20% of daily S&P flips) · {RG.vix_line(gate)}\n"
+                   + score_line(r, SEL) + f" · {RG.vix_line(gate)}\n"
                    f"Exit = the daily vector's bear flip: a close below {info['stop']:.2f} ({risk:.1%} under). No other stop.")
-            if post(txt, [png] if png else None, dry=dry): st['seen'].append(key); st['preview'][f'{tk}|{dk}'] = r['score']
+            if post(txt, [png] if png else None, dry=dry): st['seen'].append(key); st['preview'][f'{tk}|{dk}'] = r['oscore'] if r['oscore'] == r['oscore'] else r['score']
         else:
             key = f'{tk}|B|{dk}'
             if key in st['seen']: continue
@@ -235,13 +254,14 @@ def scan(mode='close', dry=False, any_day=False):
             bt = REF['bt']
             txt = ((f"\U0001f3af HIGH-PROB BUY {name} · daily vector flip on the {day:%a %b %d} close {info['px']:.2f} · slot {held + 1}/{K} (1/{K} of the book)\n" if slot else
                     f"⭐ HIGH-PROB {name} qualified (daily flip, close {info['px']:.2f}) but all {K} slots are full: not bought.\n")
-                   + f"Score {r['score']:.2f} (cut {REF['cut']:.2f}): flips this good won {bt['win_top']:.0%} of trades in the backtest vs {bt['win_all']:.0%} for all daily S&P flips\n"
+                   + score_line(r, SEL) + "\n"
                    f"Exit = the daily vector's bear flip: a close below {info['stop']:.2f} today ({risk:.1%} under; the line ratchets up). No other stop.\n"
                    f"{RG.vix_line(gate)}\n"
-                   f"Backtest 2018-26, {K} slots + VIX gate: {bt['book6']['cagr']:+.1%}/yr, max DD {bt['book6']['maxdd']:.1%}, {bt['book6']['win']:.0%} of trades green.")
+                   + (f"Backtest 2017-12 to 2026-10 (705b), {K} slots + VIX gate: +16.4%/yr, Sharpe 0.95, max DD -27.5% (frozen selector +15.8%, 0.87, -35.1%)." if SEL == 'online' else
+                      f"Backtest 2018-26, {K} slots + VIX gate: {bt['book6']['cagr']:+.1%}/yr, max DD {bt['book6']['maxdd']:.1%}, {bt['book6']['win']:.0%} of trades green."))
             if post(txt, [png] if png else None, dry=dry):
                 st['seen'].append(key)
-                if slot and not dry: st['pos'][tk] = dict(px=info['px'], day=str(day.date()), stop=info['stop'], score=r['score']); held += 1
+                if slot and not dry: st['pos'][tk] = dict(px=info['px'], day=str(day.date()), stop=info['stop'], score=r['score'], oscore=r['oscore'], sel=SEL); held += 1
     if mode == 'close':                                                   # previews that did not hold into the close
         for pk in [p for p in st['preview'] if p.endswith(dk)]:
             tk = pk.split('|')[0]
