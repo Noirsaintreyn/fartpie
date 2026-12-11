@@ -1,0 +1,87 @@
+Crumb fetch rate-limited (HTTP 429), continuing without crumb
+
+OPTIONS MODELS (distinct flips), gate VR: 8404 trades; gate open on 43%
+  train 19-21 kept   844: mean +0.87% win 38.7% big-loss 9.4% | skipped  1090: mean +0.58% win 35.6% big-loss 12.9% | kept - skipped +0.30% [t +1.1]
+  test 22+    kept  2771: mean +0.49% win 33.3% big-loss 11.0% | skipped  3699: mean +0.15% win 31.6% big-loss 14.2% | kept - skipped +0.34% [t +1.5]
+  all         kept  3615: mean +0.58% win 34.6% big-loss 10.9% | skipped  4789: mean +0.24% win 32.5% big-loss 14.0% | kept - skipped +0.34% [t +1.9]
+  -> fail
+
+  model CHM, gate VR: 2366 trades; gate open on 45%
+  train 19-21 kept   226: mean +0.98% win 41.6% big-loss 10.2% | skipped   247: mean +0.61% win 39.7% big-loss 11.7% | kept - skipped +0.37% [t +0.6]
+  test 22+    kept   839: mean +0.59% win 35.9% big-loss 11.4% | skipped  1054: mean +0.04% win 30.0% big-loss 15.7% | kept - skipped +0.54% [t +2.1]
+  all         kept  1065: mean +0.67% win 37.1% big-loss 11.5% | skipped  1301: mean +0.15% win 31.8% big-loss 15.4% | kept - skipped +0.52% [t +2.2]
+  -> PASS
+
+  model NEG, gate VR: 3129 trades; gate open on 35%
+  train 19-21 kept   205: mean +1.24% win 39.0% big-loss 9.3% | skipped   383: mean +0.52% win 37.1% big-loss 13.6% | kept - skipped +0.72% [t +1.8]
+  test 22+    kept   901: mean +0.58% win 36.0% big-loss 10.2% | skipped  1640: mean -0.04% win 30.2% big-loss 13.8% | kept - skipped +0.62% [t +2.5]
+  all         kept  1106: mean +0.70% win 36.5% big-loss 9.9% | skipped  2023: mean +0.07% win 31.5% big-loss 13.9% | kept - skipped +0.64% [t +2.9]
+  -> PASS
+
+  model PCV, gate VR: 4310 trades; gate open on 41%
+  train 19-21 kept   395: mean +0.78% win 39.5% big-loss 7.8% | skipped   500: mean +0.64% win 33.6% big-loss 12.4% | kept - skipped +0.14% [t +0.4]
+  test 22+    kept  1351: mean +0.50% win 32.7% big-loss 9.6% | skipped  2064: mean +0.15% win 31.1% big-loss 13.9% | kept - skipped +0.35% [t +1.5]
+  all         kept  1746: mean +0.56% win 34.2% big-loss 9.6% | skipped  2564: mean +0.25% win 31.6% big-loss 13.8% | kept - skipped +0.32% [t +1.7]
+  -> fail
+
+  model PCZ, gate VR: 2035 trades; gate open on 39%
+  train 19-21 kept   175: mean +1.40% win 47.4% big-loss 6.3% | skipped   257: mean +0.61% win 39.7% big-loss 13.6% | kept - skipped +0.79% [t +1.6]
+  test 22+    kept   620: mean +0.88% win 36.1% big-loss 9.2% | skipped   983: mean +0.26% win 31.6% big-loss 12.6% | kept - skipped +0.61% [t +1.6]
+  all         kept   795: mean +0.99% win 38.6% big-loss 9.2% | skipped  1240: mean +0.33% win 33.3% big-loss 13.3% | kept - skipped +0.66% [t +2.1]
+  -> PASS
+
+  model SKW, gate VR: 3502 trades; gate open on 37%
+  train 19-21 kept   369: mean +1.30% win 43.1% big-loss 10.3% | skipped   610: mean +0.52% win 38.2% big-loss 13.1% | kept - skipped +0.78% [t +2.1]
+  test 22+    kept   935: mean +0.64% win 34.8% big-loss 11.8% | skipped  1588: mean +0.09% win 32.7% big-loss 14.8% | kept - skipped +0.54% [t +1.6]
+  all         kept  1304: mean +0.83% win 37.1% big-loss 11.2% | skipped  2198: mean +0.21% win 34.3% big-loss 14.6% | kept - skipped +0.61% [t +2.3]
+  -> PASS
+
+OPTIONS MODELS (distinct flips), gate NR: 8404 trades; gate open on 50%
+  train 19-21 kept   963: mean +0.94% win 36.9% big-loss 8.0% | skipped   971: mean +0.47% win 37.1% big-loss 14.7% | kept - skipped +0.48% [t +1.5]
+  test 22+    kept  3278: mean +0.35% win 32.1% big-loss 11.7% | skipped  3192: mean +0.24% win 32.6% big-loss 14.1% | kept - skipped +0.11% [t +0.6]
+  all         kept  4241: mean +0.48% win 33.2% big-loss 11.0% | skipped  4163: mean +0.29% win 33.7% big-loss 14.5% | kept - skipped +0.19% [t +1.2]
+  -> fail
+
+  model CHM, gate NR: 2366 trades; gate open on 50%
+  train 19-21 kept   237: mean +1.13% win 38.4% big-loss 7.2% | skipped   236: mean +0.43% win 42.8% big-loss 14.8% | kept - skipped +0.70% [t +1.5]
+  test 22+    kept   937: mean +0.29% win 31.4% big-loss 11.6% | skipped   956: mean +0.28% win 33.8% big-loss 16.0% | kept - skipped +0.01% [t +0.0]
+  all         kept  1174: mean +0.46% win 32.8% big-loss 11.1% | skipped  1192: mean +0.31% win 35.6% big-loss 16.1% | kept - skipped +0.15% [t +0.8]
+  -> fail
+
+  model NEG, gate NR: 3129 trades; gate open on 46%
+  train 19-21 kept   242: mean +1.09% win 38.4% big-loss 8.3% | skipped   346: mean +0.55% win 37.3% big-loss 14.7% | kept - skipped +0.54% [t +1.0]
+  test 22+    kept  1198: mean +0.17% win 31.9% big-loss 10.7% | skipped  1343: mean +0.19% win 32.6% big-loss 14.2% | kept - skipped -0.01% [t -0.1]
+  all         kept  1440: mean +0.33% win 33.0% big-loss 10.3% | skipped  1689: mean +0.26% win 33.6% big-loss 14.4% | kept - skipped +0.07% [t +0.3]
+  -> fail
+
+  model PCV, gate NR: 4310 trades; gate open on 50%
+  train 19-21 kept   456: mean +0.82% win 35.3% big-loss 7.7% | skipped   439: mean +0.57% win 37.1% big-loss 13.2% | kept - skipped +0.25% [t +0.6]
+  test 22+    kept  1704: mean +0.44% win 32.2% big-loss 10.9% | skipped  1711: mean +0.14% win 31.3% big-loss 13.5% | kept - skipped +0.29% [t +1.6]
+  all         kept  2160: mean +0.52% win 32.9% big-loss 10.4% | skipped  2150: mean +0.23% win 32.5% big-loss 13.9% | kept - skipped +0.29% [t +1.7]
+  -> fail
+
+  model PCZ, gate NR: 2035 trades; gate open on 50%
+  train 19-21 kept   208: mean +1.55% win 44.7% big-loss 6.7% | skipped   224: mean +0.34% win 41.1% big-loss 14.3% | kept - skipped +1.21% [t +2.4]
+  test 22+    kept   805: mean +0.79% win 34.0% big-loss 9.6% | skipped   798: mean +0.21% win 32.7% big-loss 13.0% | kept - skipped +0.58% [t +2.2]
+  all         kept  1013: mean +0.94% win 36.2% big-loss 10.1% | skipped  1022: mean +0.24% win 34.5% big-loss 13.3% | kept - skipped +0.70% [t +3.0]
+  -> PASS
+
+  model SKW, gate NR: 3502 trades; gate open on 49%
+  train 19-21 kept   472: mean +1.25% win 41.1% big-loss 7.6% | skipped   507: mean +0.41% win 39.1% big-loss 16.2% | kept - skipped +0.84% [t +2.0]
+  test 22+    kept  1245: mean +0.27% win 32.9% big-loss 12.0% | skipped  1278: mean +0.32% win 34.1% big-loss 15.3% | kept - skipped -0.05% [t -0.2]
+  all         kept  1717: mean +0.54% win 35.1% big-loss 10.8% | skipped  1785: mean +0.35% win 35.5% big-loss 15.7% | kept - skipped +0.20% [t +0.8]
+  -> fail
+
+SUB-$5 DAILY ALERT, gate VR: 1504 trades; gate open on 66%
+  train 19-21 kept   298: mean +54.05% win 36.2% big-loss 11.7% | skipped   130: mean +7.38% win 23.8% big-loss 6.2% | kept - skipped +46.67% [t +2.5]
+  test 22+    kept   688: mean +5.65% win 25.0% big-loss 10.5% | skipped   388: mean +10.56% win 25.8% big-loss 8.8% | kept - skipped -4.90% [t -0.7]
+  all         kept   986: mean +20.28% win 28.4% big-loss 10.8% | skipped   518: mean +9.76% win 25.3% big-loss 8.7% | kept - skipped +10.52% [t +1.2]
+  -> fail
+
+SUB-$5 DAILY ALERT, gate NR: 1504 trades; gate open on 51%
+  train 19-21 kept   231: mean +49.86% win 29.0% big-loss 12.1% | skipped   197: mean +28.16% win 36.5% big-loss 7.6% | kept - skipped +21.70% [t +1.1]
+  test 22+    kept   536: mean +4.33% win 23.1% big-loss 7.8% | skipped   537: mean +10.63% win 27.6% big-loss 11.7% | kept - skipped -6.30% [t -1.4]
+  all         kept   767: mean +18.04% win 24.9% big-loss 9.1% | skipped   734: mean +15.33% win 30.0% big-loss 10.9% | kept - skipped +2.71% [t +0.4]
+  -> fail
+
+VERDICT 699: options models, all VR fail, options CHM VR PASS, options NEG VR PASS, options PCV VR fail, options PCZ VR PASS, options SKW VR PASS, options models, all NR fail, options CHM NR fail, options NEG NR fail, options PCV NR fail, options PCZ NR PASS, options SKW NR fail, sub-$5 daily VR fail, sub-$5 daily NR fail
