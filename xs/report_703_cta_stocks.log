@@ -1,0 +1,50 @@
+SPY CTA proxy: mean position +0.49, dpos up 15% / down 14% / flat 72% of days
+QQQ CTA proxy: mean position +0.45, dpos up 15% / down 14% / flat 71% of days
+
+A  MARKET CTA (dpos sign at the flip close)
+  daily S&P px>=5, SPY (primary)     UP n  3338 +3.65% win 30% | DOWN n   733 +1.60% win 28% | flat n  9419 +2.13%
+                                     UP-DOWN train +0.59% [t +0.2] test +1.98% [t +1.4] all +2.05% [t +1.6] | eras 2018 -0.40% 19-21 +0.59% 22-23 +1.39% 24-26 +3.40%
+                                     -> fail
+  daily S&P px>=5, QQQ               UP n  3225 +3.57% win 29% | DOWN n  1061 +1.46% win 28% | flat n  9204 +2.22%
+                                     UP-DOWN train -1.61% [t -0.7] test +2.56% [t +1.6] all +2.11% [t +1.7] | eras 2018 -1.00% 19-21 -1.61% 22-23 +2.36% 24-26 +4.63%
+                                     -> fail
+  high-prob top 20%, SPY (primary)   UP n   886 +4.63% win 39% | DOWN n   120 +8.73% win 45% | flat n  1711 +4.02%
+                                     UP-DOWN train -12.46% [t -1.1] test -2.49% [t -0.9] all -4.10% [t -1.4] | eras 2018 -1.70% 19-21 -12.46% 22-23 -4.58% 24-26 -6.42%
+                                     -> fail
+  high-prob top 20%, QQQ             UP n   922 +4.74% win 37% | DOWN n   195 +3.83% win 33% | flat n  1600 +4.32%
+                                     UP-DOWN train -1.87% [t -0.5] test +2.15% [t +0.8] all +0.91% [t +0.4] | eras 2018 -1.31% 19-21 -1.87% 22-23 +2.10% 24-26 +4.59%
+                                     -> fail
+  options-model flips 15m/1h, SPY    UP n  1146 +0.55% win 35% | DOWN n  1489 +0.51% win 32% | flat n  5769 +0.32%
+                                     UP-DOWN train +0.53% [t +0.8] test -0.13% [t -0.3] all +0.04% [t +0.1] | eras 2018 +nan% 19-21 +0.53% 22-23 +0.26% 24-26 -0.48%
+                                     -> fail
+  options-model flips 15m/1h, QQQ    UP n  1139 +0.61% win 33% | DOWN n  1754 +0.35% win 33% | flat n  5511 +0.35%
+                                     UP-DOWN train +0.09% [t +0.2] test +0.30% [t +0.9] all +0.26% [t +0.9] | eras 2018 +nan% 19-21 +0.09% 22-23 +0.48% 24-26 +0.21%
+                                     -> fail
+  sub-$5 daily alert (winsorized), SPY UP n   280 +14.78% win 33% | DOWN n    94 -1.16% win 20% | flat n  1130 +10.99%
+                                     UP-DOWN train +25.70% [t +1.2] test +10.14% [t +2.2] all +15.94% [t +2.2] | eras 2018 +nan% 19-21 +25.70% 22-23 +12.71% 24-26 +7.26%
+                                     -> PASS
+  fresh-name holdout, SPY            UP n  1384 +2.11% win 29% | DOWN n   404 -0.14% win 23% | flat n  4500 +2.50%
+                                     UP-DOWN train -2.07% [t -0.4] test +3.25% [t +2.2] all +2.25% [t +1.5] | eras 2018 -1.46% 19-21 -2.07% 22-23 +6.00% 24-26 +3.18%
+                                     -> no confirm
+
+B  OWN-NAME CTA (the stock's own 12-model proxy, dpos at the flip close)
+  daily S&P px>=5, own name          UP n  9217 +2.23% win 29% | DOWN n   189 +1.19% win 23% | flat n  4084 +3.10%
+                                     UP-DOWN train -0.92% [t -0.3] test +2.32% [t +2.0] all +1.04% [t +0.8] | eras 2018 +nan% 19-21 -0.92% 22-23 +5.96% 24-26 +0.40%
+                                     -> fail
+  high-prob top 20%, own name        UP n  1987 +4.11% win 39% | DOWN n    25 +5.11% win 48% | flat n   705 +5.30%
+                                     UP-DOWN train +nan% [t +nan] test +2.27% [t +0.5] all -1.00% [t -0.2] | eras 2018 +nan% 19-21 +nan% 22-23 +nan% 24-26 +nan%
+                                     -> fail
+
+C  BOOK: B3 = top 20% + VIX gate (1879 flips); C1 skips SPY dpos < 0 (1807 flips); C2 takes UP flips first
+  6 slots B3            trades  179 win 40% | CAGR +15.6% Sharpe 0.88 maxDD -28.6% Calmar 0.54 | train +22.5%/1.85 test +12.2%/0.40 | eras 2018 +8.5% 19-21 +22.5% 22-23 +12.8% 24-26 +13.1%
+  6 slots C1 skip DOWN  trades  178 win 39% | CAGR +14.2% Sharpe 0.83 maxDD -31.8% Calmar 0.45 | train +20.8%/1.62 test +11.0%/0.28 | eras 2018 +8.5% 19-21 +20.8% 22-23 +5.9% 24-26 +15.5%
+  6 slots C2 UP first   trades  179 win 40% | CAGR +15.6% Sharpe 0.88 maxDD -28.6% Calmar 0.54 | train +22.5%/1.85 test +12.2%/0.40 | eras 2018 +8.5% 19-21 +22.5% 22-23 +12.8% 24-26 +13.1%
+    C1 skip DOWN vs B3 at 6 slots: fail
+    C2 UP first vs B3 at 6 slots: PASS
+  10 slots B3            trades  281 win 43% | CAGR +14.2% Sharpe 0.88 maxDD -24.4% Calmar 0.58 | train +26.0%/2.01 test +8.7%/0.25 | eras 2018 -0.1% 19-21 +26.0% 22-23 +6.0% 24-26 +13.7%
+  10 slots C1 skip DOWN  trades  280 win 41% | CAGR +12.9% Sharpe 0.83 maxDD -29.5% Calmar 0.44 | train +25.6%/2.20 test +6.9%/0.18 | eras 2018 +2.1% 19-21 +25.6% 22-23 +2.0% 24-26 +12.1%
+  10 slots C2 UP first   trades  281 win 43% | CAGR +14.2% Sharpe 0.88 maxDD -24.4% Calmar 0.58 | train +26.0%/2.01 test +8.7%/0.25 | eras 2018 -0.1% 19-21 +26.0% 22-23 +6.0% 24-26 +13.7%
+    C1 skip DOWN vs B3 at 10 slots: fail
+    C2 UP first vs B3 at 10 slots: PASS
+
+VERDICT 703: A daily S&P / SPY fail, A top20 / SPY fail, A options models / SPY fail, A sub-$5 / SPY PASS, A holdout / SPY fail, B daily S&P / own fail, B top20 / own fail, C C1 skip DOWN 6 fail, C C2 UP first 6 PASS, C C1 skip DOWN 10 fail, C C2 UP first 10 PASS
