@@ -1,0 +1,144 @@
+daily: 28727 flips, 1193 names, 2017-06 -> 2026-12; win 25.2%; by universe LARGE 13490, MIDSMALL 12849, SUB5 2388, OPT 1365
+daily_ho: 6288 flips, 274 names, 2017-06 -> 2026-12; win 26.2%; by universe LARGE 0, MIDSMALL 5902, SUB5 386, OPT 0
+1h: 58310 flips, 1209 names, 2024-02 -> 2026-12; win 25.1%; by universe LARGE 24221, MIDSMALL 28466, SUB5 5623, OPT 2592
+1h_ho: 5855 flips, 116 names, 2024-02 -> 2026-12; win 25.7%; by universe LARGE 0, MIDSMALL 5798, SUB5 57, OPT 0
+4h: 15619 flips, 1200 names, 2024-06 -> 2026-12; win 23.9%; by universe LARGE 6639, MIDSMALL 7540, SUB5 1440, OPT 659
+4h_ho: 1618 flips, 116 names, 2024-06 -> 2026-12; win 25.2%; by universe LARGE 0, MIDSMALL 1599, SUB5 19, OPT 0
+15m: 2828 flips, 5 names, 2018-01 -> 2026-10; win 30.4%; by universe LARGE 2194, MIDSMALL 576, SUB5 58, OPT 2252
+  skip 4h OPT: train 299 test 360
+
+RESULTS (test period; top 20% by train-frozen cut; win rates, R, losses in R, return per unit of initial risk; holdout = fresh names)
+daily LARGE            FULL   LOGIT AUC 0.575 | top 20%: win 35.4% vs 23.4% (+12.1 pts, t +3.4) | R +0.73 vs +0.40 | loss -2.41 vs -1.86 | per risk +0.36 vs +0.25 | parts +0.060 +nan +0.119 +0.170 | holdout +nan pts t +nan (n 0) | PASS
+daily LARGE            FULL   GBM   AUC 0.556 | top 24%: win 31.2% vs 24.1% (+7.1 pts, t +2.5) | R +0.52 vs +0.45 | loss -2.21 vs -1.89 | per risk +0.21 vs +0.29 | parts +0.011 +nan +0.110 +0.065 | holdout +nan pts t +nan (n 0) | fail
+daily LARGE            FULL   COUNT AUC 0.560 | top 22%: win 31.9% vs 24.1% (+7.8 pts, t +4.4) | R +0.83 vs +0.37 | loss -2.22 vs -1.89 | per risk +0.45 vs +0.22 | parts +0.064 +nan +0.138 +0.038 | holdout +nan pts t +nan (n 0) | PASS
+daily LARGE            FULL   ENS   AUC 0.577 | top 23%: win 33.8% vs 23.4% (+10.5 pts, t +4.4) | R +0.74 vs +0.39 | loss -2.40 vs -1.84 | per risk +0.35 vs +0.25 | parts +0.040 +nan +0.164 +0.078 | holdout +nan pts t +nan (n 0) | PASS
+daily LARGE            NORISK LOGIT AUC 0.531 | top 21%: win 30.4% vs 24.6% (+5.9 pts, t +1.4) | R +0.62 vs +0.43 | loss -1.91 vs -1.97 | per risk +0.37 vs +0.25 | parts -0.056 +nan +0.124 +0.062 | holdout +nan pts t +nan (n 0) | fail
+daily LARGE            NORISK GBM   AUC 0.518 | top 23%: win 28.2% vs 25.1% (+3.0 pts, t +1.2) | R +0.56 vs +0.44 | loss -1.97 vs -1.96 | per risk +0.27 vs +0.27 | parts -0.032 +nan +0.102 -0.015 | holdout +nan pts t +nan (n 0) | fail
+daily LARGE            NORISK COUNT AUC 0.526 | top 37%: win 28.1% vs 24.4% (+3.7 pts, t +2.8) | R +0.64 vs +0.37 | loss -2.00 vs -1.94 | per risk +0.36 vs +0.22 | parts +0.026 +nan +0.094 -0.003 | holdout +nan pts t +nan (n 0) | fail
+daily LARGE            NORISK ENS   AUC 0.531 | top 22%: win 28.9% vs 25.0% (+4.0 pts, t +1.3) | R +0.64 vs +0.42 | loss -1.95 vs -1.96 | per risk +0.31 vs +0.26 | parts -0.049 +nan +0.115 +0.004 | holdout +nan pts t +nan (n 0) | fail
+daily MIDSMALL         FULL   LOGIT AUC 0.564 | top 20%: win 26.0% vs 18.8% (+7.2 pts, t +3.6) | R -0.34 vs -0.36 | loss -2.56 vs -1.96 | per risk -0.07 vs -0.25 | parts +0.082 +nan +0.064 +0.078 | holdout +12.4 pts t +6.3 (n 1197) | PASS
+daily MIDSMALL         FULL   GBM   AUC 0.548 | top 20%: win 24.6% vs 19.2% (+5.5 pts, t +3.6) | R -0.34 vs -0.35 | loss -2.47 vs -1.98 | per risk -0.13 vs -0.23 | parts +0.091 +nan +0.026 +0.067 | holdout +11.2 pts t +5.8 (n 995) | PASS
+daily MIDSMALL         FULL   COUNT AUC 0.552 | top 24%: win 23.9% vs 19.1% (+4.8 pts, t +3.6) | R -0.28 vs -0.38 | loss -2.42 vs -1.96 | per risk -0.09 vs -0.25 | parts +0.083 +nan +0.062 +0.029 | holdout +8.2 pts t +4.2 (n 1303) | fail
+daily MIDSMALL         FULL   ENS   AUC 0.572 | top 22%: win 25.7% vs 18.7% (+7.0 pts, t +4.5) | R -0.40 vs -0.34 | loss -2.65 vs -1.92 | per risk -0.10 vs -0.24 | parts +0.106 +nan +0.064 +0.064 | holdout +11.8 pts t +6.3 (n 1146) | PASS
+daily MIDSMALL         NORISK LOGIT AUC 0.525 | top 21%: win 23.7% vs 19.3% (+4.3 pts, t +1.6) | R -0.03 vs -0.44 | loss -1.96 vs -2.10 | per risk +0.02 vs -0.27 | parts +0.059 +nan +0.040 +0.038 | holdout +6.9 pts t +2.5 (n 1306) | fail
+daily MIDSMALL         NORISK GBM   AUC 0.515 | top 19%: win 22.2% vs 19.8% (+2.4 pts, t +1.3) | R -0.06 vs -0.42 | loss -1.96 vs -2.09 | per risk -0.00 vs -0.26 | parts +0.072 +nan +0.018 +0.016 | holdout +5.8 pts t +2.7 (n 969) | fail
+daily MIDSMALL         NORISK COUNT AUC 0.528 | top 40%: win 22.4% vs 18.8% (+3.6 pts, t +3.4) | R -0.20 vs -0.45 | loss -2.16 vs -2.01 | per risk -0.07 vs -0.31 | parts +0.077 +nan +0.040 +0.021 | holdout +4.0 pts t +2.5 (n 2339) | fail
+daily MIDSMALL         NORISK ENS   AUC 0.531 | top 19%: win 23.7% vs 19.4% (+4.3 pts, t +2.0) | R +0.04 vs -0.45 | loss -1.97 vs -2.09 | per risk +0.07 vs -0.28 | parts +0.082 +nan +0.037 +0.036 | holdout +8.9 pts t +4.0 (n 1046) | fail
+daily SUB5             FULL   LOGIT AUC 0.556 | top 21%: win 34.2% vs 24.5% (+9.7 pts, t +2.9) | R +1.67 vs +0.95 | loss -2.25 vs -2.04 | per risk +0.78 vs +0.51 | parts -0.011 +nan +0.124 +0.115 | holdout +6.6 pts t +1.2 (n 79) | fail
+daily SUB5             FULL   GBM   AUC 0.535 | top 20%: win 27.2% vs 26.4% (+0.8 pts, t +0.3) | R +1.40 vs +1.03 | loss -2.09 vs -2.08 | per risk +0.56 vs +0.57 | parts -0.093 +nan +0.026 +0.020 | holdout +3.9 pts t +0.6 (n 64) | fail
+daily SUB5             FULL   COUNT AUC 0.568 | top 25%: win 32.7% vs 24.4% (+8.2 pts, t +3.4) | R +1.93 vs +0.82 | loss -2.50 vs -1.95 | per risk +0.92 vs +0.45 | parts -0.078 +nan +0.130 +0.086 | holdout +7.8 pts t +1.3 (n 83) | fail
+daily SUB5             FULL   ENS   AUC 0.574 | top 20%: win 34.9% vs 24.5% (+10.4 pts, t +3.2) | R +1.69 vs +0.96 | loss -2.29 vs -2.04 | per risk +0.68 vs +0.54 | parts -0.093 +nan +0.160 +0.110 | holdout +9.5 pts t +1.3 (n 58) | fail
+daily SUB5             NORISK LOGIT AUC 0.513 | top 20%: win 30.7% vs 25.5% (+5.3 pts, t +1.6) | R +1.42 vs +1.03 | loss -1.98 vs -2.10 | per risk +0.78 vs +0.51 | parts -0.009 +nan +0.077 +0.056 | holdout -1.7 pts t -0.3 (n 68) | fail
+daily SUB5             NORISK GBM   AUC 0.509 | top 18%: win 27.2% vs 26.4% (+0.8 pts, t +0.3) | R +1.37 vs +1.04 | loss -2.06 vs -2.08 | per risk +0.72 vs +0.53 | parts -0.009 +nan +0.008 +0.015 | holdout +3.7 pts t +0.6 (n 61) | fail
+daily SUB5             NORISK COUNT AUC 0.545 | top 40%: win 30.7% vs 23.8% (+6.9 pts, t +3.2) | R +1.86 vs +0.60 | loss -2.18 vs -2.02 | per risk +1.07 vs +0.23 | parts +0.001 +nan +0.132 +0.043 | holdout +2.2 pts t +0.5 (n 144) | fail
+daily SUB5             NORISK ENS   AUC 0.530 | top 18%: win 30.8% vs 25.6% (+5.2 pts, t +1.7) | R +1.78 vs +0.96 | loss -1.94 vs -2.11 | per risk +0.93 vs +0.49 | parts -0.062 +nan +0.085 +0.058 | holdout +1.5 pts t +0.3 (n 65) | fail
+daily OPT              FULL   LOGIT AUC 0.557 | top 24%: win 36.0% vs 23.5% (+12.5 pts, t +3.2) | R +1.96 vs +1.04 | loss -2.18 vs -1.91 | per risk +1.14 vs +0.63 | parts +0.103 +nan +0.170 +0.080 | holdout +nan pts t +nan (n 0) | PASS
+daily OPT              FULL   GBM   AUC 0.515 | top 25%: win 27.4% vs 26.2% (+1.1 pts, t +0.3) | R +0.86 vs +1.40 | loss -2.19 vs -1.90 | per risk +0.43 vs +0.86 | parts +0.005 +nan +0.021 +0.008 | holdout +nan pts t +nan (n 0) | fail
+daily OPT              FULL   COUNT AUC 0.560 | top 23%: win 35.5% vs 23.9% (+11.7 pts, t +3.5) | R +1.61 vs +1.17 | loss -2.17 vs -1.92 | per risk +0.90 vs +0.71 | parts +0.181 +nan +0.189 +0.038 | holdout +nan pts t +nan (n 0) | PASS
+daily OPT              FULL   ENS   AUC 0.556 | top 26%: win 33.1% vs 24.2% (+8.9 pts, t +2.3) | R +1.52 vs +1.18 | loss -2.24 vs -1.88 | per risk +0.78 vs +0.74 | parts +0.059 +nan +0.161 +0.028 | holdout +nan pts t +nan (n 0) | fail
+daily OPT              NORISK LOGIT AUC 0.533 | top 24%: win 32.4% vs 24.6% (+7.8 pts, t +1.8) | R +1.55 vs +1.18 | loss -1.88 vs -1.99 | per risk +0.98 vs +0.68 | parts +0.060 +nan +0.124 +0.027 | holdout +nan pts t +nan (n 0) | fail
+daily OPT              NORISK GBM   AUC 0.506 | top 28%: win 26.2% vs 26.7% (-0.5 pts, t -0.1) | R +0.57 vs +1.53 | loss -2.04 vs -1.94 | per risk +0.26 vs +0.94 | parts -0.038 +nan +0.029 -0.022 | holdout +nan pts t +nan (n 0) | fail
+daily OPT              NORISK COUNT AUC 0.548 | top 36%: win 31.8% vs 23.5% (+8.3 pts, t +2.6) | R +1.39 vs +1.20 | loss -2.00 vs -1.96 | per risk +0.82 vs +0.71 | parts +0.134 +nan +0.166 -0.001 | holdout +nan pts t +nan (n 0) | fail
+daily OPT              NORISK ENS   AUC 0.533 | top 24%: win 29.7% vs 25.5% (+4.2 pts, t +1.2) | R +1.07 vs +1.33 | loss -1.95 vs -1.97 | per risk +0.57 vs +0.81 | parts +0.072 +nan +0.116 -0.052 | holdout +nan pts t +nan (n 0) | fail
+1h LARGE               FULL   LOGIT AUC 0.576 | top 29%: win 31.9% vs 22.9% (+9.0 pts, t +7.5) | R +0.08 vs +0.02 | loss -3.06 vs -2.35 | per risk +0.05 vs +0.08 | parts +0.078 +0.096 | holdout +nan pts t +nan (n 0) | fail
+1h LARGE               FULL   GBM   AUC 0.578 | top 30%: win 31.8% vs 22.9% (+8.9 pts, t +7.3) | R -0.04 vs +0.07 | loss -3.18 vs -2.30 | per risk +0.02 vs +0.09 | parts +0.094 +0.087 | holdout +nan pts t +nan (n 0) | fail
+1h LARGE               FULL   COUNT AUC 0.548 | top 44%: win 29.7% vs 22.2% (+7.4 pts, t +6.7) | R +0.01 vs +0.06 | loss -3.07 vs -2.16 | per risk +0.05 vs +0.09 | parts +0.072 +0.076 | holdout +nan pts t +nan (n 0) | fail
+1h LARGE               FULL   ENS   AUC 0.582 | top 29%: win 32.0% vs 22.9% (+9.1 pts, t +7.3) | R -0.02 vs +0.06 | loss -3.27 vs -2.28 | per risk +0.01 vs +0.09 | parts +0.087 +0.093 | holdout +nan pts t +nan (n 0) | fail
+1h LARGE               NORISK LOGIT AUC 0.553 | top 31%: win 29.7% vs 23.7% (+6.0 pts, t +4.5) | R +0.16 vs -0.02 | loss -2.58 vs -2.52 | per risk +0.13 vs +0.05 | parts +0.068 +0.058 | holdout +nan pts t +nan (n 0) | PASS
+1h LARGE               NORISK GBM   AUC 0.549 | top 29%: win 29.1% vs 24.1% (+5.0 pts, t +4.0) | R +0.24 vs -0.05 | loss -2.57 vs -2.53 | per risk +0.19 vs +0.02 | parts +0.078 +0.036 | holdout +nan pts t +nan (n 0) | fail
+1h LARGE               NORISK COUNT AUC 0.507 | top 97%: win 25.5% vs 25.3% (+0.2 pts, t +0.1) | R +0.06 vs -0.76 | loss -2.55 vs -2.20 | per risk +0.08 vs -0.31 | parts +0.050 -0.022 | holdout +nan pts t +nan (n 0) | fail
+1h LARGE               NORISK ENS   AUC 0.554 | top 29%: win 29.6% vs 23.9% (+5.7 pts, t +4.4) | R +0.24 vs -0.05 | loss -2.63 vs -2.50 | per risk +0.18 vs +0.03 | parts +0.091 +0.042 | holdout +nan pts t +nan (n 0) | PASS
+1h MIDSMALL            FULL   LOGIT AUC 0.589 | top 23%: win 32.9% vs 20.8% (+12.0 pts, t +11.0) | R -0.09 vs -0.33 | loss -3.26 vs -2.34 | per risk -0.01 vs -0.15 | parts +0.115 +0.121 | holdout +9.8 pts t +4.6 (n 641) | PASS
+1h MIDSMALL            FULL   GBM   AUC 0.590 | top 23%: win 32.0% vs 21.1% (+10.9 pts, t +10.0) | R -0.10 vs -0.32 | loss -3.29 vs -2.33 | per risk -0.01 vs -0.15 | parts +0.108 +0.108 | holdout +11.7 pts t +5.4 (n 605) | PASS
+1h MIDSMALL            FULL   COUNT AUC 0.565 | top 43%: win 28.9% vs 19.6% (+9.4 pts, t +10.7) | R -0.19 vs -0.33 | loss -3.05 vs -2.18 | per risk -0.04 vs -0.17 | parts +0.109 +0.086 | holdout +8.6 pts t +5.5 (n 1238) | PASS
+1h MIDSMALL            FULL   ENS   AUC 0.594 | top 22%: win 33.1% vs 20.8% (+12.3 pts, t +10.7) | R -0.04 vs -0.34 | loss -3.41 vs -2.31 | per risk +0.01 vs -0.16 | parts +0.119 +0.124 | holdout +12.2 pts t +5.6 (n 639) | PASS
+1h MIDSMALL            NORISK LOGIT AUC 0.534 | top 20%: win 27.0% vs 22.7% (+4.3 pts, t +3.3) | R -0.18 vs -0.30 | loss -2.58 vs -2.51 | per risk -0.10 vs -0.12 | parts +0.050 +0.036 | holdout +4.1 pts t +1.9 (n 669) | fail
+1h MIDSMALL            NORISK GBM   AUC 0.535 | top 22%: win 28.4% vs 22.2% (+6.1 pts, t +5.1) | R +0.08 vs -0.37 | loss -2.60 vs -2.51 | per risk +0.04 vs -0.16 | parts +0.076 +0.050 | holdout +4.4 pts t +2.1 (n 624) | PASS
+1h MIDSMALL            NORISK COUNT AUC 0.509 | top 97%: win 23.6% vs 23.2% (+0.4 pts, t +0.2) | R -0.28 vs -0.06 | loss -2.54 vs -2.08 | per risk -0.12 vs -0.15 | parts +0.000 +0.005 | holdout -5.7 pts t -0.9 (n 2886) | fail
+1h MIDSMALL            NORISK ENS   AUC 0.538 | top 21%: win 28.4% vs 22.3% (+6.1 pts, t +5.1) | R +0.05 vs -0.36 | loss -2.64 vs -2.50 | per risk +0.02 vs -0.15 | parts +0.064 +0.057 | holdout +3.2 pts t +1.5 (n 630) | fail
+1h SUB5                FULL   LOGIT AUC 0.576 | top 19%: win 32.3% vs 24.3% (+8.0 pts, t +3.3) | R +0.09 vs +0.49 | loss -3.24 vs -2.25 | per risk +0.02 vs +0.29 | parts +0.105 +0.072 | holdout +nan pts t +nan (n 0) | fail
+1h SUB5                FULL   GBM   AUC 0.560 | top 18%: win 33.6% vs 24.1% (+9.6 pts, t +4.1) | R +0.37 vs +0.43 | loss -3.06 vs -2.29 | per risk +0.13 vs +0.27 | parts +0.146 +0.073 | holdout +nan pts t +nan (n 0) | fail
+1h SUB5                FULL   COUNT AUC 0.555 | top 40%: win 31.2% vs 22.2% (+9.0 pts, t +5.0) | R +0.52 vs +0.34 | loss -2.91 vs -2.13 | per risk +0.20 vs +0.27 | parts +0.094 +0.088 | holdout +nan pts t +nan (n 0) | fail
+1h SUB5                FULL   ENS   AUC 0.576 | top 20%: win 35.3% vs 23.5% (+11.8 pts, t +5.3) | R +0.56 vs +0.38 | loss -3.18 vs -2.26 | per risk +0.19 vs +0.25 | parts +0.118 +0.121 | holdout +nan pts t +nan (n 0) | fail
+1h SUB5                NORISK LOGIT AUC 0.524 | top 18%: win 27.8% vs 25.4% (+2.4 pts, t +1.1) | R +0.26 vs +0.45 | loss -2.61 vs -2.38 | per risk +0.10 vs +0.27 | parts +0.050 +0.019 | holdout +nan pts t +nan (n 0) | fail
+1h SUB5                NORISK GBM   AUC 0.531 | top 19%: win 31.2% vs 24.6% (+6.6 pts, t +2.9) | R +0.67 vs +0.36 | loss -2.52 vs -2.40 | per risk +0.32 vs +0.22 | parts +0.105 +0.052 | holdout +nan pts t +nan (n 0) | fail
+1h SUB5                NORISK COUNT AUC 0.496 | top 97%: win 25.9% vs 24.4% (+1.5 pts, t +0.3) | R +0.42 vs +0.44 | loss -2.42 vs -2.37 | per risk +0.23 vs +0.48 | parts +0.021 +0.014 | holdout +nan pts t +nan (n 0) | fail
+1h SUB5                NORISK ENS   AUC 0.530 | top 18%: win 29.3% vs 25.1% (+4.2 pts, t +1.9) | R +0.53 vs +0.39 | loss -2.60 vs -2.38 | per risk +0.23 vs +0.24 | parts +0.038 +0.050 | holdout +nan pts t +nan (n 0) | fail
+1h OPT                 FULL   LOGIT AUC 0.516 | top 26%: win 26.2% vs 25.1% (+1.0 pts, t +0.4) | R -0.58 vs +0.32 | loss -3.17 vs -2.44 | per risk -0.21 vs +0.26 | parts +0.039 +0.000 | holdout +nan pts t +nan (n 0) | fail
+1h OPT                 FULL   GBM   AUC 0.495 | top 22%: win 22.8% vs 26.1% (-3.3 pts, t -1.3) | R -0.70 vs +0.31 | loss -3.09 vs -2.49 | per risk -0.20 vs +0.24 | parts -0.014 -0.037 | holdout +nan pts t +nan (n 0) | fail
+1h OPT                 FULL   COUNT AUC 0.532 | top 44%: win 28.2% vs 23.1% (+5.1 pts, t +2.1) | R -0.03 vs +0.18 | loss -3.12 vs -2.27 | per risk +0.10 vs +0.18 | parts +0.049 +0.056 | holdout +nan pts t +nan (n 0) | fail
+1h OPT                 FULL   ENS   AUC 0.516 | top 24%: win 25.5% vs 25.4% (+0.1 pts, t +0.0) | R -0.49 vs +0.27 | loss -3.34 vs -2.40 | per risk -0.12 vs +0.23 | parts +0.069 -0.024 | holdout +nan pts t +nan (n 0) | fail
+1h OPT                 NORISK LOGIT AUC 0.503 | top 21%: win 25.3% vs 25.4% (-0.2 pts, t -0.0) | R -0.32 vs +0.19 | loss -2.61 vs -2.64 | per risk -0.10 vs +0.21 | parts +0.031 -0.014 | holdout +nan pts t +nan (n 0) | fail
+1h OPT                 NORISK GBM   AUC 0.499 | top 19%: win 24.6% vs 25.6% (-1.0 pts, t -0.3) | R -0.04 vs +0.12 | loss -2.61 vs -2.64 | per risk +0.18 vs +0.13 | parts -0.019 -0.002 | holdout +nan pts t +nan (n 0) | fail
+1h OPT                 NORISK COUNT AUC 0.506 | top 96%: win 25.4% vs 24.0% (+1.4 pts, t +0.2) | R +0.11 vs -0.48 | loss -2.64 vs -2.43 | per risk +0.16 vs -0.24 | parts +0.033 +0.005 | holdout +nan pts t +nan (n 0) | fail
+1h OPT                 NORISK ENS   AUC 0.507 | top 21%: win 25.7% vs 25.3% (+0.4 pts, t +0.1) | R +0.03 vs +0.10 | loss -2.71 vs -2.61 | per risk +0.23 vs +0.12 | parts +0.053 -0.015 | holdout +nan pts t +nan (n 0) | fail
+4h LARGE               FULL   LOGIT AUC 0.540 | top 20%: win 25.8% vs 23.6% (+2.2 pts, t +1.1) | R +0.23 vs -0.10 | loss -2.58 vs -2.14 | per risk +0.10 vs -0.02 | parts +0.137 -0.007 | holdout +nan pts t +nan (n 0) | fail
+4h LARGE               FULL   GBM   AUC 0.552 | top 16%: win 28.1% vs 23.3% (+4.8 pts, t +2.1) | R -0.01 vs -0.04 | loss -2.70 vs -2.14 | per risk +0.03 vs -0.00 | parts +0.078 +0.040 | holdout +nan pts t +nan (n 0) | fail
+4h LARGE               FULL   COUNT AUC 0.558 | top 43%: win 29.0% vs 20.4% (+8.6 pts, t +5.4) | R +0.03 vs -0.08 | loss -2.66 vs -1.93 | per risk +0.03 vs -0.02 | parts +0.070 +0.094 | holdout +nan pts t +nan (n 0) | PASS
+4h LARGE               FULL   ENS   AUC 0.560 | top 22%: win 28.5% vs 22.8% (+5.6 pts, t +3.0) | R +0.15 vs -0.08 | loss -2.75 vs -2.09 | per risk +0.12 vs -0.03 | parts +0.106 +0.036 | holdout +nan pts t +nan (n 0) | fail
+4h LARGE               NORISK LOGIT AUC 0.503 | top 21%: win 22.8% vs 24.4% (-1.7 pts, t -0.9) | R +0.21 vs -0.10 | loss -2.22 vs -2.23 | per risk +0.27 vs -0.07 | parts +0.053 -0.029 | holdout +nan pts t +nan (n 0) | fail
+4h LARGE               NORISK GBM   AUC 0.525 | top 18%: win 24.6% vs 24.0% (+0.6 pts, t +0.3) | R +0.12 vs -0.07 | loss -2.29 vs -2.21 | per risk +0.14 vs -0.03 | parts +0.083 -0.020 | holdout +nan pts t +nan (n 0) | fail
+4h LARGE               NORISK COUNT AUC 0.509 | top 97%: win 24.2% vs 21.4% (+2.8 pts, t +0.6) | R -0.01 vs -0.83 | loss -2.23 vs -2.14 | per risk +0.02 vs -0.53 | parts -0.149 +0.116 | holdout +nan pts t +nan (n 0) | fail
+4h LARGE               NORISK ENS   AUC 0.519 | top 20%: win 25.5% vs 23.7% (+1.8 pts, t +0.9) | R +0.41 vs -0.14 | loss -2.23 vs -2.22 | per risk +0.29 vs -0.07 | parts +0.107 -0.009 | holdout +nan pts t +nan (n 0) | fail
+4h MIDSMALL            FULL   LOGIT AUC 0.555 | top 18%: win 24.0% vs 20.0% (+4.0 pts, t +1.7) | R -0.37 vs -0.41 | loss -2.77 vs -2.25 | per risk -0.15 vs -0.21 | parts +0.098 +0.023 | holdout +5.6 pts t +1.3 (n 138) | fail
+4h MIDSMALL            FULL   GBM   AUC 0.528 | top 19%: win 20.0% vs 20.9% (-0.8 pts, t -0.4) | R -0.74 vs -0.32 | loss -2.64 vs -2.27 | per risk -0.38 vs -0.16 | parts +0.034 -0.024 | holdout +6.4 pts t +1.5 (n 163) | fail
+4h MIDSMALL            FULL   COUNT AUC 0.552 | top 42%: win 24.3% vs 18.0% (+6.3 pts, t +4.3) | R -0.49 vs -0.34 | loss -2.89 vs -1.96 | per risk -0.19 vs -0.21 | parts +0.064 +0.058 | holdout +3.0 pts t +1.0 (n 361) | fail
+4h MIDSMALL            FULL   ENS   AUC 0.556 | top 20%: win 23.7% vs 19.9% (+3.8 pts, t +2.0) | R -0.47 vs -0.38 | loss -2.83 vs -2.22 | per risk -0.18 vs -0.21 | parts +0.077 +0.019 | holdout +4.0 pts t +1.1 (n 160) | fail
+4h MIDSMALL            NORISK LOGIT AUC 0.536 | top 16%: win 22.3% vs 20.4% (+1.9 pts, t +0.7) | R -0.15 vs -0.45 | loss -2.16 vs -2.37 | per risk -0.14 vs -0.21 | parts +0.059 +0.015 | holdout -0.6 pts t -0.1 (n 143) | fail
+4h MIDSMALL            NORISK GBM   AUC 0.507 | top 18%: win 19.4% vs 21.0% (-1.6 pts, t -0.8) | R -0.65 vs -0.34 | loss -2.37 vs -2.33 | per risk -0.30 vs -0.18 | parts +0.043 -0.034 | holdout +1.9 pts t +0.5 (n 155) | fail
+4h MIDSMALL            NORISK COUNT AUC 0.510 | top 97%: win 20.9% vs 14.2% (+6.7 pts, t +2.2) | R -0.38 vs -1.00 | loss -2.34 vs -2.19 | per risk -0.19 vs -0.58 | parts +0.054 +0.075 | holdout +12.1 pts t +1.9 (n 837) | fail
+4h MIDSMALL            NORISK ENS   AUC 0.531 | top 17%: win 20.9% vs 20.7% (+0.3 pts, t +0.1) | R -0.43 vs -0.39 | loss -2.18 vs -2.37 | per risk -0.28 vs -0.18 | parts +0.059 -0.011 | holdout -2.2 pts t -0.5 (n 138) | fail
+4h SUB5                FULL   LOGIT AUC 0.553 | top 22%: win 27.3% vs 23.0% (+4.3 pts, t +1.1) | R +0.89 vs +0.82 | loss -2.63 vs -2.18 | per risk +0.32 vs +0.43 | parts +0.094 +0.003 | holdout +nan pts t +nan (n 0) | fail
+4h SUB5                FULL   GBM   AUC 0.604 | top 23%: win 34.2% vs 20.9% (+13.4 pts, t +3.5) | R +1.79 vs +0.55 | loss -2.94 vs -2.10 | per risk +0.89 vs +0.26 | parts +0.157 +0.089 | holdout +nan pts t +nan (n 0) | PASS
+4h SUB5                FULL   COUNT AUC 0.533 | top 39%: win 27.7% vs 21.6% (+6.1 pts, t +1.9) | R +1.31 vs +0.54 | loss -2.88 vs -1.92 | per risk +0.44 vs +0.38 | parts +0.041 +0.079 | holdout +nan pts t +nan (n 0) | fail
+4h SUB5                FULL   ENS   AUC 0.589 | top 21%: win 34.8% vs 21.2% (+13.6 pts, t +3.2) | R +1.88 vs +0.56 | loss -3.07 vs -2.10 | per risk +0.67 vs +0.34 | parts +0.170 +0.110 | holdout +nan pts t +nan (n 0) | PASS
+4h SUB5                NORISK LOGIT AUC 0.511 | top 26%: win 25.4% vs 23.5% (+1.9 pts, t +0.5) | R +0.95 vs +0.79 | loss -2.40 vs -2.23 | per risk +0.47 vs +0.38 | parts +0.102 -0.032 | holdout +nan pts t +nan (n 0) | fail
+4h SUB5                NORISK GBM   AUC 0.549 | top 23%: win 28.1% vs 22.7% (+5.4 pts, t +1.4) | R +1.40 vs +0.66 | loss -2.50 vs -2.21 | per risk +0.88 vs +0.26 | parts +0.077 +0.013 | holdout +nan pts t +nan (n 0) | fail
+4h SUB5                NORISK COUNT AUC 0.457 | top 97%: win 23.7% vs 31.8% (-8.1 pts, t -0.8) | R +0.81 vs +1.80 | loss -2.27 vs -2.14 | per risk +0.39 vs +1.03 | parts +nan +nan | holdout +nan pts t +nan (n 0) | fail
+4h SUB5                NORISK ENS   AUC 0.522 | top 21%: win 28.1% vs 22.9% (+5.3 pts, t +1.3) | R +1.08 vs +0.77 | loss -2.53 vs -2.21 | per risk +0.67 vs +0.34 | parts +0.102 +0.011 | holdout +nan pts t +nan (n 0) | fail
+15m LARGE (5 names)    FULL   LOGIT AUC 0.566 | top 24%: win 35.2% vs 26.8% (+8.4 pts, t +2.9) | R +0.33 vs +0.38 | loss -3.08 vs -2.31 | per risk +0.28 vs +0.36 | parts +0.132 +nan +0.085 +0.065 | holdout +nan pts t +nan (n 0) | fail
+15m LARGE (5 names)    FULL   GBM   AUC 0.540 | top 25%: win 33.0% vs 27.4% (+5.6 pts, t +2.3) | R +0.29 vs +0.40 | loss -2.85 vs -2.36 | per risk +0.19 vs +0.39 | parts +0.021 +nan +0.031 +0.094 | holdout +nan pts t +nan (n 0) | fail
+15m LARGE (5 names)    FULL   COUNT AUC 0.542 | top 39%: win 33.0% vs 26.0% (+7.0 pts, t +3.4) | R +0.44 vs +0.32 | loss -2.94 vs -2.20 | per risk +0.28 vs +0.38 | parts +0.068 +nan +0.040 +0.092 | holdout +nan pts t +nan (n 0) | fail
+15m LARGE (5 names)    FULL   ENS   AUC 0.562 | top 21%: win 36.3% vs 26.7% (+9.6 pts, t +4.1) | R +0.54 vs +0.32 | loss -3.13 vs -2.32 | per risk +0.25 vs +0.37 | parts +0.101 +nan +0.053 +0.126 | holdout +nan pts t +nan (n 0) | fail
+15m LARGE (5 names)    NORISK LOGIT AUC 0.538 | top 26%: win 31.6% vs 27.8% (+3.8 pts, t +1.2) | R +0.41 vs +0.35 | loss -2.57 vs -2.44 | per risk +0.37 vs +0.33 | parts +0.108 +nan +0.057 -0.016 | holdout +nan pts t +nan (n 0) | fail
+15m LARGE (5 names)    NORISK GBM   AUC 0.512 | top 27%: win 29.6% vs 28.4% (+1.2 pts, t +0.5) | R +0.39 vs +0.36 | loss -2.49 vs -2.47 | per risk +0.30 vs +0.36 | parts -0.000 +nan +0.029 +0.003 | holdout +nan pts t +nan (n 0) | fail
+15m LARGE (5 names)    NORISK COUNT AUC 0.500 | top 98%: win 28.8% vs 28.3% (+0.5 pts, t +0.1) | R +0.38 vs -0.14 | loss -2.48 vs -2.18 | per risk +0.35 vs -0.02 | parts +nan +nan +nan +0.058 | holdout +nan pts t +nan (n 0) | fail
+15m LARGE (5 names)    NORISK ENS   AUC 0.527 | top 29%: win 31.3% vs 27.7% (+3.6 pts, t +1.3) | R +0.53 vs +0.31 | loss -2.54 vs -2.45 | per risk +0.44 vs +0.30 | parts +0.013 +nan +0.071 +0.017 | holdout +nan pts t +nan (n 0) | fail
+15m OPT (4 names)      FULL   LOGIT AUC 0.567 | top 21%: win 34.8% vs 26.5% (+8.2 pts, t +2.6) | R +0.22 vs +0.42 | loss -3.13 vs -2.34 | per risk +0.19 vs +0.39 | parts +0.106 +nan +0.070 +0.081 | holdout +nan pts t +nan (n 0) | fail
+15m OPT (4 names)      FULL   GBM   AUC 0.559 | top 24%: win 33.1% vs 26.8% (+6.4 pts, t +2.2) | R +0.78 vs +0.25 | loss -2.75 vs -2.42 | per risk +0.51 vs +0.30 | parts +0.041 +nan +0.075 +0.061 | holdout +nan pts t +nan (n 0) | fail
+15m OPT (4 names)      FULL   COUNT AUC 0.536 | top 39%: win 31.7% vs 26.1% (+5.7 pts, t +2.5) | R +0.37 vs +0.38 | loss -2.97 vs -2.21 | per risk +0.25 vs +0.41 | parts +0.020 +nan -0.012 +0.114 | holdout +nan pts t +nan (n 0) | fail
+15m OPT (4 names)      FULL   ENS   AUC 0.575 | top 22%: win 37.3% vs 25.8% (+11.5 pts, t +3.8) | R +1.05 vs +0.19 | loss -3.22 vs -2.33 | per risk +0.50 vs +0.31 | parts +0.085 +nan +0.061 +0.160 | holdout +nan pts t +nan (n 0) | PASS
+15m OPT (4 names)      NORISK LOGIT AUC 0.545 | top 26%: win 29.9% vs 27.8% (+2.1 pts, t +0.7) | R +0.37 vs +0.38 | loss -2.57 vs -2.47 | per risk +0.35 vs +0.35 | parts +0.056 +nan +0.027 -0.007 | holdout +nan pts t +nan (n 0) | fail
+15m OPT (4 names)      NORISK GBM   AUC 0.543 | top 24%: win 32.5% vs 27.0% (+5.5 pts, t +2.0) | R +0.83 vs +0.24 | loss -2.51 vs -2.49 | per risk +0.53 vs +0.29 | parts +0.081 +nan +0.052 +0.041 | holdout +nan pts t +nan (n 0) | fail
+15m OPT (4 names)      NORISK COUNT AUC 0.498 | top 97%: win 28.3% vs 28.3% (+0.1 pts, t +0.0) | R +0.40 vs -0.14 | loss -2.50 vs -2.18 | per risk +0.36 vs -0.02 | parts +nan +nan +nan +0.046 | holdout +nan pts t +nan (n 0) | fail
+15m OPT (4 names)      NORISK ENS   AUC 0.550 | top 32%: win 30.1% vs 27.5% (+2.6 pts, t +1.1) | R +0.39 vs +0.37 | loss -2.57 vs -2.46 | per risk +0.41 vs +0.32 | parts +0.059 +nan +0.035 -0.002 | holdout +nan pts t +nan (n 0) | fail
+
+CALIBRATION (LOGIT, test quintiles: predicted -> realized win rate)
+  daily LARGE            FULL   24%->21% | 27%->21% | 30%->24% | 35%->27% | 45%->35%
+  daily LARGE            NORISK 26%->24% | 29%->24% | 31%->25% | 35%->25% | 42%->31%
+  daily MIDSMALL         FULL   19%->17% | 22%->17% | 24%->21% | 27%->21% | 35%->26%
+  daily MIDSMALL         NORISK 21%->19% | 23%->19% | 24%->19% | 26%->21% | 31%->24%
+  daily SUB5             FULL   26%->26% | 30%->20% | 32%->21% | 37%->32% | 47%->34%
+  daily SUB5             NORISK 27%->29% | 30%->25% | 32%->21% | 36%->27% | 45%->30%
+  daily OPT              FULL   18%->26% | 24%->22% | 31%->22% | 42%->27% | 63%->36%
+  daily OPT              NORISK 19%->26% | 25%->23% | 31%->26% | 42%->24% | 62%->34%
+  1h LARGE               FULL   21%->19% | 25%->22% | 27%->26% | 31%->30% | 39%->32%
+  1h LARGE               NORISK 22%->21% | 26%->23% | 28%->26% | 30%->28% | 36%->30%
+  1h MIDSMALL            FULL   20%->18% | 22%->19% | 23%->22% | 25%->25% | 32%->34%
+  1h MIDSMALL            NORISK 22%->21% | 23%->22% | 24%->24% | 25%->25% | 28%->27%
+  1h SUB5                FULL   21%->20% | 24%->21% | 26%->26% | 29%->29% | 36%->33%
+  1h SUB5                NORISK 22%->24% | 25%->24% | 27%->26% | 28%->27% | 33%->28%
+  1h OPT                 FULL   21%->24% | 25%->24% | 28%->26% | 33%->28% | 48%->26%
+  1h OPT                 NORISK 23%->23% | 27%->28% | 29%->26% | 31%->24% | 42%->26%
+  4h LARGE               FULL   21%->20% | 25%->21% | 28%->27% | 32%->27% | 41%->26%
+  4h LARGE               NORISK 22%->23% | 26%->24% | 28%->24% | 32%->27% | 39%->23%
+  4h MIDSMALL            FULL   18%->15% | 20%->19% | 22%->21% | 24%->24% | 30%->24%
+  4h MIDSMALL            NORISK 19%->16% | 21%->20% | 22%->22% | 23%->24% | 29%->22%
+  4h SUB5                FULL   17%->16% | 22%->24% | 26%->25% | 31%->28% | 44%->28%
+  4h SUB5                NORISK 18%->23% | 24%->23% | 27%->23% | 32%->26% | 44%->24%
+  15m LARGE (5 names)    FULL   25%->21% | 30%->24% | 33%->32% | 38%->31% | 47%->35%
+  15m LARGE (5 names)    NORISK 26%->25% | 31%->27% | 34%->27% | 38%->32% | 45%->32%
+  15m OPT (4 names)      FULL   25%->23% | 29%->23% | 34%->29% | 39%->32% | 47%->35%
+  15m OPT (4 names)      NORISK 26%->25% | 30%->23% | 34%->30% | 39%->31% | 46%->32%
+
+VERDICT 695: 19 of 104 cells leverage-ready: daily LARGE FULL LOGIT, daily LARGE FULL COUNT, daily LARGE FULL ENS, daily MIDSMALL FULL LOGIT, daily MIDSMALL FULL GBM, daily MIDSMALL FULL ENS, daily OPT FULL LOGIT, daily OPT FULL COUNT, 1h LARGE NORISK LOGIT, 1h LARGE NORISK ENS, 1h MIDSMALL FULL LOGIT, 1h MIDSMALL FULL GBM, 1h MIDSMALL FULL COUNT, 1h MIDSMALL FULL ENS, 1h MIDSMALL NORISK GBM, 4h LARGE FULL COUNT, 4h SUB5 FULL GBM, 4h SUB5 FULL ENS, 15m OPT (4 names) FULL ENS
