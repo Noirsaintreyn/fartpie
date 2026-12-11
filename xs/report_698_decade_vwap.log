@@ -1,0 +1,73 @@
+698: D_DIST median +13.2%; share of flips above the 2016-anchored VWAP by year: 2017 76% 2018 79% 2019 67% 2020 53% 2021 84% 2022 70% 2023 57% 2024 59% 2025 63% 2026 64%
+
+ALL daily flips: 28727 flips; D_UP 66%, Y_UP 70%, both 49%
+  H1 decade VWAP                 [R] +0.329 (n 18830) vs +0.540 (n 9897) | diff -0.211 [t -1.0] | train -1.069 [t -1.8] | test +0.130 [t +1.0] | eras -0.322 -1.069 +0.229 +0.131 | hyp + -> fail
+     win rate                    [WIN] +0.256 (n 18830) vs +0.243 (n 9897) | diff +0.013 [t +1.0] | train +0.001 [t +0.0] | test +0.017 [t +1.5] | eras -0.008 +0.001 +0.013 +0.022 | hyp + -> fail
+     per unit of risk            [RET_Rc] +0.221 (n 18830) vs +0.339 (n 9897) | diff -0.118 [t -0.9] | train -0.619 [t -1.7] | test +0.078 [t +0.9] | eras -0.275 -0.619 +0.140 +0.092 | hyp + -> fail
+  H2 annual VWAP                 [R] +0.426 (n 19119) vs +0.357 (n 8378) | diff +0.069 [t +0.5] | train -0.376 [t -1.3] | test +0.175 [t +1.3] | eras +0.183 -0.376 +0.086 +0.190 | hyp + -> fail
+     win rate                    [WIN] +0.255 (n 19119) vs +0.241 (n 8378) | diff +0.014 [t +1.3] | train +0.013 [t +0.7] | test +0.010 [t +0.8] | eras +0.021 +0.013 -0.001 +0.014 | hyp + -> fail
+     per unit of risk            [RET_Rc] +0.283 (n 19119) vs +0.220 (n 8378) | diff +0.063 [t +0.8] | train -0.263 [t -1.4] | test +0.141 [t +1.6] | eras +0.084 -0.263 +0.165 +0.095 | hyp + -> fail
+  H3 both vs neither             [R] +0.408 (n 14035) vs +0.642 (n 4368) | diff -0.234 [t -1.0] | train -1.169 [t -1.9] | test +0.145 [t +0.9] | eras -0.407 -1.169 +0.240 +0.181 | hyp + -> fail
+     win rate                    [WIN] +0.261 (n 14035) vs +0.244 (n 4368) | diff +0.017 [t +1.0] | train +0.002 [t +0.0] | test +0.020 [t +1.5] | eras -0.005 +0.002 +0.014 +0.029 | hyp + -> fail
+     per unit of risk            [RET_Rc] +0.275 (n 14035) vs +0.386 (n 4368) | diff -0.111 [t -0.7] | train -0.712 [t -1.8] | test +0.128 [t +1.2] | eras -0.301 -0.712 +0.243 +0.131 | hyp + -> fail
+
+LARGE daily flips: 13490 flips; D_UP 85%, Y_UP 75%, both 65%
+  H1 decade VWAP                 [R] +0.596 (n 11522) vs +0.944 (n 1968) | diff -0.348 [t -1.3] | train -0.766 [t -1.5] | test +0.024 [t +0.1] | eras -0.695 -0.766 -0.519 +0.841 | hyp + -> fail
+     win rate                    [WIN] +0.279 (n 11522) vs +0.280 (n 1968) | diff -0.001 [t -0.1] | train +0.006 [t +0.1] | test +0.005 [t +0.3] | eras -0.028 +0.006 -0.051 +0.067 | hyp + -> fail
+     per unit of risk            [RET_Rc] +0.396 (n 11522) vs +0.637 (n 1968) | diff -0.241 [t -1.3] | train -0.547 [t -1.5] | test +0.046 [t +0.3] | eras -0.315 -0.547 -0.292 +0.512 | hyp + -> fail
+  H2 annual VWAP                 [R] +0.719 (n 9735) vs +0.420 (n 3233) | diff +0.299 [t +1.9] | train -0.068 [t -0.2] | test +0.364 [t +2.0] | eras +0.339 -0.068 +0.580 +0.175 | hyp + -> fail
+     win rate                    [WIN] +0.283 (n 9735) vs +0.266 (n 3233) | diff +0.017 [t +1.1] | train +0.020 [t +0.8] | test +0.007 [t +0.4] | eras +0.018 +0.020 +0.019 -0.006 | hyp + -> fail
+     per unit of risk            [RET_Rc] +0.478 (n 9735) vs +0.303 (n 3233) | diff +0.176 [t +1.5] | train -0.188 [t -0.7] | test +0.246 [t +1.9] | eras +0.269 -0.188 +0.429 +0.048 | hyp + -> fail
+  H3 both vs neither             [R] +0.695 (n 8744) vs +1.002 (n 897) | diff -0.307 [t -0.9] | train -0.837 [t -1.1] | test +0.014 [t +0.0] | eras -0.686 -0.837 +0.093 +0.513 | hyp + -> fail
+     win rate                    [WIN] +0.284 (n 8744) vs +0.284 (n 897) | diff -0.000 [t -0.0] | train +0.012 [t +0.2] | test -0.006 [t -0.2] | eras -0.035 +0.012 -0.026 +0.047 | hyp + -> fail
+     per unit of risk            [RET_Rc] +0.466 (n 8744) vs +0.733 (n 897) | diff -0.267 [t -1.0] | train -0.750 [t -1.3] | test +0.027 [t +0.1] | eras -0.351 -0.750 +0.077 +0.303 | hyp + -> fail
+
+MIDSMALL daily flips: 12849 flips; D_UP 53%, Y_UP 66%, both 38%
+  H1 decade VWAP                 [R] -0.171 (n 6792) vs -0.012 (n 6057) | diff -0.159 [t -0.9] | train -0.928 [t -1.8] | test +0.092 [t +0.7] | eras -0.187 -0.928 +0.092 +0.035 | hyp + -> fail
+     win rate                    [WIN] +0.217 (n 6792) vs +0.217 (n 6057) | diff +0.000 [t +0.0] | train -0.019 [t -0.6] | test +0.005 [t +0.5] | eras +0.002 -0.019 +0.002 -0.002 | hyp + -> fail
+     per unit of risk            [RET_Rc] -0.106 (n 6792) vs +0.032 (n 6057) | diff -0.138 [t -1.3] | train -0.578 [t -1.8] | test +0.001 [t +0.0] | eras -0.206 -0.578 +0.023 -0.045 | hyp + -> fail
+  H2 annual VWAP                 [R] -0.137 (n 8102) vs -0.024 (n 4146) | diff -0.112 [t -0.8] | train -0.551 [t -1.8] | test +0.041 [t +0.3] | eras +0.137 -0.551 -0.270 +0.187 | hyp + -> fail
+     win rate                    [WIN] +0.216 (n 8102) vs +0.214 (n 4146) | diff +0.003 [t +0.2] | train -0.003 [t -0.2] | test +0.004 [t +0.3] | eras +0.027 -0.003 -0.019 +0.010 | hyp + -> fail
+     per unit of risk            [RET_Rc] -0.064 (n 8102) vs -0.004 (n 4146) | diff -0.061 [t -0.6] | train -0.383 [t -1.9] | test +0.053 [t +0.6] | eras +0.032 -0.383 -0.028 +0.066 | hyp + -> fail
+  H3 both vs neither             [R] -0.148 (n 4925) vs +0.096 (n 2598) | diff -0.244 [t -1.1] | train -1.173 [t -2.0] | test +0.105 [t +0.6] | eras -0.260 -1.173 -0.072 +0.176 | hyp + -> fail
+     win rate                    [WIN] +0.218 (n 4925) vs +0.217 (n 2598) | diff +0.001 [t +0.1] | train -0.023 [t -0.7] | test +0.009 [t +0.6] | eras +0.011 -0.023 -0.007 +0.006 | hyp + -> fail
+     per unit of risk            [RET_Rc] -0.096 (n 4925) vs +0.073 (n 2598) | diff -0.169 [t -1.2] | train -0.753 [t -2.0] | test +0.049 [t +0.4] | eras -0.211 -0.753 +0.046 +0.025 | hyp + -> fail
+
+SUB5 daily flips: 2388 flips; D_UP 22%, Y_UP 56%, both 15%
+  H1 decade VWAP                 [R] +0.933 (n 516) vs +1.900 (n 1872) | diff -0.967 [t -2.1] | train -2.364 [t -2.1] | test -0.552 [t -1.1] | eras -0.010 -2.364 -0.768 -0.246 | hyp + -> fail
+     win rate                    [WIN] +0.267 (n 516) vs +0.290 (n 1872) | diff -0.023 [t -1.0] | train -0.067 [t -1.3] | test -0.010 [t -0.4] | eras -0.012 -0.067 -0.052 +0.032 | hyp + -> fail
+     per unit of risk            [RET_Rc] +0.617 (n 516) vs +1.016 (n 1872) | diff -0.400 [t -1.5] | train -1.116 [t -1.7] | test -0.203 [t -0.7] | eras -0.378 -1.116 -0.481 +0.078 | hyp + -> fail
+  H2 annual VWAP                 [R] +1.753 (n 1282) vs +1.734 (n 999) | diff +0.019 [t +0.1] | train +0.164 [t +0.2] | test -0.003 [t -0.0] | eras -0.833 +0.164 -0.714 +0.533 | hyp + -> fail
+     win rate                    [WIN] +0.292 (n 1282) vs +0.275 (n 999) | diff +0.016 [t +0.8] | train -0.019 [t -0.5] | test +0.030 [t +1.3] | eras -0.008 -0.019 -0.032 +0.077 | hyp + -> fail
+     per unit of risk            [RET_Rc] +0.996 (n 1282) vs +0.880 (n 999) | diff +0.116 [t +0.6] | train +0.321 [t +0.7] | test +0.060 [t +0.3] | eras -0.870 +0.321 -0.297 +0.416 | hyp + -> fail
+  H3 both vs neither             [R] +1.017 (n 366) vs +1.894 (n 873) | diff -0.878 [t -1.7] | train -2.070 [t -2.6] | test -0.470 [t -0.7] | eras -0.291 -2.070 -1.414 +0.467 | hyp + -> fail
+     win rate                    [WIN] +0.279 (n 366) vs +0.283 (n 873) | diff -0.004 [t -0.1] | train -0.066 [t -1.1] | test +0.017 [t +0.5] | eras +0.007 -0.066 -0.092 +0.120 | hyp + -> fail
+     per unit of risk            [RET_Rc] +0.716 (n 366) vs +0.963 (n 873) | diff -0.246 [t -0.8] | train -0.808 [t -1.6] | test -0.074 [t -0.2] | eras -0.577 -0.808 -0.772 +0.662 | hyp + -> fail
+
+selector top 20% (high-prob bot flips): 2717 flips; D_UP 84%, Y_UP 73%, both 62%
+  H1 decade VWAP                 [R] +1.086 (n 2281) vs +1.220 (n 436) | diff -0.135 [t -0.2] | train +0.772 [t +0.9] | test -0.465 [t -0.8] | eras -0.933 +0.772 -1.144 +0.708 | hyp + -> fail
+     win rate                    [WIN] +0.389 (n 2281) vs +0.362 (n 436) | diff +0.027 [t +0.5] | train +0.138 [t +1.9] | test -0.033 [t -0.6] | eras -0.071 +0.138 -0.074 +0.050 | hyp + -> fail
+     per unit of risk            [RET_Rc] +0.624 (n 2281) vs +0.607 (n 436) | diff +0.017 [t +0.1] | train +0.654 [t +1.2] | test -0.207 [t -0.7] | eras -0.512 +0.654 -0.703 +0.643 | hyp + -> fail
+  H2 annual VWAP                 [R] +1.132 (n 1914) vs +0.715 (n 724) | diff +0.417 [t +1.5] | train +0.459 [t +0.7] | test +0.303 [t +0.9] | eras +1.186 +0.459 +0.283 -0.251 | hyp + -> fail
+     win rate                    [WIN] +0.382 (n 1914) vs +0.359 (n 724) | diff +0.023 [t +0.7] | train +0.084 [t +1.4] | test -0.009 [t -0.3] | eras -0.038 +0.084 +0.011 -0.031 | hyp + -> fail
+     per unit of risk            [RET_Rc] +0.633 (n 1914) vs +0.420 (n 724) | diff +0.213 [t +1.3] | train +0.281 [t +0.8] | test +0.118 [t +0.7] | eras +0.568 +0.281 +0.087 -0.182 | hyp + -> fail
+  H3 both vs neither             [R] +1.155 (n 1682) vs +1.203 (n 189) | diff -0.049 [t -0.1] | train +0.633 [t +0.5] | test -0.267 [t -0.3] | eras +1.453 +0.633 -1.175 -0.168 | hyp + -> fail
+     win rate                    [WIN] +0.386 (n 1682) vs +0.339 (n 189) | diff +0.048 [t +0.7] | train +0.163 [t +1.7] | test -0.022 [t -0.4] | eras -0.004 +0.163 -0.039 -0.018 | hyp + -> fail
+     per unit of risk            [RET_Rc] +0.652 (n 1682) vs +0.575 (n 189) | diff +0.077 [t +0.2] | train +0.646 [t +1.1] | test -0.156 [t -0.3] | eras +0.646 +0.646 -0.888 +0.587 | hyp + -> fail
+
+HOLDOUT 276 fresh names: 6288 flips; D_UP 65%, Y_UP 68%, both 48%
+  H1 decade VWAP [holdout]           [R] +0.405 (n 4112) vs +0.550 (n 2176) | diff -0.145 [t -0.6] | eras +0.412 -0.870 +0.135 +0.239 | hyp + -> fail
+     win rate                        [WIN] +0.264 (n 4112) vs +0.258 (n 2176) | diff +0.006 [t +0.4] | eras +0.028 -0.035 -0.014 +0.052 | hyp + -> fail
+  H2 annual VWAP [holdout]           [R] +0.525 (n 4123) vs +0.287 (n 1904) | diff +0.238 [t +1.5] | eras +0.794 -0.135 -0.004 +0.486 | hyp + -> fail
+     win rate                        [WIN] +0.268 (n 4123) vs +0.250 (n 1904) | diff +0.018 [t +1.2] | eras +0.068 -0.001 -0.008 +0.034 | hyp + -> fail
+  H3 both vs neither [holdout]       [R] +0.518 (n 2989) vs +0.609 (n 957) | diff -0.091 [t -0.3] | eras +1.281 -1.171 -0.010 +0.626 | hyp + -> fail
+     win rate                        [WIN] +0.274 (n 2989) vs +0.263 (n 957) | diff +0.011 [t +0.5] | eras +0.069 -0.052 -0.022 +0.091 | hyp + -> fail
+Crumb fetch rate-limited (HTTP 429), continuing without crumb
+
+BOOK (6 slots, selector + VIX relief = 697 B3), with the decade / annual alignment filter:
+  B3 (697)               trades  179 win 40.2% slots 5.1 | CAGR +15.6% Sharpe 0.88 maxDD -28.6% worst12m -15.7% | train 19-21 CAGR +22.5% DD -12.2% | test 18+22-26 CAGR +12.2% DD -30.5%
+  B3 + decade VWAP up    trades  162 win 45.7% slots 5.1 | CAGR +15.7% Sharpe 0.88 maxDD -26.7% worst12m -14.5% | train 19-21 CAGR +24.9% DD -12.1% | test 18+22-26 CAGR +11.3% DD -36.2%
+  B3 + annual VWAP up    trades  163 win 41.1% slots 5.1 | CAGR +14.7% Sharpe 0.85 maxDD -29.8% worst12m -22.8% | train 19-21 CAGR +20.9% DD -11.4% | test 18+22-26 CAGR +11.7% DD -38.8%
+  B3 + both up           trades  151 win 43.7% slots 5.0 | CAGR +14.4% Sharpe 0.84 maxDD -30.1% worst12m -25.5% | train 19-21 CAGR +22.3% DD -11.4% | test 18+22-26 CAGR +10.6% DD -41.2%
+
+VERDICT 698: ALL: H1 decade VWAP fail, H2 annual VWAP fail, H3 both vs neither fail; LARGE: H1 decade VWAP fail, H2 annual VWAP fail, H3 both vs neither fail; MIDSMALL: H1 decade VWAP fail, H2 annual VWAP fail, H3 both vs neither fail; SUB5: H1 decade VWAP fail, H2 annual VWAP fail, H3 both vs neither fail; SELECTOR: H1 decade VWAP fail, H2 annual VWAP fail, H3 both vs neither fail; HOLDOUT: H1 decade VWAP fail, H2 annual VWAP fail, H3 both vs neither fail
