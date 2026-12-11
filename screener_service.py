@@ -222,6 +222,29 @@ def run_daily_small():
     threading.Thread(target=loop, daemon=True).start(); log('daily small job on')
 
 
+def run_highprob():
+    """Dec 10 2026: high-probability DAILY bot (highprob.py; reports 695/697/700): 15:40 ET preview of flips forming (buy at the close), 16:20 ET confirm on the
+    final bar. Posts to HIGHPROB_CHANNEL_ID (falls back to OPS_CHANNEL_ID, then the large-cap channel with a [HIGH-PROB] prefix). HIGHPROB_OFF=1 disables it."""
+    import threading
+    if os.environ.get('HIGHPROB_OFF') == '1': return log('high-prob job off (HIGHPROB_OFF=1)')
+    def loop():
+        done = set(); tries = {}
+        while True:
+            try:
+                n = dt.datetime.now(ET); nm = n.hour * 60 + n.minute
+                if n.weekday() < 5:
+                    for mode, lo, hi in (('preview', 15 * 60 + 40, 15 * 60 + 52), ('close', 16 * 60 + 20, 18 * 60)):
+                        key = (n.date(), mode)
+                        if lo <= nm < hi and key not in done and time.time() - tries.get(key, 0) > 600:
+                            tries[key] = time.time(); rc, tail = run_tail([sys.executable, '-u', 'highprob.py', '--mode', mode])   # own process: yfinance is not thread-safe
+                            if rc != 3 or mode == 'preview': done.add(key)
+                            log(f'high-prob {mode}: exit {rc}' + (' (bar not updated yet, retry in 10 min)' if rc == 3 else ''))
+                            if rc not in (0, 3): notify(f'\u26a0\ufe0f high-prob {mode} failed (exit {rc}):\n```{tail[-600:]}```')
+            except Exception as e: log('high-prob job error', str(e)[:120]); notify(f'\u26a0\ufe0f high-prob job failed: {str(e)[:300]}')
+            time.sleep(30)
+    threading.Thread(target=loop, daemon=True).start(); log('high-prob job on')
+
+
 def run_cross_watch():
     """Dec 1 2026: intraday CROSS alert for the sub-$5 daily vector (cross_watch.py): watch list built before the premarket, Webull quotes polled every ~30 s, one alert per name per day. CROSSWATCH_OFF=1 disables it."""
     import threading
@@ -246,7 +269,7 @@ def main():
     setup(); webull_env(); log('screener worker up; args', ARGS)
     run_midsmall()
     if os.environ.get('RUN_BOT') == '1': run_bot()
-    run_site_push(); run_gamma_job(); run_daily_small(); run_cross_watch(); run_fast_watch()
+    run_site_push(); run_gamma_job(); run_daily_small(); run_highprob(); run_cross_watch(); run_fast_watch()
     done, warned = None, None
     while True:
         now = dt.datetime.now(ET)

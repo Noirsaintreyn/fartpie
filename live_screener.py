@@ -45,6 +45,7 @@ else:
 import live_cards as LC
 try: import signal_context as SC_CTX                             # Nov 12 2026: news / upcoming earnings / market context lines for the Discord posts
 except Exception as _e: SC_CTX = None; print(f'  ! signal_context unavailable: {_e}')
+import risk_gate as RG                                           # Dec 10 2026: risk gates (VIX relief, name 15m-vol relief); see risk_gate.py
 START = LC.START       # positions are only counted from signals at/after this time (SCREENER_START in .env)
 
 CUT, UP_SWITCH, BREAK_ATR, RTH0, RTH1 = float(os.getenv('OPT_CUT', '2.5')), 0.02, 0.35, 570, 960   # OPT_CUT: options-ratio bar
@@ -341,6 +342,13 @@ def replay_track(H, elig, track='15m', carry=None):
     for t in T: t['track'] = track
     return T
 
+NAMEGATE = os.getenv('NAMEGATE', '1') == '1'                                     # Dec 10 2026 (Rey: 'rewire the risk management'): report 404 N2 own-vol relief
+NAMEGATE_START = pd.Timestamp(os.getenv('NAMEGATE_START', '2026-12-11 04:00'))      # gate new entries from here (earlier trades are not re-judged)
+NAME_STATES = {}                                                                  # tk -> risk_gate.name_rv_states(15m bars), filled by scan()
+def name_gate_blocks(t):
+    """True when the 404 N2 gate keeps this new entry out of the book (state at the close before the entry day; unknown never blocks)."""
+    if not NAMEGATE or RG.OFF or t['tk'] == 'QQQ' or pd.Timestamp(t['t0']) < NAMEGATE_START: return False
+    return RG.name_gate_at(NAME_STATES.get(t['tk']), t['t0']) is False
 BREAKER = float(os.getenv('BREAKER', '0'))                                  # Nov 27 2026: OFF by default (Rey: it was blocking new positions; set BREAKER=0.08 to turn it back on). Oct 20 2026: no new entries while the book is > 8% below its 20-day high
 BREAKER_START = pd.Timestamp(os.getenv('BREAKER_START', '2026-10-13 09:30'))   # (realized P&L of closed trades, 28 calendar days; existing positions keep their stops)
 def breaker_on(out, t0):
@@ -414,6 +422,7 @@ def allocate(trades):
         if t.get('forced'): op.append(t['t1']); out.append(t); continue           # open position already in the ledger: it holds its slot
         if len(op) < slots_at(t['t0']):
             if pd.Timestamp(t['t0']) >= BREAKER_START and breaker_on(out, t['t0']): t['blocked'] = True; continue
+            if name_gate_blocks(t): t['blocked'] = 'gate'; continue            # Dec 10 2026: own-vol gate closed -> the slot stays free for the next flip
             op.append(t['t1']); out.append(t)
     return out
 
@@ -443,6 +452,8 @@ def scan(args):
         H = load_bars(tk, not args.no_fetch, PRE0 if pre else RTH0)
         if H is None or len(H) < 500: print(f'  ! {tk}: no price history'); continue
         H = add_1h(vec(H)); day = H.dt.dt.normalize()
+        try: NAME_STATES[tk] = RG.name_rv_states(H)
+        except Exception as e: print(f'  ! {tk}: own-vol gate ({str(e)[:60]})')
         if tk == 'QQQ':
             gv = G.reindex(pd.DatetimeIndex(sorted(set(day))).union(G.index)).ffill().shift(1); elig = (day.map(gv) < 0).values
         else:
@@ -578,6 +589,10 @@ def scan(args):
         if t['status'] != 'BUY' and (not t['px'] or pd.Timestamp(t['t0']) < max(START, now_et() - pd.Timedelta(days=30))): continue
         hm[(t['tk'], t['track'])] = t
     hm_rows = [mk_row(tk, HS[tk], track, t) for (tk, track), t in hm.items()]
+    gated_rows = []                                                       # Dec 10 2026: fresh flips the own-vol gate kept out of the book (posted as a one-line skip note)
+    for t in TR:
+        if t.get('blocked') == 'gate' and t['status'] == 'BUY' and t['tk'] in HS:
+            g = mk_row(t['tk'], HS[t['tk']], t['track'], t); g['gate'] = RG.name_line(NAME_STATES.get(t['tk']), t['t0']); gated_rows.append(g)
     # honorable-mention HISTORY (Oct 26 2026, Discord /hh): every flip since the start that was skipped while every slot was full
     akeys = {(t['tk'], t['track'], pd.Timestamp(t['t0'])) for t in AL}
     def held_at(tk, ts): return any(a['tk'] == tk and pd.Timestamp(a['t0']) <= ts and (a['status'] != 'CLOSED' or pd.Timestamp(a['t1']) > ts) for a in AL)
@@ -594,7 +609,7 @@ def scan(args):
         hm_all.append(h)
     brk = breaker_on(AL, now_et())
     if brk: print(f'  !! BREAKER: book is more than {BREAKER:.0%} below its 20-day high - no new entries (open positions keep their stops)')
-    meta = dict(breaker=brk, trades=AL, HS=HS, hm=hm_rows, hm_all=hm_all, eg=EG, slots=slots, w=1 / slots, rat_thru=rat_thru, g_thru=G.index.max(), capital=args.capital,
+    meta = dict(breaker=brk, trades=AL, HS=HS, hm=hm_rows, gated=gated_rows, hm_all=hm_all, eg=EG, slots=slots, w=1 / slots, rat_thru=rat_thru, g_thru=G.index.max(), capital=args.capital,
                 ratios={t: float(last_ratio.get(t, np.nan)) for t in elig_now})
     if not args.no_fetch and os.getenv('SITE_SNAPSHOT', '1') == '1':
         try: write_site_snapshot(out, meta)
@@ -1191,6 +1206,11 @@ def post_neg_gamma(r, path):
         if track == '15m' and neg_gamma_ok(base): tg.append('NEG')
         if (NEGG['ratio'].get(base) or 0) >= 1.5: tg += OM.tags(base, track)
         if not tg: return
+        vg = RG.vix_gate(); held = [k for k in tg if k in RG.VIX_GATED] if RG.blocks(vg) else []      # Dec 10 2026 (report 699): VIX relief gates CHM / NEG / PCZ / SKW; PCV only shows it
+        tg = [k for k in tg if k not in held]
+        if held and not tg:
+            post(f"\u23f8\ufe0f {base} {track}: {' / '.join(OM.LABEL[k] for k in held)} signal held back. {RG.vix_line(vg)} (report 699: these models' flips while VIX is above its 20-day average averaged 0.5-0.7% worse per trade).", [], channel=tgt, hook=hook)
+            return
         files = path if isinstance(path, list) else [path]; L = []; R = []
         for k in tg:
             a, b = _mstat(k, track, base)
@@ -1205,7 +1225,7 @@ def post_neg_gamma(r, path):
                 pc = pcv_chart(base, z='PCZ' in tg)
                 if pc: files = files[:1] + [pc]
         except Exception as e: print(f'  ! model pages: {str(e)[:60]}')
-        cap = ' \u00b7 '.join(OM.LABEL[x] for x in tg)
+        cap = ' \u00b7 '.join(OM.LABEL[x] for x in tg) + '\n' + RG.vix_line(vg) + (f" \u00b7 held back: {' / '.join(OM.LABEL[k] for k in held)}" if held else '')
         try:
             import catalysts as CAT; _ci = CAT.report_image(base)       # Nov 26 2026: the catalyst / news / insider report is a picture (Rey); text only if the image fails
             if _ci: files = list(files) + [_ci]
@@ -1557,6 +1577,15 @@ def post_new_signals(rows, meta, st):
                    f"\u2705 {tk} holds through earnings: closed {g['up']:+.1%}, " + ("above its typical move." if g['up'] >= g['move'] else "under the +3% guard line."))
             if (g['fire'] or f'{tk}|EGW|{day}' in st['signals']) and post(msg, []): st['signals'].append(f'{tk}|EGF|{day}'); _save(st)
             elif not g['fire']: st['signals'].append(f'{tk}|EGF|{day}'); _save(st)
+    for r in meta.get('gated', []):                                    # Dec 10 2026: own-vol gate closed -> the book skips the flip; one line + chart, and the signal models still judge it
+        tk = r['ticker']; key = f"{tk}|GATE|{r['bar']:%Y-%m-%d %H:%M}" if now_et().hour * 60 + now_et().minute >= RTH0 else f"{tk}|GATE|pre|{today}"
+        if key in st['signals']: continue
+        p = f"{LIVE}/card_{tk.replace(' ', '_')}_GATE.png"
+        try: chart_min(r['H'], tk, p, 'BUY'); files = [p]
+        except Exception as e: print(f'  ! gate chart failed ({str(e)[:60]})'); files = []
+        msg = (f"\u23f8\ufe0f SKIPPED {tk}: vector flipped bull ({r['bar']:%H:%M} bar, last {r['last']:.2f}) but the {r['gate']}. "
+               f"The book does not buy it (report 404: skipping these flips cut the book's max drawdown from -25.5% to -15.6% at about the same return).")
+        if post(msg, files): st['signals'].append(key); _save(st); post_neg_gamma(r, files)
     for r in meta.get('hm', []):                                       # honorable mention: flipped, but every slot is full -> alert to the HM channel, no trade
         if r['action'] != 'BUY': continue
         tk = r['ticker']; key = f"{tk}|HM|{r['bar']:%Y-%m-%d %H:%M}" if now_et().hour * 60 + now_et().minute >= RTH0 else f"{tk}|HM|pre|{today}"

@@ -47,6 +47,7 @@ services:
       - {key: LARGECAP_CHANNEL_ID, value: "1570332365186793522"}
       - {key: MIDSMALL_CHANNEL_ID, value: "1570332394714562681"}
       - {key: HM_CHANNEL_ID, sync: false}
+      - {key: HIGHPROB_CHANNEL_ID, sync: false}    # Dec 10 2026: high-prob daily bot channel ('dd group'); unset -> OPS_CHANNEL_ID, else #large-cap with a [HIGH-PROB] prefix
       - {key: HELIOUS_API_KEY, sync: false}    # helious.io news for /brief (free account key)
       - {key: MASSIVE_API_KEY, sync: false}    # Massive (Polygon) stock news + sentiment for the morning report      # optional: honorable-mention alerts go here (else the main channel)
       - {key: LSE_API_KEY, sync: false}

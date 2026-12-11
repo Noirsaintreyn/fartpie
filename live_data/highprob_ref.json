@@ -1,0 +1,78 @@
+{
+ "note": "Dec 10 2026 frozen 695 daily LARGE FULL LOGIT (train 2019-21, S&P 500 names px>=5); score = logistic prob of a green trade; cut = train 80th pct. Gate: VIX <= 20d mean at the prior close (697 B3, 700).",
+ "features": [
+  "PUSH_Z",
+  "GAPSHARE",
+  "RVOL",
+  "RISK",
+  "ATRP",
+  "MKT",
+  "E_UP",
+  "E_DN",
+  "RS5"
+ ],
+ "median": {
+  "PUSH_Z": 1.024362,
+  "GAPSHARE": 0.327753,
+  "RVOL": 0.956411,
+  "RISK": 1.333838,
+  "ATRP": -3.684532,
+  "MKT": 1.0,
+  "E_UP": 0.0,
+  "E_DN": 0.0,
+  "RS5": 0.024377
+ },
+ "mean": {
+  "PUSH_Z": 1.065704,
+  "GAPSHARE": 0.313028,
+  "RVOL": 1.051812,
+  "RISK": 1.530781,
+  "ATRP": -3.620125,
+  "MKT": 0.785065,
+  "E_UP": 0.088633,
+  "E_DN": 0.036339,
+  "RS5": 0.030276
+ },
+ "sd": {
+  "PUSH_Z": 0.971242,
+  "GAPSHARE": 2.477551,
+  "RVOL": 0.46247,
+  "RISK": 0.838686,
+  "ATRP": 0.415327,
+  "MKT": 0.410823,
+  "E_UP": 0.284245,
+  "E_DN": 0.187154,
+  "RS5": 0.045326
+ },
+ "coef": {
+  "PUSH_Z": 0.147642,
+  "GAPSHARE": -0.037793,
+  "RVOL": -0.043361,
+  "RISK": 0.249299,
+  "ATRP": 0.131119,
+  "MKT": -0.201114,
+  "E_UP": 0.042779,
+  "E_DN": 0.00543,
+  "RS5": -0.120227
+ },
+ "intercept": -0.7658194702466422,
+ "cut": 0.3885414903367349,
+ "A5": 1.9629889564247465,
+ "B5": 0.8882532373693126,
+ "break_atr": 0.35,
+ "bt": {
+  "n_top": 2717,
+  "win_top": 0.3849834376150166,
+  "win_all": 0.27954040029651595,
+  "book6": {
+   "cagr": 0.156,
+   "sharpe": 0.88,
+   "maxdd": -0.286,
+   "win": 0.4
+  },
+  "book_nogate": {
+   "cagr": 0.073,
+   "maxdd": -0.358
+  }
+ }
+}

@@ -144,7 +144,9 @@ def scan(dry=False, asof_check=True):
             try: nm = C.name(tk)
             except Exception: pass
             report_card.make_card(a, rep or '\n\n', D[tk], path, card, REF, name=nm.title() if nm else None)
-            cap = f"\U0001f4c8 DAILY BUY {tk}{' \u00b7 GRADE ' + a['grade'] if a.get('grade') else ''} \u00b7 sub-$5 high-vol group \u00b7 daily flip {a['day']:%a %b %d} close {a['px']:.2f} \u00b7 level {a['lev']:.2f}\n" + __import__('catalysts').SIGN
+            try: import risk_gate as RG; gl = RG.vix_line(RG.vix_gate(a['day'])) + ' (shown only: report 699 found no gate that helps the sub-$5 flips)\n'   # Dec 10 2026
+            except Exception: gl = ''
+            cap = f"\U0001f4c8 DAILY BUY {tk}{' \u00b7 GRADE ' + a['grade'] if a.get('grade') else ''} \u00b7 sub-$5 high-vol group \u00b7 daily flip {a['day']:%a %b %d} close {a['px']:.2f} \u00b7 level {a['lev']:.2f}\n" + gl + __import__('catalysts').SIGN
             pages = ([fcard] if fcard else []) + [card]
             try:
                 import report_pages as RP; p2 = os.path.join(LIVE, f'ctx_{tk}.png'); p3 = os.path.join(LIVE, f'cat_{tk}.png'); RP.context_page(a, D[tk], p2, name=nm.title() if nm else None); RP.catalyst_page(a, rep, p3, name=nm.title() if nm else None); pages += [p2, p3]
