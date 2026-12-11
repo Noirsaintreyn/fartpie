@@ -1,0 +1,68 @@
+700: share of sessions open 2018-26 (prior-close read): V20 58%, VS 43%, VL 45%, VAND 70%, AW 65%, AM 61%, XW 65%, XM 71%, X20 74%
+
+(A) PER FLIP: kept-minus-skipped mean return [pooled t]; train / test; P = passes the 699 rule
+set                          V20                     VS                     VL                   VAND                     AW                     AM                     XW                     XM                    X20
+CHM      +0.52% [+2.2] +0.4%/+0.5% P+0.36% [+1.4] +0.1%/+0.3% .+0.28% [+1.2] -0.0%/+0.3% .+0.43% [+2.0] +0.1%/+0.4% .-0.02% [-0.1] +0.6%/-0.2% .+0.44% [+1.8] +0.6%/+0.4% .-0.05% [-0.2] +0.0%/-0.1% .+0.47% [+2.3] +0.2%/+0.5% P+0.69% [+3.3] +0.3%/+0.7% P
+NEG      +0.64% [+2.9] +0.7%/+0.6% P+0.26% [+1.1] +0.6%/+0.1% .+0.22% [+1.0] +0.5%/+0.0% .+0.50% [+2.3] +0.8%/+0.4% P+0.24% [+1.1] +0.7%/+0.1% .+0.77% [+3.4] +1.0%/+0.7% P+0.18% [+0.8] +0.1%/+0.2% .+0.68% [+3.4] +0.8%/+0.6% P+0.72% [+3.2] +1.0%/+0.6% P
+PCZ      +0.66% [+2.1] +0.8%/+0.6% P+0.16% [+0.5] +0.3%/-0.0% .+0.06% [+0.2] +0.3%/-0.2% .+0.44% [+1.5] +0.7%/+0.3% .+0.21% [+0.7] +0.9%/+0.0% .+0.91% [+3.1] +1.1%/+0.9% P-0.05% [-0.2] +0.5%/-0.2% .+0.53% [+2.0] +0.5%/+0.5% .+0.42% [+1.5] +0.5%/+0.4% .
+SKW      +0.61% [+2.3] +0.8%/+0.5% P+0.35% [+0.9] +0.8%/-0.4% .+0.31% [+0.8] +0.8%/-0.4% .+0.62% [+2.1] +1.0%/+0.4% P+0.01% [+0.1] -0.0%/+0.0% .+0.57% [+2.4] +0.7%/+0.5% P-0.11% [-0.4] -0.4%/-0.0% .+0.50% [+2.1] +0.6%/+0.4% P+0.71% [+2.7] +0.8%/+0.6% P
+PCV      +0.32% [+1.7] +0.1%/+0.3% .+0.12% [+0.6] +0.1%/+0.0% .+0.02% [+0.1] -0.0%/-0.1% .+0.21% [+1.1] +0.0%/+0.2% .+0.08% [+0.4] +0.4%/+0.0% .+0.58% [+3.3] +0.4%/+0.6% P-0.14% [-0.7] -0.3%/-0.1% .+0.32% [+1.6] -0.1%/+0.4% .+0.28% [+1.4] -0.1%/+0.3% .
+HIGHPROB +4.42% [+2.9] +5.3%/+4.4% P+0.53% [+0.2] -0.9%/-1.4% .-0.50% [-0.2] -5.3%/-1.4% .+4.83% [+3.0] +6.3%/+4.3% P-0.62% [-0.4] -2.1%/+1.6% .+1.82% [+1.2] +1.4%/+1.4% .+1.01% [+0.7] +3.0%/+1.4% .-0.26% [-0.2] -0.9%/-0.5% .+3.97% [+2.6] +2.2%/+3.7% P
+  open share on the high-prob flips: V20 69%, VS 25%, VL 30%, VAND 74%, AW 76%, AM 74%, XW 71%, XM 79%, X20 74%
+
+(B) BOOK, selector top 20% + gate, 6 slots, 2018-26
+  none  trades   195 win 40% | CAGR +7.3% Sharpe 0.46 maxDD -35.8% Calmar 0.21 | train CAGR +15.7% Calmar 0.48 test CAGR +3.3% Calmar 0.08 | eras 2018 +8.7% 19-21 +15.7% 22-23 +8.2% 24-26 -1.6%
+  V20   trades   179 win 40% | CAGR +15.6% Sharpe 0.88 maxDD -28.6% Calmar 0.54 | train CAGR +22.5% Calmar 1.85 test CAGR +12.2% Calmar 0.40 | eras 2018 +8.5% 19-21 +22.5% 22-23 +12.8% 24-26 +13.1%
+  VS    trades   118 win 47% | CAGR +12.2% Sharpe 0.82 maxDD -24.9% Calmar 0.49 | train CAGR +18.9% Calmar 1.65 test CAGR +9.0% Calmar 0.27 | eras 2018 +17.8% 19-21 +18.9% 22-23 +8.8% 24-26 +6.2%
+  VL    trades   131 win 37% | CAGR +9.2% Sharpe 0.66 maxDD -23.4% Calmar 0.39 | train CAGR +14.2% Calmar 0.91 test CAGR +6.7% Calmar 0.23 | eras 2018 +14.5% 19-21 +14.2% 22-23 +4.1% 24-26 +5.9%
+  VAND  trades   174 win 40% | CAGR +13.4% Sharpe 0.77 maxDD -33.6% Calmar 0.40 | train CAGR +22.3% Calmar 1.67 test CAGR +9.1% Calmar 0.22 | eras 2018 -0.5% 19-21 +22.3% 22-23 +7.0% 24-26 +14.1%
+  AW    trades   187 win 35% | CAGR +14.1% Sharpe 0.76 maxDD -34.9% Calmar 0.40 | train CAGR +30.6% Calmar 2.16 test CAGR +6.6% Calmar 0.15 | eras 2018 +4.6% 19-21 +30.6% 22-23 +8.4% 24-26 +6.0%
+  AM    trades   186 win 37% | CAGR +9.1% Sharpe 0.57 maxDD -39.2% Calmar 0.23 | train CAGR +19.5% Calmar 1.08 test CAGR +4.1% Calmar 0.09 | eras 2018 +10.8% 19-21 +19.5% 22-23 +0.3% 24-26 +4.6%
+  XW    trades   170 win 41% | CAGR +14.0% Sharpe 0.79 maxDD -32.9% Calmar 0.43 | train CAGR +31.0% Calmar 1.52 test CAGR +6.2% Calmar 0.17 | eras 2018 +8.7% 19-21 +31.0% 22-23 +4.8% 24-26 +6.4%
+  XM    trades   181 win 38% | CAGR +9.2% Sharpe 0.56 maxDD -44.3% Calmar 0.21 | train CAGR +18.3% Calmar 1.08 test CAGR +4.9% Calmar 0.10 | eras 2018 +1.2% 19-21 +18.3% 22-23 -6.3% 24-26 +14.6%
+  X20   trades   169 win 43% | CAGR +13.0% Sharpe 0.76 maxDD -39.5% Calmar 0.33 | train CAGR +19.7% Calmar 1.30 test CAGR +9.7% Calmar 0.20 | eras 2018 -0.7% 19-21 +19.7% 22-23 +1.7% 24-26 +19.5%
+
+(B) BOOK, selector top 20% + gate, 10 slots, 2018-26
+  none  trades   322 win 40% | CAGR +11.7% Sharpe 0.69 maxDD -33.8% Calmar 0.35 | train CAGR +19.4% Calmar 0.68 test CAGR +8.0% Calmar 0.19 | eras 2018 +10.9% 19-21 +19.4% 22-23 +9.8% 24-26 +5.9%
+  V20   trades   281 win 43% | CAGR +14.2% Sharpe 0.88 maxDD -24.4% Calmar 0.58 | train CAGR +26.0% Calmar 2.01 test CAGR +8.7% Calmar 0.25 | eras 2018 -0.1% 19-21 +26.0% 22-23 +6.0% 24-26 +13.7%
+  VS    trades   189 win 43% | CAGR +9.2% Sharpe 0.75 maxDD -23.1% Calmar 0.40 | train CAGR +15.2% Calmar 1.46 test CAGR +6.3% Calmar 0.21 | eras 2018 +19.7% 19-21 +15.2% 22-23 +4.8% 24-26 +3.1%
+  VL    trades   210 win 41% | CAGR +8.2% Sharpe 0.65 maxDD -19.9% Calmar 0.41 | train CAGR +12.3% Calmar 0.90 test CAGR +6.2% Calmar 0.27 | eras 2018 +9.5% 19-21 +12.3% 22-23 +6.9% 24-26 +4.7%
+  VAND  trades   278 win 44% | CAGR +15.9% Sharpe 0.97 maxDD -30.8% Calmar 0.52 | train CAGR +28.4% Calmar 2.22 test CAGR +10.1% Calmar 0.25 | eras 2018 +4.1% 19-21 +28.4% 22-23 +4.8% 24-26 +16.0%
+  AW    trades   302 win 36% | CAGR +11.3% Sharpe 0.71 maxDD -32.9% Calmar 0.34 | train CAGR +22.2% Calmar 1.85 test CAGR +6.1% Calmar 0.15 | eras 2018 +0.9% 19-21 +22.2% 22-23 +1.6% 24-26 +11.2%
+  AM    trades   310 win 37% | CAGR +8.3% Sharpe 0.55 maxDD -37.4% Calmar 0.22 | train CAGR +19.3% Calmar 1.68 test CAGR +3.1% Calmar 0.07 | eras 2018 +3.9% 19-21 +19.3% 22-23 -6.0% 24-26 +9.5%
+  XW    trades   290 win 38% | CAGR +14.2% Sharpe 0.86 maxDD -28.6% Calmar 0.50 | train CAGR +24.4% Calmar 1.38 test CAGR +9.4% Calmar 0.25 | eras 2018 +0.3% 19-21 +24.4% 22-23 +11.0% 24-26 +11.5%
+  XM    trades   296 win 39% | CAGR +10.4% Sharpe 0.66 maxDD -36.6% Calmar 0.28 | train CAGR +18.4% Calmar 1.22 test CAGR +6.5% Calmar 0.14 | eras 2018 +7.8% 19-21 +18.4% 22-23 +0.7% 24-26 +10.2%
+  X20   trades   284 win 44% | CAGR +12.6% Sharpe 0.78 maxDD -30.3% Calmar 0.41 | train CAGR +23.3% Calmar 1.53 test CAGR +7.5% Calmar 0.18 | eras 2018 +7.0% 19-21 +23.3% 22-23 +2.5% 24-26 +11.2%
+
+(C) REBOUNDS: sessions after the SPY bottom until the gate opens / SPY move missed / share open over the next 60 sessions
+bottom                   V20               VS               VL             VAND               AW               AM               XW               XM              X20
+2018-02-08      6d +6.0% 63%            never            never     6d +6.0% 63%     0d +0.0% 63%     3d +3.2% 75%     3d +3.2% 58%     5d +6.0% 72%    11d +7.9% 52%
+2018-12-24      6d +4.2% 85%   39d +18.4% 33%   30d +15.3% 38%     6d +4.2% 87%     2d +5.9% 75%     6d +4.2% 77%     2d +5.9% 75%     6d +4.2% 80%     8d +8.6% 85%
+2020-03-23     6d +15.6% 85%   27d +30.3% 47%   25d +28.2% 48%    6d +15.6% 85%     0d +0.0% 63%    6d +15.6% 75%     0d +0.0% 63%    9d +11.3% 70%    9d +11.3% 78%
+2020-09-23      0d +0.0% 57%    36d +9.5% 42%    13d +9.2% 48%     0d +0.0% 67%     0d +0.0% 52%     0d +0.0% 52%     0d +0.0% 65%     0d +0.0% 72%     0d +0.0% 85%
+2022-10-12      5d +3.3% 73%   30d +12.9% 50%   30d +12.9% 50%     5d +3.3% 92%     2d +0.3% 75%     4d +4.1% 73%     2d +0.3% 70%     5d +3.3% 77%     7d +5.0% 90%
+2024-08-05      7d +5.1% 53%            never            never     7d +5.1% 53%     1d +0.9% 65%     2d +0.2% 80%     2d +0.2% 58%     3d +2.6% 82%     5d +3.1% 60%
+2025-04-08     10d +7.8% 73%            never            never    10d +7.8% 73%     0d +0.0% 77%     2d +5.7% 75%     0d +0.0% 65%     2d +5.7% 75%   11d +10.1% 77%
+2026-03-30      2d +3.7% 78%   39d +18.8% 15%   23d +14.0% 22%     2d +3.7% 78%     2d +3.7% 70%     2d +3.7% 65%     2d +3.7% 68%     3d +3.8% 78%     4d +4.3% 92%
+2026-11-20      5d +6.2% 69%            never            never     5d +6.2% 69%     3d +3.9% 69%     6d +7.1% 38%     3d +3.9% 62%     6d +7.1% 38%     6d +7.1% 62%
+high-prob flips in the 30 sessions after each bottom: kept mean / skipped mean (count kept/skipped)
+  V20   kept  739 mean +10.0% win 49% | skipped  150 mean +11.1% win 57%
+  VS    kept    2 mean +33.1% win 50% | skipped  887 mean +10.1% win 50%
+  VL    kept  106 mean -1.1% win 16% | skipped  783 mean +11.7% win 55%
+  VAND  kept  739 mean +10.0% win 49% | skipped  150 mean +11.1% win 57%
+  AW    kept  748 mean +9.5% win 49% | skipped  141 mean +13.7% win 58%
+  AM    kept  722 mean +9.5% win 49% | skipped  167 mean +12.9% win 56%
+  XW    kept  648 mean +11.5% win 54% | skipped  241 mean +6.6% win 40%
+  XM    kept  714 mean +9.2% win 48% | skipped  175 mean +14.2% win 61%
+  X20   kept  687 mean +10.2% win 50% | skipped  202 mean +9.9% win 52%
+
+VERDICT 700 (vs V20):
+  VS    per-flip no (0/4 models, high-prob .) | book 6 no | book 10 no | eras >= V20 1/4 -> keep V20
+  VL    per-flip no (0/4 models, high-prob .) | book 6 no | book 10 no | eras >= V20 1/4 -> keep V20
+  VAND  per-flip no (2/4 models, high-prob P) | book 6 no | book 10 no | eras >= V20 1/4 -> keep V20
+  AW    per-flip no (0/4 models, high-prob .) | book 6 no | book 10 no | eras >= V20 1/4 -> keep V20
+  AM    per-flip no (3/4 models, high-prob .) | book 6 no | book 10 no | eras >= V20 1/4 -> keep V20
+  XW    per-flip no (0/4 models, high-prob .) | book 6 no | book 10 no | eras >= V20 2/4 -> keep V20
+  XM    per-flip no (3/4 models, high-prob .) | book 6 no | book 10 no | eras >= V20 1/4 -> keep V20
+  X20   per-flip ok (3/4 models, high-prob P) | book 6 no | book 10 no | eras >= V20 1/4 -> keep V20
+  V20 itself: 4/4 models, high-prob P
