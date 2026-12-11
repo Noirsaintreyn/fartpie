@@ -1,0 +1,83 @@
+A OPTIONS-MODEL AGREEMENT: 15342 model rows -> 8404 distinct flips (2019-01 -> 2026-09)
+  15m: K=1: n 3032, win 31.1%, mean +30bp | K=2: n 2247, win 32.8%, mean +34bp | K=3: n 894, win 37.4%, mean +58bp | K=4: n 471, win 33.5%, mean +35bp | K=5: n 175, win 34.3%, mean +29bp
+    K>=2 minus K=1 win rate: +2.9 pts [t +2.3] | train +9.6 [t +3.5] | test +1.1 [t +0.8] -> fail
+    best tag combos (n >= 40): PCV+PCZ+SKW 48% (126, +137bp) | CHM+NEG+SKW 39% (272, +24bp) | PCZ 38% (48, +68bp) | CHM+PCV+SKW 35% (57, +28bp) | NEG+PCV+PCZ+SKW 35% (158, +89bp) | NEG+PCV+PCZ 34% (137, +75bp)
+  1h: K=1: n 969, win 36.7%, mean +53bp | K=2: n 442, win 34.4%, mean +58bp | K=3: n 174, win 39.7%, mean +42bp
+    K>=2 minus K=1 win rate: -0.9 pts [t -0.3] | train -1.9 [t -0.3] | test -0.1 [t -0.0] -> fail
+    best tag combos (n >= 40): CHM+NEG+SKW 40% (174, +42bp) | CHM 39% (201, +95bp) | CHM+NEG 38% (86, +158bp) | SKW 38% (525, +62bp) | NEG+SKW 37% (201, +38bp) | NEG 33% (243, -1bp)
+
+selector: daily LARGE FULL LOGIT refit, train cut 0.389; 2717 top flips in the daily set
+
+B CALLS (first expiry >= 90 days, ATM by put-call parity, buy ask / sell bid): 875 trades on 39 names, forced early exits 26%, median entry spread 2.8% of mid
+  all flips                  n   875 | CALL win 24%, mean +12.7%, median -35.4%, lost >= 80% 5% | mid-to-mid mean +17.4% | STOCK win 29%, mean +4.97%, median -2.87% | 3x stock mean +14.91%
+  selector top 20%           n   141 | CALL win 32%, mean +26.8%, median -41.8%, lost >= 80% 14% | mid-to-mid mean +32.4% | STOCK win 40%, mean +4.47%, median -3.39% | 3x stock mean +13.41%
+  rest                       n   734 | CALL win 23%, mean +9.9%, median -35.0%, lost >= 80% 4% | mid-to-mid mean +14.5% | STOCK win 27%, mean +5.06%, median -2.86% | 3x stock mean +15.19%
+  all, train 19-21           n   329 | CALL win 28%, mean +25.1%, median -31.9%, lost >= 80% 4% | mid-to-mid mean +31.0% | STOCK win 33%, mean +8.22%, median -2.45% | 3x stock mean +24.67%
+  all, test                  n   546 | CALL win 22%, mean +5.1%, median -36.4%, lost >= 80% 6% | mid-to-mid mean +9.2% | STOCK win 27%, mean +3.01%, median -3.09% | 3x stock mean +9.02%
+  top, test                  n    89 | CALL win 28%, mean +18.3%, median -43.0%, lost >= 80% 15% | mid-to-mid mean +22.5% | STOCK win 37%, mean +2.86%, median -3.68% | 3x stock mean +8.59%
+  index ETFs                 n    74 | CALL win 30%, mean +18.1%, median -31.1%, lost >= 80% 0% | mid-to-mid mean +19.9% | STOCK win 31%, mean +2.59%, median -1.95% | 3x stock mean +7.76%
+
+C LEVERAGED ETFs (mapping check: slope of ETF daily return on the underlying, R^2)
+  TQQQ (QQQ): slope 2.95, R^2 1.00, 2016-06 -> 2026-12, flips 28 -> used
+  QLD (QQQ): slope 1.99, R^2 1.00, 2016-06 -> 2026-12, flips 28 -> used
+  UPRO (SPY): slope 2.99, R^2 1.00, 2016-06 -> 2026-12, flips 17 -> used
+  SPXL (SPY): slope 2.97, R^2 1.00, 2016-06 -> 2026-12, flips 17 -> used
+  SSO (SPY): slope 2.00, R^2 1.00, 2016-06 -> 2026-12, flips 17 -> used
+  TNA (IWM): slope 2.97, R^2 1.00, 2016-06 -> 2026-12, flips 37 -> used
+  SOXL (SOXX): slope 2.95, R^2 1.00, 2016-06 -> 2026-12, flips 24 -> used
+  UDOW (DIA): slope 2.95, R^2 1.00, 2016-06 -> 2026-12, flips 30 -> used
+  NVDL (NVDA): slope 1.85, R^2 0.98, 2022-12 -> 2026-12, flips 11 -> used
+  NVDU (NVDA): slope 1.92, R^2 0.99, 2023-09 -> 2026-12, flips 11 -> used
+  NVDX (NVDA): slope 1.99, R^2 1.00, 2023-10 -> 2026-12, flips 11 -> used
+  TSLL (TSLA): slope 1.83, R^2 0.98, 2022-08 -> 2026-12, flips 18 -> used
+  TSLT (TSLA): slope 1.99, R^2 1.00, 2023-10 -> 2026-12, flips 14 -> used
+  AAPU (AAPL): slope 1.82, R^2 0.98, 2022-08 -> 2026-12, flips 12 -> used
+  AMZU (AMZN): slope 1.78, R^2 0.98, 2022-09 -> 2026-12, flips 15 -> used
+  MSFU (MSFT): slope 1.80, R^2 0.98, 2022-09 -> 2026-12, flips 12 -> used
+  GGLL (GOOGL): slope 1.81, R^2 0.98, 2022-09 -> 2026-12, flips 13 -> used
+  METU (META): slope 2.00, R^2 1.00, 2024-06 -> 2026-12, flips 11 -> used
+  FBL (META): slope 1.86, R^2 0.98, 2022-12 -> 2026-12, flips 14 -> used
+  AMDL (AMD): slope 2.00, R^2 1.00, 2024-03 -> 2026-12, flips 11 -> used
+  CONL (COIN): slope 1.79, R^2 0.98, 2022-08 -> 2026-12, flips 13 -> used
+  MSTU (MSTR): no data
+  MSTX (MSTR): no data
+  PLTU (PLTR): slope 1.99, R^2 1.00, 2024-12 -> 2026-12, flips 3 -> used
+  AVL (AVGO): slope 1.99, R^2 1.00, 2024-10 -> 2026-12, flips 7 -> used
+  NFXL (NFLX): slope 2.00, R^2 1.00, 2024-10 -> 2026-12, flips 7 -> used
+  TSMX (TSM): no data
+  SMCX (SMCI): slope 1.98, R^2 0.94, 2024-08 -> 2026-12, flips 6 -> used
+  MUU (MU): slope 1.99, R^2 1.00, 2024-10 -> 2026-12, flips 7 -> used
+  ORCX (ORCL): slope 1.99, R^2 1.00, 2025-02 -> 2026-12, flips 3 -> used
+  CRWL (CRWD): slope 2.00, R^2 1.00, 2024-11 -> 2026-12, flips 3 -> used
+  HOOX (HOOD): slope 2.00, R^2 1.00, 2025-03 -> 2026-12, flips 3 -> used
+  pooled 403 flip-ETF pairs: ETF win 27% vs underlying 31%; ETF mean +7.41% vs k x underlying +9.79%; path/decay mean -2.38%, median -1.34%; winners decay -4.56%, losers -1.41%
+    AAPU  k 1.82 n  12: ETF mean +2.59% vs k x und +4.41% (decay -1.82%); win 25%
+    AMDL  k 2.00 n  11: ETF mean +22.72% vs k x und +24.06% (decay -1.34%); win 18%
+    AMZU  k 1.78 n  15: ETF mean -0.10% vs k x und +4.03% (decay -4.12%); win 27%
+    AVL   k 1.99 n   7: ETF mean +8.03% vs k x und +12.06% (decay -4.03%); win 29%
+    CONL  k 1.79 n  13: ETF mean +18.70% vs k x und +23.25% (decay -4.55%); win 8%
+    CRWL  k 2.00 n   3: ETF mean +35.21% vs k x und +54.17% (decay -18.97%); win 33%
+    FBL   k 1.86 n  14: ETF mean +16.27% vs k x und +21.18% (decay -4.92%); win 29%
+    GGLL  k 1.81 n  13: ETF mean +11.99% vs k x und +12.12% (decay -0.13%); win 31%
+    HOOX  k 2.00 n   3: ETF mean -19.44% vs k x und -9.87% (decay -9.57%); win 0%
+    METU  k 2.00 n  11: ETF mean -4.77% vs k x und -3.08% (decay -1.69%); win 18%
+    MSFU  k 1.80 n  12: ETF mean +2.15% vs k x und +5.84% (decay -3.69%); win 33%
+    MUU   k 1.99 n   7: ETF mean +75.29% vs k x und +63.81% (decay +11.48%); win 29%
+    NFXL  k 2.00 n   7: ETF mean -7.73% vs k x und -5.87% (decay -1.87%); win 14%
+    NVDL  k 1.85 n  11: ETF mean -5.58% vs k x und -2.39% (decay -3.19%); win 9%
+    NVDU  k 1.92 n  11: ETF mean -5.51% vs k x und -2.48% (decay -3.04%); win 9%
+    NVDX  k 1.99 n  11: ETF mean -6.46% vs k x und -2.57% (decay -3.89%); win 9%
+    ORCX  k 1.99 n   3: ETF mean +20.52% vs k x und +28.92% (decay -8.41%); win 33%
+    PLTU  k 1.99 n   3: ETF mean -5.57% vs k x und -2.78% (decay -2.79%); win 33%
+    QLD   k 1.99 n  28: ETF mean +6.81% vs k x und +8.02% (decay -1.21%); win 43%
+    SMCX  k 1.98 n   6: ETF mean -37.08% vs k x und -26.20% (decay -10.87%); win 0%
+    SOXL  k 2.95 n  24: ETF mean +22.32% vs k x und +26.39% (decay -4.07%); win 42%
+    SPXL  k 2.97 n  17: ETF mean +18.79% vs k x und +19.36% (decay -0.57%); win 35%
+    SSO   k 2.00 n  17: ETF mean +12.00% vs k x und +13.01% (decay -1.01%); win 35%
+    TNA   k 2.97 n  37: ETF mean +0.87% vs k x und +2.24% (decay -1.36%); win 27%
+    TQQQ  k 2.95 n  28: ETF mean +9.54% vs k x und +11.87% (decay -2.33%); win 43%
+    TSLL  k 1.83 n  18: ETF mean -2.25% vs k x und -0.41% (decay -1.84%); win 17%
+    TSLT  k 1.99 n  14: ETF mean -1.38% vs k x und +2.30% (decay -3.68%); win 14%
+    UDOW  k 2.95 n  30: ETF mean +3.13% vs k x und +4.45% (decay -1.32%); win 27%
+    UPRO  k 2.99 n  17: ETF mean +18.71% vs k x und +19.48% (decay -0.76%); win 35%
+  selector top only: n 19, ETF mean +50.45% vs k x und +58.69%, win 58%
