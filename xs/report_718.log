@@ -1,0 +1,96 @@
+  AAPL: 1509 flips
+  ABNB: 1106 flips
+  ADBE: 1534 flips
+  AMD: 1531 flips
+  AMZN: 1540 flips
+  APP: 889 flips
+  AVGO: 1593 flips
+  BA: 1568 flips
+  BKNG: 1538 flips
+  C: 1587 flips
+  CAT: 1546 flips
+  CMG: 1519 flips
+  COIN: 1012 flips
+  COST: 1463 flips
+  CRM: 1497 flips
+  CRWD: 1179 flips
+  CVNA: 1489 flips
+  DIS: 1568 flips
+  DLTR: 1518 flips
+  ENPH: 1521 flips
+  FDX: 1618 flips
+  GEV: 463 flips
+  GOOGL: 1626 flips
+  GS: 1572 flips
+  HD: 1528 flips
+  HOOD: 889 flips
+  IBM: 1587 flips
+  JPM: 1649 flips
+  LLY: 1525 flips
+  LMT: 1573 flips
+  LRCX: 1594 flips
+  LULU: 1497 flips
+  MCD: 1649 flips
+  META: 1555 flips
+  MSFT: 1573 flips
+  MU: 1626 flips
+  NFLX: 1516 flips
+  NVDA: 1445 flips
+  ORCL: 1535 flips
+  OXY: 1575 flips
+  PANW: 1532 flips
+  PENN: 1583 flips
+  PLTR: 1034 flips
+  PYPL: 1589 flips
+  QCOM: 1613 flips
+  SBUX: 1648 flips
+  SMCI: 1289 flips
+  TGT: 1478 flips
+  TSLA: 1398 flips
+  UBER: 1336 flips
+  UNH: 1604 flips
+  UPS: 1681 flips
+  WMT: 1534 flips
+  WYNN: 1640 flips
+
+718: 79261 intraday flips, 54 names, 2018-01-04 -> 2026-10-20
+
+15m LONG: 29330 flips (~12/day, WSPAN = 600); all-flip mean +0.180% median -0.728% win 28%; scored from 2018-03-29
+  W300 candidates top 20% vs all (mean net, win): 2018 -0.27% (25%) vs +0.03% | 19-21 +0.37% (31%) vs +0.31% | 22-23 -0.03% (26%) vs +0.16% | 24-26 +0.10% (30%) vs +0.11%
+  WSPAN candidates top 20% vs all (mean net, win): 2018 -0.15% (26%) vs +0.03% | 19-21 +0.48% (33%) vs +0.31% | 22-23 -0.03% (25%) vs +0.16% | 24-26 +0.09% (31%) vs +0.11%
+  ALL flips, random order: trades 5841 | CAGR +0.1% Sharpe 0.11 maxDD -59.6%
+  W300 book: trades 2864 | CAGR +1.4% Sharpe 0.16 maxDD -42.3% | eras 19-21 +22.8% 22-23 -11.3% 24-26 -7.1% | random-20% Sharpe median 0.72 90th 1.00 | P(beats ALL) 51% P(Sharpe>0) 65% -> fail
+  WSPAN book: trades 2799 | CAGR +8.7% Sharpe 0.60 maxDD -26.3% | eras 19-21 +28.7% 22-23 +1.2% 24-26 +1.1% | random-20% Sharpe median 0.72 90th 1.00 | P(beats ALL) 86% P(Sharpe>0) 95% -> fail
+
+15m SHORT: 29324 flips (~12/day, WSPAN = 600); all-flip mean -0.264% median -0.797% win 24%; scored from 2018-04-03
+  W300 candidates top 20% vs all (mean net, win): 2018 -0.13% (25%) vs -0.03% | 19-21 -0.31% (24%) vs -0.28% | 22-23 -0.03% (27%) vs -0.00% | 24-26 -0.55% (26%) vs -0.51%
+  WSPAN candidates top 20% vs all (mean net, win): 2018 -0.09% (24%) vs -0.03% | 19-21 -0.45% (24%) vs -0.28% | 22-23 -0.14% (27%) vs -0.00% | 24-26 -0.33% (25%) vs -0.51%
+  ALL flips, random order: trades 6243 | CAGR -22.5% Sharpe -1.27 maxDD -89.5%
+  W300 book: trades 2975 | CAGR -17.0% Sharpe -0.68 maxDD -83.6% | eras 19-21 -8.1% 22-23 -3.2% 24-26 -35.8% | random-20% Sharpe median -0.95 90th -0.73 | P(beats ALL) 95% P(Sharpe>0) 3% -> fail
+  WSPAN book: trades 3063 | CAGR -16.7% Sharpe -1.25 maxDD -80.1% | eras 19-21 -22.8% 22-23 -9.1% 24-26 -15.0% | random-20% Sharpe median -0.95 90th -0.73 | P(beats ALL) 54% P(Sharpe>0) 0% -> fail
+
+1h LONG: 7911 flips (~3/day, WSPAN = 150); all-flip mean +0.838% median -1.438% win 29%; scored from 2018-06-08
+  W300 candidates top 20% vs all (mean net, win): 2018 -0.38% (28%) vs -0.24% | 19-21 +1.44% (34%) vs +1.36% | 22-23 +0.47% (30%) vs +0.69% | 24-26 +1.03% (31%) vs +0.62%
+  WSPAN candidates top 20% vs all (mean net, win): 2018 +0.57% (33%) vs -0.24% | 19-21 +1.18% (33%) vs +1.36% | 22-23 -1.11% (22%) vs +0.69% | 24-26 +0.82% (28%) vs +0.62%
+  ALL flips, random order: trades 1432 | CAGR +24.6% Sharpe 1.13 maxDD -26.2%
+  W300 book: trades 763 | CAGR +15.0% Sharpe 0.93 maxDD -17.5% | eras 19-21 +24.0% 22-23 +0.3% 24-26 +20.6% | random-20% Sharpe median 0.96 90th 1.17 | P(beats ALL) 27% P(Sharpe>0) 100% -> fail
+  WSPAN book: trades 780 | CAGR +5.5% Sharpe 0.45 maxDD -33.0% | eras 19-21 +23.2% 22-23 -3.6% 24-26 -0.9% | random-20% Sharpe median 0.96 90th 1.17 | P(beats ALL) 3% P(Sharpe>0) 88% -> fail
+
+1h SHORT: 7896 flips (~3/day, WSPAN = 150); all-flip mean -0.643% median -1.624% win 23%; scored from 2018-06-20
+  W300 candidates top 20% vs all (mean net, win): 2018 +1.15% (48%) vs +0.51% | 19-21 -1.00% (20%) vs -0.72% | 22-23 +0.77% (33%) vs -0.12% | 24-26 -1.54% (25%) vs -1.13%
+  WSPAN candidates top 20% vs all (mean net, win): 2018 +1.92% (47%) vs +0.51% | 19-21 -1.41% (19%) vs -0.72% | 22-23 +0.17% (26%) vs -0.12% | 24-26 -1.78% (23%) vs -1.13%
+  ALL flips, random order: trades 1764 | CAGR -18.0% Sharpe -1.09 maxDD -83.6%
+  W300 book: trades 928 | CAGR -12.7% Sharpe -1.03 maxDD -69.1% | eras 19-21 -17.2% 22-23 -4.1% 24-26 -12.1% | random-20% Sharpe median -1.01 90th -0.74 | P(beats ALL) 57% P(Sharpe>0) 1% -> fail
+  WSPAN book: trades 923 | CAGR -17.9% Sharpe -1.72 maxDD -83.9% | eras 19-21 -24.2% 22-23 -10.9% 24-26 -18.8% | random-20% Sharpe median -1.01 90th -0.74 | P(beats ALL) 10% P(Sharpe>0) 0% -> fail
+4h LONG: too few scored flips (35)
+4h SHORT: too few scored flips (6)
+
+SUMMARY
+15m LONG W300 book: trades 2864 | CAGR +1.4% Sharpe 0.16 maxDD -42.3% | eras 19-21 +22.8% 22-23 -11.3% 24-26 -7.1% | random-20% Sharpe median 0.72 90th 1.00 | P(beats ALL) 51% P(Sharpe>0) 65% -> fail
+15m LONG WSPAN book: trades 2799 | CAGR +8.7% Sharpe 0.60 maxDD -26.3% | eras 19-21 +28.7% 22-23 +1.2% 24-26 +1.1% | random-20% Sharpe median 0.72 90th 1.00 | P(beats ALL) 86% P(Sharpe>0) 95% -> fail
+15m SHORT W300 book: trades 2975 | CAGR -17.0% Sharpe -0.68 maxDD -83.6% | eras 19-21 -8.1% 22-23 -3.2% 24-26 -35.8% | random-20% Sharpe median -0.95 90th -0.73 | P(beats ALL) 95% P(Sharpe>0) 3% -> fail
+15m SHORT WSPAN book: trades 3063 | CAGR -16.7% Sharpe -1.25 maxDD -80.1% | eras 19-21 -22.8% 22-23 -9.1% 24-26 -15.0% | random-20% Sharpe median -0.95 90th -0.73 | P(beats ALL) 54% P(Sharpe>0) 0% -> fail
+1h LONG W300 book: trades 763 | CAGR +15.0% Sharpe 0.93 maxDD -17.5% | eras 19-21 +24.0% 22-23 +0.3% 24-26 +20.6% | random-20% Sharpe median 0.96 90th 1.17 | P(beats ALL) 27% P(Sharpe>0) 100% -> fail
+1h LONG WSPAN book: trades 780 | CAGR +5.5% Sharpe 0.45 maxDD -33.0% | eras 19-21 +23.2% 22-23 -3.6% 24-26 -0.9% | random-20% Sharpe median 0.96 90th 1.17 | P(beats ALL) 3% P(Sharpe>0) 88% -> fail
+1h SHORT W300 book: trades 928 | CAGR -12.7% Sharpe -1.03 maxDD -69.1% | eras 19-21 -17.2% 22-23 -4.1% 24-26 -12.1% | random-20% Sharpe median -1.01 90th -0.74 | P(beats ALL) 57% P(Sharpe>0) 1% -> fail
+1h SHORT WSPAN book: trades 923 | CAGR -17.9% Sharpe -1.72 maxDD -83.9% | eras 19-21 -24.2% 22-23 -10.9% 24-26 -18.8% | random-20% Sharpe median -1.01 90th -0.74 | P(beats ALL) 10% P(Sharpe>0) 0% -> fail
