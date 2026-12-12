@@ -1,0 +1,42 @@
+scored
+
+715 PART 1: 12338 candidate flips scored from 2018-06-12 (~1456 a year)
+  POOL   monthly IC +0.021 (t +1.2) | by era 2018 +0.006 19-21 +0.036 22-23 +0.000 24-26 +0.024 | top decile minus all: 2018 -0.2% 19-21 -1.2% 22-23 +4.4% 24-26 +2.0%
+  W300   monthly IC +0.024 (t +1.3) | by era 2018 -0.011 19-21 +0.047 22-23 +0.000 24-26 +0.023 | top decile minus all: 2018 -1.0% 19-21 -0.9% 22-23 +4.8% 24-26 +2.0%
+  FROZEN monthly IC -0.185 (t -8.1) | by era 2018 -0.383 19-21 -0.137 22-23 -0.200 24-26 -0.185 | top decile minus all: 2018 -3.4% 19-21 +2.5% 22-23 +1.4% 24-26 +2.0%
+  POOL calibration (decile: predicted / realised win): 0.01/0.26 0.02/0.30 0.04/0.28 0.06/0.26 0.08/0.27 0.11/0.27 0.14/0.29 0.19/0.25 0.27/0.28 0.51/0.28 | Brier 0.2406 vs base-rate 0.2034 (skill -18.3%)
+  W300 calibration (decile: predicted / realised win): 0.01/0.27 0.03/0.31 0.04/0.27 0.07/0.25 0.09/0.27 0.12/0.28 0.16/0.27 0.22/0.25 0.30/0.29 0.54/0.29 | Brier 0.2386 vs base-rate 0.2034 (skill -17.3%)
+  book POOL   trades 179 | CAGR +21.0% Sharpe 1.11 maxDD -22.2%
+  book W300   trades 177 | CAGR +20.2% Sharpe 1.12 maxDD -26.3%
+  book FROZEN trades 158 | CAGR +17.8% Sharpe 0.96 maxDD -34.0%
+  bootstrap 90% POOL   Sharpe [+0.55, +1.63]  CAGR [+8.7%, +34.4%]  maxDD [-37.2%, -16.9%]
+  bootstrap 90% W300   Sharpe [+0.54, +1.66]  CAGR [+8.3%, +33.4%]  maxDD [-37.8%, -16.6%]
+  bootstrap 90% FROZEN Sharpe [+0.33, +1.56]  CAGR [+4.7%, +32.6%]  maxDD [-48.4%, -20.1%]
+  bootstrap 90% SPY    Sharpe [+0.27, +1.33]  CAGR [+3.5%, +24.5%]  maxDD [-45.3%, -19.3%]
+  Sharpe POOL minus W300: median -0.01, 90% [-0.21, +0.18], P(POOL better) 47%
+  Sharpe POOL minus FROZEN: median +0.14, 90% [-0.38, +0.67], P(POOL better) 67%
+  Sharpe POOL minus SPY: median +0.32, 90% [-0.20, +0.82], P(POOL better) 84%
+  deflated Sharpe: POOL annual 1.11; expected best-of-39 by luck 0.44; P(true Sharpe > 0) 99.9%; DSR (P(true Sharpe > best-of-39 luck)) 97.5%
+
+715 PART 2: slump depth (higher = deeper), deepest minus shallowest quintile mean net, month-clustered t; quintile cuts from 2019-21 flips
+  D_MKTGAP  fail
+     all: -0.76% (t -0.4; eras -3.5% -5.0% +2.2% +3.2%; n deep 2721 / shallow 2104)
+     gate-open: -0.82% (t -0.3; eras -3.7% -5.6% +2.0% +4.6%; n deep 2159 / shallow 1164)
+     POOL top20 open: +5.53% (t +1.2; eras -6.0% +1.0% +8.7% +16.6%; n deep 524 / shallow 316)
+  D_SPYDD   fail
+     all: +3.14% (t +2.0; eras +3.6% +9.0% -0.5% +9.6%; n deep 3110 / shallow 2152)
+     gate-open: +4.43% (t +2.3; eras -4.2% +10.6% -0.1% +17.6%; n deep 2169 / shallow 1801)
+     POOL top20 open: +8.26% (t +1.8; eras +nan% +13.6% -4.3% +nan%; n deep 300 / shallow 318)
+  D_VIXZ    fail
+     all: +1.51% (t +0.8; eras +nan% +6.6% -4.6% +4.5%; n deep 2838 / shallow 2591)
+     gate-open: +5.04% (t +2.0; eras +nan% +11.8% -4.2% +12.4%; n deep 1271 / shallow 2279)
+     POOL top20 open: +5.07% (t +1.2; eras +nan% +15.7% +nan% +5.3%; n deep 363 / shallow 492)
+  D_STKDD   fail
+     all: +4.34% (t +2.6; eras -2.3% +9.1% -0.4% +3.8%; n deep 2674 / shallow 2036)
+     gate-open: +4.99% (t +2.4; eras -1.7% +8.2% -0.4% +6.9%; n deep 1969 / shallow 1314)
+     POOL top20 open: +9.83% (t +1.8; eras +nan% +4.4% +8.4% +16.1%; n deep 345 / shallow 356)
+  D_STKREC  fail
+     all: +1.59% (t +1.7; eras +nan% +5.1% +1.0% +0.6%; n deep 2801 / shallow 2096)
+     gate-open: +2.21% (t +1.7; eras +nan% +5.3% +0.9% +2.3%; n deep 1877 / shallow 1351)
+     POOL top20 open: +6.90% (t +2.2; eras +nan% +1.3% +6.4% +11.9%; n deep 363 / shallow 293)
+  gate-open share of deepest-quintile flips: D_MKTGAP 79%, D_SPYDD 70%, D_VIXZ 45%, D_STKDD 74%, D_STKREC 67% (all flips 66%)
