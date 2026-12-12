@@ -1,0 +1,16 @@
+
+720b 15m LONG, test years 2018 + 2022-26: 19640 flips; corr(FOREST, ATRP) +0.86, corr(FOREST, HRV22) +0.78
+  ALL flips: CAGR -3.2% Sharpe -0.08 maxDD -48.7%
+  FOREST   runner capture 2018 44% / 22-23 34% / 24-26 35% | top20 mean +0.34% vs all +0.11% | book trades 2424 CAGR +16.7% Sharpe 0.76 maxDD -39.6% | 2018 -12.0% 22-23 +31.6% 24-26 +36.8%
+  ATRP_TOP runner capture 2018 40% / 22-23 31% / 24-26 30% | top20 mean +0.16% vs all +0.11% | book trades 2671 CAGR +4.6% Sharpe 0.30 maxDD -63.2% | 2018 -0.7% 22-23 +33.3% 24-26 -7.2%
+  HRV_TOP  runner capture 2018 40% / 22-23 31% / 24-26 30% | top20 mean +0.32% vs all +0.11% | book trades 2837 CAGR +14.7% Sharpe 0.67 maxDD -45.0% | 2018 -8.5% 22-23 +56.0% 24-26 +14.0%
+  FOREST minus ATRP_TOP Sharpe: median +0.44, 90% [+0.00, +0.97], P(forest better) 95%
+  FOREST minus HRV_TOP Sharpe: median +0.09, 90% [-0.25, +0.44], P(forest better) 67%
+
+720b 1h LONG, test years 2018 + 2022-26: 5184 flips; corr(FOREST, ATRP) +0.82, corr(FOREST, HRV22) +0.67
+  ALL flips: CAGR +10.2% Sharpe 0.64 maxDD -27.0%
+  FOREST   runner capture 2018 56% / 22-23 30% / 24-26 31% | top20 mean +0.91% vs all +0.58% | book trades 633 CAGR +21.7% Sharpe 1.00 maxDD -25.3% | 2018 +23.0% 22-23 +29.3% 24-26 +39.3%
+  ATRP_TOP runner capture 2018 53% / 22-23 30% / 24-26 33% | top20 mean +1.40% vs all +0.58% | book trades 706 CAGR +29.5% Sharpe 1.08 maxDD -31.4% | 2018 +39.0% 22-23 +42.9% 24-26 +51.6%
+  HRV_TOP  runner capture 2018 38% / 22-23 30% / 24-26 30% | top20 mean +1.35% vs all +0.58% | book trades 693 CAGR +31.6% Sharpe 1.18 maxDD -35.5% | 2018 +34.2% 22-23 +53.0% 24-26 +56.1%
+  FOREST minus ATRP_TOP Sharpe: median -0.07, 90% [-0.47, +0.29], P(forest better) 37%
+  FOREST minus HRV_TOP Sharpe: median -0.17, 90% [-0.63, +0.27], P(forest better) 26%
