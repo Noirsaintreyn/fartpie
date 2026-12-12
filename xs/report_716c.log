@@ -1,0 +1,12 @@
+coverage: HRV1 100%, HRV5 100%, HRV22 100%, IVS 5%, IVRV 5%, HASIV 100%, LVIX 100%, VIXRV 100%
+scored
+716c: 12338 candidates from 2018-06-12. Mean net / win by EV300 quintile (1 = lowest EV):
+  19-21: Q1 +8.9% (med -3.3%, win 40%, n 852) | Q2 +4.2% (med -3.5%, win 32%, n 817) | Q3 +2.7% (med -3.0%, win 30%, n 871) | Q4 +2.4% (med -2.9%, win 29%, n 838) | Q5 +2.5% (med -3.0%, win 31%, n 1135)
+  22-23: Q1 +3.1% (med -5.0%, win 29%, n 800) | Q2 +0.8% (med -4.0%, win 27%, n 705) | Q3 +0.4% (med -3.5%, win 24%, n 674) | Q4 +0.8% (med -3.1%, win 24%, n 614) | Q5 +3.3% (med -3.1%, win 27%, n 460)
+  24-26: Q1 +3.3% (med -4.7%, win 30%, n 646) | Q2 +1.9% (med -3.6%, win 25%, n 630) | Q3 +1.2% (med -3.6%, win 24%, n 663) | Q4 +0.5% (med -3.3%, win 24%, n 778) | Q5 +3.1% (med -3.6%, win 24%, n 1206)
+  inside POOL top 20%, EV bottom half vs top half mean net: 19-21 +2.2% vs +3.1% | 22-23 +14.7% vs +5.5% | 24-26 +1.9% vs +4.1%
+
+Book, 6 slots, VIX gate, POOL order, from 2018-06-12
+  POOL     trades  179 win 33% avg +7.9% | CAGR +21.0% Sharpe 1.11 maxDD -22.2% | eras 19-21 +34.9% 22-23 +22.8% 24-26 +14.9%
+  POOL_EVF trades  185 win 31% avg +3.2% | CAGR +8.7% Sharpe 0.59 maxDD -23.0% | eras 19-21 +34.1% 22-23 -0.0% 24-26 -2.5%
+  POOL_EVF vs POOL: Sharpe 0.59 vs 1.11, maxDD -23.0% vs -22.2%, eras >= 0/3, bootstrap P(better) 0% -> keep POOL
