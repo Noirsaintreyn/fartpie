@@ -1,0 +1,15 @@
+717: 13901 daily S&P bear flips (px >= $5) from 2017-06-13; exited 99%; all-flip short mean -2.92%, median -4.27%, win 17%
+wide features built
+scored
+
+A candidates (13396 scored from 2017-11-10): short mean net / win, top 20% vs all
+  2018 -1.50% (23%) vs -2.78% (19%) | 19-21 -4.17% (9%) vs -3.50% (13%) | 22-23 -1.31% (26%) vs -2.38% (21%) | 24-26 -2.64% (17%) vs -2.78% (18%)
+
+B NO GATE: short book 6 slots, learner top 20%: trades 341 win 19% avg -2.15% | CAGR -18.7% Sharpe -0.65 maxDD -87.8% | eras 19-21 -31.3% 22-23 -1.7% 24-26 -20.4%
+  bootstrap P(Sharpe > 0) 0% | C random 20% subsets: Sharpe median -0.78, 90th pct -0.54, learner percentile 72% -> FAIL
+
+B INVERSE VIX GATE: short book 6 slots, learner top 20%: trades 262 win 19% avg -2.55% | CAGR -15.4% Sharpe -0.68 maxDD -79.6% | eras 19-21 -23.4% 22-23 -13.0% 24-26 -12.9%
+  bootstrap P(Sharpe > 0) 1% | C random 20% subsets: Sharpe median -0.69, 90th pct -0.50, learner percentile 51% -> FAIL
+
+D long POOL model's bottom 10% of bull flips: LONG mean net (shorting them makes money only if negative), median, vs all bull flips
+  2018 -1.33% (med -3.67%, n 45) vs -1.95% | 19-21 +5.53% (med -3.71%, n 440) vs +4.05% | 22-23 -1.59% (med -4.64%, n 515) vs +1.64% | 24-26 +2.39% (med -3.92%, n 343) vs +2.10%
