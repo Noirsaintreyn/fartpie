@@ -1,0 +1,33 @@
+711 A: RSI(2) at the daily vector bull flip close (HOT >= 90, WARM 70-90, COOL < 70)
+
+A  daily S&P px>=5: HOT n 9039 (67%) mean +2.83% win 29% | WARM n 4145 (31%) mean +1.85% win 27% | COOL n 306 (2%) mean +0.55% win 24%
+  HOT minus COOL: train +6.38% [t +1.9] test -1.38% [t -0.5] all +2.28% | eras 2018 +nan% 19-21 +6.38% 22-23 -1.21% 24-26 -0.65%
+  -> fail
+
+A  daily, all names: HOT n 19638 (68%) mean +2.85% win 25% | WARM n 8547 (30%) mean +2.35% win 25% | COOL n 542 (2%) mean +0.31% win 24%
+  HOT minus COOL: train +8.46% [t +2.7] test -0.87% [t -0.5] all +2.53% | eras 2018 -8.76% 19-21 +8.46% 22-23 -1.54% 24-26 +1.06%
+  -> fail
+
+A  fresh-name holdout: HOT n 4218 (67%) mean +2.00% win 26% | WARM n 1900 (30%) mean +2.69% win 27% | COOL n 170 (3%) mean +3.34% win 22%
+  HOT minus COOL: train -3.89% [t -0.8] test +0.03% [t +0.0] all -1.33% | eras 2018 +nan% 19-21 -3.89% 22-23 +1.04% 24-26 +2.02%
+  -> holdout no confirm (sign -1)
+
+sub-$5 coverage 79%
+
+A  sub-$5 daily alert (winsorized): HOT n 838 (71%) mean +8.83% win 26% | WARM n 333 (28%) mean +16.97% win 30% | COOL n 13 (1%) mean +13.30% win 46%
+  HOT minus COOL: train +nan% [t +nan] test +nan% [t +nan] all +nan% | eras 2018 +nan% 19-21 +nan% 22-23 +nan% 24-26 +nan%
+  -> fail
+
+711 B: RSI(2) dip strategies, 496 current S&P names (survivorship-biased), 10 slots, 4bp/side, 2017-2026
+  B1 Connors: RSI2<10 & >200d SMA, sell RSI2>70: trades 4050 win 68% avg +0.44% hold 6d | CAGR +19.0% Sharpe 0.94 maxDD -39.3% | eras 2018 -4.0% 19-21 +33.3% 22-23 +19.4% 24-26 +13.8%
+  B2 RSI2<10 in vector bull, sell RSI2>70 or bear flip: trades 5453 win 61% avg +0.28% hold 5d | CAGR +14.4% Sharpe 0.80 maxDD -25.7% | eras 2018 -5.2% 19-21 +29.6% 22-23 +12.4% 24-26 +8.9%
+  B3 RSI2<10 in vector bull, sell on bear flip only: trades 502 win 31% avg +3.34% hold 31d | CAGR +12.9% Sharpe 0.76 maxDD -32.0% | eras 2018 +2.6% 19-21 +30.5% 22-23 +3.5% 24-26 +6.7%
+  SPY buy & hold: CAGR +13.5% Sharpe 0.76 maxDD -33.7% | eras 2018 -4.6% 19-21 +26.0% 22-23 +1.6% 24-26 +16.7%
+
+VERDICT 711 A: A S&P fail, A all fail, A holdout no confirm, A sub-$5 fail
+point-in-time members ever: 691 with bars: 528
+B1 point-in-time members: trades 3990 win 67% avg +0.35% | CAGR +14.0% Sharpe 0.77 maxDD -30.1% | eras 2018 -8.3% 19-21 +30.3% 22-23 +5.2% 24-26 +13.1%
+daily return correlation with the live large-cap book: +0.45 (n 1807)
+  blend 100% large-cap / 0% RSI2: CAGR +32.9% Sharpe 1.35 maxDD -25.5%
+  blend 75% large-cap / 25% RSI2: CAGR +29.2% Sharpe 1.38 maxDD -23.8%
+  blend 50% large-cap / 50% RSI2: CAGR +25.2% Sharpe 1.32 maxDD -25.5%
