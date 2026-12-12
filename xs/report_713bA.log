@@ -1,0 +1,18 @@
+scored 300
+scored 1000
+scored 2000
+
+713b A: large-cap, common scored sample from 2021-01-28: 15324 trades
+  G300   top-minus-bottom half: 19-21 -0.62% AUC 0.494 | 22-23 -0.09% AUC 0.456 | 24-26 -0.11% AUC 0.478
+  G1000  top-minus-bottom half: 19-21 -0.68% AUC 0.476 | 22-23 -0.18% AUC 0.474 | 24-26 -0.03% AUC 0.487
+  G2000  top-minus-bottom half: 19-21 -0.45% AUC 0.491 | 22-23 -0.49% AUC 0.433 | 24-26 +0.02% AUC 0.486
+
+Book: 6 slots, ratio order, 2bp, daily MTM, from 2021-01-28
+  LIVE      trades  3103 win 33% | CAGR +26.1% Sharpe 1.16 maxDD -25.5% | 19-21 +27.0% 22-23 +18.9% 24-26 +31.5%
+  G300_HALF trades  2591 win 32% | CAGR +11.3% Sharpe 0.65 maxDD -21.7% | 19-21 -0.4% 22-23 +9.4% 24-26 +16.9%
+  G1000_HALF trades  2510 win 30% | CAGR +9.1% Sharpe 0.55 maxDD -30.1% | 19-21 +12.3% 22-23 +9.3% 24-26 +8.1%
+  G2000_HALF trades  2488 win 31% | CAGR +10.1% Sharpe 0.60 maxDD -27.2% | 19-21 +10.8% 22-23 +5.7% 24-26 +13.1%
+  G300_HALF vs LIVE: Sharpe 0.65 vs 1.16, maxDD -21.7% vs -25.5%, eras >= 0/3 -> keep LIVE
+  G1000_HALF vs LIVE: Sharpe 0.55 vs 1.16, maxDD -30.1% vs -25.5%, eras >= 0/3 -> keep LIVE
+  G2000_HALF vs LIVE: Sharpe 0.60 vs 1.16, maxDD -27.2% vs -25.5%, eras >= 0/3 -> keep LIVE
+A-EXIT 0
