@@ -1,0 +1,33 @@
+723: 119873 shock events during daily bull states (495 names, 2018 -> 2026-10); ER tercile cuts (2019-21) [0.134 0.3  ]
+  value-state share of events: OTHER 50%, SEARCH 35%, IN_VALUE 15% | events by type: MKT 98635, EARN 10923, GAP 10315
+  base rates (FLIPOUT within 2 sessions / mean CONT to the vector exit):
+    EARN adverse: n   5226 | SEARCH flip 15% cont +4.42% (n 2230) | IN_VALUE flip 28% cont +2.20% (n 789) | OTHER flip 27% cont +1.55% (n 2207)
+    EARN favour.: n   5697 | SEARCH flip 2% cont +4.29% (n 2342) | IN_VALUE flip 4% cont +4.01% (n 881) | OTHER flip 5% cont +3.27% (n 2474)
+    GAP  adverse: n   5660 | SEARCH flip 11% cont +4.31% (n 2068) | IN_VALUE flip 24% cont +1.33% (n 795) | OTHER flip 29% cont +3.53% (n 2797)
+    GAP  favour.: n   4655 | SEARCH flip 0% cont +11.90% (n 1965) | IN_VALUE flip 0% cont +5.27% (n 691) | OTHER flip 1% cont +6.68% (n 1999)
+    MKT  adverse: n  48034 | SEARCH flip 4% cont +2.59% (n 16630) | IN_VALUE flip 13% cont +3.56% (n 7552) | OTHER flip 18% cont +2.60% (n 23852)
+    MKT  favour.: n  50601 | SEARCH flip 1% cont +2.61% (n 16642) | IN_VALUE flip 2% cont +2.47% (n 7762) | OTHER flip 3% cont +2.57% (n 26197)
+
+H1 adverse shocks: FLIPOUT in value minus searching (declared >= +10pp, t >= 2, 3 of 4 eras)
+  EARN VA: +13.6% (t +7.8; n 789 vs 2230) eras 2018 +15.2% 19-21 +14.3% 22-23 +15.7% 24-26 +10.8% -> PASS
+  EARN ER: +16.1% (t +10.6; n 1665 vs 1844) eras 2018 +12.2% 19-21 +15.4% 22-23 +17.6% 24-26 +16.5% -> PASS
+  GAP  VA: +12.9% (t +5.0; n 795 vs 2068) eras 2018 +13.0% 19-21 +16.2% 22-23 +10.5% 24-26 +9.3% -> PASS
+  GAP  ER: +20.8% (t +6.2; n 1813 vs 2006) eras 2018 +20.7% 19-21 +24.8% 22-23 +10.0% 24-26 +19.4% -> PASS
+  MKT  VA: +8.9% (t +8.8; n 7552 vs 16630) eras 2018 +10.2% 19-21 +11.0% 22-23 +10.9% 24-26 +4.3% -> fail
+  MKT  ER: +11.4% (t +8.2; n 16398 vs 15686) eras 2018 +14.0% 19-21 +14.2% 22-23 +11.2% 24-26 +7.5% -> PASS
+
+H2 all shocks: CONT searching minus in value (declared > 0, t >= 2, 3 of 4 eras)
+  EARN VA: +1.10% (t +0.9; n 4164 vs 1432) eras 2018 -1.98% 19-21 +0.78% 22-23 -4.79% 24-26 +5.51% -> fail
+  EARN ER: +1.73% (t +1.8; n 3433 vs 3019) eras 2018 -2.95% 19-21 +3.10% 22-23 -2.34% 24-26 +3.39% -> fail
+  GAP  VA: +4.80% (t +2.1; n 3761 vs 1314) eras 2018 -2.62% 19-21 +3.43% 22-23 +4.06% 24-26 +8.61% -> PASS
+  GAP  ER: +5.65% (t +2.0; n 3407 vs 2769) eras 2018 -2.61% 19-21 +2.67% 22-23 +2.90% 24-26 +13.15% -> PASS
+  MKT  VA: -0.39% (t -0.5; n 31770 vs 14415) eras 2018 -2.17% 19-21 -0.72% 22-23 +0.21% 24-26 +0.85% -> fail
+  MKT  ER: +0.19% (t +0.3; n 30995 vs 30421) eras 2018 -2.44% 19-21 -0.64% 22-23 -1.49% 24-26 +3.68% -> fail
+
+Descriptive: daily bull flips by value state at entry, mean net (median) by era
+  VA SEARCH   n  4725 | 2018 -1.27% (-3.20%) | 19-21 +4.39% (-2.99%) | 22-23 +1.16% (-3.50%) | 24-26 +2.95% (-3.52%)
+  VA IN_VALUE n  2060 | 2018 -1.24% (-3.45%) | 19-21 +5.52% (-3.08%) | 22-23 +1.32% (-4.02%) | 24-26 +1.86% (-3.58%)
+  VA OTHER    n  6167 | 2018 -0.48% (-3.40%) | 19-21 +3.37% (-3.18%) | 22-23 +2.14% (-3.69%) | 24-26 +1.68% (-3.68%)
+  ER HIGH     n  2334 | 2018 -1.69% (-3.25%) | 19-21 +1.99% (-3.17%) | 22-23 -0.39% (-3.76%) | 24-26 +5.94% (-3.45%)
+  ER MID      n  5189 | 2018 -1.24% (-3.39%) | 19-21 +4.79% (-3.10%) | 22-23 +1.30% (-3.71%) | 24-26 +1.83% (-3.66%)
+  ER LOW      n  5429 | 2018 -0.22% (-3.21%) | 19-21 +4.35% (-3.04%) | 22-23 +2.96% (-3.56%) | 24-26 +0.90% (-3.63%)
