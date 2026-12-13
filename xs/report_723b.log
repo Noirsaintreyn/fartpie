@@ -1,0 +1,9 @@
+723b: 58916 adverse shock events; RISKD (prior close to vector stop, ATR) tercile cuts [2.6  4.96]; median RISKD SEARCH 4.89 vs IN_VALUE 2.85
+  share of SEARCH / IN_VALUE events in each RISKD tercile: NEAR 15% / 44% | MID 36% / 36% | FAR 49% / 21%
+  EARN within stop-distance terciles: NEAR +3.3% (in value 47% n 365 vs searching 43% n 425) | MID +3.4% (in value 17% n 265 vs searching 14% n 835) | FAR +2.0% (in value 5% n 159 vs searching 3% n 970)
+       controlled (LPM with stop-distance terciles + gap size): in value minus searching +2.6% (t +1.6); stop-distance NEAR vs FAR +44.7% ; gap size per ATR +11.5%
+  GAP  within stop-distance terciles: NEAR +2.5% (in value 50% n 326 vs searching 47% n 299) | MID -0.4% (in value 9% n 286 vs searching 9% n 677) | FAR -1.7% (in value 0% n 183 vs searching 2% n 1091)
+       controlled (LPM with stop-distance terciles + gap size): in value minus searching -1.5% (t -1.0); stop-distance NEAR vs FAR +53.5% ; gap size per ATR +5.3%
+  MKT  within stop-distance terciles: NEAR +7.5% (in value 27% n 3287 vs searching 19% n 2424) | MID +0.5% (in value 3% n 2734 vs searching 2% n 6020) | FAR +0.0% (in value 0% n 1531 vs searching 0% n 8186)
+       controlled (LPM with stop-distance terciles + gap size): in value minus searching -0.1% (t -0.2); stop-distance NEAR vs FAR +30.4% ; gap size per ATR +8.5%
+  -> value state REAL beyond stop distance: NO (EARN False, GAP False, MKT False)
