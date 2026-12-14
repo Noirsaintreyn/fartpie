@@ -1,0 +1,21 @@
+scored POOL
+scored online SVMs
+scored SVM300S
+
+729: 12338 candidates from 2018-06-12; top-20% mean net by era (all flips -1.9% / +4.1% / +1.6% / +2.1%)
+  POOL      -2.2% / +3.0% / +7.1% / +4.0% | win 32%
+  OSVM_LIN  -0.7% / +1.9% / +4.4% / +0.9% | win 29%
+  OSVM_RBF  -0.5% / +7.7% / -0.2% / +2.7% | win 28%
+  SVM300S   -2.9% / +3.5% / +3.8% / +3.3% | win 30%
+  HIER      -0.9% / +1.3% / +5.2% / +1.0% | win 29%
+
+Book, 6 slots, VIX gate, top 20% of each score, from 2018-06-12
+  POOL      trades 178 win 33% | CAGR +21.1% Sharpe 1.12 maxDD -22.2% | eras 19-21 +34.9% 22-23 +22.8% 24-26 +15.3%
+  OSVM_LIN  trades 176 win 40% | CAGR +23.8% Sharpe 1.13 maxDD -33.7% | eras 19-21 +36.5% 22-23 +12.4% 24-26 +26.6%
+  OSVM_RBF  trades 186 win 29% | CAGR +9.3% Sharpe 0.63 maxDD -32.2% | eras 19-21 +29.4% 22-23 -10.6% 24-26 +7.1%
+  SVM300S   trades 186 win 35% | CAGR +22.9% Sharpe 0.99 maxDD -41.9% | eras 19-21 +32.3% 22-23 +33.8% 24-26 +18.6%
+  HIER      trades 197 win 37% | CAGR +23.8% Sharpe 1.08 maxDD -34.0% | eras 19-21 +40.9% 22-23 +14.1% 24-26 +20.9%
+  OSVM_LIN vs POOL: Sharpe 1.13 vs 1.12, maxDD -33.7% vs -22.2%, eras >= 2/3, bootstrap P(better) 53% -> keep POOL
+  OSVM_RBF vs POOL: Sharpe 0.63 vs 1.12, maxDD -32.2% vs -22.2%, eras >= 0/3, bootstrap P(better) 8% -> keep POOL
+  SVM300S vs POOL: Sharpe 0.99 vs 1.12, maxDD -41.9% vs -22.2%, eras >= 2/3, bootstrap P(better) 30% -> keep POOL
+  HIER vs POOL: Sharpe 1.08 vs 1.12, maxDD -34.0% vs -22.2%, eras >= 2/3, bootstrap P(better) 46% -> keep POOL
