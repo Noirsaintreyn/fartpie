@@ -1,0 +1,45 @@
+books built
+
+=== DAILY: LARGE + HIGHPROB + NQ Rule A: 2019-08-14 -> 2026-09-14 (1780 days)
+  correlations:
+          LARGE  HIGHPROB   NQA   SPY
+  LARGE      1.00      0.38  0.03  0.70
+  HIGHPROB   0.38      1.00 -0.02  0.44
+  NQA        0.03     -0.02  1.00  0.06
+  SPY        0.70      0.44  0.06  1.00
+  LARGE     CAGR +34.0% Sharpe 1.38 maxDD -25.5% | 19-21 +47.5% 22-23 +18.9% 24-26 +34.6%
+  HIGHPROB  CAGR +25.7% Sharpe 1.25 maxDD -22.2% | 19-21 +33.6% 22-23 +22.8% 24-26 +21.0%
+  NQA       CAGR +3.5% Sharpe 1.34 maxDD -2.6% | 19-21 +3.8% 22-23 +4.9% 24-26 +2.1%
+  SPY       CAGR +16.7% Sharpe 0.88 maxDD -33.7% | 19-21 +26.2% 22-23 +1.6% 24-26 +20.5%
+  EW       CAGR +21.4% Sharpe 1.68 maxDD -11.9% | 19-21 +28.1% 22-23 +16.2% 24-26 +19.4% | vs best single (LARGE 1.38 / -25.5%): P(Sharpe better) 94% -> PASS
+  RP       CAGR +9.3% Sharpe 2.04 maxDD -4.4% | 19-21 +12.1% 22-23 +9.9% 24-26 +6.4% | vs best single (LARGE 1.38 / -25.5%): P(Sharpe better) 100% -> PASS
+  RP_LIVE  CAGR +29.9% Sharpe 1.59 maxDD -17.1% | 19-21 +42.2% 22-23 +22.6% 24-26 +25.1% | vs best single (LARGE 1.38 / -25.5%): P(Sharpe better) 83% -> PASS
+  EW_LIVE  CAGR +30.7% Sharpe 1.59 maxDD -17.7% | 19-21 +41.5% 22-23 +21.6% 24-26 +28.5% | vs best single (LARGE 1.38 / -25.5%): P(Sharpe better) 86% -> PASS
+
+=== MONTHLY: + the website mid-cap book: 2020-04-30 -> 2026-09-30 (78 months)
+  correlations:
+          LARGE  HIGHPROB   MID   NQA   SPY
+  LARGE      1.00      0.42  0.52  0.13  0.75
+  HIGHPROB   0.42      1.00  0.44 -0.03  0.53
+  MID        0.52      0.44  1.00  0.07  0.75
+  NQA        0.13     -0.03  0.07  1.00 -0.02
+  SPY        0.75      0.53  0.75 -0.02  1.00
+  LARGE     CAGR +36.9% Sharpe 1.51 maxDD -20.5% | 19-21 +67.5% 22-23 +18.7% 24-26 +33.6%
+  HIGHPROB  CAGR +27.6% Sharpe 1.31 maxDD -18.1% | 19-21 +46.1% 22-23 +22.7% 24-26 +20.5%
+  MID       CAGR +22.7% Sharpe 1.19 maxDD -14.6% | 19-21 +62.0% 22-23 +13.4% 24-26 +8.9%
+  NQA       CAGR +3.4% Sharpe 1.59 maxDD -1.7% | 19-21 +3.9% 22-23 +4.9% 24-26 +2.1%
+  SPY       CAGR +19.7% Sharpe 1.23 maxDD -23.9% | 19-21 +43.9% 22-23 +1.6% 24-26 +19.9%
+  EW       CAGR +23.0% Sharpe 1.74 maxDD -10.6% | 19-21 +43.5% 22-23 +15.7% 24-26 +16.7% | vs best single (NQA 1.59 / -1.7%): P(Sharpe better) 59% -> fail
+  RP       CAGR +12.6% Sharpe 1.85 maxDD -3.3% | 19-21 +29.2% 22-23 +7.5% 24-26 +6.6% | vs best single (NQA 1.59 / -1.7%): P(Sharpe better) 73% -> fail
+  RP_LIVE  CAGR +32.6% Sharpe 1.65 maxDD -15.8% | 19-21 +57.3% 22-23 +21.9% 24-26 +26.5% | vs best single (NQA 1.59 / -1.7%): P(Sharpe better) 53% -> fail
+  EW_LIVE  CAGR +33.0% Sharpe 1.68 maxDD -15.8% | 19-21 +57.2% 22-23 +21.3% 24-26 +27.9% | vs best single (NQA 1.59 / -1.7%): P(Sharpe better) 55% -> fail
+
+=== (C) slot counts (change only with Sharpe up, DD no worse, eras >= 2/3, P >= 80% vs 6)
+  HIGHPROB K= 4 CAGR +24.1% Sharpe 1.09 maxDD -26.9% | 19-21 +34.1% 22-23 +29.7% 24-26 +20.4% | eras >= 2/3, P 42% -> keep 6
+  HIGHPROB K= 6 CAGR +21.1% Sharpe 1.12 maxDD -22.2% | 19-21 +34.9% 22-23 +22.8% 24-26 +15.3%
+  HIGHPROB K= 8 CAGR +15.2% Sharpe 0.92 maxDD -24.5% | 19-21 +27.9% 22-23 +14.7% 24-26 +10.6% | eras >= 0/3, P 1% -> keep 6
+  HIGHPROB K=10 CAGR +14.1% Sharpe 0.93 maxDD -20.7% | 19-21 +28.8% 22-23 +10.4% 24-26 +9.8% | eras >= 0/3, P 4% -> keep 6
+  LARGE    K= 6 CAGR +32.9% Sharpe 1.34 maxDD -25.5% | 19-21 +47.5% 22-23 +18.9% 24-26 +31.6%
+  LARGE    K= 8 CAGR +32.4% Sharpe 1.41 maxDD -26.3% | 19-21 +46.4% 22-23 +17.7% 24-26 +32.1% | eras >= 1/3, P 77% -> keep 6
+  LARGE    K=10 CAGR +31.6% Sharpe 1.47 maxDD -23.9% | 19-21 +45.0% 22-23 +18.2% 24-26 +30.7% | eras >= 0/3, P 83% -> keep 6
+  LARGE    K=12 CAGR +26.7% Sharpe 1.33 maxDD -21.6% | 19-21 +39.4% 22-23 +18.0% 24-26 +22.8% | eras >= 0/3, P 46% -> keep 6
