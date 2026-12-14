@@ -1,0 +1,110 @@
+725: daily jump features for 497 names
+  U1 daily S&P: 12929 flips; coverage NJ60 100%, RJ32 10%, JBETA 100%, SKZ 7%
+  U2 live screener: 17447 flips; coverage NJ60 100%, RJ32 100%, JBETA 100%, SKZ 57%
+  U3 54-name intraday: 39638 flips; coverage NJ60 100%, RJ32 100%, JBETA 99%, SKZ 43%
+
+SCREEN (direction from 2019-21; test = 2018 + 2022-26; runner-rate diff of the chosen tercile vs the opposite; month-clustered t)
+
+U1
+  NJ60    F1 jump-diffusion      high | train +1.8% | TEST runner +0.6% (t +0.8) net +0.31% | eras 2018 +0.8% 22-23 -0.1% 24-26 +1.1% (2/3) | n 8416 -> fail
+  UPJ60   F1 jump-diffusion      high | train +0.9% | TEST runner +0.7% (t +1.1) net +0.12% | eras 2018 -0.3% 22-23 +0.6% 24-26 +0.7% (2/3) | n 5814 -> fail
+  RV22    F2 realised            high | train +12.8% | TEST runner +4.7% (t +3.3) net +3.66% | eras 2018 +1.8% 22-23 +2.8% 24-26 +6.3% (3/3) | n 5357 -> STRONG
+  BV22    F2 realised            high | train +13.7% | TEST runner +5.0% (t +3.5) net +3.82% | eras 2018 +2.1% 22-23 +2.9% 24-26 +6.9% (3/3) | n 5452 -> STRONG
+  RJ22    F2 realised            low  | train +2.6% | TEST runner +0.7% (t +1.2) net -0.27% | eras 2018 -0.2% 22-23 +0.2% 24-26 +1.6% (2/3) | n 6459 -> fail
+  RJ32    F2 realised (intraday) low  | train +12.7% | TEST runner -8.6% (t -3.0) net -8.07% | eras 22-23 -9.9% 24-26 -9.2% (0/2) | n 593 -> fail
+  C5      F3 HAR-CJ              high | train +11.6% | TEST runner +2.8% (t +2.2) net +2.32% | eras 2018 +3.6% 22-23 +2.1% 24-26 +3.0% (3/3) | n 5254 -> LEAD
+  C22     F3 HAR-CJ              high | train +13.7% | TEST runner +5.0% (t +3.5) net +3.82% | eras 2018 +2.1% 22-23 +2.9% 24-26 +6.9% (3/3) | n 5452 -> STRONG
+  J5      F3 HAR-CJ              low  | train +1.5% | TEST runner -0.1% (t -0.3) net +0.14% | eras 2018 -1.3% 22-23 +0.3% 24-26 -0.1% (1/3) | n 7075 -> fail
+  J22     F3 HAR-CJ              low  | train +0.5% | TEST runner -0.2% (t -0.2) net -0.93% | eras 2018 -0.9% 22-23 -0.1% 24-26 +0.3% (1/3) | n 6335 -> fail
+  MKTJ20  F4 excitation          high | train +2.5% | TEST runner -0.2% (t -0.2) net -0.81% | eras 2018 +1.0% 22-23 -2.7% 24-26 +1.0% (2/3) | n 8416 -> fail
+  JBR1    F4 excitation          low  | train +3.0% | TEST runner +0.0% (t +0.0) net -0.23% | eras 2018 +1.4% 22-23 -2.7% 24-26 +2.2% (2/3) | n 5901 -> fail
+  JBR5    F4 excitation          low  | train +2.7% | TEST runner +0.1% (t +0.1) net +0.88% | eras 2018 -1.6% 22-23 -4.1% 24-26 +4.7% (1/3) | n 5225 -> fail
+  SJ22    F5 semivariance        high | train +3.1% | TEST runner -0.2% (t -0.2) net +0.69% | eras 2018 +0.2% 22-23 -0.8% 24-26 +0.1% (2/3) | n 5721 -> fail
+  NJUP10  F6 news jumps          low  | train +3.5% | TEST runner -6.4% (t -1.1) net -5.27% | eras 2018 +0.8% 22-23 -18.4% 24-26 +0.4% (2/3) | n 8416 -> fail
+  NJDN10  F6 news jumps          low  | train +0.9% | TEST runner +2.1% (t +1.7) net +2.66% | eras 22-23 +1.7% 24-26 +3.8% (2/2) | n 8416 -> fail
+  XJUP10  F6 no-news jumps       low  | train +1.9% | TEST runner -0.5% (t -0.3) net +0.25% | eras 2018 -1.8% 22-23 +0.5% 24-26 -0.6% (1/3) | n 8416 -> fail
+  XJDN10  F6 no-news jumps       low  | train +2.6% | TEST runner +0.1% (t +0.1) net +0.81% | eras 2018 -1.7% 22-23 +0.7% 24-26 +0.4% (2/3) | n 8416 -> fail
+  JBETA   F7 jump beta           high | train +4.9% | TEST runner +4.8% (t +3.8) net +4.58% | eras 2018 -1.1% 22-23 +4.6% 24-26 +6.5% (2/3) | n 6298 -> STRONG
+  DBETA   F7 jump beta           high | train +8.0% | TEST runner +4.2% (t +3.2) net +3.69% | eras 2018 -2.5% 22-23 +4.9% 24-26 +6.1% (2/3) | n 6388 -> LEAD
+  JBR     F7 jump beta           low  | train +2.7% | TEST runner +1.3% (t +1.8) net +1.32% | eras 2018 -2.5% 22-23 +2.0% 24-26 +2.2% (2/3) | n 5904 -> fail
+  SKZ     F8 option-implied      low  | train +5.1% | TEST runner -2.4% (t -0.6) net +3.24% | eras 22-23 +0.4% 24-26 -7.5% (1/2) | n 375 -> fail
+  VTS     F8 option-implied      high | train +8.5% | TEST runner +1.9% (t +1.5) net +1.63% | eras 2018 +1.7% 22-23 +0.4% 24-26 +3.9% (3/3) | n 5252 -> fail
+  VVIXZ   F8 option-implied      high | train +2.4% | TEST runner +0.8% (t +0.4) net -0.23% | eras 2018 +1.2% 22-23 +0.1% 24-26 +1.4% (3/3) | n 5932 -> fail
+
+U2
+  NJ60    F1 jump-diffusion      high | train +0.9% | TEST runner +0.6% (t +1.0) net +0.01% | eras 22-23 +0.9% 24-26 +0.4% (2/2) | n 13502 -> fail
+  UPJ60   F1 jump-diffusion      low  | train +0.6% | TEST runner -0.3% (t -0.4) net -0.13% | eras 22-23 +0.3% 24-26 -0.6% (1/2) | n 7948 -> fail
+  RV22    F2 realised            high | train +5.3% | TEST runner +3.6% (t +3.2) net +0.01% | eras 22-23 +2.9% 24-26 +4.0% (2/2) | n 9307 -> LEAD
+  BV22    F2 realised            high | train +5.0% | TEST runner +4.5% (t +4.3) net +0.11% | eras 22-23 +3.2% 24-26 +5.2% (2/2) | n 9424 -> STRONG
+  RJ22    F2 realised            low  | train +0.4% | TEST runner -0.3% (t -0.4) net -0.03% | eras 22-23 -2.2% 24-26 +0.6% (1/2) | n 10105 -> fail
+  RJ32    F2 realised (intraday) high | train +1.1% | TEST runner +1.7% (t +2.5) net +0.08% | eras 22-23 +3.1% 24-26 +1.0% (2/2) | n 9054 -> LEAD
+  C5      F3 HAR-CJ              high | train +4.1% | TEST runner +3.9% (t +3.8) net +0.01% | eras 22-23 +3.6% 24-26 +4.2% (2/2) | n 8993 -> STRONG
+  C22     F3 HAR-CJ              high | train +5.0% | TEST runner +4.5% (t +4.3) net +0.11% | eras 22-23 +3.2% 24-26 +5.2% (2/2) | n 9424 -> STRONG
+  J5      F3 HAR-CJ              low  | train +0.2% | TEST runner -0.1% (t -0.3) net -0.01% | eras 22-23 -0.6% 24-26 +0.0% (1/2) | n 11778 -> fail
+  J22     F3 HAR-CJ              high | train +0.2% | TEST runner +1.1% (t +1.5) net +0.05% | eras 22-23 +3.0% 24-26 +0.1% (2/2) | n 10513 -> fail
+  MKTJ20  F4 excitation          high | train +1.4% | TEST runner +1.0% (t +0.8) net -0.00% | eras 22-23 -2.4% 24-26 +2.3% (1/2) | n 13502 -> fail
+  JBR1    F4 excitation          low  | train +3.5% | TEST runner -1.8% (t -1.4) net -0.17% | eras 22-23 -2.4% 24-26 -1.4% (0/2) | n 8494 -> fail
+  JBR5    F4 excitation          low  | train +2.0% | TEST runner +0.4% (t +0.3) net +0.12% | eras 22-23 -0.3% 24-26 +1.2% (1/2) | n 7699 -> fail
+  SJ22    F5 semivariance        low  | train +3.0% | TEST runner -0.5% (t -0.5) net -0.32% | eras 22-23 +0.8% 24-26 -1.0% (1/2) | n 9372 -> fail
+  NJUP10  F6 news jumps          low  | train +8.9% | TEST runner +3.0% (t +1.9) net +0.09% | eras 22-23 +3.9% 24-26 +2.5% (2/2) | n 13502 -> fail
+  NJDN10  F6 news jumps          low  | train +5.4% | TEST runner +0.4% (t +0.2) net +0.15% | eras 22-23 +0.5% 24-26 +0.4% (2/2) | n 13502 -> fail
+  XJUP10  F6 no-news jumps       low  | train +0.6% | TEST runner -4.1% (t -2.1) net -0.60% | eras 22-23 -9.9% 24-26 -2.3% (0/2) | n 13502 -> fail
+  XJDN10  F6 no-news jumps       low  | train +1.2% | TEST runner +0.9% (t +0.7) net +0.28% | eras 22-23 +0.5% 24-26 +1.1% (2/2) | n 13502 -> fail
+  JBETA   F7 jump beta           high | train +2.4% | TEST runner +3.3% (t +3.9) net +0.15% | eras 22-23 +0.4% 24-26 +4.5% (2/2) | n 10871 -> STRONG
+  DBETA   F7 jump beta           high | train +1.9% | TEST runner +3.9% (t +4.4) net +0.06% | eras 22-23 +2.2% 24-26 +4.6% (2/2) | n 10619 -> STRONG
+  JBR     F7 jump beta           low  | train +1.0% | TEST runner +1.0% (t +1.2) net +0.09% | eras 22-23 +2.5% 24-26 +0.5% (2/2) | n 10166 -> fail
+  SKZ     F8 option-implied      high | train +2.8% | TEST runner +2.2% (t +1.5) net +0.03% | eras 22-23 +3.2% 24-26 +1.6% (2/2) | n 4786 -> fail
+  VTS     F8 option-implied      high | train +5.4% | TEST runner +2.8% (t +2.0) net +0.22% | eras 22-23 +2.8% 24-26 +2.8% (2/2) | n 7853 -> LEAD
+  VVIXZ   F8 option-implied      high | train +3.6% | TEST runner +1.0% (t +0.8) net +0.00% | eras 22-23 +1.3% 24-26 +0.8% (2/2) | n 10242 -> fail
+
+U3
+  NJ60    F1 jump-diffusion      high | train +1.6% | TEST runner +0.6% (t +1.2) net -0.08% | eras 2018 -0.3% 22-23 +1.4% 24-26 +1.1% (2/3) | n 26564 -> fail
+  UPJ60   F1 jump-diffusion      low  | train +1.6% | TEST runner -0.6% (t -1.1) net -0.38% | eras 2018 -1.4% 22-23 +1.6% 24-26 -1.6% (1/3) | n 16788 -> fail
+  RV22    F2 realised            high | train +8.9% | TEST runner +6.7% (t +7.6) net +0.46% | eras 2018 +6.3% 22-23 +6.7% 24-26 +6.2% (3/3) | n 17506 -> STRONG
+  BV22    F2 realised            high | train +9.4% | TEST runner +6.9% (t +8.2) net +0.46% | eras 2018 +6.5% 22-23 +6.7% 24-26 +6.6% (3/3) | n 17586 -> STRONG
+  RJ22    F2 realised            low  | train +0.6% | TEST runner -0.0% (t -0.1) net -0.17% | eras 2018 +0.8% 22-23 +0.1% 24-26 -0.3% (2/3) | n 19962 -> fail
+  RJ32    F2 realised (intraday) high | train +1.7% | TEST runner +2.3% (t +4.1) net +0.28% | eras 2018 +0.4% 22-23 +2.5% 24-26 +2.7% (3/3) | n 17927 -> STRONG
+  C5      F3 HAR-CJ              high | train +9.4% | TEST runner +5.7% (t +7.2) net +0.33% | eras 2018 +5.0% 22-23 +5.1% 24-26 +5.8% (3/3) | n 17528 -> STRONG
+  C22     F3 HAR-CJ              high | train +9.4% | TEST runner +6.9% (t +8.2) net +0.46% | eras 2018 +6.5% 22-23 +6.7% 24-26 +6.6% (3/3) | n 17586 -> STRONG
+  J5      F3 HAR-CJ              low  | train +0.4% | TEST runner -0.8% (t -1.6) net -0.16% | eras 2018 -2.1% 22-23 -0.5% 24-26 -0.5% (0/3) | n 23660 -> fail
+  J22     F3 HAR-CJ              high | train +0.8% | TEST runner +1.2% (t +2.3) net +0.24% | eras 2018 -0.4% 22-23 +1.0% 24-26 +1.6% (2/3) | n 20727 -> LEAD
+  MKTJ20  F4 excitation          high | train +2.9% | TEST runner +0.2% (t +0.2) net +0.12% | eras 2018 -1.1% 22-23 -2.0% 24-26 +2.4% (1/3) | n 26590 -> fail
+  JBR1    F4 excitation          low  | train +1.4% | TEST runner -1.1% (t -1.1) net -0.43% | eras 2018 -1.5% 22-23 -2.7% 24-26 -0.6% (0/3) | n 17991 -> fail
+  JBR5    F4 excitation          low  | train +0.9% | TEST runner -0.1% (t -0.1) net -0.04% | eras 2018 -3.0% 22-23 -1.7% 24-26 +1.7% (1/3) | n 15982 -> fail
+  SJ22    F5 semivariance        low  | train +2.6% | TEST runner +0.3% (t +0.5) net -0.25% | eras 2018 +0.6% 22-23 +2.5% 24-26 -1.2% (2/3) | n 18470 -> fail
+  NJUP10  F6 news jumps          low  | train +3.8% | TEST runner +0.3% (t +0.2) net -0.82% | eras 2018 +0.8% 22-23 -0.7% 24-26 +1.0% (2/3) | n 26590 -> fail
+  NJDN10  F6 news jumps          low  | train +3.6% | TEST runner +0.1% (t +0.1) net -0.09% | eras 2018 -4.5% 22-23 -0.3% 24-26 +1.4% (1/3) | n 26590 -> fail
+  XJUP10  F6 no-news jumps       high | train +0.0% | TEST runner +1.4% (t +1.0) net +0.29% | eras 2018 -1.1% 22-23 +1.1% 24-26 +2.5% (2/3) | n 26590 -> fail
+  XJDN10  F6 no-news jumps       high | train +0.3% | TEST runner +0.2% (t +0.2) net -0.14% | eras 2018 -0.3% 22-23 +2.0% 24-26 -0.0% (1/3) | n 26590 -> fail
+  JBETA   F7 jump beta           high | train +5.0% | TEST runner +5.1% (t +6.3) net +0.68% | eras 2018 +3.4% 22-23 +5.0% 24-26 +5.3% (3/3) | n 20859 -> STRONG
+  DBETA   F7 jump beta           high | train +4.2% | TEST runner +6.0% (t +6.9) net +0.55% | eras 2018 +4.9% 22-23 +6.3% 24-26 +5.8% (3/3) | n 20652 -> STRONG
+  JBR     F7 jump beta           low  | train +0.4% | TEST runner +1.9% (t +3.2) net -0.14% | eras 2018 +2.6% 22-23 +2.3% 24-26 +1.2% (3/3) | n 19654 -> fail
+  SKZ     F8 option-implied      high | train +3.3% | TEST runner +1.5% (t +1.8) net +0.10% | eras 2018 +1.5% 22-23 +1.0% 24-26 +2.4% (3/3) | n 7625 -> fail
+  VTS     F8 option-implied      high | train +6.7% | TEST runner +3.5% (t +3.2) net +0.49% | eras 2018 +1.1% 22-23 +2.9% 24-26 +5.3% (3/3) | n 15762 -> LEAD
+  VVIXZ   F8 option-implied      high | train +3.4% | TEST runner +1.1% (t +1.0) net +0.33% | eras 2018 +1.3% 22-23 +0.9% 24-26 +2.3% (3/3) | n 19297 -> fail
+
+LEADS / STRONG:
+univ  feat                    fam  dir  test_run        t  test_net                               eras verdict
+  U1  RV22            F2 realised high  0.046749 3.347771  0.036554 2018 +1.8% 22-23 +2.8% 24-26 +6.3%  STRONG
+  U1  BV22            F2 realised high  0.050144 3.549758  0.038219 2018 +2.1% 22-23 +2.9% 24-26 +6.9%  STRONG
+  U1    C5              F3 HAR-CJ high  0.028149 2.197129  0.023190 2018 +3.6% 22-23 +2.1% 24-26 +3.0%    LEAD
+  U1   C22              F3 HAR-CJ high  0.050144 3.549758  0.038219 2018 +2.1% 22-23 +2.9% 24-26 +6.9%  STRONG
+  U1 JBETA           F7 jump beta high  0.047795 3.800413  0.045795 2018 -1.1% 22-23 +4.6% 24-26 +6.5%  STRONG
+  U1 DBETA           F7 jump beta high  0.042146 3.181269  0.036936 2018 -2.5% 22-23 +4.9% 24-26 +6.1%    LEAD
+  U2  RV22            F2 realised high  0.035779 3.196526  0.000142            22-23 +2.9% 24-26 +4.0%    LEAD
+  U2  BV22            F2 realised high  0.044542 4.345988  0.001062            22-23 +3.2% 24-26 +5.2%  STRONG
+  U2  RJ32 F2 realised (intraday) high  0.017080 2.482107  0.000850            22-23 +3.1% 24-26 +1.0%    LEAD
+  U2    C5              F3 HAR-CJ high  0.039464 3.802591  0.000147            22-23 +3.6% 24-26 +4.2%  STRONG
+  U2   C22              F3 HAR-CJ high  0.044542 4.345988  0.001062            22-23 +3.2% 24-26 +5.2%  STRONG
+  U2 JBETA           F7 jump beta high  0.032978 3.904443  0.001524            22-23 +0.4% 24-26 +4.5%  STRONG
+  U2 DBETA           F7 jump beta high  0.038505 4.392599  0.000585            22-23 +2.2% 24-26 +4.6%  STRONG
+  U2   VTS      F8 option-implied high  0.027945 2.001059  0.002190            22-23 +2.8% 24-26 +2.8%    LEAD
+  U3  RV22            F2 realised high  0.066682 7.599285  0.004604 2018 +6.3% 22-23 +6.7% 24-26 +6.2%  STRONG
+  U3  BV22            F2 realised high  0.069053 8.214140  0.004596 2018 +6.5% 22-23 +6.7% 24-26 +6.6%  STRONG
+  U3  RJ32 F2 realised (intraday) high  0.023248 4.053961  0.002821 2018 +0.4% 22-23 +2.5% 24-26 +2.7%  STRONG
+  U3    C5              F3 HAR-CJ high  0.056745 7.206054  0.003330 2018 +5.0% 22-23 +5.1% 24-26 +5.8%  STRONG
+  U3   C22              F3 HAR-CJ high  0.069053 8.214140  0.004596 2018 +6.5% 22-23 +6.7% 24-26 +6.6%  STRONG
+  U3   J22              F3 HAR-CJ high  0.012335 2.326016  0.002407 2018 -0.4% 22-23 +1.0% 24-26 +1.6%    LEAD
+  U3 JBETA           F7 jump beta high  0.051163 6.320053  0.006788 2018 +3.4% 22-23 +5.0% 24-26 +5.3%  STRONG
+  U3 DBETA           F7 jump beta high  0.060347 6.901315  0.005525 2018 +4.9% 22-23 +6.3% 24-26 +5.8%  STRONG
+  U3   VTS      F8 option-implied high  0.035347 3.196393  0.004909 2018 +1.1% 22-23 +2.9% 24-26 +5.3%    LEAD
