@@ -2873,3 +2873,12 @@ DECLARED BEFORE RESULTS (xs/report_728_real_svm.py). Inputs standardised on the 
  U1 books: FROZEN test years (2018 + 2022-26) SVM +0.6% / 0.11 / -32.6% vs POOL +9.4% / 0.67 / -22.2% (P 5%); SVM_RUN +5.8% / 0.40 / -37.7% (P 25%); EXPAND 2020-26 SVM +7.0% / 0.49 / -31.2% vs POOL +23.9% / 1.17 / -22.2% (P 2%).
  U2 live screener 2022-26: SVM_FILTER +18.1% / 0.84 / -25.8% vs LIVE +25.7% / 1.12 / -20.8% (P 19%).
  Read: winners vs losers has no stable boundary in these inputs - a flexible boundary fits 2019-21 (AUC 0.76) and finds coin-flip separation after (0.50-0.56). Closes the model-class question for both books (727 + 728).
+
+## 729 (Dec 13 2026) An SVM that learns as it goes, with overall AND stock-specific memory (Rey: "it learns as it goes, kinda the last-300 ideology, every flip is added to the next, and we care about stock-specific history and overall history")
+727 = SVM on the last 300 only (no stock memory beyond PRATE); 728 = SVM refit yearly. Neither added each flip as it closed or kept a per-stock memory.
+DECLARED BEFORE RESULTS (xs/report_729_online_svm.py). High-prob daily flips (e705), inputs FW + PRATE, label green; each flip is learned the day after it exits (exit < scoring day); scores ranked, top 20% (365d cut), VIX gate, 6 slots, vs POOL.
+ OSVM_LIN = online linear SVM (hinge-loss SGD, alpha 1e-4, averaged), updated with every exited flip in exit order, never forgetting (all overall history); inputs standardised by running statistics; classes balanced by running class frequencies.
+ OSVM_RBF = the same on a fixed random-feature map of the RBF kernel (gamma 0.01, 300 features, seed 7) = an online kernel SVM.
+ SVM300S = each morning, per stock to score: RBF SVM (C 1, gamma 0.01, balanced) trained on the last 300 exited flips PLUS every past exited flip of that stock (its own flips weighted x3).
+ HIER = OSVM_LIN overall score blended with a per-stock online linear SVM (that stock's flips only): score = overall + n / (n + 20) x (stock - overall), n = the stock's exited flips (the PRATE shrinkage, applied to the model).
+ REPLACE POOL only if Sharpe higher AND max DD no worse AND CAGR >= in >= 2 of 19-21 / 22-23 / 24-26 AND bootstrap P(Sharpe better) >= 80%. Four looks.
