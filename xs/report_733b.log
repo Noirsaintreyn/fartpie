@@ -1,0 +1,24 @@
+733: 1132 sub-$5 flips with a rebuilt exit (177 names) 2019-01 -> 2026-02; base rates WIN 27% REACH3 45% RUN 7%
+  LOG W200 dNone tNone: from 2022-03 | learner +38.4% / 0.74 / -27.3% (n 121) vs BASE +25.4% / 0.66 / -39.7% | P 61% -> better
+  LOG W300 dNone tNone: from 2022-08 | learner +47.7% / 0.94 / -25.9% (n 108) vs BASE +34.2% / 0.79 / -37.1% | P 74% -> better
+  LOG W500 dNone tNone: from 2023-12 | learner +43.2% / 0.90 / -23.5% (n 77) vs BASE +39.1% / 0.80 / -39.9% | P 66% -> better
+  GBM W200 d2 t40: from 2022-03 | learner +14.8% / 0.64 / -32.4% (n 110) vs BASE +25.4% / 0.66 / -39.7% | P 48% -> not
+  GBM W200 d2 t60: from 2022-03 | learner +20.0% / 0.80 / -30.3% (n 110) vs BASE +25.4% / 0.66 / -39.7% | P 62% -> better
+  GBM W200 d2 t100: from 2022-03 | learner +18.8% / 0.74 / -27.0% (n 112) vs BASE +25.4% / 0.66 / -39.7% | P 57% -> better
+  GBM W200 d3 t40: from 2022-03 | learner +18.1% / 0.72 / -35.3% (n 117) vs BASE +25.4% / 0.66 / -39.7% | P 55% -> better
+  GBM W200 d3 t60: from 2022-03 | learner +21.6% / 0.74 / -32.2% (n 118) vs BASE +25.4% / 0.66 / -39.7% | P 61% -> better
+  GBM W200 d3 t100: from 2022-03 | learner +8.0% / 0.40 / -49.4% (n 121) vs BASE +25.4% / 0.66 / -39.7% | P 26% -> not
+  GBM W300 d2 t40: from 2022-08 | learner +55.4% / 1.23 / -19.5% (n 103) vs BASE +34.2% / 0.79 / -37.1% | P 95% -> better
+  GBM W300 d2 t60: from 2022-08 | learner +46.4% / 1.10 / -22.3% (n 112) vs BASE +34.2% / 0.79 / -37.1% | P 89% -> better
+  GBM W300 d2 t100: from 2022-08 | learner +40.0% / 0.98 / -22.5% (n 115) vs BASE +34.2% / 0.79 / -37.1% | P 80% -> better
+  GBM W300 d3 t40: from 2022-08 | learner +49.2% / 1.15 / -19.8% (n 105) vs BASE +34.2% / 0.79 / -37.1% | P 92% -> better
+  GBM W300 d3 t60: from 2022-08 | learner +49.4% / 1.12 / -20.9% (n 113) vs BASE +34.2% / 0.79 / -37.1% | P 95% -> better
+  GBM W300 d3 t100: from 2022-08 | learner +64.6% / 1.31 / -20.7% (n 109) vs BASE +34.2% / 0.79 / -37.1% | P 98% -> better
+  GBM W500 d2 t40: from 2023-12 | learner +20.4% / 0.57 / -38.4% (n 80) vs BASE +39.1% / 0.80 / -39.9% | P 24% -> not
+  GBM W500 d2 t60: from 2023-12 | learner +21.3% / 0.71 / -33.8% (n 79) vs BASE +39.1% / 0.80 / -39.9% | P 41% -> not
+  GBM W500 d2 t100: from 2023-12 | learner +20.3% / 0.57 / -38.0% (n 79) vs BASE +39.1% / 0.80 / -39.9% | P 22% -> not
+  GBM W500 d3 t40: from 2023-12 | learner +43.2% / 1.11 / -25.8% (n 72) vs BASE +39.1% / 0.80 / -39.9% | P 79% -> better
+  GBM W500 d3 t60: from 2023-12 | learner +53.3% / 0.98 / -24.5% (n 73) vs BASE +39.1% / 0.80 / -39.9% | P 67% -> better
+  GBM W500 d3 t100: from 2023-12 | learner +40.5% / 0.82 / -37.2% (n 76) vs BASE +39.1% / 0.80 / -39.9% | P 50% -> better
+
+GBM configs better than BASE (Sharpe up, DD no worse): 72% (13/18), median P 61%; LOG 3/3 -> NOT robust
