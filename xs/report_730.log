@@ -1,0 +1,29 @@
+730: daily features for 497 names
+  U1: 12929 flips; coverage TSR60 100%, CD 100%, RSK22 100%, RSKI5 0% | Spearman with BV22: TSR20 -0.01, TSR60 -0.11, TSR120 -0.15, CD -0.23, RSK22 +0.05, RSK60 +0.06, RKU22 -0.01
+  U2: 17447 flips; coverage TSR60 100%, CD 100%, RSK22 100%, RSKI5 100% | Spearman with BV22: TSR20 -0.11, TSR60 -0.27, TSR120 -0.29, CD -0.32, RSK22 -0.04, RSK60 -0.11, RKU22 +0.07, RSKI5 -0.01
+  U3: 39638 flips; coverage TSR60 100%, CD 98%, RSK22 100%, RSKI5 100% | Spearman with BV22: TSR20 -0.11, TSR60 -0.21, TSR120 -0.21, CD -0.26, RSK22 -0.03, RSK60 -0.05, RKU22 +0.03, RSKI5 -0.00
+
+SCREEN (direction from 2019-21; test = 2018 + 2022-26)
+  U1 TSR20  drift/noise        high | train +0.2% | TEST runner -0.6% (t -0.6) net +0.64% | eras 2018 -2.7% 22-23 -0.8% 24-26 +0.3% (1/3) | rho(BV22) -0.01 -> fail
+  U1 TSR60  drift/noise        low  | train +3.2% | TEST runner +1.4% (t +1.4) net +1.35% | eras 2018 -0.2% 22-23 +1.9% 24-26 +1.4% (2/3) | rho(BV22) -0.11 -> fail
+  U1 TSR120 drift/noise        low  | train +2.9% | TEST runner -1.0% (t -0.9) net -0.69% | eras 2018 -1.0% 22-23 -4.4% 24-26 +1.3% (1/3) | rho(BV22) -0.15 -> fail
+  U1 CD     drift/noise        low  | train +8.7% | TEST runner -0.1% (t -0.1) net -0.10% | eras 2018 +2.5% 22-23 -3.0% 24-26 +0.6% (2/3) | rho(BV22) -0.23 -> fail
+  U1 RSK22  realised skew/kurt high | train +3.6% | TEST runner +0.4% (t +0.5) net +0.92% | eras 2018 +0.2% 22-23 -0.0% 24-26 +0.7% (2/3) | rho(BV22) +0.05 -> fail
+  U1 RSK60  realised skew/kurt high | train +1.5% | TEST runner +1.1% (t +1.9) net +0.48% | eras 2018 +0.0% 22-23 +1.3% 24-26 +1.0% (3/3) | rho(BV22) +0.06 -> fail
+  U1 RKU22  realised skew/kurt low  | train +3.4% | TEST runner -1.2% (t -1.1) net -1.72% | eras 2018 -1.8% 22-23 -1.4% 24-26 -0.4% (0/3) | rho(BV22) -0.01 -> fail
+  U2 TSR20  drift/noise        low  | train +2.8% | TEST runner -0.3% (t -0.3) net -0.23% | eras 22-23 -0.1% 24-26 -0.4% (0/2) | rho(BV22) -0.11 -> fail
+  U2 TSR60  drift/noise        low  | train +2.5% | TEST runner +2.5% (t +2.3) net +0.11% | eras 22-23 +3.5% 24-26 +2.2% (2/2) | rho(BV22) -0.27 -> LEAD [not vol]
+  U2 TSR120 drift/noise        low  | train +1.1% | TEST runner +1.8% (t +1.6) net +0.17% | eras 22-23 +3.1% 24-26 +1.6% (2/2) | rho(BV22) -0.29 -> fail
+  U2 CD     drift/noise        low  | train +3.7% | TEST runner -0.0% (t -0.0) net -0.06% | eras 22-23 -0.1% 24-26 +0.4% (1/2) | rho(BV22) -0.32 -> fail
+  U2 RSK22  realised skew/kurt low  | train +1.7% | TEST runner -0.6% (t -0.7) net -0.34% | eras 22-23 +0.7% 24-26 -1.2% (1/2) | rho(BV22) -0.04 -> fail
+  U2 RSK60  realised skew/kurt low  | train +0.9% | TEST runner +1.0% (t +1.1) net -0.04% | eras 22-23 +2.9% 24-26 +0.3% (2/2) | rho(BV22) -0.11 -> fail
+  U2 RKU22  realised skew/kurt low  | train +2.5% | TEST runner +0.6% (t +0.6) net +0.01% | eras 22-23 +1.6% 24-26 +0.5% (2/2) | rho(BV22) +0.07 -> fail
+  U2 RSKI5  realised skew/kurt low  | train +0.6% | TEST runner +0.4% (t +0.4) net +0.22% | eras 22-23 +0.8% 24-26 +0.2% (2/2) | rho(BV22) -0.01 -> fail
+  U3 TSR20  drift/noise        low  | train +3.0% | TEST runner +0.7% (t +1.0) net -0.07% | eras 2018 +0.8% 22-23 +2.4% 24-26 -0.6% (2/3) | rho(BV22) -0.11 -> fail
+  U3 TSR60  drift/noise        low  | train +3.9% | TEST runner +1.3% (t +1.5) net -0.15% | eras 2018 +0.3% 22-23 +4.0% 24-26 -0.3% (2/3) | rho(BV22) -0.21 -> fail
+  U3 TSR120 drift/noise        low  | train +4.7% | TEST runner +1.0% (t +1.2) net -0.26% | eras 2018 -0.4% 22-23 +1.7% 24-26 +0.5% (2/3) | rho(BV22) -0.21 -> fail
+  U3 CD     drift/noise        low  | train +4.1% | TEST runner +0.4% (t +0.5) net -0.34% | eras 2018 -0.0% 22-23 +1.8% 24-26 -1.0% (1/3) | rho(BV22) -0.26 -> fail
+  U3 RSK22  realised skew/kurt low  | train +1.8% | TEST runner -0.1% (t -0.1) net -0.27% | eras 2018 -0.3% 22-23 +2.6% 24-26 -1.7% (1/3) | rho(BV22) -0.03 -> fail
+  U3 RSK60  realised skew/kurt low  | train +2.0% | TEST runner -0.5% (t -0.7) net -0.44% | eras 2018 -1.9% 22-23 +2.2% 24-26 -1.5% (1/3) | rho(BV22) -0.05 -> fail
+  U3 RKU22  realised skew/kurt low  | train +1.2% | TEST runner -0.4% (t -0.5) net -0.27% | eras 2018 +0.8% 22-23 -0.1% 24-26 -1.1% (1/3) | rho(BV22) +0.03 -> fail
+  U3 RSKI5  realised skew/kurt high | train +0.5% | TEST runner -1.1% (t -1.8) net -0.15% | eras 2018 -2.1% 22-23 -0.5% 24-26 -0.7% (0/3) | rho(BV22) -0.00 -> fail
