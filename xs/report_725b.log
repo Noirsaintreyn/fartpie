@@ -1,0 +1,21 @@
+725b U1 high-prob book from 2018-06-12: 1873 candidates; BV22 tercile cuts (2019-21) [0.22  0.323], JBETA top-tercile cut 1.16
+  POOL          candidates 1873 trades 178 win 33% avg +7.9% | CAGR +21.1% Sharpe 1.12 maxDD -22.2% | eras 19-21 +34.9% 22-23 +22.8% 24-26 +15.3%
+  V1_BVTOP      candidates  591 trades 155 win 26% avg +6.8% | CAGR +11.9% Sharpe 0.65 maxDD -37.6% | eras 19-21 +16.0% 22-23 +18.7% 24-26 +10.8%
+  V2_DROPLOWBV  candidates 1208 trades 172 win 32% avg +7.3% | CAGR +18.0% Sharpe 0.95 maxDD -21.5% | eras 19-21 +33.5% 22-23 +17.9% 24-26 +12.7%
+  V3_JBTOP      candidates  537 trades 166 win 30% avg +6.4% | CAGR +14.2% Sharpe 0.76 maxDD -25.5% | eras 19-21 +20.5% 22-23 +22.0% 24-26 +15.5%
+  V4_ORDER_BV   candidates 1873 trades 183 win 33% avg +6.6% | CAGR +17.7% Sharpe 0.91 maxDD -27.2% | eras 19-21 +24.9% 22-23 +17.5% 24-26 +19.3%
+  V1_BVTOP vs POOL: Sharpe 0.65 vs 1.12, maxDD -37.6% vs -22.2%, eras >= 0/3, bootstrap P(better) 1% -> keep POOL
+  V2_DROPLOWBV vs POOL: Sharpe 0.95 vs 1.12, maxDD -21.5% vs -22.2%, eras >= 0/3, bootstrap P(better) 10% -> keep POOL
+  V3_JBTOP vs POOL: Sharpe 0.76 vs 1.12, maxDD -25.5% vs -22.2%, eras >= 1/3, bootstrap P(better) 5% -> keep POOL
+  V4_ORDER_BV vs POOL: Sharpe 0.91 vs 1.12, maxDD -27.2% vs -22.2%, eras >= 1/3, bootstrap P(better) 12% -> keep POOL
+
+725b U3 raw 54-name intraday (test years 2018 + 2022-26): COMBO (vol + jump beta + jump share) vs BV_TOP (continuous vol alone)
+  15m BV_TOP trades 2752 | CAGR +16.1% Sharpe 0.71 maxDD -44.8% | runner-tercile share: top20 mean net +0.33%
+  15m COMBO  trades 2602 | CAGR +14.9% Sharpe 0.68 maxDD -41.7% | runner-tercile share: top20 mean net +0.39%
+  15m P(COMBO Sharpe > BV_TOP) 45% -> no add over continuous vol
+  1h BV_TOP trades 671 | CAGR +29.9% Sharpe 1.13 maxDD -28.8% | runner-tercile share: top20 mean net +1.43%
+  1h COMBO  trades 671 | CAGR +19.4% Sharpe 0.90 maxDD -36.5% | runner-tercile share: top20 mean net +1.61%
+  1h P(COMBO Sharpe > BV_TOP) 15% -> no add over continuous vol
+  4h BV_TOP trades 194 | CAGR +18.6% Sharpe 0.71 maxDD -29.0% | runner-tercile share: top20 mean net +6.51%
+  4h COMBO  trades 188 | CAGR +34.2% Sharpe 0.96 maxDD -29.9% | runner-tercile share: top20 mean net +6.83%
+  4h P(COMBO Sharpe > BV_TOP) 90% -> jump beta / jump share ADD to vol
