@@ -2900,3 +2900,4 @@ DECLARED BEFORE RESULTS (xs/report_730_voldir_screen.py), same universes, method
 
 ## 730b (Dec 13 2026) TSR60 book check on the live large-cap screener. DECLARED BEFORE RESULTS (xs/report_730b_tsr_book.py)
 Live screener candidates (713 cache, 6 slots, ratio order, 2bp, daily MTM, from 2019-08). DROP_STRONG = skip candidates whose prior-close TSR60 is in its top tercile (2019-21 cut). REPLACE LIVE only if Sharpe higher AND max DD no worse AND CAGR >= in >= 2 of 3 eras AND bootstrap P(Sharpe better) >= 80%. One look.
+730b RESULTS (xs/report_730b.log). TIE -> keep LIVE. DROP_STRONG (skip the 28% of candidates with the strongest prior 60-day trend t-stat) +32.2% / 1.35 / -25.4% vs LIVE +32.9% / 1.34 / -25.5%, eras 2/3, bootstrap P(better) 52%. The drift-to-noise lead does not move the book. Vol -> direction is closed for flips (730 + 730b); only the call-minus-put IV spread / IV innovations remain, which need forward logging.
