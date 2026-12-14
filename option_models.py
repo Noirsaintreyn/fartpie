@@ -36,6 +36,17 @@ def row_from_chain(df, now=None):
     mo = g.K / S; mid = (dte >= 14) & (dte <= 45)
     pu = g[(~g.call) & (mo > .93) & (mo < .97) & mid].iv; ca = g[g.call & (mo > 1.03) & (mo < 1.07) & mid].iv
     out['skew'] = float(pu.median() - ca.median()) if len(pu) and len(ca) else np.nan
+    try:                                                                       # Dec 13 2026 (research 730): FORWARD LOG ONLY, used by no signal yet.
+        # Cremers-Weinbaum call-minus-put IV spread: matched strikes 95-105% moneyness, 14-60 DTE, weighted by the pair's mean open interest.
+        # ATM call / put IV at the expiry nearest 30 DTE (day-over-day changes = the An-Ang-Bali-Cakici IV innovations). No history exists, so we build it.
+        b = g[(mo >= .95) & (mo <= 1.05) & (dte >= 14) & (dte <= 60)].assign(dte=dte)
+        pr = b[b.call][['exp', 'K', 'iv', 'oi']].merge(b[~b.call][['exp', 'K', 'iv', 'oi']], on=['exp', 'K'], suffixes=('_c', '_p'))
+        w = (pr.oi_c + pr.oi_p) / 2
+        out['cps'] = float(((pr.iv_c - pr.iv_p) * w).sum() / w.sum()) if len(pr) and w.sum() > 0 else np.nan; out['cps_n'] = int(len(pr))
+        e30 = (dte - 30).abs(); ex = g.exp[e30 == e30.min()].iloc[0] if len(g) else None; a = g[g.exp == ex].assign(dist=(g.K / S - 1).abs()) if ex is not None else g.iloc[:0]
+        out['civ_atm'] = float(a[a.call].nsmallest(1, 'dist').iv.iloc[0]) if a.call.any() else np.nan
+        out['piv_atm'] = float(a[~a.call].nsmallest(1, 'dist').iv.iloc[0]) if (~a.call).any() else np.nan
+    except Exception as e: print(f'  ! iv-spread log: {str(e)[:60]}')
     return out
 
 def history(tk):
