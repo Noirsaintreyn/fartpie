@@ -2867,3 +2867,9 @@ DECLARED BEFORE RESULTS (xs/report_728_real_svm.py). Inputs standardised on the 
  U1 high-prob (e705 daily flips, FW + PRATE): SVM_FROZEN = fit on all 2019-21 flips (exited before 2022), scored on 2018 + 2022-26; SVM_EXPAND = refit every January on all flips exited before it (from 2020), same settings; SVM_RUN = FROZEN with label = top-decile flip (runner) instead of green. Book = top 20% of each score (prior-365d cut), VIX gate, 6 slots, vs POOL on the SAME years (FROZEN: 2018 + 2022-26; EXPAND: 2020-26).
  U2 live large-cap screener candidates (713 inputs + PRATE): SVM_FROZEN, FILTER (keep top half, ratio order) vs LIVE on 2022-26.
  Reads: test AUC by era, top-20% mean net by era; REPLACE only if Sharpe higher AND max DD no worse AND CAGR >= in >= 2 of the test eras AND bootstrap P(Sharpe better) >= 80%. Four looks.
+728 RESULTS (xs/report_728.log). ALL FOUR FAIL - a properly tuned, full-history SVM overfits and loses to the 300-flip logistic.
+ Tuning (inside 2019-21): U1 best RBF C 1 gamma 0.01, leave-one-year-out AUC 0.621 (runner label 0.648); U2 best linear C 0.1, 0.560.
+ U1 test AUC (win) 2018 / 22-23 / 24-26: SVM_FROZEN 0.536 / 0.500 / 0.559 (in-sample 19-21 0.762 = memorised); SVM_RUN 0.504 / 0.511 / 0.534; SVM_EXPAND 0.459 / 0.522 in 22-23 / 24-26. POOL's win-AUC is ~0.43-0.55 yet its book is the best: it picks runners, not winners.
+ U1 books: FROZEN test years (2018 + 2022-26) SVM +0.6% / 0.11 / -32.6% vs POOL +9.4% / 0.67 / -22.2% (P 5%); SVM_RUN +5.8% / 0.40 / -37.7% (P 25%); EXPAND 2020-26 SVM +7.0% / 0.49 / -31.2% vs POOL +23.9% / 1.17 / -22.2% (P 2%).
+ U2 live screener 2022-26: SVM_FILTER +18.1% / 0.84 / -25.8% vs LIVE +25.7% / 1.12 / -20.8% (P 19%).
+ Read: winners vs losers has no stable boundary in these inputs - a flexible boundary fits 2019-21 (AUC 0.76) and finds coin-flip separation after (0.50-0.56). Closes the model-class question for both books (727 + 728).

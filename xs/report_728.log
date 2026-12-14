@@ -1,0 +1,27 @@
+728 U1 tuning (WIN label), leave-one-year-out AUC in 2019-21: best rbf C 1 gamma 0.01 AUC 0.621 | lin/0.01/scale:0.561 lin/0.1/scale:0.580 lin/1/scale:0.586 lin/10/scale:0.583 rbf/0.1/scale:0.610 rbf/0.1/0.01:0.597 rbf/0.1/0.1:0.590 rbf/1/scale:0.609 rbf/1/0.01:0.621 rbf/1/0.1:0.570 rbf/10/scale:0.605 rbf/10/0.01:0.605 rbf/10/0.1:0.568
+728 U1 tuning (RUNNER label), leave-one-year-out AUC in 2019-21: best rbf C 1 gamma 0.01 AUC 0.648 | lin/0.01/scale:0.629 lin/0.1/scale:0.631 lin/1/scale:0.633 lin/10/scale:0.627 rbf/0.1/scale:0.636 rbf/0.1/0.01:0.635 rbf/0.1/0.1:0.601 rbf/1/scale:0.622 rbf/1/0.01:0.648 rbf/1/0.1:0.571 rbf/10/scale:0.586 rbf/10/0.01:0.613 rbf/10/0.1:0.581
+scored
+
+U1 test AUC (win) by era / top-20% mean net by era:
+  POOL       AUC 0.431 / 0.490 / 0.553 / 0.486 | top-20% -2.2% / +3.0% / +7.1% / +4.0%
+  SVM_FROZEN AUC 0.536 / 0.762 / 0.500 / 0.559 | top-20% -1.4% / +19.2% / -1.2% / +2.5%
+  SVM_EXPAND AUC nan / 0.541 / 0.459 / 0.522 | top-20% +nan% / +3.2% / -0.8% / -0.2%
+  SVM_RUN    AUC 0.504 / 0.678 / 0.511 / 0.534 | top-20% -1.1% / +17.4% / +0.2% / +4.1%
+
+U1 book, FROZEN (test years 2018 + 2022-26): 6 slots, VIX gate, top 20% of each score
+  POOL       trades 136 win 26% | CAGR +9.4% Sharpe 0.67 maxDD -22.2% | eras 2018 -17.0% 22-23 +17.8% 24-26 +15.3%
+  SVM_FROZEN trades 139 win 27% | CAGR +0.6% Sharpe 0.11 maxDD -32.6% | eras 2018 -10.7% 22-23 -6.4% 24-26 +6.4%
+  SVM_RUN    trades 137 win 26% | CAGR +5.8% Sharpe 0.40 maxDD -37.7% | eras 2018 -11.7% 22-23 -1.1% 24-26 +18.9%
+  SVM_FROZEN vs POOL: Sharpe 0.11 vs 0.67, maxDD -32.6% vs -22.2%, eras >= 1/3, bootstrap P(better) 5% -> keep POOL
+  SVM_RUN vs POOL: Sharpe 0.40 vs 0.67, maxDD -37.7% vs -22.2%, eras >= 2/3, bootstrap P(better) 25% -> keep POOL
+
+U1 book, EXPAND (2020-26): 6 slots, VIX gate, top 20% of each score
+  POOL       trades 141 win 32% | CAGR +23.9% Sharpe 1.17 maxDD -22.2% | eras 22-23 +22.8% 24-26 +15.3%
+  SVM_EXPAND trades 137 win 32% | CAGR +7.0% Sharpe 0.49 maxDD -31.2% | eras 22-23 +2.9% 24-26 -2.8%
+  SVM_EXPAND vs POOL: Sharpe 0.49 vs 1.17, maxDD -31.2% vs -22.2%, eras >= 0/2, bootstrap P(better) 2% -> keep POOL
+
+728 U2 tuning (WIN), leave-one-year-out AUC in 2019-21: best linear C 0.1 gamma scale AUC 0.560
+  U2 test AUC 22-23 / 24-26: 0.559 / 0.551
+  LIVE       CAGR +25.7% Sharpe 1.12 maxDD -20.8% | 22-23 +17.8% 24-26 +31.6%
+  SVM_FILTER CAGR +18.1% Sharpe 0.84 maxDD -25.8% | 22-23 +0.9% 24-26 +32.0%
+  SVM_FILTER vs LIVE: Sharpe 0.84 vs 1.12, maxDD -25.8% vs -20.8%, eras >= 1/2, P(better) 19% -> keep LIVE
