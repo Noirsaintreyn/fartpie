@@ -2815,3 +2815,19 @@ DECLARED BEFORE RESULTS (xs/report_724_pre_earnings_exit.py). Daily S&P bull fli
  Trade level, exit-before minus hold: NEAR (< 2.6 ATR) -3.51% (t -3.3; eras -0.7 / -6.2 / -1.6 / -2.6%), MID -2.88% (t -2.6), FAR -5.06% (t -3.3), negative in every era and tercile. Exiting raises the MEDIAN (NEAR +0.18% vs -3.08%) but cuts the MEAN (+0.96% vs +4.47%): earnings are where many runners start, and the flip-outs 723 measured are the price of staying in for them.
  Book (live high-prob rules, 178 trades): EXIT_NEAR +21.0% / 1.13 / -19.9% vs HOLD +21.1% / 1.12 / -22.2%, eras 2/3, bootstrap P(better) 53% -> do not wire (shallower DD, same return, noise-level). EXIT_ALL +8.2% / 0.68 (P 4%).
  Closes 723's practical follow-up: news risk near the stop is real, but cutting it costs more upside than it saves.
+
+## 725 (Dec 13 2026) Jump / shock modelling screen - every family, then follow the leads (Rey: "can we test all of them every aspect and then see where the leads take us")
+Ledger so far: 365 Merton fit (jumps ~50/yr, symmetric, ~half of variance; flips do not raise up-jump odds), 343 Lee-Mykland / bipower on flip bars (sign flips; LEAD: high jump share of the prior 32 bars best in both halves +0.64 / +0.33%), 262 / 415 / 417 Hawkes (no clustering on NQ; Hawkes exits cut the tail), 895 / 486 semivariance (no), 456 Chan news / no-news (absent), shock event study (no post-shock drift). Never: HAR-CJ split, jump beta, jump clustering / cross-excitation breadth, news-vs-no-news jump flags, as flip SELECTORS judged on runners.
+DECLARED BEFORE RESULTS (xs/report_725_jump_screen.py). Two stages: this entry = the screen; leads go to a separately declared book stage (725b).
+ Universes / outcomes: U1 daily S&P bull flips (e705, the high-prob universe, net); U2 live large-cap screener candidates (713 cache, 15m + 1h, ratio >= 1.5, ret); U3 the 54 names' raw 15m / 1h / 4h long flips (720 set, net). RUN = net >= the universe's (U3: timeframe's) 2019-21 90th pct.
+ Features, all at the PRIOR daily close (U2 / U3 intraday RJ32 at the prior 32 15m bars), daily log returns r: 
+  F1 jump-diffusion: NJ60 = jump days in 60 sessions (Lee-Mykland style |r| > 3 x bipower sigma of the prior 22), UPJ60 = share of them up.
+  F2 realised split: RV22, BV22 (bipower), RJ22 = max(RV - BV, 0) / RV; RJ32 (intraday, U2 / U3).
+  F3 HAR-CJ: C5, C22 (continuous = bipower vol, 5 / 22 sessions), J5, J22 (jump part sqrt(max(RV - BV, 0))).
+  F4 self- / cross-excitation (Hawkes analogues): JCLUST = jumps in 5 sessions / (NJ60 / 12); MKTJ20 = SPY jump days (> 2.5 sigma) in 20 sessions; JBR1 / JBR5 = share of S&P names with a jump the prior session / mean of the prior 5.
+  F5 semivariance: SJ22 = (up minus down realised semivariance) / RV22.
+  F6 news vs no-news jumps (Chan / Savor): NJUP10 / NJDN10 = an up / down jump on an earnings session in the prior 10; XJUP10 / XJDN10 = the same on a non-earnings session.
+  F7 jump beta: JBETA (beta to SPY on SPY-jump days, 504 sessions, >= 8 days, refreshed monthly), DBETA (beta on the other days), JBR = JBETA - DBETA.
+  F8 option-implied: own skew z (seed / greeks_daily, ~23 names), VIX / VIX3M, VVIX z (market).
+ Method (Rey's split): terciles and the DIRECTION are set on 2019-21; tested on 2018 + 2022-26. Per feature x universe: top-minus-bottom tercile (train-chosen direction) in TEST: runner rate difference and mean net difference, month-clustered t.
+ LEAD = test runner-rate diff > 0 with t >= 2 AND mean-net diff > 0 AND positive in >= 2 of the test eras (U1 / U3: 2018 / 22-23 / 24-26; U2: 22-23 / 24-26 both). STRONG = LEAD with t >= 3.2 (Bonferroni for ~70 looks). Volatility-level features (RV22, C22, BV22) are expected to lead on U3 (720b already showed it), so they count only if the jump / continuous split beats plain RV22 there (reported side by side).
