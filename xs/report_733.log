@@ -1,0 +1,30 @@
+733: 1132 sub-$5 flips with a rebuilt exit (177 names) 2019-01 -> 2026-02; base rates WIN 27% REACH3 45% RUN 7%
+scored LOG_WIN
+scored LOG_REACH3
+scored LOG_RUN
+scored GBM_WIN
+scored GBM_REACH3
+scored GBM_RUN
+
+Scored sample from 2022-08-12: 765 flips. Kept half (score >= prior-365d median): mean winsorized r / win / reach-3ATR, kept vs dropped
+  LOG_WIN     kept +8.0% / 29% / 47% vs dropped +7.3% / 22% / 40%
+  LOG_REACH3  kept +8.1% / 27% / 46% vs dropped +7.2% / 24% / 42%
+  LOG_RUN     kept +10.1% / 27% / 45% vs dropped +5.1% / 25% / 43%
+  GBM_WIN     kept +12.4% / 30% / 47% vs dropped +2.7% / 21% / 41%
+  GBM_REACH3  kept +8.7% / 28% / 46% vs dropped +6.5% / 23% / 42%
+  GBM_RUN     kept +11.5% / 29% / 45% vs dropped +3.6% / 22% / 43%
+
+Book: 8 slots, date order, realised at exit (winsorized r), from 2022-08-12
+  BASE        trades  153 | CAGR +34.2% Sharpe 0.79 maxDD -37.1% | 22-23 -7.3% 24-26 +60.7%
+  LOG_WIN     trades  122 | CAGR +17.1% Sharpe 0.53 maxDD -40.8% | 22-23 -22.6% 24-26 +43.3%
+  LOG_REACH3  trades  117 | CAGR +30.8% Sharpe 0.82 maxDD -36.2% | 22-23 -11.0% 24-26 +57.8%
+  LOG_RUN     trades  108 | CAGR +47.7% Sharpe 0.94 maxDD -25.9% | 22-23 -0.3% 24-26 +78.8%
+  GBM_WIN     trades  117 | CAGR +31.2% Sharpe 0.96 maxDD -21.5% | 22-23 +5.4% 24-26 +46.0%
+  GBM_REACH3  trades  136 | CAGR -1.0% Sharpe 0.09 maxDD -60.5% | 22-23 -21.7% 24-26 +10.9%
+  GBM_RUN     trades  112 | CAGR +46.4% Sharpe 1.10 maxDD -22.3% | 22-23 -6.4% 24-26 +82.0%
+  LOG_WIN vs BASE: Sharpe 0.53 vs 0.79, maxDD -40.8% vs -37.1%, eras >= 0/2, bootstrap P(better) 22% -> keep BASE
+  LOG_REACH3 vs BASE: Sharpe 0.82 vs 0.79, maxDD -36.2% vs -37.1%, eras >= 0/2, bootstrap P(better) 54% -> keep BASE
+  LOG_RUN vs BASE: Sharpe 0.94 vs 0.79, maxDD -25.9% vs -37.1%, eras >= 2/2, bootstrap P(better) 73% -> keep BASE
+  GBM_WIN vs BASE: Sharpe 0.96 vs 0.79, maxDD -21.5% vs -37.1%, eras >= 1/2, bootstrap P(better) 75% -> keep BASE
+  GBM_REACH3 vs BASE: Sharpe 0.09 vs 0.79, maxDD -60.5% vs -37.1%, eras >= 0/2, bootstrap P(better) 3% -> keep BASE
+  GBM_RUN vs BASE: Sharpe 1.10 vs 0.79, maxDD -22.3% vs -37.1%, eras >= 2/2, bootstrap P(better) 90% -> REPLACE
