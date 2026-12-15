@@ -19,7 +19,7 @@ ET = ZoneInfo('America/New_York')
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = os.environ.get('DATA_DIR', '/data')
 ARGS = os.environ.get('SCREENER_ARGS', '--loop').split()
-START_MIN, END_MIN = 8 * 60 + 50, 16 * 60 + 50              # start 08:50 ET like the launchd job; never (re)start after 16:50
+START_MIN, END_MIN = int(os.environ.get('SCREENER_START_MIN', str(4 * 60 + 10))), 16 * 60 + 50   # Dec 14 2026: start 04:10 ET (was 08:50) so premarket flips post when they happen; never (re)start after 16:50
 MAX_AGE = int(os.environ.get('OPTVOL_MAX_AGE_DAYS', '10'))
 LINKS = (('live', 'live'), ('lse_ohlcv_cache', 'lse_ohlcv_cache'), (os.path.join('xs', 'ext'), 'xs_ext'))
 

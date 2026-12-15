@@ -64,6 +64,7 @@ INCLUDE_QQQ = os.getenv('INCLUDE_QQQ', '0') == '1'
 MID_BOOK = os.getenv('MID_BOOK', '1') == '1'                 # 0 on Render: the mid/small book needs the xs data pipeline that only lives on the home machine
 SESSION = os.getenv('SCREENER_SESSION', 'pre')        # 'pre' = vector on premarket+RTH bars (from 2026-10-14), 'rth' = RTH only
 PRE0 = 240                                              # 04:00 ET
+PRE_SCAN = int(os.getenv('PRE_SCAN_MIN', str(4 * 60 + 15)))   # Dec 14 2026 (Rey: flips should signal at the time of the flip): premarket scans after each 15m close from 04:15 ET
 CUTOVER = pd.Timestamp(os.getenv('PM_START', '2026-10-14 09:30'))
 MODEL2 = pd.Timestamp(os.getenv('MODEL2_START', '2026-10-19 09:30'))          # 1h-flip track + profit lock start here
 SLOTS, LOCK_K, LOCK_G = int(os.getenv('SLOTS', '6')), 0.05, 0.5
@@ -83,35 +84,47 @@ def now_et(): return pd.Timestamp.now(tz=ET).tz_localize(None)
 LSE_SYM = {'BRKB': 'BRK.B'}; YF_SYM = {'BRKB': 'BRK-B'}                   # feed symbols for tickers stored without the class dot
 LSE_DOWN = {'on': os.getenv('LSE_ENABLED', '0') != '1'}      # Nov 12 2026: the LSE API is retired (410s since Oct 26) -> never try it unless LSE_ENABLED=1 (saved a failing call per ticker per scan)
 _YF_BATCH = {}
+_YF_EXT = {}                     # Dec 14 2026: Yahoo frames kept even when Webull covers the name (Webull bars are RTH only unless WEBULL_SESSIONS is set; Yahoo carries the premarket)
+_PRE_SEEN = set()                # (ticker, date) whose premarket bars for that day are in the bars on disk
 WYM = {'BRKB': 'BRK.B', 'BFB': 'BF.B'}                                 # Webull symbol spelling (same as webull_watch.py)
 def prefetch_bars(tks):
-    """Nov 12 2026: ONE multi-threaded Yahoo call for every ticker in the scan (was one sequential history() call per ticker = the main reason alerts were minutes late)"""
-    _YF_BATCH.clear(); tks = list(tks)
+    """Webull first (premarket + RTH 15m bars, WEBULL_SESSIONS), Yahoo only as the FALLBACK: names Webull did not return, and - from 04:30 until 10:30 -
+    names whose Webull frame has no premarket bars for today (Dec 14 2026: Webull gave RTH only, so premarket flips like GOOGL's 04:00 one were posted at 09:45)."""
+    _YF_BATCH.clear(); _YF_EXT.clear(); tks = list(tks)
     if not tks: return
-    t0 = time.time()
-    try:                                                                  # Nov 24 2026: Webull market data first (Yahoo publishes closed bars late); Yahoo only fills what it misses
+    t0 = time.time(); now = now_et(); today = now.normalize(); mm = now.hour * 60 + now.minute
+    def has_pre(df):
+        ix = pd.DatetimeIndex(df.index); ix = ix.tz_convert(ET).tz_localize(None) if ix.tz is not None else ix; m = ix.hour * 60 + ix.minute
+        return bool(((ix.normalize() == today) & (m >= PRE0) & (m < RTH0)).any())
+    try:
         import webull_feed as WF
         if WF.enabled():
             B = WF.bars15([WYM.get(t, t) for t in tks]); inv0 = {WYM.get(t, t): t for t in tks}
             for sy, df in B.items():
                 if sy in inv0 and len(df): _YF_BATCH[inv0[sy]] = WF.to_screener_frame(df)
-            print(f'  webull prefetch: {len(_YF_BATCH)}/{len(tks)} tickers in {time.time() - t0:.1f}s')
-            mm = now_et().hour * 60 + now_et().minute
-            if len(_YF_BATCH) >= 0.9 * len(tks) and RTH0 + 1 <= mm <= RTH1 + 5: return          # in RTH a full Webull batch is enough: skip the slow Yahoo call
-            tks = [t for t in tks if t not in _YF_BATCH] if RTH0 + 1 <= mm <= RTH1 + 5 else tks    # premarket: Yahoo still adds the pre-open bars
+            npre = sum(has_pre(v) for v in _YF_BATCH.values())
+            print(f'  webull prefetch: {len(_YF_BATCH)}/{len(tks)} tickers ({npre} with today\'s premarket) in {time.time() - t0:.1f}s')
     except Exception as e: print(f'  ! webull prefetch failed ({str(e)[:60]}); Yahoo')
-    if not tks: return
+    pre_due = now.dayofweek < 5 and PRE0 + 30 <= mm < RTH0 + 60
+    need = [t for t in tks if t not in _YF_BATCH or (pre_due and (t, today) not in _PRE_SEEN and not has_pre(_YF_BATCH[t]))]
+    if not need: return
     try:
         import yfinance as yf
-        syms = [YF_SYM.get(t, t) for t in tks]; inv = {YF_SYM.get(t, t): t for t in tks}
-        D = yf.download(syms, period='5d', interval='15m', prepost=True, group_by='ticker', threads=True, progress=False, auto_adjust=False)
+        syms = [YF_SYM.get(t, t) for t in need]; inv = {YF_SYM.get(t, t): t for t in need}; D = None
+        for k in range(3):                                                 # retry a rate-limited / empty batch instead of silently scanning without the premarket
+            try: D = yf.download(syms, period='5d', interval='15m', prepost=True, group_by='ticker', threads=True, progress=False, auto_adjust=False)
+            except Exception as e: print(f'  ! yahoo batch try {k + 1}: {str(e)[:60]}')
+            if D is not None and len(D): break
+            time.sleep(3 * (k + 1))
         for sy in syms:
             try:
-                Y = (D[sy] if len(syms) > 1 else D).dropna(subset=['Close'])
-                if len(Y) and inv[sy] not in _YF_BATCH: _YF_BATCH[inv[sy]] = Y
+                Y = (D[sy] if isinstance(D.columns, pd.MultiIndex) else D).dropna(subset=['Close'])
+                if len(Y):
+                    _YF_EXT[inv[sy]] = Y                                   # merged under Webull's bars in load_bars (Webull wins on shared bars)
+                    if inv[sy] not in _YF_BATCH: _YF_BATCH[inv[sy]] = Y
             except Exception: pass
-    except Exception as e: print(f'  ! batch prefetch failed ({str(e)[:60]}); per-ticker fallback')
-    print(f'  prefetch: {len(_YF_BATCH)}/{len(tks)} tickers in {time.time() - t0:.1f}s')
+    except Exception as e: print(f'  ! yahoo fallback failed ({str(e)[:60]})')
+    print(f'  yahoo fallback: {len(_YF_EXT)}/{len(need)} tickers (missing from Webull or no premarket) in {time.time() - t0:.1f}s')
 
 def load_bars(tk, fetch, first=None):
     first = RTH0 if first is None else first
@@ -145,9 +158,10 @@ def load_bars(tk, fetch, first=None):
             if not LSE_DOWN.get('said'): print(f'  ! {tk}: LSE fetch failed ({str(e)[:40]}); trying yfinance'); LSE_DOWN['said'] = LSE_DOWN['on']
             try:                                                           # fallback feed so a rate-limited LSE never blinds the screener
                 import yfinance as yf
-                Y = _YF_BATCH.get(tk)
-                if Y is None: Y = yf.Ticker(YF_SYM.get(tk, tk)).history(period='5d', interval='15m', prepost=True)
-                if len(Y):
+                srcs = [x for x in (_YF_EXT.get(tk), _YF_BATCH.get(tk)) if x is not None]   # Dec 14 2026: Yahoo (premarket) first, Webull last so it wins on shared RTH bars
+                if not srcs: srcs = [yf.Ticker(YF_SYM.get(tk, tk)).history(period='5d', interval='15m', prepost=True)]
+                for Y in srcs:
+                    if not len(Y): continue
                     Y = Y.reset_index(); t = pd.to_datetime(Y.pop(Y.columns[0]), utc=True)
                     Y = Y.rename(columns=str.lower)[['open', 'high', 'low', 'close', 'volume']]; Y.insert(0, 'datetime', t.values)
                     Y['datetime'] = pd.to_datetime(Y.datetime, utc=True); Y.loc[Y.volume <= 0, 'volume'] = 1
@@ -160,6 +174,10 @@ def load_bars(tk, fetch, first=None):
     H = H[(m >= first) & (m < RTH1) & (H.volume > 0) & (H.dt.dt.dayofweek < 5)]
     H = H[H.dt + pd.Timedelta('15min') <= now_et()]                      # completed bars only
     H = H[H.dt >= H.dt.max() - pd.Timedelta(days=400)]                    # enough warm-up, keeps it fast
+    tday = now_et().normalize(); mt = H.dt.dt.hour * 60 + H.dt.dt.minute
+    if ((H.dt.dt.normalize() == tday) & (mt < RTH0)).any(): _PRE_SEEN.add((tk, tday))
+    elif first < RTH0 and tday.dayofweek < 5 and PRE_SCAN + 30 <= now_et().hour * 60 + now_et().minute < RTH1:
+        print(f'  ! {tk}: no premarket bars for today - a premarket flip would be missed (feed gap)')
     return H.drop_duplicates('dt').sort_values('dt').reset_index(drop=True)[['dt', 'open', 'high', 'low', 'close', 'volume']]
 
 def vec(H):
@@ -1558,6 +1576,12 @@ def day_extremes(rows, st):
             msg = f"\U0001f4cd {side.upper()} LIKELY IN - {r['base']} ({p}%, {CXW.get(ctx, ctx)}): projected {'high' if side == 'low' else 'low'} {proj:.2f}, 90% {'under' if side == 'low' else 'above'} {proj90:.2f}"
             if post(msg, files, channel=os.getenv('EXTREME_CHANNEL_ID')): st['signals'].append(key); _save(st)
 
+def _flip_bar(r):
+    """the bar where the current bull state began (15m: vector state, 1h track: the 1h state) - for premarket / late post text"""
+    H = r['H']; s = H['s1' if r.get('track') == '1h' else 'reg'].values; j = (r['e'] - 1) if r.get('e') is not None else len(H) - 1
+    while j > 0 and s[j - 1] == 1: j -= 1
+    return H.dt.iloc[j]
+
 def post_new_signals(rows, meta, st):
     # Nov 11 2026: HIGH/LOW LIKELY IN alerts removed from Discord (Rey); day_extremes() kept for reference but not called
     held = st.setdefault('held', {}); today = now_et().strftime('%Y-%m-%d')
@@ -1605,10 +1629,13 @@ def post_new_signals(rows, meta, st):
         if r['action'] == 'HOLD' and r['e'] is not None:            # entry the scan never caught on its flip bar (late bar, skipped scan)
             fb = r['H'].dt.iloc[r['e'] - 1]
             key = f"{tk}|BUY|{fb:%Y-%m-%d %H:%M}"
-            if key in st['signals'] or tk in held or fb.strftime('%Y-%m-%d') != today:
+            pre_told = f"{tk}|BUY|pre|{today}" in st['signals'] and (r['H'].dt.iloc[r['e']].hour * 60 + r['H'].dt.iloc[r['e']].minute) == RTH0   # Dec 14 2026: premarket BUY already posted for this 09:30 entry
+            if key in st['signals'] or tk in held or fb.strftime('%Y-%m-%d') != today or pre_told:
                 held[tk] = [r['px'], f"{fb:%Y-%m-%d %H:%M}"]; _save(st); continue
             held[tk] = [r['px'], f"{fb:%Y-%m-%d %H:%M}"]
-            r = dict(r, action='BUY', bar=fb); late = f"late post - entered {r['H'].dt.iloc[r['e']]:%H:%M} at {r['px']:.2f}"
+            r = dict(r, action='BUY', bar=fb); ent = r['H'].dt.iloc[r['e']]
+            late = (f"\u23f1\ufe0f LATE POST {tk}: vector flipped bull on the {_flip_bar(r):%a %H:%M} bar; the rule entered at the {ent:%H:%M} open {r['px']:.2f} "
+                    f"(last {r['last']:.2f}). Not a new signal - the scan did not see it on time.")
         elif r['action'] == 'FLAT' and tk in held:                  # exit the scan never caught
             px, fb = held.pop(tk); _save(st)
             key = f"{tk}|SELL|late|{fb}"
@@ -1616,16 +1643,24 @@ def post_new_signals(rows, meta, st):
                 if post(f"SELL {tk} (late post) - position from {fb} closed, last {r['last']:.2f}, entry {px:.2f}, P&L {r['last'] / px - 1:+.1%}", []):
                     st['signals'].append(key); _save(st)
             continue
+        elif r['action'] == 'FLAT' and now_et().hour * 60 + now_et().minute < RTH0 + 15 and f"{tk}|BUY|pre|{today}" in st['signals'] and f"{tk}|PREREV|{today}" not in st['signals'] and tk not in {h['ticker'] for h in meta.get('hm', [])}:
+            if post(f"\u21a9\ufe0f {tk}: the premarket flip reversed before the open (last {r['last']:.2f}). No buy at 09:30.", []):   # Dec 14 2026
+                st['signals'].append(f"{tk}|PREREV|{today}"); _save(st)
+            continue
         elif r['action'] not in ('BUY', 'SELL'): continue
         key = f"{tk}|{r['action']}|{r['bar']:%Y-%m-%d %H:%M}"
         if r['action'] == 'SELL' and r['e'] is not None:                 # Oct 25 2026: one SELL per position (premarket re-scans used to repost it every bar)
             key = f"{tk}|SELL|trade|{r['H'].dt.iloc[r['e']]:%Y-%m-%d %H:%M}"
         elif r['action'] == 'BUY' and now_et().hour * 60 + now_et().minute < RTH0:   # one premarket BUY per name per day
             key = f"{tk}|BUY|pre|{today}"
+        elif r['action'] == 'BUY' and f"{tk}|BUY|pre|{today}" in st['signals'] and f"{r['bar']:%Y-%m-%d}" == today and r['bar'].hour * 60 + r['bar'].minute < RTH0:
+            continue                                                       # Dec 14 2026: the 09:31 scan's BUY for the same 09:30 entry was already posted premarket
         if r['action'] == 'SELL': held.pop(tk, None); _save(st)
         if key in st['signals']: continue
         if r['action'] == 'SELL' and now_et().hour * 60 + now_et().minute < RTH0:
             late = f"\u26a0\ufe0f PREMARKET FLIP: {tk} vector turned bearish premarket ({r['bar']:%H:%M} bar, last {r['last']:.2f}). Rule exits at the 09:30 open."
+        if r['action'] == 'BUY' and now_et().hour * 60 + now_et().minute < RTH0 and not late:   # Dec 14 2026: premarket flips post when they happen; the fill is still the 09:30 open
+            late = f"\U0001f305 PREMARKET FLIP {tk}: vector turned bull on the {_flip_bar(r):%H:%M} premarket bar (last {r['last']:.2f}). The rule BUYS AT THE 09:30 OPEN."
         if os.getenv('CHART_ONLY', '1') == '1':                           # Nov 24 2026 (Rey): a close posts ONLY the chart (EMA + vector), no writing
             p = f"{LIVE}/card_{tk.replace(' ', '_')}_{r['action']}.png"
             try: chart_min(r['H'], tk, p, r['action'])
@@ -1634,7 +1669,7 @@ def post_new_signals(rows, meta, st):
                 try: d_ = spy_downtrend(); save_score(tk, dict(grade='A+' if (d_ and d_['down']) else 'STD', score=0.0))
                 except Exception as e: print(f'  ! grade: {str(e)[:60]}')
             hp = heat_file(r.get('base') or tk, r['last']); pf = [p] + ([hp] if hp else [])
-            if not post('', pf): continue
+            if not post(late, pf): continue                               # regular closes stay chart-only; premarket / late posts carry one line saying so
             st['signals'].append(key); _save(st); post_neg_gamma(r, pf)
             pd.DataFrame([dict(run_at=now_et(), ticker=r['ticker'], action=r['action'], bar=r['bar'], price=r['last'], stop=r['stop'], entry=r['px'], pnl=r['pnl'])]).to_csv(f'{LIVE}/signal_log.csv', mode='a', header=not os.path.exists(f'{LIVE}/signal_log.csv'), index=False)
             continue
@@ -2067,13 +2102,15 @@ if __name__ == '__main__':
                 except Exception as ex: print(f'  ! daily brief: {str(ex)[:80]}')
         elif 9 * 60 + 15 <= mins < RTH0:                                        # ~09:16 pre-open recheck
             rows, meta = scan(args); show(rows, meta); check_stale(rows, st); post_new_signals(rows, meta, st)
+        elif t.dayofweek < 5 and PRE_SCAN <= mins < 9 * 60:                     # Dec 14 2026: premarket scans after each 15m close (04:15 -> 08:45), so a premarket flip posts when it happens
+            rows, meta = scan(args); show(rows, meta); post_new_signals(rows, meta, st)
         elif RTH0 + 1 <= mins <= RTH1 + 5:                                    # 9:31 (premarket flips) then after each 15m close
             rows, meta = scan(args); show(rows, meta); check_stale(rows, st); post_new_signals(rows, meta, st)
             for r in rows:
                 if r['action'] == 'HOLD' and r['px'] and RTH0 < mins <= RTH1: check_milestone(r, r['last'], st)
             if mins >= RTH1 and st.get('close') != today and post_positions(rows, meta): st['close'] = today; _save(st)   # 4:01 PM closing board
         nxt = t.floor('15min') + pd.Timedelta('15min') + pd.Timedelta(os.getenv('BAR_DELAY', '3s'))      # Nov 12 2026: was +75s fixed; now poll Yahoo for the closed bar
-        if mins < 9 * 60: nxt = min(nxt, t.normalize() + pd.Timedelta('9h'))
+        if mins < 9 * 60 and not (t.dayofweek < 5 and PRE_SCAN - 15 <= mins): nxt = min(nxt, t.normalize() + pd.Timedelta('9h'))
         if t.dayofweek < 5 and 9 * 60 <= mins < RTH1 and 'rows' in globals():
             try:
                 check_failed(rows, st)
@@ -2082,5 +2119,5 @@ if __name__ == '__main__':
         time.sleep(max(5, (nxt - now_et()).total_seconds()))
         try:
             tg = nxt.floor('15min'); mm = tg.hour * 60 + tg.minute
-            if t.dayofweek < 5 and RTH0 <= mm <= RTH1 + 15: wait_for_bar(tg)
+            if t.dayofweek < 5 and (PRE_SCAN <= mm < RTH0 or RTH0 <= mm <= RTH1 + 15): wait_for_bar(tg)
         except Exception as ex: print(f'  ! bar wait: {str(ex)[:80]}')

@@ -89,11 +89,15 @@ def _bars_call(dc, part, count, kw):
 def bars15(symbols, count=400, chunk=20):
     """15m bars for many symbols, batched. {sym: df}; symbols Webull does not return are simply missing"""
     out = {}; dc = client(); kw = {}
-    if os.getenv('WEBULL_SESSIONS'): kw['trading_sessions'] = os.getenv('WEBULL_SESSIONS')
+    ss = os.getenv('WEBULL_SESSIONS', 'PRE,RTH')                           # Dec 14 2026: Webull's default is RTH only, so the premarket+RTH vector never saw the premarket
+    if ss: kw['trading_sessions'] = [s.strip() for s in ss.split(',') if s.strip()]   # (GOOGL's 04:00 flip posted at 09:45). PRE = 04:00-09:30; ATH / OVN unused by the screener
     for i in range(0, len(symbols), chunk):
         part = symbols[i:i + chunk]
         for k in range(3):
             try: out.update(parse_bars(_bars_call(dc, part, count, kw))); break
+            except TypeError as e:                                             # an SDK without trading_sessions: RTH only, the screener's Yahoo fallback fills the premarket
+                if 'trading_sessions' in str(e) and kw: print('  ! webull SDK has no trading_sessions: RTH bars only'); kw = {}; continue
+                raise
             except Exception as e:
                 if 'NOT_SUBSCRIBED' in str(e) or 'HTTP Status: 403' in str(e):
                     _DC['off'] = True; print('  ! webull: STOCK QUOTES not subscribed (403) - feed off for this run, using Yahoo'); return out
