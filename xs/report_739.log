@@ -1,0 +1,42 @@
+739: 39638 pooled long flips (15m 29330, 1h 7911, 4h 2397), 62 inputs, 2018-01 -> 2026-10
+
+739 15m: scored from 2018-04-04 (28555 flips) | ALL trades 5779 CAGR +6.6% Sharpe 0.40 maxDD -51.0% | 19-21 +31.3% 22-23 +9.6% 24-26 -12.3% | rand-20% median 0.64, 90th 0.94
+  P_LR300   top-20% mean net +0.13% vs all +0.18%, runners 10% vs 10% | trades 2969 CAGR +4.8% Sharpe 0.40 maxDD -36.5% | 19-21 +28.1% 22-23 -4.6% 24-26 -2.2% | eras >= 1/3, P 49% -> reference
+  P_GBM300  top-20% mean net +0.22% vs all +0.18%, runners 10% vs 10% | trades 3073 CAGR +17.1% Sharpe 1.04 maxDD -24.5% | 19-21 +39.1% 22-23 +8.7% 24-26 +9.7% | eras >= 2/3, P 95% -> PASS
+  P_GBM900  top-20% mean net +0.16% vs all +0.18%, runners 10% vs 10% | trades 3040 CAGR +10.2% Sharpe 0.68 maxDD -24.6% | 19-21 +24.3% 22-23 +2.6% 24-26 +8.6% | eras >= 1/3, P 76% -> fail
+  P_RUN900  top-20% mean net +0.21% vs all +0.18%, runners 12% vs 10% | trades 3378 CAGR +16.5% Sharpe 0.80 maxDD -30.7% | 19-21 +24.2% 22-23 +7.5% 24-26 +20.2% | eras >= 1/3, P 86% -> fail
+  P_GBM900 picks with the 4h vector BEAR: 44% of picks (vs 48% of all); their mean net -0.09% vs bear-4h flips not picked +0.14%
+
+739 1h: scored from 2018-04-27 (7597 flips) | ALL trades 1461 CAGR +30.2% Sharpe 1.31 maxDD -20.8% | 19-21 +56.8% 22-23 +10.3% 24-26 +25.3% | rand-20% median 1.04, 90th 1.27
+  P_LR300   top-20% mean net +0.71% vs all +0.86%, runners 10% vs 10% | trades  919 CAGR +15.0% Sharpe 0.93 maxDD -18.2% | 19-21 +17.1% 22-23 +10.7% 24-26 +17.9% | eras >= 1/3, P 13% -> reference
+  P_GBM300  top-20% mean net +0.82% vs all +0.86%, runners 10% vs 10% | trades  931 CAGR +14.8% Sharpe 0.86 maxDD -22.6% | 19-21 +24.5% 22-23 +14.9% 24-26 +9.9% | eras >= 1/3, P 7% -> fail
+  P_GBM900  top-20% mean net +0.78% vs all +0.86%, runners 10% vs 10% | trades  929 CAGR +9.9% Sharpe 0.64 maxDD -38.5% | 19-21 +15.8% 22-23 -2.6% 24-26 +12.2% | eras >= 0/3, P 2% -> fail
+  P_RUN900  top-20% mean net +1.47% vs all +0.86%, runners 12% vs 10% | trades  982 CAGR +36.4% Sharpe 1.29 maxDD -22.8% | 19-21 +46.5% 22-23 +44.9% 24-26 +30.5% | eras >= 2/3, P 47% -> fail
+  P_GBM900 picks with the 4h vector BEAR: 45% of picks (vs 56% of all); their mean net +0.32% vs bear-4h flips not picked +0.86%
+
+739 4h: scored from 2018-08-29 (2237 flips) | ALL trades 433 CAGR +30.7% Sharpe 1.08 maxDD -25.2% | 19-21 +41.3% 22-23 +1.4% 24-26 +55.6% | rand-20% median 0.85, 90th 1.14
+  P_LR300   top-20% mean net +2.38% vs all +3.04%, runners 8% vs 10% | trades  257 CAGR +18.6% Sharpe 0.86 maxDD -18.8% | 19-21 +16.2% 22-23 +11.6% 24-26 +30.8% | eras >= 1/3, P 18% -> reference
+  P_GBM300  top-20% mean net +2.26% vs all +3.04%, runners 8% vs 10% | trades  297 CAGR +13.6% Sharpe 0.76 maxDD -21.1% | 19-21 +12.6% 22-23 +8.3% 24-26 +22.7% | eras >= 1/3, P 9% -> fail
+  P_GBM900  top-20% mean net +2.34% vs all +3.04%, runners 8% vs 10% | trades  295 CAGR +10.8% Sharpe 0.55 maxDD -22.3% | 19-21 +2.2% 22-23 +10.4% 24-26 +26.1% | eras >= 1/3, P 1% -> fail
+  P_RUN900  top-20% mean net +4.37% vs all +3.04%, runners 12% vs 10% | trades  297 CAGR +28.3% Sharpe 1.06 maxDD -19.2% | 19-21 +36.0% 22-23 +21.2% 24-26 +30.6% | eras >= 1/3, P 47% -> fail
+  P_GBM900 picks with the 4h vector BEAR: 0% of picks (vs 0% of all); their mean net +nan% vs bear-4h flips not picked +nan%
+
+739 MIXED 6-slot book (all timeframes compete) from 2018-04-04: ALL_MIX trades 3396 CAGR +12.2% Sharpe 0.68 maxDD -36.7% | 19-21 +9.3% 22-23 +13.7% 24-26 +15.1%
+  P_LR300   trades 2288 (15m 73% of picks) CAGR +16.2% Sharpe 0.96 maxDD -30.9% | 19-21 +36.9% 22-23 +4.3% 24-26 +10.3% | P(beats ALL_MIX) 77%
+  P_GBM300  trades 2325 (15m 74% of picks) CAGR +23.0% Sharpe 1.09 maxDD -22.9% | 19-21 +44.9% 22-23 +17.8% 24-26 +14.7% | P(beats ALL_MIX) 85%
+  P_GBM900  trades 2353 (15m 73% of picks) CAGR +22.8% Sharpe 1.08 maxDD -19.1% | 19-21 +32.1% 22-23 +18.5% 24-26 +20.4% | P(beats ALL_MIX) 85%
+  P_RUN900  trades 2424 (15m 74% of picks) CAGR +38.6% Sharpe 1.37 maxDD -24.7% | 19-21 +65.8% 22-23 +35.6% 24-26 +28.0% | P(beats ALL_MIX) 97%
+
+SUMMARY
+15m P_LR300: 0.40 vs ALL 0.40 (rand90 0.94), DD -36.5% vs -51.0%, P 49% -> -
+15m P_GBM300: 1.04 vs ALL 0.40 (rand90 0.94), DD -24.5% vs -51.0%, P 95% -> PASS
+15m P_GBM900: 0.68 vs ALL 0.40 (rand90 0.94), DD -24.6% vs -51.0%, P 76% -> -
+15m P_RUN900: 0.80 vs ALL 0.40 (rand90 0.94), DD -30.7% vs -51.0%, P 86% -> -
+1h P_LR300: 0.93 vs ALL 1.31 (rand90 1.27), DD -18.2% vs -20.8%, P 13% -> -
+1h P_GBM300: 0.86 vs ALL 1.31 (rand90 1.27), DD -22.6% vs -20.8%, P 7% -> -
+1h P_GBM900: 0.64 vs ALL 1.31 (rand90 1.27), DD -38.5% vs -20.8%, P 2% -> -
+1h P_RUN900: 1.29 vs ALL 1.31 (rand90 1.27), DD -22.8% vs -20.8%, P 47% -> -
+4h P_LR300: 0.86 vs ALL 1.08 (rand90 1.14), DD -18.8% vs -25.2%, P 18% -> -
+4h P_GBM300: 0.76 vs ALL 1.08 (rand90 1.14), DD -21.1% vs -25.2%, P 9% -> -
+4h P_GBM900: 0.55 vs ALL 1.08 (rand90 1.14), DD -22.3% vs -25.2%, P 1% -> -
+4h P_RUN900: 1.06 vs ALL 1.08 (rand90 1.14), DD -19.2% vs -25.2%, P 47% -> -
