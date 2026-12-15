@@ -3000,3 +3000,10 @@ DECLARED BEFORE RESULTS (xs/report_737_tree4h_levetf.py).
  B1 ETF CONTEXT HURTS everywhere: 4h G0_ETF 0.98 vs G0 1.23 (P 10%), BASE_ETF 0.47 vs 0.71 (P 11%); 1h G0_ETF 0.84 / -34.2% vs G0 1.14 / -26.6% (P 11%), BASE_ETF 0.80 vs 0.93 (P 27%). 1h G0 ties ALL (1.14 vs 1.13, P 50%).
  B2 SINGLE-STOCK LEVERAGED ETFs (5,031 flips, 14 names, 2022-09 -> 2026-10): nothing. SS_LR high-low net t -1.3 / +0.4, runners t -2.4 / -0.1 (22-23 / 24-26); SS_SHARE net t -0.9 / +0.5, runners +0.3 / -0.2. No lead (needs |t| >= 2 in both eras).
  READ: closes the 4h tree and the leveraged-ETF context. Perps / futures untestable (no history). Same wall again: extra context inputs on a 300-flip window add noise; the learner's edge is the selector + gate, not more inputs.
+
+## 738 (Dec 15 2026) One picture: higher-timeframe vectors as a fixed alignment rule, nothing learned (Rey: "don't 4h or 1h trades go further? they should all build a narrative from different angles for one picture")
+Per trade they do go further (720 long flips, mean / 90th pct net / median days held): 15m +0.18% / +3.8% / 1.2d; 1h +0.84% / +8.6% / 6.1d; 4h +3.09% / +18.3% / 18d. 736 / 737 fed the angles to a 300-flip learner (noise). Ledger: 295 / 299 used "1h aligned" as a pick-order / boost on the live 15m screener (no gain); a 1h + 4h + daily filter, and a lens-count order, were never run as books.
+DECLARED BEFORE RESULTS (xs/report_738_one_picture.py). Lens states at the flip from 736 (s736.pkl, no look-ahead). Book = 718 (6 slots, 3bp/side), base = ALL flips of that timeframe in random order, 2018-01 -> 2026-09.
+ 15m: UP2 = take only if the 1h and 4h vectors are bull; UP3 = 1h, 4h and daily bull; ORD_N = all flips, filled by the count of the 8 lenses that are bull.
+ 1h: UP1 = 4h bull; UP2 = 4h and daily bull; ORD_N.   4h: UP1 = daily bull; ORD_N.   (8 looks)
+ PASS = REPLACE vs ALL of that timeframe: Sharpe higher AND max DD no worse AND CAGR >= in >= 2 of 19-21 / 22-23 / 24-26 AND month-block bootstrap P >= 80% (2018 reported).
