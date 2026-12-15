@@ -3007,3 +3007,13 @@ DECLARED BEFORE RESULTS (xs/report_738_one_picture.py). Lens states at the flip 
  15m: UP2 = take only if the 1h and 4h vectors are bull; UP3 = 1h, 4h and daily bull; ORD_N = all flips, filled by the count of the 8 lenses that are bull.
  1h: UP1 = 4h bull; UP2 = 4h and daily bull; ORD_N.   4h: UP1 = daily bull; ORD_N.   (8 looks)
  PASS = REPLACE vs ALL of that timeframe: Sharpe higher AND max DD no worse AND CAGR >= in >= 2 of 19-21 / 22-23 / 24-26 AND month-block bootstrap P >= 80% (2018 reported).
+738 RESULTS (xs/report_738.log). 3 PASS of 8 (vs naive ALL-flips books, not the live screener).
+ 15m (ALL +4.6% / 0.32 / -55.7%): UP2 (1h + 4h bull) +13.2% / 0.85 / -30.9%, eras 2/3 (19-21 lower), P 93% -> PASS; UP3 (+ daily) +15.1% / 0.98 / -30.1% but eras 1/3 -> fail; ORD_N +9.9% / 0.55 / -42.1%, P 88% -> PASS. Per trade UP2 +0.26% vs +0.14% (24-26 +0.29 vs +0.02; 19-21 +0.26 vs +0.35); runner share no different (9% vs 10%).
+ 1h (ALL +21.4% / 1.02 / -29.3%): UP1 (4h bull) +23.9% / 1.23 / -19.6%, eras 2/3, P 79% -> fail by 1pt; UP2 (4h + daily) 1.18 / -15.8%, P 68% -> fail; ORD_N +27.2% / 1.21 / -25.7%, eras 3/3, P 86% -> PASS.
+ 4h (ALL +35.0% / 1.21 / -24.0%): UP1 (daily bull) 0.88 -> fail (P 6%); ORD_N 1.19 -> fail. The daily vector agreeing does NOT help 4h flips.
+ Caveats: 8 looks; today's 54 names; base = every RTH flip in random order, while the live screener already filters by options ratio >= 1.5 and fills by ratio (Sharpe 1.34) - the passes may be what the ratio filter already does.
+
+## 738b (Dec 15 2026) DECLARED after 738, before running: do the 738 alignment rules add to the LIVE large-cap screener book? (rules fixed from 738, not re-tuned)
+xs/report_738b_live_align.py. 721 / 735 live-screener candidates (t713A, from 2019-08-13, ratio >= 1.5 eligible, 6 slots, 2bp, daily MTM). Lenses rebuilt at each candidate's entry (last bar completed before the entry bar opens).
+ LIVE = ratio order (reference). LIVE_UP = keep 15m-track candidates only if the 1h and 4h vectors are bull, 1h-track candidates only if the 4h vector is bull; ratio order. LIVE_N = fill by the 8-lens bull count, ratio breaks ties.
+ PASS = REPLACE vs LIVE (Sharpe higher AND max DD no worse AND CAGR >= in >= 2 of 19-21 / 22-23 / 24-26 AND P >= 80%). 2 looks.
