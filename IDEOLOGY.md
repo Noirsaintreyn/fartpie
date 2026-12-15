@@ -3017,3 +3017,7 @@ DECLARED BEFORE RESULTS (xs/report_738_one_picture.py). Lens states at the flip 
 xs/report_738b_live_align.py. 721 / 735 live-screener candidates (t713A, from 2019-08-13, ratio >= 1.5 eligible, 6 slots, 2bp, daily MTM). Lenses rebuilt at each candidate's entry (last bar completed before the entry bar opens).
  LIVE = ratio order (reference). LIVE_UP = keep 15m-track candidates only if the 1h and 4h vectors are bull, 1h-track candidates only if the 4h vector is bull; ratio order. LIVE_N = fill by the 8-lens bull count, ratio breaks ties.
  PASS = REPLACE vs LIVE (Sharpe higher AND max DD no worse AND CAGR >= in >= 2 of 19-21 / 22-23 / 24-26 AND P >= 80%). 2 looks.
+738b RESULTS (xs/report_738b.log). BOTH FAIL on the live screener.
+ Per candidate the picture is real: aligned candidates (31%; 15m track 24%, 1h track 47%) average +0.44% vs +0.24%. Lens count is not monotone (N 8 +0.45%, N 7 +0.19%, N 4 +0.41%, N 3 +0.15%).
+ Book: LIVE +32.9% / 1.34 / -25.5%; LIVE_UP +26.6% / 1.43 / -21.8% (trades 2,458 vs 3,751; eras 19-21 42.6 vs 47.5, 22-23 24.6 vs 18.9, 24-26 15.7 vs 31.6), eras 1/3, P 61% -> keep LIVE; LIVE_N 1.28 / -23.4%, P 34% -> keep LIVE.
+ READ: alignment fixes a raw all-flips 15m book (738: 0.32 -> 0.85) but the live screener's ratio >= 1.5 filter + ratio order already carries most of it; on top it gives a smaller, calmer book (better Sharpe / DD, -6pp/yr, mostly 2024-26), not a better one. Not wired.
