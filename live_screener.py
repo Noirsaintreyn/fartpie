@@ -64,6 +64,7 @@ INCLUDE_QQQ = os.getenv('INCLUDE_QQQ', '0') == '1'
 MID_BOOK = os.getenv('MID_BOOK', '1') == '1'                 # 0 on Render: the mid/small book needs the xs data pipeline that only lives on the home machine
 SESSION = os.getenv('SCREENER_SESSION', 'pre')        # 'pre' = vector on premarket+RTH bars (from 2026-10-14), 'rth' = RTH only
 PRE0 = 240                                              # 04:00 ET
+WB_SESSIONS = os.getenv('SCREENER_WEBULL_SESSIONS', 'PRE,RTH')    # Dec 14 2026: Webull 15m bars incl. the premarket (Yahoo = fallback only)
 PRE_SCAN = int(os.getenv('PRE_SCAN_MIN', str(4 * 60 + 15)))   # Dec 14 2026 (Rey: flips should signal at the time of the flip): premarket scans after each 15m close from 04:15 ET
 CUTOVER = pd.Timestamp(os.getenv('PM_START', '2026-10-14 09:30'))
 MODEL2 = pd.Timestamp(os.getenv('MODEL2_START', '2026-10-19 09:30'))          # 1h-flip track + profit lock start here
@@ -101,7 +102,7 @@ def prefetch_bars(tks):
         import webull_feed as WF
         if WF.enabled():
             deep = _WB_DEEP.get('day') != today                              # first scan of the day: 1,200 bars (~25 sessions) so days whose premarket was never stored (Nov 24 - Dec 14: Webull RTH only) get filled
-            B = WF.bars15([WYM.get(t, t) for t in tks], count=1200 if deep else 400); inv0 = {WYM.get(t, t): t for t in tks}
+            B = WF.bars15([WYM.get(t, t) for t in tks], count=1200 if deep else 400, sessions=WB_SESSIONS); inv0 = {WYM.get(t, t): t for t in tks}
             for sy, df in B.items():
                 if sy in inv0 and len(df): _YF_BATCH[inv0[sy]] = WF.to_screener_frame(df)
             if deep and len(_YF_BATCH) >= .9 * len(tks): _WB_DEEP['day'] = today
@@ -1313,7 +1314,7 @@ def wait_for_bar(target, timeout=90):
         try:                                                              # Nov 24 2026: Webull SPY bar first
             import webull_feed as WF
             if WF.enabled():
-                B = WF.bars15(['SPY'], count=3).get('SPY')
+                B = WF.bars15(['SPY'], count=3, sessions=WB_SESSIONS).get('SPY')
                 if B is not None and len(B):
                     last = B.datetime.iloc[-1].tz_convert(ET).tz_localize(None)
                     if last >= target or (now_et() >= target + pd.Timedelta('6s') and last >= target - pd.Timedelta('15min')): print(f'  bar {target:%H:%M} ready (webull) after {time.time() - t0:.0f}s'); return True

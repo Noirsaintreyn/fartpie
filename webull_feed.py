@@ -86,11 +86,11 @@ def _bars_call(dc, part, count, kw):
     except Exception as e:
         if '400' not in str(e): raise
         return _json(dc.market_data.get_batch_history_bar(','.join(part), 'US_STOCK', 'M15', count=str(count), real_time_required=True, **kw))
-def bars15(symbols, count=400, chunk=20):
+def bars15(symbols, count=400, chunk=20, sessions=None):
     """15m bars for many symbols, batched. {sym: df}; symbols Webull does not return are simply missing"""
     out = {}; dc = client(); kw = {}
-    ss = os.getenv('WEBULL_SESSIONS', 'PRE,RTH')                           # Dec 14 2026: Webull's default is RTH only, so the premarket+RTH vector never saw the premarket
-    if ss: kw['trading_sessions'] = [s.strip() for s in ss.split(',') if s.strip()]   # (GOOGL's 04:00 flip posted at 09:45). PRE = 04:00-09:30; ATH / OVN unused by the screener
+    ss = sessions if sessions is not None else os.getenv('WEBULL_SESSIONS', '')    # Webull's default (empty) = RTH bars only. Dec 14 2026: the screener passes 'PRE,RTH'
+    if ss: kw['trading_sessions'] = [s.strip() for s in ss.split(',') if s.strip()]   # (its premarket+RTH vector never saw the premarket: GOOGL's 04:00 flip posted at 09:45). Values: PRE, RTH, ATH, OVN
     for i in range(0, len(symbols), chunk):
         part = symbols[i:i + chunk]
         for k in range(3):
