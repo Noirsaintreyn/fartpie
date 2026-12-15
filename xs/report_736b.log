@@ -1,0 +1,6 @@
+15m GBM_BASE  trades 3228 | CAGR +13.9% Sharpe 0.87 maxDD -31.1% | eras 2018 -11.0% 19-21 +28.3% 22-23 +5.3% 24-26 +14.1%
+15m STORY_GBM trades 3297 | CAGR +12.1% Sharpe 0.73 maxDD -26.6% | eras 2018 -18.5% 19-21 +29.6% 22-23 +11.3% 24-26 +6.0%
+15m P(STORY_GBM Sharpe > GBM_BASE) 27%
+1h GBM_BASE  trades 889 | CAGR +26.0% Sharpe 1.14 maxDD -26.6% | eras 2018 -10.2% 19-21 +51.8% 22-23 +7.3% 24-26 +23.7%
+1h STORY_GBM trades 901 | CAGR +15.1% Sharpe 0.82 maxDD -23.8% | eras 2018 -12.9% 19-21 +35.2% 22-23 +5.3% 24-26 +9.1%
+1h P(STORY_GBM Sharpe > GBM_BASE) 6%

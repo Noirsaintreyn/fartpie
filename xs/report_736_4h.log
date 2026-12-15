@@ -1,0 +1,27 @@
+
+736: 39638 LONG flips, 54 names, 2018-01-04 -> 2026-10-19
+  lens agreement at the flip (share bull): RTH15 97%, RTH1H 58%, RTH4H 53%, PRE15 83%, PRE1H 52%, EXT15 84%, EXT1H 52%, D 56%
+  mean net by lens state at the flip (bull vs bear), all TFs: RTH1H +0.66% vs +0.23% | RTH4H +0.69% vs +0.25% | PRE15 +0.53% vs +0.26% | PRE1H +0.67% vs +0.28% | EXT15 +0.54% vs +0.21% | EXT1H +0.69% vs +0.26% | D +0.46% vs +0.51%
+
+4h: 2397 flips; fitting BASE / STORY_LR / STORY_GBM / STORY_RUN ...
+  scored from 2019-09-06: 1971 flips | ALL flips random order: trades 406 CAGR +36.5% Sharpe 1.18 maxDD -22.2% | eras 2018 +nan% 19-21 +42.4% 22-23 +3.2% 24-26 +60.9%
+  BASE      top-20% candidates vs all: 2018 +nan% vs +nan% | 19-21 +2.95% vs +4.22% | 22-23 +9.34% vs +2.57% | 24-26 +0.29% vs +2.79%
+            book trades 220 | CAGR +15.8% Sharpe 0.71 maxDD -18.5% | eras 2018 +nan% 19-21 +15.5% 22-23 -0.6% 24-26 +29.5% | rand-20% 90th 1.13 | eras >= ALL 0/3 | P(beats ALL) 5% -> reference
+  STORY_LR  top-20% candidates vs all: 2018 +nan% vs +nan% | 19-21 +4.60% vs +4.22% | 22-23 +8.26% vs +2.57% | 24-26 +0.98% vs +2.79%
+            book trades 228 | CAGR +12.7% Sharpe 0.59 maxDD -20.3% | eras 2018 +nan% 19-21 +7.8% 22-23 +0.7% 24-26 +26.8% | rand-20% 90th 1.13 | eras >= ALL 0/3 | P(beats ALL) 3% -> fail
+  STORY_GBM top-20% candidates vs all: 2018 +nan% vs +nan% | 19-21 +7.10% vs +4.22% | 22-23 +7.85% vs +2.57% | 24-26 +2.53% vs +2.79%
+            book trades 221 | CAGR +27.9% Sharpe 1.06 maxDD -13.2% | eras 2018 +nan% 19-21 +35.7% 22-23 +24.1% 24-26 +24.5% | rand-20% 90th 1.13 | eras >= ALL 1/3 | P(beats ALL) 33% -> fail
+  STORY_RUN top-20% candidates vs all: 2018 +nan% vs +nan% | 19-21 +7.71% vs +4.22% | 22-23 +5.54% vs +2.57% | 24-26 +8.27% vs +2.79%
+            book trades 233 | CAGR +30.2% Sharpe 1.09 maxDD -24.9% | eras 2018 +nan% 19-21 +51.3% 22-23 +4.9% 24-26 +33.9% | rand-20% 90th 1.13 | eras >= ALL 2/3 | P(beats ALL) 36% -> fail
+  what the learners lean on (4h): story share of GBM importance 34% (runner GBM 34%)
+   LR mean |coef| per lens: PRE1H 0.38, RTH1H 0.35, PRE15 0.34, D 0.33, EXT1H 0.32, RTH15 0.30, EXT15 0.27, RTH4H 0.13
+   GBM importance per lens: D 6.8%, RTH1H 4.7%, PRE15 4.6%, EXT1H 4.3%, PRE1H 4.3%, RTH15 4.1%, EXT15 3.2%, RTH4H 2.1%
+   runner GBM per lens:     D 6.4%, PRE15 5.0%, EXT1H 4.8%, EXT15 4.2%, RTH1H 4.1%, RTH15 4.0%, PRE1H 3.8%, RTH4H 1.5%
+   GBM top inputs: SPYRV 7.7%, VIXZ 5.6%, SBULL 5.4%, CORR 4.5%, D_DIST 4.4%, PRATE 4.3%, SREL 3.7%, RVOL 3.5%
+   LR story coefs (mean, + = more likely green): RTH4H_DIST +0.13, D_DIST -0.11, PRE1H_AGE +0.10, PRE15_DIST +0.07, D_S +0.05, PRE1H_DIST -0.05, PRE15_AGE -0.05, EXT15_S +0.05
+
+SUMMARY
+4h BASE: Sharpe 0.71 vs ALL 1.18, DD -18.5% vs -22.2%, P 5%, eras 0/3 -> fail/ref
+4h STORY_LR: Sharpe 0.59 vs ALL 1.18, DD -20.3% vs -22.2%, P 3%, eras 0/3 -> fail/ref
+4h STORY_GBM: Sharpe 1.06 vs ALL 1.18, DD -13.2% vs -22.2%, P 33%, eras 1/3 -> fail/ref
+4h STORY_RUN: Sharpe 1.09 vs ALL 1.18, DD -24.9% vs -22.2%, P 36%, eras 2/3 -> fail/ref

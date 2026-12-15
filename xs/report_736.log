@@ -1,0 +1,102 @@
+  AAPL: 754 flips, lenses done
+  ABNB: 553 flips, lenses done
+  ADBE: 768 flips, lenses done
+  AMD: 765 flips, lenses done
+  AMZN: 771 flips, lenses done
+  APP: 445 flips, lenses done
+  AVGO: 797 flips, lenses done
+  BA: 785 flips, lenses done
+  BKNG: 770 flips, lenses done
+  C: 793 flips, lenses done
+  CAT: 774 flips, lenses done
+  CMG: 760 flips, lenses done
+  COIN: 506 flips, lenses done
+  COST: 731 flips, lenses done
+  CRM: 748 flips, lenses done
+  CRWD: 591 flips, lenses done
+  CVNA: 745 flips, lenses done
+  DIS: 783 flips, lenses done
+  DLTR: 758 flips, lenses done
+  ENPH: 760 flips, lenses done
+  FDX: 809 flips, lenses done
+  GEV: 231 flips, lenses done
+  GOOGL: 813 flips, lenses done
+  GS: 786 flips, lenses done
+  HD: 764 flips, lenses done
+  HOOD: 445 flips, lenses done
+  IBM: 793 flips, lenses done
+  JPM: 825 flips, lenses done
+  LLY: 763 flips, lenses done
+  LMT: 787 flips, lenses done
+  LRCX: 797 flips, lenses done
+  LULU: 748 flips, lenses done
+  MCD: 824 flips, lenses done
+  META: 777 flips, lenses done
+  MSFT: 786 flips, lenses done
+  MU: 813 flips, lenses done
+  NFLX: 758 flips, lenses done
+  NVDA: 724 flips, lenses done
+  ORCL: 768 flips, lenses done
+  OXY: 787 flips, lenses done
+  PANW: 767 flips, lenses done
+  PENN: 792 flips, lenses done
+  PLTR: 517 flips, lenses done
+  PYPL: 794 flips, lenses done
+  QCOM: 806 flips, lenses done
+  SBUX: 825 flips, lenses done
+  SMCI: 645 flips, lenses done
+  TGT: 739 flips, lenses done
+  TSLA: 699 flips, lenses done
+  UBER: 669 flips, lenses done
+  UNH: 803 flips, lenses done
+  UPS: 841 flips, lenses done
+  WMT: 767 flips, lenses done
+  WYNN: 819 flips, lenses done
+
+736: 39638 LONG flips, 54 names, 2018-01-04 -> 2026-10-19
+  lens agreement at the flip (share bull): RTH15 97%, RTH1H 58%, RTH4H 53%, PRE15 83%, PRE1H 52%, EXT15 84%, EXT1H 52%, D 56%
+  mean net by lens state at the flip (bull vs bear), all TFs: RTH1H +0.66% vs +0.23% | RTH4H +0.69% vs +0.25% | PRE15 +0.53% vs +0.26% | PRE1H +0.67% vs +0.28% | EXT15 +0.54% vs +0.21% | EXT1H +0.69% vs +0.26% | D +0.46% vs +0.51%
+
+15m: 29330 flips; fitting BASE / STORY_LR / STORY_GBM / STORY_RUN ...
+  scored from 2018-03-01: 28889 flips | ALL flips random order: trades 5937 CAGR +2.2% Sharpe 0.21 maxDD -62.3% | eras 2018 -16.2% 19-21 +27.0% 22-23 +9.5% 24-26 -18.1%
+  BASE      top-20% candidates vs all: 2018 -0.32% vs -0.01% | 19-21 +0.37% vs +0.31% | 22-23 -0.03% vs +0.16% | 24-26 +0.10% vs +0.11%
+            book trades 2905 | CAGR +0.9% Sharpe 0.14 maxDD -42.3% | eras 2018 -10.2% 19-21 +22.8% 22-23 -11.3% 24-26 -7.1% | rand-20% 90th 1.01 | eras >= ALL 1/3 | P(beats ALL) 39% -> reference
+  STORY_LR  top-20% candidates vs all: 2018 -0.17% vs -0.01% | 19-21 +0.35% vs +0.31% | 22-23 +0.04% vs +0.16% | 24-26 +0.11% vs +0.11%
+            book trades 3117 | CAGR +5.1% Sharpe 0.36 maxDD -40.5% | eras 2018 -1.1% 19-21 +21.6% 22-23 -4.0% 24-26 -2.4% | rand-20% 90th 1.01 | eras >= ALL 1/3 | P(beats ALL) 61% -> fail
+  STORY_GBM top-20% candidates vs all: 2018 -0.25% vs -0.01% | 19-21 +0.30% vs +0.31% | 22-23 +0.21% vs +0.16% | 24-26 +0.19% vs +0.11%
+            book trades 3297 | CAGR +12.1% Sharpe 0.73 maxDD -26.6% | eras 2018 -18.5% 19-21 +29.6% 22-23 +11.3% 24-26 +6.0% | rand-20% 90th 1.01 | eras >= ALL 3/3 | P(beats ALL) 92% -> fail
+  STORY_RUN top-20% candidates vs all: 2018 -0.16% vs -0.01% | 19-21 +0.43% vs +0.31% | 22-23 +0.24% vs +0.16% | 24-26 +0.04% vs +0.11%
+            book trades 3619 | CAGR +15.7% Sharpe 0.78 maxDD -53.9% | eras 2018 -10.5% 19-21 +37.0% 22-23 +41.2% 24-26 -9.6% | rand-20% 90th 1.01 | eras >= ALL 3/3 | P(beats ALL) 93% -> fail
+  what the learners lean on (15m): story share of GBM importance 37% (runner GBM 37%)
+   LR mean |coef| per lens: PRE1H 0.36, RTH4H 0.35, PRE15 0.34, EXT15 0.32, EXT1H 0.31, D 0.31, RTH1H 0.30, RTH15 0.10
+   GBM importance per lens: RTH4H 5.5%, D 5.3%, RTH1H 5.3%, PRE1H 5.0%, EXT1H 4.9%, EXT15 4.3%, PRE15 4.3%, RTH15 2.0%
+   runner GBM per lens:     RTH4H 5.9%, RTH1H 5.7%, D 5.5%, EXT1H 5.1%, PRE1H 4.9%, EXT15 4.2%, PRE15 4.1%, RTH15 1.6%
+   GBM top inputs: SPYRV 8.3%, VIXZ 6.9%, STR 3.4%, RVOL 3.2%, PUSH 3.2%, SREL 3.1%, ATRP 3.0%, SBULL 3.0%
+   LR story coefs (mean, + = more likely green): RTH15_DIST +0.09, PRE1H_DIST +0.03, RTH1H_AGE +0.03, EXT15_S -0.02, PRE1H_S -0.02, RTH4H_DIST -0.02, PRE1H_AGE +0.02, PRE15_S +0.02
+
+1h: 7911 flips; fitting BASE / STORY_LR / STORY_GBM / STORY_RUN ...
+  scored from 2018-06-08: 7488 flips | ALL flips random order: trades 1432 CAGR +24.6% Sharpe 1.13 maxDD -26.2% | eras 2018 -15.5% 19-21 +50.4% 22-23 +17.8% 24-26 +14.5%
+  BASE      top-20% candidates vs all: 2018 -0.38% vs -0.24% | 19-21 +1.44% vs +1.36% | 22-23 +0.47% vs +0.69% | 24-26 +1.03% vs +0.62%
+            book trades 763 | CAGR +15.0% Sharpe 0.93 maxDD -17.5% | eras 2018 -1.2% 19-21 +24.0% 22-23 +0.3% 24-26 +20.6% | rand-20% 90th 1.17 | eras >= ALL 1/3 | P(beats ALL) 27% -> reference
+  STORY_LR  top-20% candidates vs all: 2018 -0.24% vs -0.24% | 19-21 +1.48% vs +1.36% | 22-23 +0.74% vs +0.69% | 24-26 +0.62% vs +0.62%
+            book trades 847 | CAGR +13.2% Sharpe 0.80 maxDD -18.2% | eras 2018 -1.9% 19-21 +24.1% 22-23 +2.6% 24-26 +13.1% | rand-20% 90th 1.17 | eras >= ALL 0/3 | P(beats ALL) 17% -> fail
+  STORY_GBM top-20% candidates vs all: 2018 +0.50% vs -0.24% | 19-21 +1.56% vs +1.36% | 22-23 +0.29% vs +0.69% | 24-26 +0.07% vs +0.62%
+            book trades 901 | CAGR +15.1% Sharpe 0.82 maxDD -23.8% | eras 2018 -12.9% 19-21 +35.2% 22-23 +5.3% 24-26 +9.1% | rand-20% 90th 1.17 | eras >= ALL 0/3 | P(beats ALL) 16% -> fail
+  STORY_RUN top-20% candidates vs all: 2018 +0.75% vs -0.24% | 19-21 +1.76% vs +1.36% | 22-23 +2.01% vs +0.69% | 24-26 +0.43% vs +0.62%
+            book trades 946 | CAGR +26.6% Sharpe 1.14 maxDD -23.1% | eras 2018 +19.3% 19-21 +29.9% 22-23 +35.7% 24-26 +18.6% | rand-20% 90th 1.17 | eras >= ALL 2/3 | P(beats ALL) 51% -> fail
+  what the learners lean on (1h): story share of GBM importance 34% (runner GBM 34%)
+   LR mean |coef| per lens: EXT15 0.36, EXT1H 0.36, PRE1H 0.33, RTH15 0.33, PRE15 0.32, D 0.31, RTH4H 0.29, RTH1H 0.11
+   GBM importance per lens: RTH4H 5.8%, D 5.8%, EXT1H 4.3%, EXT15 4.2%, RTH15 4.2%, PRE1H 4.1%, PRE15 3.8%, RTH1H 2.1%
+   runner GBM per lens:     D 6.7%, RTH4H 5.6%, EXT1H 4.6%, PRE1H 4.2%, RTH15 4.1%, EXT15 4.0%, PRE15 3.4%, RTH1H 1.6%
+   GBM top inputs: SPYRV 7.9%, VIXZ 6.2%, CORR 4.0%, SBULL 3.9%, RVOL 3.5%, SREL 3.4%, PRATE 3.1%, D5 3.1%
+   LR story coefs (mean, + = more likely green): RTH1H_DIST +0.09, RTH15_DIST -0.08, EXT15_S +0.07, RTH4H_S +0.05, RTH15_AGE -0.04, PRE15_S +0.04, PRE15_AGE -0.03, EXT15_DIST +0.03
+
+4h: 2397 flips; fitting BASE / STORY_LR / STORY_GBM / STORY_RUN ...
+Traceback (most recent call last):
+  File "/home/claude/fartpie/xs/report_736_vector_stories.py", line 106, in <module>
+    ea = [mstats(rall[(rall.index.year >= a) & (rall.index.year <= b)])[1] for _, (a, b) in ERA]
+          ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/fartpie/xs/report_718_intraday_learner.py", line 26, in mstats
+    r = np.asarray(r); e = np.cumprod(1 + r); y = len(r) / 252; return (r.mean() / r.std() * np.sqrt(252) if r.std() > 0 else np.nan), e[-1] ** (1 / y) - 1, (e / np.maximum.accumulate(e) - 1).min()
+                                                                                                                                       ~^^^^
+IndexError: index -1 is out of bounds for axis 0 with size 0
