@@ -97,6 +97,22 @@ def quote_line(tk):
         if sp > .08 or sp < 0: return None                                                    # crossed / absurd quote = not usable
         return f"Quote (Yahoo, may be delayed): bid {b:.2f} / ask {a:.2f}, spread {sp:.1%}" + (' - WIDER than the 40 bp round trip the backtest assumed, expect worse fills.' if sp > .004 else '.')
     return _cached(f'quote|{tk}', 120, f) or ''
+def iv_line(tk):
+    """Dec 14 2026 (Rey: "rank it by high IV or high volume at the flip"). DISPLAY ONLY: report 735 found ordering / cutting by IV or flip volume does not improve the books.
+    ATM implied vol (Yahoo chain, expiry nearest 30 days within 14-60, mean of the call and put nearest the money) vs the stock's 22-day realised vol."""
+    def f():
+        import yfinance as yf
+        t = yf.Ticker(tk); now = pd.Timestamp.now().normalize(); ex = [(abs((pd.Timestamp(e) - now).days - 30), e) for e in (t.options or []) if 14 <= (pd.Timestamp(e) - now).days <= 60]
+        if not ex: return None
+        e = min(ex)[1]; ch = t.option_chain(e); h = t.history(period='3mo', auto_adjust=True)['Close'].dropna(); px = float(h.iloc[-1])
+        ivs = []
+        for side in (ch.calls, ch.puts):
+            s = side[(side.strike - px).abs() == (side.strike - px).abs().min()]
+            if len(s) and .05 < float(s.impliedVolatility.iloc[0]) < 3: ivs.append(float(s.impliedVolatility.iloc[0]))
+        if not ivs: return None
+        iv = float(np.mean(ivs)); rv = float(np.log(h).diff().iloc[-22:].std() * np.sqrt(252))
+        return f"Implied vol (Yahoo, ATM {pd.Timestamp(e):%b %d} expiry): {iv:.0%} vs 22-day realised {rv:.0%} ({iv / rv:.2f}x)" if rv > 0 else f"Implied vol (Yahoo, ATM {pd.Timestamp(e):%b %d}): {iv:.0%}"
+    return _cached(f'iv|{tk}', 1800, f) or ''
 def news_all(tk, n=4):
     """Helious (scored) + Massive (per-ticker sentiment) + Yahoo, de-duplicated, at most n lines"""
     name = ''
@@ -172,6 +188,8 @@ def block(tk, kind='BUY', extra=None, flags=None):
     if kind == 'BUY':
         e = earnings_info(tk)
         if e: L.append('Upcoming/last: ' + _fmt_earn(e))
+        v = iv_line(tk)
+        if v: L.append(v)
     if True:
         nw = news_all(tk)
         L.append('Recent news (Helious / Massive / Yahoo, headlines unverified):\n' + '\n'.join('  - ' + x for x in nw) if nw else 'Recent news: none found in Helious, Massive or Yahoo (feeds are short-lived; absence is not proof of no news).')

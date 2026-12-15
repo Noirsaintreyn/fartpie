@@ -168,6 +168,24 @@ def score_line(r, sel):
     return f"Frozen score {r['score']:.2f} (cut {REF['cut']:.2f}; the top 20% of daily S&P flips) · {sel}"
 
 
+def flip_context(tk, q):
+    """Dec 14 2026 (Rey: "when a trade signals ... high IV or high volume at flip and look for a news story"). DISPLAY ONLY, fails soft.
+    Report 735: ordering or cutting by flip volume / IV / a news story did NOT improve this book, so none of this changes which flips are bought."""
+    L = []
+    try:
+        v = q['volume'].values.astype(float); a = np.nanmean(v[-21:-1])
+        if a > 0: L.append(f"Flip-day volume {v[-1] / a:.1f}x its 20-day average")
+    except Exception as e: print('  ! volume ctx', str(e)[:60])
+    try:
+        import signal_context as SC
+        iv = SC.iv_line(tk)
+        if iv: L.append(iv)
+        nw = SC.news_all(tk, n=3)
+        L.append('News (Helious / Massive / Yahoo, unverified):\n' + '\n'.join('  - ' + x[:160] for x in nw) if nw else 'News: no recent story found in Helious, Massive or Yahoo.')
+    except Exception as e: print('  ! news/iv ctx', str(e)[:60])
+    return ('\n' + '\n'.join(L)) if L else ''
+
+
 def scan(mode='close', dry=False, any_day=False):
     """mode 'preview': the forming bar at ~15:40 ET (posts 'flip forming' / 'exit likely'); 'close': the final bar (books entries/exits)."""
     t0 = time.time(); today = now_et().normalize(); st = load_state(); st.setdefault('preview', {})
@@ -244,6 +262,7 @@ def scan(mode='close', dry=False, any_day=False):
                    + (f"If it holds, the rule BUYS AT THE CLOSE (market-on-close); slot {held + k + 1}/{K}.\n" if slot else f"All {K} slots are full: tracked, not bought.\n")
                    + score_line(r, SEL) + f" · {RG.vix_line(gate)}\n"
                    f"Exit = the daily vector's bear flip: a close below {info['stop']:.2f} ({risk:.1%} under). No other stop.")
+            txt = (txt + flip_context(tk, D[tk]))[:1950]
             if post(txt, [png] if png else None, dry=dry): st['seen'].append(key); st['preview'][f'{tk}|{dk}'] = r['oscore'] if r['oscore'] == r['oscore'] else r['score']
         else:
             key = f'{tk}|B|{dk}'
@@ -259,6 +278,7 @@ def scan(mode='close', dry=False, any_day=False):
                    f"{RG.vix_line(gate)}\n"
                    + (f"Backtest 2018-07 to 2026-10 (708 POOL), {K} slots + VIX gate: +19.4%/yr, Sharpe 1.06, max DD -22.6%, 41% of trades green (without the stock win rate +17.2%, 0.98, -27.5%)." if SEL == 'online' else
                       f"Backtest 2018-26, {K} slots + VIX gate: {bt['book6']['cagr']:+.1%}/yr, max DD {bt['book6']['maxdd']:.1%}, {bt['book6']['win']:.0%} of trades green."))
+            txt = (txt + flip_context(tk, D[tk]))[:1950]
             if post(txt, [png] if png else None, dry=dry):
                 st['seen'].append(key)
                 if slot and not dry: st['pos'][tk] = dict(px=info['px'], day=str(day.date()), stop=info['stop'], score=r['score'], oscore=r['oscore'], sel=SEL); held += 1
