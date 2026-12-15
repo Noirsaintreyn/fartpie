@@ -1,0 +1,14 @@
+744 CSCV probability of backtest overfitting (16 blocks): chance the in-sample best variant lands in the bottom half out of sample
+  LC_15m       8 variants, 2195 days: PBO 39% (median logit +0.22); Sharpes G300 1.24, G300_UNIQ 1.21, G300_RET 0.98, G300_BOTH 1.06, G1500_DECAY 0.88, G300_CL 0.82, G300_MICRO 0.94, BOTH_SIZE 0.86
+  LC_1h        8 variants, 2162 days: PBO 11% (median logit +1.25); Sharpes G300 0.88, G300_UNIQ 1.00, G300_RET 0.67, G300_BOTH 0.67, G1500_DECAY 1.10, G300_CL 0.65, G300_MICRO 0.81, BOTH_SIZE 0.49
+  LC_4h        8 variants, 2067 days: PBO 28% (median logit +0.69); Sharpes G300 0.66, G300_UNIQ 0.71, G300_RET 0.74, G300_BOTH 0.81, G1500_DECAY 0.97, G300_CL 0.97, G300_MICRO 0.55, BOTH_SIZE 0.35
+  MIX          8 variants, 2195 days: PBO 77% (median logit -0.69); Sharpes MIX_RANDOM 1.06, MIX_TFPRI 1.31, ONLY_1H 1.10, R900 1.19, R900_s1 1.08, R900_s2 1.19, R300 1.22, R1500 0.92
+  HIGHPROB     7 variants, 2135 days: PBO 44% (median logit +0.51); Sharpes POOL 1.12, POOL_UNIQ 0.97, POOL_RET 0.83, POOL_BOTH 0.72, POOL_DECAY 1.06, POOL_SIZE 0.56, BOTH_SIZE 0.78
+  DOLLAR_BARS  4 variants, 2254 days: PBO 40% (median logit +0.41); Sharpes T15 0.35, D15 0.79, T60 1.08, D60 0.93
+  ALLOCATION   4 variants, 1780 days: PBO 56% (median logit -0.41); Sharpes EW 1.73, RP 1.82, HRP 1.38, EW_LIVE 1.59
+  trial-Sharpe variance (daily units) across all families: 3.75e-04 (annualised sd 0.31)
+
+744 deflated Sharpe of the live books (probability the true Sharpe > 0 after N trials):
+  LARGE            Sharpe 1.38: N=50 DSR 97%, N=200 DSR 93%, N=700 DSR 87%
+  HIGHPROB         Sharpe 1.25: N=50 DSR 93%, N=200 DSR 86%, N=700 DSR 77%
+  EW_LIVE (50/50)  Sharpe 1.59: N=50 DSR 99%, N=200 DSR 98%, N=700 DSR 95%
