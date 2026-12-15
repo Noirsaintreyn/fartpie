@@ -85,7 +85,8 @@ LSE_SYM = {'BRKB': 'BRK.B'}; YF_SYM = {'BRKB': 'BRK-B'}                   # feed
 LSE_DOWN = {'on': os.getenv('LSE_ENABLED', '0') != '1'}      # Nov 12 2026: the LSE API is retired (410s since Oct 26) -> never try it unless LSE_ENABLED=1 (saved a failing call per ticker per scan)
 _YF_BATCH = {}
 _YF_EXT = {}                     # Dec 14 2026: Yahoo frames kept even when Webull covers the name (Webull bars are RTH only unless WEBULL_SESSIONS is set; Yahoo carries the premarket)
-_PRE_SEEN = set()                # (ticker, date) whose premarket bars for that day are in the bars on disk
+_PRE_SEEN = set()
+_WB_DEEP = {}                    # day of the last deep (1,200-bar) Webull pull                # (ticker, date) whose premarket bars for that day are in the bars on disk
 WYM = {'BRKB': 'BRK.B', 'BFB': 'BF.B'}                                 # Webull symbol spelling (same as webull_watch.py)
 def prefetch_bars(tks):
     """Webull first (premarket + RTH 15m bars, WEBULL_SESSIONS), Yahoo only as the FALLBACK: names Webull did not return, and - from 04:30 until 10:30 -
@@ -99,9 +100,11 @@ def prefetch_bars(tks):
     try:
         import webull_feed as WF
         if WF.enabled():
-            B = WF.bars15([WYM.get(t, t) for t in tks]); inv0 = {WYM.get(t, t): t for t in tks}
+            deep = _WB_DEEP.get('day') != today                              # first scan of the day: 1,200 bars (~25 sessions) so days whose premarket was never stored (Nov 24 - Dec 14: Webull RTH only) get filled
+            B = WF.bars15([WYM.get(t, t) for t in tks], count=1200 if deep else 400); inv0 = {WYM.get(t, t): t for t in tks}
             for sy, df in B.items():
                 if sy in inv0 and len(df): _YF_BATCH[inv0[sy]] = WF.to_screener_frame(df)
+            if deep and len(_YF_BATCH) >= .9 * len(tks): _WB_DEEP['day'] = today
             npre = sum(has_pre(v) for v in _YF_BATCH.values())
             print(f'  webull prefetch: {len(_YF_BATCH)}/{len(tks)} tickers ({npre} with today\'s premarket) in {time.time() - t0:.1f}s')
     except Exception as e: print(f'  ! webull prefetch failed ({str(e)[:60]}); Yahoo')
