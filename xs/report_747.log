@@ -1,0 +1,27 @@
+747: 2144 flips built (BOT 1052, BROAD 2033)
+
+747 BOT: 1052 flips, 174 names, 2019-01 -> 2026-02; win 28%, mean net +15.4%, median -8.7%; 8-K coverage 75%, 8-K in 3 days 12.7% (3.02 dilution 0.5%)
+  K_ANY: n 134 mean net +17.9% vs +16.5% (covered, no such 8-K); runners 11% vs 11%
+  K_202: n 76 mean net +23.0% vs +16.0% (covered, no such 8-K); runners 9% vs 11%
+  K_302: n 5 mean net +35.6% vs +16.6% (covered, no such 8-K); runners 0% vs 11%
+  K_PR: n 64 mean net +23.6% vs +16.1% (covered, no such 8-K); runners 11% vs 11%
+  books from 2023-02-16 (638 flips): BASE trades 127 | CAGR +26.0% Sharpe 0.72 maxDD -34.7% | 22-23 -7.9% 24-26 +38.7%
+  GBM_RUN       kept 379 (mean net +18.9% vs dropped -0.1%) trades 103 | CAGR +28.5% Sharpe 0.94 maxDD -28.7% | 22-23 -23.2% 24-26 +50.4% | eras 1/2, P 73%, other windows beat BASE 1/2 -> fail
+  LOG_RUN       kept 334 (mean net +17.4% vs dropped +4.4%) trades 103 | CAGR +42.2% Sharpe 0.92 maxDD -33.2% | 22-23 -15.9% 24-26 +67.1% | eras 1/2, P 77%, other windows beat BASE 1/2 -> fail
+  GBM_WIN       kept 324 (mean net +18.2% vs dropped +3.9%) trades 109 | CAGR +9.6% Sharpe 0.37 maxDD -48.0% | 22-23 -26.1% 24-26 +23.6% | eras 0/2, P 13%, other windows beat BASE 0/2 -> fail
+  GBM_RUN_NO8K  kept 375 (mean net +18.3% vs dropped +1.1%) trades 107 | CAGR +31.9% Sharpe 0.94 maxDD -22.3% | 22-23 -17.0% 24-26 +52.0% | eras 1/2, P 81%, other windows beat BASE 0/2 -> fail
+  catalysts: GBM_RUN vs GBM_RUN_NO8K Sharpe 0.94 vs 0.94, P(with 8-K better) 51%
+  what the runner tree leans on (fit on all scored flips, descriptive): ATRP 12%, HRV5 11%, RVOL 11%, LWICK 9%, LDV 9%, HRV22 7%, GAP 7%, HRV1 6%
+
+747 BROAD: 2033 flips, 265 names, 2016-08 -> 2026-11; win 26%, mean net +10.8%, median -7.2%; 8-K coverage 68%, 8-K in 3 days 11.3% (3.02 dilution 0.3%)
+  K_ANY: n 230 mean net +27.1% vs +10.3% (covered, no such 8-K); runners 13% vs 11%
+  K_202: n 144 mean net +40.2% vs +10.0% (covered, no such 8-K); runners 14% vs 11%
+  K_302: n 7 mean net +28.2% vs +13.1% (covered, no such 8-K); runners 29% vs 12%
+  K_PR: n 102 mean net +17.4% vs +12.8% (covered, no such 8-K); runners 12% vs 12%
+  books from 2020-05-21 (1557 flips): BASE trades 263 | CAGR +10.2% Sharpe 0.45 maxDD -42.8% | 19-21 +64.3% 22-23 -23.0% 24-26 +12.9%
+  GBM_RUN       kept 784 (mean net +14.0% vs dropped +7.4%) trades 236 | CAGR +7.0% Sharpe 0.36 maxDD -68.3% | 19-21 +77.3% 22-23 -32.2% 24-26 +10.3% | eras 1/3, P 42%, other windows beat BASE 0/2 -> fail
+  LOG_RUN       kept 781 (mean net +12.3% vs dropped +9.2%) trades 206 | CAGR +33.1% Sharpe 0.87 maxDD -41.9% | 19-21 +154.7% 22-23 -22.9% 24-26 +34.9% | eras 3/3, P 94%, other windows beat BASE 1/2 -> PASS
+  GBM_WIN       kept 792 (mean net +13.8% vs dropped +7.6%) trades 228 | CAGR +2.5% Sharpe 0.21 maxDD -60.3% | 19-21 +69.2% 22-23 -25.7% 24-26 -3.3% | eras 1/3, P 24%, other windows beat BASE 1/2 -> fail
+  GBM_RUN_NO8K  kept 771 (mean net +13.2% vs dropped +8.4%) trades 238 | CAGR -0.7% Sharpe 0.11 maxDD -64.7% | 19-21 +53.4% 22-23 -36.3% 24-26 +5.6% | eras 0/3, P 17%, other windows beat BASE 1/2 -> fail
+  catalysts: GBM_RUN vs GBM_RUN_NO8K Sharpe 0.36 vs 0.11, P(with 8-K better) 84%
+  what the runner tree leans on (fit on all scored flips, descriptive): ATRP 11%, LDV 11%, HRV5 9%, HRV1 8%, PRATE 8%, HRV22 8%, RVOL 8%, RNG 8%
