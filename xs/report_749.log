@@ -1,0 +1,56 @@
+
+749 per trade (mean net / median / win / runners)   [train 19-21 | test 2018 + 22+]
+  15m | 1h: rejection share 6.3% of flips (14.0% of aligned)
+     ALL     +0.31% / -0.66% / 30% / 10% (n 9584) | +0.12% / -0.77% / 28% / 10% (n 19746)
+     ALIGNED +0.29% / -0.62% / 29% / 9% (n 4705) | +0.11% / -0.72% / 27% / 9% (n 8527)
+     REJ  A  +0.23% / -0.65% / 29% / 9% (n 626) | +0.38% / -0.73% / 30% / 11% (n 1230)
+     ALIGNED exit B +1.34% / -1.28% / 38% (n 4705) | +0.62% / -1.78% / 33% (n 8514)
+     REJ     exit B +0.81% / -1.30% / 31% (n 626) | +1.39% / -1.49% / 30% (n 1228)
+  15m | 4h: rejection share 6.1% of flips (11.8% of aligned)
+     ALL     +0.31% / -0.66% / 30% / 10% (n 9584) | +0.12% / -0.77% / 28% / 10% (n 19746)
+     ALIGNED +0.25% / -0.64% / 29% / 9% (n 5640) | +0.25% / -0.70% / 28% / 10% (n 9439)
+     REJ  A  +0.02% / -0.74% / 25% / 8% (n 624) | +0.35% / -0.75% / 29% / 12% (n 1159)
+     ALIGNED exit B +4.12% / -2.41% / 38% (n 5640) | +2.39% / -2.98% / 35% (n 9352)
+     REJ     exit B +2.88% / -2.22% / 28% (n 624) | +1.49% / -2.69% / 26% (n 1145)
+  1h | 4h: rejection share 7.5% of flips (16.9% of aligned)
+     ALL     +1.36% / -1.24% / 32% / 11% (n 2620) | +0.58% / -1.53% / 28% / 9% (n 5291)
+     ALIGNED +0.96% / -1.25% / 31% / 9% (n 1323) | +0.90% / -1.41% / 29% / 10% (n 2176)
+     REJ  A  +0.57% / -1.32% / 33% / 9% (n 209) | +0.99% / -1.47% / 30% / 10% (n 383)
+     ALIGNED exit B +3.37% / -2.68% / 37% (n 1323) | +2.85% / -3.02% / 36% (n 2160)
+     REJ     exit B +2.91% / -2.55% / 31% (n 209) | +1.39% / -2.98% / 31% (n 382)
+  1h | D: rejection share 6.8% of flips (12.8% of aligned)
+     ALL     +1.36% / -1.24% / 32% / 11% (n 2620) | +0.58% / -1.53% / 28% / 9% (n 5291)
+     ALIGNED +1.07% / -1.23% / 31% / 10% (n 1549) | +0.77% / -1.42% / 28% / 9% (n 2677)
+     REJ  A  +0.66% / -1.32% / 31% / 8% (n 180) | +1.10% / -1.40% / 27% / 9% (n 360)
+     ALIGNED exit B +1.86% / -8.18% / 31% (n 1549) | +5.64% / -7.30% / 32% (n 2662)
+     REJ     exit B -0.48% / -7.63% / 21% (n 180) | +7.07% / -7.27% / 27% (n 357)
+  4h | D: rejection share 8.2% of flips (18.1% of aligned)
+     ALL     +4.05% / -2.21% / 34% / 11% (n 844) | +2.56% / -2.87% / 30% / 10% (n 1553)
+     ALIGNED +3.15% / -2.23% / 31% / 8% (n 426) | +2.79% / -2.71% / 29% / 10% (n 654)
+     REJ  A  +2.14% / -2.44% / 29% / 7% (n 70) | +6.10% / -2.67% / 35% / 12% (n 126)
+     ALIGNED exit B +2.91% / -6.99% / 32% (n 426) | +6.66% / -7.42% / 30% (n 650)
+     REJ     exit B -1.89% / -7.91% / 21% (n 70) | +10.34% / -7.80% / 26% (n 125)
+
+749 books (718, 6 slots, random order) vs ALL flips of the LTF:
+  15m | 1h: ALL trades 5972 CAGR +4.6% Sharpe 0.32 maxDD -55.7% | 19-21 +29.7% 22-23 +8.6% 24-26 -14.4%
+     REJ exit A trades 1815 | CAGR +11.4% Sharpe 1.06 maxDD -12.1% | 19-21 +7.6% 22-23 +9.1% 24-26 +21.1% | eras 2/3, P 96%, beats ALIGNED per trade both halves no -> fail
+     REJ exit B trades 1136 | CAGR +22.7% Sharpe 0.95 maxDD -19.5% | 19-21 +18.1% 22-23 +21.5% 24-26 +45.9% | eras 2/3, P 92%, beats ALIGNED per trade both halves no -> fail
+  15m | 4h: ALL trades 5972 CAGR +4.6% Sharpe 0.32 maxDD -55.7% | 19-21 +29.7% 22-23 +8.6% 24-26 -14.4%
+     REJ exit A trades 1758 | CAGR +6.5% Sharpe 0.63 maxDD -14.5% | 19-21 -0.1% 22-23 +9.1% 24-26 +12.3% | eras 2/3, P 74%, beats ALIGNED per trade both halves no -> fail
+     REJ exit B trades  485 | CAGR +12.3% Sharpe 0.49 maxDD -39.9% | 19-21 -0.1% 22-23 -12.7% 24-26 +47.1% | eras 1/3, P 62%, beats ALIGNED per trade both halves no -> fail
+  1h | 4h: ALL trades 1538 CAGR +21.4% Sharpe 1.02 maxDD -29.3% | 19-21 +45.5% 22-23 +2.0% 24-26 +17.1%
+     REJ exit A trades  581 | CAGR +9.3% Sharpe 0.87 maxDD -13.1% | 19-21 +6.5% 22-23 +2.3% 24-26 +17.1% | eras 2/3, P 33%, beats ALIGNED per trade both halves no -> fail
+     REJ exit B trades  312 | CAGR +19.5% Sharpe 1.03 maxDD -19.3% | 19-21 +19.7% 22-23 +1.2% 24-26 +34.9% | eras 1/3, P 49%, beats ALIGNED per trade both halves no -> fail
+  1h | D: ALL trades 1538 CAGR +21.4% Sharpe 1.02 maxDD -29.3% | 19-21 +45.5% 22-23 +2.0% 24-26 +17.1%
+     REJ exit A trades  531 | CAGR +9.1% Sharpe 0.69 maxDD -14.3% | 19-21 +6.5% 22-23 +1.5% 24-26 +21.1% | eras 1/3, P 15%, beats ALIGNED per trade both halves no -> fail
+     REJ exit B trades  190 | CAGR +16.4% Sharpe 0.56 maxDD -58.0% | 19-21 +19.4% 22-23 -18.9% 24-26 +78.0% | eras 1/3, P 16%, beats ALIGNED per trade both halves no -> fail
+  4h | D: ALL trades 457 CAGR +35.0% Sharpe 1.21 maxDD -24.0% | 19-21 +39.2% 22-23 +5.8% 24-26 +59.4%
+     REJ exit A trades  188 | CAGR +15.8% Sharpe 0.91 maxDD -14.1% | 19-21 +8.6% 22-23 -3.2% 24-26 +40.2% | eras 0/3, P 14%, beats ALIGNED per trade both halves no -> fail
+     REJ exit B trades  148 | CAGR +17.4% Sharpe 0.49 maxDD -53.8% | 19-21 -6.2% 22-23 -16.1% 24-26 +110.0% | eras 1/3, P 1%, beats ALIGNED per trade both halves no -> fail
+
+749 by era, REJ minus ALIGNED mean net per trade (exit A), with REJ n:
+  15m | 1h: 2018 +0.07% (n 182)  19-21 -0.06% (n 626)  22-23 +0.08% (n 379)  24-26 +0.44% (n 669)
+  15m | 4h: 2018 +0.11% (n 188)  19-21 -0.23% (n 624)  22-23 +0.04% (n 429)  24-26 +0.14% (n 542)
+  1h | 4h: 2018 +0.38% (n 57)  19-21 -0.39% (n 209)  22-23 -0.15% (n 131)  24-26 +0.19% (n 195)
+  1h | D: 2018 -0.14% (n 60)  19-21 -0.41% (n 180)  22-23 +0.34% (n 134)  24-26 +0.56% (n 166)
+  4h | D: 2018 +4.00% (n 27)  19-21 -1.01% (n 70)  22-23 -0.17% (n 52)  24-26 +6.72% (n 47)
