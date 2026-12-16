@@ -1,0 +1,11 @@
+746b: 17032 live candidates; scored 98%; medians 15m / 1h track: EXT_OWN 0.18 / 1.09, HTF1 -2.16 / -0.75
+  books from 2020-02-04 (16270 candidates)
+  LIVE       cands 16270 trades  3595 win 33% avg +0.34% | CAGR +30.9% Sharpe 1.29 maxDD -25.5% | 19-21 +43.6% 22-23 +18.9% 24-26 +31.6%
+  LIVE_NXHTF cands 10855 trades  3543 win 32% avg +0.22% | CAGR +18.1% Sharpe 0.89 maxDD -27.9% | 19-21 +35.1% 22-23 +2.1% 24-26 +19.5%
+  LIVE_NXRUN cands 10816 trades  3508 win 33% avg +0.30% | CAGR +42.4% Sharpe 1.14 maxDD -23.2% | 19-21 +28.7% 22-23 +23.8% 24-26 +68.8%
+  LIVE_SX    cands  3327 trades  2303 win 34% avg +0.22% | CAGR +18.8% Sharpe 0.77 maxDD -26.1% | 19-21 +14.5% 22-23 +24.8% 24-26 +17.6%
+  LIVE_SXORD cands 16270 trades  3586 win 33% avg +0.30% | CAGR +26.2% Sharpe 1.14 maxDD -23.7% | 19-21 +41.3% 22-23 +24.6% 24-26 +17.9%
+  LIVE_NXHTF vs LIVE: Sharpe 0.89 vs 1.29, maxDD -27.9% vs -25.5%, eras >= 0/3, bootstrap P(better) 1% -> keep LIVE
+  LIVE_NXRUN vs LIVE: Sharpe 1.14 vs 1.29, maxDD -23.2% vs -25.5%, eras >= 2/3, bootstrap P(better) 36% -> keep LIVE
+  LIVE_SX vs LIVE: Sharpe 0.77 vs 1.29, maxDD -26.1% vs -25.5%, eras >= 1/3, bootstrap P(better) 6% -> keep LIVE
+  LIVE_SXORD vs LIVE: Sharpe 1.14 vs 1.29, maxDD -23.7% vs -25.5%, eras >= 1/3, bootstrap P(better) 21% -> keep LIVE
