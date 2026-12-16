@@ -3157,3 +3157,8 @@ DECLARED BEFORE RESULTS (xs/report_752_cta_model.py). CTA proxy as 312 (21 / 63 
  Books: HIGHPROB (715 POOL top 20% + VIX gate, 6 slots, 697 book with sizes), LC_1H and LC_4H (720 long flips, all flips random order, 6 slots). Sizing: size 1 or 0.5 of a slot per entry.
  RULE CTA_PAIN: half size when the CTA index 60d P&L < 0 (trend followers losing). MODEL CTA_LR: online logistic (C 0.1) on the 51 inputs, trained on the book's last 300 EXITED trades (label green), refit daily; half size when its score < its prior-365-day median.
  PASS = Sharpe higher AND max DD no worse AND CAGR at the base's volatility >= base in >= 2 of 19-21 / 22-23 / 24-26 AND bootstrap P >= 80%, vs the same book at full size. 6 looks.
+752 RESULTS (xs/report_752.log). ALL 6 FAIL - CTA-based sizing only de-levers.
+ CTA index (7 futures) 60d P&L < 0 on 47% of days since 2018 (2019 67%, 2023 74%, 2025 61%; 2020 27%, 2024 20%).
+ Flips taken while CTAs are LOSING do slightly BETTER, not worse: LC 1h +0.99% vs +0.74%, 4h +3.33% vs +3.06% (opposite of 751's stock-level EMA-system read, which helped in 2022-23).
+ Books (full size vs half size on flagged entries): HIGHPROB 1.13 / -22.2% -> PAIN 1.13 / -23.3%, LR 1.13 / -18.6%; LC 1h 1.15 / -24.8% -> PAIN 1.08 / -18.5%, LR 1.15 / -17.1%; LC 4h 1.28 / -24.3% -> PAIN 1.27 / -18.6%, LR 1.23 / -17.9%. Sharpe never rises: the lower drawdowns are just ~45% of entries at half size; at matched volatility CAGR is lower or equal (eras 1-2/3, P 25-54%).
+ READ: the futures CTA state has no information about which vector flips work beyond what is already priced; CTA stays where it is (sub-$5 scorecard row from 703, NQ dpos tilt from 312-323 as a points-only lever). Closed for the equity books.
