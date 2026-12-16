@@ -1,0 +1,59 @@
+746: 39638 long flips | medians by timeframe:
+     EXT_OWN  PUSH8  RUN1D  RUN5D  HTF1  HTF2   STR
+tf                                                 
+15m     1.66   2.16   0.76   1.23 -0.79  0.59  0.86
+1h      1.65   2.29   1.07   1.70 -0.87  0.91  0.83
+4h      1.52   2.15   1.15   2.40 -0.29   NaN  0.74
+
+A descriptive: top-minus-bottom tercile (top = most extended / strongest), mean net pp (t) and runner share pp (t); train 19-21 | test 2018+22+
+  15m:
+    EXT_OWN  net +0.17% (t +1.1) | +0.18% (t +1.6)   runners +4.6% (t +5.3) | +3.9% (t +5.8) 
+    PUSH8    net +0.34% (t +2.7) | +0.16% (t +1.4)   runners +4.3% (t +5.0) | +2.5% (t +4.2) 
+    RUN1D    net -0.07% (t -0.4) | -0.02% (t -0.2)   runners +2.0% (t +2.0) | +1.2% (t +1.7) 
+    RUN5D    net -0.11% (t -0.6) | +0.00% (t +0.0)   runners -0.6% (t -0.5) | +0.5% (t +0.8) 
+    HTF1     net +0.06% (t +0.4) | -0.03% (t -0.3)   runners -2.0% (t -2.0) | -1.1% (t -1.3) 
+    HTF2     net -0.11% (t -0.4) | +0.20% (t +1.9)   runners -4.0% (t -2.3) | -0.8% (t -1.0) 
+    STR      net +0.05% (t +0.3) | +0.18% (t +1.8)   runners +2.4% (t +2.6) | +3.4% (t +5.2) 
+    RVOL     net +0.21% (t +1.3) | +0.09% (t +1.0)   runners +4.2% (t +5.6) | +2.8% (t +5.1) 
+    ATRP     net +0.53% (t +1.5) | +0.11% (t +0.7)   runners +11.5% (t +7.3) | +8.3% (t +9.8) 
+  1h:
+    EXT_OWN  net +1.03% (t +2.4) | +0.27% (t +0.8)   runners +5.1% (t +3.6) | +4.4% (t +4.2) 
+    PUSH8    net +1.21% (t +2.8) | +0.00% (t +0.0)   runners +4.5% (t +2.5) | +1.1% (t +0.8) 
+    RUN1D    net +0.32% (t +0.6) | +0.54% (t +1.1)   runners +4.6% (t +2.8) | +2.1% (t +1.4) 
+    RUN5D    net -0.32% (t -0.5) | +0.51% (t +1.1)   runners +1.7% (t +1.0) | +1.6% (t +1.3) 
+    HTF1     net -0.43% (t -0.5) | +0.36% (t +0.8)   runners -3.5% (t -1.4) | -0.4% (t -0.3) 
+    HTF2     net -1.04% (t -1.4) | +0.24% (t +0.5)   runners -6.2% (t -2.8) | -2.0% (t -1.1) 
+    STR      net +0.24% (t +0.5) | +0.37% (t +1.1)   runners +4.1% (t +2.8) | +4.5% (t +3.8) 
+    RVOL     net +0.30% (t +0.6) | +0.20% (t +0.5)   runners +2.7% (t +1.8) | +3.7% (t +3.1) 
+    ATRP     net +1.98% (t +2.0) | +0.89% (t +1.8)   runners +11.5% (t +4.4) | +8.0% (t +4.8) 
+  4h:
+    EXT_OWN  net +1.02% (t +0.8) | +0.56% (t +0.4)   runners +2.0% (t +0.9) | +1.9% (t +1.0) 
+    PUSH8    net +2.78% (t +1.1) | +1.42% (t +0.9)   runners +5.8% (t +1.8) | +2.1% (t +0.8) 
+    RUN1D    net -0.51% (t -0.2) | +1.29% (t +0.7)   runners +2.6% (t +0.9) | +2.5% (t +1.2) 
+    RUN5D    net +0.86% (t +0.4) | +2.28% (t +1.2)   runners +1.7% (t +0.5) | +2.2% (t +0.9) 
+    HTF1     net -5.48% (t -2.3) | +1.03% (t +0.9)   runners -10.0% (t -3.1) | +0.8% (t +0.4) 
+    STR      net -0.01% (t -0.0) | +0.09% (t +0.1)   runners +1.1% (t +0.4) | +1.2% (t +0.6) 
+    RVOL     net +1.58% (t +0.7) | +1.69% (t +1.1)   runners +2.6% (t +0.8) | +4.4% (t +2.4) 
+    ATRP     net +9.29% (t +3.6) | +4.68% (t +2.4)   runners +13.4% (t +3.6) | +8.0% (t +3.0) SOLID
+  SOLID: 4h ATRP
+
+  learners scored
+
+746 15m books from 2018-02-16 (28976 flips): ALL trades 5900 CAGR -1.1% Sharpe 0.05 maxDD -61.2% | 19-21 +28.5% 22-23 -1.4% 24-26 -21.3% | rand-20% 90th 0.86
+  NX_RUN  trades  5854 mean net +0.19% vs +0.18% | CAGR +6.6% Sharpe 0.43 maxDD -44.6% | 19-21 +37.4% 22-23 -2.9% 24-26 -5.4% | eras >= 2/3, P 91% -> PASS
+  NX_HTF  trades  5574 mean net +0.19% vs +0.18% | CAGR +13.2% Sharpe 0.65 maxDD -34.9% | 19-21 +26.5% 22-23 +9.2% 24-26 +12.9% | eras >= 2/3, P 97% -> PASS
+  SX_LR   trades  2993 mean net +0.36% vs +0.18% | CAGR +16.2% Sharpe 0.88 maxDD -36.0% | 19-21 +31.6% 22-23 +32.0% 24-26 -1.8% | eras >= 3/3, P 100% -> PASS
+  SX_GBM  trades  3565 mean net +0.34% vs +0.18% | CAGR +22.5% Sharpe 1.19 maxDD -21.4% | 19-21 +31.8% 22-23 +19.9% 24-26 +20.2% | eras >= 3/3, P 100% -> PASS
+  SX_GBM 15m picks vs all, medians: EXT_OWN 2.07/1.66, RUN1D 0.82/0.76, HTF1 -0.85/-0.78, STR 1.12/0.86, RVOL 2.68/1.88
+
+746 1h books from 2018-03-12 (7732 flips): ALL trades 1496 CAGR +25.8% Sharpe 1.09 maxDD -26.8% | 19-21 +50.6% 22-23 +12.3% 24-26 +19.5% | rand-20% 90th 1.22
+  NX_RUN  trades  1523 mean net +0.61% vs +0.85% | CAGR +16.5% Sharpe 0.88 maxDD -34.1% | 19-21 +30.9% 22-23 +1.4% 24-26 +17.5% | eras >= 0/3, P 20% -> fail
+  NX_HTF  trades  1405 mean net +0.74% vs +0.85% | CAGR +27.0% Sharpe 1.21 maxDD -19.7% | 19-21 +38.0% 22-23 +29.7% 24-26 +22.1% | eras >= 2/3, P 72% -> fail
+  SX_LR   trades   791 mean net +1.07% vs +0.85% | CAGR +16.4% Sharpe 0.92 maxDD -33.7% | 19-21 +46.7% 22-23 +3.9% 24-26 +0.8% | eras >= 0/3, P 27% -> fail
+  SX_GBM  trades   946 mean net +0.91% vs +0.85% | CAGR +20.2% Sharpe 1.03 maxDD -26.3% | 19-21 +32.9% 22-23 +30.6% 24-26 +6.3% | eras >= 1/3, P 43% -> fail
+
+746 4h books from 2018-05-18 (2297 flips): ALL trades 451 CAGR +32.0% Sharpe 1.17 maxDD -22.9% | 19-21 +41.5% 22-23 +8.4% 24-26 +56.4% | rand-20% 90th 1.05
+  NX_RUN  trades   466 mean net +2.45% vs +2.95% | CAGR +27.1% Sharpe 1.05 maxDD -28.5% | 19-21 +46.9% 22-23 +3.2% 24-26 +41.3% | eras >= 1/3, P 27% -> fail
+  NX_HTF  trades   417 mean net +3.20% vs +2.95% | CAGR +32.3% Sharpe 1.20 maxDD -24.2% | 19-21 +43.5% 22-23 +6.8% 24-26 +59.7% | eras >= 2/3, P 56% -> fail
+  SX_LR   trades   256 mean net +3.93% vs +2.95% | CAGR +17.5% Sharpe 0.86 maxDD -16.4% | 19-21 +10.9% 22-23 +13.2% 24-26 +34.6% | eras >= 1/3, P 15% -> fail
+  SX_GBM  trades   314 mean net +3.39% vs +2.95% | CAGR +14.8% Sharpe 0.75 maxDD -27.4% | 19-21 +15.1% 22-23 +11.4% 24-26 +23.1% | eras >= 1/3, P 9% -> fail
