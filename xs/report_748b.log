@@ -1,0 +1,23 @@
+748b daily vector after each government-stake announcement (entry = news-day close, or first daily bull flip within 10 sessions):
+  MP        2025-07-10 DoD $400M preferred          daily at news BULL | in 2025-07-10 @ 45.23 -> out 2025-09-10 (43.0 days) net +37.8% | all daily flip trades since news: 5, compounded -46% | daily now bear
+  INTC      2025-08-22 9.9% equity                  daily at news BULL | in 2025-08-22 @ 24.80 -> out 2025-11-20 (63.0 days) net +35.4% | all daily flip trades since news: 4, compounded +85% | daily now bear
+  LAC       2025-09-30 5% warrants (report)         daily at news BULL | in 2025-10-01 @ 7.04 -> out 2026-03-19 (116.0 days) net -43.2% | all daily flip trades since news: 1, compounded -1% | daily now bear
+  CRML      2025-10-06 stake talks report (denied)  daily at news BULL | in 2025-10-06 @ 11.59 -> out 2026-03-20 (114.0 days) net -33.6% | all daily flip trades since news: 4, compounded -55% | daily now bear
+  TMQ       2025-10-06 10% + warrants (after close) daily at news BULL | in 2025-10-07 @ 6.50 -> out 2026-02-17 (90.0 days) net -43.4% | all daily flip trades since news: 3, compounded -31% | daily now bear
+  CCJ       2025-10-28 Westinghouse deal            daily at news BULL | in 2025-10-28 @ 106.91 -> out 2026-03-20 (98.0 days) net -5.2% | all daily flip trades since news: 2, compounded -17% | daily now bear
+  010130.KS 2025-12-15 Korea Zinc JV ~10%           daily at news BULL | in 2025-12-15 @ 1592000.00 -> out 2026-03-23 (63.0 days) net -6.9% | all daily flip trades since news: 2, compounded -20% | daily now bear
+  LHX       2026-01-13 $1B in missile unit          daily at news BULL | in 2026-01-13 @ 341.24 -> out 2026-04-23 (69.0 days) net -3.4% | all daily flip trades since news: 0, compounded +0% | daily now bear
+  USAR      2026-01-26 equity + warrants            daily at news BULL | in 2026-01-26 @ 26.72 -> out 2026-03-27 (43.0 days) net -42.5% | all daily flip trades since news: 3, compounded -25% | daily now bear
+  SYR.AX    2026-03-26 DFC ~20% stake               daily at news bear | no daily bull within 10 sessions | all daily flip trades since news: 0, compounded +0% | daily now bear
+  QBTS      2026-05-21 quantum LOI                  daily at news BULL | in 2026-05-21 @ 25.74 -> out 2026-07-10 (33.0 days) net -22.2% | all daily flip trades since news: 1, compounded -22% | daily now bear
+  RGTI      2026-05-21 quantum LOI                  daily at news BULL | in 2026-05-21 @ 22.04 -> out 2026-07-07 (30.0 days) net -25.1% | all daily flip trades since news: 2, compounded -31% | daily now bear
+  INFQ      2026-05-21 quantum LOI                  daily at news BULL | in 2026-05-21 @ 14.70 -> out 2026-07-02 (28.0 days) net -16.5% | all daily flip trades since news: 1, compounded -16% | daily now bear
+  IBM       2026-05-21 quantum LOI $1B              daily at news bear | in 2026-05-29 @ 297.80 -> out 2026-06-17 (13.0 days) net -12.1% | all daily flip trades since news: 5, compounded -33% | daily now BULL
+  GFS       2026-05-21 foundry LOI                  daily at news BULL | in 2026-05-21 @ 81.35 -> out 2026-07-07 (30.0 days) net -19.3% | all daily flip trades since news: 1, compounded -8% | daily now bear
+  GFS       2026-07-30 Commerce chip stake          daily at news bear | no daily bull within 10 sessions | all daily flip trades since news: 0, compounded +0% | daily now bear
+  ALMU      2026-07-30 Commerce chip stake          daily at news bear | no daily bull within 10 sessions | all daily flip trades since news: 0, compounded +0% | daily now bear
+  GFS       2026-10-14 US-Japan ~4% stake           daily at news bear | no daily bull within 10 sessions | all daily flip trades since news: 0, compounded +0% | daily now bear
+
+  NEWS_D: n 14 mean -14.3% median -17.9% win 14%, median hold 53 days
+  daily flips AFTER the news (same names): n 34 mean -6.6% median -10.1% win 9% | 2 years BEFORE the news: n 97 mean +49.1% median -7.6% win 32%
+  S&P daily flips since Jul 2025 (e705): n 1839 mean -0.6% median -4.1% win 21%
