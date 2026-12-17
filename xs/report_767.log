@@ -1,0 +1,37 @@
+767: intraday window 2024-03-02 -> 2026-12-16 (Yahoo 1h, regular hours); daily from 2018-01
+===== 1d
+  HWM/JBHT: LEGS CAGR -3.0% Sharpe 0.11 maxDD -88.2% | long leg alone +19.0% (0.75) | short-leg contribution -155.9% total, -19.4% a year | spread P1 same window +7.0% (0.37) | entries long 30 short 28
+     by period LEGS / long alone / short contrib: 2018 +7.5% / -11.6% / +22.1% | 19-21 -34.1% / +14.2% / -154.8% | 22-23 -21.3% / -6.0% / -31.5% | 24-26 +60.2% / +60.8% / +8.4%
+  JBL/FLEX: LEGS CAGR -10.1% Sharpe -0.08 maxDD -87.0% | long leg alone +6.6% (0.37) | short-leg contribution -123.4% total, -16.9% a year | spread P1 same window +3.0% (0.24) | entries long 43 short 29
+     by period LEGS / long alone / short contrib: 2018 +20.2% / -18.6% / +47.8% | 19-21 -0.0% / +25.8% / -57.8% | 22-23 -39.5% / -8.4% / -80.0% | 24-26 -4.6% / +9.3% / -33.4%
+  AMT/MET: LEGS CAGR -18.2% Sharpe -0.60 maxDD -88.3% | long leg alone -7.9% (-0.37) | short-leg contribution -87.2% total, -11.9% a year | spread P1 same window -4.0% (-0.04) | entries long 39 short 38
+     by period LEGS / long alone / short contrib: 2018 -20.0% / -12.3% / -6.8% | 19-21 -8.4% / +4.1% / -29.4% | 22-23 -20.7% / -16.2% / -7.2% | 24-26 -24.9% / -11.9% / -43.7%
+  NRG/XLU: LEGS CAGR -8.8% Sharpe -0.14 maxDD -74.8% | long leg alone -0.5% (0.13) | short-leg contribution -73.7% total, -9.1% a year | spread P1 same window +2.3% (0.21) | entries long 37 short 28
+     by period LEGS / long alone / short contrib: 2018 +13.9% / +25.0% / -9.3% | 19-21 -14.1% / -6.0% / -22.1% | 22-23 -21.0% / -16.1% / -12.1% | 24-26 -1.0% / +9.5% / -30.3%
+  MU/SOXX: LEGS CAGR -0.2% Sharpe 0.23 maxDD -72.7% | long leg alone +16.1% (0.58) | short-leg contribution -102.1% total, -15.0% a year | spread P1 same window +9.0% (0.47) | entries long 34 short 25
+     by period LEGS / long alone / short contrib: 2018 +15.0% / +4.6% / +12.1% | 19-21 -19.9% / +0.0% / -56.5% | 22-23 -13.7% / -14.6% / +6.0% | 24-26 +31.1% / +72.1% / -63.7%
+  BOOK of five, LEGS: CAGR -3.9% Sharpe -0.08 maxDD -66.6% corr SPY -0.25 | long legs only +9.3% (0.61, DD -36.1%) | SPY +13.0% (0.74)
+===== 4h
+  HWM/JBHT: LEGS CAGR +3.4% Sharpe 0.30 maxDD -60.8% | long leg alone +27.1% (1.00) | short-leg contribution -42.2% total, -19.3% a year | spread P1 same window +27.4% (0.96) | entries long 14 short 18
+     by period LEGS / long alone / short contrib: 2025 -25.3% / +32.4% / -46.8% | 2026 -8.5% / +13.6% / -16.2%
+  JBL/FLEX: LEGS CAGR -18.9% Sharpe -0.28 maxDD -59.8% | long leg alone +12.7% (0.53) | short-leg contribution -81.2% total, -28.9% a year | spread P1 same window -3.6% (-0.15) | entries long 15 short 19
+     by period LEGS / long alone / short contrib: 2025 -0.9% / +17.4% / -13.8% | 2026 -1.1% / +31.8% / -20.9%
+  AMT/MET: LEGS CAGR -14.9% Sharpe -0.49 maxDD -56.6% | long leg alone +0.4% (0.12) | short-leg contribution -41.6% total, -15.4% a year | spread P1 same window -5.4% (-0.15) | entries long 17 short 21
+     by period LEGS / long alone / short contrib: 2025 -18.0% / +8.0% / -25.3% | 2026 -15.5% / -21.0% / +8.1%
+  NRG/XLU: LEGS CAGR -9.3% Sharpe -0.09 maxDD -63.5% | long leg alone +3.1% (0.26) | short-leg contribution -35.1% total, -12.3% a year | spread P1 same window -3.3% (0.02) | entries long 17 short 21
+     by period LEGS / long alone / short contrib: 2025 -4.2% / +12.9% / -16.3% | 2026 -47.3% / -38.7% / -13.8%
+  MU/SOXX: LEGS CAGR +44.5% Sharpe 0.89 maxDD -62.6% | long leg alone +77.0% (1.33) | short-leg contribution -40.2% total, -20.1% a year | spread P1 same window +44.7% (1.20) | entries long 16 short 16
+     by period LEGS / long alone / short contrib: 2025 +99.2% / +164.3% / -22.8% | 2026 +65.0% / +92.2% / -4.0%
+  BOOK of five, LEGS: CAGR +5.5% Sharpe 0.34 maxDD -24.4% corr SPY -0.23 | long legs only +26.8% (1.30, DD -21.2%) | SPY +12.9% (0.82)
+===== 1h
+  HWM/JBHT: LEGS CAGR -3.7% Sharpe 0.09 maxDD -57.0% | long leg alone +23.5% (0.89) | short-leg contribution -60.3% total, -22.5% a year | spread P1 same window +27.4% (0.96) | entries long 52 short 68
+     by period LEGS / long alone / short contrib: 2025 +4.9% / +16.1% / -5.5% | 2026 -37.6% / +4.7% / -46.4%
+  JBL/FLEX: LEGS CAGR -37.5% Sharpe -0.90 maxDD -75.9% | long leg alone -1.4% (0.11) | short-leg contribution -115.6% total, -38.3% a year | spread P1 same window -3.6% (-0.15) | entries long 52 short 59
+     by period LEGS / long alone / short contrib: 2025 -10.5% / +17.6% / -25.3% | 2026 -44.4% / -2.0% / -48.3%
+  AMT/MET: LEGS CAGR -26.6% Sharpe -1.01 maxDD -69.6% | long leg alone -5.8% (-0.21) | short-leg contribution -64.5% total, -22.3% a year | spread P1 same window -5.4% (-0.15) | entries long 56 short 69
+     by period LEGS / long alone / short contrib: 2025 -29.8% / -6.9% / -25.7% | 2026 -42.9% / -20.2% / -30.6%
+  NRG/XLU: LEGS CAGR -19.9% Sharpe -0.43 maxDD -65.1% | long leg alone -11.6% (-0.17) | short-leg contribution -26.9% total, -9.7% a year | spread P1 same window -3.3% (0.02) | entries long 59 short 57
+     by period LEGS / long alone / short contrib: 2025 -37.3% / -17.4% / -27.3% | 2026 -34.1% / -34.7% / +1.0%
+  MU/SOXX: LEGS CAGR +39.0% Sharpe 0.84 maxDD -52.9% | long leg alone +83.1% (1.40) | short-leg contribution -64.3% total, -27.5% a year | spread P1 same window +44.7% (1.20) | entries long 52 short 61
+     by period LEGS / long alone / short contrib: 2025 +44.2% / +77.2% / -18.5% | 2026 +90.7% / +184.8% / -29.1%
+  BOOK of five, LEGS: CAGR -7.5% Sharpe -0.23 maxDD -35.9% corr SPY -0.22 | long legs only +18.1% (0.93, DD -22.2%) | SPY +12.9% (0.82)
