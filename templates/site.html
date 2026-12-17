@@ -607,6 +607,7 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
     var tl = [['Large-cap grade', O.grade + '/4', O.grade >= 2], ['SPY daily vector', O.spybull ? 'bull' : 'bear', !!O.spybull], ['VIX vs 20d avg', O.vix.toFixed(1) + ' / ' + O.vix20.toFixed(1), !!O.vixcalm]];
     if (O.disp_low != null) tl.push(['Dispersion', O.disp_low ? 'low' : 'high', !!O.disp_low]);
     if (O.hyief != null) tl.push(['Credit (HYG vs IEF, 1m)', f1p(O.hyief), O.hyief > 0]);
+    if (O.har_relief != null) tl.push(['Vol state (QQQ HAR)', O.har_relief ? 'relief' : 'no relief', !!O.har_relief]);
     tl.push(['Macro intensity', O.intensity + '/4', O.intensity <= 2], ['Growth', O.growth_slow ? 'slowing' : 'steady', !O.growth_slow], ['Energy-led inflation', O.inflrisk ? 'on' : 'off', !O.inflrisk]);
     if (O.isi != null) tl.push(['Inflation surprises', (O.isi > 0 ? 'hot ' : 'cool ') + '(' + O.isi.toFixed(1) + ')', O.isi <= 0]);
     if (O.breadth != null) tl.push(['S&P breadth', Math.round(O.breadth * 100) + '% (' + (O.breadth_low ? 'low' : 'high') + ')', !!O.breadth_low]);
@@ -624,7 +625,7 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
         e.cells.map(function (c) { return c.hold == null ? null : c.hold * 100; }), cur, f1p, e.cells.map(function (c) { return 'n ' + c.n; }));
     });
     if (T.breadth && !(W.events || []).length) { var b = T.breadth; h += svgBars('High-prob picks in LOW breadth, by era', 'avg net per pick when S&P breadth is below its 1y median (high breadth: ' + b.high.map(function (z) { return f1p(z); }).join(' / ') + ')', b.eras, b.low, O.breadth_low ? b.eras.length - 1 : -1, f1p); }
-    return h + '</div><p class="note">Earnings chart labels: g = grade; both = the hourly and 4-hour vectors are both bull, mixed = they are not. Large-cap reads: grade, dispersion, credit. High-prob reads: the warning, inflation surprises, breadth.</p></div>';
+    return h + '</div><p class="note">Earnings chart labels: g = grade; both = the hourly and 4-hour vectors are both bull, mixed = they are not. Large-cap reads: grade, dispersion, credit, vol state. High-prob reads: the warning, inflation surprises, breadth.</p></div>';
   }
   function renderBooks(B) {                              // Dec 17 2026: the three books side by side (market_news.books_snapshot)
     if (!B) return '';

@@ -127,6 +127,23 @@ def run_site_push():
     threading.Thread(target=loop, daemon=True).start()
 
 
+def run_note_refresh():
+    """Dec 17 2026 (Rey): until the 09:00 note is written the website shows the latest one; if it predates the news-report + regime-board format,
+    rebuild it once on boot with live_screener.py --analysis (display only: writes live/analysis.json and the site snapshot; no Discord posts, no trades)."""
+    import threading, json
+    def go():
+        try:
+            n = dt.datetime.now(ET); nm = n.hour * 60 + n.minute
+            if 510 <= nm < 570: return                                     # 08:30-09:30: leave it to the 09:00 run
+            f = os.path.join(ROOT, 'live', 'analysis.json')
+            A = json.load(open(f)) if os.path.exists(f) else {}
+            if (((A or {}).get('article') or {}).get('overlay') or {}).get('tables'): return
+            log('rebuilding the morning note in the news-report format (website shows it until the 09:00 note)')
+            rc, tail = run_tail([sys.executable, '-u', 'live_screener.py', '--analysis']); log('note rebuild rc', rc, tail[-300:])
+        except Exception as e: log('note rebuild failed', str(e)[:100])
+    threading.Thread(target=go, daemon=True).start()
+
+
 def run_midsmall():
     """Nov 12 2026: the mid/small-cap ($1-2) screener runs in this same worker (no second paid service): started 09:25 ET on weekdays, it posts to #mid-small-cap and exits itself at the close; restarted if it crashes inside the session."""
     import threading
@@ -269,7 +286,7 @@ def main():
     setup(); webull_env(); log('screener worker up; args', ARGS)
     run_midsmall()
     if os.environ.get('RUN_BOT') == '1': run_bot()
-    run_site_push(); run_gamma_job(); run_daily_small(); run_highprob(); run_cross_watch(); run_fast_watch()
+    run_site_push(); run_note_refresh(); run_gamma_job(); run_daily_small(); run_highprob(); run_cross_watch(); run_fast_watch()
     done, warned = None, None
     while True:
         now = dt.datetime.now(ET)

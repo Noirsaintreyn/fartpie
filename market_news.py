@@ -84,6 +84,12 @@ def overlay(LS, rows, Y, fetch=True):
             Z = _yf(['HYG', 'IEF'], '6mo'); h = np.log(Z['HYG']['Close'] / Z['IEF']['Close']).dropna(); h = h[h.index < now.normalize()] if now.hour < 16 else h
             out.update(hyief=float(h.iloc[-1] - h.iloc[-22]) * 100)
         except Exception as ex: print(f'  ! overlay credit: {str(ex)[:60]}')
+        try:                                                                                            # 765: QQQ HAR relief (frozen-669 HAR forecast below the 22-day Garman-Klass vol, i.e. right after a vol spike)
+            z = Y['QQQ'].dropna(); z = z[z.index < now.normalize()] if now.hour < 16 else z
+            gk = (0.5 * np.log(z['High'] / z['Low']) ** 2 - (2 * np.log(2) - 1) * np.log(z['Close'] / z['Open']) ** 2).clip(lower=1e-8)
+            hf = np.exp(-0.633 + 0.111 * np.log(np.sqrt(gk)) + 0.228 * np.log(np.sqrt(gk.rolling(5).mean())) + 0.493 * np.log(np.sqrt(gk.rolling(22).mean())))
+            out.update(har_relief=int(hf.iloc[-1] < np.sqrt(gk.rolling(22).mean()).iloc[-1]), har_ratio=float(hf.iloc[-1] / np.sqrt(gk.rolling(22).mean()).iloc[-1]))
+        except Exception as ex: print(f'  ! overlay har: {str(ex)[:60]}')
         try: out.update(isi=_isi(now))                                                                  # 760: inflation surprise index (helped the high-prob picks in every era when < 0)
         except Exception as ex: print(f'  ! overlay isi: {str(ex)[:60]}')
         S = _load('overlay_stats.json'); key = f"{ratevol}{discount}{growth_slow}{inflrisk}"
@@ -138,6 +144,9 @@ def overlay_paras(O):
     if O.get('hyief') is not None:
         p1 += (f" Credit: high yield has {'beaten' if O['hyief'] > 0 else 'lagged'} Treasuries by {abs(O['hyief']):.1f}% over the past month (HYG against IEF); "
                f"when it beats them, the book's trades averaged 0.2 to 0.4 points more in every era since 2019, so this read is {'helping' if O['hyief'] > 0 else 'not helping'} today.")
+    if O.get('har_relief') is not None:
+        p1 += (f" Volatility: a HAR model of the Nasdaq 100 ETF expects volatility {'below' if O['har_relief'] else 'above'} its 22-day level ({O['har_ratio']:.2f}×); "
+               f"on relief days, about one in nine and usually right after a volatility spike, the book's trades averaged +0.73% against +0.33% otherwise, better in every era since 2019, so this read is {'helping' if O['har_relief'] else 'not helping'} today.")
     tape = ('stocks and yields are moving together, a growth-scare tape' if not O['discount'] else 'stocks fall when yields rise, a discount-rate tape')
     p2 = (f"Macro intensity is {O['intensity']} of 4: rates are {'jumpy' if O['ratevol'] else 'calm'} (2-year yield moves {O['rv2']:.1f} bp a day), {tape} (63-day correlation {O['corr']:+.2f}), "
           f"growth is {'slowing' if O['growth_slow'] else 'steady or improving'}, and energy-led inflation risk is {'on' if O['inflrisk'] else 'off'}.")
@@ -433,6 +442,7 @@ def tiles(O):
          ('VIX vs 20d avg', f"{O['vix']:.1f} / {O['vix20']:.1f}", bool(O['vixcalm']))]
     if 'disp_low' in O: T.append(('Dispersion', 'low' if O['disp_low'] else 'high', bool(O['disp_low'])))
     if O.get('hyief') is not None: T.append(('Credit (HYG vs IEF, 1m)', f"{O['hyief']:+.1f}%", O['hyief'] > 0))
+    if O.get('har_relief') is not None: T.append(('Vol state (QQQ HAR)', 'relief' if O['har_relief'] else 'no relief', bool(O['har_relief'])))
     T += [('Macro intensity', f"{O['intensity']}/4", O['intensity'] <= 2), ('Growth', 'slowing' if O['growth_slow'] else 'steady', not O['growth_slow']),
           ('Energy-led inflation', 'on' if O['inflrisk'] else 'off', not O['inflrisk'])]
     if O.get('isi') is not None: T.append(('Inflation surprises', f"{'hot' if O['isi'] > 0 else 'cool'} ({O['isi']:+.1f})", O['isi'] <= 0))
