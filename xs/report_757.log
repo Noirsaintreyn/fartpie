@@ -1,0 +1,40 @@
+757 share of days ADVERSE by year:
+  RATEVOL  2018 66% 2019 83% 2020 14% 2021 55% 2022 86% 2023 49% 2024 23% 2025 33% 2026 69%
+  DISCOUNT 2018 0% 2019 0% 2020 0% 2021 39% 2022 56% 2023 64% 2024 65% 2025 38% 2026 82%
+  GROWTH   2018 43% 2019 87% 2020 36% 2021 47% 2022 96% 2023 45% 2024 50% 2025 50% 2026 26%
+  INFLRISK 2018 51% 2019 37% 2020 47% 2021 69% 2022 28% 2023 33% 2024 28% 2025 29% 2026 60%
+  HIGH     2018 17% 2019 18% 2020 0% 2021 30% 2022 69% 2023 19% 2024 25% 2025 9% 2026 51%
+  TODAY (2026-12-16 close): RATEVOL ADVERSE, DISCOUNT benign, GROWTH ADVERSE, INFLRISK benign | intensity 2/4 | SPY-10y corr +0.26, 2y vol 5.2bp/day
+
+  LIVE large-cap candidates: per-trade mean, adverse vs benign (n adverse) by era
+    RATEVOL  adverse 44% | 2018 +nan% vs +nan% (0) | 19-21 +0.37% vs +0.77% (1525) | 22-23 +0.21% vs +0.15% (2707) | 24-26 +0.53% vs +0.09% (3256) | mechanism fails
+    DISCOUNT adverse 50% | 2018 +nan% vs +nan% (0) | 19-21 +0.65% vs +0.59% (707) | 22-23 +0.31% vs +0.01% (2427) | 24-26 +0.19% vs +0.33% (5440) | mechanism fails
+    GROWTH   adverse 51% | 2018 +nan% vs +nan% (0) | 19-21 +0.59% vs +0.61% (1753) | 22-23 +0.15% vs +0.25% (2814) | 24-26 +0.15% vs +0.32% (4080) | mechanism holds
+    INFLRISK adverse 40% | 2018 +nan% vs +nan% (0) | 19-21 +0.63% vs +0.56% (1933) | 22-23 -0.23% vs +0.42% (1518) | 24-26 +0.11% vs +0.32% (3361) | mechanism fails
+    HIGH     adverse 27% | 2018 +nan% vs +nan% (0) | 19-21 +0.32% vs +0.65% (587) | 22-23 +0.17% vs +0.20% (1755) | 24-26 +0.21% vs +0.26% (2222) | mechanism holds
+  LIVE           CAGR +32.9% Sharpe 1.34 maxDD -25.5% | 19-21 +47.5% 22-23 +18.9% 24-26 +31.6%
+  LIVE_noRATEVOL CAGR +20.4% Sharpe 0.88 maxDD -19.0% | 19-21 +40.4% 22-23 +0.7% 24-26 +19.9%
+  LIVE_noDISCOUNT CAGR +15.8% Sharpe 0.90 maxDD -25.1% | 19-21 +38.9% 22-23 +1.9% 24-26 +8.5%
+  LIVE_noGROWTH  CAGR +17.3% Sharpe 1.06 maxDD -21.2% | 19-21 +17.2% 22-23 +10.6% 24-26 +22.5%
+  LIVE_noINFLRISK CAGR +22.5% Sharpe 1.15 maxDD -23.4% | 19-21 +17.4% 22-23 +32.1% 24-26 +20.4%
+  LIVE_noHIGH    CAGR +31.4% Sharpe 1.13 maxDD -23.4% | 19-21 +45.8% 22-23 +9.3% 24-26 +37.0%
+  LIVE_noRATEVOL vs LIVE: Sharpe 0.88 vs 1.34, maxDD -19.0% vs -25.5%, eras >= 0/3, bootstrap P(better) 7% -> keep LIVE
+  LIVE_noDISCOUNT vs LIVE: Sharpe 0.90 vs 1.34, maxDD -25.1% vs -25.5%, eras >= 0/3, bootstrap P(better) 5% -> keep LIVE
+  LIVE_noGROWTH vs LIVE: Sharpe 1.06 vs 1.34, maxDD -21.2% vs -25.5%, eras >= 0/3, bootstrap P(better) 15% -> keep LIVE
+  LIVE_noINFLRISK vs LIVE: Sharpe 1.15 vs 1.34, maxDD -23.4% vs -25.5%, eras >= 1/3, bootstrap P(better) 24% -> keep LIVE
+  LIVE_noHIGH vs LIVE: Sharpe 1.13 vs 1.34, maxDD -23.4% vs -25.5%, eras >= 1/3, bootstrap P(better) 26% -> keep LIVE
+
+  HIGHPROB candidates: per-trade mean, adverse vs benign (n adverse) by era
+    RATEVOL  adverse 65% | 2018 -3.30% vs -2.60% (135) | 19-21 +4.26% vs +5.65% (491) | 22-23 +6.48% vs +11.63% (168) | 24-26 +8.18% vs +2.50% (418) | mechanism holds
+    DISCOUNT adverse 42% | 2018 +nan% vs -3.14% (0) | 19-21 +1.84% vs +5.06% (76) | 22-23 +9.99% vs -0.14% (341) | 24-26 +3.48% vs +11.79% (367) | mechanism fails
+    GROWTH   adverse 47% | 2018 -4.15% vs -2.98% (24) | 19-21 +4.59% vs +5.14% (551) | 22-23 +3.87% vs +12.20% (129) | 24-26 +0.20% vs +9.14% (168) | mechanism holds
+    INFLRISK adverse 36% | 2018 -3.06% vs -3.15% (19) | 19-21 +1.66% vs +6.97% (315) | 22-23 +4.41% vs +10.65% (81) | 24-26 +2.92% vs +9.51% (261) | mechanism holds
+    HIGH     adverse 27% | 2018 +nan% vs -3.14% (0) | 19-21 -1.39% vs +6.16% (141) | 22-23 +4.54% vs +11.23% (107) | 24-26 +2.74% vs +9.55% (256) | mechanism holds
+  HP           CAGR +21.1% Sharpe 1.12 maxDD -22.2% | 19-21 +34.9% 22-23 +22.8% 24-26 +15.3%
+  HP_noRATEVOL CAGR +12.7% Sharpe 0.73 maxDD -31.5% | 19-21 +15.7% 22-23 +0.4% 24-26 +23.1% | eras 1/3, P 13%, mech Y -> fail
+  HP_noDISCOUNT CAGR +10.9% Sharpe 0.79 maxDD -14.6% | 19-21 +34.4% 22-23 +3.3% 24-26 +1.1% | eras 0/3, P 9%, mech N -> fail
+  HP_noGROWTH  CAGR +5.7% Sharpe 0.50 maxDD -26.0% | 19-21 +15.3% 22-23 +4.7% 24-26 +0.4% | eras 0/3, P 1%, mech Y -> fail
+  HP_noINFLRISK CAGR +26.1% Sharpe 1.23 maxDD -30.5% | 19-21 +26.9% 22-23 +21.1% 24-26 +37.9% | eras 1/3, P 72%, mech Y -> fail
+  HP_noHIGH    CAGR +18.6% Sharpe 0.91 maxDD -35.9% | 19-21 +37.0% 22-23 +4.7% 24-26 +19.1% | eras 2/3, P 23%, mech Y -> fail
+
+757 LIVE mechanism: {'RATEVOL': False, 'DISCOUNT': False, 'GROWTH': True, 'INFLRISK': False, 'HIGH': True} | HP PASSES: none (LIVE verdicts above: a REPLACE also needs mechanism Y)
