@@ -1,0 +1,310 @@
+"""MORNING NEWS REPORT (Dec 17 2026, Rey: the Morning Report as a wire-service news report with all available information).
+article(LS, A, rows, meta, E, P, cal, fetch) -> dict(headline, dek, dateline, sections=[dict(title, paras=[...])], overlay, events)
+Sources: Yahoo (futures, global indexes, rates, dollar, oil, gold, bitcoin, VIX, option chains), FRED (2y / 10y yields, 5y breakeven, WTI,
+NY Fed Weekly Economic Index), Helious (news feed, US calendar), the screener's own rows (premarket moves, vector states), the backtest tables
+live_data/overlay_stats.json (research 757b-e) and live_data/event_stats.json (research 758). Every piece degrades to nothing when a feed is down.
+Context only: nothing here changes a trade."""
+import io, os, re, json, numpy as np, pandas as pd
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+MKT = {'ES=F': 'S&P 500 futures', 'NQ=F': 'Nasdaq 100 futures', 'YM=F': 'Dow futures', 'RTY=F': 'Russell 2000 futures'}
+GLOBAL = {'^N225': "Japan's Nikkei", '^HSI': "Hong Kong's Hang Seng", '^GDAXI': "Germany's DAX", '^FTSE': "London's FTSE 100", '^STOXX50E': 'the Euro STOXX 50'}
+CROSS = ['^TNX', 'DX-Y.NYB', 'CL=F', 'GC=F', 'BTC-USD', '^VIX']
+CASH = ['SPY', 'QQQ', 'IWM', 'DIA']
+FED = re.compile(r'\b(Fed|FOMC|Powell|Waller|Williams|Jefferson|Bowman|Barr|Cook|Kugler|Miran|Goolsbee|Logan|Daly|Hammack|Musalem|Schmid|Kashkari|Bostic|Barkin|Collins|Harker|rate cut|rate hike|monetary policy)\b', re.I)
+DEALRX = re.compile(r'\b(acquire|acquisition|merger|merge|buyout|takeover|deal|stake|to buy|agrees to)\b', re.I)
+
+
+def _t(ts):
+    t = pd.Timestamp(ts).tz_convert('America/New_York'); return f"{t:%-I:%M} {'a.m.' if t.hour < 12 else 'p.m.'}"
+
+
+def _pc(v, d=1):
+    return '' if v is None or v != v else (f"{v:+.{d}f}%").replace('-', '−')
+
+
+def _load(name):
+    try: return json.load(open(os.path.join(HERE, 'live_data', name)))
+    except Exception: return {}
+
+
+def _yf(tickers, period='1y'):
+    import yfinance as yf
+    d = yf.download(tickers, period=period, interval='1d', progress=False, auto_adjust=True, group_by='ticker')
+    out = {}
+    for t in tickers:
+        try:
+            x = d[t].dropna(how='all').copy(); x.index = pd.DatetimeIndex(x.index).tz_localize(None) if pd.DatetimeIndex(x.index).tz is not None else pd.DatetimeIndex(x.index)
+            if len(x): out[t] = x
+        except Exception: pass
+    return out
+
+
+def _fred(sid):
+    import requests
+    t = requests.get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}', timeout=30).text
+    d = pd.read_csv(io.StringIO(t)); d.columns = ['date', sid]; d['date'] = pd.to_datetime(d['date']); d[sid] = pd.to_numeric(d[sid], errors='coerce')
+    return d.set_index('date')[sid].dropna()
+
+
+def _chg(x, today):
+    """latest vs prior session close; for futures the latest row is today's live price"""
+    c = x['Close'].dropna()
+    if len(c) < 2: return None, None
+    return float(c.iloc[-1]), float(c.iloc[-1] / c.iloc[-2] - 1) * 100
+
+
+# ================================================================ overlay (research 757b-e): the backdrop, not a selector
+def overlay(LS, rows, Y, fetch=True):
+    """grade 0-4 for the large-cap book, dispersion, the 4 macro measures, high-prob warning; plus what history says for this state"""
+    out = dict(ok=False)
+    if not fetch: return out
+    try:
+        spy = Y['SPY']; D = spy.reset_index(); D.columns = ['dt'] + [c.lower() for c in D.columns[1:]]
+        now = LS.now_et(); D = D[D.dt < now.normalize()] if now.hour < 16 else D                       # completed sessions only
+        spybull = int(LS.vec(D[['dt', 'open', 'high', 'low', 'close']]).reg.iloc[-1] == 1)
+        vx = Y['^VIX']['Close'].dropna(); vx = vx[vx.index < now.normalize()] if now.hour < 16 else vx; vixcalm = int(vx.iloc[-1] <= vx.iloc[-20:].mean())
+        idx = pd.DatetimeIndex(D.dt); sc = pd.Series(D.close.values, index=idx)
+        y2, y10, be5, wti = (_fred(s).reindex(idx).ffill() for s in ('DGS2', 'DGS10', 'T5YIE', 'DCOILWTICO'))
+        rv = (y2.diff() * 100).rolling(20).std(); ratevol = int(rv.iloc[-1] > rv.iloc[-252:].median())
+        corr = float(sc.pct_change().rolling(63).corr(y10.diff()).iloc[-1]); discount = int(corr < 0)
+        w = _fred('WEI'); w = w[w.index <= now.normalize() - pd.Timedelta(days=6)]; growth_slow = int(w.iloc[-1] - w.iloc[-14] < 0)
+        inflrisk = int((be5.iloc[-1] - be5.iloc[-64] > 0) and (wti.iloc[-1] - wti.iloc[-64] > 0))
+        grade = spybull + vixcalm + (1 - growth_slow) + (1 - inflrisk); inten = ratevol + discount + growth_slow + inflrisk
+        out.update(ok=True, spybull=spybull, vixcalm=vixcalm, vix=float(vx.iloc[-1]), vix20=float(vx.iloc[-20:].mean()), ratevol=ratevol, rv2=float(rv.iloc[-1]), discount=discount, corr=corr,
+                   growth_slow=growth_slow, wei=float(w.iloc[-1]), wei13=float(w.iloc[-1] - w.iloc[-14]), inflrisk=inflrisk, grade=grade, intensity=inten, both=int(growth_slow and inflrisk))
+        try:                                                                                            # dispersion of the screener universe (755 / 757d)
+            U = sorted({r['base'] for r in rows if r.get('track') == '15m' and r.get('base') not in ('QQQ', 'SPY')})
+            Z = _yf(U, '2y'); C = pd.DataFrame({t: z['Close'] for t, z in Z.items()}); C = C[C.index < now.normalize()] if now.hour < 16 else C
+            r21 = C / C.shift(21) - 1; ds = r21.std(axis=1).where(r21.notna().sum(axis=1) >= 30)
+            out.update(disp=float(ds.iloc[-1]), disp_med=float(ds.iloc[-252:].median()), disp_low=int(ds.iloc[-1] < ds.iloc[-252:].median()))
+        except Exception as ex: print(f'  ! overlay dispersion: {str(ex)[:60]}')
+        S = _load('overlay_stats.json'); key = f"{ratevol}{discount}{growth_slow}{inflrisk}"
+        out['hist'] = dict(combo=(S.get('combo') or {}).get(key), intensity=(S.get('intensity') or {}).get(str(inten)), all=S.get('all'),
+                           grade=(S.get('grade_taken') or {}).get(str(grade)), disp_edge=S.get('disp_low_edge'), hp_both=S.get('hp_both_on'))
+    except Exception as ex: print(f'  ! overlay: {str(ex)[:80]}'); out['error'] = str(ex)[:120]
+    return out
+
+
+def overlay_paras(O):
+    if not O.get('ok'): return ['The regime read was unavailable this morning.']
+    H = O.get('hist') or {}; c = H.get('combo') or {}; a = H.get('all') or {}; g = H.get('grade')
+    favs = [('SPY’s daily vector is bull' if O['spybull'] else 'SPY’s daily vector is bear'), (f"the VIX ({O['vix']:.1f}) is {'at or below' if O['vixcalm'] else 'above'} its 20-day average ({O['vix20']:.1f})"),
+            ('growth is not slowing' if not O['growth_slow'] else f"the NY Fed’s weekly economic index is lower than 13 weeks ago ({O['wei13']:+.2f})"),
+            ('there is no energy-led inflation pressure' if not O['inflrisk'] else 'breakevens and oil are both rising (energy-led inflation risk)')]
+    p1 = (f"The large-cap book’s conditions grade {O['grade']} of 4: " + '; '.join(favs) + '.')
+    if g: p1 += f" Trades the live book took at grade {O['grade']} averaged {_pc(g[0], 2)} since 2019 and {_pc(g[1], 2)} in 2024-26."
+    if 'disp_low' in O:
+        p1 += (f" Dispersion across the screener’s names is low ({O['disp']:.3f} against a one-year median of {O['disp_med']:.3f}), the one read that helped the book in every era since 2019 (about +0.3% to +0.4% a trade)."
+               if O['disp_low'] else f" Dispersion is high ({O['disp']:.3f} against {O['disp_med']:.3f}); low dispersion has been worth about +0.35% a trade, so this read is not helping today.")
+    tape = ('stocks and yields are moving together, a growth-scare tape' if not O['discount'] else 'stocks fall when yields rise, a discount-rate tape')
+    p2 = (f"Macro intensity is {O['intensity']} of 4: rates are {'jumpy' if O['ratevol'] else 'calm'} (2-year yield moves {O['rv2']:.1f} bp a day), {tape} (63-day correlation {O['corr']:+.2f}), "
+          f"growth is {'slowing' if O['growth_slow'] else 'steady or improving'}, and energy-led inflation risk is {'on' if O['inflrisk'] else 'off'}.")
+    if c and c.get('days'):
+        p2 += (f" Since 2009 this exact mix has come up on {c['days']} trading days; the S&P 500 rose {_pc(c['spy21'])} over the next month ({c['up21']}% of the time) and {_pc(c['spy63'])} over three months ({c['up63']}%), "
+               f"against {_pc(a.get('spy21'))} and {_pc(a.get('spy63'))} on all days.")
+        if c.get('live') is not None: p2 += f" Screener candidates in this mix averaged {_pc(c['live'], 2)} a trade (all: {_pc(a.get('live'), 2)})."
+    p3 = (("Warning for the high-prob bot: growth is slowing and energy-led inflation risk is on together. In that state its learner’s top picks lost money in every era since 2018 (" + ', '.join(_pc(v) for v in (H.get('hp_both') or {}).get('both', [])) + ").")
+          if O['both'] else "No warning for the high-prob bot: growth slowing and energy-led inflation risk are not both on (when they are, its top picks have lost money in every era).")
+    return [p1, p2, p3]
+
+
+# ================================================================ events (research 758)
+def implied_move(tk, when, now):
+    """ATM straddle of the first Yahoo expiry on or after the event, as a share of spot: (pct, dollars, expiry) or None"""
+    try:
+        import yfinance as yf
+        T = yf.Ticker(tk); ex = [pd.Timestamp(e) for e in (T.options or [])]
+        ex = [e for e in ex if e.normalize() >= pd.Timestamp(when).normalize()]
+        if not ex: return None
+        e0 = min(ex); ch = T.option_chain(f'{e0:%Y-%m-%d}'); S = float(T.fast_info['last_price'])
+        def mid(df):
+            k = df.iloc[(df.strike - S).abs().argsort()[:1]]; b, a, l = float(k.bid.iloc[0] or 0), float(k.ask.iloc[0] or 0), float(k.lastPrice.iloc[0] or 0)
+            return (b + a) / 2 if b > 0 and a > 0 else l
+        st = mid(ch.calls) + mid(ch.puts)
+        return (st / S * 100, st, f'{e0:%b %d}') if st > 0 and S > 0 else None
+    except Exception as ex: print(f'  ! implied move {tk}: {str(ex)[:60]}'); return None
+
+
+def _h4_state(LS, H):
+    try:
+        m = H.dt.dt.hour * 60 + H.dt.dt.minute; R = H[(m >= LS.RTH0) & (m < LS.RTH1)].copy()
+        b = np.where(R.dt.dt.hour * 60 + R.dt.dt.minute < 810, 0, 1)
+        B = R.groupby([R.dt.dt.normalize().values, b]).agg(open=('open', 'first'), high=('high', 'max'), low=('low', 'min'), close=('close', 'last'))
+        B['dt'] = [d + pd.Timedelta(hours=13, minutes=30) if k == 0 else d + pd.Timedelta(hours=16) for d, k in B.index]; B = B.reset_index(drop=True); return int(LS.vec(B[['dt', 'open', 'high', 'low', 'close']]).reg.iloc[-1]) if len(B) >= 30 else None
+    except Exception: return None
+
+
+def event_line(LS, p, r, O, now, fetch=True):
+    """one paragraph for a held name with earnings (or deal news) ahead: implied move + what history says for this vector state, grade and 1h/4h context"""
+    ES = _load('event_stats.json'); evs = []
+    try: evs = [e for e in LS.earn_events(p['tk']) if not e[2] and e[0] > now] if fetch else []
+    except Exception: pass
+    nxt = min(evs, key=lambda e: e[0]) if evs else None
+    deal = next((n for n in p.get('news', []) if DEALRX.search(n.get('title', ''))), None)
+    if nxt is None and deal is None: return None
+    s15 = p['read'].get('t15') == 'up'; s1 = p['read'].get('t1h') == 'up'; s4 = _h4_state(LS, r['H']) == 1 if r is not None and r.get('H') is not None else False
+    g = O.get('grade'); gb = None if g is None else ('0-1' if g <= 1 else '2' if g == 2 else '3-4'); mtf = int(s1 and s4)
+    out = []
+    if nxt is not None and (nxt[0] - now).days <= 10:
+        when = f"{nxt[0]:%A, %B %d}" + (' after the close' if nxt[1] else ' before the open')
+        s = f"{p['tk']} reports {when}."
+        im = implied_move(p['tk'], nxt[0].normalize() + pd.Timedelta(days=1) if nxt[1] else nxt[0].normalize(), now) if fetch else None   # an expiry that settles after the reaction
+        if im: s += f" Options price a move of about ±{im[0]:.1f}% (±${im[1]:.2f}) through the {im[2]} expiry."
+        c = ES.get(f"EARN|bull15|g{gb}|mtf{mtf}") if s15 and gb else None
+        if c and c.get('n'):
+            s += (f" History (54 large caps, 2018-26): a stock above its 15-minute vector into earnings at grade {gb} with the hourly and 4-hour {'both bull' if mtf else 'not both bull'} "
+                  f"moved {_pc(c['react'] * 100)} on average the next session (up {c['up'] * 100:.0f}% of the time, average size {c['move'] * 100:.1f}%), was stopped at the first bar {c['stop_open'] * 100:.0f}% of the time, "
+                  f"and holding to the vector exit averaged {_pc((c['hold'] or 0) * 100)} (n {c['n']}).")
+        elif not s15:
+            b = ES.get('EARN|bear15') or {}
+            if b.get('n'): s += f" It is under its 15-minute vector; names in that state moved {_pc(b['react'] * 100)} on average after earnings (n {b['n']})."
+        imp = ES.get('EARN|implied') or {}
+        if imp.get('n'): s += f" Stocks moved more than the options implied {imp['beat'] * 100:.0f}% of the time (median {imp['ratio_med']:.2f}× the implied move), and implied volatility typically drops about 21% after the release."
+        out.append(s)
+    if deal is not None:
+        c = ES.get(f"DEAL|bull15|g{gb}|mtf{mtf}") if s15 and gb else None
+        s = f"Deal news on {p['tk']}: “{deal['title'][:110]}”."
+        if c and c.get('n'): s += f" After deal 8-Ks, names above their 15-minute vector at grade {gb} moved {_pc(c['react'] * 100)} the next session and holding to the vector exit averaged {_pc((c['hold'] or 0) * 100)} (n {c['n']}); deal news rarely moves implied volatility."
+        out.append(s)
+    return ' '.join(out) if out else None
+
+
+# ================================================================ the article
+def _premarket(LS, rows):
+    """screener names: last price vs the prior regular-hours close (premarket move)"""
+    out = []
+    for r in rows:
+        try:
+            if r.get('track') != '15m' or r.get('base') in ('QQQ', 'SPY') or r.get('H') is None: continue
+            H = r['H']; m = H.dt.dt.hour * 60 + H.dt.dt.minute; R = H[(m >= LS.RTH0) & (m < LS.RTH1)]
+            today = LS.now_et().normalize(); prev = R[R.dt < today]
+            if not len(prev): continue
+            pc = float(prev.close.iloc[-1]); last = float(H.close.iloc[-1])
+            out.append((r['base'], (last / pc - 1) * 100, last))
+        except Exception: pass
+    return sorted(out, key=lambda z: -abs(z[1]))
+
+
+def _headline_for(LS, tk, items):
+    pat = rf'\b{re.escape(tk)}\b' + (f"|{LS.HEL_NAMES[tk]}" if tk in getattr(LS, 'HEL_NAMES', {}) else '')
+    for it in items:
+        if re.search(pat, f"{it.get('title', '')} {it.get('text', '')}", re.I): return it
+    return None
+
+
+def article(LS, A, rows, meta, E, P, cal, fetch=True):
+    now = LS.now_et(); day = f'{now:%A}'; items = []
+    try: items = LS.helious('/v1/feed', dict(limit=100)).get('data', {}).get('items', []) if fetch else []
+    except Exception: pass
+    Y = {}
+    if fetch:
+        try: Y = _yf(list(MKT) + list(GLOBAL) + CROSS + CASH, '1y')
+        except Exception as ex: print(f'  ! news markets: {str(ex)[:60]}')
+    fut = {t: _chg(Y[t], now) for t in MKT if t in Y}; glob_ = {t: _chg(Y[t], now) for t in GLOBAL if t in Y}; X = {t: _chg(Y[t], now) for t in CROSS if t in Y}
+    cash = {}
+    for t in CASH:
+        if t in Y:
+            c = Y[t]['Close'].dropna(); c = c[c.index < now.normalize()] if now.hour < 16 else c
+            if len(c) > 2: cash[t] = (float(c.iloc[-1] / c.iloc[-2] - 1) * 100, float(c.iloc[-1] / c.max() - 1) * 100, c.idxmax())
+    O = overlay(LS, rows, Y, fetch) if Y else dict(ok=False)
+    # ---- headline + lede
+    es, nq = (fut.get('ES=F') or (None, None))[1], (fut.get('NQ=F') or (None, None))[1]
+    tone = None if es is None else ('rise' if es > 0.25 else 'slip' if es < -0.25 else 'hold steady')
+    hi_cal = [e for e in cal if e.get('impact') == 'High' and 'auction' not in str(e.get('title', '')).lower()]
+    driver = None
+    if X.get('^TNX') and Y.get('^TNX') is not None and len(Y['^TNX']['Close'].dropna()) > 1:
+        t = Y['^TNX']['Close'].dropna(); bp = float(t.iloc[-1] - t.iloc[-2]) * (10 if t.iloc[-1] > 20 else 100)
+        if abs(bp) >= 4: driver = f"Treasury yields {'climb' if bp > 0 else 'fall'}"
+    if driver is None and X.get('CL=F') and abs(X['CL=F'][1]) >= 2: driver = f"oil {'jumps' if X['CL=F'][1] > 0 else 'slides'}"
+    if driver is None and hi_cal: driver = f"investors await {hi_cal[0].get('title', 'data')}"
+    pm = _premarket(LS, rows) if fetch else []; big = [z for z in pm if abs(z[1]) >= 3][:1]
+    head = 'Stock futures ' + (tone or 'mixed') + (f" as {driver}" if driver else '') + (f"; {big[0][0]} {'jumps' if big[0][1] > 0 else 'drops'} {abs(big[0][1]):.0f}% premarket" if big else '')
+    dek = []
+    if O.get('ok'): dek.append(f"Large-cap conditions grade {O['grade']}/4 · macro intensity {O['intensity']}/4" + (' · high-prob warning on' if O.get('both') else ''))
+    if P: dek.append(f"{len(P)} of {meta['slots']} slots held")
+    lede = []
+    if es is not None:
+        lede.append(f"U.S. stock index futures were {'higher' if es > 0.1 else 'lower' if es < -0.1 else 'little changed'} on {day} morning, with S&P 500 futures {_pc(es, 2)} and Nasdaq 100 futures {_pc(nq, 2)}"
+                    + (f", as {driver if driver.startswith('Treasury') else driver[0].lower() + driver[1:]}" if driver and not driver.startswith('investors') else '') + '.')
+    if hi_cal: lede.append('Traders are watching ' + ', '.join(f"{e.get('title', '')} at {_t(e['datetime_utc'])}" for e in hi_cal[:3]) + ' ET.')
+    if 'SPY' in cash and 'QQQ' in cash:
+        s, q = cash['SPY'], cash['QQQ']
+        lede.append(f"In the previous session the S&P 500 ETF {'rose' if s[0] > 0 else 'fell'} {abs(s[0]):.1f}% and the Nasdaq 100 ETF {'rose' if q[0] > 0 else 'fell'} {abs(q[0]):.1f}%, leaving the S&P {abs(s[1]):.1f}% below its {s[2]:%B %-d} high"
+                    + (" and the Nasdaq 100 " + f"{abs(q[1]):.1f}% below its" + f" {q[2]:%B %-d} peak." if q[1] < -0.5 else '.'))
+    secs = []
+    # ---- markets & macro
+    mp = []
+    bits = []
+    if X.get('^TNX'):
+        t = Y['^TNX']['Close'].dropna(); sc = 10 if t.iloc[-1] > 20 else 1; bp = float(t.iloc[-1] - t.iloc[-2]) * 100 / sc
+        bits.append(f"The 10-year Treasury yield {'rose' if bp > 0.5 else 'fell' if bp < -0.5 else 'held'}" + (f" {abs(bp):.0f} basis points" if abs(bp) >= 0.5 else '') + f" to {t.iloc[-1] / sc:.2f}%")
+    if X.get('DX-Y.NYB'): bits.append(f"the dollar index {'gained' if X['DX-Y.NYB'][1] > 0 else 'slipped'} {abs(X['DX-Y.NYB'][1]):.1f}% to {X['DX-Y.NYB'][0]:.2f}")
+    if bits: mp.append('; '.join(bits) + '.')
+    bits = []
+    if X.get('CL=F'): bits.append(f"U.S. crude {'rose' if X['CL=F'][1] > 0 else 'fell'} {abs(X['CL=F'][1]):.1f}% to ${X['CL=F'][0]:.2f} a barrel")
+    if X.get('GC=F'): bits.append(f"gold {'gained' if X['GC=F'][1] > 0 else 'lost'} {abs(X['GC=F'][1]):.1f}% to ${X['GC=F'][0]:,.0f}")
+    if X.get('BTC-USD'): bits.append(f"bitcoin {'rose' if X['BTC-USD'][1] > 0 else 'fell'} {abs(X['BTC-USD'][1]):.1f}% to ${X['BTC-USD'][0]:,.0f}")
+    if bits: mp.append(bits[0][0].upper() + '; '.join(bits)[1:] + '.')
+    if X.get('^VIX'): mp.append(f"The Cboe Volatility Index, Wall Street’s fear gauge, stood at {X['^VIX'][0]:.1f}" + (f", {'up' if X['^VIX'][1] > 0 else 'down'} {abs(X['^VIX'][1]):.0f}%" if abs(X['^VIX'][1]) >= 3 else '') + '.')
+    g = [f"{n} {'rose' if v[1] > 0 else 'fell'} {abs(v[1]):.1f}%" for t, n in GLOBAL.items() if (v := glob_.get(t)) and v[1] is not None]
+    if g: mp.append('Overseas, ' + ', '.join(g[:-1]) + (' and ' if len(g) > 1 else '') + g[-1] + '.')
+    if E:
+        sec = sorted([t for t in E if t not in ('SPY', 'QQQ')], key=lambda t: -E[t]['r1'])
+        if len(sec) >= 4:
+            try:
+                from daily_report import ETF_NAME
+                mp.append(f"In the last session {ETF_NAME.get(sec[0], sec[0]).lower()} ({_pc(E[sec[0]]['r1'] * 100)}) and {ETF_NAME.get(sec[1], sec[1]).lower()} ({_pc(E[sec[1]]['r1'] * 100)}) led the S&P sectors, while "
+                          f"{ETF_NAME.get(sec[-1], sec[-1]).lower()} ({_pc(E[sec[-1]]['r1'] * 100)}) lagged; {sum(E[t]['d'] == 1 for t in sec)} of {len(sec)} sectors are in a daily uptrend.")
+            except Exception: pass
+    secs.append(dict(title='Markets and macro', paras=[' '.join(mp)] if mp else ['Cross-asset quotes were unavailable this morning.']))
+    # ---- calendar & Fed
+    cp = []
+    if cal:
+        L = []
+        for e in cal[:8]:
+            f = e.get('forecast') or e.get('consensus') or e.get('estimate'); pv = e.get('previous'); ac = e.get('actual')
+            L.append(f"{e.get('title', '')} ({_t(e['datetime_utc'])} ET" + (f"; forecast {f}" if f else '') + (f", previous {pv}" if pv else '') + (f"; actual {ac}" if ac else '') + ')')
+        cp.append('On the U.S. calendar: ' + '; '.join(L) + '.')
+    else: cp.append('There are no high-impact U.S. releases on the calendar today.')
+    fed = [it for it in items if FED.search(f"{it.get('title', '')}")][:3]
+    fedcal = [e for e in cal if FED.search(str(e.get('title', ''))) and not re.search(r'Index|Survey|Manufacturing|Outlook|Activity|Production|Services', str(e.get('title', '')), re.I)]
+    if fedcal: cp.append('Fed events today: ' + '; '.join(f"{e.get('title', '')} at {_t(e['datetime_utc'])} ET" for e in fedcal[:3]) + '.')
+    if fed: cp.append('On the Fed: ' + ' '.join(f"“{it.get('title', '')[:140]}”" + (f" ({it['helious_read'][:120]})" if it.get('helious_read') else '') + '.' for it in fed[:2]))
+    if O.get('ok'): cp.append(f"Two-year yields have been moving {O['rv2']:.1f} basis points a day over the past month, {'above' if O['ratevol'] else 'below'} their usual pace, a sign of how much policy news is driving markets.")
+    secs.append(dict(title='Calendar and the Fed', paras=[' '.join(cp)]))
+    # ---- movers & earnings
+    mv = []
+    for tk, chg, last in [z for z in pm if abs(z[1]) >= 2][:6]:
+        it = _headline_for(LS, tk, items)
+        mv.append(f"{tk} {'rose' if chg > 0 else 'fell'} {abs(chg):.1f}% to {last:.2f} in premarket trading" + (f" after “{it.get('title', '')[:120]}”" if it else '') + '.')
+    held = {p['tk'] for p in P}
+    try:
+        ratios = {k: v for k, v in (meta.get('ratios') or {}).items() if v == v}
+        watch = list(held) + [t for t in sorted(ratios, key=lambda t: -ratios[t]) if t not in held][:15]
+        er = []
+        for t in watch:
+            try:
+                ev = [e for e in LS.earn_events(t) if not e[2] and now.normalize() <= e[0] <= now.normalize() + pd.Timedelta(days=1, hours=23)] if fetch else []
+                if ev: er.append(f"{t} ({ev[0][0]:%a} {'after the close' if ev[0][1] else 'before the open'})")
+            except Exception: pass
+        if er: mv.append('Reporting today or tomorrow among the names we watch: ' + ', '.join(er) + '. Earnings is the one filing that reliably moves implied volatility: it falls about 21% after the release on average, while deal and other 8-Ks leave it roughly unchanged.')
+    except Exception: pass
+    top = sorted(items, key=lambda it: -abs(it.get('score', 0) or 0))[:3]
+    if top: mv.append('Elsewhere in the news: ' + ' '.join(f"“{it.get('title', '')[:130]}”" + (f" — {it['helious_read'][:120]}" if it.get('helious_read') else '') + '.' for it in top))
+    secs.append(dict(title='Movers and earnings', paras=mv or ['No stock we track is moving 2% or more before the bell.']))
+    # ---- our book & the backdrop
+    bp = overlay_paras(O)
+    rmap = {r['base']: r for r in rows}
+    for p in P:
+        s = (f"{p['tk']} is {_pc(p['pnl'])} since entry at {p['entry']:.2f} (best {_pc(p['peak'])}), with its stop at {p['stop']:.2f} on {'an hourly' if p['basis'] == 'hourly' else 'a 15-minute'} close"
+             + (' and the price already below it, so it sells at the open.' if p.get('selling') else '.'))
+        try:
+            ev = event_line(LS, p, rmap.get(p['tk']), O, now, fetch)
+            if ev: s += ' ' + ev
+        except Exception as ex: print(f'  ! event line {p["tk"]}: {str(ex)[:60]}')
+        bp.append(s)
+    if not P: bp.append('The book is flat this morning.')
+    secs.append(dict(title='Our book and the backdrop', paras=bp))
+    return dict(headline=head, dek=' · '.join(dek), dateline=f"NEW YORK, {now:%B %-d} (L'Argent Parle) —", lede=' '.join(lede) or 'Market data was unavailable this morning.',
+                sections=secs, overlay=O, asof=f'{now:%Y-%m-%d %H:%M}')

@@ -124,6 +124,9 @@ body,button,input,select,table,th,td{font-style:italic}
 .brief-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:12px;font-size:15px;line-height:1.5;color:#cfcbc2}
 .brief-list li{padding-left:16px;position:relative}.brief-list li::before{content:'';position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
 .brief-list b{color:#ece6d4;font-weight:600}
+.wire .wire-head{font-size:28px;line-height:1.2;margin:0 0 8px;color:#ece6d4;font-weight:600}.wire .wire-dek{font-size:14px;color:var(--gold);margin:0 0 14px;letter-spacing:.02em}
+.wire .wire-dl{font-weight:700;letter-spacing:.04em;color:#ece6d4}.wire p{font-size:15px;line-height:1.62}.wire h3{margin:24px 0 8px}
+@media (max-width:640px){.wire .wire-head{font-size:22px}}
 .brief .held td:first-child{color:var(--gold)}
 @media (max-width:700px){.mkt-grid{grid-template-columns:1fr}.essay p{font-size:17px;text-align:left}.cur{font-size:44px}.rng-cells{grid-template-columns:repeat(2,minmax(0,1fr))}.rng-cells .r{text-align:left}.rng7 .mid{grid-column:1 / -1;order:-1;border:none;border-bottom:1px solid var(--line);padding-bottom:6px}}
 @media (max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.holds{grid-template-columns:repeat(3,minmax(0,1fr))}.hwrap,main{padding-left:16px;padding-right:16px}.ph h1{font-size:40px}.chartbox{height:420px}}
@@ -569,6 +572,15 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
         '<div class="r"><i>Assumed high' + tm + '</i><b class="up">' + f2(aH) + '</b>wide ' + f2(aHw) + '</div></div>' +
       '<p class="rng-note">' + esc(t) + '</p></div>';
   }
+  function renderArticle(W) {                            // Dec 17 2026: wire-service news report (market_news.article)
+    if (!W || !W.headline) return '';
+    var h = '<article class="essay wire"><h2 class="wire-head">' + esc(W.headline) + '</h2>' + (W.dek ? '<p class="wire-dek">' + esc(W.dek) + '</p>' : '') +
+      '<p class="dropcap"><span class="wire-dl">' + esc(W.dateline || '') + '</span> ' + esc(W.lede || '') + '</p>';
+    (W.sections || []).forEach(function (s) {
+      h += '<h3>' + esc(s.title) + '</h3>' + (s.paras || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    });
+    return h + '<p class="note">Context, not a signal: rules decide every buy and sell. History figures come from the research ledger (757-758) and update when the tables do.</p></article>';
+  }
   function renderBrief(B) {                              // 'The day' newsletter (daily_report._brief): tables for numbers, bullets for reasons
     if (!B || !B.blocks) return '';
     var segs = function (L) { return (L || []).map(function (s) { return s[1] ? '<b>' + esc(s[0]) + '</b>' : esc(s[0]); }).join(''); };
@@ -602,6 +614,7 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
     var extra = isToday ? Object.keys(live).filter(function (t) { return !inNote[t]; }) : [];
     var h = '<div class="dateline"><span>' + esc(A.date) + ' · written ' + esc(A.time) + ' ET</span><span>' + NP.length + ' of ' + (A.slots || S.slots) + ' slots held at the note</span></div>';
     if (!isToday) h += '<p class="closed-note">The latest note, from ' + esc(A.date) + '. The next one is written at 09:00 ET on the next trading day; until then each chart shows that session in full, the model’s assumed range against what the day realized.</p>';
+    h += renderArticle(A.article);
     h += renderBrief(A.brief);
     h += '<div class="essay"><h3>The market</h3><p class="dropcap">' + esc(A.market) + '</p><div class="mkt-grid"><div class="scroll"><table class="mini"><thead><tr><th>Sector</th><th>Daily</th><th>Weekly</th><th class="r">5 days</th><th class="r">1 month</th></tr></thead><tbody>' +
       (A.sectors || []).map(function (s) { return '<tr><td class="' + (s.mine ? 'mine' : '') + '">' + esc(s.name) + (s.mine ? ' ·' : '') + '</td><td class="' + (s.d === 'up' ? 'up' : 'dn') + '">' + esc(s.d) + '</td><td class="' + (s.w === 'up' ? 'up' : 'dn') + '">' + esc(s.w) + '</td><td class="r ' + cls(s.r5) + '">' + pct(s.r5) + '</td><td class="r ' + cls(s.r21) + '">' + pct(s.r21) + '</td></tr>'; }).join('') +
