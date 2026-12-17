@@ -1,0 +1,24 @@
+755d: DISP trend-regime share by year (S&P names): 2018 37% 2019 48% 2020 34% 2021 68% 2022 36% 2023 53% 2024 52% 2025 31% 2026 33%
+  scored POOL
+Crumb fetch rate-limited (HTTP 429), continuing without crumb
+
+755d mechanism (REJ - BRK per flip, 720-style net, vector exit):
+  ALL S&P daily flips: n 12929, REJ 1106, BRK 6776, not aligned 5047
+     2018: trend: REJ +1.44% (n 26) BRK +0.20% (n 257) | rot: REJ -0.92% (n 82) BRK -1.81% (n 405)
+     19-21: trend: REJ +4.19% (n 157) BRK +2.77% (n 1274) | rot: REJ +5.02% (n 200) BRK +2.40% (n 1255)
+     22-23: trend: REJ +5.29% (n 111) BRK +3.50% (n 567) | rot: REJ +3.37% (n 204) BRK -0.07% (n 779)
+     24-26: trend: REJ +1.60% (n 118) BRK +3.17% (n 896) | rot: REJ +4.63% (n 206) BRK +1.44% (n 1324)
+     MECHANISM (train 19-21 rot +2.62% vs trend +1.42%; test 18+22+ rot +2.73% vs trend +0.36%) -> holds
+  HP candidates (top 20% + VIX gate): n 1873, REJ 158, BRK 997, not aligned 718
+     2018: trend: REJ -2.56% (n 6) BRK -2.47% (n 51) | rot: REJ -3.48% (n 15) BRK -3.61% (n 48)
+     19-21: trend: REJ +5.35% (n 27) BRK +2.44% (n 177) | rot: REJ +6.62% (n 30) BRK +7.46% (n 209)
+     22-23: trend: REJ +14.41% (n 14) BRK +6.76% (n 89) | rot: REJ +54.14% (n 13) BRK +6.54% (n 79)
+     24-26: trend: REJ +1.87% (n 17) BRK +5.89% (n 167) | rot: REJ +1.14% (n 36) BRK +7.04% (n 177)
+     MECHANISM (train 19-21 rot -0.84% vs trend +2.90%; test 18+22+ rot +5.60% vs trend +1.14%) -> fails
+
+755d books from 2018-06-12 (1873 HP candidates; SOFT drops 64, HARD keeps 578)
+  HP       trades  178 | CAGR +21.1% Sharpe 1.12 maxDD -22.2% | 19-21 +34.9% 22-23 +22.8% 24-26 +15.3%
+  HP_SOFT  trades  178 | CAGR +20.5% Sharpe 1.09 maxDD -23.1% | 19-21 +34.8% 22-23 +21.0% 24-26 +15.0%
+  HP_HARD  trades  158 | CAGR +11.0% Sharpe 0.73 maxDD -24.4% | 19-21 +5.1% 22-23 +15.6% 24-26 +21.4%
+  HP_SOFT vs HP: Sharpe 1.09 vs 1.12, DD -23.1% vs -22.2%, eras 0/3, P 22% -> fail
+  HP_HARD vs HP: Sharpe 0.73 vs 1.12, DD -24.4% vs -22.2%, eras 1/3, P 6% -> fail
