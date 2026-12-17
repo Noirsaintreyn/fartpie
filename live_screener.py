@@ -907,6 +907,11 @@ def write_site_snapshot(rows, meta):
     try:                                                                            # Dec 17 2026: the high-prob and sub-$5 books next to the large-cap one
         import market_news as MN; snap['books'] = MN.books_snapshot(LIVE, snap)
     except Exception as e: print(f'  ! site books: {str(e)[:80]}')
+    try:                                                                            # Dec 17 2026 (Rey): degencap.uk News & Events and Neg Gamma tabs (display only, cached)
+        import site_extras as SX; snap['news'] = SX.news_block(sys.modules[__name__], rows, meta, snap)
+    except Exception as e: print(f'  ! site news: {str(e)[:80]}')
+    try: import site_extras as SX; snap['ng'] = SX.ng_block(sys.modules[__name__], rows)
+    except Exception as e: print(f'  ! site ng: {str(e)[:80]}')
     tmp = f'{LIVE}/site_snapshot.json.tmp'; json.dump(snap, open(tmp, 'w')); os.replace(tmp, f'{LIVE}/site_snapshot.json')
 
 # ================================================================ cards
@@ -1257,6 +1262,8 @@ def post_neg_gamma(r, path):
             else: cap += '\n' + CAT.report(base, extra=None)
         except Exception as e: print(f'  ! catalyst report: {str(e)[:60]}')
         post(cap, files, channel=tgt, hook=hook)
+        try: import site_extras as SX; SX.log_ng(LIVE, now_et(), base, track, [OM.LABEL[x] for x in tg], r.get('last'), [OM.LABEL[k] for k in held])   # Dec 17 2026: for the site's Neg Gamma tab
+        except Exception as e: print(f'  ! ng log: {str(e)[:60]}')
     except Exception as e: print(f'  ! signal-model post: {str(e)[:60]}')
 
 def signal_card(r, meta, path):
