@@ -1,0 +1,13 @@
+778: 17032 candidates; cuts (2019-21): ATRP15 0.003447 / 0.005335, RVOL15 1.619 / 4.135, HARX 1.003 / 1.101; HARX > 1 on 63%
+  ATRP15: low +0.22% w31% | mid +0.36% w31% | high +0.31% w36% || high-low 19-21 +0.33% / 22-23 -0.12% / 24-26 +0.11%
+  RVOL15: low +0.34% w30% | mid +0.24% w33% | high +0.33% w34% || high-low 19-21 +0.28% / 22-23 +0.05% / 24-26 -0.14%
+  HARX: low +0.33% w34% | mid +0.37% w32% | high +0.18% w32% || high-low 19-21 -0.57% / 22-23 +0.02% / 24-26 -0.10%
+  full cells: 81, median n 187, with n >= 30: 79
+   2|high|high|high     {'n': 111, 'won': 33, 'mean': -0.1, 'best10': 8.81, 'n24': 54, 'mean24': 0.08}
+   2|high|high|mid      {'n': 156, 'won': 62, 'mean': 1.06, 'best10': 14.82, 'n24': 95, 'mean24': 1.06}
+   2|low|low|low        {'n': 70, 'won': 16, 'mean': -0.18, 'best10': 2.71, 'n24': 33, 'mean24': -0.24}
+   3-4|high|high|high   {'n': 59, 'won': 20, 'mean': 0.76, 'best10': 12.36, 'n24': 35, 'mean24': -0.12}
+   0-1|low|low|low      {'n': 19, 'won': 5, 'mean': 0.46, 'best10': 7.13, 'n24': 11, 'mean24': -0.23}
+-> live_data/context_stats.json
+PERSISTENCE (cells from 2019-23 -> 2024-26 flips, n 9069): top third of past cell means +0.35% (win 33%) vs bottom third +0.29% (win 33%); Spearman cell-mean vs return +0.000
+  cell-level correlation past vs 2024-26 mean (cells with n >= 30 both): +0.20 over 70 cells
