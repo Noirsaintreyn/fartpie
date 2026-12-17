@@ -89,7 +89,7 @@ def overlay(LS, rows, Y, fetch=True):
         S = _load('overlay_stats.json'); key = f"{ratevol}{discount}{growth_slow}{inflrisk}"
         out['hist'] = dict(combo=(S.get('combo') or {}).get(key), intensity=(S.get('intensity') or {}).get(str(inten)), all=S.get('all'),
                            grade=(S.get('grade_taken') or {}).get(str(grade)), disp_edge=S.get('disp_low_edge'), hp_both=S.get('hp_both_on'))
-        out['tables'] = dict(grade=S.get('grade_taken'), intensity={k: dict(spy63=v.get('spy63'), up63=v.get('up63'), days=v.get('days')) for k, v in (S.get('intensity') or {}).items()},
+        out['tables'] = dict(grade=S.get('grade_taken'), grade_win=S.get('grade_win'), intensity={k: dict(spy63=v.get('spy63'), up63=v.get('up63'), days=v.get('days')) for k, v in (S.get('intensity') or {}).items()},
                              breadth=S.get('breadth_hp'))
         try:                                                                                            # 759 / 764: S&P breadth from the high-prob bot's daily scan
             br = pd.Series((json.load(open(os.path.join(getattr(LS, 'LIVE', 'live'), 'highprob_state.json'))).get('breadth') or {})).sort_index()
@@ -471,7 +471,9 @@ def regime_card(W, path):
         lo, hi = np.nanmin(np.r_[v, 0]), np.nanmax(np.r_[v, 0]); pad = (hi - lo) * .28 or 1; ax.set_ylim(lo - (pad if lo < 0 else pad * .2), hi + pad)
         ax.set_title(title, color=T1, fontsize=10.5, loc='left', pad=18, fontweight='bold'); ax.text(0, 1.02, sub, color=MUT, fontsize=8.2, transform=ax.transAxes)
     g = TB.get('grade') or {}
-    if g: bars([.05, .08, .26, .5], [f'{k}/4' for k in '01234'], [(g.get(k) or [None])[0] for k in '01234'], O['grade'], 'Large-cap trades by grade', 'avg trade the live book took, since 2019 · 2, 3 and 4 trade alike; 0-1 is the weak zone', notes=None)
+    gw = TB.get('grade_win') or {}
+    if g: bars([.05, .08, .26, .5], [f'{k}/4' + (f"\n{gw[k][0]}% win\nn {gw[k][1]:,}" if k in gw else '') for k in '01234'], [(g.get(k) or [None])[0] for k in '01234'], O['grade'], 'Large-cap trades by grade',
+               'avg trade taken, since 2019 · 0-1 weak, 2-4 alike', notes=None)
     it = TB.get('intensity') or {}
     if it: bars([.375, .08, .26, .5], [f'{k}/4' for k in '01234'], [(it.get(k) or {}).get('spy63') for k in '01234'], O['intensity'], 'S&P 500 next 3 months by macro intensity', 'avg return, since 2009 (days in that state below)',
                 fmt='{:+.1f}%', notes=[f"{(it.get(k) or {}).get('days', 0)}d" + (' · thin' if (it.get(k) or {}).get('days', 0) < 100 else '') for k in '01234'],

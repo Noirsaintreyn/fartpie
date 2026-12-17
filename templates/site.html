@@ -614,7 +614,8 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
     var h = '<div class="essay"><h3>Regime board</h3><p class="sub">Each tile says whether that read is helping today. The charts show what history says, with today’s state in gold. Context, not a signal.</p><div class="rg-tiles">' +
       tl.map(function (t) { return '<div class="rg-tile"><i>' + esc(t[0]) + '</i><b>' + esc(t[1]) + '</b><span class="' + (t[2] ? 'up' : 'dn') + '">' + (t[2] ? '✓ helping' : '✗ not helping') + '</span></div>'; }).join('') + '</div><div class="rg-charts">';
     var g = T.grade || {}, ks = ['0', '1', '2', '3', '4'];
-    if (T.grade) h += svgBars('Large-cap trades by grade', 'avg trade the live book took, since 2019. 2, 3 and 4 trade alike; 0-1 is the weak zone', ks.map(function (k) { return k + '/4'; }), ks.map(function (k) { return g[k] ? g[k][0] : null; }), O.grade, f2p);
+    var gw = T.grade_win || {};
+    if (T.grade) h += svgBars('Large-cap trades by grade', 'avg trade the live book took, since 2019. 2, 3 and 4 trade alike; 0-1 is the weak zone', ks.map(function (k) { return k + '/4' + (gw[k] ? '\n' + gw[k][0] + '% win' : ''); }), ks.map(function (k) { return g[k] ? g[k][0] : null; }), O.grade, f2p, ks.map(function (k) { return gw[k] ? 'n ' + gw[k][1].toLocaleString() : ''; }));
     var it = T.intensity || {};
     if (T.intensity) h += svgBars('S&P 500, next 3 months, by macro intensity', 'avg return since 2009; days in each state below (thin = under 100 days)', ks.map(function (k) { return k + '/4'; }), ks.map(function (k) { return it[k] ? it[k].spy63 : null; }), O.intensity, f1p, ks.map(function (k) { return it[k] ? it[k].days + 'd' + (it[k].days < 100 ? ' · thin' : '') : ''; }));
     (W.events || []).forEach(function (e) {
