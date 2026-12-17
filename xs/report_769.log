@@ -1,0 +1,41 @@
+769: 490 S&P names; window 2024-04-17 -> Dec 16 2026; RIGHT cut >= +73%, WRONG cut <= -12%; doubled 115, broken 47
+  RIGHT (top 20%) (n 98) medians
+   BH       CAGR +33.5%  maxDD -36%  trades 1  hold nand  capture 100%  | 2025 +39.7% / 2026 +23.1%
+   H4/H4    CAGR +17.7%  maxDD -32%  trades 14  hold 29d  capture 55%  | 2025 +22.3% / 2026 +11.5%
+   H4(D)/D  CAGR +8.0%  maxDD -25%  trades 3  hold 78d  capture 24%  | 2025 +3.8% / 2026 +2.2%
+   H4/W     CAGR +21.8%  maxDD -35%  trades 3  hold 155d  capture 66%  | 2025 +9.2% / 2026 +15.7%
+   H4(W)/W  CAGR +10.8%  maxDD -31%  trades 2  hold 178d  capture 29%  | 2025 +4.9% / 2026 +15.1%
+   D/D      CAGR +15.4%  maxDD -32%  trades 7  hold 59d  capture 48%  | 2025 +18.5% / 2026 +8.5%
+   W/W      CAGR +13.7%  maxDD -34%  trades 2  hold 212d  capture 42%  | 2025 +18.7% / 2026 +17.9%
+  DOUBLED (2x) (n 115) medians
+   BH       CAGR +31.6%  maxDD -38%  trades 1  hold nand  capture 100%  | 2025 +38.8% / 2026 +15.2%
+   H4/H4    CAGR +17.2%  maxDD -33%  trades 14  hold 28d  capture 60%  | 2025 +23.3% / 2026 +8.2%
+   H4(D)/D  CAGR +5.9%  maxDD -26%  trades 3  hold 77d  capture 23%  | 2025 +2.1% / 2026 +0.0%
+   H4/W     CAGR +16.7%  maxDD -37%  trades 4  hold 122d  capture 55%  | 2025 +2.6% / 2026 +7.9%
+   H4(W)/W  CAGR +4.7%  maxDD -33%  trades 2  hold 162d  capture 22%  | 2025 +0.0% / 2026 +7.1%
+   D/D      CAGR +14.0%  maxDD -34%  trades 7  hold 58d  capture 53%  | 2025 +18.4% / 2026 +1.8%
+   W/W      CAGR +11.4%  maxDD -36%  trades 2  hold 198d  capture 40%  | 2025 +14.3% / 2026 +9.2%
+  WRONG (bottom 20%) (n 98) medians
+   BH       CAGR -12.7%  maxDD -54%  trades 1  hold nand  | 2025 -15.5% / 2026 -17.8%
+   H4/H4    CAGR -9.5%  maxDD -38%  trades 15  hold 17d  | 2025 -13.0% / 2026 -10.4%
+   H4(D)/D  CAGR -2.7%  maxDD -17%  trades 2  hold 32d  | 2025 -2.9% / 2026 -1.2%
+   H4/W     CAGR -7.1%  maxDD -33%  trades 9  hold 26d  | 2025 -9.8% / 2026 -4.0%
+   H4(W)/W  CAGR -4.2%  maxDD -19%  trades 1  hold 73d  | 2025 +0.0% / 2026 +0.0%
+   D/D      CAGR -9.6%  maxDD -36%  trades 8  hold 29d  | 2025 -10.0% / 2026 -13.6%
+   W/W      CAGR -6.3%  maxDD -26%  trades 2  hold 48d  | 2025 -10.4% / 2026 -0.7%
+  BROKEN (<= -30%) (n 47) medians
+   BH       CAGR -19.1%  maxDD -62%  trades 1  hold nand  | 2025 -21.3% / 2026 -29.4%
+   H4/H4    CAGR -12.4%  maxDD -44%  trades 15  hold 17d  | 2025 -14.2% / 2026 -21.4%
+   H4(D)/D  CAGR -4.5%  maxDD -19%  trades 2  hold 24d  | 2025 -6.2% / 2026 -2.4%
+   H4/W     CAGR -7.3%  maxDD -34%  trades 10  hold 20d  | 2025 -9.8% / 2026 -4.1%
+   H4(W)/W  CAGR -3.4%  maxDD -16%  trades 1  hold 52d  | 2025 +0.0% / 2026 +0.0%
+   D/D      CAGR -13.1%  maxDD -39%  trades 8  hold 26d  | 2025 -13.6% / 2026 -18.8%
+   W/W      CAGR -6.0%  maxDD -21%  trades 1  hold 40d  | 2025 -9.9% / 2026 +0.0%
+  ALL (n 490) medians
+   BH       CAGR +7.7%  maxDD -36%  trades 1  hold nand  | 2025 +7.1% / 2026 +4.2%
+   H4/H4    CAGR -0.1%  maxDD -30%  trades 15  hold 24d  | 2025 -2.2% / 2026 -1.5%
+   H4(D)/D  CAGR -0.6%  maxDD -19%  trades 3  hold 52d  | 2025 -0.3% / 2026 -1.2%
+   H4/W     CAGR +0.6%  maxDD -31%  trades 7  hold 57d  | 2025 -5.1% / 2026 -1.9%
+   H4(W)/W  CAGR -2.2%  maxDD -23%  trades 1  hold 134d  | 2025 +0.0% / 2026 +0.0%
+   D/D      CAGR -0.7%  maxDD -30%  trades 8  hold 43d  | 2025 -3.2% / 2026 -3.2%
+   W/W      CAGR -2.8%  maxDD -27%  trades 2  hold 112d  | 2025 -5.1% / 2026 +0.0%
