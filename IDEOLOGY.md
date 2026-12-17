@@ -3381,3 +3381,13 @@ Rules (vector exit only, fills at the signal close, 2bp per side per leg, short 
  P2 CONFIRMED: enter on the first close where the spread vector is bull AND the long leg's daily vector is bull AND the short leg's is bear; exit when the spread vector flips bear.
  L LONG LEG: the long leg alone on its daily vector (the "no short" alternative the long/short paper says to compare against).
 Reported per pair and for an equal-weight book of the five (NRG as L): trades, win %, mean / median trade, CAGR, Sharpe (daily MTM), max DD, time in market; by era 2018 / 19-21 / 22-23 / 24-26 and train 19-21 vs test 2018 + 2022+. No pass rule (descriptive); the honest test of the method would be the same rules on pairs chosen without hindsight (offered, not run here).
+766 RESULTS (xs/report_766.log; daily 2018-01 -> 2026-12-16). Descriptive; pairs picked with hindsight.
+ Per pair, P1 spread vector / P2 confirmed / L long leg alone - CAGR (Sharpe, max DD):
+  HWM/JBHT +7.0% (0.37, -61%) / +4.2% (0.29, -63%) / L HWM +20.1% (0.79, -47%); P1 eras 2018 +31 / 19-21 -12 / 22-23 -7 / 24-26 +34%.
+  JBL/FLEX +3.0% (0.24, -32%) / -6.6% (-0.43, -53%) / L JBL +6.6% (0.37, -54%).
+  AMT/MET -4.0% (-0.04, -65%) / -10.1% (-0.39, -74%) / L AMT -7.3% (-0.33, -67%).
+  NRG/XLU +2.3% (0.21, -37%) / +3.9% (0.28, -54%) / L NRG +0.5% (0.16, -64%).
+  MU/SOXX +9.0% (0.47, -51%) / -2.9% (-0.17, -45%) / L MU +16.6% (0.59, -57%).
+ Trades: 25-36 per rule per pair over 9 years, 12-33% winners, medians -2.5% to -5.5%, the means carried by a few runners (same shape as the live books).
+ Equal-weight book of the five (NRG long-only): P1 +6.0% a year, Sharpe 0.56, max DD -34%, correlation to SPY 0.04 (eras 2018 +31 / 19-21 -2 / 22-23 -7 / 24-26 +17%); P2 -1.2%, Sharpe -0.09. SPY buy-and-hold +13.0%, Sharpe 0.74, max DD -34%.
+ READ: the vector on a synthetic beta-hedged spread is not an edge on its own: it whipsaws (close-only spread series, 25-36 trades, mostly small losers) and the "confirmed" version is worse in 4 of 5. Where the long leg trends (HWM, MU, JBL) the long leg alone beat the pair - the long/short paper's own warning that a short can cost more than the hedge is worth. The pair book's one real property is near-zero market correlation. The theses themselves (catalysts, guides, marks) are not in this test. Next honest test (not run): the same rules on pairs chosen without hindsight (e.g. every S&P stock vs its sector ETF).
