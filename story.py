@@ -139,6 +139,44 @@ def signal_reads(LS, r, O):
     return out
 
 
+_CX = {}
+def _ctx_stats():
+    if not _CX:
+        try: _CX.update(json.load(open(os.path.join('live_data', 'context_stats.json'))))
+        except Exception as e: print(f'  ! context stats: {str(e)[:60]}')
+    return _CX
+
+
+def flip_context(LS, r, g):
+    """research 778: ATRP and flip-bar volume on RTH 15m bars at the last bar before the entry, the stock's own HAR ratio at the prior close,
+    each placed in its 2019-21 tercile; then the record of past flips in the same context (grade bucket x the three), backing off when n < 30"""
+    from vector_pine import run_state_machine
+    X = _ctx_stats(); H = r.get('H')
+    if not X or H is None or not len(H): return None
+    m = H.dt.dt.hour * 60 + H.dt.dt.minute; R_ = H[(m >= LS.RTH0) & (m < LS.RTH1) & (H.volume > 0)].drop_duplicates('dt').reset_index(drop=True)
+    if len(R_) < 300: return None
+    b = pd.Timestamp(r.get('bar') if r.get('bar') is not None else H.dt.iloc[-1]); bm = b.hour * 60 + b.minute
+    e = b + pd.Timedelta('15min') if LS.RTH0 <= bm < LS.RTH1 else (b.normalize() + pd.Timedelta(minutes=LS.RTH0) if bm < LS.RTH0 else b.normalize() + pd.Timedelta(days=1, minutes=LS.RTH0))
+    a15 = np.asarray(run_state_machine(R_[['open', 'high', 'low', 'close']].assign(datetime=R_.dt))[2], float)
+    k = int(R_.dt.searchsorted(e)) - 1
+    if k < 30 or not a15[k] > 0: return None
+    c, v = R_.close.values, R_.volume.values.astype(float); med = np.median(v[k - 20:k])
+    atrp, rvol = a15[k] / c[k], (v[k] / med if med > 0 else np.nan)
+    D = R_.groupby(R_.dt.dt.normalize()).agg(open=('open', 'first'), high=('high', 'max'), low=('low', 'min'), close=('close', 'last')); D = D[D.index < e.normalize()]
+    hc = X['har_coef']; gk = (0.5 * np.log(D.high / D.low) ** 2 - (2 * np.log(2) - 1) * np.log(D.close / D.open) ** 2).clip(lower=1e-8)
+    hf = np.exp(hc['const'] + hc['d1'] * np.log(np.sqrt(gk)) + hc['w5'] * np.log(np.sqrt(gk.rolling(5).mean())) + hc['m22'] * np.log(np.sqrt(gk.rolling(22).mean())))
+    harx = float((hf / np.sqrt(gk.rolling(22).mean())).iloc[-1]) if len(D) > 30 else np.nan
+    def terc(x, f): lo, hi = X['cuts'][f]; return None if x != x else 'low' if x <= lo else 'high' if x >= hi else 'mid'
+    ta, tv, th = terc(atrp, 'ATRP15'), terc(rvol, 'RVOL15'), terc(harx, 'HARX'); gb = '0-1' if g <= 1 else '2' if g == 2 else '3-4'
+    L = X.get('levels', {}); used, cell = None, None
+    for keys in ((gb, ta, tv, th), (gb, ta, tv), (gb, ta), (gb,)):
+        if None in keys: continue
+        z = L.get('|'.join(keys))
+        if z and z['n'] >= 30: used, cell = keys, z; break
+    names = ['grade ' + gb, f"ATRP {ta} {atrp:.2%}", f"flip volume {tv} {rvol:.1f}x", f"HAR {th} {harx:.2f}x, vol {'rising' if harx > 1 else 'easing'}"]
+    return dict(atrp=atrp, rvol=rvol, harx=harx, ta=ta, tv=tv, th=th, gb=gb, cell=cell, used=used, label=' · '.join(names[:len(used)] if used else names), full=' · '.join(names), backed_off=bool(used) and len(used) < 4)
+
+
 def _turn(O, reads):
     """the most useful 'what would make it better' line"""
     for x in sorted([x for x in reads if x['val'] < 0], key=lambda z: z['val']):
@@ -174,6 +212,15 @@ def signal_parts(LS, r, rank=None, O=None):
     flags = ['A+' if x['key'] == 'APLUS' else 'Sector leader' if x['val'] > 0 else 'Crowded sector' for x in reads if x['key'] in ('APLUS', 'PEERS') and x['val'] != 0]
     gs, g24 = _grade_stats(g), _grade_stats(g, True); story, rk, gd = [], [], []
     if gs: story.append(f"Book trades at grade {g} averaged {_pp(gs['mean'])} ({gs['win']}% won, n {gs['n']:,})" + (f", {_pp(g24['mean'])} in 2024-26." if g24 else '.'))
+    try:                                                                         # 778: flips in this same context (record, not a forecast)
+        cx = flip_context(LS, r, g)
+        if cx and cx.get('cell'):
+            z = cx['cell']
+            story.append(f"Flips in this same context [{cx['label']}]: {z['won']} of {z['n']} won ({z['won'] / z['n']:.0%}), avg {_pp(z['mean'])}"
+                         + (f", best tenth {_pp(z['best10'])}" if z.get('best10') is not None else '') + (f"; 2024-26 {_pp(z['mean24'])} (n {z['n24']})" if z.get('n24') else '')
+                         + ('. A record, not a forecast: contexts like this have not carried from one period to the next (test 778).'))
+            if cx.get('backed_off'): story.append(f"(The full context, {cx['full']}, has under 30 past flips, so the wider match is shown.)")
+    except Exception as ex: print(f'  ! story context: {str(ex)[:60]}')
     sk = (S.get('stocks') or {}).get(base)
     if sk and sk.get('n'):
         story.append(f"{base}'s own flips in the book since 2019: {sk['n']} trades, {_pp(sk['mean'])} avg, {sk['win']}% won, best tenth {_pp(sk.get('best10') or 0)}." if sk['n'] >= 10
