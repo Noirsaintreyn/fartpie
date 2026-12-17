@@ -3489,3 +3489,4 @@ DECLARED BEFORE RESULTS (xs/report_775_bond_grade.py). Same sample and machinery
  Grade 2 vs 3: inside grade 2, 10-year above weekly +0.74% (win 37%) vs under +0.16%; inside grade 3 +0.51% vs +0.31%. Both grades are split by it, but it does not explain 2 > 3 (53% vs 49% under).
  Not a ratio input: the bond read is the same for every name on a day, so it cannot rank stocks the way the options ratio does.
  NOW: 10-year under its weekly vector -> today's grade 2/4 would read 2/5. Not wired; offered to Rey.
+ DECISION (Rey, Dec 17 18:07): keep the 4-point grade; the 10-year weekly read is not added. Nothing wired.
