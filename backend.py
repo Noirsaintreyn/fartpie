@@ -940,9 +940,10 @@ def init_db():
 
             conn.commit()
             
-            # Dec 6 2026: reyni (admin) only; Dec 16 2026: + lancelot (regular user). Every other account is deleted at each start.
+            # Dec 6 2026: reyni (admin) only; Dec 16 2026: + lancelot (regular user); Dec 17 2026: + galahad (regular user). Every other account is deleted at each start.
             ACCOUNTS = (('reyni', 'reyni@degendiscovery.com', 'valiant', 1),
-                        ('lancelot', 'lancelot@degendiscovery.com', '1', 0))
+                        ('lancelot', 'lancelot@degendiscovery.com', '1', 0),
+                        ('galahad', 'galahad@degendiscovery.com', '2', 0))
             for uname, email, pw, adm in ACCOUNTS:
                 hp = hash_password(pw)
                 try:
@@ -1025,7 +1026,7 @@ def login():
                         return jsonify({'success': False, 'error': 'Database initialization failed. Please contact support.'}), 500
         
         c = conn.cursor()
-        c.execute("SELECT id, username, password, is_active, is_admin FROM users WHERE username = ?", (username,))
+        c.execute("SELECT id, username, password, is_active, is_admin FROM users WHERE username = ? COLLATE NOCASE", ((username or '').strip(),))   # Dec 17 2026: 'Galahad' or 'galahad'
         user_data = c.fetchone()
         
         print(f"User data found: {user_data is not None}")
