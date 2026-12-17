@@ -3297,3 +3297,12 @@ DESCRIPTIVE (stats for the morning report's per-position context; exits stay vec
  DEAL news (1.01 / 1.02 / 2.01), over the 15m vector (n 292): reaction +0.74%, size 2.6%, hold-through +0.95%, stopped at the open 14%; grade 2 + 1h/4h bull hold +2.19% (n 66); high dispersion +1.52% vs low +0.22%.
  IV and events: earnings crush ATM IV -21% (rises only 4% of the time); deal 8-Ks +1.2% (rises 40%); exec changes / Reg FD / other ~0; no-8-K days sd 7.8%. Earnings is the only 8-K type that moves IV on its own.
  READ (context for the report, not a rule): into earnings a 15m-bull position is a coin flip on the gap with a 37% chance of being stopped at the open; it pays on average only because winners run. Best backdrop: grade 2 with the 1h and 4h bull; worst: grade 0-1 without them. Saved xs/event_stats_758.json (copied to the live repo for the morning report).
+
+## 759 (Dec 17 2026) More overlay reads: breadth, high-yield credit, VIX term structure, FOMC / CPI proximity (Rey: "let's test all of that")
+DECLARED BEFORE RESULTS (xs/report_759_overlays.py). Overlay, not a selector (as 757b-d). Reads at the prior close, favourable side named now:
+ BRK_SP: share of S&P names (daily660 x e705 universe) with the DAILY vector bull, above its trailing 252-day median -> favourable. BRK_LC: same over the 54 large caps.
+ HY_TREND: ICE BofA US high-yield OAS (FRED BAMLH0A0HYM2) 21-day change < 0 (spreads tightening) -> favourable. HY_LEVEL: OAS below its trailing 252-day median -> favourable.
+ VIXTS: VIX / VIX3M < 1 (contango) -> favourable.
+ EVENT: entry on an FOMC decision day or a CPI release day, or the session before (FOMC dates hard-coded from the Fed calendar 2018-2026; CPI release dates = first-release dates of CPIAUCSL from ALFRED, output_type 4) -> unfavourable.
+ Books: LIVE large-cap taken trades (757d engine, 2019-08+), HIGHPROB candidates (755d: POOL top 20% + VIX gate, 2018-06+), plus SPY forward 21 / 63-day returns by state (2009+).
+ USEFUL (per read x book) = the favourable side's mean beats the other side in EVERY era (LIVE 19-21 / 22-23 / 24-26; HP 2018 / 19-21 / 22-23 / 24-26), the bar low dispersion met in 757d. A useful read is offered to Rey for the overlay grade; nothing gates trades.
