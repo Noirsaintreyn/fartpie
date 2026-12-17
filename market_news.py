@@ -75,6 +75,7 @@ def overlay(LS, rows, Y, fetch=True):
                    growth_slow=growth_slow, wei=float(w.iloc[-1]), wei13=float(w.iloc[-1] - w.iloc[-14]), inflrisk=inflrisk, grade=grade, intensity=inten, both=int(growth_slow and inflrisk))
         try:                                                                                            # dispersion of the screener universe (755 / 757d)
             U = sorted({r['base'] for r in rows if r.get('track') == '15m' and r.get('base') not in ('QQQ', 'SPY')})
+            if len(U) < 30: raise ValueError('universe too small')
             Z = _yf(U, '2y'); C = pd.DataFrame({t: z['Close'] for t, z in Z.items()}); C = C[C.index < now.normalize()] if now.hour < 16 else C
             r21 = C / C.shift(21) - 1; ds = r21.std(axis=1).where(r21.notna().sum(axis=1) >= 30)
             out.update(disp=float(ds.iloc[-1]), disp_med=float(ds.iloc[-252:].median()), disp_low=int(ds.iloc[-1] < ds.iloc[-252:].median()))
@@ -88,6 +89,12 @@ def overlay(LS, rows, Y, fetch=True):
         S = _load('overlay_stats.json'); key = f"{ratevol}{discount}{growth_slow}{inflrisk}"
         out['hist'] = dict(combo=(S.get('combo') or {}).get(key), intensity=(S.get('intensity') or {}).get(str(inten)), all=S.get('all'),
                            grade=(S.get('grade_taken') or {}).get(str(grade)), disp_edge=S.get('disp_low_edge'), hp_both=S.get('hp_both_on'))
+        out['tables'] = dict(grade=S.get('grade_taken'), intensity={k: dict(spy63=v.get('spy63'), up63=v.get('up63'), days=v.get('days')) for k, v in (S.get('intensity') or {}).items()},
+                             breadth=S.get('breadth_hp'))
+        try:                                                                                            # 759 / 764: S&P breadth from the high-prob bot's daily scan
+            br = pd.Series((json.load(open(os.path.join(getattr(LS, 'LIVE', 'live'), 'highprob_state.json'))).get('breadth') or {})).sort_index()
+            if len(br) >= 60: out.update(breadth=float(br.iloc[-1]), breadth_med=float(br.iloc[-252:].median()), breadth_low=int(br.iloc[-1] < br.iloc[-252:].median()), breadth_asof=str(br.index[-1]))
+        except Exception as ex: print(f'  ! overlay breadth: {str(ex)[:60]}')
     except Exception as ex: print(f'  ! overlay: {str(ex)[:80]}'); out['error'] = str(ex)[:120]
     return out
 
@@ -143,6 +150,9 @@ def overlay_paras(O):
     if O.get('isi') is not None:
         p3 += (f" Inflation surprises are running {'hot' if O['isi'] > 0 else 'cool'} (index {O['isi']:+.2f} from the latest CPI and core CPI first releases against their recent trend); "
                f"cooler-than-trend readings have helped the high-prob picks in every era since 2018 (by 1.5 to 9.4 points a trade), so this read is {'not helping' if O['isi'] > 0 else 'helping'} today.")
+    if O.get('breadth') is not None:
+        p3 += (f" Breadth: {O['breadth'] * 100:.0f}% of S&P daily vectors are bull (one-year median {O['breadth_med'] * 100:.0f}%), so breadth is {'low' if O['breadth_low'] else 'high'}; "
+               f"daily flips made in low breadth have beaten those made in high breadth in every era since 2018, picked by the bot or not (its picks by 1.7 to 6.4 points), so this read is {'helping' if O['breadth_low'] else 'not helping'} today.")
     return [p1, p2, p3]
 
 
@@ -172,7 +182,7 @@ def _h4_state(LS, H):
     except Exception: return None
 
 
-def event_line(LS, p, r, O, now, fetch=True):
+def event_line(LS, p, r, O, now, fetch=True, sink=None):
     """one paragraph for a held name with earnings (or deal news) ahead: implied move + what history says for this vector state, grade and 1h/4h context"""
     ES = _load('event_stats.json'); evs = []
     try: evs = [e for e in LS.earn_events(p['tk']) if not e[2] and e[0] > now] if fetch else []
@@ -196,6 +206,10 @@ def event_line(LS, p, r, O, now, fetch=True):
         elif not s15:
             b = ES.get('EARN|bear15') or {}
             if b.get('n'): s += f" It is under its 15-minute vector; names in that state moved {_pc(b['react'] * 100)} on average after earnings (n {b['n']})."
+        if sink is not None:
+            sink.append(dict(tk=p['tk'], kind='earnings', when=when, short=f"{nxt[0]:%a %b %-d}, {'after close' if nxt[1] else 'pre-open'}", implied=round(im[0], 2) if im else None, gb=gb, mtf=mtf, s15=int(s15),
+                             cells=[dict(k=f"{g_} · {'1h+4h bull' if m_ else 'not both'}", hold=(ES.get(f"EARN|bull15|g{g_}|mtf{m_}") or {}).get('hold'), n=(ES.get(f"EARN|bull15|g{g_}|mtf{m_}") or {}).get('n'),
+                                         cur=bool(g_ == gb and m_ == mtf and s15)) for g_ in ('0-1', '2', '3-4') for m_ in (1, 0)]))
         imp = ES.get('EARN|implied') or {}
         if imp.get('n'): s += f" Stocks moved more than the options implied {imp['beat'] * 100:.0f}% of the time (median {imp['ratio_med']:.2f}× the implied move), and implied volatility typically drops about 21% after the release."
         out.append(s)
@@ -331,13 +345,13 @@ def article(LS, A, rows, meta, E, P, cal, fetch=True):
     if top: mv.append('Elsewhere in the news: ' + ' '.join(f"“{it.get('title', '')[:130]}”" + (f" — {it['helious_read'][:120]}" if it.get('helious_read') else '') + '.' for it in top))
     secs.append(dict(title='Movers and earnings', paras=mv or ['No stock we track is moving 2% or more before the bell.']))
     # ---- our book & the backdrop
-    bp = overlay_paras(O)
+    bp = overlay_paras(O); events = []
     rmap = {r['base']: r for r in rows}
     for p in P:
         s = (f"{p['tk']} is {_pc(p['pnl'])} since entry at {p['entry']:.2f} (best {_pc(p['peak'])}), with its stop at {p['stop']:.2f} on {'an hourly' if p['basis'] == 'hourly' else 'a 15-minute'} close"
              + (' and the price already below it, so it sells at the open.' if p.get('selling') else '.'))
         try:
-            ev = event_line(LS, p, rmap.get(p['tk']), O, now, fetch)
+            ev = event_line(LS, p, rmap.get(p['tk']), O, now, fetch, sink=events)
             if ev: s += ' ' + ev
         except Exception as ex: print(f'  ! event line {p["tk"]}: {str(ex)[:60]}')
         bp.append(s)
@@ -346,7 +360,7 @@ def article(LS, A, rows, meta, E, P, cal, fetch=True):
     except Exception as ex: print(f'  ! books paras: {str(ex)[:60]}')
     secs.append(dict(title='Our book and the backdrop', paras=bp))
     return dict(headline=head, dek=' · '.join(dek), dateline=f"NEW YORK, {now:%B %-d} (L'Argent Parle) —", lede=' '.join(lede) or 'Market data was unavailable this morning.',
-                sections=secs, overlay=O, asof=f'{now:%Y-%m-%d %H:%M}')
+                sections=secs, overlay=O, events=events, asof=f'{now:%Y-%m-%d %H:%M}')
 
 
 # ================================================================ the three books (Dec 17 2026, Rey: holdings, returns and expected return for the high-prob and small-cap books too)
@@ -409,3 +423,68 @@ def discord_text(W):
         for p in s.get('paras') or []: L += split(p) + ['']
     L.append('_Context, not a signal: rules decide every buy and sell. Full report on the website (Morning Report)._')
     return '\n'.join(x for x in L if x is not None)
+
+
+# ================================================================ charts (Dec 17 2026, Rey: make the data easier to understand)
+def tiles(O):
+    """the reads as (label, value, helping True/False/None) - one per research read; text carries the state, color only repeats it"""
+    if not O.get('ok'): return []
+    T = [('Large-cap grade', f"{O['grade']}/4", O['grade'] >= 2), ('SPY daily vector', 'bull' if O['spybull'] else 'bear', bool(O['spybull'])),
+         ('VIX vs 20d avg', f"{O['vix']:.1f} / {O['vix20']:.1f}", bool(O['vixcalm']))]
+    if 'disp_low' in O: T.append(('Dispersion', 'low' if O['disp_low'] else 'high', bool(O['disp_low'])))
+    if O.get('hyief') is not None: T.append(('Credit (HYG vs IEF, 1m)', f"{O['hyief']:+.1f}%", O['hyief'] > 0))
+    T += [('Macro intensity', f"{O['intensity']}/4", O['intensity'] <= 2), ('Growth', 'slowing' if O['growth_slow'] else 'steady', not O['growth_slow']),
+          ('Energy-led inflation', 'on' if O['inflrisk'] else 'off', not O['inflrisk'])]
+    if O.get('isi') is not None: T.append(('Inflation surprises', f"{'hot' if O['isi'] > 0 else 'cool'} ({O['isi']:+.1f})", O['isi'] <= 0))
+    if O.get('breadth') is not None: T.append(('S&P breadth', f"{O['breadth'] * 100:.0f}% ({'low' if O['breadth_low'] else 'high'})", bool(O['breadth_low'])))
+    T.append(('High-prob warning', 'ON' if O['both'] else 'off', not O['both']))
+    return T
+
+
+def regime_card(W, path):
+    """one PNG for Discord: the reads as tiles + what history says for today's grade, today's macro intensity and (if a position reports) its earnings setup"""
+    import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+    O = W.get('overlay') or {}
+    if not O.get('ok'): return None
+    BG, T1, MUT, GOLD, UP, DN, BAR, GRID = '#0a0e1a', '#e8e6e3', '#9a9890', '#c9a227', '#6fcf97', '#eb5757', '#3a4256', '#1c2232'
+    TB = O.get('tables') or {}; ev = (W.get('events') or [None])[0]
+    fig = plt.figure(figsize=(13, 7.6), facecolor=BG)
+    fig.text(.03, .955, 'Regime card', color=T1, fontsize=20, fontweight='bold', va='center'); fig.text(.97, .955, W.get('asof', ''), color=MUT, fontsize=10, ha='right', va='center')
+    fig.text(.03, .915, 'Context, not a signal. Each tile says whether that read is helping today; the charts show what history says for today’s state (gold bar).', color=MUT, fontsize=9.5, va='center')
+    tl = tiles(O); n = len(tl); cols = 6; w, h = .94 / cols, .085
+    for i, (lab, val, good) in enumerate(tl):
+        x0 = .03 + (i % cols) * w; y0 = .80 - (i // cols) * (h + .012)
+        ax = fig.add_axes([x0 + .003, y0, w - .006, h]); ax.set_facecolor('#111829'); ax.set_xticks([]); ax.set_yticks([]); [sp.set_color(GRID) for sp in ax.spines.values()]
+        ax.text(.06, .72, lab, color=MUT, fontsize=8.2, transform=ax.transAxes, va='center'); ax.text(.06, .3, val, color=T1, fontsize=11.5, fontweight='bold', transform=ax.transAxes, va='center')
+        if good is not None: ax.text(.95, .3, ('✓ helping' if good else '✗ not helping'), color=UP if good else DN, fontsize=8.5, transform=ax.transAxes, va='center', ha='right')
+    def bars(rect, labels, vals, cur, title, sub, fmt='{:+.2f}%', notes=None, thin=None):
+        ax = fig.add_axes(rect); ax.set_facecolor(BG); [sp.set_visible(False) for sp in ax.spines.values()]
+        x = np.arange(len(vals)); v = np.array([np.nan if z is None else z for z in vals], float)
+        ax.bar(x, np.nan_to_num(v), width=.62, color=[GOLD if i == cur else BAR for i in x], zorder=3)
+        ax.axhline(0, color=MUT, lw=.8, zorder=4); ax.grid(axis='y', color=GRID, lw=.6, zorder=0); ax.tick_params(colors=MUT, labelsize=8.5, length=0)
+        ax.set_xticks(x); ax.set_xticklabels(labels, color=T1, fontsize=8.5)
+        dec = 0 if np.nanmax(np.abs(np.r_[v, 0])) >= 4 else 1; ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda y, _: f'{y:+.{dec}f}%' if y else '0%'))
+        for i in (thin or []): ax.patches[i].set_alpha(.45); ax.patches[i].set_hatch('///'); ax.patches[i].set_edgecolor(BG)
+        for i, z in enumerate(v):
+            if z == z: ax.text(i, z + (np.nanmax(np.abs(v)) * .04 if z >= 0 else -np.nanmax(np.abs(v)) * .04), fmt.format(z) + (f"\n{notes[i]}" if notes and notes[i] else ''), color=T1 if i == cur else MUT,
+                               fontsize=8, ha='center', va='bottom' if z >= 0 else 'top', zorder=5)
+        lo, hi = np.nanmin(np.r_[v, 0]), np.nanmax(np.r_[v, 0]); pad = (hi - lo) * .28 or 1; ax.set_ylim(lo - (pad if lo < 0 else pad * .2), hi + pad)
+        ax.set_title(title, color=T1, fontsize=10.5, loc='left', pad=18, fontweight='bold'); ax.text(0, 1.02, sub, color=MUT, fontsize=8.2, transform=ax.transAxes)
+    g = TB.get('grade') or {}
+    if g: bars([.05, .08, .26, .5], [f'{k}/4' for k in '01234'], [(g.get(k) or [None])[0] for k in '01234'], O['grade'], 'Large-cap trades by grade', 'avg trade the live book took, since 2019 · 2, 3 and 4 trade alike; 0-1 is the weak zone', notes=None)
+    it = TB.get('intensity') or {}
+    if it: bars([.375, .08, .26, .5], [f'{k}/4' for k in '01234'], [(it.get(k) or {}).get('spy63') for k in '01234'], O['intensity'], 'S&P 500 next 3 months by macro intensity', 'avg return, since 2009 (days in that state below)',
+                fmt='{:+.1f}%', notes=[f"{(it.get(k) or {}).get('days', 0)}d" + (' · thin' if (it.get(k) or {}).get('days', 0) < 100 else '') for k in '01234'],
+                thin=[i for i, k in enumerate('01234') if (it.get(k) or {}).get('days', 0) < 100])
+    if ev:
+        bars([.70, .08, .27, .5], ['g' + c['k'].split(' · ')[0] + ('\nboth' if 'bull' in c['k'] else '\nmixed') for c in ev['cells']], [None if c['hold'] is None else c['hold'] * 100 for c in ev['cells']], next((i for i, c in enumerate(ev['cells']) if c['cur']), -1),
+             f"{ev['tk']} into earnings ({ev.get('short') or ev['when']})", 'above the 15m vector, held to the vector exit · both = 1h + 4h bull' + (f" · options ±{ev['implied']:.1f}%" if ev.get('implied') else ''), fmt='{:+.1f}%',
+             notes=[f"n {c['n']}" for c in ev['cells']])
+    elif TB.get('breadth'):
+        b = TB['breadth']; ax = fig.add_axes([.70, .08, .27, .5]); ax.set_facecolor(BG); [sp.set_visible(False) for sp in ax.spines.values()]
+        x = np.arange(len(b['eras'])); ax.bar(x - .18, b['low'], .34, color=GOLD if O.get('breadth_low') else BAR, label='low breadth', zorder=3); ax.bar(x + .18, b['high'], .34, color=BAR if O.get('breadth_low') else GOLD, alpha=.55, label='high breadth', zorder=3)
+        ax.axhline(0, color=MUT, lw=.8); ax.grid(axis='y', color=GRID, lw=.6, zorder=0); ax.tick_params(colors=MUT, labelsize=8.5, length=0); ax.set_xticks(x); ax.set_xticklabels(b['eras'], color=T1, fontsize=8.5)
+        for i in x: ax.text(i - .18, b['low'][i], f"{b['low'][i]:+.1f}", color=T1, fontsize=7.5, ha='center', va='bottom'); ax.text(i + .18, b['high'][i], f"{b['high'][i]:+.1f}", color=MUT, fontsize=7.5, ha='center', va='bottom' if b['high'][i] >= 0 else 'top')
+        ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda y, _: f'{y:+.0f}%')); ax.legend(loc='upper left', fontsize=7.5, facecolor=BG, edgecolor=GRID, labelcolor=T1, frameon=True)
+        ax.set_title('High-prob picks: low vs high S&P breadth', color=T1, fontsize=10.5, loc='left', pad=18, fontweight='bold'); ax.text(0, 1.02, 'avg net per pick by era (research 759 / 764)', color=MUT, fontsize=8.2, transform=ax.transAxes)
+    fig.savefig(path, dpi=120, facecolor=BG); plt.close(fig); return path

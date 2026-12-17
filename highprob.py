@@ -212,6 +212,16 @@ def scan(mode='close', dry=False, any_day=False):
     dk = f'{day:%Y-%m-%d}'
     if mode == 'close':                                                   # Dec 17 2026: last close of every held name, for the site / morning report
         st['marks'] = {tk: dict(last=float(D[tk].close.iat[-1]), ret=float(D[tk].close.iat[-1]) / float(p['px']) - 1, asof=dk) for tk, p in st['pos'].items() if tk in D}
+        try:                                                              # Dec 17 2026: S&P breadth (share of daily vectors bull), research 759 / 764, for the morning report
+            regs = {}
+            for tk, q in D.items():
+                if tk in ('SPY', 'IWM') or len(q) < 300: continue
+                q = q.iloc[-700:]                                       # 300 bars of warm-up, 400 days kept
+                try: regs[tk] = pd.Series(np.asarray(run_state_machine(q[['open', 'high', 'low', 'close']].assign(datetime=q.index))[0]) == 1, index=q.index).astype(float)
+                except Exception: pass
+            br = pd.DataFrame(regs).iloc[-400:]; br = br.mean(axis=1).where(br.notna().sum(axis=1) >= 100).dropna()
+            st['breadth'] = {f'{k:%Y-%m-%d}': round(float(v), 4) for k, v in br.items()}; print(f"  breadth {br.iloc[-1]:.0%} of {len(regs)} S&P names bull (1y median {br.iloc[-252:].median():.0%})")
+        except Exception as e: print('  ! breadth', str(e)[:80])
     # ---------------- exits (always, gate or not)
     for tk, q in exits:
         p = st['pos'][tk]; px = float(q.close.iat[-1]); ret = px / float(p['px']) - 1

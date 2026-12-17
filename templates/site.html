@@ -124,6 +124,9 @@ body,button,input,select,table,th,td{font-style:italic}
 .brief-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:12px;font-size:15px;line-height:1.5;color:#cfcbc2}
 .brief-list li{padding-left:16px;position:relative}.brief-list li::before{content:'';position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
 .brief-list b{color:#ece6d4;font-weight:600}
+.rg-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:12px 0 18px}.rg-tile{border:1px solid var(--line);background:var(--panel);padding:9px 11px;display:flex;flex-direction:column;gap:3px}
+.rg-tile i{font-style:normal;font-size:11px;color:var(--muted);letter-spacing:.04em}.rg-tile b{font-size:16px;color:var(--ink);font-weight:600}.rg-tile span{font-size:11px}
+.rg-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}.rg-chart{margin:0}.rg-chart figcaption{display:flex;flex-direction:column;gap:2px;margin-bottom:4px}.rg-chart figcaption b{font-size:13px;color:var(--ink);font-weight:600}.rg-chart figcaption span{font-size:11px;color:var(--muted)}.rg-chart svg{width:100%;height:auto;display:block}
 .wire .wire-head{font-size:28px;line-height:1.2;margin:0 0 8px;color:#ece6d4;font-weight:600}.wire .wire-dek{font-size:14px;color:var(--gold);margin:0 0 14px;letter-spacing:.02em}
 .wire .wire-dl{font-weight:700;letter-spacing:.04em;color:#ece6d4}.wire p{font-size:15px;line-height:1.62}.wire h3{margin:24px 0 8px}
 @media (max-width:640px){.wire .wire-head{font-size:22px}}
@@ -581,6 +584,47 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
     });
     return h + '<p class="note">Context, not a signal: rules decide every buy and sell. History figures come from the research ledger (757-758) and update when the tables do.</p></article>';
   }
+  function svgBars(title, sub, labels, vals, cur, fmt, notes) {          // Dec 17 2026: one-series bars, today's state in gold, native tooltips
+    var W = 340, H = 220, L = 8, R = 8, T = 22, Bm = 50, n = vals.length, bw = (W - L - R) / n;
+    var v = vals.map(function (x) { return x == null ? null : +x; }), ok = v.filter(function (x) { return x != null; });
+    if (!ok.length) return '';
+    var hi = Math.max.apply(null, ok.concat([0])), lo = Math.min.apply(null, ok.concat([0])), pad = (hi - lo) * 0.22 || 1; hi += pad; lo -= (lo < 0 ? pad : 0);
+    var y = function (z) { return T + (hi - z) / (hi - lo) * (H - T - Bm); }, y0 = y(0);
+    var g = '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y0 + '" y2="' + y0 + '" stroke="#9a9890" stroke-width="1"/>';
+    v.forEach(function (z, i) {
+      if (z == null) return; var x = L + i * bw + bw * 0.19, w = bw * 0.62, top = Math.min(y(z), y0), h = Math.max(Math.abs(y(z) - y0), 1.5), c = i === cur ? '#c9a227' : '#3a4256', ls = String(labels[i]).split('\n');
+      var op = notes && notes[i] && notes[i].indexOf('thin') >= 0 ? ' fill-opacity=".45"' : '';
+      g += '<rect x="' + x + '" y="' + top + '" width="' + w + '" height="' + h + '" rx="2" fill="' + c + '"' + op + '><title>' + esc(ls.join(' ')) + ': ' + fmt(z) + (notes && notes[i] ? ' (' + esc(notes[i]) + ')' : '') + '</title></rect>';
+      g += '<text x="' + (x + w / 2) + '" y="' + (z >= 0 ? top - 5 : top + h + 12) + '" text-anchor="middle" font-size="11" fill="' + (i === cur ? '#e8e6e3' : '#9a9890') + '">' + fmt(z) + '</text>';
+      ls.forEach(function (t, j) { g += '<text x="' + (x + w / 2) + '" y="' + (H - Bm + 16 + j * 13) + '" text-anchor="middle" font-size="11" fill="#e8e6e3">' + esc(t) + '</text>'; });
+      if (notes && notes[i]) g += '<text x="' + (x + w / 2) + '" y="' + (H - Bm + 16 + ls.length * 13) + '" text-anchor="middle" font-size="10" fill="#9a9890">' + esc(notes[i]) + '</text>';
+    });
+    return '<figure class="rg-chart"><figcaption><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></figcaption><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(title) + '">' + g + '</svg></figure>';
+  }
+  function renderRegime(W) {
+    var O = W && W.overlay; if (!O || !O.ok) return '';
+    var T = O.tables || {}, f2p = function (z) { return (z > 0 ? '+' : z < 0 ? '−' : '') + Math.abs(z).toFixed(2) + '%'; }, f1p = function (z) { return (z > 0 ? '+' : z < 0 ? '−' : '') + Math.abs(z).toFixed(1) + '%'; };
+    var tl = [['Large-cap grade', O.grade + '/4', O.grade >= 2], ['SPY daily vector', O.spybull ? 'bull' : 'bear', !!O.spybull], ['VIX vs 20d avg', O.vix.toFixed(1) + ' / ' + O.vix20.toFixed(1), !!O.vixcalm]];
+    if (O.disp_low != null) tl.push(['Dispersion', O.disp_low ? 'low' : 'high', !!O.disp_low]);
+    if (O.hyief != null) tl.push(['Credit (HYG vs IEF, 1m)', f1p(O.hyief), O.hyief > 0]);
+    tl.push(['Macro intensity', O.intensity + '/4', O.intensity <= 2], ['Growth', O.growth_slow ? 'slowing' : 'steady', !O.growth_slow], ['Energy-led inflation', O.inflrisk ? 'on' : 'off', !O.inflrisk]);
+    if (O.isi != null) tl.push(['Inflation surprises', (O.isi > 0 ? 'hot ' : 'cool ') + '(' + O.isi.toFixed(1) + ')', O.isi <= 0]);
+    if (O.breadth != null) tl.push(['S&P breadth', Math.round(O.breadth * 100) + '% (' + (O.breadth_low ? 'low' : 'high') + ')', !!O.breadth_low]);
+    tl.push(['High-prob warning', O.both ? 'ON' : 'off', !O.both]);
+    var h = '<div class="essay"><h3>Regime board</h3><p class="sub">Each tile says whether that read is helping today. The charts show what history says, with today’s state in gold. Context, not a signal.</p><div class="rg-tiles">' +
+      tl.map(function (t) { return '<div class="rg-tile"><i>' + esc(t[0]) + '</i><b>' + esc(t[1]) + '</b><span class="' + (t[2] ? 'up' : 'dn') + '">' + (t[2] ? '✓ helping' : '✗ not helping') + '</span></div>'; }).join('') + '</div><div class="rg-charts">';
+    var g = T.grade || {}, ks = ['0', '1', '2', '3', '4'];
+    if (T.grade) h += svgBars('Large-cap trades by grade', 'avg trade the live book took, since 2019. 2, 3 and 4 trade alike; 0-1 is the weak zone', ks.map(function (k) { return k + '/4'; }), ks.map(function (k) { return g[k] ? g[k][0] : null; }), O.grade, f2p);
+    var it = T.intensity || {};
+    if (T.intensity) h += svgBars('S&P 500, next 3 months, by macro intensity', 'avg return since 2009; days in each state below (thin = under 100 days)', ks.map(function (k) { return k + '/4'; }), ks.map(function (k) { return it[k] ? it[k].spy63 : null; }), O.intensity, f1p, ks.map(function (k) { return it[k] ? it[k].days + 'd' + (it[k].days < 100 ? ' · thin' : '') : ''; }));
+    (W.events || []).forEach(function (e) {
+      var cur = -1; e.cells.forEach(function (c, i) { if (c.cur) cur = i; });
+      h += svgBars(e.tk + ' into earnings (' + (e.short || e.when) + ')', 'above the 15m vector, held to the vector exit; both = 1h + 4h bull' + (e.implied ? ' · options ±' + e.implied.toFixed(1) + '%' : ''), e.cells.map(function (c) { return 'g' + c.k.split(' · ')[0] + (c.k.indexOf('bull') > 0 ? '\nboth' : '\nmixed'); }),
+        e.cells.map(function (c) { return c.hold == null ? null : c.hold * 100; }), cur, f1p, e.cells.map(function (c) { return 'n ' + c.n; }));
+    });
+    if (T.breadth && !(W.events || []).length) { var b = T.breadth; h += svgBars('High-prob picks in LOW breadth, by era', 'avg net per pick when S&P breadth is below its 1y median (high breadth: ' + b.high.map(function (z) { return f1p(z); }).join(' / ') + ')', b.eras, b.low, O.breadth_low ? b.eras.length - 1 : -1, f1p); }
+    return h + '</div><p class="note">Earnings chart labels: g = grade; both = the hourly and 4-hour vectors are both bull, mixed = they are not. Large-cap reads: grade, dispersion, credit. High-prob reads: the warning, inflation surprises, breadth.</p></div>';
+  }
   function renderBooks(B) {                              // Dec 17 2026: the three books side by side (market_news.books_snapshot)
     if (!B) return '';
     var row = function (z) { return '<tr><td>' + esc(z.tk) + '</td><td class="r">' + (z.entry == null ? '' : Number(z.entry).toFixed(2)) + '</td><td class="r">' + (z.last == null ? '–' : Number(z.last).toFixed(2)) + '</td><td class="r ' + cls(z.pnl) + '">' + (z.pnl == null ? '–' : pct(z.pnl)) + '</td></tr>'; };
@@ -630,6 +674,7 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
     var h = '<div class="dateline"><span>' + esc(A.date) + ' · written ' + esc(A.time) + ' ET</span><span>' + NP.length + ' of ' + (A.slots || S.slots) + ' slots held at the note</span></div>';
     if (!isToday) h += '<p class="closed-note">The latest note, from ' + esc(A.date) + '. The next one is written at 09:00 ET on the next trading day; until then each chart shows that session in full, the model’s assumed range against what the day realized.</p>';
     h += renderArticle(A.article);
+    h += renderRegime(A.article);
     h += renderBooks(S.books);
     h += renderBrief(A.brief);
     h += '<div class="essay"><h3>The market</h3><p class="dropcap">' + esc(A.market) + '</p><div class="mkt-grid"><div class="scroll"><table class="mini"><thead><tr><th>Sector</th><th>Daily</th><th>Weekly</th><th class="r">5 days</th><th class="r">1 month</th></tr></thead><tbody>' +

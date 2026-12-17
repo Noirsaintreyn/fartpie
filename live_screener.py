@@ -2109,6 +2109,10 @@ if __name__ == '__main__':
                         W = (json.load(open(f'{LIVE}/report_{today}/analysis.json')) or {}).get('article')
                         if W and os.getenv('NEWS_POST', '1') == '1':
                             import market_news as MN; post_long(MN.discord_text(W), channel=os.getenv('NEWS_CHANNEL_ID') or None); print('  news report posted to Discord')
+                            try:                                                # Dec 17 2026: the regime card (tiles + history charts) under the text
+                                png = MN.regime_card(W, f'{LIVE}/report_{today}/regime_card.png')
+                                if png: post('📊 Regime card: which reads are helping today, and what history says for today’s state (gold bar).', [png], channel=os.getenv('NEWS_CHANNEL_ID') or None)
+                            except Exception as ex: print(f'  ! regime card: {str(ex)[:80]}')
                     except Exception as ex: print(f'  ! news to discord: {str(ex)[:80]}')
                     st['brief'] = today; _save(st)   # Nov 11 2026: the morning report is website-only (Daily Analysis tab); never posted to Discord (Rey)
                 except Exception as ex: print(f'  ! daily brief: {str(ex)[:80]}')
