@@ -79,11 +79,42 @@ def overlay(LS, rows, Y, fetch=True):
             r21 = C / C.shift(21) - 1; ds = r21.std(axis=1).where(r21.notna().sum(axis=1) >= 30)
             out.update(disp=float(ds.iloc[-1]), disp_med=float(ds.iloc[-252:].median()), disp_low=int(ds.iloc[-1] < ds.iloc[-252:].median()))
         except Exception as ex: print(f'  ! overlay dispersion: {str(ex)[:60]}')
+        try:                                                                                            # 759: high yield vs Treasuries, 21 days (helped the large-cap book in every era)
+            Z = _yf(['HYG', 'IEF'], '6mo'); h = np.log(Z['HYG']['Close'] / Z['IEF']['Close']).dropna(); h = h[h.index < now.normalize()] if now.hour < 16 else h
+            out.update(hyief=float(h.iloc[-1] - h.iloc[-22]) * 100)
+        except Exception as ex: print(f'  ! overlay credit: {str(ex)[:60]}')
+        try: out.update(isi=_isi(now))                                                                  # 760: inflation surprise index (helped the high-prob picks in every era when < 0)
+        except Exception as ex: print(f'  ! overlay isi: {str(ex)[:60]}')
         S = _load('overlay_stats.json'); key = f"{ratevol}{discount}{growth_slow}{inflrisk}"
         out['hist'] = dict(combo=(S.get('combo') or {}).get(key), intensity=(S.get('intensity') or {}).get(str(inten)), all=S.get('all'),
                            grade=(S.get('grade_taken') or {}).get(str(grade)), disp_edge=S.get('disp_low_edge'), hp_both=S.get('hp_both_on'))
     except Exception as ex: print(f'  ! overlay: {str(ex)[:80]}'); out['error'] = str(ex)[:120]
     return out
+
+
+def _fred_key():
+    k = os.getenv('FRED_API_KEY')
+    if k: return k
+    try: return re.search(r"FRED_API_KEY[^\n]*?['\"]([0-9a-f]{32})['\"]", open(os.path.join(HERE, 'backend.py')).read()).group(1)
+    except Exception: return None
+
+
+def _isi(now, tau=30.0):
+    """research 760 inflation surprise index from first releases (ALFRED): CPI and core CPI m/m vs the mean of the prior 3 releases, z by the last 24 surprises, decayed 30 days"""
+    import requests
+    key = _fred_key(); tot = 0.0
+    for sid in ('CPIAUCSL', 'CPILFESL'):
+        j = requests.get('https://api.stlouisfed.org/fred/series/observations', params=dict(series_id=sid, api_key=key, file_type='json', output_type=1, observation_start='2012-01-01',
+                                                                                           realtime_start='2012-01-01', realtime_end='9999-12-31', limit=100000), timeout=60).json()
+        V = pd.DataFrame(j['observations']); V['date'] = pd.to_datetime(V['date']); V['rs'] = pd.to_datetime(V['realtime_start']); V['re'] = pd.to_datetime(V['realtime_end'].replace('9999-12-31', '2262-01-01'))
+        V['value'] = pd.to_numeric(V['value'], errors='coerce'); V = V.dropna(subset=['value']); first = V.groupby('date').rs.min(); dates = sorted(first.index); rows = []
+        for i in range(4, len(dates)):
+            t = dates[i]; r = first[t]; vin = V[(V.rs <= r) & (V.re > r)].set_index('date').value; need = dates[i - 4:i + 1]
+            if not all(x in vin.index for x in need): continue
+            v = vin.reindex(need).values; tr = v[1:] / v[:-1] - 1; rows.append((r, tr[-1] - tr[:-1].mean()))
+        R = pd.DataFrame(rows, columns=['rel', 'sur']); R['z'] = R.sur / R.sur.shift(1).rolling(24, min_periods=12).std(); R = R.dropna()
+        age = (now.normalize() - R.rel).dt.days.values; tot += float((R.z.values * np.exp(-age / tau))[age >= 0].sum())
+    return tot
 
 
 def overlay_paras(O):
@@ -97,6 +128,9 @@ def overlay_paras(O):
     if 'disp_low' in O:
         p1 += (f" Dispersion across the screener’s names is low ({O['disp']:.3f} against a one-year median of {O['disp_med']:.3f}), the one read that helped the book in every era since 2019 (about +0.3% to +0.4% a trade)."
                if O['disp_low'] else f" Dispersion is high ({O['disp']:.3f} against {O['disp_med']:.3f}); low dispersion has been worth about +0.35% a trade, so this read is not helping today.")
+    if O.get('hyief') is not None:
+        p1 += (f" Credit: high yield has {'beaten' if O['hyief'] > 0 else 'lagged'} Treasuries by {abs(O['hyief']):.1f}% over the past month (HYG against IEF); "
+               f"when it beats them, the book's trades averaged 0.2 to 0.4 points more in every era since 2019, so this read is {'helping' if O['hyief'] > 0 else 'not helping'} today.")
     tape = ('stocks and yields are moving together, a growth-scare tape' if not O['discount'] else 'stocks fall when yields rise, a discount-rate tape')
     p2 = (f"Macro intensity is {O['intensity']} of 4: rates are {'jumpy' if O['ratevol'] else 'calm'} (2-year yield moves {O['rv2']:.1f} bp a day), {tape} (63-day correlation {O['corr']:+.2f}), "
           f"growth is {'slowing' if O['growth_slow'] else 'steady or improving'}, and energy-led inflation risk is {'on' if O['inflrisk'] else 'off'}.")
@@ -106,6 +140,9 @@ def overlay_paras(O):
         if c.get('live') is not None: p2 += f" Screener candidates in this mix averaged {_pc(c['live'], 2)} a trade (all: {_pc(a.get('live'), 2)})."
     p3 = (("Warning for the high-prob bot: growth is slowing and energy-led inflation risk is on together. In that state its learner’s top picks lost money in every era since 2018 (" + ', '.join(_pc(v) for v in (H.get('hp_both') or {}).get('both', [])) + ").")
           if O['both'] else "No warning for the high-prob bot: growth slowing and energy-led inflation risk are not both on (when they are, its top picks have lost money in every era).")
+    if O.get('isi') is not None:
+        p3 += (f" Inflation surprises are running {'hot' if O['isi'] > 0 else 'cool'} (index {O['isi']:+.2f} from the latest CPI and core CPI first releases against their recent trend); "
+               f"cooler-than-trend readings have helped the high-prob picks in every era since 2018 (by 1.5 to 9.4 points a trade), so this read is {'not helping' if O['isi'] > 0 else 'helping'} today.")
     return [p1, p2, p3]
 
 
