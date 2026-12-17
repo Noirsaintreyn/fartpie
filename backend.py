@@ -943,7 +943,7 @@ def init_db():
             # Dec 6 2026: reyni (admin) only; Dec 16 2026: + lancelot (regular user); Dec 17 2026: + galahad (regular user). Every other account is deleted at each start.
             ACCOUNTS = (('reyni', 'reyni@degendiscovery.com', 'valiant', 1),
                         ('lancelot', 'lancelot@degendiscovery.com', '1', 0),
-                        ('galahad', 'galahad@degendiscovery.com', '2', 0))
+                        ('galahad', 'galahad@degendiscovery.com', '3', 0))
             for uname, email, pw, adm in ACCOUNTS:
                 hp = hash_password(pw)
                 try:
