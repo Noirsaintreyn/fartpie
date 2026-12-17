@@ -11,7 +11,7 @@ Disk layout (persistent disk mounted at DATA_DIR, default /data), linked into th
 Env: DISCORD_TOKEN, VECTOR_CHANNEL_ID, LSE_API_KEY (secrets), MID_BOOK=0, DATA_DIR, optional OPTVOL_MAX_AGE_DAYS (default 10),
      SCREENER_ARGS (default --loop), FORCE_START=1 / SERVICE_ONCE=1 (testing).
 """
-import datetime as dt, os, shutil, subprocess, sys, time
+import datetime as dt, json, os, shutil, subprocess, sys, time
 from zoneinfo import ZoneInfo
 import requests
 
@@ -107,6 +107,9 @@ def run_site_push():
         while True:
             try:
                 stale = not os.path.exists(f) or time.time() - os.path.getmtime(f) > 1800
+                if not made and not stale:                                   # Dec 17 2026: at boot, rebuild a snapshot that predates the site's newer fields
+                    try: stale = not all(k in json.load(open(f)) for k in ('books', 'news', 'ng', 'outlook_archive'))
+                    except Exception: stale = True
                 if stale and not SCREENER_RUNNING['on'] and time.time() - made > 1800:
                     made = time.time(); log('building a site snapshot (screener not running)')
                     rc, tail = run_tail([sys.executable, '-u', 'live_screener.py', '--site-snapshot'])

@@ -995,7 +995,7 @@ def register():
 @app.route('/api/login', methods=['POST'])
 def login():
     global DB_PATH
-    print(f"Login attempt received: {request.json}")
+    print(f"Login attempt received for: {(request.json or {}).get('username')}")   # Dec 17 2026: never log the password
     
     data = request.json
     username = data.get('username')

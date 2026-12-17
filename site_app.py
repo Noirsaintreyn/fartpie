@@ -15,7 +15,7 @@ from backend import app, require_auth
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, 'discord_bot'))
-SNAP_FILE = os.getenv('SITE_SNAPSHOT_FILE', '/tmp/site_snapshot.json')
+SNAP_FILE = os.getenv('SITE_SNAPSHOT_FILE') or (os.path.join(os.environ['RENDER_DISK_PATH'], 'site_snapshot.json') if os.getenv('RENDER_DISK_PATH') else '/tmp/site_snapshot.json')   # Dec 17 2026: on the persistent disk, so a redeploy keeps the last snapshot
 _snap = {'data': None}
 _lock = threading.Lock()
 
@@ -104,6 +104,10 @@ def site_static():
         out['series'] = json.load(open(os.path.join(ROOT, 'live_data', 'site_series.json')))
     except Exception:
         out['series'] = None
+    try:                                                                           # Dec 17 2026: an outlook to show when the snapshot has none
+        out['outlook'] = json.load(open(os.path.join(ROOT, 'live_data', 'outlook_latest.json')))
+    except Exception:
+        out['outlook'] = None
     try:
         dec = json.load(open(os.path.join(ROOT, 'live_data', 'mid_book.json')))['decisions']
         k = sorted(dec)[-1]

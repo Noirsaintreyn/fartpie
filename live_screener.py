@@ -912,6 +912,15 @@ def write_site_snapshot(rows, meta):
     except Exception as e: print(f'  ! site news: {str(e)[:80]}')
     try: import site_extras as SX; snap['ng'] = SX.ng_block(sys.modules[__name__], rows)
     except Exception as e: print(f'  ! site ng: {str(e)[:80]}')
+    try:                                                                            # Dec 17 2026 (Rey): the last few market outlooks, so the site always has one to show
+        arch = {}
+        for fa in sorted(glob.glob(f'{LIVE}/notes/*.json'))[-8:] + [f'{LIVE}/analysis.json']:
+            try:
+                A_ = json.load(open(fa)); W_ = A_.get('article')
+                if W_ and W_.get('headline'): arch[(W_.get('asof') or A_.get('asof') or '')[:16]] = dict(date=A_.get('date'), asof=W_.get('asof'), article=W_)
+            except Exception: pass
+        snap['outlook_archive'] = [arch[k] for k in sorted(arch, reverse=True)[:5]]
+    except Exception as e: print(f'  ! site outlook archive: {str(e)[:80]}')
     tmp = f'{LIVE}/site_snapshot.json.tmp'; json.dump(snap, open(tmp, 'w')); os.replace(tmp, f'{LIVE}/site_snapshot.json')
 
 # ================================================================ cards
@@ -2057,7 +2066,8 @@ if __name__ == '__main__':
         if args.analysis:
             import daily_report as DR
             rows = mark_live(rows, not args.no_fetch); A = DR.analysis(sys.modules[__name__], rows, meta, not args.no_fetch)[0]
-            DR.save(A, f'{LIVE}/analysis.json'); write_site_snapshot(rows, meta); print(f"analysis written: {len(A['positions'])} positions"); sys.exit()
+            DR.save(A, f'{LIVE}/analysis.json'); os.makedirs(f'{LIVE}/notes', exist_ok=True); DR.save(A, f"{LIVE}/notes/{now_et():%Y-%m-%d}.json")
+            write_site_snapshot(rows, meta); print(f"analysis written: {len(A['positions'])} positions"); sys.exit()
         if args.brief:
             print('<<<OUT'); print(brief_text(mark_live(rows, not args.no_fetch), meta, not args.no_fetch)); print('OUT>>>'); sys.exit()
         if args.post_positions: post_positions(rows, meta)
