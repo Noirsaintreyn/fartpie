@@ -139,19 +139,19 @@ def signal_reads(LS, r, O):
     return out
 
 
-_CX = {}
-def _ctx_stats():
-    if not _CX:
-        try: _CX.update(json.load(open(os.path.join('live_data', 'context_stats.json'))))
-        except Exception as e: print(f'  ! context stats: {str(e)[:60]}')
-    return _CX
+_FG = {}
+def _fg_stats():
+    if not _FG:
+        try: _FG.update(json.load(open(os.path.join('live_data', 'flipgrade_stats.json'))))
+        except Exception as e: print(f'  ! flip grade stats: {str(e)[:60]}')
+    return _FG
 
 
-def flip_context(LS, r, g):
-    """research 778: ATRP and flip-bar volume on RTH 15m bars at the last bar before the entry, the stock's own HAR ratio at the prior close,
-    each placed in its 2019-21 tercile; then the record of past flips in the same context (grade bucket x the three), backing off when n < 30"""
+def flip_grade(LS, r):
+    """research 779: FLIP GRADE 0-4 = ATRP (15m ATR / close at the last RTH bar before the entry), flip-bar volume (vs the median of the prior 20 bars),
+    the stock's own HAR ratio and its 22-day Yang-Zhang vol (both at the prior close), each scoring 1 on its favourable side of the 2019-21 median"""
     from vector_pine import run_state_machine
-    X = _ctx_stats(); H = r.get('H')
+    X = _fg_stats(); H = r.get('H')
     if not X or H is None or not len(H): return None
     m = H.dt.dt.hour * 60 + H.dt.dt.minute; R_ = H[(m >= LS.RTH0) & (m < LS.RTH1) & (H.volume > 0)].drop_duplicates('dt').reset_index(drop=True)
     if len(R_) < 300: return None
@@ -161,20 +161,21 @@ def flip_context(LS, r, g):
     k = int(R_.dt.searchsorted(e)) - 1
     if k < 30 or not a15[k] > 0: return None
     c, v = R_.close.values, R_.volume.values.astype(float); med = np.median(v[k - 20:k])
-    atrp, rvol = a15[k] / c[k], (v[k] / med if med > 0 else np.nan)
     D = R_.groupby(R_.dt.dt.normalize()).agg(open=('open', 'first'), high=('high', 'max'), low=('low', 'min'), close=('close', 'last')); D = D[D.index < e.normalize()]
+    if len(D) < 40: return None
     hc = X['har_coef']; gk = (0.5 * np.log(D.high / D.low) ** 2 - (2 * np.log(2) - 1) * np.log(D.close / D.open) ** 2).clip(lower=1e-8)
     hf = np.exp(hc['const'] + hc['d1'] * np.log(np.sqrt(gk)) + hc['w5'] * np.log(np.sqrt(gk.rolling(5).mean())) + hc['m22'] * np.log(np.sqrt(gk.rolling(22).mean())))
-    harx = float((hf / np.sqrt(gk.rolling(22).mean())).iloc[-1]) if len(D) > 30 else np.nan
-    def terc(x, f): lo, hi = X['cuts'][f]; return None if x != x else 'low' if x <= lo else 'high' if x >= hi else 'mid'
-    ta, tv, th = terc(atrp, 'ATRP15'), terc(rvol, 'RVOL15'), terc(harx, 'HARX'); gb = '0-1' if g <= 1 else '2' if g == 2 else '3-4'
-    L = X.get('levels', {}); used, cell = None, None
-    for keys in ((gb, ta, tv, th), (gb, ta, tv), (gb, ta), (gb,)):
-        if None in keys: continue
-        z = L.get('|'.join(keys))
-        if z and z['n'] >= 30: used, cell = keys, z; break
-    names = ['grade ' + gb, f"ATRP {ta} {atrp:.2%}", f"flip volume {tv} {rvol:.1f}x", f"HAR {th} {harx:.2f}x, vol {'rising' if harx > 1 else 'easing'}"]
-    return dict(atrp=atrp, rvol=rvol, harx=harx, ta=ta, tv=tv, th=th, gb=gb, cell=cell, used=used, label=' · '.join(names[:len(used)] if used else names), full=' · '.join(names), backed_off=bool(used) and len(used) < 4)
+    o_ = np.log(D.open / D.close.shift(1)); c_ = np.log(D.close / D.open); rs = np.log(D.high / D.close) * np.log(D.high / D.open) + np.log(D.low / D.close) * np.log(D.low / D.open); kk = 0.34 / (1.34 + 23 / 21)
+    V = dict(ATRP15=a15[k] / c[k], RVOL15=(v[k] / med if med > 0 else np.nan), HARX=float((hf / np.sqrt(gk.rolling(22).mean())).iloc[-1]),
+             YZ=float(np.sqrt((o_.rolling(22).var() + kk * c_.rolling(22).var() + (1 - kk) * rs.rolling(22).mean()) * 252).iloc[-1]))
+    parts = []
+    for f in X['parts']:
+        sd = X['sides'][f]; x = V[f]
+        ok = None if x != x else (x > sd['median'] if sd['fav'] == 'high' else x <= sd['median'])
+        txt = {'ATRP15': f"ATRP {x:.2%}", 'RVOL15': f"flip volume {x:.1f}x", 'HARX': f"HAR {x:.2f}x ({'vol easing' if x <= 1 else 'vol rising'})", 'YZ': f"Yang-Zhang {x:.0%}"}[f]
+        parts.append(dict(key=f, ok=ok, txt=txt))
+    fg = int(sum(1 for p_ in parts if p_['ok'])) if all(p_['ok'] is not None for p_ in parts) else None
+    return dict(fg=fg, parts=parts, vals=V)
 
 
 def _turn(O, reads):
@@ -211,20 +212,23 @@ def signal_parts(LS, r, rank=None, O=None):
     pros = sorted([x for x in reads if x['val'] > 0], key=lambda x: -x['val']); cons = sorted([x for x in reads if x['val'] < 0], key=lambda x: x['val'])
     flags = ['A+' if x['key'] == 'APLUS' else 'Sector leader' if x['val'] > 0 else 'Crowded sector' for x in reads if x['key'] in ('APLUS', 'PEERS') and x['val'] != 0]
     gs, g24 = _grade_stats(g), _grade_stats(g, True); story, rk, gd = [], [], []
-    if gs: story.append(f"Book trades at grade {g} averaged {_pp(gs['mean'])} ({gs['win']}% won, n {gs['n']:,})" + (f", {_pp(g24['mean'])} in 2024-26." if g24 else '.'))
-    try:                                                                         # 778: flips in this same context (record, not a forecast)
-        cx = flip_context(LS, r, g)
-        if cx and cx.get('cell'):
-            z = cx['cell']
-            story.append(f"Flips in this same context [{cx['label']}]: {z['won']} of {z['n']} won ({z['won'] / z['n']:.0%}), avg {_pp(z['mean'])}"
-                         + (f", best tenth {_pp(z['best10'])}" if z.get('best10') is not None else '') + (f"; 2024-26 {_pp(z['mean24'])} (n {z['n24']})" if z.get('n24') else '')
-                         + ('. A record, not a forecast: contexts like this have not carried from one period to the next (test 778).'))
-            if cx.get('backed_off'): story.append(f"(The full context, {cx['full']}, has under 30 past flips, so the wider match is shown.)")
-    except Exception as ex: print(f'  ! story context: {str(ex)[:60]}')
-    sk = (S.get('stocks') or {}).get(base)
-    if sk and sk.get('n'):
-        story.append(f"{base}'s own flips in the book since 2019: {sk['n']} trades, {_pp(sk['mean'])} avg, {sk['win']}% won, best tenth {_pp(sk.get('best10') or 0)}." if sk['n'] >= 10
-                     else f"{base} has only {sk['n']} past trades in the book, too few to lean on.")
+    gb = '0-1' if g <= 1 else '2' if g == 2 else '3-4'; FX = _fg_stats()
+    if gs: story.append(f"Book trades at market grade {g} averaged {_pp(gs['mean'])} ({gs['win']}% won, n {gs['n']:,})" + (f", {_pp(g24['mean'])} in 2024-26." if g24 else '.'))
+    sk, sg = (S.get('stocks') or {}).get(base), (FX.get('stock_grade') or {}).get(f"{base}|{gb}")
+    if sg and sg.get('n', 0) >= 10:
+        story.append(f"{base}'s own flips at market grade {gb}: {sg['won']} of {sg['n']} won ({sg['won'] / sg['n']:.0%}), avg {_pp(sg['mean'])}" + (f", best tenth {_pp(sg['best10'])}" if sg.get('best10') is not None else '')
+                     + (f"; all its book trades since 2019 {_pp(sk['mean'])} avg, {sk['win']}% won (n {sk['n']})." if sk and sk.get('n', 0) >= 10 else '.'))
+    elif sk and sk.get('n'):
+        story.append(f"{base}'s own flips in the book since 2019: {sk['n']} trades, {_pp(sk['mean'])} avg, {sk['win']}% won." if sk['n'] >= 10 else f"{base} has only {sk['n']} past trades in the book, too few to lean on.")
+    fgr = None
+    try:                                                                         # 779: the flip grade and its record at this market grade
+        fgr = flip_grade(LS, r)
+        if fgr and fgr['fg'] is not None:
+            c_ = (FX.get('cross') or {}).get(f"{gb}|{fgr['fg']}") or {}; f_ = (FX.get('fg') or {}).get(str(fgr['fg'])) or {}
+            story.append(f"Flip grade {fgr['fg']}/4: " + ', '.join(p_['txt'] + (' (+)' if p_['ok'] else ' (-)') for p_ in fgr['parts']) + '.'
+                         + (f" Flips at market grade {gb} and flip grade {fgr['fg']}: {c_['won']} of {c_['n']} won ({c_['won'] / c_['n']:.0%}), avg {_pp(c_['mean'])}." if c_.get('n') else '')
+                         + (f" All flip grade {fgr['fg']} flips: {_pp(f_['mean'])} avg, 2024-26 {_pp(f_['mean24'])}." if f_.get('n') else ''))
+    except Exception as ex: print(f'  ! story flip grade: {str(ex)[:60]}')
     pe = next((x for x in reads if x['key'] == 'PEERS'), None); ss = (S.get('sectors') or {}).get(pe['sector']) if pe else None
     if ss and ss.get('n', 0) >= 100 and ss.get('grade', 0) < 0: story.append(f"Caution: in {pe['sector']} the grade has run backwards (grade 2-4 trades did {ss['grade']:+.2f} pts worse than 0-1, n {ss['n']}).")
     if pe and pe['val'] == 0: story.append(pe['state'] + ' (neither leading nor crowded).')
@@ -241,7 +245,7 @@ def signal_parts(LS, r, rank=None, O=None):
     if gs: gd.append(f"Winners at grade {g} averaged {_pp(gs['avg_win'])} and the best tenth {_pp(gs['best10'])}" + (f"; A+ flips' best tenth {_pp(((S.get('aplus') or {}).get('on') or {}).get('best10', 0))}." if 'A+' in flags else '.'))
     t = _turn(O, reads)
     if t: gd.append(f"What would make it better: {t}.")
-    P.update(ok=True, grade=g, net=net, plus=sum(x['val'] for x in pros), minus=sum(x['val'] for x in cons), flags=flags, pros=pros, cons=cons, story=story, risk=rk, good=gd,
+    P.update(ok=True, fg=(fgr or {}).get('fg'), grade=g, net=net, plus=sum(x['val'] for x in pros), minus=sum(x['val'] for x in cons), flags=flags, pros=pros, cons=cons, story=story, risk=rk, good=gd,
              bottom=f"{_tone(g, net)}, with {len(pros)} reads for and {len(cons)} against. The book takes every signal at the same size; this is the context for picking by hand.")
     return P
 
@@ -264,7 +268,9 @@ def day_parts(O):
                 bottom=f"{_tone(g, net)} for the large-cap book, with {len(pros)} reads for and {len(cons)} against. Every signal is still taken at the same size.")
 
 
-def headline_text(P): return f"Grade {P['grade']}/4 · reads net {P['net']:+d} ({P['plus']:+d} for, {P['minus']:+d} against)"
+def headline_text(P):
+    fg = f" · Flip grade {P['fg']}/4" if P.get('fg') is not None else ''
+    return f"Market grade {P['grade']}/4{fg} · reads net {P['net']:+d} ({P['plus']:+d} for, {P['minus']:+d} against)"
 
 
 def text_from(P):
@@ -344,7 +350,9 @@ def _note(P, idx, path):
     if not P.get('ok'):
         section('HEADLINE', accd); para('The conditions read is not ready yet (it rebuilds at the first scan after each close). The trade is taken as usual.')
     elif idx == 1:
-        section('HEADLINE', accd); ops.append(('head', y, headline_text(P))); y += LH + 8
+        section('HEADLINE', accd)
+        for ln in _wrap(headline_text(P), _font(26, True), tw): ops.append(('head', y, ln)); y += LH + 4
+        y += 4
         if P['flags']: ops.append(('pills', y, P['flags'])); y += LH + 6
         y += 6; section('FOR IT', POS)
         if P['pros']:
@@ -366,7 +374,7 @@ def _note(P, idx, path):
         ops.append(('box', y, len(bl))); y += 14
         for ln in bl: ops.append(('text', y, (ln, 20, True, INK, 20))); y += LH
         y += 18
-    y += 14; foot = _wrap('Context only: the book takes every signal at the same size. Read scores -2..+2 from research 776 / 777; the grade counts SPY vector, VIX, growth and inflation.', _font(13), tw)
+    y += 14; foot = _wrap('Context only: the book takes every signal at the same size. Read scores -2..+2 from research 776 / 777. Market grade = SPY vector, VIX, growth, inflation; flip grade = ATRP, flip volume, HAR, Yang-Zhang (research 779).', _font(13), tw)
     ops.append(('foot', y, foot)); y += 20 * len(foot) + 18
     H = y + M
     im = Image.new('RGB', (Wd, H), DESK); d = ImageDraw.Draw(im)
