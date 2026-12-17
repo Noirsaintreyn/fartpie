@@ -1694,18 +1694,23 @@ def post_new_signals(rows, meta, st):
                 try: d_ = spy_downtrend(); save_score(tk, dict(grade='A+' if (d_ and d_['down']) else 'STD', score=0.0))
                 except Exception as e: print(f'  ! grade: {str(e)[:60]}')
             hp = heat_file(r.get('base') or tk, r['last']); pf = [p] + ([hp] if hp else [])
-            body = None
-            if r['action'] == 'BUY' and os.getenv('STORY_POST', '1') == '1':     # Dec 17 2026 (Rey): the EMA chart with the signal line, then headline, story, risk, good end under it (story.py)
+            SP_ = None
+            if r['action'] == 'BUY' and os.getenv('STORY_POST', '1') == '1':     # Dec 17 2026 (Rey): the EMA chart with the signal line, then two note pictures (headline + story, risk + good end)
                 try:
                     import story as STY
-                    sl, body = STY.signal_text(sys.modules[__name__], r, (ranked.index(tk) + 1, len(ranked)) if tk in ranked else None, split=True)
-                    late = ((late + '\n') if late else '') + sl
+                    SP_ = STY.signal_parts(sys.modules[__name__], r, (ranked.index(tk) + 1, len(ranked)) if tk in ranked else None)
+                    late = ((late + '\n') if late else '') + SP_['line']
                 except Exception as e: print(f'  ! story: {str(e)[:80]}')
             if len(late) > 1990: late = late[:1985] + '...'                # Discord's 2000-character limit (a failed post would drop the chart too)
             if not post(late, pf): continue                               # SELL closes stay chart-only; premarket / late posts carry one line saying so
-            if body:
-                try: post(body[:1990], [])
-                except Exception as e: print(f'  ! story post: {str(e)[:60]}')
+            if SP_:
+                try:
+                    nf = STY.notes(SP_, f"{LIVE}/story_{tk.replace(' ', '_')}")
+                    if not (nf and post('', nf)): post(STY.text_from(SP_), [])
+                except Exception as e:
+                    print(f'  ! story notes: {str(e)[:60]}')
+                    try: post(STY.text_from(SP_), [])
+                    except Exception: pass
             st['signals'].append(key); _save(st); post_neg_gamma(r, pf)
             pd.DataFrame([dict(run_at=now_et(), ticker=r['ticker'], action=r['action'], bar=r['bar'], price=r['last'], stop=r['stop'], entry=r['px'], pnl=r['pnl'])]).to_csv(f'{LIVE}/signal_log.csv', mode='a', header=not os.path.exists(f'{LIVE}/signal_log.csv'), index=False)
             continue
@@ -2143,6 +2148,14 @@ if __name__ == '__main__':
                                 png = MN.regime_card(W, f'{LIVE}/report_{today}/regime_card.png')
                                 if png: post('📊 Regime card: which reads are helping today, and what history says for today’s state (gold bar).', [png], channel=os.getenv('NEWS_CHANNEL_ID') or None)
                             except Exception as ex: print(f'  ! regime card: {str(ex)[:80]}')
+                            try:                                                # Dec 17 2026 (Rey): the market read as two notes (headline + story, risk + good end)
+                                import story as STY
+                                MP = STY.day_parts(W.get('overlay'))
+                                if MP:
+                                    MP['when'] = f"{pd.Timestamp(STY.session_key(sys.modules[__name__])):%a %b %-d} close"
+                                    nf = STY.notes(MP, f'{LIVE}/report_{today}/market')
+                                    if nf: post('', nf, channel=os.getenv('NEWS_CHANNEL_ID') or None)
+                            except Exception as ex: print(f'  ! market notes: {str(ex)[:80]}')
                     except Exception as ex: print(f'  ! news to discord: {str(ex)[:80]}')
                     st['brief'] = today; _save(st)   # Nov 11 2026: the morning report is website-only (Daily Analysis tab); never posted to Discord (Rey)
                 except Exception as ex: print(f'  ! daily brief: {str(ex)[:80]}')

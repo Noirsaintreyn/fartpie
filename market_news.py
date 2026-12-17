@@ -447,6 +447,7 @@ def discord_text(W):
     L = [f"📰 **{W['headline']}**", f"*{W['dek']}*" if W.get('dek') else '', '']
     L += split(f"**{W.get('dateline', '')}** {W.get('lede', '')}") + ['']
     for s in W.get('sections') or []:
+        if s['title'].startswith('The setup'): continue                  # Dec 17 2026: posted as the two market-read notes instead
         L.append(f"__**{s['title']}**__")
         for p in s.get('paras') or []: L += split(p) + ['']
     L.append('_Context, not a signal: rules decide every buy and sell. Full report on the website (Morning Report)._')
