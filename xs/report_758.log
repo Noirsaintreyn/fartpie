@@ -1,0 +1,76 @@
+
+758: 5154 events (EARN 1887, EXEC 1225, OTHER 875, REGFD 614, DEAL 553); 15m bull at decision 53%
+
+=== EARN ===
+  over the 15m vector (bull): react +0.35% med -0.25% up 48% |move| 6.1% | hold-through +0.78% (med -1.44%) stop@open 37% (n 1015)
+  under it (bear):           react +1.08% med +0.23% up 52% |move| 6.9% (n 872)
+  over the 15m vector, by GRADE:
+    grade 0-1: react -0.03% med -0.64% up 46% |move| 5.6% | hold-through -0.09% (med -1.72%) stop@open 40% (n 124)
+    grade 2: react +0.24% med -0.14% up 49% |move| 5.8% | hold-through +1.34% (med -1.32%) stop@open 36% (n 344)
+    grade 3-4: react +0.51% med -0.25% up 47% |move| 6.3% | hold-through +0.62% (med -1.51%) stop@open 37% (n 547)
+  over the 15m vector, 1h + 4h context:
+    1h + 4h bull: react +0.46% med -0.23% up 47% |move| 5.9% | hold-through +1.02% (med -1.51%) stop@open 37% (n 592)
+    not both: react +0.20% med -0.29% up 48% |move| 6.2% | hold-through +0.44% (med -1.40%) stop@open 37% (n 423)
+  over the 15m vector, grade x 1h+4h:
+    grade 0-1, 1h+4h bull: react +0.05% med -0.64% up 45% |move| 5.1% | hold-through +0.29% (med -1.86%) stop@open 45% (n 58)
+    grade 0-1, not both : react -0.11% med -0.60% up 47% |move| 6.0% | hold-through -0.43% (med -1.62%) stop@open 35% (n 66)
+    grade 2, 1h+4h bull: react +0.38% med -0.06% up 49% |move| 6.0% | hold-through +1.50% (med -1.42%) stop@open 36% (n 194)
+    grade 2, not both : react +0.06% med -0.41% up 48% |move| 5.6% | hold-through +1.14% (med -1.22%) stop@open 35% (n 150)
+    grade 3-4, 1h+4h bull: react +0.58% med -0.44% up 47% |move| 6.0% | hold-through +0.87% (med -1.51%) stop@open 37% (n 340)
+    grade 3-4, not both : react +0.40% med -0.11% up 48% |move| 6.8% | hold-through +0.22% (med -1.51%) stop@open 38% (n 207)
+  over the 15m vector, macro intensity >= 3 vs not:
+    INT>=3: react +0.72% med -0.06% up 50% |move| 6.5% | hold-through +1.29% (med -1.24%) stop@open 36% (n 264)
+    INT<3: react +0.22% med -0.30% up 47% |move| 5.9% | hold-through +0.60% (med -1.53%) stop@open 38% (n 751)
+  over the 15m vector, low vs high dispersion:
+    low disp: react +0.09% med -0.30% up 48% |move| 5.9% | hold-through +0.64% (med -1.42%) stop@open 39% (n 437)
+    high disp: react +0.55% med -0.21% up 48% |move| 6.2% | hold-through +0.88% (med -1.50%) stop@open 35% (n 578)
+  over the 15m vector, by era:
+    2018: react -0.16% med -1.17% up 40% |move| 5.3% | hold-through +0.18% (med -1.36%) stop@open 40% (n 81)
+    19-21: react +0.28% med -0.28% up 46% |move| 4.8% | hold-through +0.73% (med -1.54%) stop@open 36% (n 358)
+    22-23: react +0.78% med +0.19% up 51% |move| 6.7% | hold-through +1.09% (med -1.11%) stop@open 30% (n 246)
+    24-26: react +0.23% med -0.25% up 48% |move| 7.1% | hold-through +0.75% (med -1.70%) stop@open 42% (n 330)
+  implied event move (n 440): EIM median 5.0%, realised |react| median 4.4%; realised/implied median 0.86; moved MORE than implied 44%
+    over 15m: realised/implied 0.87, beat implied 42%, react +0.11% (n 219)
+    under 15m: realised/implied 0.85, beat implied 46%, react -0.43% (n 221)
+
+=== DEAL ===
+  over the 15m vector (bull): react +0.74% med +0.17% up 52% |move| 2.6% | hold-through +0.95% (med -0.78%) stop@open 14% (n 292)
+  under it (bear):           react +1.53% med +0.39% up 54% |move| 3.8% (n 261)
+  over the 15m vector, by GRADE:
+    grade 0-1: react +1.14% med -0.31% up 44% |move| 3.7% | hold-through +1.56% (med -1.06%) stop@open 19% (n 36)
+    grade 2: react +1.02% med +0.51% up 60% |move| 2.5% | hold-through +1.53% (med -0.50%) stop@open 14% (n 116)
+    grade 3-4: react +0.40% med -0.10% up 46% |move| 2.5% | hold-through +0.31% (med -0.92%) stop@open 12% (n 140)
+  over the 15m vector, 1h + 4h context:
+    1h + 4h bull: react +0.65% med +0.17% up 52% |move| 2.5% | hold-through +1.12% (med -0.54%) stop@open 13% (n 172)
+    not both: react +0.86% med +0.15% up 52% |move| 2.8% | hold-through +0.71% (med -0.94%) stop@open 15% (n 120)
+  over the 15m vector, grade x 1h+4h:
+    grade 0-1, 1h+4h bull: react -0.33% med +0.07% up 50% |move| 1.5% | hold-through +0.68% (med -1.06%) stop@open 6% (n 16 !)
+    grade 0-1, not both : react +2.32% med -0.55% up 40% |move| 5.4% | hold-through +2.26% (med -1.31%) stop@open 30% (n 20)
+    grade 2, 1h+4h bull: react +1.02% med +0.51% up 59% |move| 2.6% | hold-through +2.19% (med -0.12%) stop@open 18% (n 66)
+    grade 2, not both : react +1.02% med +0.62% up 62% |move| 2.5% | hold-through +0.66% (med -0.74%) stop@open 8% (n 50)
+    grade 3-4, 1h+4h bull: react +0.56% med -0.09% up 47% |move| 2.6% | hold-through +0.41% (med -0.76%) stop@open 10% (n 90)
+    grade 3-4, not both : react +0.10% med -0.10% up 46% |move| 2.1% | hold-through +0.14% (med -1.05%) stop@open 16% (n 50)
+  over the 15m vector, macro intensity >= 3 vs not:
+    INT>=3: react +0.45% med +0.31% up 56% |move| 2.7% | hold-through +0.75% (med -0.47%) stop@open 14% (n 70)
+    INT<3: react +0.83% med +0.07% up 50% |move| 2.6% | hold-through +1.01% (med -0.83%) stop@open 14% (n 222)
+  over the 15m vector, low vs high dispersion:
+    low disp: react +0.04% med -0.25% up 45% |move| 2.1% | hold-through +0.22% (med -0.97%) stop@open 12% (n 128)
+    high disp: react +1.29% med +0.51% up 57% |move| 3.1% | hold-through +1.52% (med -0.60%) stop@open 15% (n 164)
+  over the 15m vector, by era:
+    2018: react +0.45% med +0.39% up 62% |move| 2.0% | hold-through -0.00% (med -0.58%) stop@open 19% (n 32)
+    19-21: react +0.76% med +0.26% up 53% |move| 2.5% | hold-through +1.04% (med -0.51%) stop@open 10% (n 118)
+    22-23: react +1.71% med +0.66% up 59% |move| 3.4% | hold-through +1.08% (med -0.56%) stop@open 13% (n 61)
+    24-26: react +0.08% med -0.70% up 40% |move| 2.5% | hold-through +1.10% (med -1.23%) stop@open 17% (n 81)
+  implied event move (n 63): EIM median 5.2%, realised |react| median 1.3%; realised/implied median 0.33; moved MORE than implied 6%
+    over 15m: realised/implied 0.25, beat implied 3%, react +1.19% (n 31)
+    under 15m: realised/implied 0.41, beat implied 9%, react +0.22% (n 32)
+
+=== IV around 8-Ks (ATM IV change decision -> reaction day; 26 names with IV) ===
+  EARN   IV change mean -20.8% med -20.6% | IV rose 4% | |react| 5.3% (n 669)
+  DEAL   IV change mean +1.2% med -0.5% | IV rose 40% | |react| 2.3% (n 130)
+  EXEC   IV change mean -0.5% med +0.0% | IV rose 40% | |react| 1.6% (n 471)
+  REGFD  IV change mean -1.3% med -0.8% | IV rose 41% | |react| 1.8% (n 232)
+  OTHER  IV change mean +0.4% med +0.0% | IV rose 44% | |react| 1.7% (n 277)
+  no-8-K days: IV change mean +0.3% med -0.2%, sd 7.8% (n 48940)
+
+saved xs/event_stats_758.json: 16 cells
