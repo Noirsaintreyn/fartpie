@@ -1608,6 +1608,8 @@ def _flip_bar(r):
 def post_new_signals(rows, meta, st):
     # Nov 11 2026: HIGH/LOW LIKELY IN alerts removed from Discord (Rey); day_extremes() kept for reference but not called
     held = st.setdefault('held', {}); today = now_et().strftime('%Y-%m-%d')
+    try: import story as STY; STY.refresh_async(sys.modules[__name__], rows)     # Dec 17 2026: day reads for the signal story, once a session in the background
+    except Exception as e: print(f'  ! story refresh: {str(e)[:60]}')
     bk = f'breaker|{today}'
     if meta.get('breaker') and bk not in st['signals']:
         if post(f"\U0001f6d1 BREAKER ON: the book is more than {BREAKER:.0%} below its 20-day high. No new buys until it recovers; open positions keep their stops.", []):
@@ -1692,7 +1694,18 @@ def post_new_signals(rows, meta, st):
                 try: d_ = spy_downtrend(); save_score(tk, dict(grade='A+' if (d_ and d_['down']) else 'STD', score=0.0))
                 except Exception as e: print(f'  ! grade: {str(e)[:60]}')
             hp = heat_file(r.get('base') or tk, r['last']); pf = [p] + ([hp] if hp else [])
-            if not post(late, pf): continue                               # regular closes stay chart-only; premarket / late posts carry one line saying so
+            body = None
+            if r['action'] == 'BUY' and os.getenv('STORY_POST', '1') == '1':     # Dec 17 2026 (Rey): the EMA chart with the signal line, then headline, story, risk, good end under it (story.py)
+                try:
+                    import story as STY
+                    sl, body = STY.signal_text(sys.modules[__name__], r, (ranked.index(tk) + 1, len(ranked)) if tk in ranked else None, split=True)
+                    late = ((late + '\n') if late else '') + sl
+                except Exception as e: print(f'  ! story: {str(e)[:80]}')
+            if len(late) > 1990: late = late[:1985] + '...'                # Discord's 2000-character limit (a failed post would drop the chart too)
+            if not post(late, pf): continue                               # SELL closes stay chart-only; premarket / late posts carry one line saying so
+            if body:
+                try: post(body[:1990], [])
+                except Exception as e: print(f'  ! story post: {str(e)[:60]}')
             st['signals'].append(key); _save(st); post_neg_gamma(r, pf)
             pd.DataFrame([dict(run_at=now_et(), ticker=r['ticker'], action=r['action'], bar=r['bar'], price=r['last'], stop=r['stop'], entry=r['px'], pnl=r['pnl'])]).to_csv(f'{LIVE}/signal_log.csv', mode='a', header=not os.path.exists(f'{LIVE}/signal_log.csv'), index=False)
             continue

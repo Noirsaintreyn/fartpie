@@ -90,6 +90,17 @@ def overlay(LS, rows, Y, fetch=True):
             hf = np.exp(-0.633 + 0.111 * np.log(np.sqrt(gk)) + 0.228 * np.log(np.sqrt(gk.rolling(5).mean())) + 0.493 * np.log(np.sqrt(gk.rolling(22).mean())))
             out.update(har_relief=int(hf.iloc[-1] < np.sqrt(gk.rolling(22).mean()).iloc[-1]), har_ratio=float(hf.iloc[-1] / np.sqrt(gk.rolling(22).mean()).iloc[-1]))
         except Exception as ex: print(f'  ! overlay har: {str(ex)[:60]}')
+        try:                                                                                            # 775/776: the 10-year (IEF) against its WEEKLY vector, completed weeks only
+            d = _yf(['IEF'], '5y')['IEF'].dropna(); d = d[d.index < now.normalize()] if now.hour < 16 else d
+            w = d.resample('W-FRI').agg({'Open': 'first', 'High': 'max', 'Low': 'min', 'Close': 'last'}).dropna()
+            if w.index[-1].normalize() > d.index[-1].normalize(): w = w.iloc[:-1]                       # this week is not finished
+            V = LS.vec(pd.DataFrame({'dt': w.index, 'open': w.Open.values, 'high': w.High.values, 'low': w.Low.values, 'close': w.Close.values})).iloc[-1]
+            out.update(bondw=int(V.reg == 1), ief_trig=float(V.trig) if V.reg != 1 else None, ief_stop=float(V['stop']) if V.reg == 1 else None, ief_wk=str(w.index[-1].date()))
+        except Exception as ex: print(f'  ! overlay 10-year: {str(ex)[:60]}')
+        try:                                                                                            # 759/776: Baa corporate spread vs the 10-year, 21-day change (tightening = +)
+            b = _fred('BAA10Y'); b = b[b.index < now.normalize()] if now.hour < 16 else b
+            out.update(crtight=int(b.iloc[-1] - b.iloc[-22] < 0), baa21=float(b.iloc[-1] - b.iloc[-22]))
+        except Exception as ex: print(f'  ! overlay baa: {str(ex)[:60]}')
         try: out.update(isi=_isi(now))                                                                  # 760: inflation surprise index (helped the high-prob picks in every era when < 0)
         except Exception as ex: print(f'  ! overlay isi: {str(ex)[:60]}')
         S = _load('overlay_stats.json'); key = f"{ratevol}{discount}{growth_slow}{inflrisk}"
@@ -281,7 +292,10 @@ def article(LS, A, rows, meta, E, P, cal, fetch=True):
     pm = _premarket(LS, rows) if fetch else []; big = [z for z in pm if abs(z[1]) >= 3][:1]
     head = 'Stock futures ' + (tone or 'mixed') + (f" as {driver}" if driver else '') + (f"; {big[0][0]} {'jumps' if big[0][1] > 0 else 'drops'} {abs(big[0][1]):.0f}% premarket" if big else '')
     dek = []
-    if O.get('ok'): dek.append(f"Large-cap conditions grade {O['grade']}/4 · macro intensity {O['intensity']}/4" + (' · high-prob warning on' if O.get('both') else ''))
+    if O.get('ok'):
+        try: import story as STY; _net = sum(x['val'] for x in STY.day_reads(O))
+        except Exception: _net = None
+        dek.append(f"Large-cap conditions grade {O['grade']}/4" + (f" · reads net {_net:+d}" if _net is not None else '') + f" · macro intensity {O['intensity']}/4" + (' · high-prob warning on' if O.get('both') else ''))
     if P: dek.append(f"{len(P)} of {meta['slots']} slots held")
     lede = []
     if es is not None:
@@ -367,9 +381,14 @@ def article(LS, A, rows, meta, E, P, cal, fetch=True):
     if not P: bp.append('The large-cap book is flat this morning.')
     try: bp += books_paras(books_snapshot(getattr(LS, 'LIVE', os.path.join(HERE, 'live')), {}))
     except Exception as ex: print(f'  ! books paras: {str(ex)[:60]}')
+    try:                                                                                     # Dec 17 2026 (Rey): headline, story, risk, good end (story.py, research 776/777)
+        import story as STY
+        sp = STY.day_paras(O)
+        if sp: secs.append(dict(title='The setup: headline, story, risk, good end', paras=sp))
+    except Exception as ex: print(f'  ! setup section: {str(ex)[:60]}')
     secs.append(dict(title='Our book and the backdrop', paras=bp))
     return dict(headline=head, dek=' · '.join(dek), dateline=f"NEW YORK, {now:%B %-d} (L'Argent Parle) —", lede=' '.join(lede) or 'Market data was unavailable this morning.',
-                sections=secs, overlay=O, events=events, asof=f'{now:%Y-%m-%d %H:%M}')
+                sections=secs, overlay=O, tiles=(tiles(O) if O.get('ok') else []), events=events, asof=f'{now:%Y-%m-%d %H:%M}')
 
 
 # ================================================================ the three books (Dec 17 2026, Rey: holdings, returns and expected return for the high-prob and small-cap books too)
@@ -447,7 +466,15 @@ def tiles(O):
           ('Energy-led inflation', 'on' if O['inflrisk'] else 'off', not O['inflrisk'])]
     if O.get('isi') is not None: T.append(('Inflation surprises', f"{'hot' if O['isi'] > 0 else 'cool'} ({O['isi']:+.1f})", O['isi'] <= 0))
     if O.get('breadth') is not None: T.append(('S&P breadth', f"{O['breadth'] * 100:.0f}% ({'low' if O['breadth_low'] else 'high'})", bool(O['breadth_low'])))
+    if O.get('bondw') is not None: T.append(('10-year weekly vector', 'above' if O['bondw'] else 'under', bool(O['bondw'])))
+    if O.get('crtight') is not None: T.append(('Baa spreads (21d)', f"{O['baa21']:+.2f}", bool(O['crtight'])))
     T.append(('High-prob warning', 'ON' if O['both'] else 'off', not O['both']))
+    try:                                                                       # Dec 17 2026: each scored read shows its -2..+2 value (story.py)
+        import story as STY; V = {x['label']: x['val'] for x in STY.day_reads(O)}
+        LAB = {'Dispersion': 'Dispersion', 'Credit (HYG vs IEF, 1m)': 'Credit', 'Growth': 'Growth', '10-year weekly vector': '10-year', 'Baa spreads (21d)': 'Baa spreads', 'Vol state (QQQ HAR)': 'Vol relief'}
+        T = [((f"{l} · {V[LAB[l]]:+d}" if LAB.get(l) in V else l), v, h) for l, v, h in T]
+        T.insert(1, ('Reads net (-2..+2 each)', f"{sum(V.values()):+d}", sum(V.values()) >= 0))
+    except Exception as ex: print(f'  ! tile scores: {str(ex)[:60]}')
     return T
 
 
@@ -461,7 +488,7 @@ def regime_card(W, path):
     fig = plt.figure(figsize=(13, 7.6), facecolor=BG)
     fig.text(.03, .955, 'Regime card', color=T1, fontsize=20, fontweight='bold', va='center'); fig.text(.97, .955, W.get('asof', ''), color=MUT, fontsize=10, ha='right', va='center')
     fig.text(.03, .915, 'Context, not a signal. Each tile says whether that read is helping today; the charts show what history says for today’s state (gold bar).', color=MUT, fontsize=9.5, va='center')
-    tl = tiles(O); n = len(tl); cols = 6; w, h = .94 / cols, .085
+    tl = tiles(O); n = len(tl); cols = 6; w, h = .94 / cols, .085; ch = .5 - (h + .012) * max(0, -(-n // cols) - 2)   # Dec 17 2026: charts shrink when the tiles need a 3rd row
     for i, (lab, val, good) in enumerate(tl):
         x0 = .03 + (i % cols) * w; y0 = .80 - (i // cols) * (h + .012)
         ax = fig.add_axes([x0 + .003, y0, w - .006, h]); ax.set_facecolor('#111829'); ax.set_xticks([]); ax.set_yticks([]); [sp.set_color(GRID) for sp in ax.spines.values()]
@@ -482,18 +509,18 @@ def regime_card(W, path):
         ax.set_title(title, color=T1, fontsize=10.5, loc='left', pad=18, fontweight='bold'); ax.text(0, 1.02, sub, color=MUT, fontsize=8.2, transform=ax.transAxes)
     g = TB.get('grade') or {}
     gw = TB.get('grade_win') or {}
-    if g: bars([.05, .08, .26, .5], [f'{k}/4' + (f"\n{gw[k][0]}% win\nn {gw[k][1]:,}" if k in gw else '') for k in '01234'], [(g.get(k) or [None])[0] for k in '01234'], O['grade'], 'Large-cap trades by grade',
+    if g: bars([.05, .08, .26, ch], [f'{k}/4' + (f"\n{gw[k][0]}% win\nn {gw[k][1]:,}" if k in gw else '') for k in '01234'], [(g.get(k) or [None])[0] for k in '01234'], O['grade'], 'Large-cap trades by grade',
                'avg trade taken, since 2019 · 0-1 weak, 2-4 alike', notes=None)
     it = TB.get('intensity') or {}
-    if it: bars([.375, .08, .26, .5], [f'{k}/4' for k in '01234'], [(it.get(k) or {}).get('spy63') for k in '01234'], O['intensity'], 'S&P 500 next 3 months by macro intensity', 'avg return, since 2009 (days in that state below)',
+    if it: bars([.375, .08, .26, ch], [f'{k}/4' for k in '01234'], [(it.get(k) or {}).get('spy63') for k in '01234'], O['intensity'], 'S&P 500 next 3 months by macro intensity', 'avg return, since 2009 (days in that state below)',
                 fmt='{:+.1f}%', notes=[f"{(it.get(k) or {}).get('days', 0)}d" + (' · thin' if (it.get(k) or {}).get('days', 0) < 100 else '') for k in '01234'],
                 thin=[i for i, k in enumerate('01234') if (it.get(k) or {}).get('days', 0) < 100])
     if ev:
-        bars([.70, .08, .27, .5], ['g' + c['k'].split(' · ')[0] + ('\nboth' if 'bull' in c['k'] else '\nmixed') for c in ev['cells']], [None if c['hold'] is None else c['hold'] * 100 for c in ev['cells']], next((i for i, c in enumerate(ev['cells']) if c['cur']), -1),
+        bars([.70, .08, .27, ch], ['g' + c['k'].split(' · ')[0] + ('\nboth' if 'bull' in c['k'] else '\nmixed') for c in ev['cells']], [None if c['hold'] is None else c['hold'] * 100 for c in ev['cells']], next((i for i, c in enumerate(ev['cells']) if c['cur']), -1),
              f"{ev['tk']} into earnings ({ev.get('short') or ev['when']})", 'above the 15m vector, held to the vector exit · both = 1h + 4h bull' + (f" · options ±{ev['implied']:.1f}%" if ev.get('implied') else ''), fmt='{:+.1f}%',
              notes=[f"n {c['n']}" for c in ev['cells']])
     elif TB.get('breadth'):
-        b = TB['breadth']; ax = fig.add_axes([.70, .08, .27, .5]); ax.set_facecolor(BG); [sp.set_visible(False) for sp in ax.spines.values()]
+        b = TB['breadth']; ax = fig.add_axes([.70, .08, .27, ch]); ax.set_facecolor(BG); [sp.set_visible(False) for sp in ax.spines.values()]
         x = np.arange(len(b['eras'])); ax.bar(x - .18, b['low'], .34, color=GOLD if O.get('breadth_low') else BAR, label='low breadth', zorder=3); ax.bar(x + .18, b['high'], .34, color=BAR if O.get('breadth_low') else GOLD, alpha=.55, label='high breadth', zorder=3)
         ax.axhline(0, color=MUT, lw=.8); ax.grid(axis='y', color=GRID, lw=.6, zorder=0); ax.tick_params(colors=MUT, labelsize=8.5, length=0); ax.set_xticks(x); ax.set_xticklabels(b['eras'], color=T1, fontsize=8.5)
         for i in x: ax.text(i - .18, b['low'][i], f"{b['low'][i]:+.1f}", color=T1, fontsize=7.5, ha='center', va='bottom'); ax.text(i + .18, b['high'][i], f"{b['high'][i]:+.1f}", color=MUT, fontsize=7.5, ha='center', va='bottom' if b['high'][i] >= 0 else 'top')
