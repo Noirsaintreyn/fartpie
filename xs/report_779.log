@@ -1,0 +1,28 @@
+779: 17032 candidates; favourable sides from 2019-21: ATRP15 high (median 0.004239: high +0.73% vs low +0.47%); RVOL15 high (median 2.691: high +0.68% vs low +0.51%); HARX low (median 1.054: high +0.31% vs low +0.89%); YZ high (median 0.2878: high +0.80% vs low +0.39%)
+  ATRP15  favourable minus other: 19-21 train +0.26% / 22-23 -0.03% / 24-26 +0.16%
+  RVOL15  favourable minus other: 19-21 train +0.17% / 22-23 -0.01% / 24-26 -0.08%
+  HARX    favourable minus other: 19-21 train +0.58% / 22-23 -0.10% / 24-26 +0.15%
+  YZ      favourable minus other: 19-21 train +0.41% / 22-23 -0.17% / 24-26 +0.14%
+  CANDIDATES by flip grade:
+   FG 0: all +0.28% w30% n1656 | 19-21 train +0.32% w31% n452 | 22-23 +0.28% w30% n343 | 24-26 +0.27% w30% n861
+   FG 1: all +0.23% w31% n3563 | 19-21 train +0.34% w33% n917 | 22-23 +0.18% w31% n734 | 24-26 +0.20% w30% n1912
+   FG 2: all +0.17% w31% n3673 | 19-21 train +0.47% w36% n785 | 22-23 +0.31% w32% n895 | 24-26 -0.01% w29% n1993
+   FG 3: all +0.39% w33% n5377 | 19-21 train +0.79% w35% n930 | 22-23 +0.16% w31% n1508 | 24-26 +0.38% w34% n2939
+   FG 4: all +0.42% w38% n2763 | 19-21 train +1.25% w41% n446 | 22-23 +0.04% w34% n728 | 24-26 +0.37% w38% n1589
+   3-4 minus 0-1: 19-21 train +0.61% / 22-23 -0.09% / 24-26 +0.15%
+  TAKEN by flip grade:
+   FG 0: all +0.31% w30% n321 | 19-21 train +0.27% w28% n132 | 22-23 -0.26% w22% n65 | 24-26 +0.66% w35% n124
+   FG 1: all +0.21% w31% n734 | 19-21 train +0.32% w32% n262 | 22-23 +0.05% w29% n181 | 24-26 +0.20% w30% n291
+   FG 2: all +0.07% w31% n819 | 19-21 train +0.32% w35% n270 | 22-23 +0.30% w30% n227 | 24-26 -0.30% w28% n322
+   FG 3: all +0.59% w33% n1207 | 19-21 train +0.79% w35% n321 | 22-23 +0.25% w33% n412 | 24-26 +0.74% w32% n474
+   FG 4: all +0.55% w40% n670 | 19-21 train +1.01% w36% n160 | 22-23 +0.39% w37% n222 | 24-26 +0.42% w44% n288
+   3-4 minus 0-1: 19-21 train +0.56% / 22-23 +0.34% / 24-26 +0.28%
+  TAKEN: market grade bucket x flip grade (mean, n)
+   market 0-1: FG0 -0.04% (42) | FG1 +0.43% (127) | FG2 -0.11% (179) | FG3 +0.28% (284) | FG4 -0.22% (180)
+   market 2  : FG0 +0.81% (113) | FG1 +0.08% (270) | FG2 -0.09% (305) | FG3 +0.52% (440) | FG4 +1.15% (241)
+   market 3-4: FG0 +0.06% (166) | FG1 +0.22% (337) | FG2 +0.31% (335) | FG3 +0.83% (483) | FG4 +0.52% (249)
+  BOOKS (6 slots)
+  LIVE (ratio)     trades 3751 | CAGR +33.7% Sharpe 1.56 maxDD -23.0% | 19-21 +48.1% 22-23 +20.7% 24-26 +31.7%
+  FIRST flip grade trades 3850 | CAGR +28.0% Sharpe 1.25 maxDD -25.5% | 19-21 +44.5% 22-23 +21.4% 24-26 +19.9% | eras 1/3 P 1% -> fail
+  SKIP flip 0-1    trades 3660 | CAGR +31.3% Sharpe 1.40 maxDD -24.8% | 19-21 +57.9% 22-23 +20.9% 24-26 +19.0% | eras 2/3 P 16% -> fail
+-> live_data/flipgrade_stats.json
