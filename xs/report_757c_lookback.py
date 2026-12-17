@@ -29,3 +29,14 @@ for en, a, b in [('2018', 2018, 2018), ('19-21', 2019, 2021), ('22-23', 2022, 20
     for nm, mk in (('0-1', S.INT <= 1), ('2', S.INT == 2), ('3-4', S.INT >= 3)):
         x, y_ = S[e & mk & S.TOP].net, S[e & mk & ~S.TOP].net; cells.append(f"{nm}: {x.mean() - y_.mean():+.2%} (n {len(x)})")
     print(f"   {en}: " + ' | '.join(cells))
+S.to_pickle(SP + 's757c.pkl')
+print('\n  757c addendum: top 20% / rest / lift by era under GROWTH slowing and ENERGY-INFLATION risk (adverse | benign)')
+for nm, adv in (('GROWTH slowing', S.GROWTH == 1), ('INFLRISK on', S.INFLRISK == 1), ('BOTH on', (S.GROWTH == 1) & (S.INFLRISK == 1))):
+    ben = (S.GROWTH == 0) & (S.INFLRISK == 0) if nm == 'BOTH on' else ~adv & S[nm.split()[0] if nm != 'INFLRISK on' else 'INFLRISK'].notna()
+    print(f"   {nm}:")
+    for en, a, b in [('2018', 2018, 2018), ('19-21', 2019, 2021), ('22-23', 2022, 2023), ('24-26', 2024, 2026)]:
+        e = (yr >= a) & (yr <= b); cells = []
+        for tag, mk in (('adverse', adv), ('benign' if nm != 'BOTH on' else 'neither', ben)):
+            x, y_ = S[e & mk & S.TOP].net, S[e & mk & ~S.TOP].net
+            cells.append(f"{tag} top {x.mean():+.1%} rest {y_.mean():+.1%} lift {x.mean() - y_.mean():+.1%} (n {len(x)})")
+        print(f"     {en}: " + ' | '.join(cells))
