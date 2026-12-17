@@ -1,0 +1,95 @@
+######## IEF (10-year) - QQQ from the daily close; hourly from 2024-01-23
+  NOW (2026-12-17): W UNDER, D above, 4h UNDER, 1h above
+  ALL DAYS n  5777 | next 1d +0.06% win 55% vol 22% | next 5d +0.30% | next 21d +1.26% win 64%
+  [W] bonds under the vector 24% of days
+    UNDER  n  1392 | next 1d +0.04% win 53% vol 21% | next 5d +0.16% | next 21d +0.77% win 58%
+    ABOVE  n  4385 | next 1d +0.07% win 56% vol 22% | next 5d +0.35% | next 21d +1.41% win 66%
+    04-17: under 11% of days | next 5d +0.24% vs above +0.26% | next 21d +1.12% vs +1.08% (+0.04%) | vol 15% vs 20%
+    2018: under 2% of days | next 5d +1.01% vs above -0.02% | next 21d +4.08% vs -0.11% (+4.19%) | vol 7% vs 23%
+    19-21: under 30% of days | next 5d +0.38% vs above +0.79% | next 21d +1.41% vs +3.09% (-1.67%) | vol 18% vs 27%
+    22-23: under 100% of days | next 5d +0.10% vs above +nan% | next 21d +0.76% vs +nan% (+nan%) | vol 26% vs nan%
+    24-26: under 35% of days | next 5d -0.06% vs above +0.60% | next 21d -0.51% vs +2.51% (-3.01%) | vol 23% vs 22%
+    next W bar: under +17.4bp win 55% (n 289) | above +33.5bp win 58% (n 909)
+  [D] bonds under the vector 37% of days
+    UNDER  n  2114 | next 1d +0.04% win 54% vol 21% | next 5d +0.16% | next 21d +0.81% win 60%
+    ABOVE  n  3663 | next 1d +0.08% win 56% vol 22% | next 5d +0.38% | next 21d +1.52% win 67%
+    04-17: under 30% of days | next 5d +0.23% vs above +0.27% | next 21d +1.04% vs +1.11% (-0.07%) | vol 17% vs 21%
+    2018: under 65% of days | next 5d -0.25% vs above +0.48% | next 21d -0.63% vs +1.11% (-1.74%) | vol 22% vs 23%
+    19-21: under 30% of days | next 5d +0.61% vs above +0.69% | next 21d +3.13% vs +2.35% (+0.78%) | vol 20% vs 27%
+    22-23: under 68% of days | next 5d -0.21% vs above +0.78% | next 21d -0.45% vs +3.41% (-3.86%) | vol 28% vs 21%
+    24-26: under 45% of days | next 5d +0.23% vs above +0.49% | next 21d +0.52% vs +2.29% (-1.78%) | vol 22% vs 22%
+    next D bar: under +3.7bp win 54% (n 2114) | above +7.8bp win 56% (n 3662)
+  [4h] bonds under the vector 43% of days
+    UNDER  n   314 | next 1d +0.03% win 54% vol 22% | next 5d +0.27% | next 21d +1.97% win 60%
+    ABOVE  n   389 | next 1d +0.10% win 58% vol 23% | next 5d +0.36% | next 21d +0.93% win 63%
+    next 4h bar: under +1.4bp win 50% (n 623) | above +4.9bp win 57% (n 773)
+  [1h] bonds under the vector 48% of days
+    UNDER  n   348 | next 1d -0.01% win 54% vol 19% | next 5d +0.14% | next 21d +1.73% win 67%
+    ABOVE  n   375 | next 1d +0.16% win 57% vol 25% | next 5d +0.52% | next 21d +1.10% win 58%
+    next 1h bar: under +0.5bp win 52% (n 2420) | above +1.5bp win 52% (n 2598)
+  ALIGNMENT
+    W+D both under  n   923 | next 1d -0.01% win 52% vol 23% | next 5d +0.01% | next 21d +0.23% win 52%
+      04-17 21d +0.56% (241d) | 2018 21d +4.08% (5d) | 19-21 21d +2.63% (144d) | 22-23 21d -0.45% (343d) | 24-26 21d -0.99% (190d)
+    mixed           n  1660 | next 1d +0.09% win 56% vol 19% | next 5d +0.33% | next 21d +1.40% win 67%
+      04-17 21d +1.31% (956d) | 2018 21d -0.78% (159d) | 19-21 21d +1.63% (168d) | 22-23 21d +3.41% (158d) | 24-26 21d +1.77% (219d)
+    W+D both above  n  3194 | next 1d +0.07% win 56% vol 23% | next 5d +0.37% | next 21d +1.48% win 67%
+      04-17 21d +1.05% (2327d) | 2018 21d +1.11% (87d) | 19-21 21d +2.92% (445d) | 22-23 21d +nan% (0d) | 24-26 21d +2.61% (335d)
+    0 of 4 under (2024-26): n   197 | next 1d +0.19% win 58% vol 25% | next 5d +1.00% | next 21d +2.40% win 74%
+    1 of 4 under (2024-26): n   139 | next 1d +0.06% win 58% vol 19% | next 5d +0.04% | next 21d +1.77% win 66%
+    2 of 4 under (2024-26): n   149 | next 1d -0.01% win 56% vol 22% | next 5d -0.37% | next 21d -0.04% win 50%
+    3 of 4 under (2024-26): n   170 | next 1d +0.13% win 54% vol 22% | next 5d +0.63% | next 21d +1.81% win 66%
+    4 of 4 under (2024-26): n    75 | next 1d -0.16% win 51% vol 21% | next 5d -0.19% | next 21d +0.11% win 45%
+  BOND BEAR FLIPS (bonds lose the vector) -> QQQ from that day's close
+    [W] 12 flips: next 1d -0.10% | 5d +0.51% (win 58%) | 21d +1.09% (win 67%) | all days since: 5d +0.32%, 21d +1.32%
+    [D] 69 flips: next 1d +0.10% | 5d +0.30% (win 52%) | 21d +0.31% (win 57%) | all days since: 5d +0.31%, 21d +1.30%
+    [4h] 21 flips: next 1d -0.39% | 5d -0.87% (win 48%) | 21d +0.34% (win 48%) | all days since: 5d +0.33%, 21d +1.40%
+    [1h] 64 flips: next 1d +0.09% | 5d -0.01% (win 55%) | 21d +1.58% (win 67%) | all days since: 5d +0.33%, 21d +1.40%
+  LIVE LARGE-CAP BOOK taken trades by IEF state at the prior close (mean trade, n)
+    [W] 19-21 under +0.31% (477) vs above +0.71% (668) | 22-23 under +0.23% (1107) vs above +nan% (0) | 24-26 under +0.13% (480) vs above +0.44% (1019)
+    [D] 19-21 under +0.71% (447) vs above +0.43% (698) | 22-23 under +0.06% (809) vs above +0.68% (298) | 24-26 under +0.42% (614) vs above +0.29% (885)
+######## TLT (20y+) - QQQ from the daily close; hourly from 2024-01-23
+  NOW (2026-12-17): W UNDER, D above, 4h UNDER, 1h above
+  ALL DAYS n  5777 | next 1d +0.06% win 55% vol 22% | next 5d +0.30% | next 21d +1.26% win 64%
+  [W] bonds under the vector 40% of days
+    UNDER  n  2288 | next 1d +0.05% win 55% vol 21% | next 5d +0.26% | next 21d +1.12% win 62%
+    ABOVE  n  3489 | next 1d +0.07% win 55% vol 22% | next 5d +0.33% | next 21d +1.35% win 66%
+    04-17: under 19% of days | next 5d +0.34% vs above +0.24% | next 21d +1.07% vs +1.09% (-0.02%) | vol 14% vs 21%
+    2018: under 79% of days | next 5d -0.06% vs above +0.23% | next 21d -0.28% vs +0.95% (-1.23%) | vol 24% vs 19%
+    19-21: under 28% of days | next 5d +0.42% vs above +0.75% | next 21d +2.15% vs +2.75% (-0.60%) | vol 17% vs 27%
+    22-23: under 99% of days | next 5d +0.12% vs above -2.23% | next 21d +0.84% vs -8.36% (+9.20%) | vol 26% vs 20%
+    24-26: under 97% of days | next 5d +0.34% vs above +1.55% | next 21d +1.45% vs +3.49% (-2.04%) | vol 22% vs 15%
+    next W bar: under +23.9bp win 56% (n 475) | above +33.4bp win 58% (n 723)
+  [D] bonds under the vector 45% of days
+    UNDER  n  2625 | next 1d +0.07% win 55% vol 21% | next 5d +0.30% | next 21d +1.29% win 63%
+    ABOVE  n  3152 | next 1d +0.06% win 55% vol 22% | next 5d +0.30% | next 21d +1.24% win 65%
+    04-17: under 36% of days | next 5d +0.33% vs above +0.22% | next 21d +1.13% vs +1.07% (+0.06%) | vol 17% vs 21%
+    2018: under 46% of days | next 5d -0.08% vs above +0.07% | next 21d -1.50% vs +1.22% (-2.71%) | vol 25% vs 21%
+    19-21: under 32% of days | next 5d +0.52% vs above +0.73% | next 21d +3.44% vs +2.18% (+1.26%) | vol 23% vs 26%
+    22-23: under 98% of days | next 5d +0.12% vs above -0.53% | next 21d +0.70% vs +3.18% (-2.48%) | vol 26% vs 13%
+    24-26: under 70% of days | next 5d +0.36% vs above +0.39% | next 21d +1.84% vs +0.68% (+1.16%) | vol 22% vs 23%
+    next D bar: under +7.2bp win 55% (n 2625) | above +5.5bp win 55% (n 3151)
+  [4h] bonds under the vector 54% of days
+    UNDER  n   395 | next 1d +0.07% win 54% vol 24% | next 5d +0.45% | next 21d +2.42% win 64%
+    ABOVE  n   308 | next 1d +0.06% win 58% vol 20% | next 5d +0.15% | next 21d +0.11% win 58%
+    next 4h bar: under +3.7bp win 52% (n 786) | above +2.9bp win 57% (n 610)
+  [1h] bonds under the vector 56% of days
+    UNDER  n   410 | next 1d -0.03% win 53% vol 23% | next 5d +0.10% | next 21d +1.49% win 66%
+    ABOVE  n   313 | next 1d +0.22% win 60% vol 22% | next 5d +0.64% | next 21d +1.29% win 58%
+    next 1h bar: under -0.5bp win 51% (n 2824) | above +3.1bp win 54% (n 2194)
+  ALIGNMENT
+    W+D both under  n  1597 | next 1d +0.06% win 54% vol 22% | next 5d +0.27% | next 21d +1.16% win 61%
+      04-17 21d +0.86% (386d) | 2018 21d -1.53% (105d) | 19-21 21d +3.62% (97d) | 22-23 21d +0.78% (485d) | 24-26 21d +1.84% (524d)
+    mixed           n  1719 | next 1d +0.06% win 57% vol 19% | next 5d +0.30% | next 21d +1.28% win 66%
+      04-17 21d +1.27% (1144d) | 2018 21d +0.88% (104d) | 19-21 21d +2.25% (255d) | 22-23 21d +0.30% (16d) | 24-26 21d +0.38% (200d)
+    W+D both above  n  2461 | next 1d +0.06% win 55% vol 23% | next 5d +0.32% | next 21d +1.30% win 66%
+      04-17 21d +1.03% (1994d) | 2018 21d +1.46% (42d) | 19-21 21d +2.54% (405d) | 22-23 21d +nan% (0d) | 24-26 21d +3.49% (20d)
+    0 of 4 under (2024-26): n     9 | next 1d +0.84% win 78% vol 17% | next 5d +2.85% | next 21d +5.51% win 100%
+    1 of 4 under (2024-26): n   129 | next 1d +0.15% win 60% vol 19% | next 5d +0.55% | next 21d +0.23% win 54%
+    2 of 4 under (2024-26): n   151 | next 1d +0.06% win 58% vol 22% | next 5d +0.04% | next 21d +0.47% win 62%
+    3 of 4 under (2024-26): n   159 | next 1d +0.01% win 52% vol 24% | next 5d +0.15% | next 21d +1.48% win 58%
+    4 of 4 under (2024-26): n   282 | next 1d +0.06% win 55% vol 23% | next 5d +0.41% | next 21d +2.31% win 68%
+  BOND BEAR FLIPS (bonds lose the vector) -> QQQ from that day's close
+    [W] 13 flips: next 1d -0.44% | 5d +0.55% (win 69%) | 21d +0.45% (win 54%) | all days since: 5d +0.32%, 21d +1.33%
+    [D] 67 flips: next 1d +0.38% | 5d +0.44% (win 55%) | 21d +1.31% (win 58%) | all days since: 5d +0.31%, 21d +1.29%
+    [4h] 19 flips: next 1d -0.39% | 5d +0.62% (win 63%) | 21d -0.15% (win 42%) | all days since: 5d +0.33%, 21d +1.40%
+    [1h] 76 flips: next 1d -0.22% | 5d -0.41% (win 38%) | 21d +0.67% (win 55%) | all days since: 5d +0.33%, 21d +1.40%
