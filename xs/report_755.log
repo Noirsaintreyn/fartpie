@@ -1,0 +1,100 @@
+755 regime reads: share of days in the TREND regime by year (rest = rotation)
+  2018: TREND 41% DISP 37% | 2019: TREND 39% DISP 57% | 2020: TREND 53% DISP 26% | 2021: TREND 52% DISP 73% | 2022: TREND 20% DISP 34% | 2023: TREND 63% DISP 55% | 2024: TREND 50% DISP 41% | 2025: TREND 49% DISP 52% | 2026: TREND 34% DISP 36% |
+  agreement TREND vs DISP (2018+): 51%
+
+===== 15m | 1h: flips 29330, ALIGNED 13232, REJ 1856, BRK 11376 =====
+  MEM trend share of aligned flips by year: 2018 53% 2019 48% 2020 58% 2021 46% 2022 34% 2023 37% 2024 65% 2025 17% 2026 14%
+  TREND REJ - BRK per trade | 2018: trend +0.02% (n 69), rot +0.11% (n 113) | 19-21: trend +0.13% (n 313), rot -0.24% (n 313) | 22-23: trend +0.23% (n 172), rot -0.02% (n 207) | 24-26: trend +0.77% (n 294), rot +0.33% (n 375)
+        MECHANISM (train 19-21 rot -0.24% vs trend +0.13%; test 18+22+ rot +0.19% vs trend +0.47%) -> fails
+  DISP  REJ - BRK per trade | 2018: trend +0.46% (n 72), rot -0.19% (n 110) | 19-21: trend -0.53% (n 319), rot +0.42% (n 307) | 22-23: trend -0.29% (n 154), rot +0.35% (n 225) | 24-26: trend +0.11% (n 295), rot +0.85% (n 374)
+        MECHANISM (train 19-21 rot +0.42% vs trend -0.53%; test 18+22+ rot +0.52% vs trend +0.03%) -> holds
+  MEM   REJ - BRK per trade | 2018: trend +0.08% (n 73), rot -0.13% (n 78) | 19-21: trend +0.18% (n 303), rot -0.31% (n 323) | 22-23: trend +0.18% (n 108), rot +0.10% (n 271) | 24-26: trend +0.37% (n 218), rot +0.60% (n 451)
+        MECHANISM (train 19-21 rot -0.31% vs trend +0.18%; test 18+22+ rot +0.36% vs trend +0.22%) -> fails
+  ALL         trades  5972 | CAGR  +4.6% Sharpe 0.32 maxDD -55.7% | 19-21 +29.7% 22-23  +8.6% 24-26 -14.4%
+  ALIGNED     trades  5272 | CAGR  +7.2% Sharpe 0.48 maxDD -56.7% | 19-21 +39.1% 22-23  +4.1% 24-26 -12.3%
+  REJ         trades  1815 | CAGR +11.4% Sharpe 1.06 maxDD -12.1% | 19-21  +7.6% 22-23  +9.1% 24-26 +21.1%
+  BRK         trades  4963 | CAGR  +8.9% Sharpe 0.57 maxDD -47.5% | 19-21 +37.6% 22-23 +13.9% 24-26 -12.5%
+  HARD_TREND  trades  3431 | CAGR  +6.7% Sharpe 0.50 maxDD -40.9% | 19-21 +12.6% 22-23 +17.9% 24-26  -2.2% | vs ALIGNED eras 2/3, P 53%, mech N -> fail
+  SOFT_TREND  trades  5104 | CAGR +12.2% Sharpe 0.70 maxDD -57.9% | 19-21 +48.0% 22-23 +16.7% 24-26 -13.9% | vs ALIGNED eras 2/3, P 89%, mech N -> fail
+  HARD_DISP   trades  3369 | CAGR +19.1% Sharpe 1.25 maxDD -23.0% | 19-21 +37.3% 22-23 +18.9% 24-26 +11.9% | vs ALIGNED eras 2/3, P 98%, mech Y -> PASS
+  SOFT_DISP   trades  5041 | CAGR +13.8% Sharpe 0.78 maxDD -53.0% | 19-21 +41.4% 22-23 +10.8% 24-26  -1.0% | vs ALIGNED eras 3/3, P 96%, mech Y -> PASS
+  HARD_MEM    trades  3244 | CAGR +10.0% Sharpe 0.77 maxDD -15.8% | 19-21  +9.5% 22-23 +12.8% 24-26 +13.7% | vs ALIGNED eras 2/3, P 77%, mech N -> fail
+  SOFT_MEM    trades  5152 | CAGR  +3.7% Sharpe 0.29 maxDD -57.9% | 19-21 +32.2% 22-23  +3.2% 24-26 -16.2% | vs ALIGNED eras 0/3, P 11%, mech N -> fail
+
+===== 15m | 4h: flips 29330, ALIGNED 15079, REJ 1783, BRK 13296 =====
+  MEM trend share of aligned flips by year: 2018 60% 2019 53% 2020 50% 2021 69% 2022 38% 2023 49% 2024 46% 2025 20% 2026 40%
+  TREND REJ - BRK per trade | 2018: trend +0.56% (n 62), rot -0.08% (n 126) | 19-21: trend -0.02% (n 277), rot -0.47% (n 347) | 22-23: trend +0.23% (n 196), rot -0.11% (n 233) | 24-26: trend +0.12% (n 245), rot +0.19% (n 297)
+        MECHANISM (train 19-21 rot -0.47% vs trend -0.02%; test 18+22+ rot +0.03% vs trend +0.21%) -> fails
+  DISP  REJ - BRK per trade | 2018: trend -0.07% (n 51), rot +0.22% (n 137) | 19-21: trend -0.22% (n 354), rot -0.29% (n 270) | 22-23: trend +0.35% (n 204), rot -0.20% (n 225) | 24-26: trend -0.04% (n 253), rot +0.32% (n 289)
+        MECHANISM (train 19-21 rot -0.29% vs trend -0.22%; test 18+22+ rot +0.10% vs trend +0.10%) -> fails
+  MEM   REJ - BRK per trade | 2018: trend +0.77% (n 93), rot -0.30% (n 64) | 19-21: trend -0.30% (n 330), rot -0.23% (n 294) | 22-23: trend +0.12% (n 127), rot +0.03% (n 302) | 24-26: trend +0.20% (n 164), rot +0.13% (n 378)
+        MECHANISM (train 19-21 rot -0.23% vs trend -0.30%; test 18+22+ rot +0.04% vs trend +0.30%) -> fails
+  ALL         trades  5972 | CAGR  +4.6% Sharpe 0.32 maxDD -55.7% | 19-21 +29.7% 22-23  +8.6% 24-26 -14.4%
+  ALIGNED     trades  5197 | CAGR +17.0% Sharpe 0.99 maxDD -27.9% | 19-21 +22.0% 22-23 +17.6% 24-26 +15.0%
+  REJ         trades  1758 | CAGR  +6.5% Sharpe 0.63 maxDD -14.5% | 19-21  -0.1% 22-23  +9.1% 24-26 +12.3%
+  BRK         trades  5065 | CAGR +15.8% Sharpe 0.94 maxDD -24.1% | 19-21 +20.9% 22-23 +11.7% 24-26 +18.1%
+  HARD_TREND  trades  3371 | CAGR  +7.4% Sharpe 0.60 maxDD -24.4% | 19-21  +0.4% 22-23  +8.2% 24-26 +16.8% | vs ALIGNED eras 1/3, P 8%, mech N -> fail
+  SOFT_TREND  trades  5161 | CAGR +19.0% Sharpe 1.08 maxDD -24.5% | 19-21 +24.7% 22-23 +16.9% 24-26 +18.0% | vs ALIGNED eras 2/3, P 69%, mech N -> fail
+  HARD_DISP   trades  3383 | CAGR +11.4% Sharpe 0.80 maxDD -25.0% | 19-21 +17.3% 22-23  -3.6% 24-26 +15.1% | vs ALIGNED eras 1/3, P 24%, mech N -> fail
+  SOFT_DISP   trades  5163 | CAGR +12.0% Sharpe 0.77 maxDD -28.0% | 19-21 +15.5% 22-23  +5.8% 24-26 +15.0% | vs ALIGNED eras 1/3, P 7%, mech N -> fail
+  HARD_MEM    trades  3378 | CAGR +10.6% Sharpe 0.81 maxDD -20.2% | 19-21 +10.2% 22-23 +10.9% 24-26 +13.4% | vs ALIGNED eras 0/3, P 30%, mech N -> fail
+  SOFT_MEM    trades  5114 | CAGR +19.1% Sharpe 1.10 maxDD -26.3% | 19-21 +22.3% 22-23 +18.2% 24-26 +19.8% | vs ALIGNED eras 3/3, P 72%, mech N -> fail
+
+===== 1h | 4h: flips 7911, ALIGNED 3499, REJ 592, BRK 2907 =====
+  MEM trend share of aligned flips by year: 2018 5% 2019 39% 2020 65% 2021 31% 2022 25% 2023 63% 2024 60% 2025 73% 2026 18%
+  TREND REJ - BRK per trade | 2018: trend +0.14% (n 17), rot +0.59% (n 40) | 19-21: trend -0.38% (n 97), rot -0.46% (n 112) | 22-23: trend -2.03% (n 64), rot +1.49% (n 67) | 24-26: trend -1.03% (n 95), rot +1.42% (n 100)
+        MECHANISM (train 19-21 rot -0.46% vs trend -0.38%; test 18+22+ rot +1.29% vs trend -1.28%) -> fails
+  DISP  REJ - BRK per trade | 2018: trend +1.34% (n 18), rot +0.00% (n 39) | 19-21: trend -1.47% (n 108), rot +0.67% (n 101) | 22-23: trend +0.53% (n 53), rot -0.63% (n 78) | 24-26: trend +0.77% (n 95), rot -0.32% (n 100)
+        MECHANISM (train 19-21 rot +0.67% vs trend -1.47%; test 18+22+ rot -0.39% vs trend +0.77%) -> fails
+  MEM   REJ - BRK per trade | 2018: trend +0.07% (n 1), rot +1.11% (n 24) | 19-21: trend +0.25% (n 86), rot -1.14% (n 123) | 22-23: trend -0.44% (n 66), rot +0.05% (n 65) | 24-26: trend +0.83% (n 105), rot -0.52% (n 90)
+        MECHANISM (train 19-21 rot -1.14% vs trend +0.25%; test 18+22+ rot -0.17% vs trend +0.35%) -> fails
+  ALL         trades  1538 | CAGR +21.4% Sharpe 1.02 maxDD -29.3% | 19-21 +45.5% 22-23  +2.0% 24-26 +17.1%
+  ALIGNED     trades  1343 | CAGR +23.9% Sharpe 1.23 maxDD -19.6% | 19-21 +16.3% 22-23 +17.3% 24-26 +38.5%
+  REJ         trades   581 | CAGR  +9.3% Sharpe 0.87 maxDD -13.1% | 19-21  +6.5% 22-23  +2.3% 24-26 +17.1%
+  BRK         trades  1277 | CAGR +23.0% Sharpe 1.22 maxDD -16.8% | 19-21 +16.1% 22-23 +16.6% 24-26 +41.1%
+  HARD_TREND  trades   902 | CAGR +18.9% Sharpe 1.14 maxDD -14.1% | 19-21  +6.9% 22-23 +21.0% 24-26 +37.8% | vs ALIGNED eras 1/3, P 37%, mech N -> fail
+  SOFT_TREND  trades  1335 | CAGR +24.5% Sharpe 1.24 maxDD -17.4% | 19-21 +21.2% 22-23 +10.9% 24-26 +45.6% | vs ALIGNED eras 2/3, P 56%, mech N -> fail
+  HARD_DISP   trades   997 | CAGR +25.0% Sharpe 1.30 maxDD -16.7% | 19-21 +37.4% 22-23  +1.4% 24-26 +31.4% | vs ALIGNED eras 1/3, P 63%, mech N -> fail
+  SOFT_DISP   trades  1324 | CAGR +20.4% Sharpe 1.15 maxDD -16.6% | 19-21 +22.4% 22-23  +6.6% 24-26 +32.3% | vs ALIGNED eras 1/3, P 25%, mech N -> fail
+  HARD_MEM    trades   983 | CAGR  +7.4% Sharpe 0.57 maxDD -22.8% | 19-21  -2.7% 22-23 +10.8% 24-26 +10.3% | vs ALIGNED eras 0/3, P 0%, mech N -> fail
+  SOFT_MEM    trades  1335 | CAGR +24.3% Sharpe 1.17 maxDD -15.2% | 19-21 +24.0% 22-23 +14.5% 24-26 +36.2% | vs ALIGNED eras 1/3, P 32%, mech N -> fail
+
+===== 1h | D: flips 7911, ALIGNED 4226, REJ 540, BRK 3686 =====
+  MEM trend share of aligned flips by year: 2018 91% 2019 69% 2020 91% 2021 47% 2022 0% 2023 45% 2024 40% 2025 11% 2026 0%
+  TREND REJ - BRK per trade | 2018: trend -0.90% (n 19), rot +0.23% (n 41) | 19-21: trend -1.46% (n 74), rot +0.36% (n 106) | 22-23: trend +1.69% (n 59), rot -0.60% (n 75) | 24-26: trend +1.59% (n 70), rot +0.02% (n 96)
+        MECHANISM (train 19-21 rot +0.36% vs trend -1.46%; test 18+22+ rot -0.17% vs trend +1.24%) -> fails
+  DISP  REJ - BRK per trade | 2018: trend -0.63% (n 27), rot +0.08% (n 33) | 19-21: trend -0.91% (n 109), rot +0.13% (n 71) | 22-23: trend +1.57% (n 64), rot -0.69% (n 70) | 24-26: trend -0.05% (n 81), rot +1.27% (n 85)
+        MECHANISM (train 19-21 rot +0.13% vs trend -0.91%; test 18+22+ rot +0.35% vs trend +0.41%) -> fails
+  MEM   REJ - BRK per trade | 2018: trend -0.91% (n 23), rot +1.48% (n 6) | 19-21: trend -0.31% (n 119), rot -0.72% (n 61) | 22-23: trend -0.51% (n 36), rot +0.77% (n 98) | 24-26: trend +1.43% (n 27), rot +0.55% (n 139)
+        MECHANISM (train 19-21 rot -0.72% vs trend -0.31%; test 18+22+ rot +0.58% vs trend -0.11%) -> fails
+  ALL         trades  1538 | CAGR +21.4% Sharpe 1.02 maxDD -29.3% | 19-21 +45.5% 22-23  +2.0% 24-26 +17.1%
+  ALIGNED     trades  1449 | CAGR +24.0% Sharpe 1.11 maxDD -23.2% | 19-21 +26.4% 22-23  +9.2% 24-26 +41.7%
+  REJ         trades   531 | CAGR  +9.1% Sharpe 0.69 maxDD -14.3% | 19-21  +6.5% 22-23  +1.5% 24-26 +21.1%
+  BRK         trades  1410 | CAGR +20.0% Sharpe 1.08 maxDD -32.8% | 19-21 +32.9% 22-23  -9.9% 24-26 +34.8%
+  HARD_TREND  trades   971 | CAGR +13.8% Sharpe 0.96 maxDD -24.9% | 19-21 +26.2% 22-23  -5.4% 24-26 +18.9% | vs ALIGNED eras 0/3, P 27%, mech N -> fail
+  SOFT_TREND  trades  1434 | CAGR +15.9% Sharpe 0.88 maxDD -31.0% | 19-21 +30.0% 22-23  -8.1% 24-26 +27.9% | vs ALIGNED eras 1/3, P 9%, mech N -> fail
+  HARD_DISP   trades  1037 | CAGR +18.8% Sharpe 1.01 maxDD -23.7% | 19-21 +30.1% 22-23  -6.9% 24-26 +32.5% | vs ALIGNED eras 1/3, P 32%, mech N -> fail
+  SOFT_DISP   trades  1445 | CAGR +19.4% Sharpe 1.03 maxDD -23.7% | 19-21 +25.1% 22-23  +2.0% 24-26 +33.7% | vs ALIGNED eras 0/3, P 31%, mech N -> fail
+  HARD_MEM    trades   931 | CAGR +17.9% Sharpe 1.04 maxDD -17.8% | 19-21 +23.6% 22-23  +4.4% 24-26 +26.5% | vs ALIGNED eras 0/3, P 36%, mech N -> fail
+  SOFT_MEM    trades  1440 | CAGR +25.3% Sharpe 1.23 maxDD -21.6% | 19-21 +29.3% 22-23  +7.0% 24-26 +45.3% | vs ALIGNED eras 2/3, P 74%, mech N -> fail
+
+===== 4h | D: flips 2397, ALIGNED 1080, REJ 196, BRK 884 =====
+  MEM trend share of aligned flips by year: 2018 nan% 2019 0% 2020 49% 2021 90% 2022 0% 2023 34% 2024 100% 2025 18% 2026 0%
+  TREND REJ - BRK per trade | 2018: trend +2.23% (n 7), rot +6.15% (n 20) | 19-21: trend -0.46% (n 28), rot -1.79% (n 42) | 22-23: trend -3.89% (n 23), rot +2.52% (n 29) | 24-26: trend +12.80% (n 20), rot +4.34% (n 27)
+        MECHANISM (train 19-21 rot -1.79% vs trend -0.46%; test 18+22+ rot +4.26% vs trend +4.02%) -> fails
+  DISP  REJ - BRK per trade | 2018: trend +5.84% (n 12), rot +3.49% (n 15) | 19-21: trend -1.37% (n 42), rot -1.24% (n 28) | 22-23: trend +1.13% (n 25), rot -1.11% (n 27) | 24-26: trend -0.99% (n 23), rot +16.03% (n 24)
+        MECHANISM (train 19-21 rot -1.24% vs trend -1.37%; test 18+22+ rot +6.23% vs trend +1.52%) -> holds
+  MEM   REJ - BRK per trade | 2018: trend +nan% (n 0), rot +nan% (n 0) | 19-21: trend -1.80% (n 30), rot -0.52% (n 35) | 22-23: trend +9.17% (n 10), rot -2.48% (n 42) | 24-26: trend +7.22% (n 21), rot +8.63% (n 26)
+        MECHANISM (train 19-21 rot -0.52% vs trend -1.80%; test 18+22+ rot +2.10% vs trend +8.28%) -> fails
+  ALL         trades   457 | CAGR +35.0% Sharpe 1.21 maxDD -24.0% | 19-21 +39.2% 22-23  +5.8% 24-26 +59.4%
+  ALIGNED     trades   455 | CAGR +19.4% Sharpe 0.88 maxDD -30.7% | 19-21 +21.9% 22-23  -8.1% 24-26 +36.8%
+  REJ         trades   188 | CAGR +15.8% Sharpe 0.91 maxDD -14.1% | 19-21  +8.6% 22-23  -3.2% 24-26 +40.2%
+  BRK         trades   436 | CAGR +13.8% Sharpe 0.79 maxDD -30.8% | 19-21 +19.9% 22-23  -4.7% 24-26 +19.7%
+  HARD_TREND  trades   321 | CAGR +22.7% Sharpe 0.99 maxDD -31.9% | 19-21 +14.1% 22-23 +14.7% 24-26 +41.3% | vs ALIGNED eras 2/3, P 71%, mech N -> fail
+  SOFT_TREND  trades   456 | CAGR +14.1% Sharpe 0.74 maxDD -31.1% | 19-21 +15.9% 22-23 -12.8% 24-26 +29.8% | vs ALIGNED eras 0/3, P 17%, mech N -> fail
+  HARD_DISP   trades   345 | CAGR +21.0% Sharpe 1.02 maxDD -24.6% | 19-21 +13.0% 22-23  -6.0% 24-26 +53.5% | vs ALIGNED eras 2/3, P 72%, mech Y -> fail
+  SOFT_DISP   trades   432 | CAGR +17.8% Sharpe 0.86 maxDD -29.4% | 19-21 +18.2% 22-23  -7.3% 24-26 +37.4% | vs ALIGNED eras 2/3, P 48%, mech Y -> fail
+  HARD_MEM    trades   291 | CAGR +22.9% Sharpe 1.13 maxDD -14.1% | 19-21 +28.2% 22-23  -4.9% 24-26 +36.1% | vs ALIGNED eras 2/3, P 86%, mech N -> fail
+  SOFT_MEM    trades   449 | CAGR +17.7% Sharpe 0.87 maxDD -28.9% | 19-21 +28.1% 22-23  -7.1% 24-26 +22.8% | vs ALIGNED eras 2/3, P 50%, mech N -> fail
+
+755 PASSES: [('15m', '1h', 'HARD_DISP'), ('15m', '1h', 'SOFT_DISP')]
