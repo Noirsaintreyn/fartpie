@@ -940,16 +940,20 @@ def init_db():
 
             conn.commit()
             
-            # Dec 6 2026: ONE account only: reyni (admin). Every other account (rey, user1, user2, anything else) is deleted at each start.
-            reyni_password = hash_password('valiant')
-            try:
-                c.execute("INSERT INTO users (username, email, password, is_admin, is_active) VALUES (?, ?, ?, ?, 1)",
-                          ('reyni', 'reyni@degendiscovery.com', reyni_password, 1))
-                print("✓ Account (reyni) created")
-            except sqlite3.IntegrityError:
-                c.execute("UPDATE users SET password = ?, is_admin = 1, is_active = 1 WHERE username = 'reyni'", (reyni_password,))
-                print("✓ Account (reyni) already exists, password updated")
-            c.execute("DELETE FROM users WHERE username != 'reyni'")
+            # Dec 6 2026: reyni (admin) only; Dec 16 2026: + lancelot (regular user). Every other account is deleted at each start.
+            ACCOUNTS = (('reyni', 'reyni@degendiscovery.com', 'valiant', 1),
+                        ('lancelot', 'lancelot@degendiscovery.com', '1', 0))
+            for uname, email, pw, adm in ACCOUNTS:
+                hp = hash_password(pw)
+                try:
+                    c.execute("INSERT INTO users (username, email, password, is_admin, is_active) VALUES (?, ?, ?, ?, 1)",
+                              (uname, email, hp, adm))
+                    print(f"✓ Account ({uname}) created")
+                except sqlite3.IntegrityError:
+                    c.execute("UPDATE users SET password = ?, is_admin = ?, is_active = 1 WHERE username = ?", (hp, adm, uname))
+                    print(f"✓ Account ({uname}) already exists, password updated")
+            keep = [a[0] for a in ACCOUNTS]
+            c.execute(f"DELETE FROM users WHERE username NOT IN ({','.join('?' * len(keep))})", keep)
             conn.commit()
             
         # Connection auto-closes here via context manager
