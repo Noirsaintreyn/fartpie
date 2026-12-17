@@ -1,0 +1,49 @@
+776: 3751 taken trades 2019-08-13 -> 2026-10-20
+WEIGHTS (all eras, 24-26 = recent)
+  SPYBULL    w 0 | on-off 19-21 -0.10% / 22-23 -0.35% / 24-26 -0.05% | all -0.13% | n on/off 961/184 680/427 1298/201 | fav share 78%
+  VIXCALM    w 0 | on-off 19-21 +0.28% / 22-23 +1.07% / 24-26 -0.05% | all +0.38% | n on/off 499/646 442/665 677/822 | fav share 43%
+  GROWTHOK   w 2 | on-off 19-21 -0.22% / 22-23 +0.31% / 24-26 +0.34% | all +0.18% | n on/off 572/573 329/778 793/706 | fav share 45%
+  NOINFL     w 0 | on-off 19-21 -0.27% / 22-23 +0.59% / 24-26 +0.02% | all +0.07% | n on/off 579/566 685/422 956/543 | fav share 59%
+  NORATEVOL  w 0 | on-off 19-21 +0.60% / 22-23 -0.21% / 24-26 -0.34% | all +0.03% | n on/off 673/472 411/696 983/516 | fav share 55%
+  NODISCOUNT w 0 | on-off 19-21 +0.07% / 22-23 -0.23% / 24-26 +0.04% | all +0.06% | n on/off 955/190 432/675 544/955 | fav share 51%
+  DISPLOW    w 2 | on-off 19-21 +0.31% / 22-23 +0.38% / 24-26 +0.36% | all +0.36% | n on/off 601/544 545/562 711/788 | fav share 50%
+  HYIEF      w 2 | on-off 19-21 +0.19% / 22-23 +0.22% / 24-26 +0.39% | all +0.27% | n on/off 615/530 643/464 875/624 | fav share 57%
+  BRKHI      w 0 | on-off 19-21 +0.16% / 22-23 +0.21% / 24-26 -0.31% | all -0.03% | n on/off 387/758 579/528 446/1053 | fav share 38%
+  VIXTS      w 0 | on-off 19-21 +0.21% / 22-23 n/a / 24-26 -0.16% | all -0.02% | n on/off 962/183 1047/60 1329/170 | fav share 89%
+  CRTIGHT    w 1 | on-off 19-21 +0.71% / 22-23 -0.61% / 24-26 +0.19% | all +0.12% | n on/off 660/485 631/476 765/734 | fav share 55%
+  NOEVENT    w 0 | on-off 19-21 +1.22% / 22-23 -0.14% / 24-26 -0.30% | all +0.23% | n on/off 964/181 941/166 1282/217 | fav share 85%
+  HARREL     w 1 | on-off 19-21 +0.57% / 22-23 +0.33% / 24-26 +0.23% | all +0.41% | n on/off 160/985 112/995 129/1370 | fav share 11%
+  BONDW      w 2 | on-off 19-21 +0.41% / 22-23 n/a / 24-26 +0.30% | all +0.32% | n on/off 668/477 0/1107 1019/480 | fav share 45%
+  weights: {'SPYBULL': 0, 'VIXCALM': 0, 'GROWTHOK': 2, 'NOINFL': 0, 'NORATEVOL': 0, 'NODISCOUNT': 0, 'DISPLOW': 2, 'HYIEF': 2, 'BRKHI': 0, 'VIXTS': 0, 'CRTIGHT': 1, 'NOEVENT': 0, 'HARREL': 1, 'BONDW': 2}
+  max score +10; score distribution: -10.0:199 -8.0:120 -6.0:377 -4.0:522 -2.0:543 0.0:707 2.0:407 4.0:590 6.0:100 8.0:180 10.0:6
+  SCORE (in-sample weights): by band (mean / win / n)
+   <=-3    all +0.09% win 32% n 1218 | 19-21 +0.64% (282) | 22-23 -0.02% (647) | 24-26 -0.21% (289)
+   -2..-1  all +0.36% win 38% n  543 | 19-21 -0.49% (166) | 22-23 +1.14% (110) | 24-26 +0.56% (267)
+   0       all +0.57% win 34% n  707 | 19-21 +0.84% (241) | 22-23 +0.91% (145) | 24-26 +0.21% (321)
+   +1..+2  all +0.31% win 32% n  407 | 19-21 +0.48% (117) | 22-23 +0.78% (72) | 24-26 +0.06% (218)
+   >=+3    all +0.64% win 32% n  876 | 19-21 +0.77% (339) | 22-23 -0.36% (133) | 24-26 +0.85% (404)
+  4-pt grade 2-4 minus 0-1: all +0.36% | 19-21 -0.58% / 22-23 +0.50% / 24-26 +0.74%
+  SCORE > 0 minus <= 0:     all +0.25% | 19-21 +0.26% / 22-23 -0.23% / 24-26 +0.40%
+  SCORE >= 3 minus <= 2:    all +0.35% | 19-21 +0.33% / 22-23 -0.66% / 24-26 +0.70%
+HONEST CHECK: weights from 2019-23 only (22-23 = recent), applied to 2024-26
+  SPYBULL    w 0 | on-off 19-21 -0.10% / 22-23 -0.35% | all -0.15% | n on/off 961/184 680/427 | fav share 78%
+  VIXCALM    w 2 | on-off 19-21 +0.28% / 22-23 +1.07% | all +0.68% | n on/off 499/646 442/665 | fav share 43%
+  GROWTHOK   w 1 | on-off 19-21 -0.22% / 22-23 +0.31% | all +0.09% | n on/off 572/573 329/778 | fav share 45%
+  NOINFL     w 1 | on-off 19-21 -0.27% / 22-23 +0.59% | all +0.10% | n on/off 579/566 685/422 | fav share 59%
+  NORATEVOL  w 0 | on-off 19-21 +0.60% / 22-23 -0.21% | all +0.27% | n on/off 673/472 411/696 | fav share 55%
+  NODISCOUNT w 0 | on-off 19-21 +0.07% / 22-23 -0.23% | all +0.06% | n on/off 955/190 432/675 | fav share 51%
+  DISPLOW    w 2 | on-off 19-21 +0.31% / 22-23 +0.38% | all +0.36% | n on/off 601/544 545/562 | fav share 50%
+  HYIEF      w 1 | on-off 19-21 +0.19% / 22-23 +0.22% | all +0.19% | n on/off 615/530 643/464 | fav share 57%
+  BRKHI      w 1 | on-off 19-21 +0.16% / 22-23 +0.21% | all +0.12% | n on/off 387/758 579/528 | fav share 38%
+  VIXTS      w 1 | on-off 19-21 +0.21% / 22-23 n/a | all +0.08% | n on/off 962/183 1047/60 | fav share 89%
+  CRTIGHT    w 0 | on-off 19-21 +0.71% / 22-23 -0.61% | all +0.06% | n on/off 660/485 631/476 | fav share 55%
+  NOEVENT    w 0 | on-off 19-21 +1.22% / 22-23 -0.14% | all +0.56% | n on/off 964/181 941/166 | fav share 85%
+  HARREL     w 2 | on-off 19-21 +0.57% / 22-23 +0.33% | all +0.49% | n on/off 160/985 112/995 | fav share 11%
+  BONDW      w 1 | on-off 19-21 +0.41% / 22-23 n/a | all +0.46% | n on/off 668/477 0/1107 | fav share 45%
+  weights 19-23: {'SPYBULL': 0, 'VIXCALM': 2, 'GROWTHOK': 1, 'NOINFL': 1, 'NORATEVOL': 0, 'NODISCOUNT': 0, 'DISPLOW': 2, 'HYIEF': 1, 'BRKHI': 1, 'VIXTS': 1, 'CRTIGHT': 0, 'NOEVENT': 0, 'HARREL': 2, 'BONDW': 1}
+   24-26 <=-3    +0.23% win 36% n 420
+   24-26 -2..-1  -0.04% win 30% n 341
+   24-26 0       +0.50% win 32% n 249
+   24-26 +1..+2  +0.46% win 34% n 228
+   24-26 >=+3    +0.76% win 33% n 261
+   24-26 score>0 minus <=0: +0.42% (4-pt grade 2-4 minus 0-1 in 24-26: +0.74%)
