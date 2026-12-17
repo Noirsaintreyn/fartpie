@@ -904,6 +904,9 @@ def write_site_snapshot(rows, meta):
     except Exception as e: print(f'  ! site reads: {str(e)[:80]}')
     try: snap['xt'] = xt_history(meta)
     except Exception as e: print(f'  ! site xt: {str(e)[:80]}')
+    try:                                                                            # Dec 17 2026: the high-prob and sub-$5 books next to the large-cap one
+        import market_news as MN; snap['books'] = MN.books_snapshot(LIVE, snap)
+    except Exception as e: print(f'  ! site books: {str(e)[:80]}')
     tmp = f'{LIVE}/site_snapshot.json.tmp'; json.dump(snap, open(tmp, 'w')); os.replace(tmp, f'{LIVE}/site_snapshot.json')
 
 # ================================================================ cards
@@ -2102,6 +2105,11 @@ if __name__ == '__main__':
                         shutil.copy(f'{LIVE}/report_{today}/analysis.json', f'{LIVE}/analysis.json'); os.makedirs(f'{LIVE}/notes', exist_ok=True)
                         shutil.copy(f'{LIVE}/analysis.json', f'{LIVE}/notes/{today}.json'); write_site_snapshot(rows, meta)
                     except Exception as ex: print(f'  ! site analysis: {str(ex)[:80]}')
+                    try:                                                        # Dec 17 2026 (Rey): the morning news report also goes to Discord (NEWS_CHANNEL_ID, else #large-cap); NEWS_POST=0 silences it
+                        W = (json.load(open(f'{LIVE}/report_{today}/analysis.json')) or {}).get('article')
+                        if W and os.getenv('NEWS_POST', '1') == '1':
+                            import market_news as MN; post_long(MN.discord_text(W), channel=os.getenv('NEWS_CHANNEL_ID') or None); print('  news report posted to Discord')
+                    except Exception as ex: print(f'  ! news to discord: {str(ex)[:80]}')
                     st['brief'] = today; _save(st)   # Nov 11 2026: the morning report is website-only (Daily Analysis tab); never posted to Discord (Rey)
                 except Exception as ex: print(f'  ! daily brief: {str(ex)[:80]}')
         elif 9 * 60 + 15 <= mins < RTH0:                                        # ~09:16 pre-open recheck

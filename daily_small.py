@@ -121,7 +121,9 @@ def scan(dry=False, asof_check=True):
     for a_ in fired: a_['brd'] = nfl
     for tk, a, p in exits:
         t = f"\U0001f534 DAILY SELL {tk}: the daily vector flipped bear on the {a['day']:%a %b %d} close {a['px']:.2f}. Exit next open. In from {p['px']:.2f} ({p['day'][:10]}): {a['px']/p['px']-1:+.1%} on the close (before costs).\n" + __import__('catalysts').SIGN
-        print(t); (None if dry else post(t)); st['pos'].pop(tk, None)
+        print(t); (None if dry else post(t))
+        st.setdefault('closed', []).append(dict(tk=tk, day=str(p['day'])[:10], px=float(p['px']), exit_day=f"{a['day']:%Y-%m-%d}", exit_px=float(a['px']), ret=float(a['px'] / p['px'] - 1)))   # Dec 17 2026: closed-trade log for the site
+        st['pos'].pop(tk, None); st.get('marks', {}).pop(tk, None)
     for a in fired:
         tk = a['tk']; path = os.path.join(LIVE, f"d5m_{tk}.png"); card = os.path.join(LIVE, f"card_{tk}.png")
         try:
@@ -159,6 +161,7 @@ def scan(dry=False, asof_check=True):
         except Exception as e: print('  ! report card', str(e)[:100])
         if not sent: full = t + ('\n' + gl.rstrip() if 'gl' in dir() and gl else '') + ('\n\n' + sc_text(a) if a.get('sc') else '') + ('\n\n' + rep if rep else ''); print(full); (None if dry else post(full, ([fcard] if fcard else []) + ([path] if path else []) or None))
         st['pos'][tk] = dict(px=a['px'], day=str(a['day']), lev=a['lev'], atrp=float(a['F']['ATRP']))
+    st['marks'] = {tk: dict(last=float(D[tk].close.iat[-1]), ret=float(D[tk].close.iat[-1]) / float(p['px']) - 1, asof=f'{D[tk].index[-1]:%Y-%m-%d}') for tk, p in st['pos'].items() if tk in D}   # Dec 17 2026: for the site
     print(f'daily_small: {len(D)} names, {len(fired)} alerts, {len(exits)} exits')
     if not dry: save_state(st)
     return fired, exits

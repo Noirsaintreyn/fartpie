@@ -304,7 +304,71 @@ def article(LS, A, rows, meta, E, P, cal, fetch=True):
             if ev: s += ' ' + ev
         except Exception as ex: print(f'  ! event line {p["tk"]}: {str(ex)[:60]}')
         bp.append(s)
-    if not P: bp.append('The book is flat this morning.')
+    if not P: bp.append('The large-cap book is flat this morning.')
+    try: bp += books_paras(books_snapshot(getattr(LS, 'LIVE', os.path.join(HERE, 'live')), {}))
+    except Exception as ex: print(f'  ! books paras: {str(ex)[:60]}')
     secs.append(dict(title='Our book and the backdrop', paras=bp))
     return dict(headline=head, dek=' · '.join(dek), dateline=f"NEW YORK, {now:%B %-d} (L'Argent Parle) —", lede=' '.join(lede) or 'Market data was unavailable this morning.',
                 sections=secs, overlay=O, asof=f'{now:%Y-%m-%d %H:%M}')
+
+
+# ================================================================ the three books (Dec 17 2026, Rey: holdings, returns and expected return for the high-prob and small-cap books too)
+EXPECT = {
+    'large': dict(name='Large-cap screener (15m / 1h flips)', line='Backtest Aug 2019 – Oct 2026 (755b): +32.9% a year, Sharpe 1.34, worst drawdown −25.5%; trades average +0.37% with 33% winners — the money is in the few that run.'),
+    'highprob': dict(name='High-prob daily book (S&P, 6 slots)', line='Backtest Jul 2018 – Oct 2026 (708, online 300-flip learner + VIX gate): +19.4% a year, Sharpe 1.06, worst drawdown −22.6%; 41% of trades green, the selected flips average about +5.5%.'),
+    'small': dict(name='Sub-$5 daily flips (alerts)', line='Backtest 2022-26 test (477-480, high-volatility group, vector exit): about 30% winners with a median near −12%, but a strongly positive average carried by a few runners (top decile +33.8% a trade); holds run 50-60 days.')}
+
+
+def _closed_stats(closed):
+    r = [float(z['ret']) for z in closed if z.get('ret') == z.get('ret')]
+    return dict(n=len(r), win=round(100 * float(np.mean([x > 0 for x in r])), 0) if r else None, avg=round(100 * float(np.mean(r)), 2) if r else None,
+                best=round(100 * max(r), 1) if r else None, worst=round(100 * min(r), 1) if r else None)
+
+
+def books_snapshot(live_dir, snap):
+    """all three books for the website: open positions, closed-trade stats, backtest expectation"""
+    out = {}
+    hist = (snap or {}).get('history') or {}; tr = hist.get('trades') or []; cl = [dict(ret=z['ret'] / 100) for z in tr if not z.get('open')]
+    out['large'] = dict(EXPECT['large'], open=[dict(tk=p['base'], entry=p['entry'], last=p['last'], pnl=p['pnl']) for p in (snap or {}).get('positions', [])],
+                        closed=_closed_stats(cl), book=hist.get('book'), spy=hist.get('spy'), qqq=hist.get('qqq'), since=hist.get('since'), slots=(snap or {}).get('slots'))
+    for key, f, slots in (('highprob', 'highprob_state.json', 6), ('small', 'daily_small_state.json', None)):
+        try: st = json.load(open(os.path.join(live_dir, f)))
+        except Exception: st = {}
+        mk = st.get('marks') or {}; op = []
+        for tk, p in (st.get('pos') or {}).items():
+            m = mk.get(tk) or {}
+            op.append(dict(tk=tk.replace('-', '.'), day=str(p.get('day', ''))[:10], entry=round(float(p['px']), 2), last=round(m['last'], 2) if m.get('last') else None,
+                           pnl=round(100 * m['ret'], 2) if m.get('ret') is not None else None, stop=round(float(p.get('stop') or p.get('lev') or 0), 2) or None, asof=m.get('asof')))
+        closed = st.get('closed') or []
+        cs = _closed_stats(closed)
+        if slots and closed: cs['book'] = round(100 * sum(float(z['ret']) for z in closed) / slots, 2)
+        out[key] = dict(EXPECT[key], open=sorted(op, key=lambda z: -(z['pnl'] or -99)), closed=cs, recent=[dict(tk=z['tk'].replace('-', '.'), day=z['day'], exit_day=z['exit_day'], ret=round(100 * float(z['ret']), 2)) for z in closed[-8:]][::-1],
+                        slots=slots, open_book=round(sum((z['pnl'] or 0) for z in op) / slots, 2) if slots else None)
+    return out
+
+
+def books_paras(B):
+    L = []
+    for key in ('highprob', 'small'):
+        b = B.get(key) or {}; op = b.get('open') or []; cs = b.get('closed') or {}
+        s = f"{b.get('name', key)}: " + (f"{len(op)} open" + (f" of {b['slots']}" if b.get('slots') else '') + ' — ' + ', '.join(f"{z['tk']} {_pc(z['pnl'])}" if z.get('pnl') is not None else z['tk'] for z in op[:8]) if op else 'no open positions')
+        s += '.' + (f" Closed since logging began: {cs['n']} trade{'s' if cs['n'] != 1 else ''}, {cs['win']:.0f}% winners, {_pc(cs['avg'])} average." if cs.get('n') else ' No closed trades logged yet.')
+        L.append(s + ' ' + b.get('line', ''))
+    return L
+
+
+def discord_text(W):
+    """the article as Discord messages: bold headline, the lede, then each section; long paragraphs split at sentences (post_long splits on lines)"""
+    def split(p, n=1700):
+        out, cur = [], ''
+        for sent in re.split(r'(?<=[.!?])\s+', p):
+            if len(cur) + len(sent) + 1 > n and cur: out.append(cur); cur = ''
+            cur += (' ' if cur else '') + sent
+        return out + ([cur] if cur else [])
+    L = [f"📰 **{W['headline']}**", f"*{W['dek']}*" if W.get('dek') else '', '']
+    L += split(f"**{W.get('dateline', '')}** {W.get('lede', '')}") + ['']
+    for s in W.get('sections') or []:
+        L.append(f"__**{s['title']}**__")
+        for p in s.get('paras') or []: L += split(p) + ['']
+    L.append('_Context, not a signal: rules decide every buy and sell. Full report on the website (Morning Report)._')
+    return '\n'.join(x for x in L if x is not None)

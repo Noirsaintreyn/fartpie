@@ -581,6 +581,21 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
     });
     return h + '<p class="note">Context, not a signal: rules decide every buy and sell. History figures come from the research ledger (757-758) and update when the tables do.</p></article>';
   }
+  function renderBooks(B) {                              // Dec 17 2026: the three books side by side (market_news.books_snapshot)
+    if (!B) return '';
+    var row = function (z) { return '<tr><td>' + esc(z.tk) + '</td><td class="r">' + (z.entry == null ? '' : Number(z.entry).toFixed(2)) + '</td><td class="r">' + (z.last == null ? '–' : Number(z.last).toFixed(2)) + '</td><td class="r ' + cls(z.pnl) + '">' + (z.pnl == null ? '–' : pct(z.pnl)) + '</td></tr>'; };
+    var h = '<div class="essay"><h3>The books</h3>';
+    ['large', 'highprob', 'small'].forEach(function (k) {
+      var b = B[k]; if (!b) return; var c = b.closed || {}, op = b.open || [];
+      h += '<div class="sec-blk"><div class="sec-head"><span class="sec-name">' + esc(b.name) + '</span><span class="sub">' + op.length + (b.slots ? ' of ' + b.slots : '') + ' open' +
+        (b.open_book != null ? ' · open P&amp;L ' + pct(b.open_book) + ' of the book' : '') + (k === 'large' && b.book != null ? ' · book ' + pct(b.book) + ' since ' + esc(b.since || '') + (b.qqq != null ? ' (QQQ ' + pct(b.qqq) + ')' : '') : '') + '</span></div>';
+      if (op.length) h += '<div class="scroll"><table class="mini"><thead><tr><th>Stock</th><th class="r">Entry</th><th class="r">Last</th><th class="r">P&amp;L</th></tr></thead><tbody>' + op.map(row).join('') + '</tbody></table></div>';
+      h += '<p class="sub">' + (c.n ? 'Closed: ' + c.n + (c.n === 1 ? ' trade, ' : ' trades, ') + c.win + '% winners, ' + pct(c.avg) + ' average (best ' + pct(c.best) + ', worst ' + pct(c.worst) + ')' + (c.book != null ? ', ' + pct(c.book) + ' of the book' : '') + '. ' : 'No closed trades logged yet. ') + esc(b.line || '') + '</p>';
+      if ((b.recent || []).length) h += '<p class="sub">Recent exits: ' + b.recent.map(function (z) { return esc(z.tk) + ' <span class="' + cls(z.ret) + '">' + pct(z.ret) + '</span>'; }).join(' · ') + '</p>';
+      h += '</div>';
+    });
+    return h + '</div>';
+  }
   function renderBrief(B) {                              // 'The day' newsletter (daily_report._brief): tables for numbers, bullets for reasons
     if (!B || !B.blocks) return '';
     var segs = function (L) { return (L || []).map(function (s) { return s[1] ? '<b>' + esc(s[0]) + '</b>' : esc(s[0]); }).join(''); };
@@ -615,6 +630,7 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
     var h = '<div class="dateline"><span>' + esc(A.date) + ' · written ' + esc(A.time) + ' ET</span><span>' + NP.length + ' of ' + (A.slots || S.slots) + ' slots held at the note</span></div>';
     if (!isToday) h += '<p class="closed-note">The latest note, from ' + esc(A.date) + '. The next one is written at 09:00 ET on the next trading day; until then each chart shows that session in full, the model’s assumed range against what the day realized.</p>';
     h += renderArticle(A.article);
+    h += renderBooks(S.books);
     h += renderBrief(A.brief);
     h += '<div class="essay"><h3>The market</h3><p class="dropcap">' + esc(A.market) + '</p><div class="mkt-grid"><div class="scroll"><table class="mini"><thead><tr><th>Sector</th><th>Daily</th><th>Weekly</th><th class="r">5 days</th><th class="r">1 month</th></tr></thead><tbody>' +
       (A.sectors || []).map(function (s) { return '<tr><td class="' + (s.mine ? 'mine' : '') + '">' + esc(s.name) + (s.mine ? ' ·' : '') + '</td><td class="' + (s.d === 'up' ? 'up' : 'dn') + '">' + esc(s.d) + '</td><td class="' + (s.w === 'up' ? 'up' : 'dn') + '">' + esc(s.w) + '</td><td class="r ' + cls(s.r5) + '">' + pct(s.r5) + '</td><td class="r ' + cls(s.r21) + '">' + pct(s.r21) + '</td></tr>'; }).join('') +

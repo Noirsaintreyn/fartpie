@@ -210,6 +210,8 @@ def scan(mode='close', dry=False, any_day=False):
         top = sorted([r for r in rows if r['score'] >= REF['cut']], key=lambda r: -r['score'])
     print(f"highprob {mode} {day:%Y-%m-%d}: {len(D) - 2} names, {len(flips)} daily flips, {len(top)} qualify, {len(exits)} exits; {RG.vix_line(gate)}; {time.time() - t0:.0f}s")
     dk = f'{day:%Y-%m-%d}'
+    if mode == 'close':                                                   # Dec 17 2026: last close of every held name, for the site / morning report
+        st['marks'] = {tk: dict(last=float(D[tk].close.iat[-1]), ret=float(D[tk].close.iat[-1]) / float(p['px']) - 1, asof=dk) for tk, p in st['pos'].items() if tk in D}
     # ---------------- exits (always, gate or not)
     for tk, q in exits:
         p = st['pos'][tk]; px = float(q.close.iat[-1]); ret = px / float(p['px']) - 1
@@ -222,7 +224,9 @@ def scan(mode='close', dry=False, any_day=False):
             if key in st['seen']: continue
             if post(f"\U0001f534 HIGH-PROB SELL {tk.replace('-', '.')}: the daily vector flipped bear on the {day:%a %b %d} close {px:.2f}. In from {float(p['px']):.2f} ({str(p['day'])[:10]}): {ret:+.1%} before costs.", dry=dry):
                 st['seen'].append(key)
-                if not dry: st['pos'].pop(tk, None)
+                if not dry:
+                    st.setdefault('closed', []).append(dict(tk=tk, day=str(p['day'])[:10], px=float(p['px']), exit_day=dk, exit_px=px, ret=ret))   # Dec 17 2026: closed-trade log for the site
+                    st['pos'].pop(tk, None); st.get('marks', {}).pop(tk, None)
     # ---------------- entries
     gone = {tk for tk, _ in exits} if mode == 'close' else set(); held = len([t for t in st['pos'] if t not in gone]); free = max(0, K - held)   # exits free their slots first (697 book order)
     if top and gate['open'] is False and RG.blocks(gate):
