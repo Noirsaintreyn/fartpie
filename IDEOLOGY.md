@@ -3666,3 +3666,10 @@ DECLARED BEFORE RESULTS (xs/report_786_lookback_reads.py). Flips = live-gated ca
  RUNNER-GBM - gradient boosting (depth 2, 100 trees, min leaf 30) on the last 1,000 exited flips, label RUNNER = return in the window's top 10%, inputs = the reads PLUS the tape
     (SPY daily vector at the prior close, VIX z-score) so it can learn "this read only matters in a bear tape". Refit every Monday, point in time.
  Same read-outs and pass rule as 786 (for RUNNER-GBM also: share of runners in its top 20% vs the base 10%).
+786 RESULTS (xs/report_786.log; scored point in time from Dec 2019). NO - no lookback or online model finds anything in these reads; every book variant fails.
+ AUC for WIN, all models x eras: 0.45-0.51 (coin flip or worse). Top 20% vs rest, taken trades: SIGN-300 +0.30 vs +0.64 / +0.20 vs +0.23 / +0.46 vs +0.31%; LOGIT-300 +0.84 vs +0.50 / -0.38 vs +0.38 / +0.27 vs +0.36%;
+    ONLINE-EW +0.75 vs +0.52 / +0.00 vs +0.28 / +0.35 vs +0.34%; RUNNER-GBM -0.18 vs +0.48% in 24-26, runners in its top 20%: 10% / 6% / 5% (base 10% = it picks runners LESS often than chance).
+ Why: the learned sides are noise, not regimes. In 300-flip windows each read's side SWITCHED 47-64 times in ~350 weeks (about every 6 weeks) - a regime would switch a few times a year at most.
+ Books (6 slots): LIVE +33.7% / Sharpe 1.56 / DD -23.0%. Best variants: ONLINE-EW skip bottom 20% +29.6% / 1.45 / DD -30.6% (fail), ONLINE-EW first +27.4% / 1.31 (fail), SIGN-300 skip +26.1% / 1.31 (fail);
+    the rest +20-25%. 0-1 of 3 eras better for every variant.
+ READ: same wall as 728 / 780 / 781 - these reads describe where the flip sits, and where it sits does not decide whether it runs. Ratio order stays the slot rule; no model on these reads.
