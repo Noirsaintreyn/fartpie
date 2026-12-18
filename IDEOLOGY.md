@@ -3828,3 +3828,15 @@ DECLARED BEFORE RESULTS (xs/report_793_noise_prop.py).
 793c (Dec 17 2026, Rey: "wire in 3 MNQ", into the prop algo spec, eval AND funded): NB+V-VX long at 3 MNQ written into xs/CURRENT_BEST.md as a leg in both phases. Time to pass on its own
  (LucidFlex 50K, flat size): 2024-26 starts passed within 30/60/90/180d 5 / 15 / 25 / 32%, median 64 days to pass, 61% busted (median day 48); 2022-25 9 / 27 / 42 / 53%, median 59 days;
  2018-21 0 / 6 / 14 / 33%, median 210 days. Combined with the algo not simulated (NQ 5m file needed).
+793c REVERSED (Dec 17 2026 22:22, Rey: "don't add it to the current algo"): the NB leg is removed from xs/CURRENT_BEST.md; the current algo stays as it was.
+
+## 794 (Dec 17 2026) Maximum prop-firm convexity: fast passing AND a high payout rate (Rey: "try finding maximum prop firm convexity, fast passing, high payout rate")
+Base strategy family = the 793 noise-band variants, now on REAL NQ futures 5m bars (Downloads/NQ_5Min.csv -> nq5_real.parquet, RTH 09:30-16:00, 2018-01 to 2026-01-30), NQ 15m vector from the same bars,
+ roll days skipped, 0.75 pt per round trip per contract, MNQ = $2/pt. Intraday breaches are now checked with each trade's worst point (bar lows / highs), not only at exits.
+DECLARED BEFORE RESULTS (xs/report_794_convexity.py). Eval and funded are optimised SEPARATELY (Rey's rule), each picked on 2019-21 starts (train), reported on 2018 and 2022-25 starts (test) and 2026.
+ EVAL grid (LucidFlex 50K: +$3,000, $2,000 EOD trailing, 50% consistency): strategy {NB+V-VX long, NB-VX long, NB-VX} x size {3, 5, 10 MNQ} x sizing {FLAT; E2 = x clip(c^2, .3, 1);
+   PRESS = x1.5 once profit >= +$1,000; FINISH = x0.5 once profit >= +$2,000} x daily loss stop {$500, $1,000} x day cap {none; stop for the day at +$1,500}. Objective: passed by 60 days
+   (Rey: fast), ties by fewer busts. Read-outs: passed / busted / still running at 30 / 60 / 90 days, median days to pass, $ fees per pass (evals bought per pass x $89).
+ FUNDED grid (LucidFlex 50K funded, payout rules as 793): strategy x size {3, 5, 10 MNQ} x {FLAT; HALF-PRE = x0.5 until the first payout locks the floor} x day lock {none; stop at +$150; +$300}
+   x payout {as soon as allowed ($500); wait for $1,000}. Objective: $ paid within 180 days of funding. Read-outs: alive at 30 / 60 / 90 days, paid once, payouts, $ in 90 / 180 days.
+ Combined: $ paid per eval bought within 180 days of the eval start (pass rate x funded $ - fees), next to the live algo's reference (656).
