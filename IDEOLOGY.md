@@ -3594,3 +3594,19 @@ DECLARED BEFORE RESULTS (xs/report_783_avwap.py). Same names, bars, flips, eras 
  READ (782 + 783 together): the one thing both find is STRETCH - since 2022 flips that fire close to their base (under the short EMA, within 1 ATR of the pivot-low AVWAP) beat stretched ones,
     while in 2019-21 stretch did not hurt. Per Rey's rule this is not rejected on the full sample: it needs a mechanism for 2022+ (candidate: intraday mean reversion since rates rose / 0DTE dealer hedging
     dampening extended moves) and its own declared test as a book rule before anything is wired.
+
+## 784 (Dec 17 2026) Stretch at the flip as a grade part or as the flip rank (Rey: "wanna test that as a grade or the flip rank")
+Ledger: 782/783 found, as a side result, that since 2022 flips firing close to their base beat stretched ones (under EMA20 +0.48% vs above +0.12% in 22-23), while in 2019-21 stretch did not hurt.
+That was SEEN in 2022-26, so 2022-26 is no longer a clean holdout for it. The clean checks here are a fresh sample and a mechanism.
+DECLARED BEFORE RESULTS (xs/report_784_stretch.py).
+ STRETCH = (flip-bar close - 15m EMA20) / 15m ATR, at the last completed bar before the entry. NOT STRETCHED = STRETCH at or below the 2019-21 candidate median (cut from 2019-21 only).
+ Mechanism to check: since rates rose and 0DTE volume took over (2022+), intraday moves in these names mean-revert more, so a flip that has already run away from its base gives some back
+    before the trend pays. Evidence needed: the 54 names' 15m variance ratio VR(4) (and 1h return autocorrelation) lower in 2022-26 than in 2019-21. If it is not, the stretch result is unexplained.
+ GRADE: FG5 = the frozen 779 flip grade (ATRP, flip volume, HAR, YZ) + NOT STRETCHED, 0-5. Read-out: taken trades and candidates by FG5 per era; top (4-5) minus bottom (0-1) vs the same spread for FG
+    (3-4 minus 0-1). "Better grade" = a wider spread than FG's in BOTH 22-23 and 24-26 AND the fresh sample agrees.
+ RANK: the book's slot order on flips that arrive together. RANK-S: not-stretched first, then ratio. RANK-X: least stretched first (STRETCH ascending), then ratio. (info) SKIP-S: skip flips above the
+    2019-21 top-tercile stretch. All judged on the whole 6-slot book with the 740 verdict, by era (19-21 / 22-23 / 24-26); doing worse in 2022 is allowed.
+ FRESH SAMPLE (never seen): 15m RTH bars from Yahoo for the last 60 days - the 54 names' flips after Oct 21 2026 (after every cached file ends) and other S&P 100 names over the whole window.
+    Flips by the same vector rule (entry at the flip close, exit at the close of the first bar that closes below the stop / flips bear; trades still open are marked at the last close).
+    The same own-rule simulation is also run on the cached bars 2018-2026, year by year, so 2018 is reported too.
+ Wiring rule: only if the fresh sample agrees in direction AND either the grade criterion or a rank book PASSES. Otherwise it stays a note-only read.
