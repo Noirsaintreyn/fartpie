@@ -3861,3 +3861,5 @@ DECLARED BEFORE RESULTS (xs/report_795_wkmeans.py).
    a flip's score = its regime's lookback mean; (3) STATE-300-WK: a logistic per regime (the 787 state machine with the stock's WK regime as the router), all 787 inputs; (4) LOGIT-300+WK:
    the 787 one-model lookback with the WK regime added as inputs. Books (6 slots, 740 verdict): score first then ratio; skip flips whose regime's lookback mean is < 0; skip bottom 20%.
  Pass = top 20% beats the rest in BOTH 22-23 and 24-26 AND a book passes. (info) fixed rule: skip STRESSED.
+795 ADDENDUM, DECLARED BEFORE RESULTS (Rey: "or adding it to the grade"): GRADE - one part = the stock's WK regime is the regime with the best 2019-21 mean (side picked on 2019-21 only);
+ FG5 = frozen flip grade + that part. Better grade = wider top-minus-bottom spread than FG in BOTH 22-23 and 24-26 (as 784 / 785).
