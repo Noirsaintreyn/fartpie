@@ -3934,3 +3934,12 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  Terciles cut on 2019-21 gated flips. Small-cap holders under water = bag holders selling into rallies (overhead supply), which may matter more here than in large caps.
  TWO DIRECTIONS declared because 798 came out reversed: A = skip bottom third (Grinblatt-Han), B = skip top third (798's sign). Book PASS = 740 verdict vs BASE (two looks: read P with that in mind).
  Per-flip read on all 1,807: mean, median, win, P(peak >= +100%) (runners, what Rey cares about here) by tercile by era. The book has ~150 trades: a book result is weak either way.
+800 RESULTS (xs/report_800.log). PRIMARY A FAILS (P 67%); info VWAP-250 variant passes the verdict (P 88%) but it was info, two looks were declared, and it rests on ~70 trades -> LEAD, not adopted.
+ Small caps are mostly under water: CGO median -15%, tercile cuts -24.5% / -8.2% (vs +6.7% / +19.8% on large caps).
+ ALL 1,807 flips: means flat (LOW +9.7% / MID +9.4% / HIGH +12.0%) and era-unstable (22-23 HIGH +21.5 vs LOW -5.3; 24-26 HIGH +1.5 vs LOW +17.7). Medians favour in-profit (-6.7% vs -11.1%).
+   But UNDER-WATER flips pop more: P(peak >= +100%) 16.4% vs 8.8%, P(peak >= +30%) 38% vs 25% -> they spike and give it back by the vector exit (overhead supply selling into the pop).
+ GROUP (book flips, 192): LOW n119 +13.1%, MID n44 +35.5%, HIGH n24 +185.5% (a few huge winners in 19-23; 24-26 HIGH -30.5% n9).
+ BOOKS vs BASE (+37.0% / -47.8%, 149 trades): A skip CGO bottom third +61.4% / -35.8%, 73 trades, 3/3 eras, P 67% FAIL; B skip top third +27.4% / -59.4% FAIL;
+   info skip VWAP-250 bottom third +71.1% / -27.3%, 71 trades, 3/3 eras (24-26 +80.9 vs +39.3), P 88% PASS-by-rule; info skip VWAP top third +16.5% FAIL.
+ READ: opposite of large caps in the book (in-profit names did better), consistent with bag-holder supply in small caps; but it halves the book and leans on a few 2019-23 outliers.
+ Needs a confirm on a set it was not seen on (e.g. the >= $5 mid/small daily flips) before it can be a skip or a scorecard point. Nothing wired.

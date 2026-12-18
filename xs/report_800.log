@@ -1,0 +1,29 @@
+CGO: cuts (2019-21) -24.5% / -8.2%; coverage 99%; median all -15.4%
+VWD: cuts (2019-21) -25.7% / -7.8%; coverage 99%; median all -15.6%
+
+ALL gated sub-$5 flips
+  CGO LOW (under water)  n  597 mean  +9.7% med -11.1% win 25% P(pk>=100%) 16.4% P(pk>=30%) 38.4% | 19-21 +25.3%(135) 22-23 -5.3%(253) 24-26 +17.7%(209)
+  CGO MID                n  601 mean  +9.4% med  -8.2% win 24% P(pk>=100%) 11.8% P(pk>=30%) 30.6% | 19-21 +27.0%(135) 22-23 -0.4%(127) 24-26 +6.1%(339)
+  CGO HIGH (in profit)   n  592 mean +12.0% med  -6.7% win 23% P(pk>=100%)  8.8% P(pk>=30%) 24.5% | 19-21 +29.4%(135) 22-23 +21.5%(121) 24-26 +1.5%(336)
+  CGO no history         n   17 mean -12.7% med -13.6% win 18% P(pk>=100%)  5.9% P(pk>=30%) 29.4% | 19-21 -18.8%(4) 22-23 -11.8%(11) 24-26 -5.3%(2)
+  VWD LOW (under water)  n  562 mean  +9.0% med -11.4% win 24% P(pk>=100%) 17.1% P(pk>=30%) 37.5% | 19-21 +26.5%(136) 22-23 -6.5%(209) 24-26 +13.1%(217)
+  VWD MID                n  634 mean  +7.2% med  -8.1% win 25% P(pk>=100%) 11.0% P(pk>=30%) 30.1% | 19-21 +11.5%(137) 22-23 +0.9%(157) 24-26 +8.4%(340)
+  VWD HIGH (in profit)   n  600 mean +14.6% med  -6.9% win 23% P(pk>=100%)  9.3% P(pk>=30%) 26.3% | 19-21 +42.5%(136) 22-23 +17.8%(136) 24-26 +1.7%(328)
+  VWD no history         n   11 mean -11.0% med -16.6% win 27% P(pk>=100%)  0.0% P(pk>=30%) 27.3% | 19-21 +nan%(0) 22-23 -12.4%(10) 24-26 +3.0%(1)
+
+GROUP (the book's flips)
+  CGO LOW (under water)  n  119 mean +13.1% med -14.8% win 31% P(pk>=100%) 26.9% P(pk>=30%) 55.5% | 19-21 +18.9%(28) 22-23 -3.5%(48) 24-26 +27.9%(43)
+  CGO MID                n   44 mean +35.5% med -14.8% win 25% P(pk>=100%) 18.2% P(pk>=30%) 38.6% | 19-21 +122.1%(11) 22-23 +11.1%(9) 24-26 +5.0%(24)
+  CGO HIGH (in profit)   n   24 mean +185.5% med -21.6% win 33% P(pk>=100%) 33.3% P(pk>=30%) 37.5% | 19-21 +255.4%(9) 22-23 +404.8%(6) 24-26 -30.5%(9)
+  CGO no history         n    5 mean -19.7% med -27.1% win 20% P(pk>=100%) 20.0% P(pk>=30%) 80.0% | 19-21 -30.6%(1) 22-23 -28.8%(2) 24-26 -5.3%(2)
+  VWD LOW (under water)  n  119 mean  +9.7% med -15.4% win 27% P(pk>=100%) 25.2% P(pk>=30%) 49.6% | 19-21 +26.6%(32) 22-23 -6.2%(44) 24-26 +13.3%(43)
+  VWD MID                n   41 mean +14.0% med -14.7% win 34% P(pk>=100%) 22.0% P(pk>=30%) 51.2% | 19-21 -15.7%(7) 22-23 +29.6%(11) 24-26 +15.7%(23)
+  VWD HIGH (in profit)   n   29 mean +200.1% med -17.7% win 34% P(pk>=100%) 34.5% P(pk>=30%) 48.3% | 19-21 +339.6%(10) 22-23 +288.6%(8) 24-26 +9.0%(11)
+  VWD no history         n    3 mean -18.2% med -27.1% win 33% P(pk>=100%)  0.0% P(pk>=30%) 66.7% | 19-21 +nan%(0) 22-23 -28.8%(2) 24-26 +3.0%(1)
+
+BOOKS (8 slots, score order)
+  BASE                           trades  149 | CAGR +37.0% Sharpe 0.67 maxDD -47.8% | 19-21 +93.0% 22-23 -20.4% 24-26 +39.3%
+  A skip CGO bottom third        trades   73 | CAGR +61.4% Sharpe 0.76 maxDD -35.8% | 19-21 +155.2% 22-23 -1.5% 24-26 +41.3% | eras 3/3 P 67% -> fail
+  B skip CGO top third           trades  134 | CAGR +27.4% Sharpe 0.58 maxDD -59.4% | 19-21 +52.8% 22-23 -26.5% 24-26 +53.4% | eras 1/3 P 30% -> fail
+  (info) skip VWD bottom third   trades   71 | CAGR +71.1% Sharpe 0.82 maxDD -27.3% | 19-21 +129.2% 22-23 +1.4% 24-26 +80.9% | eras 3/3 P 88% -> PASS
+  (info) skip VWD top third      trades  135 | CAGR +16.5% Sharpe 0.60 maxDD -48.6% | 19-21 +15.1% 22-23 -16.8% 24-26 +47.9% | eras 2/3 P 36% -> fail
