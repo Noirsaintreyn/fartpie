@@ -3699,3 +3699,19 @@ DECLARED BEFORE RESULTS (xs/report_787_regime_model.py). Flips = live-gated cand
  Books (6 slots): LIVE +33.7% / 1.56 / -23.0%; STATE-300 first +23.0% / 1.13 (24-26 +13.0% vs +31.7%), skip +23.7% / DD -35.1%; ALL-300 skip +28.2% / 1.30; GBM-1000 skip +27.5% / 1.29. All fail (0-1 of 3 eras).
  READ: a per-regime lookback ranks recent flips a little (STATE-300 top 20% +0.13 to +0.35pp in 22-26), but as the slot rule it loses to ratio order by 10+ points a year. Adding everything + HMM + Hurst
     did not change the 728 / 780 / 781 / 786 wall. Ratio order stays.
+
+## 788 (Dec 17 2026) The state machine expanded: expected PAYOFF, not win rate (Rey: "a better ranking or probability of the trade working out with all known information, not even win rate,
+## size of trade - vol may improve how big you win but ruin win rate - real mathematical probabilities")
+Target: the trade's return at its vector exit. Each model gives, per flip: P(win), average win if it wins (W), average loss if it loses (L), P(runner: return >= +4%, about the 2019-21 90th percentile),
+ and EXPECTED VALUE EV = P(win) x W + (1 - P(win)) x L. Ranking is by EV.
+DECLARED BEFORE RESULTS (xs/report_788_ev_state.py). Same live-gated candidates, point in time (a flip is learned from only after it exits), weekly scoring, all history with time decay
+ (half-life 1,000 exited flips ~ 5 months; 300 reported as a check). Scoring starts once 500 flips have exited.
+ A) EB-STATE (the state machine): state = market grade (0-1 / 2 / 3-4) x flip grade (0-1 / 2 / 3-4) x HMM regime (calm / mid / stress, 787) x sector peers (leader <= 62.5% bull / middle / crowded >= 77.4%,
+    777) = 81 states. Each state's P(win), W, L, P(runner) from its decayed history, shrunk toward its parent state (grade -> grade x flip grade -> + HMM -> + peers) with 50 pseudo-flips,
+    so a thin state borrows from the broader one ("empirical Bayes").
+ B) TWO-PART GBM: four gradient-boosting models on every input of 787 plus the peer share - P(win), W (fit on winners only), L (fit on losers only), P(runner) - so volatility can raise W while lowering P(win).
+    Depth 2, 150 trees, min leaf 50, decayed sample weights, refit every 4 weeks.
+ Descriptive check of Rey's mechanism first: by ATRP and Yang-Zhang quintile, per era: win rate, average win, average loss, EV. Supported if higher vol shows lower win rate AND bigger average win.
+ Read-outs: calibration (predicted vs realized EV, P(win), P(runner) by predicted quintile, per era); Brier skill vs the decayed base rate; top 20% by EV vs the rest (mean, win, runners).
+ Books (6 slots): EV first then ratio; skip flips with EV < 0; skip bottom 20% EV. 740 verdict.
+ Pass = realized return rises from the bottom to the top EV quintile (top minus bottom > 0) in ALL THREE eras AND a book passes.
