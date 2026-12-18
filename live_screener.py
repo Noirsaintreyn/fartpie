@@ -371,7 +371,7 @@ def name_gate_blocks(t):
     """True when the 404 N2 gate keeps this new entry out of the book (state at the close before the entry day; unknown never blocks)."""
     if not NAMEGATE or RG.OFF or t['tk'] == 'QQQ' or pd.Timestamp(t['t0']) < NAMEGATE_START: return False
     return RG.name_gate_at(NAME_STATES.get(t['tk']), t['t0']) is False
-BREAKER = float(os.getenv('BREAKER', '0'))                                  # Nov 27 2026: OFF by default (Rey: it was blocking new positions; set BREAKER=0.08 to turn it back on). Oct 20 2026: no new entries while the book is > 8% below its 20-day high
+BREAKER = float(os.getenv('BREAKER', '0.08'))                               # Dec 17 2026: back ON by default (report 789: same CAGR, max DD -16% vs -23% off; the Mac's version). Nov 27 2026: was OFF by default (Rey: it was blocking new positions; set BREAKER=0.08 to turn it back on). Oct 20 2026: no new entries while the book is > 8% below its 20-day high
 BREAKER_START = pd.Timestamp(os.getenv('BREAKER_START', '2026-10-13 09:30'))   # (realized P&L of closed trades, 28 calendar days; existing positions keep their stops)
 def breaker_on(out, t0):
     """book drawdown from the trailing 28-day high of realized equity (closed trades only, same as the backtest) is worse than -BREAKER"""
@@ -1312,7 +1312,7 @@ def post_long(text, channel=None, market=False):
         chunk += line + '\n'
     return (post(chunk, [], channel=channel, market=market) if chunk.strip() else True) and ok
 
-BOOK_MUTE = os.getenv('RENDER') == 'true' and os.getenv('BOOK_DISCORD', '0') != '1'   # Dec 17 2026 (Rey): the Mac's book is the one in Discord; on Render this book stays silent
+BOOK_MUTE = os.getenv('BOOK_DISCORD', '1') == '0'                              # Dec 17 2026: BOOK_DISCORD=0 silences this book's Discord posts (Render is the book again, so it posts by default)
 def post(text, files, channel=None, hook=None, market=False):
     if BOOK_MUTE and not market:                                          # treated as sent (no retries); the morning market read (market=True) still posts. BOOK_DISCORD=1 turns it back on
         print(f"  (Render book muted, not posted) {str(text)[:80]!r} {len(files)} file(s)"); return True
