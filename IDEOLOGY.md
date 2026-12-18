@@ -3580,3 +3580,17 @@ DECLARED BEFORE RESULTS (xs/report_783_avwap.py). Same names, bars, flips, eras 
     Flips that close ABOVE the pivot-high AVWAP should do better than flips below it.
  H2 - stretch: flips far above the pivot-LOW AVWAP (more than 2 ATR) have already moved; flips near it (within 1 ATR) are early. Near should beat far.
  Read-outs as 782 A: per era, candidates and taken trades; then the book rule "skip flips below the pivot-high AVWAP", same verdict. No exit change: exits stay the vector stop.
+782 RESULTS (xs/report_782_783.log; 17,032 candidate flips, 3,751 taken). NO EMA is "accurate" - not as a filter, not as a level.
+ A) Separator: short EMAs (9-24) split the flips the RIGHT way only in 2019-21 (above minus below +0.10 to +0.26pp) and the WRONG way since (22-23 -0.30 to -0.46pp, 24-26 -0.14 to -0.34pp):
+    since 2022 flips that close BELOW the short EMA (not stretched) did better. Long EMAs (89-220) are ~0 in every era (200: +0.05 / +0.05 / +0.02pp). Picked on 2019-21: EMA24.
+    Books (6 slots): LIVE CAGR +33.7% Sharpe 1.56 DD -23.0%; SKIP below EMA24 +24.7% / 1.27 / -29.4% (0/3 eras, fail); (info) below EMA50 +23.1% / 1.18; below EMA200 +22.1% / 1.24. Skipping costs runners.
+ B) Respect: hold rates rise smoothly with length (EMA9 31%, EMA50 34%, EMA100-220 35%) = a longer EMA is simply further from price. Popular vs off-round neighbours: EMA20/21 vs 17/24 -0.2 to +0.1pp,
+    EMA50 vs 45/55 0.0 to +0.2pp, EMA200 vs 180/220 -0.5 to +0.6pp: no sign that the watched lengths are held more. (The 0.5-ATR-lower line held more often than every EMA up to 100, but that null is biased:
+    a deeper dip mean-reverts; the neighbour test is the clean one.) Nothing passes -> the chart keeps EMA 50 / 200 as context, not levels.
+783 RESULTS. NO - AVWAP from pivots does not help the flips.
+ H1 above the pivot-HIGH AVWAP (1-day pivots): candidates +0.18 / +0.01 / -0.14pp, taken -0.10 / +0.06 / -0.30pp; SKIP below it +20.5% / 1.18 (0/3 eras, fail). 1-week pivots: small plus in every era
+    (candidates +0.12 / +0.18 / +0.02pp, taken +0.10 / +0.25 / +0.08pp) but as a skip rule +25.4% / 1.37 (1/3 eras, fail) - it throws away too many trades for a ~0.1pp edge.
+ H2 distance above the pivot-LOW AVWAP (1-day): 2019-21 flat (<1 ATR +0.58%, >2 ATR +0.60%); 22-23 +0.30% near vs +0.05% far; 24-26 +0.35% vs +0.15%. (The "near vs far" lines in the log compare near vs everything else.)
+ READ (782 + 783 together): the one thing both find is STRETCH - since 2022 flips that fire close to their base (under the short EMA, within 1 ATR of the pivot-low AVWAP) beat stretched ones,
+    while in 2019-21 stretch did not hurt. Per Rey's rule this is not rejected on the full sample: it needs a mechanism for 2022+ (candidate: intraday mean reversion since rates rose / 0DTE dealer hedging
+    dampening extended moves) and its own declared test as a book rule before anything is wired.

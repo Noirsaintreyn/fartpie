@@ -1,0 +1,87 @@
+782/783: 17032 candidate flips, 3751 taken by the 6-slot book
+
+782 A) flips closing ABOVE minus BELOW each 15m EMA (mean return per trade)
+  EMA9 above         cand  19-21 +0.10pp (+0.61 n2997 w35% vs +0.52 n533 w35%) | 22-23 -0.40pp (+0.12 n3578 w31% vs +0.53 n630 w32%) | 24-26 -0.14pp (+0.23 n8028 w32% vs +0.37 n1266 w33%)
+  EMA9 above         taken 19-21 +0.13pp (+0.57 n911 w33% vs +0.44 n234 w35%) | 22-23 -0.40pp (+0.15 n888 w31% vs +0.55 n219 w36%) | 24-26 -0.38pp (+0.28 n1242 w33% vs +0.66 n257 w36%)
+  EMA17 above        cand  19-21 +0.18pp (+0.63 n2930 w35% vs +0.45 n600 w34%) | 22-23 -0.46pp (+0.10 n3485 w31% vs +0.57 n723 w34%) | 24-26 -0.34pp (+0.19 n7748 w32% vs +0.53 n1546 w35%)
+  EMA17 above        taken 19-21 +0.29pp (+0.61 n866 w34% vs +0.32 n279 w33%) | 22-23 -0.54pp (+0.09 n829 w31% vs +0.63 n278 w37%) | 24-26 -0.26pp (+0.28 n1160 w32% vs +0.54 n339 w36%)
+  EMA20 above        cand  19-21 +0.22pp (+0.64 n2898 w35% vs +0.42 n632 w34%) | 22-23 -0.36pp (+0.12 n3450 w31% vs +0.48 n758 w33%) | 24-26 -0.31pp (+0.19 n7651 w32% vs +0.50 n1643 w34%)
+  EMA20 above        taken 19-21 +0.37pp (+0.64 n850 w34% vs +0.27 n295 w33%) | 22-23 -0.39pp (+0.12 n812 w31% vs +0.51 n295 w35%) | 24-26 -0.21pp (+0.29 n1138 w32% vs +0.50 n361 w36%)
+  EMA21 above        cand  19-21 +0.23pp (+0.64 n2889 w35% vs +0.41 n641 w34%) | 22-23 -0.32pp (+0.12 n3427 w31% vs +0.45 n781 w33%) | 24-26 -0.31pp (+0.19 n7630 w32% vs +0.50 n1664 w34%)
+  EMA21 above        taken 19-21 +0.33pp (+0.63 n846 w34% vs +0.30 n299 w33%) | 22-23 -0.34pp (+0.13 n805 w31% vs +0.47 n302 w35%) | 24-26 -0.21pp (+0.29 n1137 w32% vs +0.50 n362 w36%)
+  EMA24 above        cand  19-21 +0.26pp (+0.65 n2857 w35% vs +0.39 n673 w34%) | 22-23 -0.30pp (+0.12 n3390 w31% vs +0.43 n818 w33%) | 24-26 -0.33pp (+0.18 n7525 w32% vs +0.51 n1769 w34%)
+  EMA24 above        taken 19-21 +0.36pp (+0.64 n829 w34% vs +0.28 n316 w33%) | 22-23 -0.25pp (+0.15 n790 w31% vs +0.40 n317 w34%) | 24-26 -0.26pp (+0.27 n1117 w32% vs +0.54 n382 w36%)
+  EMA34 above        cand  19-21 +0.19pp (+0.64 n2733 w35% vs +0.45 n797 w35%) | 22-23 -0.19pp (+0.14 n3271 w31% vs +0.33 n937 w31%) | 24-26 -0.19pp (+0.20 n7164 w32% vs +0.39 n2130 w33%)
+  EMA34 above        taken 19-21 +0.47pp (+0.69 n777 w34% vs +0.22 n368 w33%) | 22-23 -0.03pp (+0.21 n747 w32% vs +0.25 n360 w32%) | 24-26 +0.03pp (+0.35 n1048 w33% vs +0.32 n451 w35%)
+  EMA45 above        cand  19-21 +0.15pp (+0.64 n2611 w35% vs +0.49 n919 w36%) | 22-23 -0.20pp (+0.13 n3059 w31% vs +0.33 n1149 w32%) | 24-26 -0.20pp (+0.19 n6742 w32% vs +0.39 n2552 w33%)
+  EMA45 above        taken 19-21 +0.44pp (+0.70 n723 w34% vs +0.27 n422 w34%) | 22-23 -0.09pp (+0.19 n671 w32% vs +0.28 n436 w33%) | 24-26 -0.04pp (+0.33 n976 w33% vs +0.37 n523 w34%)
+  EMA50 above        cand  19-21 +0.15pp (+0.64 n2539 w35% vs +0.49 n991 w36%) | 22-23 -0.18pp (+0.13 n2992 w31% vs +0.31 n1216 w32%) | 24-26 -0.20pp (+0.19 n6572 w32% vs +0.39 n2722 w33%)
+  EMA50 above        taken 19-21 +0.43pp (+0.71 n700 w34% vs +0.28 n445 w34%) | 22-23 -0.04pp (+0.21 n652 w32% vs +0.25 n455 w32%) | 24-26 -0.11pp (+0.30 n955 w32% vs +0.41 n544 w35%)
+  EMA55 above        cand  19-21 +0.17pp (+0.65 n2483 w34% vs +0.48 n1047 w36%) | 22-23 -0.13pp (+0.14 n2911 w31% vs +0.27 n1297 w31%) | 24-26 -0.21pp (+0.18 n6393 w32% vs +0.39 n2901 w33%)
+  EMA55 above        taken 19-21 +0.33pp (+0.68 n677 w33% vs +0.35 n468 w35%) | 22-23 +0.01pp (+0.23 n632 w32% vs +0.22 n475 w32%) | 24-26 -0.18pp (+0.28 n931 w32% vs +0.45 n568 w35%)
+  EMA89 above        cand  19-21 +0.09pp (+0.63 n2165 w34% vs +0.54 n1365 w36%) | 22-23 -0.10pp (+0.15 n2510 w31% vs +0.24 n1698 w31%) | 24-26 -0.12pp (+0.20 n5514 w33% vs +0.32 n3780 w32%)
+  EMA89 above        taken 19-21 -0.09pp (+0.50 n585 w32% vs +0.59 n560 w36%) | 22-23 +0.13pp (+0.29 n552 w33% vs +0.16 n555 w31%) | 24-26 +0.01pp (+0.35 n807 w33% vs +0.34 n692 w33%)
+  EMA100 above       cand  19-21 +0.10pp (+0.64 n2119 w34% vs +0.54 n1411 w36%) | 22-23 -0.04pp (+0.17 n2433 w32% vs +0.21 n1775 w31%) | 24-26 -0.12pp (+0.20 n5322 w33% vs +0.32 n3972 w32%)
+  EMA100 above       taken 19-21 -0.18pp (+0.45 n569 w31% vs +0.63 n576 w36%) | 22-23 +0.17pp (+0.31 n542 w33% vs +0.14 n565 w31%) | 24-26 +0.01pp (+0.35 n789 w33% vs +0.33 n710 w34%)
+  EMA180 above       cand  19-21 +0.16pp (+0.67 n1896 w34% vs +0.51 n1634 w36%) | 22-23 +0.07pp (+0.22 n2092 w32% vs +0.15 n2116 w31%) | 24-26 -0.02pp (+0.24 n4639 w33% vs +0.26 n4655 w32%)
+  EMA180 above       taken 19-21 -0.17pp (+0.45 n539 w33% vs +0.62 n606 w35%) | 22-23 -0.03pp (+0.21 n488 w32% vs +0.24 n619 w32%) | 24-26 +0.05pp (+0.37 n697 w32% vs +0.32 n802 w34%)
+  EMA200 above       cand  19-21 +0.05pp (+0.62 n1891 w34% vs +0.57 n1639 w36%) | 22-23 +0.05pp (+0.21 n2057 w32% vs +0.16 n2151 w31%) | 24-26 +0.02pp (+0.26 n4520 w33% vs +0.24 n4774 w32%)
+  EMA200 above       taken 19-21 -0.14pp (+0.47 n542 w33% vs +0.61 n603 w35%) | 22-23 -0.00pp (+0.22 n492 w32% vs +0.23 n615 w32%) | 24-26 +0.11pp (+0.40 n694 w33% vs +0.29 n805 w34%)
+  EMA220 above       cand  19-21 -0.01pp (+0.59 n1852 w34% vs +0.61 n1678 w36%) | 22-23 +0.03pp (+0.20 n2011 w32% vs +0.17 n2197 w31%) | 24-26 +0.05pp (+0.27 n4453 w33% vs +0.22 n4841 w32%)
+  EMA220 above       taken 19-21 -0.09pp (+0.50 n532 w33% vs +0.58 n613 w35%) | 22-23 +0.05pp (+0.25 n487 w32% vs +0.21 n620 w32%) | 24-26 +0.14pp (+0.42 n682 w33% vs +0.28 n817 w34%)
+
+  above AND rising (vs the rest):
+  EMA20 above+up     cand  19-21 +0.14pp (+0.64 n2385 w35% vs +0.50 n1145 w35%) | 22-23 -0.24pp (+0.11 n2894 w31% vs +0.35 n1314 w32%) | 24-26 -0.18pp (+0.19 n6249 w32% vs +0.37 n3045 w33%)
+  EMA20 above+up     taken 19-21 +0.53pp (+0.79 n625 w34% vs +0.25 n520 w34%) | 22-23 -0.48pp (+0.01 n608 w30% vs +0.49 n499 w34%) | 24-26 -0.34pp (+0.20 n859 w32% vs +0.54 n640 w35%)
+  EMA50 above+up     cand  19-21 +0.09pp (+0.64 n1903 w35% vs +0.55 n1627 w35%) | 22-23 -0.16pp (+0.11 n2201 w31% vs +0.27 n2007 w32%) | 24-26 -0.18pp (+0.16 n4754 w32% vs +0.34 n4540 w33%)
+  EMA50 above+up     taken 19-21 +0.18pp (+0.65 n471 w33% vs +0.47 n674 w34%) | 22-23 -0.04pp (+0.20 n427 w33% vs +0.24 n680 w32%) | 24-26 +0.11pp (+0.41 n640 w33% vs +0.29 n859 w33%)
+  EMA100 above+up    cand  19-21 +0.17pp (+0.69 n1615 w34% vs +0.52 n1915 w36%) | 22-23 -0.05pp (+0.16 n1817 w32% vs +0.21 n2391 w31%) | 24-26 -0.14pp (+0.16 n3906 w33% vs +0.31 n5388 w32%)
+  EMA100 above+up    taken 19-21 -0.11pp (+0.47 n423 w31% vs +0.58 n722 w35%) | 22-23 +0.11pp (+0.30 n382 w34% vs +0.19 n725 w31%) | 24-26 +0.18pp (+0.45 n561 w34% vs +0.28 n938 w33%)
+  EMA200 above+up    cand  19-21 -0.06pp (+0.57 n1563 w34% vs +0.62 n1967 w36%) | 22-23 -0.01pp (+0.18 n1701 w31% vs +0.19 n2507 w32%) | 24-26 -0.02pp (+0.23 n3660 w33% vs +0.26 n5634 w32%)
+  EMA200 above+up    taken 19-21 -0.05pp (+0.51 n440 w31% vs +0.56 n705 w35%) | 22-23 +0.09pp (+0.28 n413 w32% vs +0.19 n694 w32%) | 24-26 +0.16pp (+0.44 n567 w32% vs +0.28 n932 w34%)
+
+  picked on 2019-21 candidates: EMA24 (above minus below +0.26pp); ranking 24:+0.26, 21:+0.23, 20:+0.22, 34:+0.19, 17:+0.18, 55:+0.17, 180:+0.16, 50:+0.15, 45:+0.15, 9:+0.10, 100:+0.10, 89:+0.09, 200:+0.05, 220:-0.01
+  share of flips closing above: EMA9 86%, EMA20 82%, EMA50 71%, EMA100 58%, EMA200 50%
+
+  BOOKS (6 slots, ratio order)
+  LIVE                       trades 3751 | CAGR +33.7% Sharpe 1.56 maxDD -23.0% | 19-21 +48.1% 22-23 +20.7% 24-26 +31.7%
+  SKIP below EMA24           trades 3532 | CAGR +24.7% Sharpe 1.27 maxDD -29.4% | 19-21 +42.0% 22-23 +11.1% 24-26 +21.0% | eras 0/3 P 7% -> fail
+  (info) SKIP below EMA50    trades 3321 | CAGR +23.1% Sharpe 1.18 maxDD -24.3% | 19-21 +40.5% 22-23 +18.1% 24-26 +13.3% | eras 0/3 P 5% -> fail
+  (info) SKIP below EMA200   trades 2901 | CAGR +22.1% Sharpe 1.24 maxDD -29.9% | 19-21 +37.4% 22-23 +13.2% 24-26 +16.6% | eras 0/3 P 12% -> fail
+
+782 B) RESPECT: in a 15m bull vector, low touches the EMA after a close above it; HOLD = next 4 closes above. EMA vs the same line 0.5 ATR lower
+  EMA9    19-21 hold 30.5% vs shifted 44.2% (-13.6pp, n135640) | 22-23 hold 30.7% vs shifted 44.1% (-13.4pp, n90955) | 24-26 hold 30.7% vs shifted 44.4% (-13.7pp, n126955)
+  EMA17   19-21 hold 31.6% vs shifted 38.5% (-6.9pp, n86677) | 22-23 hold 32.7% vs shifted 38.6% (-6.0pp, n58502) | 24-26 hold 32.1% vs shifted 38.6% (-6.5pp, n80749)
+  EMA20   19-21 hold 31.7% vs shifted 38.0% (-6.3pp, n77991) | 22-23 hold 32.9% vs shifted 38.0% (-5.2pp, n52576) | 24-26 hold 32.3% vs shifted 37.8% (-5.4pp, n72224)
+  EMA21   19-21 hold 31.7% vs shifted 37.8% (-6.1pp, n75529) | 22-23 hold 32.9% vs shifted 37.8% (-4.9pp, n50961) | 24-26 hold 32.6% vs shifted 37.8% (-5.2pp, n69804)
+  EMA24   19-21 hold 32.2% vs shifted 37.4% (-5.1pp, n69288) | 22-23 hold 33.0% vs shifted 37.3% (-4.4pp, n46699) | 24-26 hold 32.8% vs shifted 37.0% (-4.2pp, n63721)
+  EMA34   19-21 hold 33.3% vs shifted 36.4% (-3.1pp, n55823) | 22-23 hold 33.7% vs shifted 36.8% (-3.0pp, n37467) | 24-26 hold 33.1% vs shifted 36.8% (-3.6pp, n50836)
+  EMA45   19-21 hold 33.9% vs shifted 36.3% (-2.4pp, n46227) | 22-23 hold 34.1% vs shifted 36.2% (-2.1pp, n31555) | 24-26 hold 34.0% vs shifted 36.2% (-2.2pp, n42242)
+  EMA50   19-21 hold 34.0% vs shifted 36.3% (-2.3pp, n42944) | 22-23 hold 34.3% vs shifted 36.7% (-2.4pp, n29300) | 24-26 hold 34.0% vs shifted 36.0% (-2.0pp, n39150)
+  EMA55   19-21 hold 34.1% vs shifted 36.6% (-2.6pp, n40301) | 22-23 hold 34.1% vs shifted 36.2% (-2.0pp, n27498) | 24-26 hold 33.9% vs shifted 36.3% (-2.4pp, n36694)
+  EMA89   19-21 hold 35.3% vs shifted 36.5% (-1.2pp, n28361) | 22-23 hold 34.7% vs shifted 36.0% (-1.3pp, n19757) | 24-26 hold 35.3% vs shifted 36.2% (-0.8pp, n26033)
+  EMA100  19-21 hold 35.4% vs shifted 36.9% (-1.5pp, n25832) | 22-23 hold 34.4% vs shifted 35.6% (-1.2pp, n17930) | 24-26 hold 35.4% vs shifted 36.1% (-0.7pp, n24035)
+  EMA180  19-21 hold 35.2% vs shifted 35.7% (-0.6pp, n15900) | 22-23 hold 33.7% vs shifted 34.2% (-0.5pp, n11662) | 24-26 hold 35.7% vs shifted 35.1% (+0.6pp, n15811)
+  EMA200  19-21 hold 34.9% vs shifted 35.6% (-0.7pp, n14686) | 22-23 hold 34.6% vs shifted 33.4% (+1.2pp, n10682) | 24-26 hold 34.6% vs shifted 35.1% (-0.4pp, n14865)
+  EMA220  19-21 hold 34.9% vs shifted 35.7% (-0.8pp, n13853) | 22-23 hold 34.3% vs shifted 34.0% (+0.3pp, n10103) | 24-26 hold 34.6% vs shifted 34.3% (+0.3pp, n13855)
+
+  popular vs off-round neighbour (hold-rate gap, pp) per era:
+  EMA20 vs (17, 24): 19-21 -0.2 | 22-23 +0.1 | 24-26 -0.1
+  EMA21 vs (17, 24): 19-21 -0.2 | 22-23 +0.1 | 24-26 +0.1
+  EMA50 vs (45, 55): 19-21 +0.0 | 22-23 +0.2 | 24-26 -0.0
+  EMA200 vs (180, 220): 19-21 -0.1 | 22-23 +0.6 | 24-26 -0.5
+
+783 AVWAP FROM PIVOTS
+  above pivHi AVWAP26 cand  19-21 +0.18pp (+0.67 n2058 w35% vs +0.49 n1472 w35%) | 22-23 +0.01pp (+0.19 n2408 w32% vs +0.18 n1800 w30%) | 24-26 -0.14pp (+0.19 n5257 w33% vs +0.32 n4037 w32%)
+  above pivHi AVWAP26 taken 19-21 -0.10pp (+0.49 n556 w33% vs +0.59 n589 w34%) | 22-23 +0.06pp (+0.26 n518 w33% vs +0.20 n589 w32%) | 24-26 -0.30pp (+0.20 n776 w33% vs +0.50 n723 w34%)
+  distance above pivLo AVWAP26 (ATR) -> mean return: 19-21 <1 +0.58 (n1630), 1-2 +0.64 (n552), >2 +0.60 (n1348) | 22-23 <1 +0.30 (n1995), 1-2 +0.16 (n658), >2 +0.05 (n1555) | 24-26 <1 +0.35 (n4158), 1-2 +0.18 (n1463), >2 +0.15 (n3673)
+  near pivLo AVWAP26 (<1 ATR) vs far (>2) cand  19-21 -0.03pp (+0.58 n1630 w34% vs +0.61 n1900 w35%) | 22-23 +0.21pp (+0.30 n1995 w31% vs +0.08 n2213 w31%) | 24-26 +0.19pp (+0.35 n4158 w32% vs +0.16 n5136 w33%)
+  near pivLo AVWAP26 (<1 ATR) vs far (>2) taken 19-21 +0.30pp (+0.67 n661 w35% vs +0.37 n484 w32%) | 22-23 +0.03pp (+0.24 n652 w32% vs +0.21 n455 w33%) | 24-26 +0.28pp (+0.48 n766 w34% vs +0.20 n733 w33%)
+  above pivHi AVWAP130 cand  19-21 +0.12pp (+0.66 n1622 w35% vs +0.54 n1908 w35%) | 22-23 +0.18pp (+0.30 n1630 w32% vs +0.11 n2578 w31%) | 24-26 +0.02pp (+0.26 n3707 w33% vs +0.24 n5587 w32%)
+  above pivHi AVWAP130 taken 19-21 +0.10pp (+0.60 n511 w34% vs +0.50 n634 w34%) | 22-23 +0.25pp (+0.38 n414 w33% vs +0.13 n693 w31%) | 24-26 +0.08pp (+0.39 n567 w32% vs +0.31 n932 w34%)
+  distance above pivLo AVWAP130 (ATR) -> mean return: 19-21 <1 +0.66 (n1753), 1-2 +0.35 (n246), >2 +0.57 (n1531) | 22-23 <1 +0.11 (n2371), 1-2 +0.05 (n253), >2 +0.32 (n1584) | 24-26 <1 +0.24 (n5005), 1-2 +0.09 (n567), >2 +0.28 (n3722)
+  near pivLo AVWAP130 (<1 ATR) vs far (>2) cand  19-21 +0.12pp (+0.66 n1753 w35% vs +0.54 n1777 w35%) | 22-23 -0.17pp (+0.11 n2371 w31% vs +0.28 n1837 w32%) | 24-26 -0.01pp (+0.24 n5005 w32% vs +0.25 n4289 w33%)
+  near pivLo AVWAP130 (<1 ATR) vs far (>2) taken 19-21 -0.04pp (+0.52 n582 w33% vs +0.56 n563 w34%) | 22-23 -0.38pp (+0.07 n653 w31% vs +0.45 n454 w34%) | 24-26 +0.15pp (+0.41 n823 w34% vs +0.26 n676 w33%)
+  share of flips above the pivot-high AVWAP: 26 57%, 130 41%
+  SKIP below pivHi AVWAP26   trades 3148 | CAGR +20.5% Sharpe 1.18 maxDD -24.4% | 19-21 +35.3% 22-23 +18.9% 24-26 +10.2% | eras 0/3 P 7% -> fail
+  (info) SKIP below pivHi AVWAP130 trades 2765 | CAGR +25.4% Sharpe 1.37 maxDD -24.4% | 19-21 +48.6% 22-23 +17.5% 24-26 +13.5% | eras 1/3 P 22% -> fail
