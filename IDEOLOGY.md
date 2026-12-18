@@ -3873,3 +3873,17 @@ DECLARED BEFORE RESULTS (xs/report_795_wkmeans.py).
     +15.7%; (info) skip STRESSED +33.9% / 1.58 but DD -28.1% (1/3 eras). All fail.
  READ: the Wasserstein clustering separates the stock's volatility states cleanly, but the flips' payoff does not depend on which state the stock is in, and a lookback on the state chases
     the last winner (twice now, 788 and 795, the lookback signal is inverted). Nothing wired.
+
+796 DECLARED (Rey sent VolSignals' SPX dealer gamma post: Dec 18 OPEX removes ~-3.5bn of -7.6bn short gamma; zero-gamma line 7500 -> ~7340 after Friday; rebuilds into Dec 31).
+ QUESTION: when the index is beaten up into a monthly OPEX (dealers short gamma), does the week after OPEX bounce and calm down, as the hedge roll-off story says?
+ DATA: SPY daily 2016-06 -> 2026-12-08 (daily660). Events = every third-Friday OPEX from 2017 (200-day needs history). No gamma history here, so STRESS is the proxy:
+ STRESS = at Thursday's close before OPEX, SPY below its 200-day SMA AND >= 5% below its 60-day closing high (today: SPX 6,973 on Dec 16, ~5% under the 200d -> STRESS). Else NORMAL.
+ MEASURE: return OPEX Fri close -> +5 / +10 trading days; realized vol (stdev of daily returns) 5 days after vs 5 days before OPEX. Eras 17-21 / 22-23 / 24-26. Dec-only rows listed as info.
+ PASS ("post-OPEX bounce is real context") = STRESS +5d mean > 0 AND > NORMAL in >= 2 of 3 eras, hit rate >= 60%, and vol falls after OPEX in STRESS more than in NORMAL. Info only, nothing wired.
+796 RESULTS (xs/report_796.log). SPLIT - the bounce half holds, the calm-down half fails. Not a pass as declared (vol leg fails).
+ RETURNS: STRESS OPEX +5d +2.34% (hit 65%, n 17) vs NORMAL +0.10% (hit 60%, n 102). By era STRESS vs NORMAL: 17-21 +2.20 vs +0.06 | 22-23 +2.14 vs -0.42 | 24-26 +3.13 vs +0.43 -> 3/3 eras.
+ VOL: realized vol does NOT fall after a stressed OPEX - median +22% (NORMAL +5%). Moves get bigger, both ways, with an up bias. Fails the declared calm-down leg.
+ CONTROL (added after results, info): same STRESS rule on non-OPEX Fridays +0.01% +5d (hit 50%, n 56) vs OPEX Fridays +2.19% (hit 63%, n 16); OPEX ahead in every era;
+    permutation one-sided p 0.041, medians +2.21 vs +0.02. So it is the expiration, not just buying a stressed dip.
+ Decembers: only 2018 was STRESS (+3.83% +5d, +6.68% +10d). Losers to know: 2018-11 -2.3, 2022-09 -4.6, 2025-03 -1.5 (+10d -10.4).
+ READ: n=16, small; context for the vector, not a trade. Nothing wired.
