@@ -3804,3 +3804,14 @@ DECLARED BEFORE RESULTS (xs/report_793_noise_prop.py).
    payout when 5 days >= $150 since the last one and 50% of profit >= $500, paid min(50% of profit, $2,000), size cap 2 / 3 / 4 minis at profit < $1,500 / < $3,000 / above (approximation), 5 payouts max, fee $89.
  Starts every 2nd trading day; eval and funded judged SEPARATELY (Rey's rule): eval = share passed / busted / still running at 30 / 60 / 90 days; funded = share alive at 30 / 60 / 90 days after funding,
    paid at least once, payouts and $ per funded account. Variants are picked on 2018-21 starts only (eval by pass-by-90d, funded by $ paid per account) and reported on 2022-25 starts + 2026.
+793 RESULTS (xs/report_793.log). The VECTOR EXIT makes the strategy better; the prop remodel still falls well short of the existing algo.
+ Standalone, 1 mini, NQ pts/day 2018-21 / 2022-23 / 2024-26: NB-VWAP +3.9 / +9.6 / +7.7 (Sharpe 1.22, max DD -1,695) -> NB-VX +3.5 / +16.2 / +9.8 (Sharpe 1.50, max DD -1,289);
+    NB+V-VX +3.5 / +15.0 / +6.7 (1.34); long-only versions Sharpe 1.05-1.32, max DD -878 to -1,334.
+ EVAL (LucidFlex 50K, 50% consistency), picked on 2018-21: NB+V-VX LONG at 1 mini, flat sizing: passed by 30/60/90d 16 / 30 / 37% (busted 24 / 39 / 45%) | 2022-25 starts 29 / 37 / 37%
+    (busted 55 / 62 / 63%) | 2026 starts 16 / 24 / 24%. Ever passed 45% | 37%. Every variant does WORSE at 2-3 minis (busts dominate); E2 sizing raises "ever passed" (64% in 2018-21) but slows it.
+    At 40% consistency: 28% | 28% by 90d. For reference the live algo (656): ever passed 94% | 82%, by 90d 51% | 70%.
+ FUNDED, picked on 2018-21: NB+V-VX LONG at 1 mini: alive 30/60/90d 76 / 56 / 42% | 39 / 26 / 24%; paid once 52% | 28%; $ paid per funded account $2,975 | $2,230 (2026 starts $1,417).
+    Per eval (ever passed x $ per funded account - $89): ~$1,250 | ~$740 vs the live algo's $2,081 | $3,118 (656).
+ READ: vector exit and vector-agree entry are real improvements (Sharpe 1.22 -> 1.34-1.50), long-only and 1 mini are what survive a $2,000 trailing limit; as its own account it is still a
+    ~40% eval, not the 80-95% the algo gets. Smaller than 1 mini was not in the declared grid (it always won at the smallest size) - 793b tests 0.3 / 0.5 mini.
+793b DECLARED BEFORE RESULTS (same script, appended): the picked strategies (NB+V-VX long, NB-VX long, NB-VX) at 0.3 and 0.5 mini (3 / 5 MNQ), eval flat and E2, funded F0; same read-outs.
