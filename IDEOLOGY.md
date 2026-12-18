@@ -3815,3 +3815,13 @@ DECLARED BEFORE RESULTS (xs/report_793_noise_prop.py).
  READ: vector exit and vector-agree entry are real improvements (Sharpe 1.22 -> 1.34-1.50), long-only and 1 mini are what survive a $2,000 trailing limit; as its own account it is still a
     ~40% eval, not the 80-95% the algo gets. Smaller than 1 mini was not in the declared grid (it always won at the smallest size) - 793b tests 0.3 / 0.5 mini.
 793b DECLARED BEFORE RESULTS (same script, appended): the picked strategies (NB+V-VX long, NB-VX long, NB-VX) at 0.3 and 0.5 mini (3 / 5 MNQ), eval flat and E2, funded F0; same read-outs.
+793b RESULTS. Below 1 mini the FUNDED account changes character; the eval stays slow.
+ FUNDED NB+V-VX long: 0.5 mini (5 MNQ, the size the declared rule picks on 2018-21 $/account) alive 30/60/90d 91 / 79 / 65% | 64 / 46 / 34%, paid once 71% | 52%, $/account $3,016 | $2,606;
+    0.3 mini (3 MNQ) alive 96 / 91 / 82% | 90 / 65 / 45%, paid once 86% | 72%, payouts 2.50 | 1.85, $/account $2,490 | $2,368 (2018-21 | 2022-25 starts).
+    NB-VX long 0.3: paid once 77% | 68%, $1,845 | $2,083. Long+short NB-VX 0.3: 69% | 63%, $1,926 | $2,028.
+ EVAL at 0.3-0.5 mini: slow. NB+V-VX long 0.5 flat: by 30/60/90d 4 / 15 / 25% | 21 / 39 / 45%, busted 25% | 52% by 90d, ever 68% | 46%; 0.3 flat: 0 / 6 / 14% | 9 / 27 / 42%, ever 80% | 53%;
+    0.3 E2 never busts in 2018-21 starts but 90% are still running at 90 days.
+ READ (eval and funded separately, Rey's rule): EVAL - keep the algo (ever passed 94% | 82%); the noise band at any size is a 40-50% eval. FUNDED - the noise band long with the vector filter
+    and vector exit at 3-5 MNQ pays 52-86% of funded accounts at least once, $2.4-3.0k per account, in both start periods - in the same range as the algo's funded side (656: paid once 78% | 61%).
+    Not yet tested: the noise band ADDED to the algo's funded account (needs the NQ 5m file for the algo's legs). Caveats: QQQ proxy x41, breaches checked at trade exits only (no intraday MAE),
+    payout / scaling rules approximated.

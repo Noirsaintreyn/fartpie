@@ -1,0 +1,103 @@
+793 strategies at 1 mini (NQ pts net per day, all days):
+  NB-VWAP          trades  2054 | per day 2018-21 +3.9 / 2022-23 +9.6 / 2024-26 +7.7 | Sharpe 1.22 | max DD -1,695 pts | worst day -439
+  NB-VWAP long     trades  1014 | per day 2018-21 +1.4 / 2022-23 +6.9 / 2024-26 +4.6 | Sharpe 1.05 | max DD -878 pts | worst day -321
+  NB-VX            trades  2105 | per day 2018-21 +3.5 / 2022-23 +16.2 / 2024-26 +9.8 | Sharpe 1.50 | max DD -1,289 pts | worst day -549
+  NB-VX long       trades  1157 | per day 2018-21 +1.8 / 2022-23 +10.4 / 2024-26 +4.7 | Sharpe 1.30 | max DD -1,334 pts | worst day -480
+  NB+V-VX          trades  1135 | per day 2018-21 +3.5 / 2022-23 +15.0 / 2024-26 +6.7 | Sharpe 1.34 | max DD -1,330 pts | worst day -549
+  NB+V-VX long     trades   589 | per day 2018-21 +2.3 / 2022-23 +10.5 / 2024-26 +3.2 | Sharpe 1.32 | max DD -1,315 pts | worst day -480
+
+EVAL (LucidFlex 50K, consistency 50%): pass% by 90 days, 2018-21 starts | 2022-25 starts
+  NB-VWAP          1 mini FLAT | pass by 90d 20% (bust 78%) | 13% (bust 87%) | ever passed 20% | 13%
+  NB-VWAP          1 mini E2   | pass by 90d 21% (bust 49%) | 17% (bust 80%) | ever passed 24% | 19%
+  NB-VWAP          2 mini FLAT | pass by 90d 9% (bust 91%) | 6% (bust 94%) | ever passed 9% | 6%
+  NB-VWAP          2 mini E2   | pass by 90d 12% (bust 86%) | 5% (bust 95%) | ever passed 12% | 5%
+  NB-VWAP          3 mini FLAT | pass by 90d 7% (bust 93%) | 5% (bust 95%) | ever passed 7% | 5%
+  NB-VWAP          3 mini E2   | pass by 90d 7% (bust 93%) | 4% (bust 96%) | ever passed 7% | 4%
+  NB-VWAP long     1 mini FLAT | pass by 90d 26% (bust 69%) | 25% (bust 75%) | ever passed 29% | 25%
+  NB-VWAP long     1 mini E2   | pass by 90d 20% (bust 34%) | 26% (bust 67%) | ever passed 44% | 28%
+  NB-VWAP long     2 mini FLAT | pass by 90d 17% (bust 82%) | 17% (bust 83%) | ever passed 18% | 17%
+  NB-VWAP long     2 mini E2   | pass by 90d 15% (bust 78%) | 14% (bust 86%) | ever passed 16% | 14%
+  NB-VWAP long     3 mini FLAT | pass by 90d 19% (bust 81%) | 13% (bust 87%) | ever passed 19% | 13%
+  NB-VWAP long     3 mini E2   | pass by 90d 15% (bust 84%) | 10% (bust 90%) | ever passed 15% | 10%
+  NB-VX            1 mini FLAT | pass by 90d 24% (bust 76%) | 17% (bust 83%) | ever passed 24% | 17%
+  NB-VX            1 mini E2   | pass by 90d 24% (bust 62%) | 17% (bust 83%) | ever passed 28% | 17%
+  NB-VX            2 mini FLAT | pass by 90d 15% (bust 85%) | 15% (bust 85%) | ever passed 15% | 15%
+  NB-VX            2 mini E2   | pass by 90d 17% (bust 83%) | 15% (bust 85%) | ever passed 17% | 15%
+  NB-VX            3 mini FLAT | pass by 90d 14% (bust 86%) | 14% (bust 86%) | ever passed 14% | 14%
+  NB-VX            3 mini E2   | pass by 90d 13% (bust 87%) | 12% (bust 88%) | ever passed 13% | 12%
+  NB-VX long       1 mini FLAT | pass by 90d 27% (bust 58%) | 29% (bust 71%) | ever passed 35% | 29%
+  NB-VX long       1 mini E2   | pass by 90d 24% (bust 35%) | 33% (bust 66%) | ever passed 51% | 33%
+  NB-VX long       2 mini FLAT | pass by 90d 19% (bust 81%) | 25% (bust 75%) | ever passed 19% | 25%
+  NB-VX long       2 mini E2   | pass by 90d 17% (bust 79%) | 22% (bust 78%) | ever passed 17% | 22%
+  NB-VX long       3 mini FLAT | pass by 90d 15% (bust 85%) | 20% (bust 80%) | ever passed 15% | 20%
+  NB-VX long       3 mini E2   | pass by 90d 13% (bust 86%) | 17% (bust 83%) | ever passed 13% | 17%
+  NB+V-VX          1 mini FLAT | pass by 90d 26% (bust 74%) | 21% (bust 79%) | ever passed 26% | 21%
+  NB+V-VX          1 mini E2   | pass by 90d 29% (bust 59%) | 20% (bust 80%) | ever passed 35% | 20%
+  NB+V-VX          2 mini FLAT | pass by 90d 18% (bust 82%) | 20% (bust 80%) | ever passed 18% | 20%
+  NB+V-VX          2 mini E2   | pass by 90d 24% (bust 76%) | 19% (bust 81%) | ever passed 24% | 19%
+  NB+V-VX          3 mini FLAT | pass by 90d 17% (bust 83%) | 19% (bust 81%) | ever passed 17% | 19%
+  NB+V-VX          3 mini E2   | pass by 90d 17% (bust 83%) | 18% (bust 82%) | ever passed 17% | 18%
+  NB+V-VX long     1 mini FLAT | pass by 90d 37% (bust 45%) | 37% (bust 63%) | ever passed 45% | 37%
+  NB+V-VX long     1 mini E2   | pass by 90d 29% (bust 28%) | 40% (bust 60%) | ever passed 64% | 40%
+  NB+V-VX long     2 mini FLAT | pass by 90d 28% (bust 72%) | 34% (bust 66%) | ever passed 28% | 34%
+  NB+V-VX long     2 mini E2   | pass by 90d 22% (bust 71%) | 33% (bust 67%) | ever passed 22% | 33%
+  NB+V-VX long     3 mini FLAT | pass by 90d 24% (bust 76%) | 29% (bust 71%) | ever passed 24% | 29%
+  NB+V-VX long     3 mini E2   | pass by 90d 18% (bust 81%) | 28% (bust 72%) | ever passed 18% | 28%
+
+  picked on 2018-21 (pass by 90d): ('NB+V-VX long', 1, 'FLAT')
+   2018-21 starts  n 489 | 30d passed 16% busted 24% running 61% | 60d passed 30% busted 39% running 31% | 90d passed 37% busted 45% running 17% | ever passed 45%
+   2022-25 starts  n 502 | 30d passed 29% busted 55% running 16% | 60d passed 37% busted 62% running 1% | 90d passed 37% busted 63% running 0% | ever passed 37%
+   2026 starts     n  96 | 30d passed 16% busted 73% running 11% | 60d passed 24% busted 73% running 3% | 90d passed 24% busted 73% running 3% | ever passed 24%
+
+FUNDED (LucidFlex 50K, F0 x1 with the 2/3/4-mini scaling): $ paid per funded account, 2018-21 | 2022-25 starts
+  NB-VWAP          1 mini | paid once 27% | 15% | $ per account 1,220 | 1,128 | payouts 0.69 | 0.57 | alive 90d 11% | 10%
+  NB-VWAP          2 mini | paid once 8% | 4% | $ per account 526 | 319 | payouts 0.27 | 0.16 | alive 90d 4% | 3%
+  NB-VWAP          3 mini | paid once 5% | 3% | $ per account 330 | 199 | payouts 0.17 | 0.10 | alive 90d 3% | 2%
+  NB-VWAP          4 mini | paid once 5% | 1% | $ per account 260 | 84 | payouts 0.13 | 0.04 | alive 90d 2% | 1%
+  NB-VWAP long     1 mini | paid once 35% | 22% | $ per account 1,128 | 1,171 | payouts 0.66 | 0.62 | alive 90d 26% | 16%
+  NB-VWAP long     2 mini | paid once 18% | 9% | $ per account 739 | 637 | payouts 0.38 | 0.32 | alive 90d 13% | 8%
+  NB-VWAP long     3 mini | paid once 17% | 7% | $ per account 901 | 534 | payouts 0.46 | 0.27 | alive 90d 12% | 6%
+  NB-VWAP long     4 mini | paid once 13% | 3% | $ per account 580 | 151 | payouts 0.30 | 0.08 | alive 90d 7% | 2%
+  NB-VX            1 mini | paid once 31% | 15% | $ per account 1,228 | 994 | payouts 0.69 | 0.50 | alive 90d 10% | 8%
+  NB-VX            2 mini | paid once 13% | 10% | $ per account 747 | 784 | payouts 0.38 | 0.39 | alive 90d 6% | 7%
+  NB-VX            3 mini | paid once 10% | 8% | $ per account 591 | 629 | payouts 0.30 | 0.31 | alive 90d 4% | 6%
+  NB-VX            4 mini | paid once 10% | 6% | $ per account 566 | 442 | payouts 0.29 | 0.22 | alive 90d 4% | 4%
+  NB-VX long       1 mini | paid once 47% | 23% | $ per account 1,736 | 1,607 | payouts 1.09 | 0.82 | alive 90d 25% | 18%
+  NB-VX long       2 mini | paid once 16% | 13% | $ per account 1,074 | 1,115 | payouts 0.55 | 0.56 | alive 90d 11% | 11%
+  NB-VX long       3 mini | paid once 13% | 10% | $ per account 734 | 833 | payouts 0.37 | 0.42 | alive 90d 8% | 8%
+  NB-VX long       4 mini | paid once 12% | 9% | $ per account 669 | 789 | payouts 0.34 | 0.39 | alive 90d 6% | 8%
+  NB+V-VX          1 mini | paid once 34% | 15% | $ per account 1,297 | 1,111 | payouts 0.74 | 0.56 | alive 90d 9% | 10%
+  NB+V-VX          2 mini | paid once 15% | 11% | $ per account 903 | 852 | payouts 0.46 | 0.43 | alive 90d 8% | 7%
+  NB+V-VX          3 mini | paid once 12% | 11% | $ per account 809 | 823 | payouts 0.40 | 0.41 | alive 90d 7% | 7%
+  NB+V-VX          4 mini | paid once 12% | 11% | $ per account 808 | 823 | payouts 0.40 | 0.41 | alive 90d 7% | 7%
+  NB+V-VX long     1 mini | paid once 52% | 28% | $ per account 2,975 | 2,230 | payouts 1.67 | 1.13 | alive 90d 42% | 24%
+  NB+V-VX long     2 mini | paid once 22% | 21% | $ per account 1,446 | 1,956 | payouts 0.74 | 0.98 | alive 90d 17% | 19%
+  NB+V-VX long     3 mini | paid once 17% | 17% | $ per account 1,055 | 1,530 | payouts 0.54 | 0.76 | alive 90d 12% | 15%
+  NB+V-VX long     4 mini | paid once 15% | 15% | $ per account 911 | 1,331 | payouts 0.46 | 0.67 | alive 90d 9% | 13%
+
+  picked on 2018-21 ($ per funded account): ('NB+V-VX long', 1)
+   2018-21 starts  n 489 | alive 30/60/90d 76% / 56% / 42% | paid once 52% | payouts 1.67 | $ paid per account 2,975
+   2022-25 starts  n 502 | alive 30/60/90d 39% / 26% / 24% | paid once 28% | payouts 1.13 | $ paid per account 2,230
+   2026 starts     n  96 | alive 30/60/90d 27% / 27% / 27% | paid once 24% | payouts 0.71 | $ paid per account 1,417
+
+  picked eval at 40% consistency: 2018-21 pass by 90d 28% | 2022-25 pass by 90d 28%
+
+793b: 0.3 / 0.5 mini (3 / 5 MNQ)
+  EVAL NB+V-VX long  0.3 mini FLAT | 18-21 by 30/60/90d passed 0%/6%/14% busted 12% running 73%, ever 80% || 22-25 by 30/60/90d passed 9%/27%/42% busted 38% running 20%, ever 53%
+  EVAL NB+V-VX long  0.3 mini E2   | 18-21 by 30/60/90d passed 0%/4%/10% busted 0% running 90%, ever 100% || 22-25 by 30/60/90d passed 8%/19%/22% busted 23% running 55%, ever 39%
+  FUND NB+V-VX long  0.3 mini      | 18-21 alive 30/60/90d 96%/91%/82% paid once 86% payouts 2.50 $/acct 2,490 || 22-25 alive 30/60/90d 90%/65%/45% paid once 72% payouts 1.85 $/acct 2,368
+  EVAL NB+V-VX long  0.5 mini FLAT | 18-21 by 30/60/90d passed 4%/15%/25% busted 25% running 50%, ever 68% || 22-25 by 30/60/90d passed 21%/39%/45% busted 52% running 2%, ever 46%
+  EVAL NB+V-VX long  0.5 mini E2   | 18-21 by 30/60/90d passed 4%/11%/19% busted 8% running 73%, ever 90% || 22-25 by 30/60/90d passed 19%/31%/37% busted 43% running 20%, ever 40%
+  FUND NB+V-VX long  0.5 mini      | 18-21 alive 30/60/90d 91%/79%/65% paid once 71% payouts 2.27 $/acct 3,016 || 22-25 alive 30/60/90d 64%/46%/34% paid once 52% payouts 1.51 $/acct 2,606
+  EVAL NB-VX long    0.3 mini FLAT | 18-21 by 30/60/90d passed 0%/3%/12% busted 13% running 75%, ever 71% || 22-25 by 30/60/90d passed 11%/25%/40% busted 40% running 20%, ever 53%
+  EVAL NB-VX long    0.3 mini E2   | 18-21 by 30/60/90d passed 0%/1%/5% busted 0% running 95%, ever 100% || 22-25 by 30/60/90d passed 8%/20%/26% busted 20% running 54%, ever 44%
+  FUND NB-VX long    0.3 mini      | 18-21 alive 30/60/90d 96%/89%/78% paid once 77% payouts 2.03 $/acct 1,845 || 22-25 alive 30/60/90d 85%/58%/41% paid once 68% payouts 1.62 $/acct 2,083
+  EVAL NB-VX long    0.5 mini FLAT | 18-21 by 30/60/90d passed 3%/15%/26% busted 34% running 40%, ever 50% || 22-25 by 30/60/90d passed 22%/37%/42% busted 57% running 2%, ever 42%
+  EVAL NB-VX long    0.5 mini E2   | 18-21 by 30/60/90d passed 3%/8%/15% busted 11% running 75%, ever 42% || 22-25 by 30/60/90d passed 18%/29%/37% busted 39% running 24%, ever 40%
+  FUND NB-VX long    0.5 mini      | 18-21 alive 30/60/90d 87%/66%/50% paid once 60% payouts 1.44 $/acct 1,691 || 22-25 alive 30/60/90d 61%/42%/28% paid once 50% payouts 1.36 $/acct 2,356
+  EVAL NB-VX         0.3 mini FLAT | 18-21 by 30/60/90d passed 8%/20%/29% busted 35% running 36%, ever 56% || 22-25 by 30/60/90d passed 22%/37%/42% busted 53% running 5%, ever 45%
+  EVAL NB-VX         0.3 mini E2   | 18-21 by 30/60/90d passed 5%/13%/19% busted 15% running 66%, ever 73% || 22-25 by 30/60/90d passed 14%/23%/28% busted 19% running 53%, ever 63%
+  FUND NB-VX         0.3 mini      | 18-21 alive 30/60/90d 83%/61%/45% paid once 69% payouts 1.57 $/acct 1,926 || 22-25 alive 30/60/90d 57%/31%/19% paid once 63% payouts 1.53 $/acct 2,028
+  EVAL NB-VX         0.5 mini FLAT | 18-21 by 30/60/90d passed 16%/25%/29% busted 61% running 10%, ever 35% || 22-25 by 30/60/90d passed 25%/32%/32% busted 68% running 0%, ever 32%
+  EVAL NB-VX         0.5 mini E2   | 18-21 by 30/60/90d passed 10%/16%/20% busted 26% running 54%, ever 35% || 22-25 by 30/60/90d passed 16%/22%/26% busted 50% running 24%, ever 30%
+  FUND NB-VX         0.5 mini      | 18-21 alive 30/60/90d 61%/31%/16% paid once 50% payouts 0.97 $/acct 1,416 || 22-25 alive 30/60/90d 32%/21%/14% paid once 42% payouts 1.14 $/acct 1,955
