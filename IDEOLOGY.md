@@ -3863,3 +3863,13 @@ DECLARED BEFORE RESULTS (xs/report_795_wkmeans.py).
  Pass = top 20% beats the rest in BOTH 22-23 and 24-26 AND a book passes. (info) fixed rule: skip STRESSED.
 795 ADDENDUM, DECLARED BEFORE RESULTS (Rey: "or adding it to the grade"): GRADE - one part = the stock's WK regime is the regime with the best 2019-21 mean (side picked on 2019-21 only);
  FG5 = frozen flip grade + that part. Better grade = wider top-minus-bottom spread than FG in BOTH 22-23 and 24-26 (as 784 / 785).
+795 RESULTS (xs/report_795.log). NO - per-stock WK-means regimes do not sort the flips, as a lookback, a router, a model input, or a grade part. Every book fails.
+ Shares CALM 46% / MID 35% / STRESSED 19%. Taken trades by the stock's regime, 19-21 / 22-23 / 24-26: CALM +0.51 / +0.28 / +0.38% | MID +0.71 / +0.15 / +0.36% | STRESSED +0.28 / +0.27 / +0.24% - no regime
+    is best in two eras running (candidates: MID best 19-21, CALM 22-23, STRESSED 24-26).
+ LB-REGIME (the regime whose last 300 flips paid best gets the slot): BACKWARDS - top 20% -0.15 vs +0.28% (22-23), -0.09 vs +0.34% (24-26) on candidates; taken -0.42 vs +0.43 / -0.04 vs +0.46%.
+    Same as 788: what paid recently pays less next. STATE-300-WK and LOGIT-300+WK: AUC 0.49-0.52, top 20% vs rest within +-0.1pp except LOGIT 22-23 taken (+0.59 vs +0.13) which reverses in 24-26.
+ GRADE (best 2019-21 regime = MID): FG5 spread taken +0.41 / +0.17 / +0.30pp vs FG +0.56 / +0.34 / +0.28pp -> fail.
+ Books: LIVE +33.7% / 1.56 / -23.0%; LB-REGIME first +30.7% / 1.38; skip bottom 20% +29.3% / DD -20.8%; STATE-300-WK +28.4%; LOGIT-300+WK +23.1-26.0%; skip regimes whose lookback mean < 0
+    +15.7%; (info) skip STRESSED +33.9% / 1.58 but DD -28.1% (1/3 eras). All fail.
+ READ: the Wasserstein clustering separates the stock's volatility states cleanly, but the flips' payoff does not depend on which state the stock is in, and a lookback on the state chases
+    the last winner (twice now, 788 and 795, the lookback signal is inverted). Nothing wired.
