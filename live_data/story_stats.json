@@ -21,85 +21,197 @@
    "on": 0.34,
    "off": 0.47,
    "diff": -0.13,
-   "diff24": -0.05
+   "diff24": -0.05,
+   "on_win": 33,
+   "off_win": 35,
+   "n_on": 2939,
+   "n_off": 812,
+   "on24": 0.34,
+   "off24": 0.39,
+   "on24_win": 33,
+   "off24_win": 33
   },
   "VIXCALM": {
    "on": 0.59,
    "off": 0.2,
    "diff": 0.38,
-   "diff24": -0.05
+   "diff24": -0.05,
+   "on_win": 34,
+   "off_win": 32,
+   "n_on": 1618,
+   "n_off": 2133,
+   "on24": 0.31,
+   "off24": 0.37,
+   "on24_win": 31,
+   "off24_win": 35
   },
   "GROWTHOK": {
    "on": 0.47,
    "off": 0.29,
    "diff": 0.18,
-   "diff24": 0.34
+   "diff24": 0.34,
+   "on_win": 34,
+   "off_win": 33,
+   "n_on": 1694,
+   "n_off": 2057,
+   "on24": 0.5,
+   "off24": 0.16,
+   "on24_win": 33,
+   "off24_win": 33
   },
   "NOINFL": {
    "on": 0.4,
    "off": 0.33,
    "diff": 0.07,
-   "diff24": 0.02
+   "diff24": 0.02,
+   "on_win": 34,
+   "off_win": 32,
+   "n_on": 2220,
+   "n_off": 1531,
+   "on24": 0.35,
+   "off24": 0.33,
+   "on24_win": 33,
+   "off24_win": 34
   },
   "NORATEVOL": {
    "on": 0.38,
    "off": 0.35,
    "diff": 0.03,
-   "diff24": -0.34
+   "diff24": -0.34,
+   "on_win": 32,
+   "off_win": 35,
+   "n_on": 2067,
+   "n_off": 1684,
+   "on24": 0.22,
+   "off24": 0.57,
+   "on24_win": 32,
+   "off24_win": 36
   },
   "NODISCOUNT": {
    "on": 0.4,
    "off": 0.34,
    "diff": 0.06,
-   "diff24": 0.04
+   "diff24": 0.04,
+   "on_win": 33,
+   "off_win": 33,
+   "n_on": 1931,
+   "n_off": 1820,
+   "on24": 0.37,
+   "off24": 0.33,
+   "on24_win": 33,
+   "off24_win": 34
   },
   "DISPLOW": {
    "on": 0.55,
    "off": 0.19,
    "diff": 0.36,
-   "diff24": 0.36
+   "diff24": 0.36,
+   "on_win": 34,
+   "off_win": 33,
+   "n_on": 1857,
+   "n_off": 1894,
+   "on24": 0.53,
+   "off24": 0.17,
+   "on24_win": 35,
+   "off24_win": 32
   },
   "HYIEF": {
    "on": 0.49,
    "off": 0.22,
    "diff": 0.27,
-   "diff24": 0.39
+   "diff24": 0.39,
+   "on_win": 32,
+   "off_win": 34,
+   "n_on": 2133,
+   "n_off": 1618,
+   "on24": 0.51,
+   "off24": 0.11,
+   "on24_win": 33,
+   "off24_win": 34
   },
   "BRKHI": {
    "on": 0.35,
    "off": 0.38,
    "diff": -0.03,
-   "diff24": -0.31
+   "diff24": -0.31,
+   "on_win": 32,
+   "off_win": 34,
+   "n_on": 1412,
+   "n_off": 2339,
+   "on24": 0.12,
+   "off24": 0.44,
+   "on24_win": 29,
+   "off24_win": 35
   },
   "VIXTS": {
    "on": 0.37,
    "off": 0.38,
    "diff": -0.02,
-   "diff24": -0.16
+   "diff24": -0.16,
+   "on_win": 32,
+   "off_win": 38,
+   "n_on": 3338,
+   "n_off": 413,
+   "on24": 0.32,
+   "off24": 0.49,
+   "on24_win": 32,
+   "off24_win": 41
   },
   "CRTIGHT": {
    "on": 0.42,
    "off": 0.31,
    "diff": 0.12,
-   "diff24": 0.19
+   "diff24": 0.19,
+   "on_win": 32,
+   "off_win": 35,
+   "n_on": 2056,
+   "n_off": 1695,
+   "on24": 0.44,
+   "off24": 0.24,
+   "on24_win": 33,
+   "off24_win": 34
   },
   "NOEVENT": {
    "on": 0.4,
    "off": 0.18,
    "diff": 0.23,
-   "diff24": -0.3
+   "diff24": -0.3,
+   "on_win": 33,
+   "off_win": 32,
+   "n_on": 3187,
+   "n_off": 564,
+   "on24": 0.3,
+   "off24": 0.6,
+   "on24_win": 33,
+   "off24_win": 33
   },
   "HARREL": {
    "on": 0.73,
    "off": 0.33,
    "diff": 0.41,
-   "diff24": 0.23
+   "diff24": 0.23,
+   "on_win": 38,
+   "off_win": 33,
+   "n_on": 401,
+   "n_off": 3350,
+   "on24": 0.55,
+   "off24": 0.32,
+   "on24_win": 33,
+   "off24_win": 33
   },
   "BONDW": {
    "on": 0.55,
    "off": 0.22,
    "diff": 0.32,
-   "diff24": 0.3
+   "diff24": 0.3,
+   "on_win": 34,
+   "off_win": 32,
+   "n_on": 1687,
+   "n_off": 2064,
+   "on24": 0.44,
+   "off24": 0.13,
+   "on24_win": 34,
+   "off24_win": 32
   }
  },
  "grades": {
@@ -245,6 +357,24 @@
    "19-21": -0.67,
    "22-23": -0.27,
    "24-26": -0.16
+  },
+  "leader24": {
+   "mean": 0.48,
+   "win": 35,
+   "n": 797,
+   "avg_win": 4.7,
+   "avg_loss": -1.74,
+   "best10": 11.1,
+   "med": -0.8
+  },
+  "crowded24": {
+   "mean": 0.17,
+   "win": 31,
+   "n": 280,
+   "avg_win": 3.29,
+   "avg_loss": -1.26,
+   "best10": 7.32,
+   "med": -0.56
   }
  },
  "aplus": {

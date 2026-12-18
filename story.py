@@ -98,10 +98,15 @@ def _pp(x): return f'{x:+.2f}%'
 def day_reads(O):
     """[dict(key, label, val -2..+2, state, ev)] for the day reads with a weight"""
     S = _stats(); W = S.get('weights', {}); RS = S.get('reads', {}); out = []
-    def ev(k): r = RS.get(k) or {}; return f"its good side has been worth {r.get('diff', 0):+.2f} pts a trade since 2019, {r.get('diff24', 0):+.2f} in 2024-26"
     def add(k, label, fav, state):
-        w = int(W.get(k, 0))
-        if w and fav is not None: out.append(dict(key=k, label=label, val=w if fav else -w, state=state, ev=ev(k)))
+        w = int(W.get(k, 0)); r = RS.get(k) or {}
+        if not w or fav is None: return
+        if fav: ev = (f"with it: {r.get('on', 0):+.2f}% a trade, {r.get('on_win', 0)}% won  ·  without: {r.get('off', 0):+.2f}%, {r.get('off_win', 0)}% won"
+                      f"  ·  2024-26 {r.get('on24', 0):+.2f}% vs {r.get('off24', 0):+.2f}%")
+        else: ev = (f"when against: {r.get('off', 0):+.2f}% a trade, {r.get('off_win', 0)}% won  ·  when for: {r.get('on', 0):+.2f}%, {r.get('on_win', 0)}% won"
+                    f"  ·  2024-26 {r.get('off24', 0):+.2f}% vs {r.get('on24', 0):+.2f}%")
+        sg = 1 if fav else -1
+        out.append(dict(key=k, label=label, val=w * sg, state=state, ev=ev, d_all=sg * r.get('diff', 0), d_24=sg * r.get('diff24', 0)))
     if 'disp_low' in O:
         add('DISPLOW', 'Dispersion', bool(O['disp_low']), f"Dispersion across the screener's names is {'low' if O['disp_low'] else 'high'} ({O['disp']:.3f} vs a 1-year median of {O['disp_med']:.3f})")
     if O.get('hyief') is not None:
@@ -123,8 +128,10 @@ def signal_reads(LS, r, O):
         d = LS.spy_downtrend()
         if d and d.get('down'):
             a = S.get('aplus', {}); on, off = a.get('on24') or {}, a.get('off24') or {}
+            o_, f_ = a.get('on') or {}, a.get('off') or {}
             out.append(dict(key='APLUS', label='A+', val=2, state=f"A+: flipped up while SPY is in a downtrend (daily vector bear, {d['s200']:+.1%} vs its 200-day)",
-                            ev=f"those flips averaged {_pp(on.get('mean', 0))} a trade in 2024-26 vs {_pp(off.get('mean', 0))} for the rest"))
+                            ev=f"A+ flips: {o_.get('mean', 0):+.2f}% a trade, {o_.get('win', 0)}% won  ·  others: {f_.get('mean', 0):+.2f}%, {f_.get('win', 0)}% won  ·  2024-26 {on.get('mean', 0):+.2f}% vs {off.get('mean', 0):+.2f}%",
+                            d_all=o_.get('mean', 0) - f_.get('mean', 0), d_24=on.get('mean', 0) - off.get('mean', 0)))
     except Exception as e: print(f'  ! story A+: {str(e)[:60]}')
     P = (O or {}).get('peers') or {}
     sec = LS.sector_of(base) if hasattr(LS, 'sector_of') else 'Other'; c = (P.get('sectors') or {}).get(sec)
@@ -134,8 +141,13 @@ def signal_reads(LS, r, O):
         if sh <= q1: v, st = 2, f"Leading its sector: only {sh:.0%} of {sec} names are above their daily vector"
         elif sh >= q2: v, st = -2, f"Crowded sector: {sh:.0%} of {sec} names are already above their daily vector"
         else: v, st = 0, f"{sh:.0%} of {sec} names are above their daily vector"
-        out.append(dict(key='PEERS', label='Sector', val=v, state=st, share=sh, sector=sec,
-                        ev=f"leaders (sector under {q1:.0%} bull) averaged {_pp((pk.get('leader') or {}).get('mean', 0))} a trade vs {_pp((pk.get('crowded') or {}).get('mean', 0))} for crowded flips, worse in every era"))
+        L_, C_, L24, C24 = pk.get('leader') or {}, pk.get('crowded') or {}, pk.get('leader24') or {}, pk.get('crowded24') or {}
+        if v >= 0: ev = (f"leaders (sector under {q1:.0%} bull): {L_.get('mean', 0):+.2f}% a trade, {L_.get('win', 0)}% won  ·  crowded (over {q2:.0%}): {C_.get('mean', 0):+.2f}%, {C_.get('win', 0)}% won"
+                         f"  ·  2024-26 {L24.get('mean', 0):+.2f}% vs {C24.get('mean', 0):+.2f}%")
+        else: ev = (f"crowded flips (sector over {q2:.0%} bull): {C_.get('mean', 0):+.2f}% a trade, {C_.get('win', 0)}% won  ·  leaders (under {q1:.0%}): {L_.get('mean', 0):+.2f}%, {L_.get('win', 0)}% won"
+                    f"  ·  2024-26 {C24.get('mean', 0):+.2f}% vs {L24.get('mean', 0):+.2f}%")
+        dd, d24 = L_.get('mean', 0) - C_.get('mean', 0), L24.get('mean', 0) - C24.get('mean', 0)
+        out.append(dict(key='PEERS', label='Sector', val=v, state=st, share=sh, sector=sec, ev=ev, d_all=dd if v >= 0 else -dd, d_24=d24 if v >= 0 else -d24))
     return out
 
 
@@ -291,7 +303,7 @@ def headline_text(P):
 def text_from(P):
     """Discord text fallback when the notes cannot be drawn"""
     if not P or not P.get('ok'): return '**Headline:** conditions read not ready yet (it rebuilds after each close); the trade is taken as usual.'
-    rd = lambda L: '; '.join(f"{x['state']} ({x['val']:+d})" for x in L)
+    rd = lambda L: '; '.join(f"{x['state']} ({x['val']:+d}, {x.get('d_all', 0):+.2f} pts a trade)" for x in L)
     L = [f"**Headline:** {headline_text(P)}" + (' · ' + ' · '.join(P['flags']) if P['flags'] else ''),
          '**Story:** ' + ((f"For it: {rd(P['pros'])}. " if P['pros'] else '') + ' '.join(P['story'])),
          '**Risk:** ' + ((f"Against it: {rd(P['cons'])}. " if P['cons'] else 'No scored read is against it. ') + ' '.join(P['risk'])),
@@ -369,10 +381,10 @@ def _note(P, idx, path):
         y += 8
     def row(x):
         nonlocal y
-        ops.append(('badge', y, x['val'])); y0 = y
-        for ln in _wrap(x['state'], _font(19), tw - 66): ops.append(('text', y, (ln, 19, False, TXT, 66))); y += 29
-        for ln in _wrap(x['ev'], _font(15), tw - 66): ops.append(('text', y + 1, (ln, 15, False, MUTED, 66))); y += 23
-        y += 14; ops.append(('rowdiv', y - 8, None))
+        ops.append(('badge', y, x['val'])); ops.append(('diff', y, (x.get('d_all'), x.get('d_24')))); y0 = y
+        for ln in _wrap(x['state'], _font(19), tw - 66 - 190): ops.append(('text', y, (ln, 19, False, TXT, 66))); y += 29
+        for ln in _wrap(x['ev'], _font(15), tw - 66 - 190): ops.append(('text', y + 1, (ln, 15, False, MUTED, 66))); y += 23
+        y = max(y, y0 + 66) + 12; ops.append(('rowdiv', y - 8, None))
     if not P.get('ok'):
         section('HEADLINE', acc); para('The conditions read is not ready yet (it rebuilds at the first scan after each close). The trade is taken as usual.')
     elif idx == 1:
@@ -435,6 +447,11 @@ def _note(P, idx, path):
             c = GOOD if p > 0 else BAD; d.rounded_rectangle([x0, yy + 2, x0 + 48, yy + 28], 6, fill=_mix(CARD, c, .22), outline=c, width=1)
             d.text((x0 + 24, yy + 15), f'{p:+d}', font=_font(15, True), fill=c, anchor='mm')
         elif k == 'text': d.text((x0 + p[4], yy), p[0], font=_font(p[1], p[2]), fill=p[3])
+        elif k == 'diff' and p[0] is not None:
+            c = GOOD if p[0] > 0 else BAD
+            d.text((xr, yy - 2), f"{p[0]:+.2f}", font=_font(24, True), fill=c, anchor='ra')
+            d.text((xr, yy + 28), 'pts a trade since 2019', font=_font(12), fill=MUTED, anchor='ra')
+            if p[1] is not None: d.text((xr, yy + 45), f"{p[1]:+.2f} in 2024-26", font=_font(12, True), fill=_mix(c, MUTED, .35), anchor='ra')
         elif k == 'callout':
             hh = 46 + p * 30 + 10; d.rounded_rectangle([x0, yy, xr, yy + hh], 10, fill=TILE, outline=BORDER, width=1); d.rectangle([x0, yy, x0 + 5, yy + hh], fill=acc)
             d.text((x0 + 28, yy + 16), 'BOTTOM LINE', font=_font(13, True), fill=acc)
