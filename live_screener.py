@@ -2150,7 +2150,16 @@ if __name__ == '__main__':
                             except Exception as ex: print(f'  ! regime card: {str(ex)[:80]}')
                             try:                                                # Dec 17 2026 (Rey): the market read as two notes (headline + story, risk + good end)
                                 import story as STY
-                                MP = STY.day_parts(W.get('overlay'))
+                                NB, CAL = None, []
+                                try:                                            # news, 8-Ks and earnings in our universe (site_extras, cached 10 min) + FRED macro calendar
+                                    import site_extras as SX
+                                    try: snap_ = json.load(open(f'{LIVE}/site_snapshot.json'))
+                                    except Exception: snap_ = {}
+                                    NB = SX.news_block(sys.modules[__name__], rows, meta, snap_)
+                                except Exception as ex: print(f'  ! market notes news: {str(ex)[:80]}')
+                                try: CAL = STY.macro_calendar()
+                                except Exception as ex: print(f'  ! market notes calendar: {str(ex)[:80]}')
+                                MP = STY.day_parts(W.get('overlay'), news=NB or {}, cal=CAL)
                                 if MP:
                                     MP['when'] = f"{pd.Timestamp(STY.session_key(sys.modules[__name__])):%a %b %-d} close"
                                     nf = STY.notes(MP, f'{LIVE}/report_{today}/market')
