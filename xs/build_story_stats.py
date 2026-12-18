@@ -14,8 +14,10 @@ def st(x): x = pd.Series(x).dropna(); return dict(mean=round(x.mean() * 100, 2),
 out = dict(built=str(pd.Timestamp.now().date()), weights=s776['weights'], reads={}, grades={}, peers={}, aplus={}, sectors=s777['sectors'], stocks=s777['stocks'])
 for c in s776['weights']:
     on, off = S6[S6[c] == 1].ret, S6[S6[c] == 0].ret; r = yr >= 2024
-    out['reads'][c] = dict(on=round(on.mean() * 100, 2), off=round(off.mean() * 100, 2), diff=round((on.mean() - off.mean()) * 100, 2),
-                           diff24=round((S6[r & (S6[c] == 1).values].ret.mean() - S6[r & (S6[c] == 0).values].ret.mean()) * 100, 2))
+    on24, off24 = S6[r & (S6[c] == 1).values].ret, S6[r & (S6[c] == 0).values].ret
+    out['reads'][c] = dict(on=round(on.mean() * 100, 2), off=round(off.mean() * 100, 2), diff=round((on.mean() - off.mean()) * 100, 2), diff24=round((on24.mean() - off24.mean()) * 100, 2),
+                           on_win=round((on > 0).mean() * 100), off_win=round((off > 0).mean() * 100), n_on=int(len(on)), n_off=int(len(off)),
+                           on24=round(on24.mean() * 100, 2), off24=round(off24.mean() * 100, 2), on24_win=round((on24 > 0).mean() * 100), off24_win=round((off24 > 0).mean() * 100))
 for g in range(5):
     x = S6[S6.GRADE == g]; out['grades'][str(g)] = dict(all=st(x.ret), r24=st(x[x.entry.dt.year >= 2024].ret))
 spy = clean(RAW['SPY']); spy.index = naive(spy.index).normalize(); spy = spy[~spy.index.duplicated()]
@@ -34,7 +36,8 @@ q1, q2 = C[C.entry.dt.year <= 2021].PS.quantile([1 / 3, 2 / 3])
 lead, crowd = S6.PS <= q1, S6.PS >= q2
 eras = {en: round((S6[crowd & (yr >= a) & (yr <= b)].ret.mean() - S6[lead & (yr >= a) & (yr <= b)].ret.mean()) * 100, 2) for en, a, b in (('19-21', 2019, 2021), ('22-23', 2022, 2023), ('24-26', 2024, 2026))}
 ce = {en: round((C[(C.PS >= q2) & (C.entry.dt.year.between(a, b))].ret.mean() - C[(C.PS <= q1) & (C.entry.dt.year.between(a, b))].ret.mean()) * 100, 2) for en, a, b in (('19-21', 2019, 2021), ('22-23', 2022, 2023), ('24-26', 2024, 2026))}
-out['peers'] = dict(cuts=[round(q1, 3), round(q2, 3)], leader=st(S6[lead].ret), crowded=st(S6[crowd].ret), mid=st(S6[~lead & ~crowd & S6.PS.notna()].ret), crowded_minus_leader_taken=eras, crowded_minus_leader_cand=ce)
+out['peers'] = dict(cuts=[round(q1, 3), round(q2, 3)], leader=st(S6[lead].ret), crowded=st(S6[crowd].ret), mid=st(S6[~lead & ~crowd & S6.PS.notna()].ret), crowded_minus_leader_taken=eras, crowded_minus_leader_cand=ce,
+                   leader24=st(S6[lead & (yr >= 2024)].ret), crowded24=st(S6[crowd & (yr >= 2024)].ret))
 print('S&P-only peers: cuts', round(q1, 3), round(q2, 3), '| leader', out['peers']['leader'], '| crowded', out['peers']['crowded'], '| crowded-leader taken', eras, 'candidates', ce)
 for g in range(5): print('grade', g, out['grades'][str(g)]['all'])
 json.dump(out, open('/home/claude/wt_main/live_data/story_stats.json', 'w'), indent=1, default=float); print('-> live_data/story_stats.json')
