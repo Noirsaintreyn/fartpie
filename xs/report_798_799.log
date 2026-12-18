@@ -1,0 +1,27 @@
+check: 782 research book (no breaker, doubles)                                      trades  3751 | CAGR +33.7% Sharpe 1.56 maxDD -23.0% | 19-21 +48.1% 22-23 +20.7% 24-26 +31.7%
+
+LIVE-RULES BOOK (6 slots, ratio order, 8% breaker, one per name)
+  BASE                               trades  3674 | CAGR +34.2% Sharpe 1.73 maxDD -15.6% | 19-21 +49.9% 22-23 +22.4% 24-26 +30.2%
+
+798 CAPITAL GAINS OVERHANG
+  CGO tercile cuts (2019-21): +6.7% / +19.8%; coverage 95%; latest median +2.7%
+    CGO 19-21: LOW +0.68% n1177 w36% | MID +0.53% n1176 w33% | HIGH +0.58% n1177 w35%
+    CGO 22-23: LOW +0.20% n2766 w32% | MID +0.29% n987 w32% | HIGH -0.12% n455 w29%
+    CGO 24-26: LOW +0.26% n4389 w32% | MID +0.25% n3136 w33% | HIGH +0.22% n1769 w32%
+  VWD tercile cuts (2019-21): +5.2% / +21.3%; coverage 100%; latest median +0.0%
+    VWD 19-21: LOW +0.70% n1177 w36% | MID +0.61% n1177 w33% | HIGH +0.48% n1176 w35%
+    VWD 22-23: LOW +0.18% n2637 w31% | MID +0.34% n875 w33% | HIGH -0.01% n696 w30%
+    VWD 24-26: LOW +0.29% n4488 w33% | MID +0.17% n2642 w30% | HIGH +0.25% n2164 w33%
+  PRIMARY skip CGO bottom third      trades  3025 | CAGR +18.9% Sharpe 1.12 maxDD -16.5% | 19-21 +34.1% 22-23 +7.4% 24-26 +15.3% | eras 0/3 P 5% -> fail
+  (info) skip CGO top third          trades  3717 | CAGR +31.0% Sharpe 1.60 maxDD -16.4% | 19-21 +42.8% 22-23 +29.8% 24-26 +22.5% | eras 1/3 P 28% -> fail
+  (info) skip VWAP-250 bottom third  trades  3042 | CAGR +19.5% Sharpe 1.23 maxDD -19.5% | 19-21 +33.4% 22-23 +8.0% 24-26 +16.9% | eras 0/3 P 5% -> fail
+
+799 CORRELATION CAP (60d daily-return corr with any held name)
+  PRIMARY cap 0.75                   trades  3678 | CAGR +32.9% Sharpe 1.68 maxDD -17.9% | 19-21 +45.2% 22-23 +23.0% 24-26 +30.2% | eras 1/3 P 27% -> fail
+      blocked 498 entries, their mean return +0.59% (win 38%) vs base trades +0.30%
+  (info) cap 0.60                    trades  3590 | CAGR +19.0% Sharpe 1.17 maxDD -26.5% | 19-21 +27.5% 22-23 +9.4% 24-26 +19.2% | eras 0/3 P 0% -> fail
+      blocked 2055 entries, their mean return +0.57% (win 36%) vs base trades +0.30%
+  (info) cap 0.85                    trades  3682 | CAGR +33.2% Sharpe 1.67 maxDD -21.0% | 19-21 +47.3% 22-23 +18.5% 24-26 +33.0% | eras 1/3 P 15% -> fail
+      blocked 81 entries, their mean return +1.00% (win 52%) vs base trades +0.30%
+
+VERDICT 798 FAIL | 799 FAIL

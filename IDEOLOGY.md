@@ -3918,3 +3918,11 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  MECHANISM: two names that move together are one bet in two slots (AVGO + NVDA); capping it spreads the 6 slots over more independent bets, which should cut drawdown more than return.
  RULE: when a slot is free, skip the candidate if its 60-day daily-return correlation (closes up to the prior day) with ANY held name is > 0.75. Same live-rules book and verdict as 798.
  Info: thresholds 0.60 and 0.85; share of entries blocked; mean return of blocked vs kept flips.
+798/799 RESULTS (xs/report_798_799.log). Check: 782 research book reproduced exactly (+33.7% / -23.0%). Live-rules base +34.2% CAGR, Sharpe 1.73, maxDD -15.6% (19-21 +49.9 | 22-23 +22.4 | 24-26 +30.2).
+ 798 FAIL, and the sign is BACKWARDS from Grinblatt-Han. Per flip, holders-under-water (LOW CGO) flips are as good or better in every era: 19-21 LOW +0.68% vs HIGH +0.58% | 22-23 +0.20 vs -0.12 | 24-26 +0.26 vs +0.22.
+   Skip bottom third: +18.9% / -16.5%, Sharpe 1.12, 0/3 eras, P 5%. Info skip top third (the crypto euphoria reading): +31.0% / -16.4%, 1/3 eras (only 22-23 better, +29.8 vs +22.4), P 28%.
+   250d-VWAP version same story (+19.5% skipping its bottom third). READ: a vector flip in a name whose holders are under water is a recovery from a drop, the book's bread and butter;
+   the overhang story is for buy-and-hold momentum, not for a timing signal that already waits for the turn. Same family as 788/795 (hot cools off) and 784 (stretch).
+ 799 FAIL. Cap 0.75: +32.9% / -17.9%, Sharpe 1.68, 1/3 eras, P 27%; it blocked 498 entries whose mean return was +0.59% (win 38%), about 2x the average trade (+0.30%).
+   0.60: +19.0% / -26.5%; 0.85: +33.2% / -21.0% (the 81 trades it blocks averaged +1.00%, win 52%). READ: correlated names flipping together = a sector wave, and the waves are where the book
+   earns; capping them removes the best trades and does not even lower drawdown (worse at every threshold). Nothing wired.
