@@ -3848,3 +3848,16 @@ DECLARED BEFORE RESULTS (xs/report_794_convexity.py). Eval and funded are optimi
  FUNDED best on 2019-21 ($ in 180 days): NB-VX long, 5 MNQ, stop for the day at +$150, payout at $1,000: alive 90d 74% | 27% (22-25), paid once 65% | 22%, $ in 180d $780 | $732.
  COMBINED: $ per eval bought within 180 days -$27 (19-21), -$50 (22-25), -$89 (2018); within 365 days +$193 / -$10 / -$89. The 793b funded result (paid once 72-86%) came from the QQQ proxy and
     does not hold on real NQ. The noise band is not a prop strategy; the algo stays the eval and funded engine.
+
+## 795 (Dec 17 2026) Wasserstein k-means regimes PER STOCK, with a lookback deciding which regime is best (Rey: "try it on the individual stock, then a lookback to decide which is best for
+## the regime, or feed the lookback this")  Paper: Horvath, Issa, Muguruza (2021), "Clustering market regimes using the Wasserstein distance".
+Ledger: market-level regime readers failed as flip gates (HMM 462 / 1397 / 787: best state changes every era); lookback models on flip reads failed (781, 786, 787, 788 - recent winners cool off).
+ NEW: the regime is the STOCK's own (its own return distribution), and the regime -> trade mapping is learned on a lookback instead of fixed.
+DECLARED BEFORE RESULTS (xs/report_795_wkmeans.py).
+ WK-means per stock (paper's method, p = 1): windows of 20 daily log returns (sliding, step 1), each window = its sorted returns; distance = 1-Wasserstein (mean |sorted a - sorted b|);
+ centroid = per-quantile median; k = 3; refit at every month start on that stock's windows of the prior 3 years (no look-ahead); clusters ordered by their spread -> CALM / MID / STRESSED.
+ The flip's regime = its stock's regime for the window ending at the prior close.
+ Read-outs: (1) flips by regime per era (2019-21 / 22-23 / 24-26), candidates and taken; (2) LB-REGIME: every Monday, the mean return of the last 300 EXITED flips that fired in each regime;
+   a flip's score = its regime's lookback mean; (3) STATE-300-WK: a logistic per regime (the 787 state machine with the stock's WK regime as the router), all 787 inputs; (4) LOGIT-300+WK:
+   the 787 one-model lookback with the WK regime added as inputs. Books (6 slots, 740 verdict): score first then ratio; skip flips whose regime's lookback mean is < 0; skip bottom 20%.
+ Pass = top 20% beats the rest in BOTH 22-23 and 24-26 AND a book passes. (info) fixed rule: skip STRESSED.
