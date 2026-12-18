@@ -3753,3 +3753,13 @@ DECLARED BEFORE RESULTS (xs/report_790_noise_band_index.py). Rules as the paper,
  Units: QQQ in NQ-equivalent points per contract (QQQ move x 41, ~NDX / QQQ) net of 0.75 pt per round trip; SPY in % at 1x net of 2bp, plus the paper's vol-target sizing (2% daily target / 14-day vol, max 4x) for comparison.
  Read-outs by era (2018 / 2019-21 train / 2022-23 / 2024-26) and after publication (May 2024 on): trades, points or % per day, win rate, Sharpe, max drawdown; long+short and long-only.
  Pass (as an NQ intraday leg): positive net per day in 2019-21 AND in 2018 + 2022-26 AND after publication, Sharpe > 1 at 1 contract. Info: split by QQQ dealer gamma sign (Baltussen; 352 said train disagrees).
+790 RESULTS (xs/report_790.log). QQQ / NQ: PASS - positive in every era including after publication. SPY: FAIL (flat, negative after publication).
+ QQQ 5m in NQ-equivalent points per contract, net 0.75 pt, long+short: 2018 +8.1 pts/day (Sharpe 2.68) | 2019-21 train +2.6 (0.74) | 2022-23 +9.6 (1.91) | 2024-26 +7.7 (1.06) |
+    after publication (May 2024+) +7.8 (1.03) | ALL +6.4 pts/day, 2,054 trades, win 41%, Sharpe 1.22, max DD -1,695 pts (2024-26). Long-only: +3.7 pts/day, Sharpe 1.05, max DD -878, positive every era.
+ SPY 15m at 1x net 2bp: +0.04 / -0.01 / +0.03 / -0.01% per day (Sharpe 1.33 / -0.23 / 1.13 / -0.58), after publication -0.02%/day; with the paper's vol-target sizing +58% total 2018-26
+    but -21% after publication. The paper's SPY result does not reproduce on 15m bars after 2024; on NQ terms it works - NQ's cheap costs (0.75 pt = ~0.4bp vs 2bp) and stronger intraday trends.
+ Dealer gamma (info): positive-gamma days were BETTER per trade in 2019-21 (+6.1 vs +1.6) and 2022-23 (+17.0 vs +4.2), ~equal 2018 and 2024-26 - not Baltussen's direction; not used.
+ vs the NQ prop algo's Rule A leg (logged trades): daily corr +0.11; the noise band makes +16.0 pts on Rule A days vs +4.7 on the others. Combined by era: 2018 +2,096 / 2019-21 +3,103 /
+    2022-23 +5,997 / 2024-26 +6,581 pts; max DD of the combination -325 / -799 / -578 / -1,357 vs Rule A alone -140 / -267 / -236 / -475.
+ Caveats: QQQ proxy (x41) on RTH 5m bars, decisions and stops only at the half-hours (as the paper), no intrabar stop; the drawdown (-1,695 pts per NQ contract) is far beyond a prop account's
+    trailing limit at 1 NQ, so it needs MNQ sizing and a prop sim (pass / still running at 30 / 60 / 90 days) before it can be an NQ leg. Next: real NQ 1m data + the Lucid sim.

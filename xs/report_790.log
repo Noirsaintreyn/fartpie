@@ -1,0 +1,54 @@
+
+  QQQ 5m -> NQ-equivalent points per contract, net 0.75 pt per round trip
+   long+short 2018                   trades   217 win 43% | per day +8.08 pts total +2,028 pts | Sharpe +2.68 | max DD -302 pts
+   long+short 2019-21 train          trades   700 win 38% | per day +2.55 pts total +1,930 pts | Sharpe +0.74 | max DD -768 pts
+   long+short 2022-23                trades   486 win 44% | per day +9.56 pts total +4,792 pts | Sharpe +1.91 | max DD -545 pts
+   long+short 2024-26                trades   651 win 41% | per day +7.67 pts total +5,328 pts | Sharpe +1.06 | max DD -1,695 pts
+   long+short after pub (May 2024+)  trades   569 win 41% | per day +7.77 pts total +4,757 pts | Sharpe +1.03 | max DD -1,695 pts
+   long+short ALL                    trades  2054 win 41% | per day +6.39 pts total +14,077 pts | Sharpe +1.22 | max DD -1,695 pts
+   long-only  2018                   trades   113 win 35% | per day +1.24 pts total +312 pts | Sharpe +0.76 | max DD -196 pts
+   long-only  2019-21 train          trades   373 win 42% | per day +1.49 pts total +1,126 pts | Sharpe +0.76 | max DD -543 pts
+   long-only  2022-23                trades   234 win 49% | per day +6.85 pts total +3,434 pts | Sharpe +2.01 | max DD -395 pts
+   long-only  2024-26                trades   294 win 46% | per day +4.63 pts total +3,216 pts | Sharpe +0.92 | max DD -878 pts
+   long-only  after pub (May 2024+)  trades   258 win 45% | per day +4.47 pts total +2,735 pts | Sharpe +0.85 | max DD -878 pts
+   long-only  ALL                    trades  1014 win 44% | per day +3.67 pts total +8,087 pts | Sharpe +1.05 | max DD -878 pts
+
+  SPY 15m, % at 1x, net 2bp per round trip
+   long+short 2018                   trades   204 win 37% | per day +0.04% total +10% | Sharpe +1.33 | max DD -4%
+   long+short 2019-21 train          trades   584 win 36% | per day -0.01% total -5% | Sharpe -0.23 | max DD -13%
+   long+short 2022-23                trades   461 win 41% | per day +0.03% total +17% | Sharpe +1.13 | max DD -6%
+   long+short 2024-26                trades   575 win 37% | per day -0.01% total -8% | Sharpe -0.58 | max DD -13%
+   long+short after pub (May 2024+)  trades   480 win 37% | per day -0.02% total -10% | Sharpe -0.75 | max DD -13%
+   long+short ALL                    trades  1824 win 38% | per day +0.01% total +14% | Sharpe +0.23 | max DD -13%
+   long-only  2018                   trades    98 win 36% | per day -0.01% total -1% | Sharpe -0.48 | max DD -3%
+   long-only  2019-21 train          trades   294 win 42% | per day +0.00% total +2% | Sharpe +0.22 | max DD -7%
+   long-only  2022-23                trades   226 win 45% | per day +0.02% total +11% | Sharpe +1.17 | max DD -2%
+   long-only  2024-26                trades   288 win 40% | per day -0.00% total -3% | Sharpe -0.26 | max DD -7%
+   long-only  after pub (May 2024+)  trades   243 win 39% | per day -0.01% total -6% | Sharpe -0.66 | max DD -6%
+   long-only  ALL                    trades   906 win 42% | per day +0.00% total +10% | Sharpe +0.29 | max DD -8%
+
+  SPY 15m, % with the paper's vol-target sizing (2% / 14-day vol, max 4x), net 2bp x leverage
+   long+short 2018                   trades   204 win 37% | per day +0.09% total +22% | Sharpe +1.36 | max DD -12%
+   long+short 2019-21 train          trades   584 win 36% | per day +0.02% total +17% | Sharpe +0.42 | max DD -11%
+   long+short 2022-23                trades   461 win 41% | per day +0.07% total +34% | Sharpe +1.25 | max DD -13%
+   long+short 2024-26                trades   575 win 37% | per day -0.02% total -15% | Sharpe -0.44 | max DD -26%
+   long+short after pub (May 2024+)  trades   480 win 37% | per day -0.04% total -21% | Sharpe -0.68 | max DD -26%
+   long+short ALL                    trades  1824 win 38% | per day +0.03% total +58% | Sharpe +0.48 | max DD -26%
+   long-only  2018                   trades    98 win 36% | per day -0.01% total -3% | Sharpe -0.44 | max DD -9%
+   long-only  2019-21 train          trades   294 win 42% | per day +0.02% total +14% | Sharpe +0.61 | max DD -11%
+   long-only  2022-23                trades   226 win 45% | per day +0.04% total +20% | Sharpe +1.15 | max DD -7%
+   long-only  2024-26                trades   288 win 40% | per day -0.01% total -4% | Sharpe -0.18 | max DD -16%
+   long-only  after pub (May 2024+)  trades   243 win 39% | per day -0.02% total -13% | Sharpe -0.79 | max DD -15%
+   long-only  ALL                    trades   906 win 42% | per day +0.01% total +27% | Sharpe +0.41 | max DD -16%
+
+  QQQ dealer gamma at the prior close (info): NQ pts per trade net
+   2018     negative gamma +9.23 (n179) | positive +9.86 (n38)
+   2019-21  negative gamma +1.60 (n518) | positive +6.06 (n182)
+   2022-23  negative gamma +4.19 (n271) | positive +17.01 (n215)
+   2024-26  negative gamma +7.74 (n200) | positive +8.38 (n451)
+
+  vs Rule A (NQ prop leg, 327 trade days): daily corr +0.11; on Rule A trade days the noise band made +15.99 pts/day vs +4.71 on the others
+   2018     Rule A +68 pts | noise band +2,028 | both +2,096 (max DD -325; Rule A alone -140)
+   2019-21  Rule A +1,173 pts | noise band +1,930 | both +3,103 (max DD -799; Rule A alone -267)
+   2022-23  Rule A +1,205 pts | noise band +4,792 | both +5,997 (max DD -578; Rule A alone -236)
+   2024-26  Rule A +1,253 pts | noise band +5,328 | both +6,581 (max DD -1,357; Rule A alone -475)
