@@ -3725,3 +3725,19 @@ DECLARED BEFORE RESULTS (xs/report_788_ev_state.py). Same live-gated candidates,
  Books (6 slots): LIVE +33.7% / 1.56 / -23.0%; best variants EB-300 EV first +28.5% / 1.37, EB EV first +27.6% / 1.29; skip EV<0 +12.1% to +21.8%. All fail (0/3 eras).
  READ: the past payoff of a state predicts the OPPOSITE of its next payoff - consistently, all three eras, both model types, worse with a shorter memory. States that paid recently cool off; cold ones pay
     (crowding / mean reversion of setups is the obvious candidate mechanism). Not tested as a rule here - an inverted ("contrarian state") ranking would need its own declared test.
+
+## 789 (Dec 17 2026) Mac math vs Render math (Rey: "backtest the different math and see which is better, I'm leaning towards the Mac's version")
+Code diff (Mac live_screener.py = Nov 24 local commit 9abd546, Render = live-5m-alerts): replay() and the slot allocation are IDENTICAL. The only trading-math difference is the 8% breaker
+ (no new entries while realized book equity is > 8% below its 28-day high): Mac ON, Render OFF since Nov 27. (Render's own-vol name gate exists but is OFF; the rest is data plumbing: Webull premarket feed.)
+ Both books let one name hold a slot on the 15m and the 1h (the Mac did it 6 times since Oct 13).
+DECLARED BEFORE RESULTS (xs/report_789_mac_vs_render.py): report 505's live-book clone (wide_T, S&P, ratio >= 1.5, 6 slots, no entries after 14:00) as a 2 x 2: breaker 8% / OFF x doubles allowed /
+ one slot per name (15m first). CAGR, max DD, Calmar by era (2019-21 / 2022-26 / 2019-26 / 2026 YTD). Better = higher Calmar in both eras without giving up more than 2 points of CAGR.
+789 RESULTS (xs/report_789.log; data 2019-01 to 2026-10-20). The MAC math is better - same return, much smaller drawdowns. PASS by the declared rule.
+ CAGR / max DD / Calmar / Sharpe:  MAC (8% breaker, doubles) 2019-21 +55.1% / -10.8% / 5.08 / 2.31 | 2022-26 +28.5% / -16.4% / 1.73 / 1.40 | 2019-26 +38.5% / -16.4% / 2.34 / 1.77
+                                   RENDER (no breaker, doubles) +53.0% / -22.3% / 2.37 / 2.14 | +28.7% / -18.4% / 1.56 / 1.37 | +37.6% / -22.6% / 1.66 / 1.68
+                                   8% breaker, one per name     +52.9% / -9.8% / 5.40 / 2.47 | +28.4% / -15.4% / 1.84 / 1.46 | +37.2% / -15.6% / 2.39 / 1.83 (2026 YTD +25.6% vs +35.6%)
+                                   no breaker, one per name     +50.6% / -21.5% / 2.35 / 2.29 | +28.3% / -19.7% / 1.44 / 1.43 | +36.8% / -21.5% / 1.71 / 1.77
+ The breaker cuts the worst drawdown by ~6 points (-16.4% vs -22.6%) for +0.9 points of CAGR, not a cost (= report 505). One slot per name is a touch smoother again (Calmar 5.40 / 1.84) but gives up
+    2.2 points of CAGR in 2019-21 and 10 points in 2026 YTD (doubles were 368 of 3,720 trades and paid), so it misses the 2-point rule. The 2026 YTD sim never hit the breaker; the live
+    Oct 13 - Dec 17 window (Render -1.64% vs Mac -3.64%) is the one stretch where it may have cost entries, and it is too short to judge alone.
+ Action pending Rey's OK: Render back to BREAKER=0.08 (code default or the Render env var).
