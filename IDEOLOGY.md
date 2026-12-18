@@ -3741,3 +3741,4 @@ DECLARED BEFORE RESULTS (xs/report_789_mac_vs_render.py): report 505's live-book
     2.2 points of CAGR in 2019-21 and 10 points in 2026 YTD (doubles were 368 of 3,720 trades and paid), so it misses the 2-point rule. The 2026 YTD sim never hit the breaker; the live
     Oct 13 - Dec 17 window (Render -1.64% vs Mac -3.64%) is the one stretch where it may have cost entries, and it is too short to judge alone.
  Action pending Rey's OK: Render back to BREAKER=0.08 (code default or the Render env var).
+ APPLIED Dec 17 2026 21:47 (Rey: "keep the Render and the 8% breaker, Webull is my API"): BREAKER default 0.08 on Render (commit dcde7c5); Render keeps its own ledger; no Mac ledger swap.
