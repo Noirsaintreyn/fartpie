@@ -3742,3 +3742,14 @@ DECLARED BEFORE RESULTS (xs/report_789_mac_vs_render.py): report 505's live-book
     Oct 13 - Dec 17 window (Render -1.64% vs Mac -3.64%) is the one stretch where it may have cost entries, and it is too short to judge alone.
  Action pending Rey's OK: Render back to BREAKER=0.08 (code default or the Render env var).
  APPLIED Dec 17 2026 21:47 (Rey: "keep the Render and the 8% breaker, Webull is my API"): BREAKER default 0.08 on Render (commit dcde7c5); Render keeps its own ledger; no Mac ledger swap.
+
+## 790 (Dec 17 2026) Zarattini-Aziz-Barbon (2024) "Beat the Market" intraday momentum, the exact rules, on SPY and QQQ / NQ (Rey's screenshot: "this probably has things we can check out")
+Ledger: the noise band was already tried on the 54 large caps (372: -3 / -5bp per trade, fail), as NQ trapped-breakout / continuation trades with fixed R targets (239: nothing), and as a label on
+ vector flips (688: fail); Gao first-half-hour intraday momentum on NQ failed (315, 352). NOT yet tested: the paper's own strategy on the INDEX it was built for, with its VWAP trail and flat at the close.
+DECLARED BEFORE RESULTS (xs/report_790_noise_band_index.py). Rules as the paper, no parameter tuning: sigma(i) = mean over the prior 14 sessions of |price at time-of-day i / that day's open - 1|;
+ UB = max(open, prior close) x (1 + sigma), LB = min(open, prior close) x (1 - sigma). Decisions every 30 minutes from 10:00 to 15:30 on bar closes: above UB -> long, below LB -> short;
+ a long exits when price is below max(UB, session VWAP), a short when above min(LB, VWAP) (checked at the same decision times); everything flat at the 16:00 close.
+ Data: QQQ 5m 2018-01 to 2026-10 (NQ proxy), SPY 15m 2018-01 to 2026-08 (RTH bars from the LSE cache; the paper used 1-minute SPY).
+ Units: QQQ in NQ-equivalent points per contract (QQQ move x 41, ~NDX / QQQ) net of 0.75 pt per round trip; SPY in % at 1x net of 2bp, plus the paper's vol-target sizing (2% daily target / 14-day vol, max 4x) for comparison.
+ Read-outs by era (2018 / 2019-21 train / 2022-23 / 2024-26) and after publication (May 2024 on): trades, points or % per day, win rate, Sharpe, max drawdown; long+short and long-only.
+ Pass (as an NQ intraday leg): positive net per day in 2019-21 AND in 2018 + 2022-26 AND after publication, Sharpe > 1 at 1 contract. Info: split by QQQ dealer gamma sign (Baltussen; 352 said train disagrees).
