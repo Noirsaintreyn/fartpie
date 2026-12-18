@@ -204,7 +204,7 @@ def signal_parts(LS, r, rank=None, O=None):
     last, stop = float(r['last']), r.get('stop'); risk = (last - stop) / last if stop is not None and stop == stop else None
     pre = now.hour * 60 + now.minute < LS.RTH0; ent = 'at the 09:30 open' if pre else 'at the next open'
     rk_ = f" · #{rank[0]} of {rank[1]} buys this bar" if rank and rank[1] > 1 else ''; stp = f" · stop {stop:.2f} (-{risk:.1%})" if risk is not None else ''
-    P = dict(kind='signal', accent='buy', title=f'BUY {tk}', when=f"{now:%a %b %-d %H:%M} ET", sub=f"{tf} vector flip · entry {ent} ~{last:.2f}{stp}{rk_}",
+    P = dict(kind='signal', accent='buy', title=f'BUY {tk}', when=f"{now:%a %b %-d %H:%M} ET", sub=f"Entry {ent} ~{last:.2f}{stp}{rk_}",
              line=f"\U0001f7e2 **BUY {tk}** · {tf} vector flip · entry {ent} (~{last:.2f}){stp}{rk_}")
     if not O or not O.get('ok'):
         P.update(ok=False); return P
@@ -245,7 +245,17 @@ def signal_parts(LS, r, rank=None, O=None):
     if gs: gd.append(f"Winners at grade {g} averaged {_pp(gs['avg_win'])} and the best tenth {_pp(gs['best10'])}" + (f"; A+ flips' best tenth {_pp(((S.get('aplus') or {}).get('on') or {}).get('best10', 0))}." if 'A+' in flags else '.'))
     t = _turn(O, reads)
     if t: gd.append(f"What would make it better: {t}.")
-    P.update(ok=True, fg=(fgr or {}).get('fg'), grade=g, net=net, plus=sum(x['val'] for x in pros), minus=sum(x['val'] for x in cons), flags=flags, pros=pros, cons=cons, story=story, risk=rk, good=gd,
+    fgv = (fgr or {}).get('fg'); fgs = ' '.join(('ATRP', 'VOL', 'HAR', 'YZ')[i] + ('+' if q_['ok'] else '-') for i, q_ in enumerate((fgr or {}).get('parts') or [])) if fgr else ''
+    P.update(tk=tk, tag=f"BUY · {tf} vector flip",
+             kpi1=[('MARKET GRADE', f'{g}/4', _gcol(g), {0: 'weakest backdrop', 1: 'weak backdrop', 2: 'normal backdrop', 3: 'good backdrop', 4: 'best backdrop'}[g]),
+                   ('FLIP GRADE', f'{fgv}/4' if fgv is not None else 'n/a', _gcol(fgv), fgs),
+                   ('READS NET', f'{net:+d}', GOOD if net > 0 else BAD if net < 0 else AMBER, f"{sum(x['val'] for x in pros):+d} for / {sum(x['val'] for x in cons):+d} against"),
+                   ('ENTRY / STOP', f'{last:.2f}', TXT, f"stop {stop:.2f} ({-risk:.1%})" if risk is not None else '')],
+             kpi2=[('STOP DISTANCE', f'{-risk:.1%}' if risk is not None else 'n/a', BAD, 'to the vector stop'),
+                   ('LOSS RATE', f"{100 - gs['win']}%" if gs else 'n/a', BAD, f'grade-{g} trades'),
+                   ('AVG LOSER', _pp(gs['avg_loss']) if gs else 'n/a', BAD, f'grade {g}'),
+                   ('BEST TENTH', _pp(gs['best10']) if gs else 'n/a', GOOD, f"avg winner {_pp(gs['avg_win'])}" if gs else '')])
+    P.update(ok=True, fg=fgv, grade=g, net=net, plus=sum(x['val'] for x in pros), minus=sum(x['val'] for x in cons), flags=flags, pros=pros, cons=cons, story=story, risk=rk, good=gd,
              bottom=f"{_tone(g, net)}, with {len(pros)} reads for and {len(cons)} against. The book takes every signal at the same size; this is the context for picking by hand.")
     return P
 
@@ -262,7 +272,12 @@ def day_parts(O):
     gd = ([f"Winners at grade {g} averaged {_pp(gs['avg_win'])} and the best tenth {_pp(gs['best10'])}; the book's edge is in those few big winners."] if gs else [])
     t = _turn(O, reads)
     if t: gd.append(f"What would make it better: {t}.")
-    return dict(kind='market', accent='market', ok=True, title='Market read', line='', grade=g, net=net,
+    kp = sum(x['val'] for x in pros); km = sum(x['val'] for x in cons)
+    return dict(kind='market', accent='market', ok=True, title='Market read', tk='Market read', tag='LARGE-CAP BACKDROP', line='', grade=g, net=net,
+                kpi1=[('MARKET GRADE', f'{g}/4', _gcol(g), 'SPY vector, VIX, growth, inflation'), ('READS NET', f'{net:+d}', GOOD if net > 0 else BAD if net < 0 else AMBER, 'scored -2..+2 each'),
+                      ('FOR', f'{kp:+d}', GOOD, f'{len(pros)} reads'), ('AGAINST', f'{km:+d}', BAD, f'{len(cons)} reads')],
+                kpi2=[('LOSS RATE', f"{100 - gs['win']}%" if gs else 'n/a', BAD, f'grade-{g} trades'), ('AVG LOSER', _pp(gs['avg_loss']) if gs else 'n/a', BAD, f'grade {g}'),
+                      ('AVG WINNER', _pp(gs['avg_win']) if gs else 'n/a', GOOD, f'grade {g}'), ('BEST TENTH', _pp(gs['best10']) if gs else 'n/a', GOOD, 'where the edge is')],
                 when=(f"{pd.Timestamp(key):%a %b %-d} close" if key else 'last close'), sub=f"The large-cap book's backdrop · conditions grade {g}/4",
                 plus=sum(x['val'] for x in pros), minus=sum(x['val'] for x in cons), flags=[], pros=pros, cons=cons, story=story, risk=rk, good=gd,
                 bottom=f"{_tone(g, net)} for the large-cap book, with {len(pros)} reads for and {len(cons)} against. Every signal is still taken at the same size.")
@@ -300,14 +315,20 @@ def day_paras(O):
             'Good end: ' + ' '.join(P['good']), 'Bottom line: ' + P['bottom']]
 
 
-# ================================================================ the note pictures (PIL, DejaVu from matplotlib so Render has the same fonts)
+# ================================================================ the note pictures (PIL; DejaVu fonts ship with matplotlib, so Render draws the same)
+BG, CARD, BORDER, TILE, TXT, BODY, MUTED, DIV = '#070b13', '#0d1320', '#1c2638', '#121a29', '#e8ecf3', '#c4cbd7', '#7f8a9c', '#1d2738'
+GOOD, BAD, AMBER, BLUE = '#36c08a', '#e5604f', '#e0b04a', '#5b8def'
+def _gcol(g, top=4):
+    if g is None: return MUTED
+    return GOOD if g >= 3 else AMBER if g == 2 else BAD
+
 _F = {}
-def _font(size, bold=False):
-    k = (size, bold)
+def _font(size, bold=False, serif=False):
+    k = (size, bold, serif)
     if k not in _F:
         from PIL import ImageFont
         from matplotlib import font_manager as fm
-        _F[k] = ImageFont.truetype(fm.findfont(fm.FontProperties(family='DejaVu Sans', weight='bold' if bold else 'normal')), size)
+        _F[k] = ImageFont.truetype(fm.findfont(fm.FontProperties(family='DejaVu Serif' if serif else 'DejaVu Sans', weight='bold' if bold else 'normal')), size)
     return _F[k]
 
 
@@ -320,88 +341,105 @@ def _wrap(text, font, width):
     return lines + ([cur] if cur else [])
 
 
-PAPER, DESK, INK, MUTED, RULE, MARGIN = '#f6f0e2', '#0b0f19', '#231f17', '#857a63', '#e4dac4', '#e7aaa3'
-ACC = {'buy': ('#2f8a58', '#245f40'), 'market': ('#b8862b', '#7d5a14')}
-POS, NEG = '#2f8a58', '#c2452f'
+def _mix(c1, c2, a):
+    h = lambda c: [int(c[i:i + 2], 16) for i in (1, 3, 5)]
+    return '#' + ''.join(f'{int(x * (1 - a) + y * a):02x}' for x, y in zip(h(c1), h(c2)))
 
 
 def _note(P, idx, path):
     from PIL import Image, ImageDraw
-    Wd, M, LH = 1080, 26, 36; x0 = M + 92; xr = Wd - M - 44; tw = xr - x0
-    acc, accd = ACC.get(P.get('accent'), ACC['buy'])
-    ops = []; y = M + 34
-    lab = ('SIGNAL NOTE' if P['kind'] == 'signal' else 'MARKET READ') + f" {idx} OF 2 · " + ('THE SETUP' if idx == 1 else 'RISK AND GOOD END')
-    ops.append(('label', y, lab)); ops.append(('when', y, P.get('when', ''))); y += 34
-    ops.append(('title', y, P['title'])); y += 54
-    for ln in _wrap(P['sub'], _font(18), tw): ops.append(('sub', y, ln)); y += 28
-    y += 14; y_rules = y
+    Wd, M, PAD = 1200, 28, 52; x0 = M + PAD; xr = Wd - M - PAD; tw = xr - x0
+    acc = GOOD if P.get('accent') == 'buy' else AMBER
+    ops = []; y = M + 40
+    lab = ('VALIANT · SIGNAL NOTE' if P['kind'] == 'signal' else 'VALIANT · MARKET READ') + f"  {idx}/2  ·  " + ('THE SETUP' if idx == 1 else 'RISK AND GOOD END')
+    ops.append(('label', y, lab)); ops.append(('when', y, P.get('when', ''))); y += 40
+    ops.append(('title', y, (P.get('tk') or P['title'], P.get('tag', '')))); y += 70
+    sub = P['sub'] if P['kind'] == 'signal' else f"As of the {P.get('when', 'last close')}"
+    for ln in _wrap(sub, _font(18), tw): ops.append(('sub', y, ln)); y += 28
+    y += 18; ops.append(('div', y, None)); y += 26
+    K = P.get('kpi1' if idx == 1 else 'kpi2') if P.get('ok') else None
+    if K: ops.append(('kpis', y, K)); y += 116
+    if idx == 1 and P.get('flags'): ops.append(('pills', y, P['flags'])); y += 48
     def section(name, color):
         nonlocal y
-        ops.append(('sec', y, (name, color))); y += LH
-    def para(text, size=20, color=INK, indent=0, bold=False):
+        y += 10; ops.append(('sec', y, (name, color))); y += 40
+    def para(text, size=19, color=BODY, bold=False, indent=0, lh=31):
         nonlocal y
-        for ln in _wrap(text, _font(size, bold), tw - indent): ops.append(('text', y, (ln, size, bold, color, indent))); y += LH
-    def bullet(x):
-        nonlocal y
-        ops.append(('chip', y, x['val']))
-        for ln in _wrap(x['state'], _font(20), tw - 62): ops.append(('text', y, (ln, 20, False, INK, 62))); y += LH
-        for ln in _wrap(x['ev'], _font(16), tw - 62): ops.append(('text', y - 4, (ln, 16, False, MUTED, 62))); y += LH - 8
+        for ln in _wrap(text, _font(size, bold), tw - indent): ops.append(('text', y, (ln, size, bold, color, indent))); y += lh
         y += 8
+    def row(x):
+        nonlocal y
+        ops.append(('badge', y, x['val'])); y0 = y
+        for ln in _wrap(x['state'], _font(19), tw - 66): ops.append(('text', y, (ln, 19, False, TXT, 66))); y += 29
+        for ln in _wrap(x['ev'], _font(15), tw - 66): ops.append(('text', y + 1, (ln, 15, False, MUTED, 66))); y += 23
+        y += 14; ops.append(('rowdiv', y - 8, None))
     if not P.get('ok'):
-        section('HEADLINE', accd); para('The conditions read is not ready yet (it rebuilds at the first scan after each close). The trade is taken as usual.')
+        section('HEADLINE', acc); para('The conditions read is not ready yet (it rebuilds at the first scan after each close). The trade is taken as usual.')
     elif idx == 1:
-        section('HEADLINE', accd)
-        for ln in _wrap(headline_text(P), _font(26, True), tw): ops.append(('head', y, ln)); y += LH + 4
-        y += 4
-        if P['flags']: ops.append(('pills', y, P['flags'])); y += LH + 6
-        y += 6; section('FOR IT', POS)
+        section('FOR IT', GOOD)
         if P['pros']:
-            for x in P['pros']: bullet(x)
+            for x in P['pros']: row(x)
         else: para('No scored read supports it today.', color=MUTED)
-        y += 4; section('STORY', accd)
-        for s in P['story']: para(s); y += 4
+        section('STORY', BLUE)
+        for t in P['story']: para(t)
     else:
-        section('AGAINST IT', NEG)
+        section('AGAINST IT', BAD)
         if P['cons']:
-            for x in P['cons']: bullet(x)
+            for x in P['cons']: row(x)
         else: para('No scored read is against it today.', color=MUTED)
-        y += 4; section('RISK', NEG)
-        for s in P['risk']: para(s); y += 4
+        section('RISK', BAD)
+        for t in P['risk']: para(t)
         if P['good']:
-            y += 4; section('GOOD END', POS)
-            for s in P['good']: para(s); y += 4
-        y += 12; bl = _wrap('Bottom line: ' + P['bottom'], _font(20, True), tw - 40)
-        ops.append(('box', y, len(bl))); y += 14
-        for ln in bl: ops.append(('text', y, (ln, 20, True, INK, 20))); y += LH
-        y += 18
-    y += 14; foot = _wrap('Context only: the book takes every signal at the same size. Read scores -2..+2 from research 776 / 777. Market grade = SPY vector, VIX, growth, inflation; flip grade = ATRP, flip volume, HAR, Yang-Zhang (research 779).', _font(13), tw)
-    ops.append(('foot', y, foot)); y += 20 * len(foot) + 18
-    H = y + M
-    im = Image.new('RGB', (Wd, H), DESK); d = ImageDraw.Draw(im)
-    d.rounded_rectangle([M + 6, M + 8, Wd - M + 6, H - M + 8], 18, fill='#04060a')
-    d.rounded_rectangle([M, M, Wd - M, H - M], 18, fill=PAPER)
-    d.rounded_rectangle([M, M, Wd - M, M + 16], 8, fill=acc); d.rectangle([M, M + 8, Wd - M, M + 16], fill=acc)
-    for ry in range(y_rules + LH - 2, H - M - 12, LH): d.line([M + 14, ry, Wd - M - 14, ry], fill=RULE, width=1)
-    d.line([M + 74, M + 16, M + 74, H - M], fill=MARGIN, width=2)
+            section('GOOD END', GOOD)
+            for t in P['good']: para(t)
+        y += 8; bl = _wrap(P['bottom'], _font(19, True), tw - 48)
+        ops.append(('callout', y, len(bl))); y += 46
+        for ln in bl: ops.append(('text', y, (ln, 19, True, TXT, 28))); y += 30
+        y += 22
+    y += 18; ops.append(('div', y, None)); y += 18
+    foot = _wrap('Context only: the book takes every signal at the same size. Read scores -2..+2 from research 776 / 777. Market grade = SPY vector, VIX, growth, inflation; '
+                 'flip grade = ATRP, flip-bar volume, HAR, Yang-Zhang (research 779).', _font(13), tw)
+    ops.append(('foot', y, foot)); y += 19 * len(foot) + 12
+    H = y + M + 16
+    im = Image.new('RGB', (Wd, H), BG); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([M, M, Wd - M, H - M], 16, fill=CARD, outline=BORDER, width=1)
+    d.rounded_rectangle([M, M, Wd - M, M + 6], 3, fill=acc)
     for k, yy, p in ops:
-        if k == 'label': d.text((x0, yy), p, font=_font(15, True), fill=MUTED)
-        elif k == 'when': d.text((xr, yy), p, font=_font(15), fill=MUTED, anchor='ra')
-        elif k == 'title': d.text((x0, yy), p, font=_font(40, True), fill=INK)
-        elif k == 'sub': d.text((x0, yy), p, font=_font(18), fill='#5a5241')
-        elif k == 'sec': d.text((x0, yy + 10), p[0], font=_font(16, True), fill=p[1])
-        elif k == 'head': d.text((x0, yy + 2), p, font=_font(26, True), fill=INK)
-        elif k == 'text': d.text((x0 + p[4], yy + 8), p[0], font=_font(p[1], p[2]), fill=p[3])
-        elif k == 'chip':
-            c = POS if p > 0 else NEG; d.rounded_rectangle([x0, yy + 6, x0 + 48, yy + 32], 8, fill=c)
-            d.text((x0 + 24, yy + 19), f'{p:+d}', font=_font(16, True), fill='white', anchor='mm')
+        if k == 'label': d.text((x0, yy), p, font=_font(13, True), fill=MUTED)
+        elif k == 'when': d.text((xr, yy), p, font=_font(13), fill=MUTED, anchor='ra')
+        elif k == 'title':
+            d.text((x0, yy), p[0], font=_font(52, True, True), fill=TXT); w = _font(52, True, True).getlength(p[0])
+            if p[1]:
+                f = _font(15, True); pw = f.getlength(p[1]) + 30; px = x0 + w + 22
+                d.rounded_rectangle([px, yy + 18, px + pw, yy + 50], 16, fill=_mix(CARD, acc, .18), outline=_mix(CARD, acc, .55), width=1)
+                d.text((px + pw / 2, yy + 34), p[1], font=f, fill=acc, anchor='mm')
+        elif k == 'sub': d.text((x0, yy), p, font=_font(18), fill=MUTED)
+        elif k == 'div': d.line([x0, yy, xr, yy], fill=DIV, width=1)
+        elif k == 'rowdiv': d.line([x0 + 66, yy, xr, yy], fill=_mix(CARD, DIV, .7), width=1)
+        elif k == 'kpis':
+            n = len(p); gap = 14; w = (tw - gap * (n - 1)) / n
+            for i, (lb, val, col, sb) in enumerate(p):
+                xx = x0 + i * (w + gap); d.rounded_rectangle([xx, yy, xx + w, yy + 98], 10, fill=TILE, outline=BORDER, width=1)
+                d.text((xx + 18, yy + 14), lb, font=_font(12, True), fill=MUTED); d.text((xx + 18, yy + 34), val, font=_font(30, True), fill=col)
+                if sb: d.text((xx + 18, yy + 74), sb if _font(13).getlength(sb) < w - 30 else sb[:int(len(sb) * (w - 40) / _font(13).getlength(sb))] + '...', font=_font(13), fill=MUTED)
         elif k == 'pills':
             xx = x0
-            for f in p:
-                w = _font(16, True).getlength(f) + 28; col = NEG if f == 'Crowded sector' else INK
-                d.rounded_rectangle([xx, yy + 4, xx + w, yy + 32], 14, fill=col); d.text((xx + w / 2, yy + 18), f, font=_font(16, True), fill=PAPER, anchor='mm'); xx += w + 10
-        elif k == 'box': d.rounded_rectangle([x0 - 6, yy, xr + 6, yy + 14 + p * LH + 12], 12, fill='#efe3c8', outline=acc, width=2)
+            for f_ in p:
+                col = BAD if f_ == 'Crowded sector' else acc; f = _font(15, True); pw = f.getlength(f_) + 30
+                d.rounded_rectangle([xx, yy, xx + pw, yy + 32], 16, fill=_mix(CARD, col, .16), outline=_mix(CARD, col, .6), width=1)
+                d.text((xx + pw / 2, yy + 16), f_, font=f, fill=col, anchor='mm'); xx += pw + 10
+        elif k == 'sec':
+            f = _font(14, True); d.text((x0, yy), p[0], font=f, fill=p[1]); lx = x0 + f.getlength(p[0]) + 16
+            d.line([lx, yy + 9, xr, yy + 9], fill=DIV, width=1)
+        elif k == 'badge':
+            c = GOOD if p > 0 else BAD; d.rounded_rectangle([x0, yy + 2, x0 + 48, yy + 28], 6, fill=_mix(CARD, c, .22), outline=c, width=1)
+            d.text((x0 + 24, yy + 15), f'{p:+d}', font=_font(15, True), fill=c, anchor='mm')
+        elif k == 'text': d.text((x0 + p[4], yy), p[0], font=_font(p[1], p[2]), fill=p[3])
+        elif k == 'callout':
+            hh = 46 + p * 30 + 10; d.rounded_rectangle([x0, yy, xr, yy + hh], 10, fill=TILE, outline=BORDER, width=1); d.rectangle([x0, yy, x0 + 5, yy + hh], fill=acc)
+            d.text((x0 + 28, yy + 16), 'BOTTOM LINE', font=_font(13, True), fill=acc)
         elif k == 'foot':
-            for i, ln in enumerate(p): d.text((x0, yy + i * 20), ln, font=_font(13), fill=MUTED)
+            for i, ln in enumerate(p): d.text((x0, yy + i * 19), ln, font=_font(13), fill=MUTED)
     im.save(path); return path
 
 
