@@ -2161,7 +2161,7 @@ if __name__ == '__main__':
                                 except Exception as ex: print(f'  ! market notes calendar: {str(ex)[:80]}')
                                 MP = STY.day_parts(W.get('overlay'), news=NB or {}, cal=CAL)
                                 if MP:
-                                    MP['when'] = f"{pd.Timestamp(STY.session_key(sys.modules[__name__])):%a %b %-d} close"
+                                    MP['when'] = f"{pd.Timestamp(STY.session_key(sys.modules[__name__])):%a %b %-d} close"; MP['sub'] = f"As of the {MP['when']}"
                                     nf = STY.notes(MP, f'{LIVE}/report_{today}/market')
                                     if nf: post('', nf, channel=os.getenv('NEWS_CHANNEL_ID') or None)
                             except Exception as ex: print(f'  ! market notes: {str(ex)[:80]}')
