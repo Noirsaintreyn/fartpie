@@ -3614,3 +3614,15 @@ DECLARED BEFORE RESULTS (xs/report_784_stretch.py).
  and 15m mean reversion did not rise after 2022 (VR4 / 1h autocorrelation flat). Candidate explanation for "works now, not before": the TAPE. In a falling market (SPY daily vector BEAR) a stretched
  intraday pop is sold into; in a rising one it keeps going. Test: own-rule flips 2018-2026 + the fresh sample, not stretched minus stretched, split by the SPY daily vector at the prior close (bull / bear), by era.
  Supported only if the gap is positive under SPY BEAR in at least 3 of the 4 periods (2018-21, 22-23, 24-26, fresh) and clearly smaller (or negative) under SPY BULL.
+784 RESULTS (xs/report_784.log). NO as a grade part, NO as the flip rank. Stretch cut (2019-21 median) = 1.25 ATR above the 15m EMA20.
+ Per trade, not stretched minus stretched: candidates -0.08 / +0.02 / +0.05pp (nothing); taken -0.08 / +0.18 / +0.22pp (the recent plus was already seen in 782).
+ GRADE: FG5 top-minus-bottom on taken trades +0.55 / +0.21 / +0.43pp vs FG's +0.56 / +0.34 / +0.28pp - wider only in 24-26, narrower in 22-23 -> fail.
+ RANK (40% of entry bars have more than one flip): LIVE +33.7% / Sharpe 1.56 / DD -23.0%; RANK-S (not stretched first) +32.5% / 1.52 / -25.9% (1/3 eras, P 39%, fail);
+    RANK-X (least stretched first) +24.6% / 1.25 (fail); (info) SKIP top-tercile stretch +30.1% / 1.40 / DD -21.8% (better 22-23, worse 24-26, fail).
+ Own-rule sim on cached bars, by year: -0.06 / -0.19 / -0.42 / -0.08 / -0.19 / -0.10 / -0.12 / +0.43 / -0.33pp (2018-2026 Jan-Sep) - stretched flips did as well or BETTER in 8 of 9 years.
+ FRESH SAMPLE (113 names, Sep 28 - Dec 17 2026): not stretched +0.28% vs stretched -0.10% (+0.38pp, bootstrap P 97%); the 54 names after Oct 21 +0.26pp; never-used S&P names +0.44pp.
+ Mechanism: 15m VR(4) / 1h autocorrelation show no shift to mean reversion after 2022 (VR4 0.97-1.05 every year). Not supported.
+784b RESULTS (xs/report_784b.log). The tape explains it only partly -> not supported (needed 3 of 4 periods).
+ Not stretched minus stretched under SPY daily BEAR: 2018-21 -0.32pp, 22-23 -0.37pp, 24-26 +0.89pp (n 349 / 787), fresh +0.39pp; under SPY BULL: -0.13 / -0.02 / -0.07 / +0.23pp. Fresh window = 64% SPY-bear days.
+ READ: stretch hurting is a RECENT effect (the last quarter, and bear-tape days in 2024-26), not a property of the flips: across 2018-2026 stretched flips did as well or better. Nothing wired.
+    If the bear-tape version keeps showing up, re-test it once 2027 adds fresh bear days (pre-declared: SPY daily bear x stretch, 2027 only).

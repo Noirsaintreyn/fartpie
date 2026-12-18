@@ -1,0 +1,56 @@
+784: 17032 candidates. STRETCH cut (2019-21 median) 1.25 ATR above EMA20; top-tercile cut 1.74. FG medians: ATRP15 0.004239 high, RVOL15 2.691 high, HARX 1.054 low, YZ 0.2878 high
+
+  NOT STRETCHED minus STRETCHED (mean per trade):
+   cand  19-21 -0.08pp (+0.56% w34% n1765 vs +0.64% w36% n1765) | 22-23 +0.02pp (+0.19% w30% n2097 vs +0.17% w33% n2111) | 24-26 +0.05pp (+0.27% w31% n4570 vs +0.22% w34% n4724)
+   cand  by stretch tercile (2019-21 cuts): 19-21 low +0.57, mid +0.46, high +0.77 | 22-23 low +0.30, mid +0.09, high +0.16 | 24-26 low +0.32, mid +0.16, high +0.26
+   taken 19-21 -0.08pp (+0.51% w33% n693 vs +0.59% w34% n452) | 22-23 +0.18pp (+0.29% w32% n693 vs +0.11% w32% n414) | 24-26 +0.22pp (+0.44% w33% n863 vs +0.22% w34% n636)
+   taken by stretch tercile (2019-21 cuts): 19-21 low +0.51, mid +0.48, high +0.69 | 22-23 low +0.46, mid -0.03, high +0.13 | 24-26 low +0.56, mid +0.05, high +0.31
+
+  GRADE: spread top minus bottom (taken / candidates)
+   taken FG  (3-4 minus 0-1): 19-21 +0.56pp | 22-23 +0.34pp | 24-26 +0.28pp
+   taken FG5 (4-5 minus 0-1): 19-21 +0.55pp | 22-23 +0.21pp | 24-26 +0.43pp
+   taken by FG5: 0: 19-21 +0.33 (64), 22-23 -0.30 (30), 24-26 +0.69 (75) | 1: 19-21 +0.25 (169), 22-23 +0.35 (104), 24-26 +0.13 (164) | 2: 19-21 +0.29 (270), 22-23 -0.10 (196), 24-26 +0.09 (302) | 3: 19-21 +0.64 (277), 22-23 +0.14 (285), 24-26 -0.02 (385) | 4: 19-21 +0.84 (267), 22-23 +0.34 (359), 24-26 +0.92 (416) | 5: 19-21 +0.79 (98), 22-23 +0.59 (133), 24-26 +0.23 (157)
+   cand  FG  (3-4 minus 0-1): 19-21 +0.61pp | 22-23 -0.09pp | 24-26 +0.15pp
+   cand  FG5 (4-5 minus 0-1): 19-21 +0.72pp | 22-23 -0.18pp | 24-26 +0.18pp
+   cand  by FG5: 0: 19-21 +0.44 (285), 22-23 +0.33 (225), 24-26 +0.34 (533) | 1: 19-21 +0.17 (606), 22-23 +0.23 (478), 24-26 +0.22 (1287) | 2: 19-21 +0.50 (864), 22-23 +0.21 (833), 24-26 +0.03 (1937) | 3: 19-21 +0.65 (842), 22-23 +0.25 (1184), 24-26 +0.17 (2468) | 4: 19-21 +0.97 (699), 22-23 +0.01 (1079), 24-26 +0.51 (2269) | 5: 19-21 +0.97 (234), 22-23 +0.26 (409), 24-26 +0.23 (800)
+
+  BOOKS (6 slots)
+  LIVE (ratio order)             trades 3751 | CAGR +33.7% Sharpe 1.56 maxDD -23.0% | 19-21 +48.1% 22-23 +20.7% 24-26 +31.7%
+  RANK-S (not stretched first)   trades 3801 | CAGR +32.5% Sharpe 1.52 maxDD -25.9% | 19-21 +44.1% 22-23 +20.0% 24-26 +32.4% | eras 1/3 P 39% -> fail
+  RANK-X (least stretched first) trades 3847 | CAGR +24.6% Sharpe 1.25 maxDD -23.2% | 19-21 +45.9% 22-23 +22.2% 24-26 +10.4% | eras 1/3 P 4% -> fail
+  (info) SKIP-S top-tercile stretch trades 3907 | CAGR +30.1% Sharpe 1.40 maxDD -21.8% | 19-21 +45.3% 22-23 +24.1% 24-26 +22.6% | eras 1/3 P 33% -> fail
+  share of entry bars with more than one flip: 40%
+
+  OWN-RULE SIM on cached bars (29320 flips, 54 names, ungated) - not stretched minus stretched, by year:
+   2018 -0.06pp (n3002) | 2019 -0.19pp (n3063) | 2020 -0.42pp (n3243) | 2021 -0.08pp (n3275) | 2022 -0.19pp (n3533) | 2023 -0.10pp (n3456) | 2024 -0.12pp (n3503) | 2025 +0.43pp (n3554) | 2026 -0.33pp (n2691)
+  MECHANISM (median across the 54 names, within-day 15m returns): 2018 VR4 0.973 AC1h -0.001 | 2019 VR4 0.985 AC1h -0.014 | 2020 VR4 1.000 AC1h -0.007 | 2021 VR4 0.983 AC1h +0.002 | 2022 VR4 1.051 AC1h +0.014 | 2023 VR4 0.970 AC1h +0.023 | 2024 VR4 0.995 AC1h +0.007 | 2025 VR4 0.962 AC1h -0.001 | 2026 VR4 1.002 AC1h -0.001
+Crumb fetch rate-limited (HTTP 429), continuing without crumb
+HTTP Error 401: Unauthorized{"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: Unauthorized{"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+$MMC: No data found, symbol may be delisted
+
+  FRESH SAMPLE (Yahoo 15m RTH, 113 names, 2026-09-28 to 2026-12-17):
+   all                                not stretched +0.28% w30% n439 vs stretched -0.10% w31% n1007 -> +0.38pp | closed only: +0.51pp
+   the 54 names after Oct 21          not stretched +0.15% w30% n152 vs stretched -0.12% w29% n409 -> +0.26pp | closed only: +0.57pp
+   other S&P names (never used)       not stretched +0.35% w30% n287 vs stretched -0.08% w33% n598 -> +0.44pp | closed only: +0.45pp
+   by stretch tercile (2019-21 cuts): low +0.28 (n247), mid +0.05 (n433), high -0.08 (n766)
+   bootstrap P(not stretched > stretched) 97%
+Traceback (most recent call last):
+  File "/home/claude/fartpie/xs/report_784_stretch.py", line 120, in <module>
+    json.dump(dict(cut=cut, t3=t3, books=BK), open('/home/claude/data772/s784.json', 'w'))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 181, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "/usr/local/lib/python3.13/json/encoder.py", line 435, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/usr/local/lib/python3.13/json/encoder.py", line 409, in _iterencode_dict
+    yield from chunks
+  File "/usr/local/lib/python3.13/json/encoder.py", line 409, in _iterencode_dict
+    yield from chunks
+  File "/usr/local/lib/python3.13/json/encoder.py", line 442, in _iterencode
+    o = _default(o)
+  File "/usr/local/lib/python3.13/json/encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type bool is not JSON serializable

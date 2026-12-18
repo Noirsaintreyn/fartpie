@@ -1,0 +1,6 @@
+784b: 29320 own-rule flips 2018-2026 + 1446 fresh. Not stretched minus stretched (mean per trade), by SPY daily vector at the prior close:
+  2018-21  SPY bear: -0.32pp (+0.12 n1121 vs +0.44 n2421) | SPY bull: -0.13pp (+0.19 n2912 vs +0.33 n6129)
+  22-23    SPY bear: -0.37pp (-0.06 n666 vs +0.31 n1796) | SPY bull: -0.02pp (+0.22 n1551 vs +0.24 n2976)
+  24-26    SPY bear: +0.89pp (+0.60 n349 vs -0.30 n787) | SPY bull: -0.07pp (+0.15 n2635 vs +0.22 n5977)
+  fresh    SPY bear: +0.39pp (+0.08 n253 vs -0.31 n672) | SPY bull: +0.23pp (+0.56 n185 vs +0.33 n336)
+  share of days SPY bear: 2018-21 28%, 22-23 35%, 24-26 12%, fresh 64%
