@@ -612,3 +612,150 @@ def notes(P, prefix):
     if not P: return []
     total = 1 if not P.get('ok') else (3 if P.get('events') is not None else 2)
     return [_note(P, i, f'{prefix}_note{i}.png', total) for i in range(1, total + 1)]
+
+
+# ================================================================ lock-in terminal (degencap.uk 'Lock-in' tab): signal feed, macro gauge, news -> macro tags
+def feed_add(LS, r, P=None):
+    """append every posted BUY / SELL to live/signal_feed.json (newest last, 300 kept) with the flip read when there is one"""
+    f = os.path.join(getattr(LS, 'LIVE', 'live'), 'signal_feed.json')
+    try: F = json.load(open(f))
+    except Exception: F = []
+    now = LS.now_et(); b = r.get('bar')
+    z = dict(id=f"{r['ticker']}|{r['action']}|{pd.Timestamp(b) if b is not None else now:%Y-%m-%d %H:%M}", t=f'{now:%Y-%m-%d %H:%M:%S}', bar=f'{pd.Timestamp(b):%Y-%m-%d %H:%M}' if b is not None else None,
+             tk=r['ticker'], base=r.get('base') or r['ticker'].split(' ')[0], action=r['action'], tf='1h' if r.get('h1') else '15m',
+             price=round(float(r['last']), 2), stop=(round(float(r['stop']), 2) if r.get('stop') is not None and r['stop'] == r['stop'] else None),
+             entry=(round(float(r['px']), 2) if r.get('px') else None), pnl=(round(float(r['pnl']) * 100, 2) if r.get('pnl') is not None and r['pnl'] == r['pnl'] else None))
+    if r.get('lvl') is not None: z['lvl'] = round(float(r['lvl']), 2)                        # TOUCH / STOPTOUCH: the vector level price touched
+    if r['action'] in ('TOUCH', 'STOPTOUCH'): z['src'] = 'webull' if r.get('src') == 'webull' else 'live'
+    if P and P.get('ok'):
+        z.update(fg=P.get('fg'), net=P.get('net'), flags=P.get('flags'), parts=(P.get('kpi1') or [[None] * 4])[0][3],
+                 pros=[dict(s=x['state'], v=x['val'], d=round(x.get('d_all') or 0, 2)) for x in P['pros']], cons=[dict(s=x['state'], v=x['val'], d=round(x.get('d_all') or 0, 2)) for x in P['cons']],
+                 bottom=P.get('bottom'), kpi=[[k[0], k[1], k[3], k[2]] for k in (P.get('kpi1') or []) + (P.get('kpi2') or [])],
+                 story=P.get('story') or [], risk=P.get('risk') or [], good=P.get('good') or [])
+    if any(x.get('id') == z['id'] for x in F): return
+    F = (F + [z])[-300:]
+    try: tmp = f + '.tmp'; json.dump(F, open(tmp, 'w'), default=float); os.replace(tmp, f)
+    except Exception as e: print(f'  ! signal feed: {str(e)[:60]}')
+
+
+NEWS_TAGS = [('RATES', '10-year / rates', r'\b(fed|fomc|powell|rate[s]?|yield[s]?|treasur|bond[s]?|hike|cut[s]?|basis points?|monetary)\b'),
+             ('INFL', 'Energy-led inflation', r'\b(cpi|pce|inflation|prices?|oil|crude|opec|gasoline|brent|wti|tariff[s]?)\b'),
+             ('GROWTH', 'Growth', r'\b(jobs?|payrolls?|unemployment|jobless|gdp|retail sales|recession|layoffs?|pmi|ism|consumer|spending|economy|economic)\b'),
+             ('CREDIT', 'Credit', r'\b(credit|default[s]?|spreads?|junk|high[- ]yield|bankrupt\w*|private credit|downgrade[sd]?|bank[s]?)\b'),
+             ('RISK', 'VIX / risk', r'\b(vix|volatility|sell-?off|crash|war|geopolit\w*|shutdown|debt ceiling|sanction[s]?|panic|plunge[sd]?)\b')]
+TAG_READ = {'RATES': ('BONDW', 'ratevol'), 'INFL': ('inflrisk', None), 'GROWTH': ('GROWTHOK', 'growth_slow'), 'CREDIT': ('HYIEF', 'CRTIGHT'), 'RISK': ('vixcalm', None)}
+
+
+def _tag_state(tag, O, reads):
+    rv = {x['key']: x for x in reads}
+    if tag == 'RATES':
+        x = rv.get('BONDW'); s = f"10-year {'above' if O.get('bondw') else 'under'} its weekly vector" + (f" ({x['val']:+d})" if x else '') + f"; rates {'jumpy' if O.get('ratevol') else 'calm'}"
+        return s, (x['val'] if x else 0)
+    if tag == 'INFL': return f"energy-led inflation risk {'ON' if O.get('inflrisk') else 'off'} (a market-grade part)", (-1 if O.get('inflrisk') else 1)
+    if tag == 'GROWTH':
+        x = rv.get('GROWTHOK'); return f"growth {'slowing' if O.get('growth_slow') else 'steady'}" + (f" ({x['val']:+d})" if x else ''), (x['val'] if x else 0)
+    if tag == 'CREDIT':
+        x, y = rv.get('HYIEF'), rv.get('CRTIGHT'); v = (x['val'] if x else 0) + (y['val'] if y else 0)
+        return f"credit {'beating' if (O.get('hyief') or 0) > 0 else 'lagging'} Treasuries" + (f" ({x['val']:+d})" if x else '') + (f", Baa {'tightening' if O.get('crtight') else 'widening'} ({y['val']:+d})" if y else ''), v
+    if tag == 'RISK': return f"VIX {O.get('vix', 0):.1f} vs its 20-day {O.get('vix20', 0):.1f} ({'calm' if O.get('vixcalm') else 'elevated'}, a market-grade part)", (1 if O.get('vixcalm') else -1)
+    return '', 0
+
+
+def tag_news(items, O, reads):
+    """which macro read a headline or a release touches, with that read's state right now (the gauge itself moves when the reads rebuild)"""
+    import re
+    out = []
+    for it in items:
+        txt = str(it.get('title') or it.get('text') or ''); tags = []
+        for key, label, rx in NEWS_TAGS:
+            if re.search(rx, txt, re.I):
+                st, v = _tag_state(key, O or {}, reads); tags.append(dict(key=key, label=label, state=st, val=v))
+        out.append(dict(it, tags=tags))
+    return out
+
+
+def _cached_calendar(live):
+    f = os.path.join(live, 'macro_cal.json')
+    try:
+        c = json.load(open(f))
+        if time.time() - c.get('t', 0) < 3600: return c['cal']
+    except Exception: pass
+    cal = macro_calendar(days=10, live=live)
+    try: json.dump(dict(t=time.time(), cal=cal), open(f, 'w'))
+    except Exception: pass
+    return cal
+
+
+CAL_TAG = {'CPI inflation': 'INFL', 'PCE inflation and spending': 'INFL', 'PPI': 'INFL', 'Jobs report': 'GROWTH', 'Jobless claims': 'GROWTH', 'JOLTS job openings': 'GROWTH',
+           'Retail sales': 'GROWTH', 'GDP': 'GROWTH', 'FOMC decision': 'RATES'}
+
+
+def feed_sync(LS):
+    """Dec 17 2026: a touch between scans goes straight into the site snapshot's Lock-in feed (screener_service pushes the file when it changes)"""
+    live = getattr(LS, 'LIVE', 'live'); f = os.path.join(live, 'site_snapshot.json')
+    try:
+        S = json.load(open(f)); F = json.load(open(os.path.join(live, 'signal_feed.json')))[-80:]
+        S.setdefault('lockin', {})['feed'] = F; tmp = f + '.tmp'; json.dump(S, open(tmp, 'w'), default=float); os.replace(tmp, f)
+    except Exception as e: print(f'  ! lockin feed sync: {str(e)[:60]}')
+
+
+def _levels(rows, meta):
+    """the vector levels the terminal watches against Webull prices: bear names -> the flip trigger (touch = BUY heads-up),
+    held trades and skipped-but-open flips -> their stop (touch = SELL heads-up). Same rows the 60 s cross watch uses."""
+    L, nz = [], (lambda v: None if v is None or v != v else round(float(v), 2))
+    hm = {r['ticker'] for r in (meta or {}).get('hm', [])}
+    for r in rows or []:
+        if r.get('base') == 'QQQ': continue
+        if r['action'] in ('HOLD', 'SELL', 'BUY') and r.get('px') and r.get('stop') == r.get('stop'):
+            L.append(dict(tk=r['ticker'], base=r['base'], kind='stop', lvl=nz(r['stop']), last=nz(r['last']), entry=nz(r['px']), held=True))
+        elif r.get('track', '15m') == '15m' and r['action'] == 'FLAT' and r.get('state15') == -1 and r.get('trig') == r.get('trig') and 'no new entries' not in (r.get('note') or ''):
+            L.append(dict(tk=r['ticker'], base=r['base'], kind='trig', lvl=nz(r['trig']), last=nz(r['last']), ratio=nz(r.get('ratio')), held=False))
+    for r in (meta or {}).get('hm', []):
+        if r['action'] in ('HOLD', 'SELL', 'BUY') and r.get('stop') == r.get('stop'):
+            L.append(dict(tk=r['ticker'], base=r['base'], kind='stop', lvl=nz(r['stop']), last=nz(r['last']), entry=nz(r.get('px')), held=False, hm=True))
+    return L
+
+
+def _hm(meta):
+    """open flips that did not make the basket (every slot was full), in the book's ratio order"""
+    out = []
+    for r in (meta or {}).get('hm', []):
+        if r['action'] not in ('HOLD', 'SELL', 'BUY'): continue
+        e = r.get('e'); out.append(dict(tk=r['ticker'], base=r['base'], tf='1h' if r.get('h1') else '15m', t0=(f'{pd.Timestamp(e):%Y-%m-%d %H:%M}' if e is not None else None),
+                                        entry=round(float(r['px']), 2) if r.get('px') else None, last=round(float(r['last']), 2), stop=round(float(r['stop']), 2) if r.get('stop') == r.get('stop') else None,
+                                        pnl=round(float(r['pnl']) * 100, 2) if r.get('pnl') == r.get('pnl') and r.get('pnl') is not None else None,
+                                        ratio=round(float(r['ratio']), 2) if r.get('ratio') == r.get('ratio') and r.get('ratio') is not None else None, selling=r['action'] == 'SELL'))
+    out.sort(key=lambda z: -(z['ratio'] if z['ratio'] is not None else -1e9))
+    for i, z in enumerate(out): z['rank'] = i + 1
+    return out
+
+
+def lockin_block(LS, snap, rows=None, meta=None):
+    """everything the Lock-in terminal needs beyond the positions / signals already in the snapshot"""
+    live = getattr(LS, 'LIVE', 'live'); O = day(LS) or {}; out = dict(asof=f"{LS.now_et():%Y-%m-%d %H:%M}")
+    try: out['levels'] = _levels(rows, meta); out['hm'] = _hm(meta)
+    except Exception as e: print(f'  ! lockin levels: {str(e)[:60]}'); out['levels'] = []; out['hm'] = []
+    P = day_parts(O) if O.get('ok') else None
+    if P:
+        out['gauge'] = dict(grade=P['grade'], inten=P.get('inten'), net=P['net'], plus=P['plus'], minus=P['minus'], when=P.get('when'), key=O.get('key'),
+                            reads=[dict(label=x['label'], val=x['val'], state=x['state'], d=round(x.get('d_all') or 0, 2), d24=round(x.get('d_24') or 0, 2)) for x in P['pros'] + P['cons']],
+                            macro=P['macro'], mixline=P['mixline'], books=[dict(title=b['title'], val=b['val'], desc=b['desc']) for b in P['books']],
+                            parts=dict(spybull=O.get('spybull'), vixcalm=O.get('vixcalm'), vix=O.get('vix'), vix20=O.get('vix20'), growth_slow=O.get('growth_slow'), inflrisk=O.get('inflrisk')),
+                            bottom=P['bottom'])
+    reads = (P or {}).get('pros', []) + (P or {}).get('cons', [])
+    try:
+        cal = _cached_calendar(live)
+        out['calendar'] = [dict(z, tags=[dict(key=CAL_TAG.get(z['title'], ''), label=dict((k, l) for k, l, _ in NEWS_TAGS).get(CAL_TAG.get(z['title'], ''), ''),
+                                               state=_tag_state(CAL_TAG.get(z['title'], ''), O, reads)[0], val=_tag_state(CAL_TAG.get(z['title'], ''), O, reads)[1])] if CAL_TAG.get(z['title']) else [])
+                           for z in cal]
+    except Exception as e: print(f'  ! lockin calendar: {str(e)[:60]}'); out['calendar'] = []
+    N = (snap or {}).get('news') or {}; heads = []
+    for z in (N.get('names_news') or []) + (N.get('feed') or []):
+        tk = z.get('tk'); tk = ', '.join(tk[:2]) if isinstance(tk, list) else (tk or '')
+        heads.append(dict(time=str(z.get('time', '')), tk=tk, title=str(z.get('title', ''))[:200], source=str(z.get('source', ''))[:24], url=z.get('url')))
+    heads = sorted(heads, key=lambda z: z['time'], reverse=True)[:40]
+    out['news'] = tag_news(heads, O, reads)
+    out['filings'] = (N.get('filings') or [])[:12]; out['earnings'] = (N.get('earnings') or [])[:12]
+    try: out['feed'] = json.load(open(os.path.join(live, 'signal_feed.json')))[-80:]
+    except Exception: out['feed'] = []
+    return out

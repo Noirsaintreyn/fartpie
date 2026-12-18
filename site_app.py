@@ -75,6 +75,44 @@ def site_snapshot():
     return jsonify({'success': True, 'snapshot': d})
 
 
+_LKPX = {'t': 0.0, 'px': {}, 'key': ''}
+_LKOFF = [0.0]
+
+
+@app.route('/api/site/lockin/px')
+def site_lockin_px():
+    """Dec 17 2026 (Rey: Lock-in wired into Webull, signal the second price touches the vector): live Webull prices for every name whose vector level the
+    terminal watches (snapshot lockin.levels) + SPY / QQQ + up to 3 names the viewer opened. One batched Webull snapshot, shared by every viewer for 2.5 s."""
+    e = _need_login()
+    if e: return e
+    import re
+    with _lock: d = _snap['data']
+    if d is None:
+        for f in (SNAP_FILE, os.path.join(ROOT, 'live_data', 'site_snapshot.json')):
+            if os.path.exists(f):
+                try: d = json.load(open(f)); break
+                except Exception: d = None
+    lv = ((d or {}).get('lockin') or {}).get('levels') or []
+    extra = [x for x in re.split(r'[ ,]+', request.args.get('extra', '').upper()) if re.fullmatch(r'[A-Z][A-Z.\-]{0,6}', x)][:3]
+    names = sorted({z['base'] for z in lv if z.get('base')} | {'SPY', 'QQQ'} | set(extra) | {p.get('base') for p in (d or {}).get('positions', []) if p.get('base')})
+    key = ','.join(names)
+    if time.time() - _LKPX['t'] < 2.5 and set(names) <= set(_LKPX['px']):
+        return jsonify({'success': True, 'src': 'webull', 't': int(_LKPX['t'] * 1000), 'px': {k: _LKPX['px'][k] for k in names if k in _LKPX['px']}})
+    if not (os.getenv('WEBULL_APP_KEY') and os.getenv('WEBULL_APP_SECRET')) or time.time() < _LKOFF[0]:
+        return jsonify({'success': False, 'error': 'Webull live prices are off on this service'})
+    try:
+        import webull_feed as WF
+        sym = {n: {'BRKB': 'BRK.B', 'BFB': 'BF.B'}.get(n, n) for n in names}
+        got = WF.prices(list(sym.values()))
+        px = {n: round(float(got[sy]), 4) for n, sy in sym.items() if got.get(sy)}
+        if not px: _LKOFF[0] = time.time() + 20
+        _LKPX.update(t=time.time(), px=px, key=key)
+        return jsonify({'success': bool(px), 'src': 'webull', 't': int(_LKPX['t'] * 1000), 'px': px, 'error': None if px else 'Webull returned no prices'})
+    except Exception as ex:
+        _LKOFF[0] = time.time() + 20
+        return jsonify({'success': False, 'error': str(ex)[:120]})
+
+
 @app.route('/api/site/book')
 def site_book():
     """the open book the site shows, for the worker's morning report (token, no login)"""

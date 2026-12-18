@@ -126,7 +126,7 @@ def run_site_push():
                         if r.ok: last, sent_at = m, time.time()
                         else: log('site push', r.status_code, r.text[:80])
             except Exception as e: log('site push failed', str(e)[:80])
-            time.sleep(30)
+            time.sleep(int(os.getenv('SITE_PUSH_POLL_S', '5')))        # Dec 17 2026: 5 s (was 30) so a Lock-in touch reaches the site fast; still sent only when the file changes
     threading.Thread(target=loop, daemon=True).start()
 
 

@@ -912,6 +912,8 @@ def write_site_snapshot(rows, meta):
     except Exception as e: print(f'  ! site news: {str(e)[:80]}')
     try: import site_extras as SX; snap['ng'] = SX.ng_block(sys.modules[__name__], rows)
     except Exception as e: print(f'  ! site ng: {str(e)[:80]}')
+    try: import story as STY; snap['lockin'] = STY.lockin_block(sys.modules[__name__], snap, rows, meta)      # Dec 17 2026: degencap Lock-in terminal
+    except Exception as e: print(f'  ! site lockin: {str(e)[:80]}')
     try:                                                                            # Dec 17 2026 (Rey): the last few market outlooks, so the site always has one to show
         arch = {}
         for fa in sorted(glob.glob(f'{LIVE}/notes/*.json'))[-8:] + [f'{LIVE}/analysis.json']:
@@ -1703,6 +1705,8 @@ def post_new_signals(rows, meta, st):
                 except Exception as e: print(f'  ! story: {str(e)[:80]}')
             if len(late) > 1990: late = late[:1985] + '...'                # Discord's 2000-character limit (a failed post would drop the chart too)
             if not post(late, pf): continue                               # SELL closes stay chart-only; premarket / late posts carry one line saying so
+            try: import story as STY; STY.feed_add(sys.modules[__name__], r, SP_)      # Dec 17 2026: the Lock-in terminal's signal tape (BUY and SELL)
+            except Exception as e: print(f'  ! signal feed: {str(e)[:60]}')
             if SP_:
                 try:
                     nf = STY.notes(SP_, f"{LIVE}/story_{tk.replace(' ', '_')}")
@@ -1991,17 +1995,32 @@ def check_milestone(r, px, st):
         _save(st)
 
 def watch_crosses(rows, st, until):
-    """every ~60 s until the next 15m close: (1) cross heads-up on flat names, (2) +1% milestones on open positions (RTH only), live prices"""
-    xp = st.setdefault('xp', {})
+    """until the next 15m close: (1) cross heads-up on flat names, (2) +1% milestones on open positions (RTH only), (3) Dec 17 2026 (Rey: "the second price
+    touches vector to signal"): every touch also goes to the degencap Lock-in feed at once, and a held trade touching its stop is logged there too (feed only,
+    no Discord post; the sale still waits for the bar close). Prices: one batched Webull snapshot per pass (live_px per name only as the fallback),
+    a pass every CROSS_POLL_S seconds (default 10; was 60)."""
+    xp = st.setdefault('xp', {}); poll = max(3, int(os.getenv('CROSS_POLL_S', '10')))
     W = [r for r in rows if r.get('track', '15m') == '15m' and r['action'] == 'FLAT' and r['state15'] == -1 and r['trig'] == r['trig'] and 'no new entries' not in r['note']]
     P = [r for r in rows if r['action'] in ('HOLD', 'SELL') and r['px']]
     bar = now_et().floor('15min'); end = bar + pd.Timedelta('15min')
+    try: import story as STY
+    except Exception: STY = None
+    LSm = sys.modules[__name__]
     while (W or P) and now_et() < until:
-        cache = {}
+        cache, src = {}, {}
+        try:
+            import webull_feed as WF
+            if WF.enabled():
+                bases = sorted({r['base'] for r in W + P}); got = WF.prices([WYM.get(b, b) for b in bases])
+                for b in bases:
+                    v = got.get(WYM.get(b, b))
+                    if v: cache[b] = float(v); src[b] = 'webull'
+        except Exception as e: print(f'  ! cross prices: {str(e)[:60]}')
+        fed = False
         for r in W:
             tk = r['ticker']; key = f"{tk}|CROSS|{bar:%Y-%m-%d %H:%M}"
             if key in st['signals'] or pm_blocked(end): continue
-            px = cache.setdefault(r['base'], live_px(r['base']))
+            px = cache[r['base']] if r['base'] in cache else cache.setdefault(r['base'], live_px(r['base']))
             if px and px > r['trig']:
                 full = len({q['base'] for q in rows if q['action'] == 'HOLD' and q['px']}) >= slots_at(now_et())
                 tail = f" Slots are full ({slots_at(now_et())}/{slots_at(now_et())}): no buy even if it holds." if full else f" BUY only if the {end:%H:%M} 15m close holds above."
@@ -2011,11 +2030,23 @@ def watch_crosses(rows, st, until):
                 hp = heat_file(r['base'], px); cfiles = cfiles + ([hp] if hp else [])
                 if post(f"\u26a1 {tk} touched the vector - wait till the close", cfiles) if os.getenv('CHART_ONLY', '1') == '1' else post(f"\u26a1 CROSS {tk} {px:.2f} is above the vector ({r['trig']:.2f}).{tail}", []):
                     st['signals'].append(key); xp[tk] = [f'{bar:%Y-%m-%d %H:%M}', r['trig']]; _save(st)
+                if STY:
+                    try: STY.feed_add(LSm, dict(r, action='TOUCH', bar=bar, last=px, lvl=r['trig'], px=None, pnl=None, src=src.get(r['base']))); fed = True
+                    except Exception as e: print(f'  ! touch feed: {str(e)[:60]}')
+        for r in P:                                                       # held trade touching its stop: feed only
+            key = f"{r['ticker']}|STOPTOUCH|{bar:%Y-%m-%d %H:%M}"
+            if key in st.setdefault('touch', []) or not STY: continue
+            px = cache[r['base']] if r['base'] in cache else cache.setdefault(r['base'], live_px(r['base']))
+            if px and r['stop'] == r['stop'] and px < r['stop']:
+                try: STY.feed_add(LSm, dict(r, action='STOPTOUCH', bar=bar, last=px, lvl=r['stop'], src=src.get(r['base']))); fed = True
+                except Exception as e: print(f'  ! stop-touch feed: {str(e)[:60]}')
+                st['touch'] = (st['touch'] + [key])[-200:]; _save(st)
+        if fed and STY: STY.feed_sync(LSm)
         if RTH0 <= now_et().hour * 60 + now_et().minute < RTH1:
             for r in P:
-                try: check_milestone(r, cache.setdefault(r['base'], live_px(r['base'])), st)
+                try: check_milestone(r, cache[r['base']] if r['base'] in cache else cache.setdefault(r['base'], live_px(r['base'])), st)
                 except Exception as ex: print(f'  ! milestone {r["ticker"]}: {ex}')
-        time.sleep(max(0, min(60, (until - now_et()).total_seconds())))
+        time.sleep(max(0, min(poll, (until - now_et()).total_seconds())))
 
 def check_failed(rows, st):
     xp = st.setdefault('xp', {}); R = {r['ticker']: r for r in rows}
