@@ -1,0 +1,41 @@
+794 NB+V-VX long  real NQ, 1 contract: pts/day 2018 -0.3 | 19-21 +1.3 | 22-23 +7.1 | 24-26 +0.7 | Sharpe 1.01 | max DD -1,077 | trades 319
+794 NB-VX long    real NQ, 1 contract: pts/day 2018 -1.2 | 19-21 +1.4 | 22-23 +6.8 | 24-26 +1.2 | Sharpe 0.89 | max DD -1,300 | trades 671
+794 NB-VX         real NQ, 1 contract: pts/day 2018 +5.0 | 19-21 +0.0 | 22-23 +11.4 | 24-26 +6.0 | Sharpe 1.23 | max DD -800 | trades 1212
+
+EVAL top 8 by passed-within-60-days on 2019-21 starts (train):
+  NB-VX long    10 MNQ FLAT   stop $500 cap none  | train 19-21 30/60/90d pass 8%/17%/17% bust90 61% ever 23% med 37d | test 22-25 30/60/90d pass 3%/4%/5% bust90 94% ever 5% med 20d
+  NB-VX long    10 MNQ FLAT   stop $500 cap $1500 | train 19-21 30/60/90d pass 8%/17%/17% bust90 61% ever 23% med 37d | test 22-25 30/60/90d pass 3%/3%/4% bust90 94% ever 4% med 20d
+  NB-VX long    10 MNQ FLAT   stop $1000 cap none  | train 19-21 30/60/90d pass 8%/17%/17% bust90 63% ever 23% med 37d | test 22-25 30/60/90d pass 3%/4%/5% bust90 94% ever 5% med 20d
+  NB-VX long    10 MNQ FLAT   stop $1000 cap $1500 | train 19-21 30/60/90d pass 8%/17%/17% bust90 63% ever 23% med 37d | test 22-25 30/60/90d pass 3%/3%/4% bust90 94% ever 4% med 20d
+  NB+V-VX long  10 MNQ FLAT   stop $500 cap none  | train 19-21 30/60/90d pass 7%/16%/19% bust90 54% ever 21% med 41d | test 22-25 30/60/90d pass 7%/8%/9% bust90 90% ever 9% med 22d
+  NB+V-VX long  10 MNQ FLAT   stop $500 cap $1500 | train 19-21 30/60/90d pass 7%/16%/19% bust90 54% ever 21% med 41d | test 22-25 30/60/90d pass 7%/8%/9% bust90 90% ever 9% med 22d
+  NB+V-VX long  10 MNQ FLAT   stop $1000 cap none  | train 19-21 30/60/90d pass 7%/16%/19% bust90 54% ever 21% med 41d | test 22-25 30/60/90d pass 7%/8%/9% bust90 90% ever 9% med 22d
+  NB+V-VX long  10 MNQ FLAT   stop $1000 cap $1500 | train 19-21 30/60/90d pass 7%/16%/19% bust90 54% ever 21% med 41d | test 22-25 30/60/90d pass 7%/8%/9% bust90 90% ever 9% med 22d
+
+  PICKED EVAL: ('NB-VX long', 10, 'FLAT', 500.0, 0)
+   train 19-21  n 387 | 30d passed 8% busted 29% running 63% | 60d passed 17% busted 49% running 34% | 90d passed 17% busted 61% running 22% | ever 23% | median 37 days | fees per pass $387
+   test 2018    n 118 | 30d passed 0% busted 35% running 65% | 60d passed 0% busted 58% running 42% | 90d passed 2% busted 69% running 30% | ever 2% | median 82 days | fees per pass $5,251
+   test 22-25   n 516 | 30d passed 3% busted 67% running 30% | 60d passed 4% busted 90% running 7% | 90d passed 5% busted 94% running 1% | ever 5% | median 20 days | fees per pass $1,837
+   2026         n  10 | 30d passed 0% busted 0% running 100% | 60d passed 0% busted 0% running 100% | 90d passed 0% busted 0% running 100% | ever 0% | median nan days | fees per pass $inf
+
+FUNDED top 8 by $ paid within 180 days of funding, 2019-21 starts (train):
+  NB-VX long     5 MNQ FLAT     lock $150  payout>=$1000 | train 19-21 alive90 74% paid once 65% payouts 1.20 $180d 780 | test 22-25 alive90 27% paid once 22% payouts 0.60 $180d 732
+  NB-VX long     5 MNQ FLAT     lock $300  payout>=$1000 | train 19-21 alive90 74% paid once 48% payouts 1.07 $180d 778 | test 22-25 alive90 27% paid once 21% payouts 0.57 $180d 711
+  NB+V-VX long   5 MNQ FLAT     lock none  payout>=$1000 | train 19-21 alive90 76% paid once 43% payouts 1.06 $180d 754 | test 22-25 alive90 35% paid once 21% payouts 0.58 $180d 691
+  NB+V-VX long   5 MNQ FLAT     lock $150  payout>=$1000 | train 19-21 alive90 76% paid once 43% payouts 1.06 $180d 754 | test 22-25 alive90 35% paid once 21% payouts 0.58 $180d 691
+  NB+V-VX long   5 MNQ FLAT     lock $300  payout>=$1000 | train 19-21 alive90 76% paid once 43% payouts 1.06 $180d 754 | test 22-25 alive90 35% paid once 21% payouts 0.58 $180d 691
+  NB-VX long     5 MNQ FLAT     lock $150  payout>=$500 | train 19-21 alive90 62% paid once 74% payouts 1.14 $180d 727 | test 22-25 alive90 27% paid once 25% payouts 0.62 $180d 737
+  NB-VX long     5 MNQ FLAT     lock none  payout>=$1000 | train 19-21 alive90 75% paid once 46% payouts 1.05 $180d 726 | test 22-25 alive90 26% paid once 22% payouts 0.60 $180d 715
+  NB-VX          5 MNQ FLAT     lock $300  payout>=$500 | train 19-21 alive90 27% paid once 38% payouts 0.60 $180d 724 | test 22-25 alive90 13% paid once 22% payouts 0.37 $180d 640
+
+  PICKED FUNDED: ('NB-VX long', 5, 'FLAT', 150.0, 1000.0)
+   train 19-21  n 387 | alive 30/60/90d 91%/84%/74% | paid once 65% | payouts 1.20 | $ in 90/180d 331/780 | $ all 1,641
+   test 2018    n 118 | alive 30/60/90d 91%/69%/32% | paid once 3% | payouts 0.03 | $ in 90/180d 0/0 | $ all 36
+   test 22-25   n 516 | alive 30/60/90d 70%/44%/27% | paid once 22% | payouts 0.60 | $ in 90/180d 438/732 | $ all 1,113
+   2026         n  10 | alive 30/60/90d 100%/100%/100% | paid once 0% | payouts 0.00 | $ in 90/180d 0/0 | $ all 0
+
+COMBINED (picked eval -> picked funded): $ per eval bought, received within 180 / 365 days of the eval start, net of $89
+   train 19-21  n 387 | paid within 180d 5% | $ per eval within 180d -27 | within 365d 193 | median days to 1st payout 194
+   test 2018    n 118 | paid within 180d 0% | $ per eval within 180d -89 | within 365d -89 | median days to 1st payout nan
+   test 22-25   n 516 | paid within 180d 1% | $ per eval within 180d -50 | within 365d -10 | median days to 1st payout 55
+   2026         n  10 | paid within 180d 0% | $ per eval within 180d -89 | within 365d -89 | median days to 1st payout nan

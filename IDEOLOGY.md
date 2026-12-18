@@ -3840,3 +3840,11 @@ DECLARED BEFORE RESULTS (xs/report_794_convexity.py). Eval and funded are optimi
  FUNDED grid (LucidFlex 50K funded, payout rules as 793): strategy x size {3, 5, 10 MNQ} x {FLAT; HALF-PRE = x0.5 until the first payout locks the floor} x day lock {none; stop at +$150; +$300}
    x payout {as soon as allowed ($500); wait for $1,000}. Objective: $ paid within 180 days of funding. Read-outs: alive at 30 / 60 / 90 days, paid once, payouts, $ in 90 / 180 days.
  Combined: $ paid per eval bought within 180 days of the eval start (pass rate x funded $ - fees), next to the live algo's reference (656).
+794 RESULTS (xs/report_794.log). FAIL - on REAL NQ futures the noise band is much weaker than the QQQ proxy said, and no eval / funded policy makes it a prop strategy.
+ Real NQ RTH 5m, 1 contract, pts/day 2018 / 19-21 / 22-23 / 24-Jan 26: NB+V-VX long -0.3 / +1.3 / +7.1 / +0.7 (Sharpe 1.01, 319 trades); NB-VX long -1.2 / +1.4 / +6.8 / +1.2 (0.89);
+    NB-VX long+short +5.0 / +0.0 / +11.4 / +6.0 (1.23, max DD -800). Check: the paper's VWAP version on real NQ trades on 716 of 2,126 days, 1,106 trades, Sharpe 0.98 (QQQ proxy: 2,054 trades,
+    Sharpe 1.22) - about half the trades; the cause (QQQ's 09:30 auction open vs NQ's continuous open, or the x41 scaling) is not pinned down.
+ EVAL best on 2019-21 (passed within 60 days): NB-VX long, 10 MNQ, flat, $500 stop: passed 8 / 17 / 17% by 30 / 60 / 90d, busted 61% by 90d, ever 23% (train); 2022-25 starts 3 / 4 / 5%, busted 94%; 2018 2%.
+ FUNDED best on 2019-21 ($ in 180 days): NB-VX long, 5 MNQ, stop for the day at +$150, payout at $1,000: alive 90d 74% | 27% (22-25), paid once 65% | 22%, $ in 180d $780 | $732.
+ COMBINED: $ per eval bought within 180 days -$27 (19-21), -$50 (22-25), -$89 (2018); within 365 days +$193 / -$10 / -$89. The 793b funded result (paid once 72-86%) came from the QQQ proxy and
+    does not hold on real NQ. The noise band is not a prop strategy; the algo stays the eval and funded engine.
