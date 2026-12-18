@@ -3660,3 +3660,9 @@ DECLARED BEFORE RESULTS (xs/report_786_lookback_reads.py). Flips = live-gated ca
  Read-outs per era (19-21 / 22-23 / 24-26, all out of sample): AUC for WIN, top 20% by score vs the rest (mean return, win), how often each read's learned side flips.
  Book: score first then ratio, and skip flips scoring in the window's bottom 20%; whole 6-slot book, 740 verdict.
  Pass = top 20% beats the rest in BOTH 22-23 and 24-26 AND a book variant passes.
+786 ADDENDUM, DECLARED BEFORE RESULTS (Rey: "or another ML model you think would apply"). Two models picked for what 780-785 showed (win / loss is near a coin flip, the edge is the few runners,
+ and some reads switch sides with the tape):
+ ONLINE-EW - logistic regression updated as each flip EXITS, old flips fading with a half-life of 300 flips (no hard window; "learns as it goes"). Same reads, WIN label.
+ RUNNER-GBM - gradient boosting (depth 2, 100 trees, min leaf 30) on the last 1,000 exited flips, label RUNNER = return in the window's top 10%, inputs = the reads PLUS the tape
+    (SPY daily vector at the prior close, VIX z-score) so it can learn "this read only matters in a bear tape". Refit every Monday, point in time.
+ Same read-outs and pass rule as 786 (for RUNNER-GBM also: share of runners in its top 20% vs the base 10%).
