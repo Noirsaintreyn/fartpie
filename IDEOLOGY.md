@@ -3943,3 +3943,15 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
    info skip VWAP-250 bottom third +71.1% / -27.3%, 71 trades, 3/3 eras (24-26 +80.9 vs +39.3), P 88% PASS-by-rule; info skip VWAP top third +16.5% FAIL.
  READ: opposite of large caps in the book (in-profit names did better), consistent with bag-holder supply in small caps; but it halves the book and leans on a few 2019-23 outliers.
  Needs a confirm on a set it was not seen on (e.g. the >= $5 mid/small daily flips) before it can be a skip or a scorecard point. Nothing wired.
+
+801 DECLARED (Rey, Dec 18: "there's a limited amount of money, so for certain assets to move one has to lose money - maybe spot that, or negative correlation with vectors").
+ RESEARCH CHECK first: literally false for stocks (every buy is someone's sale; market value is not a fixed pool and can rise with zero net flow), but the useful half is real: Gabaix & Koijen 2021
+ (inelastic markets) - flows move prices ~5x because most money sits in fixed-mandate, price-insensitive funds, so a shift from one asset to another does push the receiver up and the payer down.
+ Ledger on rotation: 112 liquidity rotation (none), 2052 sector rotation by breadth change (FAIL), 413 sector money flow, 755b trend-vs-rotation dispersion switch (LIVE_SOFT passed),
+ 777 peers (leaders beat crowded, reversed), 799 today (correlated names flipping together = the best trades). Not yet tested: money visibly LEAVING the assets that move OPPOSITE the flip.
+ TEST: for each 782 candidate X (17,032 large-cap 15m/1h flips), partners = up to 10 stocks of the 1,209-name GICS panel with the most negative 120-day daily-return correlation to X
+ (closes up to the prior day), each with corr < -0.10. From the 777 daily vector states: OUT = share of partners whose daily vector turned BEAR in the last 5 sessions and is still bear
+ (money leaving the other side); IN = share that turned BULL in the last 5 sessions and is still bull (money going to the other side). ROT = OUT - IN.
+ Groups: FED (ROT >= +0.2), NEUTRAL, COMPETED (ROT <= -0.2), NONE (no partner < -0.10). Bonds version: TLT daily vector turned bear (TLT_OUT) / bull (TLT_IN) in the last 5 sessions.
+ Rey's hypothesis: FED > NEUTRAL > COMPETED per flip, and TLT_OUT > TLT_IN.
+ PRIMARY BOOK: live rules (798 base: 6 slots, ratio order, 8% breaker, one per name) minus COMPETED flips; info: FED flips take slots first. PASS = 740 verdict. Per-flip means by era as info.
