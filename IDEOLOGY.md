@@ -3904,3 +3904,17 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  above (below for shorts) its 20-bar 5m EMA at the flip close. Same ABSORB on the close-location proxy, same flips, to see if 237's proxy lead was real.
  SPLIT: one year only, so first half | second half by flip date (no train era). PRIMARY PASS = 1H ABSORB TRUE > FALSE in both halves AND pooled Welch t >= 2. Other 14 cells: same rule = lead
  only (14 looks, ~1 false t>=2 expected). n will be small (~50 1H flips/yr); a null here means "not visible in one year", not "dead".
+
+798 DECLARED (Rey, Dec 18: "test 1" - the RUPL idea from a crypto desk, translated to stocks = capital gains overhang, Grinblatt & Han 2005).
+ MECHANISM: holders sitting on gains sell winners too early (disposition effect), so good news is absorbed slowly and the move continues; holders under water sell into rallies at break-even
+ (overhead supply). So flips where holders are in profit should run further; flips where they are under water should stall.
+ MEASURE: CGO = close / reference price - 1, reference price = turnover-weighted cost basis RP_t = V_t*P_t + (1-V_t)*RP_{t-1}; no share counts here, so turnover V_t = 0.8% x volume_t /
+ its 250-day mean (cap 20%); value from the last daily close BEFORE the flip day (daily660, 2016+ so >= 2 years burn-in). Info variant: close / 250-day VWAP - 1.
+ BOOK: 782 candidates (f782, 17,032 large-cap 15m/1h flips 2019-08 -> 2026-10), LIVE rules = 6 slots, ratio order, 8% breaker, one slot per name. Terciles cut on 2019-21 candidates.
+ PRIMARY: skip flips in the bottom CGO tercile (holders under water). Info: skip the TOP tercile (the crypto "euphoria" reading, opposite sign). Per-flip mean return by tercile by era.
+ PASS = 740 verdict vs the live-rules book (Sharpe higher, max DD no worse, >= 2 of 3 eras better, bootstrap P >= 80%).
+
+799 DECLARED (Rey: "test 3" - a correlation cap, the portfolio idea from the same desk's correlation grid).
+ MECHANISM: two names that move together are one bet in two slots (AVGO + NVDA); capping it spreads the 6 slots over more independent bets, which should cut drawdown more than return.
+ RULE: when a slot is free, skip the candidate if its 60-day daily-return correlation (closes up to the prior day) with ANY held name is > 0.75. Same live-rules book and verdict as 798.
+ Info: thresholds 0.60 and 0.85; share of entries blocked; mean return of blocked vs kept flips.
