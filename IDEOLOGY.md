@@ -3610,3 +3610,7 @@ DECLARED BEFORE RESULTS (xs/report_784_stretch.py).
     Flips by the same vector rule (entry at the flip close, exit at the close of the first bar that closes below the stop / flips bear; trades still open are marked at the last close).
     The same own-rule simulation is also run on the cached bars 2018-2026, year by year, so 2018 is reported too.
  Wiring rule: only if the fresh sample agrees in direction AND either the grade criterion or a rank book PASSES. Otherwise it stays a note-only read.
+784b DECLARED BEFORE RESULTS (after 784's read-outs, before this one): 784's fresh sample (Sep 28 - Dec 17 2026) shows stretch hurting while the own-rule sim on Jan-Sep 2026 does not,
+ and 15m mean reversion did not rise after 2022 (VR4 / 1h autocorrelation flat). Candidate explanation for "works now, not before": the TAPE. In a falling market (SPY daily vector BEAR) a stretched
+ intraday pop is sold into; in a rising one it keeps going. Test: own-rule flips 2018-2026 + the fresh sample, not stretched minus stretched, split by the SPY daily vector at the prior close (bull / bear), by era.
+ Supported only if the gap is positive under SPY BEAR in at least 3 of the 4 periods (2018-21, 22-23, 24-26, fresh) and clearly smaller (or negative) under SPY BULL.
