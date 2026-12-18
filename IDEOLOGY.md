@@ -3626,3 +3626,17 @@ DECLARED BEFORE RESULTS (xs/report_784_stretch.py).
  Not stretched minus stretched under SPY daily BEAR: 2018-21 -0.32pp, 22-23 -0.37pp, 24-26 +0.89pp (n 349 / 787), fresh +0.39pp; under SPY BULL: -0.13 / -0.02 / -0.07 / +0.23pp. Fresh window = 64% SPY-bear days.
  READ: stretch hurting is a RECENT effect (the last quarter, and bear-tape days in 2024-26), not a property of the flips: across 2018-2026 stretched flips did as well or better. Nothing wired.
     If the bear-tape version keeps showing up, re-test it once 2027 adds fresh bear days (pre-declared: SPY daily bear x stretch, 2027 only).
+
+## 785 (Dec 17 2026) VOL-RSI: an RSI built from volatility (HAR, IV) and VWAP instead of price gains / losses (Rey: "making an RSI but with volatility, HAR, IV instead, and VWAP")
+Design (Rey picked it): VOL-RSI = 100 x NormalCDF(z), z = (close - session VWAP) / expected move so far; expected move so far = close x sigma x sqrt(bars since 09:30 / 26).
+ 50 = at VWAP, 70 = about half an expected move above it, 30 = half below. Two lines: sigma = the stock's frozen-669 HAR forecast of daily vol (prior close), and sigma = implied.
+ There is NO per-name IV history in the data (greeks_daily has gamma / vanna / vega / skew only), so the implied line uses an IV PROXY: VIX (prior close) / sqrt(252) x the stock's 22-day
+ realized vol / SPY's 22-day realized vol. Said plainly wherever it is shown.
+DECLARED BEFORE RESULTS (xs/report_785_volrsi.py). Read at the flip bar (the last completed 15m RTH bar before the entry). Flips, eras, book and verdict as 779 / 784.
+ Mechanism, two stories, the 2019-21 data picks the side: EXHAUSTION - a flip already well above VWAP against the day's expected move has used up the day's range -> worse;
+    CONTROL - a flip above VWAP by a lot of the expected move = buyers in control on a trend day -> better.
+ Read-outs: mean / win / n by VOL-RSI bucket (<30, 30-50, 50-70, >70) per era, candidates and taken; HAR line and IV-proxy line.
+ GRADE: one part = VOL-RSI(HAR) on its favourable side of the 2019-21 candidate median (side from 2019-21 means); FG5 = frozen flip grade + part. Better grade = wider top-minus-bottom spread than FG
+    in BOTH 22-23 and 24-26. RANK: favourable side first, then ratio; and VOL-RSI sorted toward the favourable side, then ratio. Whole 6-slot book, 740 verdict.
+ FRESH SAMPLE: the 784 one (Yahoo 15m RTH with volume, Sep 28 - Dec 17 2026, own vector rule), HAR from Yahoo daily bars with the frozen coefficients. Must agree in direction.
+ Note: VOL-RSI is related to 784's stretch (which failed), but anchored to the day's volume and scaled by expected move, not by ATR from an EMA. Wire only if the grade or a rank PASSES and the fresh sample agrees.
