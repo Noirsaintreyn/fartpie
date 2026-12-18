@@ -3955,3 +3955,11 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  Groups: FED (ROT >= +0.2), NEUTRAL, COMPETED (ROT <= -0.2), NONE (no partner < -0.10). Bonds version: TLT daily vector turned bear (TLT_OUT) / bull (TLT_IN) in the last 5 sessions.
  Rey's hypothesis: FED > NEUTRAL > COMPETED per flip, and TLT_OUT > TLT_IN.
  PRIMARY BOOK: live rules (798 base: 6 slots, ratio order, 8% breaker, one per name) minus COMPETED flips; info: FED flips take slots first. PASS = 740 verdict. Per-flip means by era as info.
+801 RESULTS (xs/report_801.log). FAIL - and the hypothesis is wrong in an informative way: ANY flipping on the anti-correlated side hurts, in either direction.
+ Partners: median 10 per flip, 94% of flips have one, mean partner corr -0.20.
+ Per flip: FED (other side leaving) +0.03% n1,387 | NEUTRAL +0.36% n12,921 | COMPETED (other side gaining) -0.09% n1,652 | NONE (no anti-correlated names) +0.58% n1,072.
+   By era FED vs NEUTRAL: 19-21 +0.20 vs +0.54 | 22-23 +0.05 vs +0.19 | 24-26 -0.02 vs +0.35 -> FED worse in every era. COMPETED: +0.55 / -0.01 / -0.31.
+ TLT the same shape: TLT_OUT -0.05% n932 | TLT flat +0.34% n15,232 | TLT_IN +0.06% n868.
+ Books vs live base (+34.2% / -15.6%): PRIMARY skip COMPETED +28.8% / -22.7%, 0/3, P 14% FAIL; FED first +32.3% FAIL; skip TLT_IN +34.1% / -15.9%, 1/3, P 62% FAIL; skip FED +34.8% / -16.4%, 2/3, P 60% FAIL.
+ READ: when the things that move opposite a name are themselves flipping (money visibly rotating), the market is in a churn and flips fail more; flips work best when the other side is QUIET.
+ Same family as 755 (trend vs rotation regime) and 799 (sector waves pay). A "skip when the other side is active" book is post hoc here; would need a declared confirm on another flip set.
