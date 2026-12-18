@@ -51,6 +51,12 @@ def site_push():
     data = request.get_json(silent=True)
     if not isinstance(data, dict):
         return jsonify({'success': False, 'error': 'bad payload'}), 400
+    if request.headers.get('X-Site-Source', '').lower() == 'mac':                 # Dec 17 2026 (Rey): the Mac's book is the book of record on the site
+        with _lock:
+            _snap['mac'] = data
+            try: json.dump(data, open(SNAP_FILE_MAC, 'w'))
+            except Exception: pass
+        return jsonify({'success': True, 'source': 'mac'})
     with _lock:
         _snap['data'] = data
         try:
@@ -58,6 +64,45 @@ def site_push():
         except Exception:
             pass
     return jsonify({'success': True})
+
+
+SNAP_FILE_MAC = SNAP_FILE.replace('site_snapshot.json', 'site_snapshot_mac.json') if SNAP_FILE.endswith('site_snapshot.json') else SNAP_FILE + '.mac'
+BOOK_KEYS = ('asof', 'asof_ms', 'market_open', 'slots', 'cutoff', 'positions', 'signals', 'watch', 'history')
+MAC_MAX_AGE_DAYS = float(os.getenv('MAC_BOOK_MAX_AGE_DAYS', '7'))
+
+
+def _with_mac(d):
+    """Render's snapshot (every tab) with the BOOK taken from the Mac's push: positions, today's signals, watch list, history. Render-book-specific Lock-in parts
+    (its signal feed, missed-basket list, stop levels) are replaced: the feed keeps touches and the flip reads of signals the Mac also has; stop levels come from
+    the Mac's positions. A Mac push older than MAC_BOOK_MAX_AGE_DAYS is ignored (falls back to Render's book)."""
+    m = _snap.get('mac')
+    if m is None and os.path.exists(SNAP_FILE_MAC):
+        try: m = _snap['mac'] = json.load(open(SNAP_FILE_MAC))
+        except Exception: m = None
+    if not m: return d
+    try:
+        if (time.time() * 1000 - float(m.get('asof_ms') or 0)) / 86400000 > MAC_MAX_AGE_DAYS: return d
+    except Exception: return d
+    out = dict(d or {})
+    for k in BOOK_KEYS:
+        if k in m: out[k] = m[k]
+    out['book_source'] = 'mac'
+    lk = dict(out.get('lockin') or {}); day = str(m.get('asof', ''))[:10]
+    sig = [(s.get('ticker'), s.get('action'), pd.Timestamp(f"{day} {s.get('time')}")) for s in (m.get('signals') or []) if s.get('time')]
+    def keep(z):
+        if z.get('action') == 'TOUCH': return True
+        try: t = pd.Timestamp(z.get('t'))
+        except Exception: return False
+        return any(tk == z.get('tk') and a == z.get('action') and abs((t - ts).total_seconds()) <= 1200 for tk, a, ts in sig)
+    lk['feed'] = [z for z in (lk.get('feed') or []) if keep(z)]
+    held = {p.get('base') for p in (m.get('positions') or [])}
+    lv = [z for z in (lk.get('levels') or []) if z.get('kind') == 'trig' and z.get('base') not in held]
+    for p in m.get('positions') or []:
+        try: lv.append(dict(tk=p['name'], base=p['base'], kind='stop', lvl=float(p['stop']), last=float(p['last']), entry=float(p['entry']), held=True))
+        except Exception: pass
+    lk['levels'] = lv; lk['hm'] = []
+    out['lockin'] = lk
+    return out
 
 
 @app.route('/api/site/snapshot')
@@ -72,6 +117,7 @@ def site_snapshot():
                     d = _snap['data'] = json.load(open(f))
                 except Exception:
                     d = None
+        d = _with_mac(d)
     return jsonify({'success': True, 'snapshot': d})
 
 
@@ -92,6 +138,7 @@ def site_lockin_px():
             if os.path.exists(f):
                 try: d = json.load(open(f)); break
                 except Exception: d = None
+    d = _with_mac(d)
     lv = ((d or {}).get('lockin') or {}).get('levels') or []
     extra = [x for x in re.split(r'[ ,]+', request.args.get('extra', '').upper()) if re.fullmatch(r'[A-Z][A-Z.\-]{0,6}', x)][:3]
     names = sorted({z['base'] for z in lv if z.get('base')} | {'SPY', 'QQQ'} | set(extra) | {p.get('base') for p in (d or {}).get('positions', []) if p.get('base')})
@@ -127,6 +174,7 @@ def site_book():
                     d = _snap['data'] = json.load(open(f))
                 except Exception:
                     d = None
+        d = _with_mac(d)
     if not d:
         return jsonify({'success': False, 'error': 'no snapshot'})
     tr = [z for z in ((d.get('history') or {}).get('trades') or []) if z.get('open')]

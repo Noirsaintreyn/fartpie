@@ -1304,15 +1304,18 @@ def signal_card(r, meta, path):
     fig.savefig(path, dpi=140, facecolor=BG); plt.close(fig)
 
 # ================================================================ discord
-def post_long(text, channel=None):
+def post_long(text, channel=None, market=False):
     """post text over several messages (Discord's 2000-character limit), split on line breaks"""
     chunk, ok = '', True
     for line in text.splitlines():
-        if len(chunk) + len(line) > 1900: ok = post(chunk, [], channel=channel) and ok; chunk = ''
+        if len(chunk) + len(line) > 1900: ok = post(chunk, [], channel=channel, market=market) and ok; chunk = ''
         chunk += line + '\n'
-    return (post(chunk, [], channel=channel) if chunk.strip() else True) and ok
+    return (post(chunk, [], channel=channel, market=market) if chunk.strip() else True) and ok
 
-def post(text, files, channel=None, hook=None):
+BOOK_MUTE = os.getenv('RENDER') == 'true' and os.getenv('BOOK_DISCORD', '0') != '1'   # Dec 17 2026 (Rey): the Mac's book is the one in Discord; on Render this book stays silent
+def post(text, files, channel=None, hook=None, market=False):
+    if BOOK_MUTE and not market:                                          # treated as sent (no retries); the morning market read (market=True) still posts. BOOK_DISCORD=1 turns it back on
+        print(f"  (Render book muted, not posted) {str(text)[:80]!r} {len(files)} file(s)"); return True
     ch, tok, hook = channel or (None if hook else (os.getenv('LARGECAP_CHANNEL_ID') or os.getenv('VECTOR_CHANNEL_ID'))), os.getenv('DISCORD_TOKEN'), hook or os.getenv('DISCORD_WEBHOOK_URL')   # Nov 12 2026: the mega-cap screener posts to #large-cap (LARGECAP_CHANNEL_ID); the mid/small one has its own (MIDSMALL_CHANNEL_ID)
     if ch and tok: url, hdr = f'https://discord.com/api/v10/channels/{ch}/messages', {'Authorization': f'Bot {tok}'}
     elif hook: url, hdr = hook, {}
@@ -2174,10 +2177,10 @@ if __name__ == '__main__':
                     try:                                                        # Dec 17 2026 (Rey): the morning news report also goes to Discord (NEWS_CHANNEL_ID, else #large-cap); NEWS_POST=0 silences it
                         W = (json.load(open(f'{LIVE}/report_{today}/analysis.json')) or {}).get('article')
                         if W and os.getenv('NEWS_POST', '1') == '1':
-                            import market_news as MN; post_long(MN.discord_text(W), channel=os.getenv('NEWS_CHANNEL_ID') or None); print('  news report posted to Discord')
+                            import market_news as MN; post_long(MN.discord_text(W), channel=os.getenv('NEWS_CHANNEL_ID') or None, market=True); print('  news report posted to Discord')
                             try:                                                # Dec 17 2026: the regime card (tiles + history charts) under the text
                                 png = MN.regime_card(W, f'{LIVE}/report_{today}/regime_card.png')
-                                if png: post('📊 Regime card: which reads are helping today, and what history says for today’s state (gold bar).', [png], channel=os.getenv('NEWS_CHANNEL_ID') or None)
+                                if png: post('📊 Regime card: which reads are helping today, and what history says for today’s state (gold bar).', [png], channel=os.getenv('NEWS_CHANNEL_ID') or None, market=True)
                             except Exception as ex: print(f'  ! regime card: {str(ex)[:80]}')
                             try:                                                # Dec 17 2026 (Rey): the market read as two notes (headline + story, risk + good end)
                                 import story as STY
@@ -2194,7 +2197,7 @@ if __name__ == '__main__':
                                 if MP:
                                     MP['when'] = f"{pd.Timestamp(STY.session_key(sys.modules[__name__])):%a %b %-d} close"; MP['sub'] = f"As of the {MP['when']}"
                                     nf = STY.notes(MP, f'{LIVE}/report_{today}/market')
-                                    if nf: post('', nf, channel=os.getenv('NEWS_CHANNEL_ID') or None)
+                                    if nf: post('', nf, channel=os.getenv('NEWS_CHANNEL_ID') or None, market=True)
                             except Exception as ex: print(f'  ! market notes: {str(ex)[:80]}')
                     except Exception as ex: print(f'  ! news to discord: {str(ex)[:80]}')
                     st['brief'] = today; _save(st)   # Nov 11 2026: the morning report is website-only (Daily Analysis tab); never posted to Discord (Rey)
