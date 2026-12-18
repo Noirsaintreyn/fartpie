@@ -33,3 +33,16 @@ Candidate: prefer/size-up flips with flip-bar volume >= 1.5x AND >= 1 officer/di
 - Tested and NOT adopted: open-entry on gap above trigger (report_68, net zero), 13D, S&P adds, Russell window, biotech/8-K proxies, SI change, sector lead as a flat filter, any bottom-cut or hard stop (reports 75-76), trailing persistence gate (report_72).
 - Per-flip returns on the wide daily set (net 30bp): volume rule +3.17%; skip yield-TIGHTENING months +3.57% (2022-26: +3.3% vs +1.0%); insider+volume +8.0%; squeeze-hot only +12.1% (n 729, worst year -8.2%). K=10 book compounded figures are unstable (volume-only swings +9% to -51% across runs): do not quote them.
 - report_77 correction: insider+volume tilt is lumpy (top 3 winners = 62-68% of its return; -top5 +2.3% / +0.6%), so it stays a candidate, not a wired change. Squeeze-hot holds up better after removing winners but is also lumpy. Skip-tightening helps 2022-26 and hurts 2019-21: keep rates as a context line only.
+
+## Dec 17 2026: NQ noise-band leg "NB" at 3 MNQ, eval AND funded (Rey's call; reports 790 / 793 / 793b)
+**Rules (QQQ-based signals, traded on NQ / MNQ):**
+- Noise band (Zarattini-Aziz-Barbon 2024): sigma(slot) = mean over the prior 14 sessions of |price at that time of day / that day's open - 1|;
+  UB = max(today's open, prior close) x (1 + sigma). Checked at the half-hours 10:00 ... 15:30 on bar closes.
+- ENTRY: long when price is above UB AND the completed 15m vector is bull. Long-only (no shorts).
+- EXIT: when the completed 15m vector turns bear (checked at every 15m close); otherwise flat at 16:00. No VWAP or band stop.
+- SIZE: 3 MNQ (0.3 contract) in both phases; inside the algo's $1,000 daily loss stop and Lucid caps.
+**Evidence (QQQ 5m proxy x41, 0.75 pt round trip):** standalone 1 contract +3.5 / +15.0 / +6.7 NQ pts a day (2018-21 / 2022-23 / 2024-26), Sharpe 1.34 (the vector exit beats the paper's VWAP exit: 1.50 vs 1.22 long+short).
+On its own LucidFlex 50K at 3 MNQ: EVAL passed by 30/60/90d 0/6/14% (2018-21 starts), 9/27/42% (2022-25), 5/15/25% (2024-26), median 64 days to pass in 2024-26 with 61% busting;
+FUNDED alive 30/60/90d 96/91/82% | 90/65/45%, paid once 86% | 72%, $2,490 | $2,368 per funded account.
+**Not yet simulated:** the leg ADDED to the algo (needs the NQ 5m file for the algo's own legs). Nov 10 prior: the older noise leg (VWAP exit, long+short) added at 0.2 contract in both phases cut the
+eval pass rate 95 -> 84% (2018-21) / 80 -> 75% (2022-25) while passing faster (60 -> 49 / 32 -> 29 days). Expect the same direction here; run the combined sim before going live.

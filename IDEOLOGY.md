@@ -3825,3 +3825,6 @@ DECLARED BEFORE RESULTS (xs/report_793_noise_prop.py).
     and vector exit at 3-5 MNQ pays 52-86% of funded accounts at least once, $2.4-3.0k per account, in both start periods - in the same range as the algo's funded side (656: paid once 78% | 61%).
     Not yet tested: the noise band ADDED to the algo's funded account (needs the NQ 5m file for the algo's legs). Caveats: QQQ proxy x41, breaches checked at trade exits only (no intraday MAE),
     payout / scaling rules approximated.
+793c (Dec 17 2026, Rey: "wire in 3 MNQ", into the prop algo spec, eval AND funded): NB+V-VX long at 3 MNQ written into xs/CURRENT_BEST.md as a leg in both phases. Time to pass on its own
+ (LucidFlex 50K, flat size): 2024-26 starts passed within 30/60/90/180d 5 / 15 / 25 / 32%, median 64 days to pass, 61% busted (median day 48); 2022-25 9 / 27 / 42 / 53%, median 59 days;
+ 2018-21 0 / 6 / 14 / 33%, median 210 days. Combined with the algo not simulated (NQ 5m file needed).
