@@ -3640,3 +3640,12 @@ DECLARED BEFORE RESULTS (xs/report_785_volrsi.py). Read at the flip bar (the las
     in BOTH 22-23 and 24-26. RANK: favourable side first, then ratio; and VOL-RSI sorted toward the favourable side, then ratio. Whole 6-slot book, 740 verdict.
  FRESH SAMPLE: the 784 one (Yahoo 15m RTH with volume, Sep 28 - Dec 17 2026, own vector rule), HAR from Yahoo daily bars with the frozen coefficients. Must agree in direction.
  Note: VOL-RSI is related to 784's stretch (which failed), but anchored to the day's volume and scaled by expected move, not by ATR from an EMA. Wire only if the grade or a rank PASSES and the fresh sample agrees.
+785 RESULTS (xs/report_785.log). NO - VOL-RSI does not help the flips, as a grade part or as the rank, and the fresh sample shows nothing.
+ Flips mostly fire well above VWAP: median VOL-RSI(HAR) 73 in 2019-21 (IV-proxy line 64; the two lines correlate 0.94; HAR line vs 784 stretch 0.61).
+ Buckets (taken, mean per trade) <30 / 30-50 / 50-70 / >70: 19-21 -0.53 / +0.57 / +0.51 / +0.63%; 22-23 +0.53 / +0.37 / +0.17 / +0.18%; 24-26 +1.28 (n 54) / +0.49 / +0.41 / +0.18% - flips BELOW VWAP
+    were the worst in 2019-21 and the best since; the high side (CONTROL, picked on 2019-21 by +0.08pp) reverses after: taken on-minus-off +0.18 / -0.12 / -0.37pp.
+ GRADE: FG5 spread +0.83 / +0.54 / -0.20pp vs FG +0.56 / +0.34 / +0.28pp - inverted in 24-26 -> fail.
+ RANK: favourable side first +30.4% / Sharpe 1.47 / DD -24.4% (1/3 eras, P 22%, fail); VOL-RSI high first +23.9% / 1.22 (fail). LIVE +33.7% / 1.56 / -23.0%.
+ FRESH (113 names, 1,446 flips, Sep 28 - Dec 17 2026): favourable side +0.03% vs +0.00% (P 57%); <30 bucket -0.01% (n 62), IV-proxy <30 -0.45% (n 43) - the 2024-26 "below VWAP is best" does not carry.
+ READ: where a flip sits against the day's VWAP and expected move carries no stable information about the trade; same family as 782-784 (stretch), same answer. Nothing wired.
+ Per-name IV history is still missing; an IV line with real implied vol needs a daily ATM-IV pull first (the Webull options log could start one).

@@ -1,0 +1,35 @@
+785: 17032 candidates with VOL-RSI(HAR), 17032 with VOL-RSI(IV proxy). Median 2019-21: HAR 73.0, IVp 63.9; corr(HAR, IVp) 0.94; corr(HAR line, 784 stretch) 0.61
+
+  VOL-RSI(HAR) buckets:
+   cand  19-21: <30 -0.21% w25% n67 | 30-50 +0.78% w36% n433 | 50-70 +0.44% w32% n1053 | >70 +0.67% w36% n1977
+   cand  22-23: <30 +0.38% w34% n99 | 30-50 +0.53% w33% n531 | 50-70 +0.12% w31% n1200 | >70 +0.13% w31% n2378
+   cand  24-26: <30 +0.11% w32% n161 | 30-50 +0.39% w32% n1300 | 50-70 +0.28% w31% n2857 | >70 +0.19% w34% n4976
+   taken 19-21: <30 -0.53% w20% n46 | 30-50 +0.57% w33% n168 | 50-70 +0.51% w29% n299 | >70 +0.63% w37% n632
+   taken 22-23: <30 +0.53% w31% n65 | 30-50 +0.37% w36% n175 | 50-70 +0.17% w31% n289 | >70 +0.18% w32% n578
+   taken 24-26: <30 +1.28% w41% n54 | 30-50 +0.49% w34% n275 | 50-70 +0.41% w28% n427 | >70 +0.18% w35% n743
+
+  VOL-RSI(IV proxy) buckets:
+   cand  19-21: <30 -0.10% w32% n25 | 30-50 +0.68% w35% n475 | 50-70 +0.46% w32% n1885 | >70 +0.81% w39% n1145
+   cand  22-23: <30 +0.86% w33% n33 | 30-50 +0.48% w33% n597 | 50-70 +0.07% w29% n1820 | >70 +0.18% w33% n1758
+   cand  24-26: <30 +0.88% w40% n55 | 30-50 +0.34% w31% n1406 | 50-70 +0.25% w31% n4649 | >70 +0.19% w34% n3184
+   taken 19-21: <30 -0.67% w21% n19 | 30-50 +0.43% w31% n195 | 50-70 +0.47% w32% n534 | >70 +0.76% w39% n397
+   taken 22-23: <30 +1.15% w30% n20 | 30-50 +0.35% w35% n220 | 50-70 +0.04% w29% n416 | >70 +0.30% w34% n451
+   taken 24-26: <30 +2.97% w43% n21 | 30-50 +0.46% w35% n308 | 50-70 +0.36% w30% n683 | >70 +0.14% w36% n487
+
+  favourable side from 2019-21: high (median 73.0: above +0.64% vs at/below +0.56%)
+   taken part on minus off: 19-21 +0.18pp | 22-23 -0.12pp | 24-26 -0.37pp
+   taken FG  (3-4 minus 0-1): 19-21 +0.56pp | 22-23 +0.34pp | 24-26 +0.28pp
+   taken FG5 (4-5 minus 0-1): 19-21 +0.83pp | 22-23 +0.54pp | 24-26 -0.20pp
+   cand  part on minus off: 19-21 +0.08pp | 22-23 -0.22pp | 24-26 -0.17pp
+   cand  FG  (3-4 minus 0-1): 19-21 +0.61pp | 22-23 -0.09pp | 24-26 +0.15pp
+   cand  FG5 (4-5 minus 0-1): 19-21 +0.79pp | 22-23 -0.15pp | 24-26 +0.16pp
+
+  BOOKS (6 slots)
+  LIVE (ratio order)                 trades 3751 | CAGR +33.7% Sharpe 1.56 maxDD -23.0% | 19-21 +48.1% 22-23 +20.7% 24-26 +31.7%
+  RANK favourable VOL-RSI side first trades 3755 | CAGR +30.4% Sharpe 1.47 maxDD -24.4% | 19-21 +44.2% 22-23 +23.7% 24-26 +24.3% | eras 1/3 P 22% -> fail
+  RANK VOL-RSI high first            trades 3729 | CAGR +23.9% Sharpe 1.22 maxDD -23.8% | 19-21 +34.9% 22-23 +19.3% 24-26 +18.5% | eras 0/3 P 3% -> fail
+
+  FRESH SAMPLE (113 names, 1446 flips, 2026-09-28 to 2026-12-17): favourable side +0.03% w34% n788 vs other +0.00% w27% n658 -> +0.03pp
+   VOL-RSI(HAR) buckets: <30 -0.01% w23% n62 | 30-50 -0.07% w23% n126 | 50-70 +0.04% w29% n374 | >70 +0.02% w33% n884
+   VOL-RSI(IV proxy) buckets: <30 -0.45% w23% n43 | 30-50 +0.07% w23% n145 | 50-70 +0.03% w30% n586 | >70 +0.03% w34% n672
+   bootstrap P(favourable side better) 57%
