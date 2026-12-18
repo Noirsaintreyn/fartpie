@@ -3649,3 +3649,14 @@ DECLARED BEFORE RESULTS (xs/report_785_volrsi.py). Read at the flip bar (the las
  FRESH (113 names, 1,446 flips, Sep 28 - Dec 17 2026): favourable side +0.03% vs +0.00% (P 57%); <30 bucket -0.01% (n 62), IV-proxy <30 -0.45% (n 43) - the 2024-26 "below VWAP is best" does not carry.
  READ: where a flip sits against the day's VWAP and expected move carries no stable information about the trade; same family as 782-784 (stretch), same answer. Nothing wired.
  Per-name IV history is still missing; an IV line with real implied vol needs a daily ATM-IV pull first (the Webull options log could start one).
+
+## 786 (Dec 17 2026) The 300-flip lookback fed the 782-785 reads (Rey: "and no 300 lookback on the flips feeding it these?")
+Why it could work where the fixed rules failed: 782-785 found reads whose SIDE flips between regimes (stretch / below-VWAP hurt or helped depending on the years). A lookback that re-learns the side
+ from the last 300 finished flips could follow that. 781 already showed lookbacks fail on the note's inputs; this feeds the new reads.
+DECLARED BEFORE RESULTS (xs/report_786_lookback_reads.py). Flips = live-gated candidates (t713A from 2019-08). Inputs at the flip: STRETCH (EMA20, ATR), distance to EMA9 (ATR), above EMA20, above EMA200,
+ VOL-RSI (HAR), VOL-RSI (IV proxy), above the 1-day and 1-week pivot-high AVWAP, distance above the 1-day pivot-low AVWAP (ATR).
+ Every Monday, refit on the last 300 flips that had EXITED before that week (point in time); score that week's flips. Also 1,000 as a check.
+ Models: SIGN-300 - per read, the side (sign of its rank correlation with the trade's return) in the window; score = sum of side x the flip's percentile in the window. LOGIT-300 - as 781 (C 1, WIN label).
+ Read-outs per era (19-21 / 22-23 / 24-26, all out of sample): AUC for WIN, top 20% by score vs the rest (mean return, win), how often each read's learned side flips.
+ Book: score first then ratio, and skip flips scoring in the window's bottom 20%; whole 6-slot book, 740 verdict.
+ Pass = top 20% beats the rest in BOTH 22-23 and 24-26 AND a book variant passes.
