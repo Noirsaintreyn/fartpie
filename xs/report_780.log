@@ -1,0 +1,24 @@
+780: 16654 candidates with every input; win rate 32.7%; by year 2019:364 2020:1233 2021:1882 2022:1974 2023:2109 2024:3380 2025:3557 2026:2155
+    tune LOGIT 0.01: LOYO AUC 0.542
+    tune LOGIT 0.1: LOYO AUC 0.545
+    tune LOGIT 1.0: LOYO AUC 0.546
+    tune GBM (2, 100): LOYO AUC 0.559
+    tune GBM (2, 300): LOYO AUC 0.551
+    tune GBM (3, 100): LOYO AUC 0.551
+    tune GBM (3, 300): LOYO AUC 0.541
+FROZEN (fit 2019-21, judged on later eras)
+  GRADES 19-21 in-sample AUC 0.550 Brier skill +0.008 | pred/actual win by quintile 30%/29% 33%/34% 35%/35% 37%/37% 41%/40% | top20% +1.05% win 40% vs rest +0.50%
+  GRADES 22-23           AUC 0.502 Brier skill -0.008 | pred/actual win by quintile 30%/32% 34%/34% 35%/27% 38%/33% 42%/32% | top20% +0.11% win 32% vs rest +0.25%
+  GRADES 24-26           AUC 0.531 Brier skill +0.000 | pred/actual win by quintile 31%/31% 33%/28% 34%/33% 37%/33% 41%/37% | top20% +0.42% win 37% vs rest +0.22%
+  LOGIT  19-21 in-sample AUC 0.585 Brier skill +0.022 | pred/actual win by quintile 26%/27% 31%/31% 34%/33% 38%/39% 46%/45% | top20% +1.22% win 45% vs rest +0.46%
+  LOGIT  22-23           AUC 0.545 Brier skill -0.003 | pred/actual win by quintile 26%/27% 32%/29% 35%/33% 40%/34% 46%/36% | top20% +0.12% win 36% vs rest +0.25%
+  LOGIT  24-26           AUC 0.564 Brier skill -0.002 | pred/actual win by quintile 27%/28% 33%/28% 38%/31% 42%/33% 49%/42% | top20% +0.43% win 42% vs rest +0.22%
+  GBM    19-21 in-sample AUC 0.650 Brier skill +0.053 | pred/actual win by quintile 27%/19% 31%/29% 34%/34% 38%/41% 46%/54% | top20% +1.50% win 54% vs rest +0.39%
+  GBM    22-23           AUC 0.547 Brier skill -0.026 | pred/actual win by quintile 28%/26% 33%/31% 39%/32% 45%/32% 51%/37% | top20% +0.37% win 37% vs rest +0.18%
+  GBM    24-26           AUC 0.546 Brier skill -0.015 | pred/actual win by quintile 29%/27% 33%/31% 37%/32% 42%/34% 50%/38% | top20% +0.41% win 38% vs rest +0.22%
+WALK-FORWARD (refit each year on all earlier years)
+  GRADES 2022 AUC 0.549 skill -0.009 | 2023 AUC 0.502 skill -0.004 | 2024 AUC 0.524 skill -0.000 | 2025 AUC 0.532 skill +0.003 | 2026 AUC 0.570 skill +0.009
+  LOGIT  2022 AUC 0.555 skill -0.014 | 2023 AUC 0.578 skill +0.012 | 2024 AUC 0.525 skill -0.023 | 2025 AUC 0.542 skill -0.005 | 2026 AUC 0.606 skill +0.018
+  GBM    2022 AUC 0.569 skill -0.068 | 2023 AUC 0.582 skill +0.013 | 2024 AUC 0.532 skill -0.006 | 2025 AUC 0.538 skill -0.006 | 2026 AUC 0.586 skill +0.016
+BETTER THAN THE GRADES in both test eras: LOGIT no | GBM no
+  LOGIT coefficients (2019-21, standardised): PEERS -0.282, ATRP15 +0.212, RVOL15 +0.125, YZ -0.123, H1 +0.107, BONDW +0.100, SPYBULL +0.095, CRTIGHT +0.088, HARX -0.088, APLUS -0.065, HYIEF -0.055, VIXCALM +0.023, DISPLOW +0.015, LRATIO +0.010, HARREL +0.008, GROWTHOK -0.002, NOINFL +0.002
