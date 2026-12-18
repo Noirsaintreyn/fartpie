@@ -3788,3 +3788,19 @@ DECLARED BEFORE RESULTS (xs/report_792_flip_consolidation.py). Every 15m RTH bar
     better (19-21 +42.8 vs +48.1, 22-23 +26.5 vs +20.7, 24-26 +34.3 vs +31.7), bootstrap P 64% - fails the 80% bar.
  READ: matches the paper's own logic and the Nov 4 NQ result - a move that starts inside the normal noise range is mostly noise; flips that come out of trending action or clear the band carry
     the follow-through. Lead only: skipping consolidated-and-still-inside flips would need a fresh-sample check (Yahoo last 60 days, as 784) before it goes near the live book.
+
+## 793 (Dec 17 2026) Noise band remodelled for prop-firm convexity, with a VECTOR exit instead of the VWAP exit (Rey: "remodel it for prop firm convexity and try vector exit instead of VWAP exit")
+Ledger: Nov 4 (nq_noise_area.py) ran a vector-exit variant standalone (Sharpe ~1.25); Nov 10 put the VWAP version in the old prop harness (fails alone, hurts the eval). The full prop harness
+ needs the NQ 5m file, which is gone from the workspace, so this uses a SELF-CONTAINED LucidFlex 50K sim on the strategy's own trades (QQQ 5m proxy x41, NQ points, 0.75 pt per round trip per mini, $20/pt).
+DECLARED BEFORE RESULTS (xs/report_793_noise_prop.py).
+ Strategies (entries = the paper's noise-band breaks at :00 / :30 from 10:00):
+   NB-VWAP  paper exit (max(UB, VWAP) trail), flat at 16:00.
+   NB-VX    exit when the completed 15m vector (QQQ 15m from the 5m bars, vector_pine) is against the position, checked at every 15m close; no VWAP / band stop; flat at 16:00.
+   NB+V-VX  as NB-VX, but enter only if the 15m vector already agrees with the break.
+   each long+short and long-only.
+ Prop overlays (the convexity levers): size 1 / 2 / 3 minis; eval policy FLAT or E2 (size x clip(c^2, .3, 1), c = cushion above the floor / $2,000: press when far from the floor,
+   shrink near it - the loss is capped at the fee); $1,000 daily loss stop (no new trades after -$1,000 realized).
+ LucidFlex 50K rules: eval +$3,000 target, $2,000 EOD trailing MLL, consistency 50% (best day <= half the profit; 40% as info); funded: EOD trailing MLL locked at $50,100 at the first payout request,
+   payout when 5 days >= $150 since the last one and 50% of profit >= $500, paid min(50% of profit, $2,000), size cap 2 / 3 / 4 minis at profit < $1,500 / < $3,000 / above (approximation), 5 payouts max, fee $89.
+ Starts every 2nd trading day; eval and funded judged SEPARATELY (Rey's rule): eval = share passed / busted / still running at 30 / 60 / 90 days; funded = share alive at 30 / 60 / 90 days after funding,
+   paid at least once, payouts and $ per funded account. Variants are picked on 2018-21 starts only (eval by pass-by-90d, funded by $ paid per account) and reported on 2022-25 starts + 2026.
