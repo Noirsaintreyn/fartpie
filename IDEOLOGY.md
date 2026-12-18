@@ -3556,3 +3556,27 @@ DECLARED BEFORE RESULTS (xs/report_781_lookback_model.py). Same flips, label and
  Brier skill is NEGATIVE for every model x lookback x era (worse than just using the lookback's win rate); LOGIT on the last 300 flips predicts 5%-76% while the actual win rate is flat 29-34% (24-26) = fitting noise. AUC 2024-26: GRADES-LB 0.49-0.53, LOGIT 0.49-0.50, GBM 0.48-0.51 (vs 0.56 for the 2019-21 fixed LOGIT in 780).
  Only 2022-23 shows ranking (LOGIT N2000 / 12M AUC 0.553, top 20% +0.73% win 40-41% vs +0.09-0.10%) and it vanishes in 2024-26 (top 20% -0.07% / +0.05% vs +0.31-0.34%).
  READ: recent windows do not capture a regime-specific boundary between winners and losers; they mostly refit noise (shorter = worse). What little structure exists (sector leader, ATRP, flip volume, 10-year) is slow-moving, which is why the longer fixed fit ranked better than any lookback. Closes the model route for trade probability on these inputs.
+
+## 782 (Dec 17 2026) Which EMA is the most accurate? (Rey: "add an EMA to the chart and backtest the best, most accurate EMAs")
+Ledger: the Discord signal chart and the Lock-in chart draw EMA50 / EMA200 on 15m bars, chosen by habit, never tested. No earlier test used an EMA as a flip filter or as a level.
+DECLARED BEFORE RESULTS (xs/report_782_ema.py). Data: the 54 large-cap names' 15m RTH bars (lse_ohlcv_cache, 2018-2026); flips = the live-gated candidates (t713A, entries from 2019-08) and the trades the 6-slot book took, at their own vector exits.
+ EMAs on 15m closes (continuous across days): 9, 20, 21, 34, 50, 89, 100, 200, plus off-round neighbours 17, 24, 45, 55, 180, 220 for the attention check. Read at the last completed bar before the entry.
+ "Most accurate" means two things, both tested:
+ A) SEPARATOR - mechanism: an EMA is the trend's average cost; a flip on the right side of a rising long EMA trades with the larger trend, a flip under it is a counter-trend bounce.
+    Per EMA: mean return of flips closing ABOVE minus BELOW it (and above + EMA rising over the last 4 bars), per era (19-21 train / 22-23 / 24-26), candidates and taken trades.
+    The best EMA is picked on 2019-21 only. It is then run as a book rule: skip flips that close below it (6 slots, ratio order), judged on the whole book with the 740 verdict
+    (Sharpe higher, max drawdown no worse, at least 2 of 3 eras better, bootstrap P >= 80%). Doing worse in 2022 is not a reason to reject it.
+ B) RESPECT (the chart use) - mechanism: if traders watch an EMA, price that pulls back to it should hold it more often than a line that is not watched.
+    Event: in a 15m bull vector, a bar whose low touches the EMA after closing above it. HOLD = the next 4 bars all close above the EMA. Null 1: the same EMA moved 0.5 ATR lower
+    (same shape, nobody watches it). Null 2: off-round lengths next to the popular ones (17 vs 20/21, 45/55 vs 50, 180/220 vs 200). An EMA is "respected" only if it holds more
+    often than both nulls in all three eras.
+ The chart keeps whichever EMA passes; if none passes, the chart keeps 50 / 200 and the note says the lines are context, not levels.
+
+## 783 (Dec 17 2026) Anchored VWAP from pivots: does it help the flips? (Rey: "should we do VWAP from pivots, does that help")
+DECLARED BEFORE RESULTS (xs/report_783_avwap.py). Same names, bars, flips, eras and book rule as 782.
+ Pivots on 15m RTH bars: a pivot HIGH is a bar whose high is the highest of the 26 bars on each side (one session); it is known only 26 bars later (no look-ahead). Same for pivot LOWS.
+ Secondary: 130-bar (one week) pivots. AVWAP = sum(typical price x volume) / sum(volume) from the last KNOWN pivot to the flip bar.
+ H1 (primary) - trapped supply: buyers since the last swing HIGH are underwater while price is below the AVWAP from that high and sell into rallies at break-even.
+    Flips that close ABOVE the pivot-high AVWAP should do better than flips below it.
+ H2 - stretch: flips far above the pivot-LOW AVWAP (more than 2 ATR) have already moved; flips near it (within 1 ATR) are early. Near should beat far.
+ Read-outs as 782 A: per era, candidates and taken trades; then the book rule "skip flips below the pivot-high AVWAP", same verdict. No exit change: exits stay the vector stop.
