@@ -3926,3 +3926,11 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  799 FAIL. Cap 0.75: +32.9% / -17.9%, Sharpe 1.68, 1/3 eras, P 27%; it blocked 498 entries whose mean return was +0.59% (win 38%), about 2x the average trade (+0.30%).
    0.60: +19.0% / -26.5%; 0.85: +33.2% / -21.0% (the 81 trades it blocks averaged +1.00%, win 52%). READ: correlated names flipping together = a sector wave, and the waves are where the book
    earns; capping them removes the best trades and does not even lower drawdown (worse at every threshold). Nothing wired.
+
+800 DECLARED (Rey, Dec 18: "can u test rupl on small caps" - 798's capital gains overhang on the sub-$5 book).
+ SETS: 772's rebuilt sub-$5 daily flips (flips772: 1,807 gated flips, 261 names, 2019 -> Dec 2026; buy the flip close, sell the close of the day the vector turns bear, 40bp) and its book
+ (GROUP = base5 score >= cut, 8 slots, score order, booked at exit, 1/99% winsorized; BASE 149 trades +37.0% / -47.8%).
+ MEASURE: same CGO as 798 on split-adjusted daily prices and volume (turnover-weighted cost basis, V = 0.8% x volume / 250d mean, cap 20%), value at the prior day's close. Info: close / 250d VWAP - 1.
+ Terciles cut on 2019-21 gated flips. Small-cap holders under water = bag holders selling into rallies (overhead supply), which may matter more here than in large caps.
+ TWO DIRECTIONS declared because 798 came out reversed: A = skip bottom third (Grinblatt-Han), B = skip top third (798's sign). Book PASS = 740 verdict vs BASE (two looks: read P with that in mind).
+ Per-flip read on all 1,807: mean, median, win, P(peak >= +100%) (runners, what Rey cares about here) by tercile by era. The book has ~150 trades: a book result is weak either way.
