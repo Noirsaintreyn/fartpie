@@ -3673,3 +3673,18 @@ DECLARED BEFORE RESULTS (xs/report_786_lookback_reads.py). Flips = live-gated ca
  Books (6 slots): LIVE +33.7% / Sharpe 1.56 / DD -23.0%. Best variants: ONLINE-EW skip bottom 20% +29.6% / 1.45 / DD -30.6% (fail), ONLINE-EW first +27.4% / 1.31 (fail), SIGN-300 skip +26.1% / 1.31 (fail);
     the rest +20-25%. 0-1 of 3 eras better for every variant.
  READ: same wall as 728 / 780 / 781 - these reads describe where the flip sits, and where it sits does not decide whether it runs. Ratio order stays the slot rule; no model on these reads.
+
+## 787 (Dec 17 2026) Everything + a regime reader (HMM, Hurst) + a state machine, on a lookback (Rey: "300 on everything, maybe a state machine, feed the model an HMM to read regime and Hurst,
+## and the macro things on the market grade and the flip grade with ATRP and all that")
+Ledger: HMM as a flip gate failed before (462 on options features, 1397 market HMM, 515 stock HMM only for sub-$5 doubles); Hurst / roughness as NQ leg gates failed (179); 780 / 781 / 786 models on parts
+ of these inputs failed. NEW here: all inputs at once, the regime reader as an INPUT and as a ROUTER (one learner per regime state), and the stock's own short-horizon Hurst (persistence thesis).
+DECLARED BEFORE RESULTS (xs/report_787_regime_model.py). Flips = live-gated candidates (t713A from 2019-08), point in time (a flip joins the training data only after it exits). Weekly refit.
+ Inputs: MACRO - SPYBULL, VIXCALM, GROWTHOK, NOINFL, NORATEVOL, NODISCOUNT, DISPLOW, HYIEF, BRKHI, VIXTS, CRTIGHT, NOEVENT, HARREL, BONDW, market GRADE.
+    FLIP - ATRP15, flip-bar volume, HAR ratio, Yang-Zhang, flip grade, options RATIO, 1h track, and the 782-785 reads (EMA9 / EMA20 distance, above EMA20 / EMA200, VOL-RSI HAR, pivot AVWAPs).
+    REGIME - HMM: 3-state Gaussian on SPY daily (log return, log 5-day realized vol, 20-day return), refit monthly on the trailing 750 days, FORWARD-FILTERED probabilities at the prior close,
+    states ordered by their mean vol (calm / mid / stress) so the labels stay put. Hurst (DFA): SPY daily over 120 days; the stock's own 15m returns over the 260 RTH bars before the flip.
+ Mechanism check first (persistence thesis): flips when the stock's 15m Hurst > 0.5 (moves persist) should follow through better than < 0.5 (moves revert). Per era, candidates and taken.
+ Models: STATE-300 (state machine) - the flip's HMM state picks a logistic model trained on the last 300 exited flips that fired in that SAME state; ALL-300 - one logistic on the last 300 flips,
+    all inputs; GBM-1000 - gradient boosting (depth 2, 100 trees, min leaf 30) on the last 1,000 flips, label RUNNER (window top 10%), all inputs incl. the regime ones.
+ Read-outs and pass rule as 786: AUC, top 20% vs rest (mean, win, runners) per era; books score-first and skip-bottom-20%, 740 verdict. Pass = top 20% beats the rest in BOTH 22-23 and 24-26
+    AND a book passes. Also reported: the HMM state's own per-era flip returns (is the regime reader itself informative?).
