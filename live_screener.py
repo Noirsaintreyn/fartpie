@@ -371,6 +371,8 @@ def name_gate_blocks(t):
     """True when the 404 N2 gate keeps this new entry out of the book (state at the close before the entry day; unknown never blocks)."""
     if not NAMEGATE or RG.OFF or t['tk'] == 'QQQ' or pd.Timestamp(t['t0']) < NAMEGATE_START: return False
     return RG.name_gate_at(NAME_STATES.get(t['tk']), t['t0']) is False
+ONE_PER_NAME = os.getenv('ONE_PER_NAME', '1') == '1'                         # Dec 17 2026 (Rey: take the doubles off): a name holds at most one slot (15m and 1h no longer both); ONE_PER_NAME=0 allows doubles again
+ONE_NAME_START = pd.Timestamp(os.getenv('ONE_NAME_START', '2026-12-18 04:00'))   # new entries from here; positions already open keep their slots
 BREAKER = float(os.getenv('BREAKER', '0.08'))                               # Dec 17 2026: back ON by default (report 789: same CAGR, max DD -16% vs -23% off; the Mac's version). Nov 27 2026: was OFF by default (Rey: it was blocking new positions; set BREAKER=0.08 to turn it back on). Oct 20 2026: no new entries while the book is > 8% below its 20-day high
 BREAKER_START = pd.Timestamp(os.getenv('BREAKER_START', '2026-10-13 09:30'))   # (realized P&L of closed trades, 28 calendar days; existing positions keep their stops)
 def breaker_on(out, t0):
@@ -440,12 +442,13 @@ def allocate(trades):
     """SLOTS shared by every ticker and both tracks, first come first served (same as the backtest sim, deterministic ties)."""
     trades = sorted(trades, key=lambda t: (t['t0'], -t.get('ratio', 0) if TIE_RATIO else 0, t['track'] != '15m', t['tk'])); op, out = [], []
     for t in trades:
-        op = [x for x in op if x > t['t0']]
-        if t.get('forced'): op.append(t['t1']); out.append(t); continue           # open position already in the ledger: it holds its slot
+        op = [x for x in op if x[0] > t['t0']]
+        if t.get('forced'): op.append((t['t1'], t['tk'])); out.append(t); continue   # open position already in the ledger: it holds its slot
         if len(op) < slots_at(t['t0']):
+            if ONE_PER_NAME and pd.Timestamp(t['t0']) >= ONE_NAME_START and any(k == t['tk'] for _, k in op): t['blocked'] = 'dup'; continue   # Dec 17 2026: one slot per name (15m first)
             if pd.Timestamp(t['t0']) >= BREAKER_START and breaker_on(out, t['t0']): t['blocked'] = True; continue
             if name_gate_blocks(t): t['blocked'] = 'gate'; continue            # Dec 10 2026: own-vol gate closed -> the slot stays free for the next flip
-            op.append(t['t1']); out.append(t)
+            op.append((t['t1'], t['tk'])); out.append(t)
     return out
 
 def scan(args):
