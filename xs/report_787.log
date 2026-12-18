@@ -1,0 +1,30 @@
+Crumb fetch rate-limited (HTTP 429), continuing without crumb
+787: 17032 candidates; macro reads present 100%
+  HMM state share (calm/mid/stress): 43%/41%/16%; stock Hurst median 0.633, SPY Hurst median 0.644
+
+  MECHANISM CHECK - stock 15m Hurst > 0.5 (persistent) vs < 0.5:
+   cand  19-21 >0.5 +0.59% w35% n3403 vs <0.5 +0.82% w35% n127 | 22-23 >0.5 +0.18% w31% n4112 vs <0.5 +0.52% w40% n96 | 24-26 >0.5 +0.26% w32% n9102 vs <0.5 -0.48% w30% n192
+   taken 19-21 >0.5 +0.51% w34% n1095 vs <0.5 +1.22% w40% n50 | 22-23 >0.5 +0.21% w32% n1078 vs <0.5 +0.64% w31% n29 | 24-26 >0.5 +0.36% w33% n1463 vs <0.5 -0.47% w31% n36
+  SPY daily Hurst > 0.5 vs < 0.5 (candidates): 19-21 +0.60% w34% n3235 vs +0.63% w44% n295 | 22-23 +0.17% w31% n4121 vs +1.09% w47% n87 | 24-26 +0.26% w32% n8874 vs +0.06% w33% n420
+  HMM state (candidates / taken): 19-21 calm +0.24/+0.27 (n1442), mid +1.08/+1.06 (n1603), stress +0.08/-0.06 (n485) | 22-23 calm +0.30/+0.34 (n1007), mid +0.15/+0.24 (n2574), stress +0.13/+0.04 (n627) | 24-26 calm +0.19/+0.20 (n4921), mid +0.37/+0.28 (n2780), stress +0.22/+0.92 (n1593)
+
+  STATE300
+   cand  19-21 AUC 0.503 top20 +0.11% w30% vs rest +0.75% w36% runners 7% | 22-23 AUC 0.499 top20 +0.46% w32% vs rest +0.11% w31% runners 14% | 24-26 AUC 0.519 top20 +0.35% w35% vs rest +0.22% w32% runners 11%
+   taken 19-21 AUC 0.487 top20 -0.26% w31% vs rest +0.78% w35% runners 6% | 22-23 AUC 0.478 top20 +0.26% w30% vs rest +0.22% w33% runners 12% | 24-26 AUC 0.514 top20 +0.54% w37% vs rest +0.29% w32% runners 11%
+
+  ALL300
+   cand  19-21 AUC 0.504 top20 +0.39% w33% vs rest +0.68% w35% runners 10% | 22-23 AUC 0.494 top20 +0.44% w33% vs rest +0.12% w31% runners 12% | 24-26 AUC 0.500 top20 +0.23% w31% vs rest +0.25% w33% runners 10%
+   taken 19-21 AUC 0.522 top20 +0.54% w37% vs rest +0.57% w33% runners 11% | 22-23 AUC 0.478 top20 +0.59% w36% vs rest +0.13% w31% runners 12% | 24-26 AUC 0.495 top20 +0.07% w30% vs rest +0.41% w34% runners 9%
+
+  GBM1000
+   cand  19-21 AUC 0.478 top20 +0.27% w28% vs rest +0.65% w34% runners 10% | 22-23 AUC 0.512 top20 +0.32% w33% vs rest +0.15% w31% runners 12% | 24-26 AUC 0.485 top20 -0.03% w30% vs rest +0.32% w33% runners 10%
+   taken 19-21 AUC 0.466 top20 -0.38% w25% vs rest +0.72% w34% runners 8% | 22-23 AUC 0.526 top20 +0.45% w35% vs rest +0.17% w31% runners 12% | 24-26 AUC 0.478 top20 -0.30% w27% vs rest +0.51% w35% runners 9%
+
+  BOOKS (6 slots)
+  LIVE (ratio order)         trades 3751 | CAGR +33.7% Sharpe 1.56 maxDD -23.0% | 19-21 +48.1% 22-23 +20.7% 24-26 +31.7%
+  STATE300 first             trades 3725 | CAGR +23.0% Sharpe 1.13 maxDD -25.9% | 19-21 +38.3% 22-23 +20.4% 24-26 +13.0% | eras 0/3 P 0% -> fail
+  STATE300 skip bottom 20%   trades 3520 | CAGR +23.7% Sharpe 1.22 maxDD -35.1% | 19-21 +43.5% 22-23 +6.4% 24-26 +21.3% | eras 0/3 P 3% -> fail
+  ALL300 first               trades 3744 | CAGR +22.3% Sharpe 1.12 maxDD -24.0% | 19-21 +48.7% 22-23 +18.4% 24-26 +5.9% | eras 1/3 P 0% -> fail
+  ALL300 skip bottom 20%     trades 3474 | CAGR +28.2% Sharpe 1.30 maxDD -28.0% | 19-21 +53.1% 22-23 +11.7% 24-26 +21.7% | eras 1/3 P 8% -> fail
+  GBM1000 first              trades 3795 | CAGR +21.4% Sharpe 1.06 maxDD -23.9% | 19-21 +43.7% 22-23 +19.9% 24-26 +6.1% | eras 0/3 P 0% -> fail
+  GBM1000 skip bottom 20%    trades 3591 | CAGR +27.5% Sharpe 1.29 maxDD -30.5% | 19-21 +43.6% 22-23 +17.2% 24-26 +22.4% | eras 0/3 P 5% -> fail

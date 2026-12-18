@@ -3688,3 +3688,14 @@ DECLARED BEFORE RESULTS (xs/report_787_regime_model.py). Flips = live-gated cand
     all inputs; GBM-1000 - gradient boosting (depth 2, 100 trees, min leaf 30) on the last 1,000 flips, label RUNNER (window top 10%), all inputs incl. the regime ones.
  Read-outs and pass rule as 786: AUC, top 20% vs rest (mean, win, runners) per era; books score-first and skip-bottom-20%, 740 verdict. Pass = top 20% beats the rest in BOTH 22-23 and 24-26
     AND a book passes. Also reported: the HMM state's own per-era flip returns (is the regime reader itself informative?).
+787 RESULTS (xs/report_787.log). NO - the regime reader does not rescue the model; every book fails.
+ Regime reader on its own: HMM state shares calm / mid / stress 43 / 41 / 16%. Best state changes every era (candidates: 19-21 mid +1.08%, 22-23 calm +0.30%, 24-26 mid +0.37%; taken 24-26 stress +0.92%).
+ Persistence check: the stock's 15m DFA Hurst is above 0.5 for 96% of flips (median 0.63, so it barely separates anything); the few below 0.5 did better in 19-21 / 22-23 and worse in 24-26 (n 96-192).
+    SPY daily Hurst: same story (median 0.64). Mechanism not supported.
+ Models (point in time, weekly refit), top 20% vs rest:
+    STATE-300 (state machine, a learner per HMM state): candidates +0.11 vs +0.75% (19-21) / +0.46 vs +0.11% (22-23) / +0.35 vs +0.22% (24-26); taken -0.26 vs +0.78 / +0.26 vs +0.22 / +0.54 vs +0.29%;
+       runners in its top 20%: 7 / 14 / 11% (base 10). The only model on the right side in BOTH recent eras - but badly backwards in 2019-21, AUC 0.48-0.52.
+    ALL-300: +0.39 vs +0.68 / +0.44 vs +0.12 / +0.23 vs +0.25% (candidates). GBM-1000 (runner): -0.03 vs +0.32% in 24-26.
+ Books (6 slots): LIVE +33.7% / 1.56 / -23.0%; STATE-300 first +23.0% / 1.13 (24-26 +13.0% vs +31.7%), skip +23.7% / DD -35.1%; ALL-300 skip +28.2% / 1.30; GBM-1000 skip +27.5% / 1.29. All fail (0-1 of 3 eras).
+ READ: a per-regime lookback ranks recent flips a little (STATE-300 top 20% +0.13 to +0.35pp in 22-26), but as the slot rule it loses to ratio order by 10+ points a year. Adding everything + HMM + Hurst
+    did not change the 728 / 780 / 781 / 786 wall. Ratio order stays.
