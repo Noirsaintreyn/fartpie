@@ -1,0 +1,23 @@
+792: 17032 candidates; groups: COILED 16%, CONSOL-IN 53%, BREAK-ONLY 16%, NEITHER 13%, na 3%
+
+  cand
+   COILED     2019-21 +0.53% w37% n560 | 22-23 -0.01% w31% n726 | 24-26 +0.16% w35% n1467
+   CONSOL-IN  2019-21 +0.44% w32% n1804 | 22-23 +0.13% w29% n2210 | 24-26 +0.27% w31% n4966
+   BREAK-ONLY 2019-21 +1.19% w41% n600 | 22-23 +0.13% w34% n701 | 24-26 +0.31% w36% n1352
+   NEITHER    2019-21 +0.41% w34% n469 | 22-23 +0.55% w35% n495 | 24-26 +0.25% w32% n1176
+   consolidation (any) minus not: 2019-21 -0.38pp | 22-23 -0.21pp | 24-26 -0.04pp
+   flip above the band minus inside: 2019-21 +0.42pp | 22-23 -0.12pp | 24-26 -0.04pp
+
+  taken
+   COILED     2019-21 +0.24% w35% n155 | 22-23 +0.27% w35% n162 | 24-26 +0.01% w33% n216
+   CONSOL-IN  2019-21 +0.38% w31% n603 | 22-23 +0.08% w30% n589 | 24-26 +0.31% w30% n809
+   BREAK-ONLY 2019-21 +1.53% w38% n151 | 22-23 +0.46% w37% n141 | 24-26 +0.49% w38% n198
+   NEITHER    2019-21 +0.42% w35% n212 | 22-23 +0.36% w31% n201 | 24-26 +0.66% w37% n231
+   consolidation (any) minus not: 2019-21 -0.53pp | 22-23 -0.28pp | 24-26 -0.33pp
+   flip above the band minus inside: 2019-21 +0.47pp | 22-23 +0.18pp | 24-26 -0.18pp
+
+  BOOKS (6 slots)
+  LIVE (ratio order)         trades 3751 | CAGR +33.7% Sharpe 1.56 maxDD -23.0% | 19-21 +48.1% 22-23 +20.7% 24-26 +31.7%
+  COILED first               trades 3755 | CAGR +33.0% Sharpe 1.53 maxDD -23.0% | 19-21 +45.5% 22-23 +22.4% 24-26 +30.7% | eras 1/3 P 35% -> fail
+  skip NEITHER               trades 3711 | CAGR +26.1% Sharpe 1.31 maxDD -30.9% | 19-21 +44.7% 22-23 +9.5% 24-26 +24.0% | eras 0/3 P 5% -> fail
+  (info) skip CONSOL-IN      trades 3035 | CAGR +34.8% Sharpe 1.64 maxDD -22.9% | 19-21 +42.8% 22-23 +26.5% 24-26 +34.3% | eras 2/3 P 64% -> fail

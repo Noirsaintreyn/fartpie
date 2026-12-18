@@ -1,0 +1,31 @@
+791: 54 names, 114666 trades, 2018-01-23 to 2026-10-20
+
+  long+short, net 2bp round trip
+   2018           trades  11020 win 35% | per trade +2.1bp | equal-weight per day +1.1bp, Sharpe +0.57, max DD -2.6%
+   2019-21 train  trades  36954 win 35% | per trade -1.9bp | equal-weight per day -2.1bp, Sharpe -1.30, max DD -18.7%
+   2022-23        trades  27594 win 35% | per trade -0.9bp | equal-weight per day -1.3bp, Sharpe -0.60, max DD -9.6%
+   2024-26        trades  39098 win 35% | per trade -5.1bp | equal-weight per day -4.9bp, Sharpe -1.39, max DD -38.1%
+   ALL            trades 114666 win 35% | per trade -2.4bp | equal-weight per day -2.5bp, Sharpe -0.98, max DD -61.8%
+
+  long-only, net 2bp round trip
+   2018           trades   5616 win 33% | per trade -2.4bp | equal-weight per day -7.6bp, Sharpe -3.29, max DD -19.7%
+   2019-21 train  trades  18885 win 36% | per trade +0.9bp | equal-weight per day -4.8bp, Sharpe -1.66, max DD -37.4%
+   2022-23        trades  13958 win 36% | per trade +0.7bp | equal-weight per day -9.7bp, Sharpe -2.89, max DD -50.1%
+   2024-26        trades  19641 win 36% | per trade -0.3bp | equal-weight per day -4.3bp, Sharpe -1.80, max DD -34.2%
+   ALL            trades  58100 win 36% | per trade +0.1bp | equal-weight per day -6.0bp, Sharpe -2.16, max DD -134.7%
+
+  long+short, net 4bp round trip
+   2018           trades  11020 win 34% | per trade +0.1bp | equal-weight per day -0.9bp, Sharpe -0.50, max DD -5.3%
+   2019-21 train  trades  36954 win 33% | per trade -3.9bp | equal-weight per day -4.1bp, Sharpe -2.53, max DD -32.9%
+   2022-23        trades  27594 win 34% | per trade -2.9bp | equal-weight per day -3.3bp, Sharpe -1.50, max DD -18.6%
+   2024-26        trades  39098 win 34% | per trade -7.1bp | equal-weight per day -6.9bp, Sharpe -1.97, max DD -51.9%
+   ALL            trades 114666 win 34% | per trade -4.4bp | equal-weight per day -4.5bp, Sharpe -1.78, max DD -103.5%
+
+  long-only, net 4bp round trip
+   2018           trades   5616 win 32% | per trade -4.4bp | equal-weight per day -9.6bp, Sharpe -4.15, max DD -24.3%
+   2019-21 train  trades  18885 win 34% | per trade -1.1bp | equal-weight per day -6.8bp, Sharpe -2.35, max DD -52.1%
+   2022-23        trades  13958 win 35% | per trade -1.3bp | equal-weight per day -11.7bp, Sharpe -3.48, max DD -59.0%
+   2024-26        trades  19641 win 34% | per trade -2.3bp | equal-weight per day -6.3bp, Sharpe -2.65, max DD -46.9%
+   ALL            trades  58100 win 34% | per trade -1.9bp | equal-weight per day -8.0bp, Sharpe -2.88, max DD -177.2%
+
+  per name at 4bp: 7 of 54 positive; best PLTR +2bp, NVDA +2bp, AMD +5bp, COIN +7bp, TSLA +11bp; worst CRWD -84bp, HOOD -10bp, WYNN -9bp, ENPH -9bp, APP -7bp

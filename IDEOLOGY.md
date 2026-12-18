@@ -3778,3 +3778,13 @@ Ledger: 688 (a same-day sweep under the band before the flip) failed; on NQ 15m 
 DECLARED BEFORE RESULTS (xs/report_792_flip_consolidation.py). Every 15m RTH bar gets its day's noise band at its slot (paper definition). At the flip bar (last completed bar before the entry):
  CONSOL = at least 6 of the prior 8 bar closes (2 hours) inside their band; BREAK = the flip bar closes above its upper band. Groups: COILED (consol + break, Rey's idea), CONSOL-IN (consol, flip still
  inside), BREAK-ONLY, NEITHER. Read-outs: mean / win / n per group by era, candidates and taken; book rules (6 slots, 740 verdict): COILED first then ratio; skip NEITHER. Judged on the whole book.
+791 RESULTS (xs/report_791.log; 54 names, 114,666 trades 2018-01 to 2026-10). FAIL, as 372: the noise band is not a stock signal.
+ Long+short per trade net 2bp: 2018 +2.1 | 2019-21 -1.9 | 2022-23 -0.9 | 2024-26 -5.1bp (Sharpe of the equal-weight day +0.57 / -1.30 / -0.60 / -1.39); at 4bp negative in every era.
+ Long-only per trade ~0 (+0.1bp at 2bp), equal-weight days negative. 7 of 54 names positive at 4bp (TSLA +11, COIN +7, AMD +5bp); CRWD -84bp per trade looks like a data problem (one name, does not change the read).
+792 RESULTS (xs/report_792.log). Rey's idea REVERSED: flips after a consolidation inside the noise band are WORSE, in every era.
+ Groups (16 / 53 / 16 / 13% of flips). Taken trades: COILED +0.24 / +0.27 / +0.01% | CONSOL-IN +0.38 / +0.08 / +0.31% | BREAK-ONLY +1.53 / +0.46 / +0.49% | NEITHER +0.42 / +0.36 / +0.66% (19-21 / 22-23 / 24-26).
+ Consolidated minus not: taken -0.53 / -0.28 / -0.33pp, candidates -0.38 / -0.21 / -0.04pp. Flip closing above the band minus inside: taken +0.47 / +0.18 / -0.18pp.
+ Books: LIVE +33.7% / 1.56 / -23.0%; COILED first +33.0% / 1.53 (fail); skip NEITHER +26.1% (fail); (info, not a declared candidate) skip CONSOL-IN +34.8% / Sharpe 1.64 / DD -22.9%, 2 of 3 eras
+    better (19-21 +42.8 vs +48.1, 22-23 +26.5 vs +20.7, 24-26 +34.3 vs +31.7), bootstrap P 64% - fails the 80% bar.
+ READ: matches the paper's own logic and the Nov 4 NQ result - a move that starts inside the normal noise range is mostly noise; flips that come out of trending action or clear the band carry
+    the follow-through. Lead only: skipping consolidated-and-still-inside flips would need a fresh-sample check (Yahoo last 60 days, as 784) before it goes near the live book.
