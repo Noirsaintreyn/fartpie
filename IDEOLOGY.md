@@ -3887,3 +3887,20 @@ DECLARED BEFORE RESULTS (xs/report_795_wkmeans.py).
     permutation one-sided p 0.041, medians +2.21 vs +0.02. So it is the expiration, not just buying a stressed dip.
  Decembers: only 2018 was STRESS (+3.83% +5d, +6.68% +10d). Losers to know: 2018-11 -2.3, 2022-09 -4.6, 2025-03 -1.5 (+10d -10.4).
  READ: n=16, small; context for the vector, not a trade. Nothing wired.
+
+SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq_orderflow_1min.py maps Databento TBBO side 'A' as BUY, but 'A' = SELL aggressor, so the file's buy/sell
+ are swapped and true delta = -signed_vol (raw signed_vol vs the 1m price change r = -0.68/-0.70). Fixed in: flow_flips, 603, nq_prop_of, nq_delta_flip, report_delta, report_of_screen,
+ report_deltalev/deltachain, delta_profile, fut_ideas, of_breaks. NOT fixed (used raw sign): 176 (IFVG/S1 CVD align), 334 (ORB first-candle flow), 647 (NQ IMB1), cvd_es_confirm (validation r
+ printed -0.68 = really +0.68), 260_gen_fade (no recorded result). All four recorded results were null/inconclusive (176 "nothing separates", 334 +0.21R then -0.44R, 647 "inconsistent by
+ half"); swapping the sign swaps TRUE/FALSE labels and leaves each null, so no conclusion changes. Rule from here: every order-flow script checks corr(delta, price change) > 0 before use.
+
+797 DECLARED (Rey: "test it on my real bid ask orderflow" - the 237/238 1H absorption lead on real aggressor delta).
+ DATA: MNQ TBBO 1m aggressor volume (mnq_orderflow_1min.parquet, ~2024-12-18 -> 2025-11-18, or longer if Rey sends more). SIGN GATE: use the sign of signed_vol that makes corr(5m delta,
+ 5m NQ close change) positive; stop if |r| < 0.3. NQ bars = nq5_real (continuous 5m, full session). Vector = vector_pine.run_state_machine on 1H (primary), 30m and 15m bars
+ (label right, closed left, as 237). Flips whose bar closes 09:35-15:30 ET, long and short; fills at the flip bar close; exit = close of the bar where the vector flips back (Rey's rule);
+ 1 pt cost; NQ pts per contract. Secondary exit VX-EOD = same but flat at the 16:00 close (prop rule). Need >= 80% of the 5m bars in the windows covered by tape.
+ FEATURES (signed by flip side s, all known at the flip close): ABSORB = delta over the 6 bars before the flip bar is against s (237's lead); DLT = flip-bar delta has sign s;
+ STRONG = s x flip-bar delta / flip-bar volume in the top third (cut on the first half); EXT = s x flip-bar delta / stdev of the last 100 bar deltas >= 1; CVD = Globex-session CVD (reset 18:00)
+ above (below for shorts) its 20-bar 5m EMA at the flip close. Same ABSORB on the close-location proxy, same flips, to see if 237's proxy lead was real.
+ SPLIT: one year only, so first half | second half by flip date (no train era). PRIMARY PASS = 1H ABSORB TRUE > FALSE in both halves AND pooled Welch t >= 2. Other 14 cells: same rule = lead
+ only (14 looks, ~1 false t>=2 expected). n will be small (~50 1H flips/yr); a null here means "not visible in one year", not "dead".
