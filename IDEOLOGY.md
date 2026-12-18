@@ -3715,3 +3715,13 @@ DECLARED BEFORE RESULTS (xs/report_788_ev_state.py). Same live-gated candidates,
  Read-outs: calibration (predicted vs realized EV, P(win), P(runner) by predicted quintile, per era); Brier skill vs the decayed base rate; top 20% by EV vs the rest (mean, win, runners).
  Books (6 slots): EV first then ratio; skip flips with EV < 0; skip bottom 20% EV. 740 verdict.
  Pass = realized return rises from the bottom to the top EV quintile (top minus bottom > 0) in ALL THREE eras AND a book passes.
+788 RESULTS (xs/report_788.log; runner = +4%, 9.9% of flips). NO - neither the payoff state machine nor the two-part GBM ranks the flips; their expected values come out BACKWARDS.
+ Mechanism check (Rey: vol raises the size of wins but ruins win rate) - half right: higher ATRP / Yang-Zhang raises the average WIN (ATRP Q1 -> Q5: +2.6 -> +5.0% in 19-21, +2.8 -> +5.6% in 22-23,
+    +3.0 -> +4.7% in 24-26) AND the average LOSS (-0.8 -> -2.4 / -1.0 -> -2.2 / -1.0 -> -2.8%), and the win rate goes UP, not down (32 -> 40 / 29 -> 35 / 28 -> 38%).
+    EV per trade: the lowest-vol fifth is the worst or near it in every era (ATRP +0.31 / +0.08 / +0.16%; YZ +0.39 / +0.11 / +0.13%) - which the flip grade already uses.
+ EB-STATE (81 states, decayed, shrunk): realized return of the top EV fifth minus the bottom: candidates -0.72 / -0.16 / -0.08pp, taken -1.07 / -0.21 / +0.03pp. The bottom fifth (predicted EV -0.2 to -0.6%)
+    realized +0.25 to +1.08%; the top fifth (predicted +0.8 to +1.2%) realized +0.17 to +0.40%. P(win) predicted 24% -> 40% across fifths, realized 34-40% -> 29-34% (inverted). Brier skill negative everywhere.
+ EB-300 (faster decay): more inverted (candidates -1.28 / -0.57 / -0.08pp). TWO-PART GBM: -0.57 / -0.38 / +0.02pp; it predicts P(win) 52-56% for its top fifth, realized 31-36%.
+ Books (6 slots): LIVE +33.7% / 1.56 / -23.0%; best variants EB-300 EV first +28.5% / 1.37, EB EV first +27.6% / 1.29; skip EV<0 +12.1% to +21.8%. All fail (0/3 eras).
+ READ: the past payoff of a state predicts the OPPOSITE of its next payoff - consistently, all three eras, both model types, worse with a shorter memory. States that paid recently cool off; cold ones pay
+    (crowding / mean reversion of setups is the obvious candidate mechanism). Not tested as a rule here - an inverted ("contrarian state") ranking would need its own declared test.
