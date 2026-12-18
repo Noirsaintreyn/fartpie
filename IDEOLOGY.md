@@ -3763,3 +3763,18 @@ DECLARED BEFORE RESULTS (xs/report_790_noise_band_index.py). Rules as the paper,
     2022-23 +5,997 / 2024-26 +6,581 pts; max DD of the combination -325 / -799 / -578 / -1,357 vs Rule A alone -140 / -267 / -236 / -475.
  Caveats: QQQ proxy (x41) on RTH 5m bars, decisions and stops only at the half-hours (as the paper), no intrabar stop; the drawdown (-1,695 pts per NQ contract) is far beyond a prop account's
     trailing limit at 1 NQ, so it needs MNQ sizing and a prop sim (pass / still running at 30 / 60 / 90 days) before it can be an NQ leg. Next: real NQ 1m data + the Lucid sim.
+790 LEDGER NOTE (found after the run): the same paper on NQ was already run on Nov 4 (xs/nq_noise_area.py, QQQ 5m -> NQ, 1 pt cost; paper rules Sharpe ~1.25) and carried as the
+ NZ leg of the prop algo (report_noise_only / noise_add / noise_role, Nov 10): NZ alone on a 50K = pass 21-43%, paid once 2-21%; added to the algo in both phases it LOWERED the pass rate
+ (95 -> 71-84% in 2018-21 starts); funded-only at 0.3x it was about neutral (net/eval $2,481 vs $1,907 in 2018-21 starts, $2,358 vs $2,435 in 2022-25). NZ was dropped on Nov 18 (288) when the
+ legs were rebuilt. Same Nov 4 run: NQ 15m flips OUTSIDE the noise area beat flips inside it (+6.3 / +11.2 / +15.2 vs +0.6 / +1.7 / -0.7 pts, 2018-21 / 22-23 / 24-25; 2026 reversed).
+
+## 791 (Dec 17 2026) The noise band as its own signal on the 54 stocks (Rey: "test on the stocks as a different signal")
+Ledger: 372 (Nov 22) ran a Concretum noise band on the 54 names at 15m, 4bp: -3 / -5bp per trade. DECLARED BEFORE RESULTS (same engine as 790, xs/report_791_noise_stocks.py):
+ the paper's exact rules per stock on its 15m RTH bars 2018-2026; per-trade and per-day (equal-weight across the names trading that day) net of 2bp and 4bp round trip, long+short and long-only,
+ by era (2018 / 2019-21 / 2022-23 / 2024-26). Pass = positive net at 4bp in 2019-21 AND 2018 + 2022-26, daily Sharpe > 1.
+
+## 792 (Dec 17 2026) Vector flips after a consolidation in the noise band (Rey: "if noise works, maybe flips after a consolidation are better")
+Ledger: 688 (a same-day sweep under the band before the flip) failed; on NQ 15m (Nov 4) flips INSIDE the noise area were worse than outside.
+DECLARED BEFORE RESULTS (xs/report_792_flip_consolidation.py). Every 15m RTH bar gets its day's noise band at its slot (paper definition). At the flip bar (last completed bar before the entry):
+ CONSOL = at least 6 of the prior 8 bar closes (2 hours) inside their band; BREAK = the flip bar closes above its upper band. Groups: COILED (consol + break, Rey's idea), CONSOL-IN (consol, flip still
+ inside), BREAK-ONLY, NEITHER. Read-outs: mean / win / n per group by era, candidates and taken; book rules (6 slots, 740 verdict): COILED first then ratio; skip NEITHER. Judged on the whole book.
