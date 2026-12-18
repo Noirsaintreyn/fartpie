@@ -81,3 +81,18 @@ out = dict(parts=PARTS, sides=SIDE, har_coef=HC,
            stock_grade={f"{tk}|{gb}": dict(n=len(x), won=int((x.ret > 0).sum()), mean=round(float(x.ret.mean()) * 100, 2), best10=round(float(x.ret[x.ret >= x.ret.quantile(.9)].mean()) * 100, 2) if len(x) >= 10 else None)
                         for (tk, gb), x in C[C.GB != 'na'].groupby(['tk', 'GB'])})
 json.dump(out, open('/home/claude/wt_main/live_data/flipgrade_stats.json', 'w'), indent=0, default=float); print('-> live_data/flipgrade_stats.json')
+# ---- Dec 17 2026: flip-only note stats (taken trades = the book's signals; per-stock from candidates for n)
+def st2(x):
+    r = x.ret
+    return None if not len(r) else dict(n=int(len(r)), win=round(float((r > 0).mean()) * 100), mean=round(float(r.mean()) * 100, 2), avg_win=round(float(r[r > 0].mean()) * 100, 2),
+                                        avg_loss=round(float(r[r <= 0].mean()) * 100, 2), best10=round(float(r[r >= r.quantile(.9)].mean()) * 100, 2) if len(r) >= 10 else None)
+S6 = C[C.TOOK]; y6 = S6.entry.dt.year
+out['fg_taken'] = {str(g): dict(all=st2(S6[S6.FG == g]), r24=st2(S6[(S6.FG == g) & (y6 >= 2024)])) for g in range(5)}
+out['part_stats'] = {}
+for f in PARTS:
+    on, off = S6[S6['P_' + f] == 1], S6[S6['P_' + f] == 0]; on24, off24 = on[on.entry.dt.year >= 2024], off[off.entry.dt.year >= 2024]
+    out['part_stats'][f] = dict(on=st2(on), off=st2(off), on24=st2(on24), off24=st2(off24))
+out['stock_fg'] = {f"{tk}|{int(g)}": st2(x) for (tk, g), x in C.dropna(subset=['FG']).groupby(['tk', 'FG'])}
+out['stock_all'] = {tk: st2(x) for tk, x in C.groupby('tk')}
+json.dump(out, open('/home/claude/wt_main/live_data/flipgrade_stats.json', 'w'), indent=0, default=float); print('-> flipgrade_stats.json + fg_taken / part_stats / stock_fg')
+for f in PARTS: print(f, out['part_stats'][f]['on']['mean'], out['part_stats'][f]['off']['mean'], out['part_stats'][f]['on24']['mean'], out['part_stats'][f]['off24']['mean'])
