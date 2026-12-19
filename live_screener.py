@@ -438,6 +438,24 @@ def ledger_load():
 def ledger_save(L):
     tmp = LEDGER + '.tmp'; json.dump(L, open(tmp, 'w'), indent=0, default=str); os.replace(tmp, LEDGER)
 
+def dedupe_ledger(LG, names=('AVGO',), tag='__dup_fix_avgo__'):
+    """Dec 19 2026 (Rey: "take the second AVGO off, it's skewing the results"). ONE-TIME: drop a ledger trade opened while the same name
+    already held a slot (15m first on a tie, like allocate). Runs once, records what it removed in LG[tag]; other doubles are only listed."""
+    if LG.get(tag): return []
+    T = sorted(((k, v) for k, v in LG.items() if not k.startswith('__') and pd.Timestamp(v['t0']) >= START), key=lambda kv: (pd.Timestamp(kv[1]['t0']), kv[1]['track'] != '15m'))
+    drop, seen = [], []
+    for i, (k, v) in enumerate(T):
+        t0 = pd.Timestamp(v['t0'])
+        for k2, w in T[:i]:
+            if k2 in drop or w['tk'] != v['tk']: continue
+            w1 = pd.Timestamp(w['t1']) if w.get('status') == 'closed' and w.get('t1') else pd.Timestamp.max
+            if pd.Timestamp(w['t0']) <= t0 < w1:
+                (drop if v['tk'] in names else seen).append(k); break
+    info = [f"{k} ({LG[k]['status']}, px {float(LG[k]['px']):.2f}" + (f", exit {float(LG[k]['xpx']):.2f}, {float(LG[k]['xpx']) / float(LG[k]['px']) - 1:+.2%})" if LG[k].get('xpx') else ')') for k in drop]
+    for k in drop: LG.pop(k, None)
+    LG[tag] = f"{now_et():%Y-%m-%d %H:%M} removed {len(drop)}: " + '; '.join(info) + (f" | other doubles kept: {', '.join(seen)}" if seen else ' | no other doubles')
+    print(f"  ledger dedupe: {LG[tag]}"); return drop
+
 def allocate(trades):
     """SLOTS shared by every ticker and both tracks, first come first served (same as the backtest sim, deterministic ties)."""
     trades = sorted(trades, key=lambda t: (t['t0'], -t.get('ratio', 0) if TIE_RATIO else 0, t['track'] != '15m', t['tk'])); op, out = [], []
@@ -466,7 +484,11 @@ def scan(args):
     # new entries are gated per day by the ratio below), i.e. anything eligible on some day since the start
     since = RAT.loc[RAT.index >= max(START.normalize(), RAT.index.max() - pd.Timedelta(days=120)) - pd.Timedelta(days=1)]
     was = {t for t in since.columns if t not in NO_ETF and (((since[t] >= min(CUT, CUT2)).any() and in_sp(t, now_et())) or (t in OLD_UNIVERSE and (since[t] >= 1.5).any()))}
-    LG = ledger_load(); lg_open = {v['tk'] for k, v in LG.items() if not k.startswith('__') and v.get('status') == 'open'}
+    LG = ledger_load()
+    if os.getenv('DEDUPE_AVGO', '1') == '1':
+        try: dedupe_ledger(LG)
+        except Exception as ex: print(f'  ! ledger dedupe: {str(ex)[:80]}')
+    lg_open = {v['tk'] for k, v in LG.items() if not k.startswith('__') and v.get('status') == 'open'}
     elig_now = sorted(set(elig_now) | was | (lg_open & set(RAT.columns)))
     gf = 'xs/ext/gex/QQQ.csv'                                             # only needed for the (off by default) QQQ slot
     G = pd.read_csv(gf, parse_dates=['date']).sort_values('date').set_index('date').net_gex if os.path.exists(gf) else pd.Series([0.0], index=[pd.Timestamp('2000-01-01')])
