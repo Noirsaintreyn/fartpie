@@ -3973,3 +3973,12 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  in >= 2 of 3 eras? (Same test 787/776 used for grade points.)
  CONFIRM SET (fresh): every daily bull flip of the 1,209-name panel EXCEPT the 54 book names, 2019-08 -> Dec 2026 (777 daily vector states; buy the flip close, sell the close of the day
  the vector turns bear, 10bp). Partners/TLT computed the same way. CONFIRM = QUIET minus ACTIVE (and TLT_QUIET minus TLT flipped) per flip > 0 in >= 2 of 3 eras AND pooled t >= 2.
+802 RESULTS (xs/report_802.log). Real per flip, confirmed fresh; NOT a book skip; TLT-quiet passes the grade-point rule (small).
+ BOOKS vs live base (+34.2% / -15.6% / Sh 1.73): Q skip ACTIVE +31.7% / -23.1%, 1/3 (24-26 +36.7 vs +30.2), P 39% FAIL; T skip TLT flipped +34.0% / -15.2% / Sh 1.79, 1/3, P 66% FAIL;
+   QT both +30.6% / -19.9% FAIL; QB (801) +28.8% FAIL. The 6-slot book refills skipped slots with flips that are no better, and 22-23 loses most.
+ CONFIRM (22,893 daily bull flips, 1,154 panel names, book names excluded): QUIET minus ACTIVE +1.92 / +0.81 / +1.51pp by era, t +3.9 CONFIRMS; TLT quiet minus flipped +8.91 / -0.37 / +1.09pp,
+   t +7.9 CONFIRMS (19-21 mostly the 2020 crash); both quiet +1.66% vs -0.48%, t +6.8.
+ GRADE (3,751 taken trades): QUIET helps inside grades 2-4 (G2 +0.49 vs +0.21, G3 +0.51 vs +0.04, G4 +0.72 vs +0.35), but grade+QUIET widens top-minus-bottom in 1 of 3 eras -> FAIL as a point.
+   Per era (taken, quiet vs active): 19-21 +0.67 vs -0.02 | 22-23 +0.15 vs +0.65 | 24-26 +0.43 vs +0.09 (bear-year miss only).
+   grade+TLT_QUIET widens in 3 of 3 (-0.44 -> -0.23 | +0.81 -> +0.84 | +0.55 -> +0.60pp) -> PASSES the declared grade rule, by small margins; taken 24-26 TLT quiet +0.39 vs +0.06 (n210).
+ READ: fits the write-up (-2..+2 reads, weight 1: works but weaker), not a skip and not a big grade change. Rey decides; nothing wired.
