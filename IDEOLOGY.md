@@ -3997,3 +3997,9 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  (info) 6-pt with both: split +0.44pp all (-0.04 / +0.45 / +0.77) beats the 4-pt overall and in 2 of 3 eras; IC +0.077 (24-26 +0.056); but level 3 is -0.03% (n855) and levels 0-1 (n54) average
    +0.8%, so the scale is not monotone at the bottom. Info variant, not admissible on its own.
  READ: keep the 4-pt grade. QUIET is the better of the two (sorts trades more smoothly, fails the split rule on 22-23 and the overall split by 0.01pp). Belongs in the write-up breakdown, not the score.
+
+804 (descriptive, Rey Dec 19: "what's my large cap screener Sharpe OOS and full vs SPY's and QQQ's"). xs/report_804.log. Live-rules book (6 slots, ratio order, 8% breaker, one per name),
+ 3,674 taken trades, DAILY MARK-TO-MARKET from 15m prices (2bp), 2019-08-13 -> 2026-09-14 (15m cache end); SPY/QQQ price return (no dividends), rf 0, same days.
+ Sharpe MTM | SPY | QQQ: FULL 1.54 | 0.87 | 0.93; IS 2019-21 2.19 | 1.08 | 1.37; OOS 2022+ 1.23 | 0.74 | 0.67; 22-23 0.98 | 0.18 | 0.21; 24-26 1.44 | 1.27 | 1.11.
+ CAGR / maxDD full: book +33.7% / -19.1%, SPY +16.4% / -33.7%, QQQ +21.7% / -35.1%; OOS book +26.5% / -18.5%, SPY +12.0% / -24.5%, QQQ +13.8% / -34.8%.
+ Booking P&L at exit (how the book tests report it) overstates Sharpe by ~0.25 (full 1.79, OOS 1.50) and understates DD (-15.6%): open-trade swings are not counted. Quote the MTM numbers.
