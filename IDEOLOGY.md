@@ -3982,3 +3982,18 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
    Per era (taken, quiet vs active): 19-21 +0.67 vs -0.02 | 22-23 +0.15 vs +0.65 | 24-26 +0.43 vs +0.09 (bear-year miss only).
    grade+TLT_QUIET widens in 3 of 3 (-0.44 -> -0.23 | +0.81 -> +0.84 | +0.55 -> +0.60pp) -> PASSES the declared grade rule, by small margins; taken 24-26 TLT quiet +0.39 vs +0.06 (n210).
  READ: fits the write-up (-2..+2 reads, weight 1: works but weaker), not a skip and not a big grade change. Rey decides; nothing wired.
+
+803 DECLARED (Rey, Dec 18: "yea see if it improves the grade"). Full grade check of 802's two reads with 775's established join rule (802 used a different split, so this supersedes 802's grade line).
+ SAMPLE: the 3,751 taken trades of the live large-cap book (s776, 4-pt GRADE = SPY daily vector bull, VIX <= 20d mean, growth not slowing, no energy-inflation risk), reads at the prior close.
+ READS: TQ = TLT daily vector has not flipped in 5 sessions; QUIET = < 20% of the anti-correlated partners flipped either way in 5 sessions (801/802).
+ RULE (775, verbatim): on-minus-off same sign with |diff| >= 0.15pp in every era where both sides have >= 100 taken trades, in at least 2 eras, AND as a 5th point the 5-pt grade's 0-2 vs 3-5 split
+ beats the 4-pt grade's 0-1 vs 2-4 split on the whole book and in >= 2 eras. Also reported (info): the same with Rey's bad-year allowance applied literally (a 22-23 miss alone does not reject);
+ a 6-pt grade with both (0-3 vs 4-6); cut-free Spearman rank IC of grade vs trade return by era; mean / win / n by level for the 4-, 5- and 6-pt grades (what the site would show).
+803 RESULTS (xs/report_803.log). NEITHER read joins the grade by the 775 rule. CORRECTS 802: its "TLT-quiet passes the grade rule" used a looser split (>=4 vs <=2); under 775's rule TQ fails.
+ 4-pt base: 0-1 vs 2-4 split +0.36pp all (-0.58 / +0.50 / +0.74); rank IC +0.063 (0.000 / +0.182 / +0.015); levels 0-4 +0.01 / +0.10 / +0.43 / +0.41 / +0.63%.
+ TQ: on-minus-off -0.23 / +0.28 (n off 11, no contrast) / +0.32pp -> part 1 FAIL (19-21 wrong way); 5-pt split +0.34pp all (-0.43 / +0.50 / +0.71) -> part 2 FAIL. NO.
+ QUIET: +0.69 / -0.50 / +0.34pp -> part 1 FAIL strict, ok with the bad-year allowance; 5-pt split +0.35pp all (-0.10 / +0.46 / +0.54) -> part 2 FAIL (only 19-21 better). NO.
+   But QUIET lifts the cut-free rank IC: +0.075 vs +0.063 all, 24-26 +0.048 vs +0.015, 19-21 +0.014 vs 0.000 (22-23 +0.167 vs +0.182); 5-pt levels 1..5 climb +0.01 / +0.13 / +0.41 / +0.49 / +0.72%.
+ (info) 6-pt with both: split +0.44pp all (-0.04 / +0.45 / +0.77) beats the 4-pt overall and in 2 of 3 eras; IC +0.077 (24-26 +0.056); but level 3 is -0.03% (n855) and levels 0-1 (n54) average
+   +0.8%, so the scale is not monotone at the bottom. Info variant, not admissible on its own.
+ READ: keep the 4-pt grade. QUIET is the better of the two (sorts trades more smoothly, fails the split rule on 22-23 and the overall split by 0.01pp). Belongs in the write-up breakdown, not the score.
