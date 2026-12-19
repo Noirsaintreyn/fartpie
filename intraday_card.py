@@ -4,6 +4,7 @@ and a side panel: price grade with the three tags vs their cuts, ribbon state, t
 import os, numpy as np, pandas as pd, warnings; warnings.filterwarnings('ignore')
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
+VLINE = __import__('os').getenv('VECTOR_LINE', '0') == '1'   # Dec 19 2026 (Rey): no vector line on Discord charts, candle colours only
 BG, PANEL, GRID, T1, T2, MUT, GOOD, BAD, AMB, BLUE = '#080c16', '#0f1626', '#1b2438', '#f1f5f9', '#94a3b8', '#56627a', '#34d399', '#f87171', '#f59e0b', '#60a5fa'
 GCOL = {'A': GOOD, 'B': BLUE, 'C': AMB, 'D': BAD}; MAC = {20: '#fbbf24', 50: '#fb923c', 100: '#c084fc', 200: '#60a5fa'}
 def ribbon_state(q):
@@ -18,14 +19,17 @@ def card(tk, tf, kind, q, reg, lev, tags, F, cuts, level, live=None, daily=None,
     w = q.iloc[-N:]; x = np.arange(len(w)); pts = int(sum(tags.values())); grade = 'ABCD'[3 - pts]; rtxt, m = ribbon_state(q); px = float(live if live is not None else q.close.iloc[-1])
     fig = plt.figure(figsize=(13, 7.4), dpi=140, facecolor=BG); gs = fig.add_gridspec(2, 2, width_ratios=[1.55, 1], height_ratios=[3.2, 1], hspace=.08, wspace=.06, left=.04, right=.985, top=.87, bottom=.075)
     ax = fig.add_subplot(gs[0, 0], facecolor=PANEL); av = fig.add_subplot(gs[1, 0], facecolor=PANEL, sharex=ax); ap = fig.add_subplot(gs[:, 1], facecolor=PANEL)
+    rgw = np.asarray(reg[-N:])
     for i, (d, r) in enumerate(w.iterrows()):
-        col = GOOD if r.close >= r.open else BAD; ax.plot([i, i], [r.low, r.high], color=col, lw=.8); ax.add_patch(Rectangle((i - .32, min(r.open, r.close)), .64, max(abs(r.close - r.open), 1e-9), color=col, lw=0, alpha=1 if (i < len(w) - 1 or kind == 'CLOSE') else .45))
+        col = ('#3b82f6' if rgw[i] == 1 else '#fb7185') if not VLINE else (GOOD if r.close >= r.open else BAD); ax.plot([i, i], [r.low, r.high], color=col, lw=.8); ax.add_patch(Rectangle((i - .32, min(r.open, r.close)), .64, max(abs(r.close - r.open), 1e-9), color=col, lw=0, alpha=1 if (i < len(w) - 1 or kind == 'CLOSE') else .45))
     for n in (200, 100, 50, 20): ax.plot(x, q.close.rolling(n).mean().iloc[-N:].values, color=MAC[n], lw=1.3, label=f'SMA {n}')
-    lw_, rw_ = np.asarray(lev[-N:]), np.asarray(reg[-N:]); ax.step(x, np.where(rw_ == 1, lw_, np.nan), color=GOOD, lw=1.7, where='post', label='vector bull'); ax.step(x, np.where(rw_ != 1, lw_, np.nan), color=BAD, lw=1.7, where='post', label='vector bear')
-    ax.axhline(level, color=BAD, lw=.8, ls=':'); ax.scatter([len(w) - 1], [px], s=150, color=T1, zorder=5, marker='^' if kind == 'CLOSE' else 'D')
+    lw_, rw_ = np.asarray(lev[-N:]), np.asarray(reg[-N:])
+    if VLINE: ax.step(x, np.where(rw_ == 1, lw_, np.nan), color=GOOD, lw=1.7, where='post', label='vector bull'); ax.step(x, np.where(rw_ != 1, lw_, np.nan), color=BAD, lw=1.7, where='post', label='vector bear')
+    if VLINE: ax.axhline(level, color=BAD, lw=.8, ls=':')
+    ax.scatter([len(w) - 1], [px], s=150, color=T1, zorder=5, marker='^' if kind == 'CLOSE' else 'D')
     ax.annotate(('CLOSE ' if kind == 'CLOSE' else 'CROSS ') + f'{px:.4g}', (len(w) - 1, px), xytext=(-78, 24), textcoords='offset points', color=T1, fontsize=10, fontweight='bold', arrowprops=dict(arrowstyle='-', color=T2, lw=.8))
     for (xa, tp, pr) in (ladder or []): ax.axhline(tp, color=AMB, lw=.7, ls='--', alpha=.8); ax.text(len(w) - .4, tp, f' {xa:g} ATR {tp:.4g} · {pr:.0%}', color=AMB, fontsize=7.5, va='center', ha='left')
-    if ladder: ax.set_xlim(-1, len(w) + 9); ax.set_ylim(min(ax.get_ylim()[0], lev[-N:][~np.isnan(lev[-N:])].min() if np.isfinite(lev[-N:]).any() else 1e9), max(ax.get_ylim()[1], ladder[min(3, len(ladder) - 1)][1] * 1.01))
+    if ladder: ax.set_xlim(-1, len(w) + 9); ax.set_ylim(min(ax.get_ylim()[0], lev[-N:][~np.isnan(lev[-N:])].min() if VLINE and np.isfinite(lev[-N:]).any() else 1e9), max(ax.get_ylim()[1], ladder[min(3, len(ladder) - 1)][1] * 1.01))
     ax.legend(loc='upper left', fontsize=7.5, facecolor=PANEL, edgecolor=GRID, labelcolor=T2, ncol=6); ax.tick_params(colors=T2, labelsize=8); plt.setp(ax.get_xticklabels(), visible=False); ax.set_ylabel('price', color=T2, fontsize=8)
     av.bar(x, w.volume.values.astype(float), color=[GOOD if c >= o else BAD for c, o in zip(w.close, w.open)], width=.7); av.plot(x, q.volume.rolling(20).mean().iloc[-N:].values, color=AMB, lw=1); av.set_ylabel('volume', color=T2, fontsize=8); av.tick_params(colors=T2, labelsize=8)
     lab = [d.strftime('%b %d %H:%M') for d in w.index]; av.set_xticks(x[::12]); av.set_xticklabels([lab[i] for i in x[::12]], fontsize=7)

@@ -46,6 +46,7 @@ import live_cards as LC
 try: import signal_context as SC_CTX                             # Nov 12 2026: news / upcoming earnings / market context lines for the Discord posts
 except Exception as _e: SC_CTX = None; print(f'  ! signal_context unavailable: {_e}')
 import risk_gate as RG                                           # Dec 10 2026: risk gates (VIX relief, name 15m-vol relief); see risk_gate.py
+VLINE = __import__('os').getenv('VECTOR_LINE', '0') == '1'   # Dec 19 2026 (Rey): no vector line on Discord charts, candle colours only
 START = LC.START       # positions are only counted from signals at/after this time (SCREENER_START in .env)
 
 CUT, UP_SWITCH, BREAK_ATR, RTH0, RTH1 = float(os.getenv('OPT_CUT', '2.5')), 0.02, 0.35, 570, 960   # OPT_CUT: options-ratio bar
@@ -966,10 +967,12 @@ def _chart(ax, H, e, px, stop, bars, big=False, mark_last=None, h1=False):
     ax.bar(t, np.maximum(body_hi - body_lo, (h.max() - l.min()) * .002), bottom=body_lo, width=.62, color=col, edgecolor='none', zorder=3)
     # trailing stop history (what the stop was on each bar while the vector was bull)
     sh = (x.stop1 if h1 else x['stop']).values.astype(float); sh = np.where(bull | h1, sh, np.nan)
-    for lw, a in ((7, .06), (4, .12), (1.8, 1)):                                    # glow
-        ax.step(t, sh, where='mid', color=CRIT, lw=lw if big else lw * .8, alpha=a, zorder=4, solid_capstyle='round')
+    if VLINE:
+        for lw, a in ((7, .06), (4, .12), (1.8, 1)):                                # glow
+            ax.step(t, sh, where='mid', color=CRIT, lw=lw if big else lw * .8, alpha=a, zorder=4, solid_capstyle='round')
+    else: ax.axhline(stop, color=CRIT, lw=1.4 if big else 1.1, zorder=4)            # Dec 19 2026: flat current stop, no vector line
     # cushion: gradient band from stop up to price, only while in the trade
-    if px and e is not None:
+    if VLINE and px and e is not None:
         ei = max(0, len(x) - (len(H) - e)); band = slice(ei, len(x))
         for k, a in enumerate(np.linspace(.16, .02, 6)):
             lo_ = sh[band] + (c[band] - sh[band]) * k / 6; hi_ = sh[band] + (c[band] - sh[band]) * (k + 1) / 6
@@ -1179,7 +1182,7 @@ def chart_min(H, tk, path, kind='BUY', live=None, bars=96):
     ax.vlines(t, X.low, X.high, color=col, lw=1, zorder=3)
     top, bot = np.maximum(X.open, X.close), np.minimum(X.open, X.close)
     ax.bar(t, np.maximum(top - bot, (X.high.max() - X.low.min()) * .0025), bottom=bot, width=.7, color=col, zorder=4)
-    ax.step(t, lvl, where='mid', color='#a3e635', lw=1.8, zorder=5)
+    if VLINE: ax.step(t, lvl, where='mid', color='#a3e635', lw=1.8, zorder=5)
     ax.plot(t, e50, color='#fbbf24', lw=1.3, zorder=5); ax.plot(t, e200, color='#c084fc', lw=1.5, zorder=5)
     try:                                                                  # Nov 24 2026 (report 460): 1h SMA 100, the one MA that cleared the 48-test bar (flips BELOW it did ~29bp better, t -3.55 for 'above'); drawn from completed 1h bars
         h1 = resample_1h(H); s100 = pd.DataFrame({'known': h1.dt + pd.Timedelta('1h'), 'v': h1.close.rolling(100).mean().values}).dropna().sort_values('known')

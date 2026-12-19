@@ -6,6 +6,7 @@ import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'xs'))
 from vector_pine import run_state_machine
+VLINE = __import__('os').getenv('VECTOR_LINE', '0') == '1'   # Dec 19 2026 (Rey): no vector line on Discord charts, candle colours only
 BG, PANEL, GRID, T1, T2, MUT = '#080c16', '#0f1626', '#1b2438', '#f1f5f9', '#94a3b8', '#56627a'
 UP, DN, LVL, VWAP, GOLD = '#3b82f6', '#fb7185', '#a3e635', '#e2e8f0', '#fcd34d'
 ET = 'America/New_York'
@@ -71,12 +72,13 @@ def make_chart_5m(tk, path, flip_day=None, info=None, sessions=14):
         m = (dayv == nxt[0]) & rth; i = np.where(m)[0][0]; ax.annotate(f'ENTRY (next open) {X.open.iat[i]:.2f}', (i, X.open.iat[i]), xytext=(i + 6, X.open.iat[i] - (X.high.max() - X.low.min()) * .12), color=T1, fontsize=9, fontweight='bold', arrowprops=dict(arrowstyle='->', color=T1, lw=1.2), zorder=9); ax.scatter([i], [X.open.iat[i]], s=60, color=T1, zorder=10)
     lo_, hi_ = X.low.min(), X.high.max(); pad = (hi_ - lo_) * .08; ax.set_ylim(lo_ - pad, hi_ + pad * 2.2)
     for i0, i1, lvl_day, rg in lv_:
+        if not VLINE: continue
         if np.isfinite(lvl_day) and lo_ - pad * 3 <= lvl_day <= hi_ + pad * 3: ax.hlines(lvl_day, i0, i1, color=LVL if rg == 1 else DN, lw=2, alpha=.95, zorder=6, label='daily vector level' if i0 == lv_[0][0] else None)
         elif np.isfinite(lvl_day) and i0 == lv_[0][0]: ax.text(i0 + 1, lo_ - pad * .6, f'daily vector level {lvl_day:.2f} (below the view)', color=LVL, fontsize=8)
     av.bar(t, X.volume.values, color=col, alpha=.55, width=.8); av.set_ylabel('vol', color=MUT, fontsize=7.5)
     for a in (ax, av): a.set_xlim(-1, n + 1)
     av.set_xticks(firsts); av.set_xticklabels([f'{dd:%m-%d}' for dd in keep])
-    fig.text(.985, .915, 'BLUE = daily vector BULL  ·  ROSE = daily vector BEAR  ·  filled = up bar, hollow = down bar  ·  green/rose line = vector level', color=T2, fontsize=8, ha='right')
+    fig.text(.985, .915, 'BLUE = daily vector BULL  ·  ROSE = daily vector BEAR  ·  filled = up bar, hollow = down bar' + ('  ·  green/rose line = vector level' if VLINE else ''), color=T2, fontsize=8, ha='right')
     ttl = f'{tk}  ·  5m chart of the DAILY vector signal  ·  last {X.close.iat[-1]:.2f}'; fig.text(.05, .945, ttl, color=T1, fontsize=14, fontweight='bold')
     sub = '  ·  '.join([f'{k}: {v}' for k, v in info.items()]) or 'faint candles = pre/post-market, bright = regular hours'; fig.text(.05, .915, sub, color=T2, fontsize=9)
     ax.legend(loc='upper left', bbox_to_anchor=(0.0, 0.93), facecolor=PANEL, edgecolor=GRID, labelcolor=T2, fontsize=8, framealpha=.9); fig.savefig(path, facecolor=BG); plt.close(fig); return path

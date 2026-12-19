@@ -30,6 +30,7 @@ import numpy as np, pandas as pd, requests
 import daily_small as DS                      # now_et, LIVE, HERE, run_state_machine, get_daily, small-cap channel
 import webull_feed as WF
 import cross_watch as CW                      # _bars15 (Webull or Yahoo 15m), _bars (09:30-anchored resample), sub-$5 watch list, shared raw 15m bars
+VLINE = __import__('os').getenv('VECTOR_LINE', '0') == '1'   # Dec 19 2026 (Rey): no vector line on Discord charts, candle colours only
 BREAK = 0.35; NEAR_ATR = 1.5
 LIVE = DS.LIVE; ST_F = f'{LIVE}/fast_state.json'; UNI_F = f'{LIVE}/fast_universe.json'
 CHARTS = os.getenv('FASTWATCH_CHARTS', '1') != '0'
@@ -219,10 +220,11 @@ def chart(tk, tf, S, kind, price, B, pos):
         for i in range(n):
             c = BULL if rg[i] == 1 else BEAR
             ax.plot([i, i], [X.low.iat[i], X.high.iat[i]], color=c, lw=.8); ax.add_patch(Rectangle((i - .36, min(X.open.iat[i], X.close.iat[i])), .72, max(abs(X.close.iat[i] - X.open.iat[i]), 1e-6), facecolor=c if up[i] else PANEL, edgecolor=c, lw=.6))
-        ax.plot(x, np.where(rg == 1, lv, np.nan), color=LVL, lw=2, drawstyle='steps-post', label=f'{TFW[tf]} vector level (floor)')
-        ax.plot(x, np.where(rg != 1, lv, np.nan), color=BEAR, lw=2, drawstyle='steps-post', label=f'{TFW[tf]} vector level (ceiling)')
-        ax.plot(x, np.where(rg != 1, tg, np.nan), color=BEAR, lw=.9, ls='--', drawstyle='steps-post', label='bull trigger')
-        if kind in ('EARLY', 'CONFIRMED'): ax.axhline(S['stop'] if kind != 'EARLY' else S['trig'], color='#94a3b8', lw=.8, ls=':')
+        if VLINE:
+            ax.plot(x, np.where(rg == 1, lv, np.nan), color=LVL, lw=2, drawstyle='steps-post', label=f'{TFW[tf]} vector level (floor)')
+            ax.plot(x, np.where(rg != 1, lv, np.nan), color=BEAR, lw=2, drawstyle='steps-post', label=f'{TFW[tf]} vector level (ceiling)')
+            ax.plot(x, np.where(rg != 1, tg, np.nan), color=BEAR, lw=.9, ls='--', drawstyle='steps-post', label='bull trigger')
+        if (kind == 'CONFIRMED') if not VLINE else kind in ('EARLY', 'CONFIRMED'): ax.axhline(S['stop'] if kind != 'EARLY' else S['trig'], color='#94a3b8', lw=.8, ls=':')
         ax.scatter([n - 1], [price], marker='^' if kind in ('EARLY', 'CONFIRMED') else 'v', s=140, color='#22c55e' if kind in ('EARLY', 'CONFIRMED') else '#f43f5e', edgecolor='white', zorder=9)
         if pos and pos.get('p_in') and kind in ('SELL', 'FAILED', 'CONFIRMED'):
             j = X.index.searchsorted(pd.Timestamp(pos['t_in'])) - 1

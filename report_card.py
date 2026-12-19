@@ -6,6 +6,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'xs'))
 from vector_pine import run_state_machine
+VLINE = __import__('os').getenv('VECTOR_LINE', '0') == '1'   # Dec 19 2026 (Rey): no vector line on Discord charts, candle colours only
 BG, PANEL, GRID, T1, T2, MUT = '#080c16', '#0f1626', '#1b2438', '#f1f5f9', '#94a3b8', '#56627a'
 UP, DN, LVL, GOLD, GOOD, CRIT = '#3b82f6', '#fb7185', '#a3e635', '#fcd34d', '#34d399', '#f87171'
 GC = {'A': GOOD, 'B': '#60a5fa', 'C': T2, 'D': CRIT}; TONE = {'+': ('▲', GOOD), '0': ('●', MUT), '-': ('▼', CRIT)}
@@ -34,11 +35,12 @@ def make_card(a, rep_text, d_df, five_m_png, path, ref, name=None):
     for nm, today, tone, stat in rows:
         g_, c_ = TONE[tone]; fig.text(.054, y, nm, fontsize=7.6, color=T2, va='top'); fig.text(.215, y, textwrap.shorten(today, 40, placeholder='...'), fontsize=7.6, color=T1, va='top'); fig.text(.485, y, g_, fontsize=8, color=c_, va='top'); fig.text(.51, y, textwrap.shorten(stat, 92, placeholder='...'), fontsize=6.8, color=T2, va='top'); y -= rh
     # daily chart
-    y1 = top - ph - .012; hd = .16; _panel(fig, .04, y1 - hd, .92, hd, 'Daily chart · vector level'); ax = fig.add_axes([.065, y1 - hd + .012, .875, hd - .035]); ax.set_facecolor(PANEL)
+    y1 = top - ph - .012; hd = .16; _panel(fig, .04, y1 - hd, .92, hd, 'Daily chart · vector level' if VLINE else 'Daily chart · vector colours'); ax = fig.add_axes([.065, y1 - hd + .012, .875, hd - .035]); ax.set_facecolor(PANEL)
     q = d_df.iloc[-90:].copy(); reg, lev, _, _ = run_state_machine(d_df.assign(datetime=d_df.index)); lev = pd.Series(lev, index=d_df.index).iloc[-90:]; rg = pd.Series(reg, index=d_df.index).iloc[-90:]
     for i, (dt_, r) in enumerate(q.iterrows()):
         c_ = UP if rg.iloc[i] == 1 else DN; ax.plot([i, i], [r.low, r.high], color=c_, lw=.8); ax.add_patch(plt.Rectangle((i - .34, min(r.open, r.close)), .68, max(abs(r.close - r.open), 1e-4), facecolor=c_ if r.close >= r.open else PANEL, edgecolor=c_, lw=.6))
-    ax.step(range(len(q)), lev.values, where='mid', color=LVL, lw=1.3, alpha=.9, label='vector level'); fi = len(q) - 1; ax.scatter([fi], [q.close.iloc[-1] * 0.97], marker='^', color=GOLD, s=60, zorder=6); ax.annotate('FLIP', (fi, q.close.iloc[-1] * .97), xytext=(fi - 9, q.close.iloc[-1] * .9), color=GOLD, fontsize=8, fontweight='bold')
+    if VLINE: ax.step(range(len(q)), lev.values, where='mid', color=LVL, lw=1.3, alpha=.9, label='vector level')
+    fi = len(q) - 1; ax.scatter([fi], [q.close.iloc[-1] * 0.97], marker='^', color=GOLD, s=60, zorder=6); ax.annotate('FLIP', (fi, q.close.iloc[-1] * .97), xytext=(fi - 9, q.close.iloc[-1] * .9), color=GOLD, fontsize=8, fontweight='bold')
     ax.set_xlim(-1, len(q) + 1); ax.set_xticks([0, len(q) // 2, len(q) - 1]); ax.set_xticklabels([f'{q.index[i]:%b %d}' for i in (0, len(q) // 2, len(q) - 1)], color=MUT, fontsize=8)
     for s in ax.spines.values(): s.set_visible(False)
     ax.tick_params(colors=MUT, labelsize=8); ax.grid(color=GRID, lw=.5); ax.legend(loc='lower left', frameon=False, labelcolor=T2, fontsize=8); ax.text(.995, .02, 'blue = vector bull · rose = bear · hollow = down bar', transform=ax.transAxes, ha='right', color=MUT, fontsize=7)

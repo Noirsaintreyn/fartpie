@@ -3,6 +3,7 @@ import os, numpy as np, pandas as pd, matplotlib, matplotlib.ticker
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 from matplotlib.colors import LinearSegmentedColormap
+VLINE = __import__('os').getenv('VECTOR_LINE', '0') == '1'   # Dec 19 2026 (Rey): no vector line on Discord charts, candle colours only
 ASSETS = 'xs/ext/live_assets'; QQQ_DAILY = 'etf_daily/QQQ.parquet'
 START = pd.Timestamp(os.getenv('SCREENER_START', '2026-10-13 09:30'))
 NAVY, NAVY2, PANEL2, CYAN, CYAN2, WHITE, MUT2, RED2, GRN2, GRIDC = '#0b1626', '#0f2035', '#12263d', '#4fd1e8', '#2a7fa8', '#eef6fb', '#7f93a8', '#ff5c6c', '#57e3a0', '#1b3048'
@@ -115,11 +116,14 @@ def signal_dash(r, meta, path, trades=None, n_paths=400, horizon=52, seed=7):
     a3.axhline(stop, color=RED1, lw=1, ls='--'); a3.axhline(entry, color=TXT, lw=.7, ls=':'); a3.scatter([0], [last], color='white', s=18, zorder=5)
     a3.set_xlabel('Trading hours ahead', fontsize=8, color=MUTD); a3.set_ylim(np.percentile(P, 1), np.percentile(P, 99))
     # ---------- bottom 1: trend + trailing stop (candles colored by the 15m trend state)
-    _hdr(fig, .018, .30, 'TREND & STOP · LAST 3 DAYS', 'blue = trend up, red = trend down · red step = stop')
+    _hdr(fig, .018, .30, 'TREND & STOP · LAST 3 DAYS', 'blue = trend up, red = trend down · ' + ('red step = stop' if VLINE else 'red line = stop'))
     a4 = _ax(fig, [.035, .045, .285, .2]); x = H.iloc[-78:].reset_index(drop=True); tx = np.arange(len(x)); bull = x.reg.values == 1
     a4.vlines(tx, x.low, x.high, color=np.where(bull, '#2a5d9c', '#7a2e36'), lw=.8)
     a4.bar(tx, np.maximum(abs(x.close - x.open), (x.high.max() - x.low.min()) * .002), bottom=np.minimum(x.open, x.close), width=.62, color=np.where(bull, BLUE1, '#c2414f'))
-    s_ = np.where(bull, x['stop'], np.nan); a4.step(tx, s_, where='mid', color=RED1, lw=1.6); a4.set_xticks([])
+    s_ = np.where(bull, x['stop'], np.nan)
+    if VLINE: a4.step(tx, s_, where='mid', color=RED1, lw=1.6)
+    else: a4.axhline(stop, color=RED1, lw=1.4)
+    a4.set_xticks([])
     # ---------- bottom 2: volume profile
     _hdr(fig, .35, .30, 'VOLUME PROFILE · 20 DAYS', 'shares traded at each price · teal = volume between stop and entry (support context)')
     a5 = _ax(fig, [.365, .045, .285, .2]); y20 = H.iloc[-26 * 20:]; bins = np.linspace(y20.low.min(), y20.high.max(), 28)

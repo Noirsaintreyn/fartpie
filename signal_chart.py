@@ -9,6 +9,7 @@ from matplotlib.patches import FancyBboxPatch, Rectangle
 from matplotlib import patheffects as pe
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'xs'))
 from vector_pine import run_state_machine
+VLINE = __import__('os').getenv('VECTOR_LINE', '0') == '1'   # Dec 19 2026 (Rey): no vector line on Discord charts, candle colours only
 
 BG, PANEL, GRID, T1, T2, MUT = '#080c16', '#0f1626', '#1b2438', '#f1f5f9', '#94a3b8', '#56627a'
 BULL, BULLE, BEAR, BEARE = '#3b82f6', '#93c5fd', '#fb7185', '#9f1239'
@@ -73,14 +74,15 @@ def make_chart(tk, Y, path, kind='BUY', info=None, bars=110):
     ax.vlines(t, l, h, color=ecol, lw=1, zorder=3, alpha=.9)
     bt, bb = np.maximum(o, cl), np.minimum(o, cl); ax.bar(t, np.maximum(bt - bb, (h.max() - l.min()) * .0025), bottom=bb, width=.68, color=col, edgecolor=ecol, linewidth=.6, zorder=4, alpha=.95)
     # ---- level (floor) with glow + cushion gradient to price while bull
-    lvl = np.where(bull, lv, np.nan); _glow(ax, t, lvl, LVL, 1.5, step=True)
-    for k, a in enumerate(np.linspace(.17, .015, 7)):
+    lvl = np.where(bull, lv, np.nan)
+    if VLINE: _glow(ax, t, lvl, LVL, 1.5, step=True)
+    for k, a in (enumerate(np.linspace(.17, .015, 7)) if VLINE else ()):
         lo_ = lv + (cl - lv) * k / 7; hi_ = lv + (cl - lv) * (k + 1) / 7; ax.fill_between(t, lo_, hi_, where=bull & (cl > lv), color=BULL, alpha=a, lw=0, step='mid', zorder=1)
     # ---- MAs
     ax.plot(t, e50.iloc[s].values, color=EMA50, lw=1.25, alpha=.95, zorder=5); ax.plot(t, e200.iloc[s].values, color=EMA200, lw=1.6, alpha=.95, zorder=5)
     ax.plot(t, qv.iloc[s].values, color=VWAP, lw=1.1, ls=(0, (1, 2.2)), alpha=.85, zorder=5)
     # ---- flip marker
-    ymin, ymax = np.nanmin([l.min(), np.nanmin(lvl) if np.isfinite(lvl).any() else l.min()]), h.max(); pad = (ymax - ymin) * .08; ax.set_ylim(ymin - pad, ymax + pad * 1.9); ax.set_xlim(-1, n + 11)
+    ymin, ymax = np.nanmin([l.min(), np.nanmin(lvl) if VLINE and np.isfinite(lvl).any() else l.min()]), h.max(); pad = (ymax - ymin) * .08; ax.set_ylim(ymin - pad, ymax + pad * 1.9); ax.set_xlim(-1, n + 11)
     yl = ax.get_ylim(); ax.axvline(fi, color=GOOD if kind == 'BUY' else CRIT, lw=.9, ls=(0, (3, 3)), alpha=.55, zorder=2)
     mk = '^' if kind == 'BUY' else 'v'; my = l[fi] - (yl[1] - yl[0]) * .035 if kind == 'BUY' else h[fi] + (yl[1] - yl[0]) * .035; mc = GOOD if kind == 'BUY' else CRIT
     for s_, a in ((520, .09), (240, .2)): ax.scatter([fi], [my], s=s_, color=mc, alpha=a, lw=0, zorder=6)
@@ -92,13 +94,13 @@ def make_chart(tk, Y, path, kind='BUY', info=None, bars=110):
     last = cl[-1]; ax.axhline(last, color=T2, lw=.7, ls=(0, (4, 3)), alpha=.7, zorder=2)
     def tag(y, txt, fc, tc=BG): ax.text(n + .4, y, txt, color=tc, fontsize=8.6, fontweight='bold', va='center', ha='left', bbox=dict(boxstyle='round,pad=.25', fc=fc, ec='none'), zorder=9)
     tag(last, f'{last:.2f}', T1)
-    if np.isfinite(lv[-1]) and bull[-1]: tag(lv[-1], f'{lv[-1]:.2f}', LVL)
+    if VLINE and np.isfinite(lv[-1]) and bull[-1]: tag(lv[-1], f'{lv[-1]:.2f}', LVL)
     if info.get('entry'): ax.hlines(info['entry'], fi, n - 1, color=GOLD, lw=1, ls=(0, (2, 2)), zorder=4); ax.text(fi - .6, info['entry'], f"entry {info['entry']:.2f} ", color=GOLD, fontsize=8, va='bottom', ha='right', zorder=8)
     days = pd.Series(X.index.normalize()); ticks = [i for i in range(1, n) if days[i] != days[i - 1]]
     for i in ticks: ax.axvline(i - .5, color=GRID, lw=.7, zorder=0); av.axvline(i - .5, color=GRID, lw=.7, zorder=0)
     ax.set_xticks([]); ax.set_yticks([]); ax.tick_params(length=0)
     # ---- legend (what the colours mean)
-    items = [(BULL, 'vector bull'), (BEAR, 'vector bear'), (LVL, 'vector level'), (EMA50, 'EMA50'), (EMA200, 'EMA200'), (VWAP, 'qtr VWAP')]; x0 = .012
+    items = [(BULL, 'vector bull'), (BEAR, 'vector bear')] + ([(LVL, 'vector level')] if VLINE else []) + [(EMA50, 'EMA50'), (EMA200, 'EMA200'), (VWAP, 'qtr VWAP')]; x0 = .012
     for cc, tx in items:
         ax.text(x0, .965, '●', transform=ax.transAxes, color=cc, fontsize=9, va='center'); ax.text(x0 + .014, .965, tx, transform=ax.transAxes, color=T2, fontsize=7.6, va='center'); x0 += .014 + .0085 * len(tx) + .022
     # ---- volume panel

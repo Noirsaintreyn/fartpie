@@ -5,6 +5,7 @@ Backtest panels come from flip_history_tags.csv (all 1,504 sub-$5 daily flips 20
 import os, json, numpy as np, pandas as pd, warnings; warnings.filterwarnings('ignore')
 import matplotlib; matplotlib.use('Agg'); import matplotlib.ticker; import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
+VLINE = __import__('os').getenv('VECTOR_LINE', '0') == '1'   # Dec 19 2026 (Rey): no vector line on Discord charts, candle colours only
 HERE = os.path.dirname(os.path.abspath(__file__))
 BG, PANEL, GRID, T1, T2, MUT, GOOD, BAD, AMB, BLUE = '#080c16', '#0f1626', '#1b2438', '#f1f5f9', '#94a3b8', '#56627a', '#34d399', '#f87171', '#f59e0b', '#60a5fa'
 GCOL = {'A': GOOD, 'B': BLUE, 'C': AMB, 'D': BAD}
@@ -23,10 +24,12 @@ def card(tk, q, asof=None, extra_rows=None, out=None, hist=None):
     ema21, ema55 = q.close.ewm(span=21, adjust=False).mean(), q.close.ewm(span=55, adjust=False).mean(); N = 90; w = q.iloc[-N:]; x = np.arange(len(w))
     fig = plt.figure(figsize=(13, 7.6), dpi=150, facecolor=BG); gs = fig.add_gridspec(2, 2, width_ratios=[1.55, 1], height_ratios=[3.2, 1], hspace=.08, wspace=.06, left=.04, right=.985, top=.88, bottom=.075)
     ax = fig.add_subplot(gs[0, 0], facecolor=PANEL); av = fig.add_subplot(gs[1, 0], facecolor=PANEL, sharex=ax); ap = fig.add_subplot(gs[:, 1], facecolor=PANEL)
+    rgw = np.asarray(reg[-N:])
     for i, (d, r) in enumerate(w.iterrows()):
-        col = GOOD if r.close >= r.open else BAD; ax.plot([i, i], [r.low, r.high], color=col, lw=.8); ax.add_patch(Rectangle((i - .32, min(r.open, r.close)), .64, max(abs(r.close - r.open), 1e-9), color=col, lw=0))
-    ax.plot(x, ema21.iloc[-N:].values, color=AMB, lw=1.4, label='EMA 21'); ax.plot(x, ema55.iloc[-N:].values, color=BLUE, lw=1.4, label='EMA 55')
-    lv = pd.Series(lev[-N:]); rg = np.asarray(reg[-N:]); lv_b = np.where(rg == 1, lv, np.nan); lv_r = np.where(rg != 1, lv, np.nan); ax.step(x, lv_b, color=GOOD, lw=1.6, where='post', label='vector (bull)'); ax.step(x, lv_r, color=BAD, lw=1.6, where='post', label='vector (bear)')
+        col = ('#3b82f6' if rgw[i] == 1 else '#fb7185') if not VLINE else (GOOD if r.close >= r.open else BAD); ax.plot([i, i], [r.low, r.high], color=col, lw=.8); ax.add_patch(Rectangle((i - .32, min(r.open, r.close)), .64, max(abs(r.close - r.open), 1e-9), facecolor=col if (VLINE or r.close >= r.open) else PANEL, edgecolor=col, lw=.6))
+    ax.plot(x, ema21.iloc[-N:].values, color=AMB, lw=1.4, label='EMA 21'); ax.plot(x, ema55.iloc[-N:].values, color=BLUE if VLINE else '#c084fc', lw=1.4, label='EMA 55')
+    lv = pd.Series(lev[-N:]); rg = np.asarray(reg[-N:]); lv_b = np.where(rg == 1, lv, np.nan); lv_r = np.where(rg != 1, lv, np.nan)
+    if VLINE: ax.step(x, lv_b, color=GOOD, lw=1.6, where='post', label='vector (bull)'); ax.step(x, lv_r, color=BAD, lw=1.6, where='post', label='vector (bear)')
     ax.scatter([len(w) - 1], [w.close.iloc[-1]], s=140, color=T1, zorder=5, marker='^'); ax.annotate(f'FLIP {w.close.iloc[-1]:.2f}', (len(w) - 1, w.close.iloc[-1]), xytext=(-70, 22), textcoords='offset points', color=T1, fontsize=10, fontweight='bold', arrowprops=dict(arrowstyle='-', color=T2))
     ax.set_ylabel('price', color=T2, fontsize=8); ax.legend(loc='upper left', fontsize=8, facecolor=PANEL, edgecolor=GRID, labelcolor=T2, ncol=4); ax.tick_params(colors=T2, labelsize=8); plt.setp(ax.get_xticklabels(), visible=False)
     vv = w.volume.values.astype(float); av.bar(x, vv, color=[GOOD if c >= o else BAD for c, o in zip(w.close, w.open)], width=.7); av.plot(x, q.volume.rolling(20).mean().iloc[-N:].values, color=AMB, lw=1); av.set_ylabel('volume (M)', color=T2, fontsize=8); av.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f'{v/1e6:.0f}')); av.tick_params(colors=T2, labelsize=8)
