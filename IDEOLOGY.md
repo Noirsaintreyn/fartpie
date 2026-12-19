@@ -4012,3 +4012,12 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  PRIMARY = random, averaged over 20 draws (no selection skill: pure engine); info = highest 20-day ATRP first (attention proxy for the ratio), and a 20-slot version.
  COMPARE: SPY and QQQ total return, same days. Sharpe (rf 0), CAGR, maxDD by era: 2000-02 dot-com bust | 2003-07 | 2008-09 GFC | 2010-19 | 2020-21 | 2022-23 | 2024-26, and 2019-08+ next to 804's
  live book (MTM Sharpe 1.54) to show what the options ratio + 15m/1h timing add. No verdict: it shows whether the vector + breaker survive 2000-02 and 2008, which 2019-26 cannot.
+805 RESULTS (xs/report_805.log; 689 names with data, 27,960 member daily bull flips 2000 -> Dec 2026, +1.82% mean, win 29%, median hold 24d; coverage of members 57% in 2000 -> 97% in 2026).
+ The bare engine (daily vector + 8% breaker, random order, no options ratio) does NOT beat the index since 2000, and the breaker does not stop the big bears.
+ Sharpe (MTM, rf 0) engine 6-slot median of 20 draws | SPY | QQQ: FULL 0.36 | 0.50 | 0.44 (CAGR +5.2% / maxDD -63.2% vs SPY +8.0% / -55.2%);
+   2000-02 -0.70 | -0.53 | -0.60 (-15.1%/yr, DD -44%); 2003-07 1.00 | 0.98 | 0.93; 2008-09 -0.48 | -0.15 | 0.01 (-17.2%/yr, DD -60.5%); 2010-19 0.74 | 0.93 | 1.04;
+   2020-21 1.04 | 0.96 | 1.27; 2022-23 0.27 | 0.18 | 0.21; 2024-26 -0.24 | 1.04 | 0.90. 20 slots: FULL 0.43, DD -58%. ATRP-first (attention proxy): FULL 0.20, worse in crashes, better 22-23 (0.72).
+ 804 window (2019-08 -> 2026-09): engine 0.55 (+8.6%, DD -31%) vs the live book 1.54 (+33.7%, DD -19%).
+ READ: most of the live book's edge comes from what 2000 cannot test - the options-ratio universe and 15m/1h timing - not from the vector + breaker alone. The breaker is a 28-day window:
+ in a long bear it unlocks after a month and re-buys failing bull flips (bear-market rallies). Survivorship flatters these numbers further. Risk to watch: the book's edge depends on the
+ post-2019 options-driven regime; if that fades, expect the book to drift toward this engine baseline.

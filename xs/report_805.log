@@ -1,0 +1,68 @@
+names with data 689; member flips 27,960; mean per flip +1.82%, win 29%, median hold 24d
+coverage (share of Jan-1 members with Yahoo data): 2000:57% 2002:59% 2004:62% 2006:62% 2008:66% 2010:68% 2012:71% 2014:74% 2016:78% 2018:82% 2020:86% 2022:90% 2024:94% 2026:97%
+random 6-slot books done
+
+Sharpe (rf 0) | CAGR | maxDD, daily mark-to-market
+
+FULL 2000-26
+  vector 6-slot random (median of 20) Sharpe  0.36 [10-90% 0.23..0.44] | CAGR  +5.2% | maxDD -63.2%
+  vector 6-slot ATRP-first            Sharpe  0.20 | CAGR  +2.0% | maxDD -72.4%
+  vector 20-slot random (median 10)   Sharpe  0.43 | CAGR  +5.7% | maxDD -58.1%
+  SPY                                 Sharpe  0.50 | CAGR  +8.0% | maxDD -55.2%
+  QQQ                                 Sharpe  0.44 | CAGR  +8.4% | maxDD -83.0%
+
+2000-02 dot-com
+  vector 6-slot random (median of 20) Sharpe -0.70 [10-90% -0.97..-0.41] | CAGR -15.1% | maxDD -44.0%
+  vector 6-slot ATRP-first            Sharpe -0.80 | CAGR -18.9% | maxDD -54.3%
+  vector 20-slot random (median 10)   Sharpe -0.57 | CAGR -10.5% | maxDD -32.5%
+  SPY                                 Sharpe -0.53 | CAGR -14.6% | maxDD -47.5%
+  QQQ                                 Sharpe -0.60 | CAGR -35.7% | maxDD -83.0%
+
+2003-07
+  vector 6-slot random (median of 20) Sharpe  1.00 [10-90% 0.80..1.26] | CAGR +14.7% | maxDD -13.5%
+  vector 6-slot ATRP-first            Sharpe  0.95 | CAGR +16.6% | maxDD -20.4%
+  vector 20-slot random (median 10)   Sharpe  1.23 | CAGR +16.9% | maxDD -11.2%
+  SPY                                 Sharpe  0.98 | CAGR +12.6% | maxDD -13.7%
+  QQQ                                 Sharpe  0.93 | CAGR +16.5% | maxDD -17.3%
+
+2008-09 GFC
+  vector 6-slot random (median of 20) Sharpe -0.48 [10-90% -0.67..-0.22] | CAGR -17.2% | maxDD -60.5%
+  vector 6-slot ATRP-first            Sharpe -0.94 | CAGR -33.1% | maxDD -67.3%
+  vector 20-slot random (median 10)   Sharpe -0.48 | CAGR -15.1% | maxDD -54.0%
+  SPY                                 Sharpe -0.15 | CAGR -10.7% | maxDD -51.9%
+  QQQ                                 Sharpe  0.01 | CAGR  -5.1% | maxDD -49.4%
+
+2010-19
+  vector 6-slot random (median of 20) Sharpe  0.74 [10-90% 0.56..0.86] | CAGR +12.0% | maxDD -25.2%
+  vector 6-slot ATRP-first            Sharpe  0.45 | CAGR  +7.3% | maxDD -32.3%
+  vector 20-slot random (median 10)   Sharpe  0.80 | CAGR +10.5% | maxDD -20.9%
+  SPY                                 Sharpe  0.93 | CAGR +13.5% | maxDD -19.3%
+  QQQ                                 Sharpe  1.04 | CAGR +17.9% | maxDD -22.8%
+
+2020-21
+  vector 6-slot random (median of 20) Sharpe  1.04 [10-90% 0.82..1.35] | CAGR +20.8% | maxDD -26.5%
+  vector 6-slot ATRP-first            Sharpe  0.54 | CAGR +10.5% | maxDD -37.0%
+  vector 20-slot random (median 10)   Sharpe  1.07 | CAGR +19.9% | maxDD -25.3%
+  SPY                                 Sharpe  0.96 | CAGR +23.5% | maxDD -33.7%
+  QQQ                                 Sharpe  1.27 | CAGR +37.6% | maxDD -28.6%
+
+2022-23
+  vector 6-slot random (median of 20) Sharpe  0.27 [10-90% -0.16..0.55] | CAGR  +3.2% | maxDD -27.3%
+  vector 6-slot ATRP-first            Sharpe  0.72 | CAGR +13.0% | maxDD -26.3%
+  vector 20-slot random (median 10)   Sharpe  0.04 | CAGR  -0.6% | maxDD -20.9%
+  SPY                                 Sharpe  0.18 | CAGR  +1.6% | maxDD -24.5%
+  QQQ                                 Sharpe  0.21 | CAGR  +2.2% | maxDD -34.8%
+
+2024-26
+  vector 6-slot random (median of 20) Sharpe -0.24 [10-90% -0.70..0.29] | CAGR  -4.8% | maxDD -32.4%
+  vector 6-slot ATRP-first            Sharpe  0.19 | CAGR  +1.7% | maxDD -35.6%
+  vector 20-slot random (median 10)   Sharpe -0.04 | CAGR  -1.4% | maxDD -26.0%
+  SPY                                 Sharpe  1.04 | CAGR +16.9% | maxDD -18.8%
+  QQQ                                 Sharpe  0.90 | CAGR +19.1% | maxDD -22.8%
+
+2019-08 -> 2026-09 (804 window)
+  vector 6-slot random (median of 20) Sharpe  0.55 [10-90% 0.32..0.82] | CAGR  +8.6% | maxDD -31.1%
+  vector 6-slot ATRP-first            Sharpe  0.71 | CAGR +13.6% | maxDD -37.0%
+  vector 20-slot random (median 10)   Sharpe  0.62 | CAGR  +8.6% | maxDD -25.5%
+  SPY                                 Sharpe  0.87 | CAGR +16.4% | maxDD -33.7%
+  QQQ                                 Sharpe  0.93 | CAGR +21.7% | maxDD -35.1%
