@@ -453,9 +453,51 @@ def dedupe_ledger(LG, names=('AVGO',), tag='__dup_fix_avgo__'):
             if pd.Timestamp(w['t0']) <= t0 < w1:
                 (drop if v['tk'] in names else seen).append(k); break
     info = [f"{k} ({LG[k]['status']}, px {float(LG[k]['px']):.2f}" + (f", exit {float(LG[k]['xpx']):.2f}, {float(LG[k]['xpx']) / float(LG[k]['px']) - 1:+.2%})" if LG[k].get('xpx') else ')') for k in drop]
+    LG[tag + 'rm'] = [dict(key=k, tk=LG[k]['tk'], track=LG[k]['track'], t0=LG[k]['t0'], t1=LG[k].get('t1') if LG[k].get('status') == 'closed' else None) for k in drop]
     for k in drop: LG.pop(k, None)
     LG[tag] = f"{now_et():%Y-%m-%d %H:%M} removed {len(drop)}: " + '; '.join(info) + (f" | other doubles kept: {', '.join(seen)}" if seen else ' | no other doubles')
     print(f"  ledger dedupe: {LG[tag]}"); return drop
+
+def backfill_slots(LG, TR, HS, tag='__dup_fix_avgo__', cap=3):
+    """Dec 19 2026 (Rey: "see what trade it slipped and fill the spot with the correct one"). ONE-TIME, after dedupe_ledger removed a double.
+    Re-run the book from the removed trade's entry with its slot free: a flip the replay has but the ledger does not takes the freed slot only if
+    the REAL book was full at that moment (so it was skipped for lack of a slot, not by the breaker / gate), the counterfactual book has room,
+    no slot holds that name, and the breaker would not have blocked it. A recorded trade that no longer fits (the fill runs past the double's
+    exit) is bumped. Nothing is applied if more than `cap` trades would change. Returns (added, bumped)."""
+    rm = LG.get(tag + 'rm') or []
+    if not rm or LG.get(tag + 'fill'): return [], []
+    rmk = {r['key'] for r in rm}; W0 = min(np.datetime64(pd.Timestamp(r['t0'])) for r in rm)
+    key = lambda t: (t['t0'], -t.get('ratio', 0) if TIE_RATIO else 0, t['track'] != '15m', t['tk'])
+    led = [t for t in TR if t.get('forced')]
+    rm_tr = [dict(tk=r['tk'], track=r['track'], t0=np.datetime64(pd.Timestamp(r['t0'])), t1=np.datetime64(pd.Timestamp(r['t1'])) if r['t1'] else INF, ratio=99.0, _rm=True) for r in rm]
+    cand = [t for t in TR if not t.get('forced') and t.get('px') and t.get('status') in ('CLOSED', 'HOLD', 'SELL') and t['t0'] >= W0 and pd.Timestamp(t['t0']) >= START and _lkey(t['tk'], t['track'], t['t0']) not in rmk]
+    held_a = [t for t in led + rm_tr if t['t0'] < W0 and t['t1'] > W0]; held_c = [t for t in led if t['t0'] < W0 and t['t1'] > W0]
+    ev = sorted([t for t in led if t['t0'] >= W0] + rm_tr + cand, key=key)
+    add, bump, cf_out = [], [], [t for t in led if t['t0'] < W0]
+    for t in ev:
+        held_a = [h for h in held_a if h['t1'] > t['t0']]; held_c = [h for h in held_c if h['t1'] > t['t0']]; n = slots_at(t['t0'])
+        if t.get('_rm'): held_a.append(t); continue
+        if t.get('forced'):                                             # recorded trade: it really happened
+            held_a.append(t)
+            if len(held_c) < n: held_c.append(t); cf_out.append(t)
+            else: bump.append(t)
+            continue
+        if len(held_a) >= n and len(held_c) < n and not any(h['tk'] == t['tk'] for h in held_c) \
+                and not (pd.Timestamp(t['t0']) >= BREAKER_START and breaker_on(cf_out, t['t0'])):
+            held_c.append(t); cf_out.append(t); add.append(t)
+    fmt = lambda t: f"{t['tk']} {t['track']} {pd.Timestamp(t['t0']):%m-%d %H:%M}" + (f" -> {pd.Timestamp(t['t1']):%m-%d %H:%M}" if t['status'] == 'CLOSED' else ' (open)')
+    if len(add) + len(bump) > cap:
+        LG[tag + 'fill'] = f"{now_et():%Y-%m-%d %H:%M} NOT APPLIED (> {cap} changes, review): add {', '.join(map(fmt, add))} | bump {', '.join(map(fmt, bump))}"
+        print('  ledger backfill:', LG[tag + 'fill']); return [], []
+    for t in add:
+        k = _lkey(t['tk'], t['track'], t['t0']); v = LG[k] = dict(tk=t['tk'], track=t['track'], t0=str(pd.Timestamp(t['t0'])), px=float(t['px']), status='open', backfill='Dec 19 2026: filled the slot of the removed double')
+        if t['status'] == 'CLOSED': v.update(status='closed', t1=str(pd.Timestamp(t['t1'])), xpx=float(HS[t['tk']].open.values[t['x']]), lock=bool(t.get('lock')))
+        t['forced'] = True
+    bk = {_lkey(t['tk'], t['track'], t['t0']) for t in bump}
+    for k in bk: LG.pop(k, None)
+    TR[:] = [t for t in TR if not (t.get('forced') and _lkey(t['tk'], t['track'], t['t0']) in bk)]
+    LG[tag + 'fill'] = f"{now_et():%Y-%m-%d %H:%M} added {len(add)}: {', '.join(map(fmt, add)) or '-'} | bumped {len(bump)}: {', '.join(map(fmt, bump)) or '-'}"
+    print('  ledger backfill:', LG[tag + 'fill']); return add, bump
 
 def allocate(trades):
     """SLOTS shared by every ticker and both tracks, first come first served (same as the backtest sim, deterministic ties)."""
@@ -546,6 +588,9 @@ def scan(args):
                      x=int(min(np.searchsorted(d, t1), len(d) - 1)), h1=v['track'] == '1h', pg=0.0, lock=bool(v.get('lock')), ledger_only=True)
         o.update(tk=v['tk'], track=v['track'], ratio=99.0, forced=True)
         TR = [t for t in TR if not (t['tk'] == o['tk'] and t['track'] == o['track'] and t['t0'] >= o['t0'] and t['t0'] < o['t1'])] + [o]
+    if os.getenv('DEDUPE_AVGO', '1') == '1':
+        try: backfill_slots(LG, TR, HS)
+        except Exception as ex: print(f'  ! ledger backfill: {str(ex)[:80]}')
     TR_all = list(TR)                                                           # every replayed trade (honorable-mention history uses them)
     if os.getenv('CATCHUP_BLOCKED', '0') == '1' and not LG.get('__catchup__'):     # Nov 28 2026: default OFF (Rey: the catch-up overfilled the book)         # Nov 27 2026 (Rey): flips the 8% breaker blocked (TSLA, AMD...) go into the book once, at the replayed entry price
         global BREAKER
