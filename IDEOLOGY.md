@@ -4003,3 +4003,12 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  Sharpe MTM | SPY | QQQ: FULL 1.54 | 0.87 | 0.93; IS 2019-21 2.19 | 1.08 | 1.37; OOS 2022+ 1.23 | 0.74 | 0.67; 22-23 0.98 | 0.18 | 0.21; 24-26 1.44 | 1.27 | 1.11.
  CAGR / maxDD full: book +33.7% / -19.1%, SPY +16.4% / -33.7%, QQQ +21.7% / -35.1%; OOS book +26.5% / -18.5%, SPY +12.0% / -24.5%, QQQ +13.8% / -34.8%.
  Booking P&L at exit (how the book tests report it) overstates Sharpe by ~0.25 (full 1.79, OOS 1.50) and understates DD (-15.6%): open-trade swings are not counted. Quote the MTM numbers.
+
+805 DECLARED (Rey, Dec 19: backtest since 2000 - no options ratio before 2018, so test the ENGINE, not the book). Descriptive stress test, not an admission test.
+ UNIVERSE: S&P 500 members as of each date (fja05680/sp500 point-in-time list, 1,096 tickers since 2000), restricted to names Yahoo still serves (survivorship: delisted / bankrupt names are
+ mostly missing, which flatters returns; coverage = share of members with data, reported per year). Daily OHLC, Yahoo auto-adjusted (splits + dividends). Reused tickers are a known small error.
+ SIGNAL: daily vector (vector_pine.run_state_machine on daily bars); buy the bull-flip day's close if the name is a member that day; sell the close of the day the vector turns bear; 10bp.
+ BOOK: 6 equal slots (1/6), 8% breaker on realized equity vs its 28-day high, one slot per name, daily mark-to-market. No options ratio, so the ORDER among same-day flips:
+ PRIMARY = random, averaged over 20 draws (no selection skill: pure engine); info = highest 20-day ATRP first (attention proxy for the ratio), and a 20-slot version.
+ COMPARE: SPY and QQQ total return, same days. Sharpe (rf 0), CAGR, maxDD by era: 2000-02 dot-com bust | 2003-07 | 2008-09 GFC | 2010-19 | 2020-21 | 2022-23 | 2024-26, and 2019-08+ next to 804's
+ live book (MTM Sharpe 1.54) to show what the options ratio + 15m/1h timing add. No verdict: it shows whether the vector + breaker survive 2000-02 and 2008, which 2019-26 cannot.
