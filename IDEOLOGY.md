@@ -3963,3 +3963,13 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  Books vs live base (+34.2% / -15.6%): PRIMARY skip COMPETED +28.8% / -22.7%, 0/3, P 14% FAIL; FED first +32.3% FAIL; skip TLT_IN +34.1% / -15.9%, 1/3, P 62% FAIL; skip FED +34.8% / -16.4%, 2/3, P 60% FAIL.
  READ: when the things that move opposite a name are themselves flipping (money visibly rotating), the market is in a churn and flips fail more; flips work best when the other side is QUIET.
  Same family as 755 (trend vs rotation regime) and 799 (sector waves pay). A "skip when the other side is active" book is post hoc here; would need a declared confirm on another flip set.
+
+802 DECLARED POST HOC (Rey, Dec 18: "test quiet, TLT quiet and skipping flipping bull, or see if it works on the grade"). 801's per-flip table was seen first, so the large-cap book result
+ alone cannot admit anything; admission needs BOTH the book verdict AND a confirm on flips 801 never touched.
+ DEFINITIONS (801's partners): ACTIVE = >= 20% of the anti-correlated partners turned bear OR >= 20% turned bull in the last 5 sessions; QUIET = not ACTIVE (incl. NONE). TLT_QUIET = TLT's daily
+ vector did not flip in the last 5 sessions.
+ BOOKS (live rules, 740 verdict vs base): Q = skip ACTIVE; T = skip TLT flipped; QT = keep only QUIET & TLT_QUIET; QB = skip only partners-turned-bull (COMPETED) = 801's primary, re-listed.
+ GRADE: on the 3,751 taken trades (s776, 4-pt conditions grade), mean per trade by GRADE x QUIET and by GRADE x TLT_QUIET per era; grade5 = grade + QUIET; does the top-minus-bottom spread widen
+ in >= 2 of 3 eras? (Same test 787/776 used for grade points.)
+ CONFIRM SET (fresh): every daily bull flip of the 1,209-name panel EXCEPT the 54 book names, 2019-08 -> Dec 2026 (777 daily vector states; buy the flip close, sell the close of the day
+ the vector turns bear, 10bp). Partners/TLT computed the same way. CONFIRM = QUIET minus ACTIVE (and TLT_QUIET minus TLT flipped) per flip > 0 in >= 2 of 3 eras AND pooled t >= 2.
