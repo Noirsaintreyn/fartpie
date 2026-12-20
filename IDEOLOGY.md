@@ -4021,3 +4021,8 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  READ: most of the live book's edge comes from what 2000 cannot test - the options-ratio universe and 15m/1h timing - not from the vector + breaker alone. The breaker is a 28-day window:
  in a long bear it unlocks after a month and re-buys failing bull flips (bear-market rallies). Survivorship flatters these numbers further. Risk to watch: the book's edge depends on the
  post-2019 options-driven regime; if that fades, expect the book to drift toward this engine baseline.
+
+806 (descriptive, Rey's Dec 16-19 trade review: "held one night and sold in the morning, could have held to the end of the week"). xs/report_806.log, 17,029 large-cap 15m/1h flips 2019-08 -> 2026-09.
+ Sell next morning 10:00 (or the vector exit if it comes first): mean +0.17%, win 44%, payoff 1.6x. Hold to the vector exit: mean +0.33%, win 33%, payoff 2.7x. 1h flips +0.16% vs +0.42%.
+ Vector exit better in every era (19-21 +0.18 vs +0.60 | 22-23 +0.11 vs +0.18 | 24-26 +0.20 vs +0.30). The top 10% of flips (>= +4%) carry 70% of all winning return; a next-morning
+ exit keeps +3.2% of their +9.5% average. Selling early raises the win rate and halves the edge.

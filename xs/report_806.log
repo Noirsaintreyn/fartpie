@@ -1,0 +1,21 @@
+17,029 flips 2019-08 -> 2026-09; vector exit came before the next morning on 45%; median vector hold 1.1 days
+
+ALL (n 17,029)
+  sell next morning 10:00: mean +0.17% | win 44% | avg win +2.00% / avg loss -1.27% | payoff 1.6x
+  hold to vector exit:     mean +0.33% | win 33% | avg win +4.12% / avg loss -1.51% | payoff 2.7x
+
+15m flips (n 12,080)
+  sell next morning 10:00: mean +0.18% | win 42% | avg win +2.11% / avg loss -1.20% | payoff 1.8x
+  hold to vector exit:     mean +0.30% | win 31% | avg win +3.81% / avg loss -1.30% | payoff 2.9x
+
+1h flips (n 4,949)
+  sell next morning 10:00: mean +0.16% | win 50% | avg win +1.76% / avg loss -1.47% | payoff 1.2x
+  hold to vector exit:     mean +0.42% | win 36% | avg win +4.77% / avg loss -2.06% | payoff 2.3x
+
+by era, mean per flip (next morning | vector exit):
+  19-21: +0.18% | +0.60%   (n 3,530)
+  22-23: +0.11% | +0.18%   (n 4,208)
+  24-26: +0.20% | +0.30%   (n 9,291)
+
+flips still open the next morning (n 9,367): next-morning +1.27% vs vector exit +1.56%
+top 10% of flips by vector-exit return (>= +4.0%) earn 70% of all winning return; next-morning exit keeps +3.22% of their +9.49% average
