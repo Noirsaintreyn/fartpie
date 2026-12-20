@@ -1,0 +1,7 @@
+17,032 flips held to the vector exit
+  stock: mean +0.35% | 2x of the trade: +0.71% | 2x daily-reset ETF: +0.70% | reset effect -0.007% per trade
+  held exit same/next day (0-1 closes)  n 9,846 | stock -1.04% | 2x simple -2.07% | 2x ETF -2.13% | reset -0.056%
+  held 2-4 closes                       n 4,215 | stock +0.09% | 2x simple +0.17% | 2x ETF +0.09% | reset -0.084%
+  held 5+ closes                        n 2,971 | stock +5.33% | 2x simple +10.66% | 2x ETF +10.93% | reset +0.262%
+  top 10% trades: stock +9.51%, 2x simple +19.02%, 2x ETF +19.55% (reset +0.53%)
+  losing trades: stock -1.49%, 2x simple -2.99%, 2x ETF -3.01% (reset -0.02%)

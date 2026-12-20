@@ -4026,3 +4026,6 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  Sell next morning 10:00 (or the vector exit if it comes first): mean +0.17%, win 44%, payoff 1.6x. Hold to the vector exit: mean +0.33%, win 33%, payoff 2.7x. 1h flips +0.16% vs +0.42%.
  Vector exit better in every era (19-21 +0.18 vs +0.60 | 22-23 +0.11 vs +0.18 | 24-26 +0.20 vs +0.30). The top 10% of flips (>= +4%) carry 70% of all winning return; a next-morning
  exit keeps +3.2% of their +9.5% average. Selling early raises the win rate and halves the edge.
+807 (descriptive, Rey: "we couldn't identify a clear trend"). xs/report_807.log. The 2x daily reset on 17,032 large-cap flips held to the vector exit: stock +0.35%, 2x of the trade +0.71%,
+ 2x daily-reset ETF +0.70% -> reset costs -0.007% per trade. Short holds (0-1 closes, n 9,846) -0.06%; 2-4 closes -0.08%; 5+ closes (n 2,971, the trends) +0.26% in your favour; top 10% +0.53%.
+ The vector exit already does the sorting: chop is cut before drag builds, trends stay long enough for compounding to help. No need to predict the trend at entry.
