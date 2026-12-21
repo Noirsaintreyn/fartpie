@@ -4154,3 +4154,18 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  BREADTH = share of names bull; SECT_DISP = std (ddof 1) of the 11 sector bull shares. Target = 658's: SPY closes 5%+ under today's close at some point in the next 20 sessions.
  Cuts = SECT_DISP terciles on 2019-21 (Rey's split: train 2019-21, test 2018 + 2022+). WIRE the risk level only if P(target) high tercile > low tercile in train, in test, and in >= 2 of the test eras
  (2018, 22-23, 24-26); the displayed odds = all-years rate per tercile (2016-06 on). Otherwise show breadth % only, with no forward claim. Breadth % itself: P(target) by tercile reported, not judged.
+814 RESULTS (xs/report_814.log; 493 live S&P names, 2016-06 -> 2026-11, base rate 15.5%, 51 episodes). Sector disagreement FAILS the declared rule on the live (S&P / GICS) definition -> drawdown odds NOT wired.
+ SD cuts 0.139 / 0.170. P(5% drop in 20d) low/mid/high: train 19-21 10.7 / 13.5 / 9.1% (no), test 12.8 / 14.8 / 28.4% (yes); 2018 40.0 / 10.1 / 38.8 (no), 22-23 12.5 / 14.9 / 34.9, 24-26 7.0 / 16.0 / 16.1.
+ Works 2022 on, not 2018-21 (658's broad-universe version passed its own test). Breadth % terciles: no consistent order (24-26 low breadth riskier, 2018 high breadth riskier). Now (Dec 8): breadth 58%, SD 0.149 (mid).
+814b DECLARED (Rey's standing rule: a read that works in the recent period gets an explanation before it is rejected; and he asked for how breadth affects the market going forward).
+ (1) Mechanism check: the 20-day 5% drop episodes by era with the SD tercile on the day each began and the 20 days before; hypothesis = 2018-21 drops were shocks out of calm, uniform tapes (low/mid SD), 2022+ drops grew out of split tapes.
+ (2) Forward line by era: SPY next-20d mean, % up and worst tenth by SD tercile and by breadth tercile. A forward sentence goes live only for a read whose order (high vs low) holds in train, test and >= 2 test eras.
+814b RESULTS (xs/report_814b.log). Explanation found, and a forward line that passes.
+ (1) Drop episodes: 2022-23 13 of 14 began with sectors split (high SD), 24-26 9 of 15, 2018 5 of 7; 19-21 only 5 of 14 (9 began from low / mid SD: the 2019 trade-war drops, Jan-Mar 2020 Covid,
+ Jun / Aug 2020). READ: since 2022 drops grow out of split, rotating tapes; 2019-21 drops were shocks out of uniform tapes. Odds still not shown (the declared 814 rule failed).
+ (2) SPY next 20 sessions by sector spread (low / mid / high, all years): +2.01 / +1.05 / +0.82%, worst tenth -2.5 / -3.9 / -4.8%. Mean PASS (train, test, 2018, 22-23, 24-26),
+ worst tenth PASS (train, test, 22-23, 24-26); % up fails (train). Breadth level (low / mid / high): +1.61 / +0.82 / +0.53% (contrarian) passes on mean and % up but REVERSES in 24-26
+ (+1.25 / +1.18 / +1.61) -> not used as a forward line.
+ WIRED (Rey, Dec 20): market read "Breadth N/100" (share of S&P names bull, change on the week, sector spread level) + one forward sentence from the spread tercile's next-month mean and worst
+ tenth (live_data/breadth_stats.json, xs/build_breadth_stats.py). Flip grade 0-5 with GANN wired (xs/build_fg5_stats.py): taken trades by FG5 0-5 +0.32 / +0.27 / +0.06 / +0.24 / +0.79 / +0.60%
+ (4 and 5 carry it in every era: 19-21 +1.11 / +0.84, 22-23 +0.56 / +0.28, 24-26 +0.78 / +0.64).
