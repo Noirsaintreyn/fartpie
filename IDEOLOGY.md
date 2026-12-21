@@ -4292,3 +4292,13 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
     bull-state bar of the same names, same exit. BETTER if the mean per entry beats baseline in train 2019-21, test (2018 + 2022 on) and >= 2 of 3 test eras.
  T3 NQ intraday fade (5m and 15m, RTH signals): after a sell / buy 9 or 13, next-hour move AGAINST the setup (pts) and 2 ATR fade before 1 ATR adverse (by the session close). Tradeable only if
     fade pts > 0.75 (cost) and fade runner odds > 33.3% in train and test.
+821 RESULTS (xs/report_821.log, xs/report_821b.log).
+ K1 Kalman vs daily vector (long-only, 2000 -> Dec 2026): SPY Kalman Sh 0.37 / DD -33.9% / 6.5 round trips a yr vs vector 0.38 / -49.1% / 2.9 (B&H 0.50 / -55%); QQQ Kalman 0.41 / -45.4% / 6.6 vs vector 0.55 / -41.6% / 2.8.
+    54 large caps: median Sharpe Kalman 0.50 vs vector 0.47, DD -53.7% vs -50.2%, round trips 7.1 vs 2.9; Kalman better in 29 of 54. -> NOT better (QQQ worse, whipsaws 2x as often; lower SPY DD only).
+ K2 daily Kalman gate on the live book: skips 57% of flips; +29.4% / Sh 1.74 / DD -15.9% vs base +34.2% / 1.73 / -15.6% (19-21 +30.1 vs +49.9, 22-23 +32.6 vs +22.4, 24-26 +26.7 vs +30.2); P 53% -> fail.
+ T1 TD exhaustion exit on the live book: exit at first sell 9 +23.0% / Sh 1.37 / DD -19.0% (P 12%); first sell 13 +29.9% / 1.65 / -21.0% (P 40%) vs base +34.2% / 1.73 / -15.6% -> both fail.
+    The trades they cut short made MORE by holding: sell-9 exits +1.52% vs vector exit +1.89% (5,520 trades); sell-13 exits +3.28% vs +3.66% (2,636). READ: hold to the vector exit; TD tops are early.
+ T2 TD buy setups inside a bull vector -> vector exit, vs entering on any bull-state bar (54 large caps): DAILY buy 9 +13.1% vs +10.2% per entry (train +16.0 vs +12.1; test +11.5 vs +9.1; 2018 +6.3 vs +0.7,
+    22-23 +22.0 vs +15.9, 24-26 +6.3 vs +7.5; n 420) -> BETTER by the rule (24-26 the exception; overlapping entries, lead-level). Daily buy 13 worse (+6.6%); 4h buy 9 (+2.3 vs +3.0) and buy 13 (+0.6) worse.
+ T3 NQ intraday fade after TD 9 / 13 (5m, 15m): no signal tradeable; next-hour fade mostly negative in test (continuation wins: 5m sell 9 -3.6 pt, buy 9 -2.1, 15m buy 9 -7.0), fade runner odds 20-33% (< 33.3%).
+ Rey's 7s: rule not given yet -> not tested.

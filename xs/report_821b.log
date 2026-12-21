@@ -1,0 +1,17 @@
+============================== T2 buy 9 / buy 13 inside a bull vector -> vector exit (54 large caps, 2bp) ==============================
+  1D buy 9  in bull: ALL +13.09% vs any bull bar +10.18% (n 420) | train +15.98% vs any bull bar +12.08% (n 148) | test +11.52% vs any bull bar +9.09% (n 272) | 2018 +6.31% vs any bull bar +0.65% (n 48) | 22-23 +22.04% vs any bull bar +15.88% (n 90) | 24-26 +6.33% vs any bull bar +7.54% (n 134) -> BETTER
+  1D buy 13 in bull: ALL +6.60% vs any bull bar +10.18% (n 69) | train +2.83% vs any bull bar +12.08% (n 13) | test +7.47% vs any bull bar +9.09% (n 56) | 2018 +2.43% vs any bull bar +0.65% (n 8) | 22-23 +11.58% vs any bull bar +15.88% (n 22) | 24-26 +5.55% vs any bull bar +7.54% (n 26) -> no
+  4h buy 9  in bull: ALL +2.30% vs any bull bar +2.97% (n 835) | train +3.45% vs any bull bar +3.91% (n 294) | test +1.68% vs any bull bar +2.40% (n 541) | 2018 +2.87% vs any bull bar +2.00% (n 79) | 22-23 +1.11% vs any bull bar +1.98% (n 199) | 24-26 +1.75% vs any bull bar +2.81% (n 263) -> no
+  4h buy 13 in bull: ALL +0.61% vs any bull bar +2.97% (n 111) | train +1.12% vs any bull bar +3.91% (n 32) | test +0.40% vs any bull bar +2.40% (n 79) | 2018 -3.83% vs any bull bar +2.00% (n 12) | 22-23 +1.15% vs any bull bar +1.98% (n 29) | 24-26 +1.17% vs any bull bar +2.81% (n 38) -> no
+
+============================== T3 NQ intraday: fade after a TD 9 / 13 (next hour, pts; 2 ATR fade before 1 ATR adverse) ==============================
+  --- 5m
+    sell 9   train fade  -0.4pt run 29.8% n832 | test fade  -3.6pt run 28.8% n1328 | 2018 fade  -0.0pt run 26.6% n252 | 22-23 fade  -6.6pt run 26.3% n524 | 24-26 fade  -2.4pt run 32.2% n552 -> no
+    buy 9    train fade  +0.9pt run 31.2% n565 | test fade  -2.1pt run 31.1% n1096 | 2018 fade  -1.2pt run 33.6% n223 | 22-23 fade  -1.7pt run 29.2% n445 | 24-26 fade  -2.8pt run 31.8% n428 -> no
+    sell 13  train fade  -1.7pt run 29.9% n284 | test fade  +0.0pt run 28.8% n444 | 2018 fade  -2.0pt run 19.4% n93 | 22-23 fade  -0.5pt run 32.4% n170 | 24-26 fade  +1.6pt run 30.4% n181 -> no
+    buy 13   train fade  +3.3pt run 32.0% n153 | test fade  -4.4pt run 29.1% n333 | 2018 fade  +1.1pt run 22.2% n63 | 22-23 fade  -2.7pt run 28.5% n144 | 24-26 fade  -9.0pt run 33.3% n126 -> no
+  --- 15m
+    sell 9   train fade  -2.1pt run 23.7% n295 | test fade  +1.6pt run 29.6% n453 | 2018 fade  +1.9pt run 30.0% n90 | 22-23 fade  +2.8pt run 29.3% n191 | 24-26 fade  +0.2pt run 29.7% n172 -> no
+    buy 9    train fade  +5.1pt run 31.2% n176 | test fade  -7.0pt run 24.7% n361 | 2018 fade  -4.1pt run 25.0% n64 | 22-23 fade  -8.9pt run 27.1% n166 | 24-26 fade  -6.1pt run 21.4% n131 -> no
+    sell 13  train fade  -2.3pt run 20.0% n95 | test fade  -6.5pt run 20.5% n146 | 2018 fade  +1.5pt run 14.7% n34 | 22-23 fade  -4.9pt run 25.0% n52 | 24-26 fade -12.4pt run 20.0% n60 -> no
+    buy 13   train fade  -5.2pt run 21.8% n55 | test fade  +6.9pt run 29.2% n106 | 2018 fade  +2.5pt run 22.7% n22 | 22-23 fade  -3.8pt run 23.9% n46 | 24-26 fade +22.3pt run 39.5% n38 -> no
