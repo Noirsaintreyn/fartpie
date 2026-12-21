@@ -4278,3 +4278,17 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  Closest = VANNA: low vanna (own 252d history) -> more drift in EVERY era on BOTH timeframes (5m 2018 +2.9, 22-23 +1.3, 24-26 +2.0; 15m +6.3 / +4.8 / +6.3) but test t 0.7 / 1.2 -> lead only.
  Runner odds on low-vanna days (5m) 35.7% train / 36.6% test vs high 34.6% / 33.7%. Every read moves the SIZE of the hour (high IV / skew / vanna / charm -> ~1.2x vs ~1.05x; low DEX / vega -> 1.2x).
  READ: across gamma (819) and the rest of the QQQ options state, nothing explains the NQ intraday drift; options state predicts how big the hour is, not whether moves continue.
+
+821 DECLARED (Rey, Dec 21: Kalman filter post (Quant Mechanics Lab, local linear trend on log closes) and TD Sequential - "test both"; his own "7s" wait for their rule). Ledger: neither tested before.
+ KALMAN = the post's exact filter: state [log level, trend], F [[1,1],[0,1]], H [1,0], Q diag(0, 1.1e-7), R 1e-4, on daily log closes; UP while trend > 0.
+ K1 trend state vs the daily vector, long-only, in/out at the signal bar's close, 2bp a switch: SPY and QQQ daily 2000 -> Dec 2026 and the 54 large caps (lc_daily 2017 on); CAGR, Sharpe, max DD, switches a year,
+    by era (00-07 / 08-09 / 10-17 / 2018 / 19-21 / 22-23 / 24-26). Kalman BETTER if Sharpe higher and max DD no worse on SPY and QQQ, and the large caps' median Sharpe higher.
+ K2 gate on the live large-cap book (f782 candidates, live rules): skip a flip when the name's daily Kalman trend is down at the prior close. 740 verdict vs base.
+ TD SEQUENTIAL (standard): setup = 9 consecutive closes above (sell) / below (buy) the close 4 bars earlier, fires on the 9th; countdown = after a 9, bars closing >= the high 2 bars earlier (sell) / <= the low 2 bars
+ earlier (buy), 13th counts only if its high >= the 8th countdown bar's close (sell; mirror for buy); an opposite completed setup cancels a countdown.
+ T1 exhaustion EXIT on the live book (the AMD question): exit a flip trade at the close of the first sell 9 (T1a) / sell 13 (T1b) on its own timeframe (15m or 1h RTH bars) if it comes before the
+    vector exit, 2bp; trades without bars (after 2026-09-15) keep the vector exit. 740 verdict vs base. (Rey's Nov 30 rule is vector exit only; tested because he asked.)
+ T2 buy 9 / buy 13 inside a bull vector (daily and 4h, 54 large caps): enter at the signal close, exit at the vector exit (close of the bar that breaks the stop); vs the baseline of entering on ANY
+    bull-state bar of the same names, same exit. BETTER if the mean per entry beats baseline in train 2019-21, test (2018 + 2022 on) and >= 2 of 3 test eras.
+ T3 NQ intraday fade (5m and 15m, RTH signals): after a sell / buy 9 or 13, next-hour move AGAINST the setup (pts) and 2 ATR fade before 1 ATR adverse (by the session close). Tradeable only if
+    fade pts > 0.75 (cost) and fade runner odds > 33.3% in train and test.
