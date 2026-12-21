@@ -1,0 +1,29 @@
+{
+ "cuts": [
+  0.1394,
+  0.1703
+ ],
+ "since": "2016",
+ "n_days": 2633,
+ "fwd": {
+  "low": {
+   "mean": 2.01,
+   "worst10": -2.5,
+   "up": 77,
+   "n": 639
+  },
+  "mid": {
+   "mean": 1.05,
+   "worst10": -3.9,
+   "up": 72,
+   "n": 741
+  },
+  "high": {
+   "mean": 0.82,
+   "worst10": -4.8,
+   "up": 64,
+   "n": 1253
+  }
+ },
+ "note": "814: drawdown odds by sector spread failed 2018-21 -> not shown; 814b: next-month mean and worst tenth by sector spread pass (train, test, test eras)."
+}

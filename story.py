@@ -4,8 +4,10 @@ A+, sector leader / crowded, the stock's own record, stop and earnings). The mor
 (the reads against it with their cost per trade), 3 news and events in our universe (macro calendar from FRED, earnings, 8-K filings, headlines).
 
 Reads are scored -2..+2 from the research (776 / 777 market reads, 779 flip parts): a read on its good side counts +w, on its bad side -w, and every
-row shows what it has meant per trade (both sides' average and win rate, since 2019 and 2024-26). The flip grade (0-4) and the market grade (0-4)
-stay the headlines. Display only - nothing here changes what the book buys."""
+row shows what it has meant per trade (both sides' average and win rate, since 2019 and 2024-26). The flip grade (0-5) and the market grade (0-4)
+stay the headlines. Display only - nothing here changes what the book buys.
+Dec 20 2026 (Rey): the flip grade is 0-5 - Gann swing up (close above the last 2-day swing top, prior close; research 812 / 812b) is the 5th part.
+The market read carries a breadth score: share of S&P 500 names above their daily vector, and what the sector spread has meant for SPY's next month (research 814 / 814b)."""
 import os, json, time, threading
 import numpy as np, pandas as pd
 
@@ -31,11 +33,34 @@ def session_key(LS):
 
 
 # ================================================================ data
+def gann_up(h, l, c):
+    """Gann 2-day swing chart (research lib808): 1 if the swing trend is up at the last bar (a close above the last swing top, not yet a close
+    under the last swing bottom), else 0. Needs daily high / low / close arrays (oldest first)."""
+    h, l, c = np.asarray(h, float), np.asarray(l, float), np.asarray(c, float); n = len(c)
+    if n < 10: return None
+    top = np.full(n, np.nan); bot = np.full(n, np.nan); d = 1; hh = ll = 0; ext_h, ext_l = h[0], l[0]; lt = lb = np.nan
+    for i in range(1, n):
+        if not (h[i] <= h[i - 1] and l[i] >= l[i - 1]):
+            hh = hh + 1 if h[i] > h[i - 1] else 0; ll = ll + 1 if l[i] < l[i - 1] else 0
+        if d == 1:
+            if h[i] > ext_h: ext_h = h[i]
+            if ll >= 2: lt = ext_h; d = -1; ext_l = l[i]; hh = 0
+        else:
+            if l[i] < ext_l: ext_l = l[i]
+            if hh >= 2: lb = ext_l; d = 1; ext_h = h[i]; ll = 0
+        top[i], bot[i] = lt, lb
+    up = False
+    for i in range(2, n):
+        if not up and top[i - 1] == top[i - 1] and c[i] > top[i - 1]: up = True
+        elif up and bot[i - 1] == bot[i - 1] and c[i] < bot[i - 1]: up = False
+    return int(up)
+
+
 def sector_peers(LS):
     """daily vector state (bull = 1) of every S&P 500 name at the last completed close, and per-sector counts"""
     import market_news as MN
     S = json.load(open('sp500_sectors.json')); sym = {t: t.replace('.', '-') for t in S}
-    now = LS.now_et(); states = {}; tks = sorted(S)
+    now = LS.now_et(); states = {}; st5 = {}; gann = {}; tks = sorted(S); last = None
     for i in range(0, len(tks), 120):
         ch = tks[i:i + 120]
         try: Z = MN._yf([sym[t] for t in ch], '2y')
@@ -45,11 +70,16 @@ def sector_peers(LS):
             if z is None or len(z) < 150: continue
             z = z[z.index < now.normalize()] if now.hour < 16 else z
             D = pd.DataFrame({'dt': z.index, 'open': z['Open'].values, 'high': z['High'].values, 'low': z['Low'].values, 'close': z['Close'].values}).dropna()
-            try: states[t] = int(LS.vec(D).reg.iloc[-1] == 1)
+            if len(D): last = max(last, D.dt.iloc[-1]) if last is not None else D.dt.iloc[-1]
+            try: rg = LS.vec(D).reg; states[t] = int(rg.iloc[-1] == 1); st5[t] = int(rg.iloc[-6] == 1)
+            except Exception: pass
+            try:
+                gu = gann_up(D.high.values, D.low.values, D.close.values)
+                if gu is not None: gann[t] = gu
             except Exception: pass
     secs = {}
     for t, v in states.items(): secs.setdefault(S[t], [0, 0]); secs[S[t]][0] += v; secs[S[t]][1] += 1
-    return dict(states=states, sectors=secs, n=len(states))
+    return dict(states=states, sectors=secs, n=len(states), states5=st5, gann=gann, asof=f"{pd.Timestamp(last):%Y-%m-%d}" if last is not None else None)
 
 
 def refresh(LS, rows):
@@ -157,8 +187,9 @@ def _fg_stats():
 
 
 def flip_grade(LS, r):
-    """research 779: FLIP GRADE 0-4 = ATRP (15m ATR / close at the last RTH bar before the entry), flip-bar volume (vs the median of the prior 20 bars),
-    the stock's own HAR ratio and its 22-day Yang-Zhang vol (both at the prior close), each scoring 1 on its favourable side of the 2019-21 median"""
+    """research 779: FLIP GRADE = ATRP (15m ATR / close at the last RTH bar before the entry), flip-bar volume (vs the median of the prior 20 bars),
+    the stock's own HAR ratio and its 22-day Yang-Zhang vol (both at the prior close), each scoring 1 on its favourable side of the 2019-21 median;
+    Dec 20 2026 (812 / 812b, Rey): + GANN = the stock's Gann 2-day swing trend is up at the prior close (Yahoo daily bars, as in the research) -> 0-5"""
     from vector_pine import run_state_machine
     X = _fg_stats(); H = r.get('H')
     if not X or H is None or not len(H): return None
@@ -177,14 +208,42 @@ def flip_grade(LS, r):
     o_ = np.log(D.open / D.close.shift(1)); c_ = np.log(D.close / D.open); rs = np.log(D.high / D.close) * np.log(D.high / D.open) + np.log(D.low / D.close) * np.log(D.low / D.open); kk = 0.34 / (1.34 + 23 / 21)
     V = dict(ATRP15=a15[k] / c[k], RVOL15=(v[k] / med if med > 0 else np.nan), HARX=float((hf / np.sqrt(gk.rolling(22).mean())).iloc[-1]),
              YZ=float(np.sqrt((o_.rolling(22).var() + kk * c_.rolling(22).var() + (1 - kk) * rs.rolling(22).mean()) * 252).iloc[-1]))
+    if 'GANN' in X['parts']: V['GANN'] = _gann_prior(LS, r, e, D)
     parts = []
     for f in X['parts']:
         sd = X['sides'][f]; x = V[f]
         ok = None if x != x else (x > sd['median'] if sd['fav'] == 'high' else x <= sd['median'])
-        txt = {'ATRP15': f"ATRP {x:.2%}", 'RVOL15': f"flip volume {x:.1f}x", 'HARX': f"HAR {x:.2f}x ({'vol easing' if x <= 1 else 'vol rising'})", 'YZ': f"Yang-Zhang {x:.0%}"}[f]
+        txt = {'ATRP15': f"ATRP {x:.2%}", 'RVOL15': f"flip volume {x:.1f}x", 'HARX': f"HAR {x:.2f}x ({'vol easing' if x <= 1 else 'vol rising'})", 'YZ': f"Yang-Zhang {x:.0%}",
+               'GANN': f"Gann swing {'up' if x == 1 else 'down'}"}[f] if x == x else f"{f} n/a"
         parts.append(dict(key=f, ok=ok, txt=txt))
     fg = int(sum(1 for p_ in parts if p_['ok'])) if all(p_['ok'] is not None for p_ in parts) else None
-    return dict(fg=fg, parts=parts, vals=V)
+    return dict(fg=fg, parts=parts, vals=V, top=len(parts))
+
+
+_GN = {}
+def _gann_prior(LS, r, e, D):
+    """Gann swing state at the close before the entry `e`. Same-session S&P names come from the day cache (Yahoo daily, built each morning);
+    otherwise one Yahoo daily pull per name per day; last resort the daily bars rebuilt from the 15m RTH bars (agree ~87% of days with Yahoo daily)."""
+    base = r.get('base') or r['ticker'].split(' ')[0]; ed = pd.Timestamp(e).normalize()
+    try:
+        c = day(LS, 0) or {}; pk = c.get('peers') or {}
+        if base in (pk.get('gann') or {}) and pk.get('asof') and pd.Timestamp(pk['asof']) == pd.bdate_range(end=ed - pd.Timedelta(days=1), periods=1)[0]:
+            return float(pk['gann'][base])
+    except Exception as ex: print(f'  ! gann cache {base}: {str(ex)[:60]}')
+    k = f"{base}|{ed:%Y-%m-%d}"
+    if k not in _GN:
+        v = None
+        try:
+            import market_news as MN
+            z = MN._yf([base.replace('.', '-')], '1y').get(base.replace('.', '-'))
+            if z is not None:
+                z = z[z.index < ed].dropna(subset=['High', 'Low', 'Close'])
+                if len(z) >= 60: v = gann_up(z.High.values, z.Low.values, z.Close.values)
+        except Exception as ex: print(f'  ! gann daily {base}: {str(ex)[:60]}')
+        if v is not None: _GN[k] = float(v)
+        elif D is not None and len(D) >= 60: return float(gann_up(D.high.values, D.low.values, D.close.values))      # not cached: Yahoo is retried next time
+        else: return np.nan
+    return _GN[k]
 
 
 def _turn(O, reads):
@@ -225,7 +284,8 @@ def flip_reads(fgr):
         state = {'ATRP15': f"ATRP {x:.2%} at the flip bar (median {md:.2%}; higher has been better)",
                  'RVOL15': f"Flip-bar volume {x:.1f}x the prior 20 bars (median {md:.1f}x; higher has been better)",
                  'HARX': f"HAR {x:.2f}x: volatility expected to {'ease' if x <= 1 else 'rise'} (under {md:.2f}x has been better)",
-                 'YZ': f"Yang-Zhang volatility {x:.0%} over 22 days (median {md:.0%}; higher has been better)"}[k]
+                 'YZ': f"Yang-Zhang volatility {x:.0%} over 22 days (median {md:.0%}; higher has been better)",
+                 'GANN': f"Gann swing trend {'up: closed above its last 2-day swing top' if x == 1 else 'down: no close above its last 2-day swing top since its last swing low broke'} (up has been better)"}[k]
         if p_['ok']: ev = (f"with it: {on.get('mean', 0):+.2f}% a trade, {on.get('win', 0)}% won  ·  without: {off.get('mean', 0):+.2f}%, {off.get('win', 0)}% won"
                            f"  ·  2024-26 {on24.get('mean', 0):+.2f}% vs {off24.get('mean', 0):+.2f}%")
         else: ev = (f"when against: {off.get('mean', 0):+.2f}% a trade, {off.get('win', 0)}% won  ·  when for: {on.get('mean', 0):+.2f}%, {on.get('win', 0)}% won"
@@ -235,7 +295,8 @@ def flip_reads(fgr):
     return out
 
 
-def _tone_flip(fg, net):
+def _tone_flip(fg, net, top=4):
+    if top >= 5: return 'Strong flip' if (fg >= 4 and net >= 2) else 'Weak flip' if (fg <= 2 or net <= -2) else 'Mixed flip'     # 0-5: 4-5 carried it (812b; 0-3 traded alike)
     return 'Strong flip' if (fg >= 3 and net >= 2) else 'Weak flip' if (fg <= 1 or net <= -2) else 'Mixed flip'
 
 
@@ -252,7 +313,7 @@ def signal_parts(LS, r, rank=None, O=None):
     except Exception as ex: print(f'  ! story flip grade: {str(ex)[:60]}')
     if not fgr or fgr.get('fg') is None:
         P.update(ok=False); return P
-    fg = fgr['fg']; reads = flip_reads(fgr) + signal_reads(LS, r, O); net = sum(x['val'] for x in reads)
+    fg = fgr['fg']; top = fgr.get('top', 4); reads = flip_reads(fgr) + signal_reads(LS, r, O); net = sum(x['val'] for x in reads)
     pros = sorted([x for x in reads if x['val'] > 0], key=lambda x: -x['val']); cons = sorted([x for x in reads if x['val'] < 0], key=lambda x: x['val'])
     flags = ['A+' if x['key'] == 'APLUS' else 'Sector leader' if x['val'] > 0 else 'Crowded sector' for x in reads if x['key'] in ('APLUS', 'PEERS') and x['val'] != 0]
     FT = (X.get('fg_taken') or {}).get(str(fg)) or {}; ft, ft24 = FT.get('all') or {}, FT.get('r24') or {}
@@ -273,10 +334,10 @@ def signal_parts(LS, r, rank=None, O=None):
     except Exception as ex: print(f'  ! story earnings: {str(ex)[:60]}')
     if ft: gd.append(f"Winners at flip grade {fg} averaged {_pp(ft['avg_win'])} and the best tenth {_pp(ft['best10'])}" + (f"; A+ flips' best tenth {_pp(((S.get('aplus') or {}).get('on') or {}).get('best10', 0))}." if 'A+' in flags else '.'))
     if sk and sk.get('best10') is not None and sk.get('n', 0) >= 10: gd.append(f"{base}'s best tenth at this flip grade: {_pp(sk['best10'])}.")
-    summ = ' '.join(('ATRP', 'VOL', 'HAR', 'YZ')[i] + ('+' if q_['ok'] else '-') for i, q_ in enumerate(fgr['parts']))
-    P.update(ok=True, fg=fg, net=net, plus=sum(x['val'] for x in pros), minus=sum(x['val'] for x in cons), flags=flags, pros=pros, cons=cons, story=story, risk=rk, good=gd,
-             bottom=f"{_tone_flip(fg, net)}: flip grade {fg}/4, {len(pros)} flip reads for and {len(cons)} against. The book takes every signal at the same size; this is the context for picking by hand.",
-             kpi1=[('FLIP GRADE', f'{fg}/4', _gcol(fg), summ),
+    summ = ' '.join({'ATRP15': 'ATRP', 'RVOL15': 'VOL', 'HARX': 'HAR', 'YZ': 'YZ', 'GANN': 'GANN'}.get(q_['key'], q_['key']) + ('+' if q_['ok'] else '-') for q_ in fgr['parts'])
+    P.update(ok=True, fg=fg, top=top, net=net, plus=sum(x['val'] for x in pros), minus=sum(x['val'] for x in cons), flags=flags, pros=pros, cons=cons, story=story, risk=rk, good=gd,
+             bottom=f"{_tone_flip(fg, net, top)}: flip grade {fg}/{top}, {len(pros)} flip reads for and {len(cons)} against. The book takes every signal at the same size; this is the context for picking by hand.",
+             kpi1=[('FLIP GRADE', f'{fg}/{top}', _gcol(fg, top), summ),
                    ('FLIP READS NET', f'{net:+d}', GOOD if net > 0 else BAD if net < 0 else AMBER, f"{sum(x['val'] for x in pros):+d} for / {sum(x['val'] for x in cons):+d} against"),
                    (f'{base} FLIPS', _pp(sa['mean']) if sa else 'n/a', (GOOD if sa['mean'] > 0 else BAD) if sa else MUTED, f"{sa['win']}% won · {sa['n']} flips since 2019" if sa else ''),
                    ('ENTRY / STOP', f'{last:.2f}', TXT, f"stop {stop:.2f} ({-risk:.1%})" if risk is not None else '')],
@@ -333,6 +394,32 @@ def macro_calendar(days=8, live='live'):
     return sorted(out, key=lambda z: (z['date'], z['time']))
 
 
+def breadth(O=None):
+    """Dec 20 2026 (Rey: just the score and what it means going forward): share of S&P 500 names above their daily vector (score 0-100, change on the week)
+    and the sector spread (std of the 11 sector bull shares). Forward line = SPY's next 20 sessions in that spread tercile since 2016 (814b passed on the
+    mean and the worst tenth; the drawdown odds failed 2018-21, so they are not shown)."""
+    pk = (O or {}).get('peers')
+    if not pk:                                                          # the Discord / site overlay has no peers: use the day cache (built each morning) if it is recent
+        try:
+            c = json.load(open(os.path.join('live', 'story_day.json'))) or {}; ref = pd.Timestamp((O or {}).get('key') or pd.Timestamp.now(tz='America/New_York').tz_localize(None).normalize())
+            pk = c.get('peers') if abs((ref - pd.Timestamp(c.get('key', '2000-01-01'))).days) <= 4 else None
+        except Exception: pk = None
+    if not pk or not pk.get('states') or len(pk['states']) < 300: return None
+    try: R = json.load(open(os.path.join('live_data', 'breadth_stats.json')))
+    except Exception as e: print(f'  ! breadth stats: {str(e)[:60]}'); return None
+    st = pk['states']; sc = round(100 * sum(st.values()) / len(st)); s5 = pk.get('states5') or {}
+    ch = (sc - round(100 * sum(s5.values()) / len(s5))) if len(s5) >= 300 else None
+    sh = [v[0] / v[1] for v in (pk.get('sectors') or {}).values() if v[1] >= 5]
+    if len(sh) < 8: return None
+    sd = float(np.std(sh, ddof=1)); q1, q2 = R['cuts']; lv = 'low' if sd <= q1 else 'high' if sd >= q2 else 'mid'
+    F = R['fwd']; f = F[lv]; word = {'low': 'moving together', 'mid': 'mixed', 'high': 'split'}[lv]
+    feel = {'low': 'a firmer month than usual', 'mid': 'an ordinary month', 'high': 'a softer month with a bigger downside tail'}[lv]
+    score = (f"Breadth {sc}/100: {sc}% of S&P 500 names are above their daily vector" + (f" ({ch:+d} on the week)" if ch is not None else '') + f"; sectors are {word} (spread {sd:.2f}).")
+    fwd = (f"Going forward: sectors this {word} have meant {feel} for SPY: {f['mean']:+.1f}% on average over the next 20 sessions, worst tenth {f['worst10']:+.1f}% "
+           f"(together {F['low']['mean']:+.1f}% / {F['low']['worst10']:+.1f}%, split {F['high']['mean']:+.1f}% / {F['high']['worst10']:+.1f}%; since {R.get('since', 2016)}).")
+    return dict(score=sc, chg=ch, sd=round(sd, 3), lvl=lv, word=word, text=score, fwd=fwd, asof=pk.get('asof'))
+
+
 def day_parts(O, news=None, cal=None):
     if not O or not O.get('ok'): return None
     reads = day_reads(O); g = int(O['grade']); net = sum(x['val'] for x in reads); OS = _ovl()
@@ -352,14 +439,16 @@ def day_parts(O, news=None, cal=None):
     if c.get('live') is not None: books.append(dict(title='Large-cap flips', desc=f"every screener flip in this macro mix: n {c.get('live_n', 0):,} (all mixes {_pp(a.get('live', 0) or 0)})", val=c['live']))
     if c.get('hp') is not None: books.append(dict(title='High-prob picks', desc=f"its picks in this macro mix: n {c.get('hp_n', 0):,}" + ('; warning ON (growth slowing with energy inflation)' if O.get('both') else ''), val=c['hp']))
     if cs: books.append(dict(title='Sub-$5 flips', desc=f"in this macro mix: {cs['win']}% won, n {cs['n']:,}" + (f"; the bot's group {_pp(cb['mean'])} (n {cb['n']})" if cb and cb['n'] >= 10 else '') + " · today's list, so delisted names are missing", val=cs['mean']))
-    story = ["Each signal note adds the flip side: the flip grade (ATRP, flip-bar volume, HAR, Yang-Zhang), A+ and whether the stock leads its sector."]
+    story = ["Each signal note adds the flip side: the flip grade (ATRP, flip-bar volume, HAR, Yang-Zhang, Gann swing), A+ and whether the stock leads its sector."]
     rk = ([f"{100 - gs['win']}% of grade-{g} trades lost, the average loser {_pp(gs['avg_loss'])}."] if gs else [])
     if O.get('both'): rk.append('The high-prob warning is on: growth slowing and energy-led inflation risk together.')
     gd = ([f"Winners at grade {g} averaged {_pp(gs['avg_win'])} and the best tenth {_pp(gs['best10'])}; the book's edge is in those few big winners."] if gs else [])
     t = _turn(O, reads)
     if t: gd.append(f"What would make it better: {t}.")
     when = (f"{pd.Timestamp(key):%a %b %-d} close" if key else 'last close')
-    P = dict(kind='market', accent='market', ok=True, tk='Market read', title='Market read', tag='LARGE-CAP BACKDROP', line='', grade=g, net=net, inten=inten, when=when, sub=f"As of the {when}",
+    try: br = breadth(O)
+    except Exception as e: print(f'  ! breadth: {str(e)[:60]}'); br = None
+    P = dict(kind='market', accent='market', ok=True, tk='Market read', title='Market read', tag='LARGE-CAP BACKDROP', line='', grade=g, net=net, inten=inten, when=when, sub=f"As of the {when}", breadth=br,
              plus=sum(x['val'] for x in pros), minus=sum(x['val'] for x in cons), flags=[], pros=pros, cons=cons, story=story, risk=rk, good=gd, macro=macro, mixline=mixline, books=books,
              bottom=f"{_tone(g, net)} for the large-cap book, with {len(pros)} reads for and {len(cons)} against. Every signal is still taken at the same size.",
              kpi1=[('MARKET GRADE', f'{g}/4', _gcol(g), 'SPY vector, VIX, growth, inflation'),
@@ -388,7 +477,7 @@ def day_parts(O, news=None, cal=None):
 
 
 def headline_text(P):
-    if P['kind'] == 'signal': return f"Flip grade {P['fg']}/4 · flip reads net {P['net']:+d} ({P['plus']:+d} for, {P['minus']:+d} against)"
+    if P['kind'] == 'signal': return f"Flip grade {P['fg']}/{P.get('top', 4)} · flip reads net {P['net']:+d} ({P['plus']:+d} for, {P['minus']:+d} against)"
     return f"Market grade {P['grade']}/4 · macro intensity {P.get('inten', 0)}/4 · reads net {P['net']:+d} ({P['plus']:+d} for, {P['minus']:+d} against)"
 
 
@@ -414,6 +503,7 @@ def day_paras(O):
     rd = lambda L: ' '.join(f"{x['state']} ({x['val']:+d}; {x.get('d_all', 0):+.2f} pts a trade since 2019)." for x in L)
     return [f"Headline: {headline_text(P)}. Each read is scored -2 to +2 from the research; a read on its bad side counts against.",
             'Macro regime: ' + ' '.join(m['text'] + '.' for m in P['macro']) + (' ' + P['mixline'] if P['mixline'] else ''),
+            *([P['breadth']['text'] + ' ' + P['breadth']['fwd']] if P.get('breadth') else []),
             'The books in this regime: ' + ' '.join(f"{b['title']} {_pp(b['val'])} a trade ({b['desc']})." for b in P['books']),
             'For it: ' + (rd(P['pros']) if P['pros'] else 'no scored read is supporting the book today.'),
             'Against it: ' + (rd(P['cons']) if P['cons'] else 'no scored read is against the book today.') + ' ' + ' '.join(P['risk']),
@@ -425,6 +515,7 @@ BG, CARD, BORDER, TILE, TXT, BODY, MUTED, DIV = '#070b13', '#0d1320', '#1c2638',
 GOOD, BAD, AMBER, BLUE = '#36c08a', '#e5604f', '#e0b04a', '#5b8def'
 def _gcol(g, top=4):
     if g is None: return MUTED
+    if top >= 5: return GOOD if g >= 4 else AMBER if g == 3 else BAD
     return GOOD if g >= 3 else AMBER if g == 2 else BAD
 
 _F = {}
@@ -509,6 +600,8 @@ def _note(P, idx, path, total):
             section('MACRO REGIME', AMBER)
             for m in P['macro']: dotrow(m)
             if P.get('mixline'): y += 4; para(P['mixline'], size=17, color=MUTED, lh=27)
+            if P.get('breadth'):
+                section('BREADTH', BLUE); para(P['breadth']['text']); para(P['breadth']['fwd'], size=17, color=MUTED, lh=27)
             if P.get('books'):
                 section('THE BOOKS IN THIS REGIME', BLUE)
                 for b in P['books']: kvrow(b)
@@ -543,7 +636,7 @@ def _note(P, idx, path, total):
             else: para(empty, color=MUTED)
     y += 18; ops.append(('div', y, None)); y += 18
     foot = _wrap('Context only: the book takes every signal at the same size. Scores -2..+2 and every row\'s per-trade difference come from research 776 / 777 / 779. '
-                 'Market grade = SPY vector, VIX, growth, inflation; flip grade = ATRP, flip-bar volume, HAR, Yang-Zhang.', _font(13), tw)
+                 'Market grade = SPY vector, VIX, growth, inflation; flip grade = ATRP, flip-bar volume, HAR, Yang-Zhang, Gann swing.', _font(13), tw)
     ops.append(('foot', y, foot)); y += 19 * len(foot) + 12
     H = y + M + 16
     im = Image.new('RGB', (Wd, H), BG); d = ImageDraw.Draw(im)
@@ -628,7 +721,7 @@ def feed_add(LS, r, P=None):
     if r.get('lvl') is not None: z['lvl'] = round(float(r['lvl']), 2)                        # TOUCH / STOPTOUCH: the vector level price touched
     if r['action'] in ('TOUCH', 'STOPTOUCH'): z['src'] = 'webull' if r.get('src') == 'webull' else 'live'
     if P and P.get('ok'):
-        z.update(fg=P.get('fg'), net=P.get('net'), flags=P.get('flags'), parts=(P.get('kpi1') or [[None] * 4])[0][3],
+        z.update(fg=P.get('fg'), fgtop=P.get('top', 4), net=P.get('net'), flags=P.get('flags'), parts=(P.get('kpi1') or [[None] * 4])[0][3],
                  pros=[dict(s=x['state'], v=x['val'], d=round(x.get('d_all') or 0, 2)) for x in P['pros']], cons=[dict(s=x['state'], v=x['val'], d=round(x.get('d_all') or 0, 2)) for x in P['cons']],
                  bottom=P.get('bottom'), kpi=[[k[0], k[1], k[3], k[2]] for k in (P.get('kpi1') or []) + (P.get('kpi2') or [])],
                  story=P.get('story') or [], risk=P.get('risk') or [], good=P.get('good') or [])
@@ -741,7 +834,7 @@ def lockin_block(LS, snap, rows=None, meta=None):
                             reads=[dict(label=x['label'], val=x['val'], state=x['state'], d=round(x.get('d_all') or 0, 2), d24=round(x.get('d_24') or 0, 2)) for x in P['pros'] + P['cons']],
                             macro=P['macro'], mixline=P['mixline'], books=[dict(title=b['title'], val=b['val'], desc=b['desc']) for b in P['books']],
                             parts=dict(spybull=O.get('spybull'), vixcalm=O.get('vixcalm'), vix=O.get('vix'), vix20=O.get('vix20'), growth_slow=O.get('growth_slow'), inflrisk=O.get('inflrisk')),
-                            bottom=P['bottom'])
+                            bottom=P['bottom'], breadth=P.get('breadth'))
     reads = (P or {}).get('pros', []) + (P or {}).get('cons', [])
     try:
         cal = _cached_calendar(live)
