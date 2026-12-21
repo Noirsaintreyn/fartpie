@@ -4206,3 +4206,11 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  Baselines: RANGE vs ATRZ (ATR(14) z vs the same time of day, 20 sessions); EFF vs the last hour's own efficiency.
  HELPS (per timeframe and target) if Spearman rho(ADXZ, target) has one sign in train 2019-21, in test (2018 + 2022 on) and in >= 2 of 2018 / 22-23 / 24-26, AND the partial rho after its baseline keeps
  that sign in train and test. 2014-17 reported (pre-train). Display numbers = ADXZ quintiles (cuts 2019-21), in NQ points, all years and by era.
+816 RESULTS (xs/report_816.log, xs/report_816_baselines.log; NQ 5m 200,932 / 15m 66,982 RTH bars, 2014-01 -> 2026-01). The sign rule "passes", but the effects are too small to use: NO useful help.
+ RULE NOTE: with 200k bars, rho of +-0.01 holds its sign everywhere; the declared rule had no size floor. Read by size: ADXZ rho with next-hour range +0.03 (5m) / +0.03 (15m), with efficiency -0.01 / 0.00.
+ By ADXZ fifth (5m, all years): next-hour range 36.5 / 37.5 / 38.5 / 41.2 / 39.2 pt; in ATR 3.0 -> 3.1; efficiency 0.29 in every fifth. The hypothesis (high ADX for the time of day -> straighter next hour)
+ FAILS on size and sign (slightly negative). Nothing here predicts trend vs chop: the last hour's efficiency -> next hour rho -0.01 / 0.00 in every era.
+ What does forecast the next hour's size is ATR for the time of day (ATRZ -> range in points rho +0.39 to +0.49 in every era, 5m and 15m): ATRZ bottom fifth -> next-hour range 26 pt, top fifth 58 pt
+ (test years 47 vs 97 pt). ADX adds ~nothing to it (partial +0.02).
+ Direction (info): in the DI direction the next hour drifts slightly, every era: 5m test years ADXZ top fifth +2.7 pt vs +1.2; +2 ATR before -1 ATR 35.5% vs 33.2% (2:1 breakeven 33.3%), so ~+0.07 ATR
+ (~1.5 pt) a trade before costs. 15m: 30.1% vs 28.4% (below breakeven). Not a strategy.
