@@ -4241,3 +4241,12 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
   SLOPE  = the critique's simple baseline: ADX minus its own 12-bar mean.
  Targets and rule exactly as 817 (REL / EFF / CONT / RUN; |rho| >= 0.05 in train 2019-21 and test 2018 + 2022 on, same sign in >= 2 test eras, partial after ATRZ (REL) or PEFF (EFF) >= 0.03;
  CONT / RUN must beat ADXZ). Eras now 16-17 (first rolling year) / 2018 / 19-21 / 22-23 / 24-26.
+818 RESULTS (xs/report_818.log; rolling 2-year refits, 2016 -> 2026-01). The critique's fixes do NOT rescue the ADX reads; the one thing that works is the model on what it was built for.
+ HARL (HAR on logit ADX): corr with ADXZ +0.71 (5m) -> still mostly ADX; fails every target (|rho| <= 0.03 in test). GJRDL (GJR-t on deseasonalised dlogit ADX; gamma still negative, nu ~3.6):
+ fails every target (|rho| <= 0.02). SLOPE (ADX - its 12-bar mean, the critique's baseline): fails every target. Trend vs chop (EFF): nothing above |0.02| from any read, either timeframe.
+ HARRV (HAR on realised variance, next-hour forecast vs time-of-day normal): HELPS next-hour size on 5m AND 15m - rho +0.66 / +0.56 (train / test, 5m), +0.61 / +0.51 (15m), every era +0.42 to +0.65;
+ corr with ATRZ +0.90 and beats it after controlling for it (partial +0.09 / +0.05 on 5m, +0.12 / +0.10 on 15m). Test-years fifths: 0.69 / 0.82 / 0.95 / 1.14 / 1.53x normal (ATRZ 0.66 -> 1.54x).
+ TRENDZ (vol-relative move in the DI direction, GJR-t return vol): HELPS size on 5m only, small (partial +0.056 / +0.038; top fifth 1.11x); fails 15m. Direction: top fifth 15m drifts +5.0 pt/hr,
+ runner odds 32.5% (breakeven 33.3%); beats ADXZ on CONT on 15m but under the 0.05 floor -> no.
+ READ: the critique was right about the construction, but the conclusion does not change: ADX in any form has no next-hour information beyond a 1-3 pt drift; the next hour's SIZE is forecastable,
+ best by HAR-RV (a modest upgrade on the time-of-day ATR z); trend vs chop is not forecastable from any of these.

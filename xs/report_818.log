@@ -1,0 +1,106 @@
+==== 5m fits (0s)
+    GJR-t dL 2016: Const -0.099, None[1] 0.808, omega 17.174, alpha[1] 0.111, gamma[1] -0.076, beta[1] 0.756, nu 3.641
+    GJR-t dL 2019: Const -0.101, None[1] 0.815, omega 18.122, alpha[1] 0.096, gamma[1] -0.054, beta[1] 0.734, nu 3.740
+    GJR-t dL 2022: Const -0.079, None[1] 0.824, omega 13.081, alpha[1] 0.072, gamma[1] -0.027, beta[1] 0.793, nu 3.759
+    GJR-t dL 2025: Const -0.048, None[1] 0.819, omega 16.193, alpha[1] 0.099, gamma[1] -0.046, beta[1] 0.749, nu 3.762
+    GJR-t returns 2016: Const 0.032, None[1] -0.058, omega 0.049, alpha[1] 0.049, gamma[1] 0.040, beta[1] 0.930, nu 3.603
+    GJR-t returns 2019: Const 0.034, None[1] -0.042, omega 0.048, alpha[1] 0.035, gamma[1] 0.041, beta[1] 0.939, nu 3.817
+    GJR-t returns 2022: Const 0.038, None[1] -0.034, omega 0.026, alpha[1] 0.038, gamma[1] 0.041, beta[1] 0.941, nu 3.915
+    GJR-t returns 2025: Const 0.037, None[1] -0.040, omega 0.045, alpha[1] 0.038, gamma[1] 0.027, beta[1] 0.939, nu 4.171
+==== 15m fits (25s)
+    GJR-t dL 2016: Const -0.144, None[1] 0.828, omega 16.640, alpha[1] 0.153, gamma[1] -0.081, beta[1] 0.746, nu 3.223
+    GJR-t dL 2019: Const -0.095, None[1] 0.834, omega 13.756, alpha[1] 0.114, gamma[1] -0.037, beta[1] 0.770, nu 3.317
+    GJR-t dL 2022: Const -0.059, None[1] 0.828, omega 13.664, alpha[1] 0.093, gamma[1] -0.018, beta[1] 0.775, nu 3.538
+    GJR-t dL 2025: Const -0.093, None[1] 0.832, omega 13.039, alpha[1] 0.125, gamma[1] -0.050, beta[1] 0.777, nu 3.400
+    GJR-t returns 2016: Const 0.048, None[1] -0.049, omega 0.078, alpha[1] 0.050, gamma[1] 0.065, beta[1] 0.914, nu 3.406
+    GJR-t returns 2019: Const 0.060, None[1] -0.039, omega 0.062, alpha[1] 0.029, gamma[1] 0.052, beta[1] 0.936, nu 3.718
+    GJR-t returns 2022: Const 0.063, None[1] -0.024, omega 0.046, alpha[1] 0.038, gamma[1] 0.063, beta[1] 0.927, nu 3.748
+    GJR-t returns 2025: Const 0.055, None[1] -0.024, omega 0.051, alpha[1] 0.030, gamma[1] 0.032, beta[1] 0.943, nu 3.956
+
+================ 5m (32s) ================
+  corr with ADXZ / ATRZ: HARL +0.71/+0.04, GJRDL -0.07/-0.01, TRENDZ +0.32/+0.09, HARRV +0.12/+0.90, SLOPE +0.27/-0.01
+  --- HARL
+    REL  rho train +0.060 test +0.027 | 16-17 +0.063 2018 +0.020 22-23 -0.018 24-26 +0.069 | partial|ATRZ +0.029/+0.015 -> no
+    EFF  rho train -0.011 test -0.017 | 16-17 +0.004 2018 -0.044 22-23 -0.009 24-26 -0.012 | partial|PEFF -0.009/-0.016 -> no
+    CONT rho train +0.015 test +0.011 | 16-17 +0.016 2018 +0.001 22-23 +0.027 24-26 -0.004 | ADXZ +0.008/+0.020 -> no
+    RUN  rho train +0.021 test +0.018 | 16-17 +0.033 2018 +0.005 22-23 +0.024 24-26 +0.018 | ADXZ +0.018/+0.021 -> no
+    test-years fifths: Q1 rel 1.00x eff 0.302 cont +1.5 run 33.1% | Q2 rel 1.00x eff 0.295 cont +0.9 run 32.6% | Q3 rel 1.00x eff 0.290 cont +1.2 run 33.2% | Q4 rel 1.00x eff 0.294 cont +1.1 run 34.1% | Q5 rel 1.03x eff 0.291 cont +2.7 run 35.0%
+  --- GJRDL
+    REL  rho train +0.017 test +0.002 | 16-17 +0.011 2018 +0.009 22-23 -0.010 24-26 +0.008 | partial|ATRZ +0.029/+0.006 -> no
+    EFF  rho train -0.002 test -0.005 | 16-17 +0.014 2018 -0.010 22-23 -0.000 24-26 -0.008 | partial|PEFF -0.000/-0.004 -> no
+    CONT rho train -0.002 test +0.010 | 16-17 -0.004 2018 +0.008 22-23 +0.018 24-26 +0.004 | ADXZ +0.008/+0.020 -> no
+    RUN  rho train +0.004 test +0.008 | 16-17 +0.013 2018 +0.002 22-23 +0.020 24-26 -0.000 | ADXZ +0.018/+0.021 -> no
+    test-years fifths: Q1 rel 1.01x eff 0.298 cont +0.4 run 33.0% | Q2 rel 1.01x eff 0.293 cont +1.4 run 33.5% | Q3 rel 1.00x eff 0.295 cont +1.4 run 33.6% | Q4 rel 1.00x eff 0.290 cont +1.8 run 33.8% | Q5 rel 1.02x eff 0.296 cont +2.4 run 34.1%
+  --- TRENDZ
+    REL  rho train +0.093 test +0.082 | 16-17 +0.082 2018 +0.106 22-23 +0.033 24-26 +0.114 | partial|ATRZ +0.056/+0.038 -> HELPS
+    EFF  rho train -0.000 test -0.005 | 16-17 -0.006 2018 -0.013 22-23 -0.013 24-26 +0.005 | partial|PEFF +0.008/-0.001 -> no
+    CONT rho train +0.013 test +0.022 | 16-17 +0.001 2018 -0.004 22-23 +0.039 24-26 +0.013 | ADXZ +0.008/+0.020 -> no
+    RUN  rho train +0.018 test +0.013 | 16-17 +0.018 2018 -0.005 22-23 +0.024 24-26 +0.012 | ADXZ +0.018/+0.021 -> no
+    test-years fifths: Q1 rel 1.00x eff 0.295 cont +0.7 run 33.1% | Q2 rel 0.97x eff 0.296 cont +0.9 run 33.1% | Q3 rel 0.96x eff 0.296 cont +0.7 run 33.0% | Q4 rel 1.00x eff 0.295 cont +1.6 run 34.0% | Q5 rel 1.11x eff 0.291 cont +3.5 run 34.8%
+  --- HARRV
+    REL  rho train +0.658 test +0.562 | 16-17 +0.552 2018 +0.645 22-23 +0.474 24-26 +0.597 | partial|ATRZ +0.092/+0.053 -> HELPS
+    EFF  rho train +0.004 test +0.003 | 16-17 -0.007 2018 -0.007 22-23 -0.026 24-26 +0.036 | partial|PEFF +0.004/+0.003 -> no
+    CONT rho train -0.006 test -0.000 | 16-17 -0.041 2018 -0.008 22-23 -0.018 24-26 +0.018 | ADXZ +0.008/+0.020 -> no
+    RUN  rho train -0.003 test -0.004 | 16-17 -0.024 2018 +0.001 22-23 -0.027 24-26 +0.015 | ADXZ +0.018/+0.021 -> no
+    test-years fifths: Q1 rel 0.69x eff 0.294 cont +1.1 run 34.4% | Q2 rel 0.82x eff 0.294 cont +0.3 run 32.5% | Q3 rel 0.95x eff 0.293 cont +2.2 run 34.4% | Q4 rel 1.14x eff 0.297 cont -0.2 run 33.6% | Q5 rel 1.53x eff 0.294 cont +4.0 run 33.3%
+  --- SLOPE
+    REL  rho train +0.015 test +0.008 | 16-17 +0.012 2018 +0.001 22-23 -0.018 24-26 +0.034 | partial|ATRZ +0.029/+0.017 -> no
+    EFF  rho train -0.008 test -0.012 | 16-17 +0.001 2018 -0.033 22-23 -0.003 24-26 -0.011 | partial|PEFF -0.005/-0.010 -> no
+    CONT rho train +0.014 test +0.004 | 16-17 -0.010 2018 -0.012 22-23 +0.027 24-26 -0.013 | ADXZ +0.008/+0.020 -> no
+    RUN  rho train +0.015 test +0.015 | 16-17 +0.004 2018 +0.001 22-23 +0.027 24-26 +0.009 | ADXZ +0.018/+0.021 -> no
+    test-years fifths: Q1 rel 1.03x eff 0.297 cont +1.5 run 32.8% | Q2 rel 1.00x eff 0.298 cont +2.0 run 33.4% | Q3 rel 0.98x eff 0.292 cont -0.1 run 33.0% | Q4 rel 0.99x eff 0.294 cont +1.6 run 34.6% | Q5 rel 1.03x eff 0.291 cont +2.3 run 34.3%
+  --- ADXZ
+    REL  rho train +0.085 test +0.044 | 16-17 +0.107 2018 +0.040 22-23 -0.008 24-26 +0.090 | partial|ATRZ +0.027/+0.013
+    EFF  rho train -0.011 test -0.018 | 16-17 +0.011 2018 -0.034 22-23 -0.011 24-26 -0.017 | partial|PEFF -0.009/-0.017
+    CONT rho train +0.008 test +0.020 | 16-17 +0.033 2018 +0.029 22-23 +0.018 24-26 +0.017
+    RUN  rho train +0.018 test +0.021 | 16-17 +0.039 2018 +0.015 22-23 +0.018 24-26 +0.026
+    test-years fifths: Q1 rel 0.98x eff 0.300 cont +0.8 run 32.8% | Q2 rel 1.00x eff 0.297 cont +0.6 run 33.1% | Q3 rel 1.02x eff 0.291 cont +1.0 run 32.6% | Q4 rel 1.03x eff 0.297 cont +2.3 run 34.1% | Q5 rel 1.02x eff 0.286 cont +2.7 run 35.5%
+  --- ATRZ
+    EFF  rho train +0.000 test +0.011 | 16-17 -0.007 2018 -0.003 22-23 -0.019 24-26 +0.045 | partial|PEFF +0.000/+0.011
+    CONT rho train -0.024 test -0.009 | 16-17 -0.042 2018 -0.014 22-23 -0.028 24-26 +0.008
+    RUN  rho train -0.016 test -0.008 | 16-17 -0.024 2018 -0.008 22-23 -0.033 24-26 +0.015
+    test-years fifths: Q1 rel 0.66x eff 0.291 cont +1.1 run 33.6% | Q2 rel 0.80x eff 0.295 cont +2.2 run 34.1% | Q3 rel 0.94x eff 0.291 cont +1.7 run 33.9% | Q4 rel 1.15x eff 0.297 cont +0.4 run 33.5% | Q5 rel 1.54x eff 0.297 cont +2.2 run 33.0%
+
+================ 15m (34s) ================
+  corr with ADXZ / ATRZ: HARL +0.30/-0.01, GJRDL -0.05/-0.01, TRENDZ +0.43/+0.08, HARRV +0.06/+0.82, SLOPE +0.40/-0.03
+  --- HARL
+    REL  rho train +0.011 test -0.011 | 16-17 +0.041 2018 +0.012 22-23 -0.064 24-26 +0.024 | partial|ATRZ +0.016/+0.002 -> no
+    EFF  rho train -0.000 test -0.002 | 16-17 +0.012 2018 -0.016 22-23 -0.000 24-26 +0.003 | partial|PEFF +0.001/-0.002 -> no
+    CONT rho train -0.007 test +0.017 | 16-17 +0.007 2018 +0.005 22-23 +0.035 24-26 +0.002 | ADXZ +0.017/+0.032 -> no
+    RUN  rho train +0.011 test +0.023 | 16-17 +0.036 2018 +0.026 22-23 +0.031 24-26 +0.014 | ADXZ +0.029/+0.035 -> no
+    test-years fifths: Q1 rel 1.03x eff 0.514 cont -1.6 run 26.9% | Q2 rel 1.00x eff 0.516 cont +1.7 run 28.8% | Q3 rel 1.00x eff 0.506 cont +2.1 run 28.6% | Q4 rel 0.99x eff 0.514 cont +1.8 run 28.9% | Q5 rel 1.02x eff 0.514 cont +1.8 run 30.6%
+  --- GJRDL
+    REL  rho train +0.005 test -0.001 | 16-17 +0.015 2018 +0.025 22-23 -0.031 24-26 +0.012 | partial|ATRZ +0.023/+0.001 -> no
+    EFF  rho train +0.007 test -0.002 | 16-17 +0.019 2018 -0.005 22-23 -0.005 24-26 +0.001 | partial|PEFF +0.010/-0.002 -> no
+    CONT rho train -0.007 test +0.012 | 16-17 -0.006 2018 +0.012 22-23 +0.022 24-26 +0.003 | ADXZ +0.017/+0.032 -> no
+    RUN  rho train +0.017 test +0.018 | 16-17 +0.014 2018 +0.023 22-23 +0.028 24-26 +0.006 | ADXZ +0.029/+0.035 -> no
+    test-years fifths: Q1 rel 1.03x eff 0.519 cont -0.1 run 27.5% | Q2 rel 1.01x eff 0.512 cont +0.0 run 28.5% | Q3 rel 0.98x eff 0.509 cont +1.8 run 28.6% | Q4 rel 0.99x eff 0.506 cont +2.0 run 29.2% | Q5 rel 1.02x eff 0.519 cont +2.1 run 30.0%
+  --- TRENDZ
+    REL  rho train +0.058 test +0.036 | 16-17 +0.113 2018 +0.081 22-23 -0.045 24-26 +0.085 | partial|ATRZ +0.031/-0.006 -> no
+    EFF  rho train +0.001 test +0.003 | 16-17 +0.021 2018 -0.004 22-23 +0.007 24-26 +0.002 | partial|PEFF +0.003/+0.003 -> no
+    CONT rho train +0.023 test +0.038 | 16-17 +0.043 2018 +0.046 22-23 +0.037 24-26 +0.035 | ADXZ +0.017/+0.032 -> no
+    RUN  rho train +0.029 test +0.035 | 16-17 +0.072 2018 +0.058 22-23 +0.049 24-26 +0.009 | ADXZ +0.029/+0.035 -> no
+    test-years fifths: Q1 rel 1.00x eff 0.511 cont +1.4 run 27.5% | Q2 rel 0.99x eff 0.510 cont -2.0 run 28.2% | Q3 rel 0.99x eff 0.511 cont +0.4 run 26.9% | Q4 rel 1.00x eff 0.521 cont +0.9 run 28.6% | Q5 rel 1.05x eff 0.511 cont +5.0 run 32.5%
+  --- HARRV
+    REL  rho train +0.613 test +0.511 | 16-17 +0.501 2018 +0.607 22-23 +0.420 24-26 +0.541 | partial|ATRZ +0.124/+0.098 -> HELPS
+    EFF  rho train +0.002 test +0.008 | 16-17 -0.007 2018 +0.002 22-23 -0.007 24-26 +0.025 | partial|PEFF +0.002/+0.008 -> no
+    CONT rho train +0.005 test +0.009 | 16-17 -0.027 2018 +0.042 22-23 +0.002 24-26 +0.007 | ADXZ +0.017/+0.032 -> no
+    RUN  rho train +0.013 test +0.013 | 16-17 +0.002 2018 +0.052 22-23 -0.011 24-26 +0.014 | ADXZ +0.029/+0.035 -> no
+    test-years fifths: Q1 rel 0.73x eff 0.511 cont +0.7 run 29.0% | Q2 rel 0.82x eff 0.513 cont +0.5 run 27.9% | Q3 rel 0.94x eff 0.506 cont +0.6 run 27.5% | Q4 rel 1.12x eff 0.514 cont +1.7 run 29.2% | Q5 rel 1.51x eff 0.520 cont +2.2 run 30.1%
+  --- SLOPE
+    REL  rho train -0.006 test -0.018 | 16-17 +0.051 2018 -0.014 22-23 -0.055 24-26 +0.013 | partial|ATRZ +0.027/+0.003 -> no
+    EFF  rho train -0.005 test +0.003 | 16-17 +0.006 2018 +0.007 22-23 +0.006 24-26 -0.002 | partial|PEFF -0.005/+0.003 -> no
+    CONT rho train -0.007 test +0.016 | 16-17 +0.032 2018 +0.037 22-23 +0.014 24-26 +0.010 | ADXZ +0.017/+0.032 -> no
+    RUN  rho train +0.011 test +0.028 | 16-17 +0.058 2018 +0.056 22-23 +0.030 24-26 +0.011 | ADXZ +0.029/+0.035 -> no
+    test-years fifths: Q1 rel 1.02x eff 0.511 cont +0.5 run 27.1% | Q2 rel 1.00x eff 0.516 cont +0.4 run 27.9% | Q3 rel 1.02x eff 0.509 cont +1.2 run 28.2% | Q4 rel 1.01x eff 0.511 cont +0.8 run 29.3% | Q5 rel 0.97x eff 0.518 cont +2.9 run 31.3%
+  --- ADXZ
+    REL  rho train +0.092 test -0.002 | 16-17 +0.114 2018 +0.041 22-23 -0.100 24-26 +0.062 | partial|ATRZ +0.049/-0.005
+    EFF  rho train -0.003 test -0.007 | 16-17 +0.013 2018 +0.001 22-23 -0.010 24-26 -0.008 | partial|PEFF -0.002/-0.007
+    CONT rho train +0.017 test +0.032 | 16-17 +0.042 2018 +0.037 22-23 +0.034 24-26 +0.025
+    RUN  rho train +0.029 test +0.035 | 16-17 +0.059 2018 +0.027 22-23 +0.047 24-26 +0.027
+    test-years fifths: Q1 rel 0.99x eff 0.518 cont -1.1 run 26.4% | Q2 rel 1.01x eff 0.509 cont +1.0 run 27.6% | Q3 rel 1.03x eff 0.514 cont -0.9 run 28.1% | Q4 rel 1.03x eff 0.514 cont +3.7 run 31.8% | Q5 rel 0.97x eff 0.508 cont +3.2 run 30.1%
+  --- ATRZ
+    EFF  rho train -0.008 test +0.011 | 16-17 -0.006 2018 +0.000 22-23 -0.008 24-26 +0.035 | partial|PEFF -0.008/+0.011
+    CONT rho train -0.012 test +0.007 | 16-17 -0.028 2018 +0.042 22-23 -0.005 24-26 +0.009
+    RUN  rho train -0.009 test +0.003 | 16-17 -0.009 2018 +0.042 22-23 -0.026 24-26 +0.010
+    test-years fifths: Q1 rel 0.67x eff 0.511 cont +0.3 run 28.1% | Q2 rel 0.80x eff 0.508 cont +1.7 run 29.1% | Q3 rel 0.95x eff 0.510 cont +0.2 run 28.7% | Q4 rel 1.14x eff 0.514 cont +1.0 run 28.9% | Q5 rel 1.54x eff 0.520 cont +2.6 run 28.9%
