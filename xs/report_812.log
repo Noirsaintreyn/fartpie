@@ -1,0 +1,11 @@
+4-pt 0-1 vs 2-4 split: all +0.36pp | 19-21 -0.58 | 22-23 +0.50 | 24-26 +0.74 | rank IC +0.063
+F1 ADX(14)               on 24% | on-off 19-21 -0.18 | 22-23 -0.21 | 24-26 -0.15 -> p1 FAIL | 5-pt split all +0.06 eras -0.16 +0.46 -0.09 -> p2 FAIL | IC +0.069 | JOINS no
+F2 Turtle 55/20          on 31% | on-off 19-21 +0.36 | 22-23 -0.44 | 24-26 -0.34 -> p1 FAIL | 5-pt split all +0.15 eras +0.16 +0.41 -0.10 -> p2 FAIL | IC +0.068 | JOINS no
+F3 Gann swing up         on 45% | on-off 19-21 +0.16 | 22-23 +0.30 | 24-26 +0.26 -> p1 ok | 5-pt split all +0.38 eras +0.32 +0.56 +0.24 -> p2 ok | IC +0.072 | JOINS YES
+F4 Gann angle            on 28% | on-off 19-21 -0.31 | 22-23 -0.55 | 24-26 +0.25 -> p1 FAIL | 5-pt split all +0.25 eras +0.06 +0.46 +0.23 -> p2 FAIL | IC +0.055 | JOINS no
+F5 4h fake breakdown     on 42% | on-off 19-21 +0.18 | 22-23 +0.18 | 24-26 -0.08 -> p1 FAIL | 5-pt split all +0.20 eras -0.10 +0.60 +0.09 -> p2 FAIL | IC +0.057 | JOINS no
+F6a AAII contrarian      on 33% | on-off 19-21 +0.39 | 22-23 -0.16 | 24-26 +nan* -> p1 FAIL | 5-pt split all +0.22 eras -0.03 +0.85 -0.14 -> p2 FAIL | IC +0.054 | JOINS no
+F6c most shorted         on  3% | on-off 19-21 +0.23* | 22-23 +0.53* | 24-26 -0.18* -> p1 FAIL | 5-pt split all +0.14 eras +0.09 +0.69 -0.17 -> p2 FAIL | IC +0.064 | JOINS no
+F6d breadth contrarian   on 25% | on-off 19-21 +0.12 | 22-23 +0.68 | 24-26 +0.22 -> p1 FAIL | 5-pt split all +0.30 eras -0.01 +1.11 -0.05 -> p2 FAIL | IC +0.068 | JOINS no
+F7 momentum top third    on 36% | on-off 19-21 +0.04 | 22-23 -0.04 | 24-26 -0.02 -> p1 FAIL | 5-pt split all +0.23 eras +0.06 +0.44 +0.19 -> p2 FAIL | IC +0.051 | JOINS no
+(* = fewer than 100 trades on a side in that era: no contrast)

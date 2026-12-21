@@ -4131,3 +4131,9 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  conditions from 810 (read at the prior close): F1 ADX, F2 Turtle 55/20, F3 Gann swing up, F4 Gann angle, F5 4h spring, F6a AAII contrarian (to Jun 2024), F6c most shorted, F6d breadth contrarian,
  F7 momentum top third. Rule: on-minus-off same sign, |diff| >= 0.15pp in every era with >= 100 trades on both sides, in >= 2 eras (bad-year allowance reported too) AND the 5-pt 0-2 vs 3-5 split beats
  the 4-pt 0-1 vs 2-4 split overall and in >= 2 eras. 9 looks. Info: rank IC of the 5-pt grade.
+812 RESULT (market grade, xs/report_812.log): F3 GANN SWING UP JOINS by the 775 rule - on-off +0.16 / +0.30 / +0.26pp (every era), 5-pt split +0.38 vs +0.36 overall, better in 19-21 (+0.32 vs -0.58)
+ and 22-23 (+0.56 vs +0.50), worse in 24-26 (+0.24 vs +0.74); rank IC +0.072 vs +0.063. 1 pass in 9 looks: lead-level, small margin overall. Every other condition fails (ADX and Turtle on-off
+ NEGATIVE in 22-23 and 24-26 on taken trades). Note: as a book SKIP it hurt (810: +22.4% vs +34.2%) - a grade point is a read for the write-up, not a filter.
+812b DECLARED (Rey: "or flip grade"): the same nine conditions as a 5th point on the frozen 779 FLIP grade (ATRP, flip volume, HAR, YZ; 0-4), with 784's rule: FG5 = FG + condition; better = wider
+ top (4-5) minus bottom (0-1) spread than FG's (3-4 minus 0-1) in BOTH 22-23 and 24-26, on all 17,032 candidates (taken trades as info). The fresh-sample leg of 784's rule cannot run (Yahoo blocked),
+ so a pass stays a lead.
