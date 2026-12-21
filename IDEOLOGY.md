@@ -4074,3 +4074,20 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  READ: the two that work are both "stay in strong trends": Turtle 55/20 and ADX(14) on single stocks. Every contrarian / against-the-crowd version loses to just holding, on every market;
  Gann swings and angles are mid-pack (no better than equal-weight); fake breakdowns lose. Nothing beats the live large-cap book. Leads for a confirm: ADX(14) on the sub-$5 book and
  Turtle/ADX as a daily large-cap book (both beat the daily vector on the same names); needs a universe without hindsight (point-in-time list) before it means anything.
+
+809 DECLARED (Rey, Dec 20: "yea test it on the small cap" - confirm 808's lead, ADX(14) beat the daily vector on the sub-$5 file).
+ FRESH NAMES: every exchange-listed symbol in FINRA's short-interest lists (sampled each June/December 2018-2026), NOT in the 738-name file, that Yahoo still serves; eligible on a day if close < $5 and
+ $ volume >= $500k (772 gate). Still survivor-biased (Yahoo drops most delisted names), but both strategies see the same names, so the comparison is fair; the names were never used before.
+ RULES identical to 808: ADX(14) entry when ADX >= 25 and +DI > -DI first holds, exit when +DI < -DI; DAILY VECTOR entry at the bull flip close, exit at the bear flip close; 8 slots, 40bp, daily MTM,
+ 2019-01 -> 2026-12, ADX ranked by ADX, vector by random. Also Turtle 20/10 (808's second-best on sub-$5, info).
+ CONFIRMS if ADX beats the daily vector on Sharpe overall AND in >= 2 of 3 eras (19-21 | 22-23 | 24-26) with max DD no worse. IWM shown for scale.
+
+810 DECLARED (Rey: "test them as uses for my algo if it helps the signal"). The seven 808 ideas as SKIP FILTERS on the real books (a flip is taken only if the condition is on).
+ BOOKS: LC = the live-rules large-cap book (782 candidates, 6 slots, ratio order, 8% breaker, one per name; daily-bar conditions read at the PRIOR close, flips are intraday);
+ SC = 772's sub-$5 book (GROUP = base5 score >= cut, 8 slots, score order, conditions read at the flip day's close since the buy is at that close).
+ FILTERS (state = "the 808 strategy is in a long position", same code xs/lib808.py): F1 ADX(14) long state; F2 Turtle 55/20 long state; F3 Gann swing trend up; F4 Gann angle long state;
+ F5 4h fake-breakdown trade open (LC only); F6a AAII contrarian on (market, to Jun 2024; off = skip only where data exists); F6c name in the top decile of days to cover (FINRA, published);
+ F6d breadth contrarian on (market: share of the book's universe in a daily vector bull state < 20% -> on, > 80% -> off); F7 name in the top third of 12-1 momentum at the last month-end.
+ Put/call dropped (ends 2019; the books start 2019-08).
+ VERDICT per filter: 740 rule vs the same book's base (Sharpe higher, max DD no worse, >= 2 of 3 eras better, bootstrap P >= 80%). 9 filters x 2 books = 17 looks: about 1-2 false passes at P 80%,
+ so any pass is a lead that needs a fresh-sample confirm. Info: per-flip mean ON vs OFF by era on all candidates (LC 17,032 / SC 1,807 gated).
