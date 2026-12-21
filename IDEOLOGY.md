@@ -4169,3 +4169,9 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  WIRED (Rey, Dec 20): market read "Breadth N/100" (share of S&P names bull, change on the week, sector spread level) + one forward sentence from the spread tercile's next-month mean and worst
  tenth (live_data/breadth_stats.json, xs/build_breadth_stats.py). Flip grade 0-5 with GANN wired (xs/build_fg5_stats.py): taken trades by FG5 0-5 +0.32 / +0.27 / +0.06 / +0.24 / +0.79 / +0.60%
  (4 and 5 carry it in every era: 19-21 +1.11 / +0.84, 22-23 +0.56 / +0.28, 24-26 +0.78 / +0.64).
+
+815 DECLARED (Rey, Dec 20: "is breadth of 4h/1h better"). Ledger: 658 tried 15m / 1h / 4h breadth on 33 names for the 5% drawdown read - test AUC 0.51 / 0.53 / 0.40 (daily on the same 33: 0.39), no help.
+ New here, same universe for every timeframe: the 57 large caps with 15m bars (lse_ohlcv_cache, 2018-01 -> 2026-09). State per name at each day's last RTH bar: daily vector (r777 panel, Yahoo daily),
+ 4h vector (bars ending 13:30 / 16:00) and 1h vector (bars from 09:30). Reads per day: BREADTH = share bull; SPREAD = std of GICS sector bull shares (sectors with >= 3 names).
+ Same metrics and rule as 814 / 814b: terciles cut on 2019-21; SPY next 20 sessions mean and worst tenth, and P(5% drop in 20d), low vs high tercile; a read PASSES a metric if its order holds
+ in train, test (2018 + 2022+) and >= 2 of 2018 / 22-23 / 24-26. 4h / 1h is BETTER than daily if it passes a metric daily fails on these names, or both pass and its test-era gap is wider in >= 2 test eras.
