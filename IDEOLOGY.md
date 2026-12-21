@@ -4250,3 +4250,12 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  runner odds 32.5% (breakeven 33.3%); beats ADXZ on CONT on 15m but under the 0.05 floor -> no.
  READ: the critique was right about the construction, but the conclusion does not change: ADX in any form has no next-hour information beyond a 1-3 pt drift; the next hour's SIZE is forecastable,
  best by HAR-RV (a modest upgrade on the time-of-day ATR z); trend vs chop is not forecastable from any of these.
+
+819 DECLARED (Rey, Dec 20: "test it in the options data"). Is the 818 TRENDZ drift (vol-relative move in the DI direction) a dealer-gamma effect? Ledger: 352 NQ momentum stronger on negative-gamma
+ days in test only (train disagreed); 684 gamma does not separate trend from chop days (range +3% only); 534 GEX regime on NQ EMA crosses: no edge. Mechanism (Baltussen-Da-Lammers-Martens 2021,
+ Barbon-Buraschi): dealers short gamma hedge WITH the move -> intraday continuation; long gamma hedge against it -> reversal.
+ Gamma = QQQ net GEX at the PRIOR close (live_data/gex/QQQ.csv, 2018-01 -> 2026-10-08). Two cuts, both causal: NEG (net GEX < 0; 64% of days, 2018 90% / 2022 96% -> little contrast there) and
+ RANK (own trailing 252-day percentile; LOW = bottom third = most short-gamma for its own history, HIGH = top third). Bars: 818 TRENDZ, top fifth (cuts 2019-21), RTH, 5m and 15m.
+ Per gamma state: next-hour CONT (pts, DI direction), RUN (+2 ATR before -1 ATR), REL; plus rho(TRENDZ, CONT) on all bars. Day-clustered t on the state difference (per-day means).
+ PASS (mechanism supported) if, for RANK LOW minus HIGH (NEG minus POS as a second read), top-fifth CONT is higher in train 2019-21, in test (2018 + 2022 on), and in >= 2 of the test eras that have
+ >= 30 days on both sides, with |t| >= 2 in test. TRADEABLE only if the short-gamma side's RUN is above 33.3% (2:1 breakeven) in train AND test. Eras 2018 / 19-21 / 22-23 / 24-26.
