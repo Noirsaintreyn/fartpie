@@ -1,0 +1,22 @@
+
+CANDIDATES (17,032): FG (3-4 minus 0-1) 19-21 +0.61pp | 22-23 -0.09pp | 24-26 +0.15pp
+  F1 ADX(14)               FG5 (4-5 minus 0-1) 19-21 +0.62 | 22-23 -0.14 | 24-26 +0.16 -> not better
+  F2 Turtle 55/20          FG5 (4-5 minus 0-1) 19-21 +0.79 | 22-23 -0.21 | 24-26 +0.14 -> not better
+  F3 Gann swing up         FG5 (4-5 minus 0-1) 19-21 +0.52 | 22-23 +0.06 | 24-26 +0.22 -> BETTER (22-23 and 24-26)
+  F4 Gann angle            FG5 (4-5 minus 0-1) 19-21 +0.36 | 22-23 -0.07 | 24-26 +0.11 -> not better
+  F5 4h fake breakdown     FG5 (4-5 minus 0-1) 19-21 +0.67 | 22-23 -0.21 | 24-26 +0.07 -> not better
+  F6a AAII contrarian      FG5 (4-5 minus 0-1) 19-21 +0.82 | 22-23 -0.20 | 24-26 +0.14 -> not better
+  F6c most shorted         FG5 (4-5 minus 0-1) 19-21 +0.87 | 22-23 -0.14 | 24-26 +0.04 -> not better
+  F6d breadth contrarian   FG5 (4-5 minus 0-1) 19-21 +0.91 | 22-23 +0.00 | 24-26 +0.16 -> BETTER (22-23 and 24-26)
+  F7 momentum top third    FG5 (4-5 minus 0-1) 19-21 +0.87 | 22-23 -0.11 | 24-26 +0.18 -> not better
+
+TAKEN (3,751, info): FG (3-4 minus 0-1) 19-21 +0.56pp | 22-23 +0.34pp | 24-26 +0.28pp
+  F1 ADX(14)               FG5 (4-5 minus 0-1) 19-21 +0.65 | 22-23 +0.45 | 24-26 -0.01 -> not better
+  F2 Turtle 55/20          FG5 (4-5 minus 0-1) 19-21 +0.84 | 22-23 +0.35 | 24-26 -0.08 -> not better
+  F3 Gann swing up         FG5 (4-5 minus 0-1) 19-21 +0.68 | 22-23 +0.66 | 24-26 +0.28 -> BETTER (22-23 and 24-26)
+  F4 Gann angle            FG5 (4-5 minus 0-1) 19-21 +0.24 | 22-23 +0.18 | 24-26 +0.25 -> not better
+  F5 4h fake breakdown     FG5 (4-5 minus 0-1) 19-21 +0.64 | 22-23 +0.40 | 24-26 +0.12 -> not better
+  F6a AAII contrarian      FG5 (4-5 minus 0-1) 19-21 +0.81 | 22-23 +0.21 | 24-26 +0.08 -> not better
+  F6c most shorted         FG5 (4-5 minus 0-1) 19-21 +0.67 | 22-23 +0.42 | 24-26 +0.09 -> not better
+  F6d breadth contrarian   FG5 (4-5 minus 0-1) 19-21 +0.83 | 22-23 +0.64 | 24-26 +0.20 -> not better
+  F7 momentum top third    FG5 (4-5 minus 0-1) 19-21 +0.90 | 22-23 +0.58 | 24-26 +0.14 -> not better

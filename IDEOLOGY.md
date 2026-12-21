@@ -4137,3 +4137,7 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
 812b DECLARED (Rey: "or flip grade"): the same nine conditions as a 5th point on the frozen 779 FLIP grade (ATRP, flip volume, HAR, YZ; 0-4), with 784's rule: FG5 = FG + condition; better = wider
  top (4-5) minus bottom (0-1) spread than FG's (3-4 minus 0-1) in BOTH 22-23 and 24-26, on all 17,032 candidates (taken trades as info). The fresh-sample leg of 784's rule cannot run (Yahoo blocked),
  so a pass stays a lead.
+812b RESULTS (xs/report_812b.log). F3 GANN SWING UP is the only one better on BOTH candidates and taken trades: candidates FG +0.61 | -0.09 | +0.15pp -> FG5 +0.52 | +0.06 | +0.22;
+ taken FG +0.56 | +0.34 | +0.28 -> FG5 +0.68 | +0.66 | +0.28(+). Breadth contrarian is better on candidates by hair-widths (+0.00 vs -0.09, +0.16 vs +0.15) and not on taken; market-level, so not a flip part.
+ READ: Gann swing (close above the last 2-day swing top = swing trend up) is a name-level read that improves BOTH grades by the house rules; it belongs in the FLIP grade. 784's fresh-sample leg
+ could not run (Yahoo 429), so per the wiring rule it is a lead until that check runs; wiring needs Rey's OK.
