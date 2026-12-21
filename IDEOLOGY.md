@@ -4223,3 +4223,8 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  Targets as 816 at RTH bars, next hour: REL (range / median next-hour range at that time over the prior 20 sessions), EFF, CONT (DI direction, pt), RUN (DI direction +2 ATR before -1 ATR, by close).
  HELPS (per read, timeframe, target) only if: rho same sign in train 2019-21, test (2018 + 2022 on) and >= 2 of 2018 / 22-23 / 24-26, AND |rho| >= 0.05 in train AND test (816 lesson: sign alone is
  not enough on 200k bars), AND for REL its partial rho after ATRZ keeps the sign and >= 0.03, for EFF after PEFF likewise; for CONT / RUN it must beat ADXZ's |rho| (816) in train and test.
+817 RESULTS (xs/report_817.log). NO - neither HAR nor GJR on the ADX line helps; both fail every target on 5m and 15m, and neither beats plain ADXZ.
+ HAR on ADX (5m train R2 0.50, 15m 0.93; the surprise HARZ corr with ADXZ +0.64 / +0.29). GJR on dADX: gamma = -alpha (no asymmetry), GJRZ ~ uncorrelated with ADXZ (-0.07).
+ Next-hour size vs normal (REL), test-years fifths: HARZ 1.01 / 0.99 / 1.00 / 1.00 / 1.04x; GJRZ 1.01 / 1.01 / 0.99 / 0.99 / 1.03x (ATRZ for reference 0.66 -> 1.54x). Efficiency flat (0.29-0.30 every fifth).
+ Direction: top fifths drift +2.6 / +2.8 pt in the DI direction (ADXZ +2.7), runner odds 35.2% / 34.2% (ADXZ 35.5%, breakeven 33.3%). |rho| <= 0.03 everywhere -> under the 0.05 floor.
+ READ: trend vs chop over the next hour is not in the ADX line however it is modelled; the next hour's SIZE is in ATR for the time of day; direction drift in the DI direction is real but ~1-3 pt.
