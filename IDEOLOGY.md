@@ -4091,3 +4091,6 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  Put/call dropped (ends 2019; the books start 2019-08).
  VERDICT per filter: 740 rule vs the same book's base (Sharpe higher, max DD no worse, >= 2 of 3 eras better, bootstrap P >= 80%). 9 filters x 2 books = 17 looks: about 1-2 false passes at P 80%,
  so any pass is a lead that needs a fresh-sample confirm. Info: per-flip mean ON vs OFF by era on all candidates (LC 17,032 / SC 1,807 gated).
+810 AMENDED BEFORE RESULTS (Rey: "not only skipping but rating flips higher"). Each filter is also run as a PRIORITY: nothing is skipped, flips with the condition ON take free slots first
+ (then the book's own order: LC ratio, SC score). Plus a COUNT rank: flips ordered by how many of the 9 conditions are on (ties: the book's order). Same 740 verdict vs base. Looks now 17 skip
+ + 17 priority + 2 count = 36: expect ~3-4 false passes at P 80%; anything that passes is a lead for a fresh-sample confirm, not a change to the book.
