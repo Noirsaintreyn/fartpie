@@ -4228,3 +4228,16 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  Next-hour size vs normal (REL), test-years fifths: HARZ 1.01 / 0.99 / 1.00 / 1.00 / 1.04x; GJRZ 1.01 / 1.01 / 0.99 / 0.99 / 1.03x (ATRZ for reference 0.66 -> 1.54x). Efficiency flat (0.29-0.30 every fifth).
  Direction: top fifths drift +2.6 / +2.8 pt in the DI direction (ADXZ +2.7), runner odds 35.2% / 34.2% (ADXZ 35.5%, breakeven 33.3%). |rho| <= 0.03 everywhere -> under the 0.05 floor.
  READ: trend vs chop over the next hour is not in the ADX line however it is modelled; the next hour's SIZE is in ATR for the time of day; direction drift in the DI direction is real but ~1-3 pt.
+
+818 DECLARED (Rey relayed a critique of 817: HAR / GJR were built on a series they do not suit; fixes: transform ADX, use the models on what they were built for, Student-t, time-of-day adjustment,
+ rolling refits with no look-ahead, a simple baseline). Critique check: right that HARZ mostly echoes ADX (corr +0.64) and that GJR asymmetry is meaningless on dADX (fit gamma = -alpha); wrong that
+ the Jan 29 +4 HAR z was overnight carry-over (it was +0.3 at 09:30, +4 by 10:15 as ADX went 35 -> 70 in the selloff); its point 5 was already in 816 / 817 (ADXZ, ATRZ, PEFF baselines).
+ All fits ROLL: for each year Y (2016 on) fit on the 2 years before Y, apply to Y (Rey Dec 17: train on a recent rolling lookback); every read then z-scored vs the same time-of-day bar over the prior 20 sessions.
+ Reads (NQ all-hours 5m and 15m, measured at RTH bars):
+  HARL   = HAR surprise on L = logit(ADX/100) (L(t) on L(t-h), mean L of the h bars before, mean L of the prior day); h = 1 hour.
+  GJRDL  = standardised residual of dL, AR(1) + GJR(1,1,1) Student-t, dL first divided by its time-of-day typical size (median |dL| same bar, prior 20 sessions).
+  TRENDZ = vol-relative trend in the DI direction: (close - close 14 bars ago) x DI sign / (GJR-t conditional vol of deseasonalised 5m returns, summed over the 14 bars, x the time-of-day size).
+  HARRV  = HAR-RV forecast of the next hour's realised variance (last hour, last day, last week of hourly RV), log forecast minus log time-of-day normal (vol read, non-directional).
+  SLOPE  = the critique's simple baseline: ADX minus its own 12-bar mean.
+ Targets and rule exactly as 817 (REL / EFF / CONT / RUN; |rho| >= 0.05 in train 2019-21 and test 2018 + 2022 on, same sign in >= 2 test eras, partial after ATRZ (REL) or PEFF (EFF) >= 0.03;
+ CONT / RUN must beat ADXZ). Eras now 16-17 (first rolling year) / 2018 / 19-21 / 22-23 / 24-26.
