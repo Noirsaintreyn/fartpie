@@ -4111,3 +4111,12 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  810b per flip (637 vector flips, 133 names): ADX ON +24.1% vs OFF +14.6% overall, but all of it is 19-21 (+86.6 vs +15.4, a few huge runners); 22-23 +4.2 vs +29.6 and 24-26 -6.0 vs +8.8 go
  the wrong way; medians worse (-11.3% vs -8.9%). ON flips reach +30% more often (47% vs 36%) and give it back (same shape as 800).
  READ: nothing from 808 survives as a use for the algo. On fresh small caps the plain daily vector beats every 808 strategy. Pull stopped at 526 names (Yahoo 429); finishing it is unlikely to flip this.
+
+811 DECLARED (Rey, Dec 20: "keep the options ratio but pick better trades amongst all of them with these new models"). Universe unchanged (782 candidates = ratio >= 1.5 names, 15m/1h flips);
+ only the ORDER in which same-time flips take free slots changes. Live rules otherwise (6 slots, 8% breaker, one per name). 810 already showed yes/no priority loses to ratio order; this tests
+ CONTINUOUS scores (read at the prior close) as the rank, ratio only as the last tie-break:
+ R1 ADX = ADX(14) x sign(+DI - -DI); R2 TURTLE = (close - prior 55-day high) / N; R3 GANN SWING = (close - last swing top) / ATR14; R4 GANN ANGLE = (close - last swing low) / (ATR at the low x bars since);
+ R5 MOMENTUM = 12-1 percentile among the 54 at the last month-end; R6 SHORTED = days-to-cover percentile among the 54 (latest published); R7 4H SPRING = 810's binary.
+ R8 LEARNER (Rey's rule: rolling lookback, not old years): ridge regression (alpha 1, standardized) of trade return on R1-R7 + log ratio, fit on the last 300 flips that EXITED before the
+ entry time, refit each day; rank by the prediction. AAII / breadth excluded (same value for every flip on a day).
+ VERDICT: 740 rule vs the ratio-order base (Sharpe higher, max DD no worse, >= 2 of 3 eras, P >= 80%). 8 looks.
