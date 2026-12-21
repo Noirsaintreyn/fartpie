@@ -4265,3 +4265,10 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  Bar-weighted averages LOOK supportive (15m LOW +6.0 vs HIGH +1.1 pt; 24-26 +11.9 vs +2.5) only because short-gamma days are more volatile and contribute more and bigger bars; per day it washes out.
  Runner odds (2:1 ATR) on the short-gamma side: 5m test 32.7% (RANK) / 34.6% (NEG), 15m 29.6% / 33.2% -> not tradeable. Size: short gamma = bigger next hour, every cut (5m REL 1.26x vs 1.03x,
  15m 1.16x vs 1.00x) - same as 684 (gamma moves the range, not the trendiness). Remaining leads for the drift: time of day; real order flow (needs the Mac TBBO file).
+
+820 DECLARED (Rey, Dec 20: "try PCV and the other Greeks"). Same test as 819 (gamma) for the rest of QQQ's options state at the PRIOR close, each as its own trailing-252-day percentile (causal),
+ LOW third vs HIGH third: PCV = put / call volume; DEX = net dealer delta (call_dex + put_dex); VANNA = net vanna; CHARM = net charm (options_greeks_daily[_v2]_QQQ.csv, 2011 -> 2025-12-15);
+ SKEW = 25-delta skew; IV = ATM IV (same file); VEGA = net vega (greeks_daily.parquet, 2018 -> 2026-10). 7 reads x 2 timeframes = 14 looks.
+ Per read: top-fifth TRENDZ bars (818), next-hour CONT (DI direction, pts), per-day means, day-clustered t on LOW minus HIGH; RUN, REL reported. DI-up and DI-down bars reported separately (info: the
+ directional Greeks - vanna, charm, delta - could push one side only). PASS (a read explains the drift) = same sign in train 2019-21, test (2018 + 2022 on) and >= 2 of 3 test eras with >= 30 days
+ a side, |t_test| >= 2; with 14 looks a lone |t| ~ 2 is lead-level only. TRADEABLE only if that side's runner odds (2:1 ATR) beat 33.3% in train and test.
