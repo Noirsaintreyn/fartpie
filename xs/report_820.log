@@ -1,0 +1,20 @@
+
+================ 5m: top-fifth TRENDZ bars 27,211 ================
+  PCV   LOW-HIGH per-day CONT: train  +0.3 (t +0.1) | test  -3.0 (t -1.0) | 2018 -2.5 19-21 +0.3 22-23 +1.7 24-26 -7.7 | RUN LOW/HIGH train 36.1%/35.1% test 35.0%/35.8% | REL test 1.14x/1.08x | test DI up LOW-HIGH -6.9 | DI dn LOW-HIGH +1.1 -> fail
+  DEX   LOW-HIGH per-day CONT: train  -5.1 (t -1.5) | test  -0.7 (t -0.2) | 2018 -1.2 19-21 -5.1 22-23 -0.2 24-26 -0.8 | RUN LOW/HIGH train 36.8%/35.9% test 33.3%/35.8% | REL test 1.21x/1.05x | test DI up LOW-HIGH -1.0 | DI dn LOW-HIGH +1.7 -> fail
+  VANNA LOW-HIGH per-day CONT: train  +8.0 (t +2.3) | test  +1.8 (t +0.7) | 2018 +2.9 19-21 +8.0 22-23 +1.3 24-26 +2.0 | RUN LOW/HIGH train 35.7%/34.6% test 36.6%/33.7% | REL test 1.08x/1.20x | test DI up LOW-HIGH +1.6 | DI dn LOW-HIGH -1.2 -> fail
+  CHARM LOW-HIGH per-day CONT: train  +5.8 (t +1.9) | test  -0.1 (t -0.0) | 2018 +1.7 19-21 +5.8 22-23 -0.9 24-26 +0.2 | RUN LOW/HIGH train 34.3%/37.2% test 36.6%/34.0% | REL test 1.10x/1.21x | test DI up LOW-HIGH +2.6 | DI dn LOW-HIGH -2.6 -> fail
+  SKEW  LOW-HIGH per-day CONT: train  +6.0 (t +2.2) | test  +0.8 (t +0.3) | 2018 +2.4 19-21 +6.0 22-23 +7.2 24-26 -5.0 | RUN LOW/HIGH train 38.4%/34.1% test 36.3%/34.2% | REL test 1.07x/1.19x | test DI up LOW-HIGH +3.1 | DI dn LOW-HIGH -3.9 -> fail
+  IV    LOW-HIGH per-day CONT: train  +3.9 (t +1.3) | test  +1.0 (t +0.4) | 2018 +1.3* 19-21 +3.9 22-23 +1.2 24-26 +1.8 | RUN LOW/HIGH train 37.0%/34.7% test 36.2%/33.4% | REL test 1.02x/1.20x | test DI up LOW-HIGH +2.2 | DI dn LOW-HIGH +1.8 -> fail
+  VEGA  LOW-HIGH per-day CONT: train  -0.8 (t -0.3) | test  -3.0 (t -1.0) | 2018 +3.5 19-21 -0.8 22-23 -6.8 24-26 -0.9 | RUN LOW/HIGH train 35.0%/35.2% test 33.3%/37.2% | REL test 1.23x/1.04x | test DI up LOW-HIGH -3.0 | DI dn LOW-HIGH -5.6 -> fail
+
+================ 15m: top-fifth TRENDZ bars 9,055 ================
+  PCV   LOW-HIGH per-day CONT: train  +3.3 (t +1.0) | test  -6.2 (t -1.3) | 2018 +3.1 19-21 +3.3 22-23 -2.5 24-26 -14.1 | RUN LOW/HIGH train 31.4%/30.9% test 34.6%/33.4% | REL test 1.09x/1.04x | test DI up LOW-HIGH -6.2 | DI dn LOW-HIGH +3.0 -> fail
+  DEX   LOW-HIGH per-day CONT: train  -3.1 (t -0.6) | test  -3.0 (t -0.8) | 2018 -4.6 19-21 -3.1 22-23 -3.4 24-26 -3.5 | RUN LOW/HIGH train 33.3%/28.2% test 33.1%/32.0% | REL test 1.13x/1.00x | test DI up LOW-HIGH +3.7 | DI dn LOW-HIGH +4.9 -> fail
+  VANNA LOW-HIGH per-day CONT: train  +1.4 (t +0.3) | test  +4.9 (t +1.2) | 2018 +6.3 19-21 +1.4 22-23 +4.8 24-26 +6.3 | RUN LOW/HIGH train 30.7%/33.6% test 33.6%/33.6% | REL test 1.05x/1.09x | test DI up LOW-HIGH -3.2 | DI dn LOW-HIGH -3.4 -> fail
+  CHARM LOW-HIGH per-day CONT: train  +6.8 (t +1.5) | test  +1.5 (t +0.4) | 2018 +5.4 19-21 +6.8 22-23 -2.5 24-26 +5.0 | RUN LOW/HIGH train 30.2%/32.4% test 32.9%/33.7% | REL test 1.05x/1.14x | test DI up LOW-HIGH -2.7 | DI dn LOW-HIGH -2.6 -> fail
+  SKEW  LOW-HIGH per-day CONT: train  +5.8 (t +1.5) | test  -2.5 (t -0.6) | 2018 +0.5 19-21 +5.8 22-23 -0.8 24-26 -3.4 | RUN LOW/HIGH train 33.1%/30.0% test 32.3%/32.4% | REL test 1.02x/1.11x | test DI up LOW-HIGH -1.8 | DI dn LOW-HIGH -6.7 -> fail
+  IV    LOW-HIGH per-day CONT: train  -1.8 (t -0.4) | test  +5.1 (t +1.4) | 2018 -0.9* 19-21 -1.8 22-23 +6.2 24-26 +10.2 | RUN LOW/HIGH train 31.1%/33.8% test 30.6%/33.8% | REL test 0.98x/1.11x | test DI up LOW-HIGH -0.0 | DI dn LOW-HIGH -4.6 -> fail
+  VEGA  LOW-HIGH per-day CONT: train  -2.8 (t -0.8) | test  +2.1 (t +0.4) | 2018 -9.2* 19-21 -2.8 22-23 +2.9 24-26 +4.2 | RUN LOW/HIGH train 33.0%/28.4% test 28.6%/36.4% | REL test 1.17x/1.01x | test DI up LOW-HIGH -1.7 | DI dn LOW-HIGH -1.5 -> fail
+
+PASSES: none of 14

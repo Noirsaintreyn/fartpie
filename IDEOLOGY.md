@@ -4272,3 +4272,9 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  Per read: top-fifth TRENDZ bars (818), next-hour CONT (DI direction, pts), per-day means, day-clustered t on LOW minus HIGH; RUN, REL reported. DI-up and DI-down bars reported separately (info: the
  directional Greeks - vanna, charm, delta - could push one side only). PASS (a read explains the drift) = same sign in train 2019-21, test (2018 + 2022 on) and >= 2 of 3 test eras with >= 30 days
  a side, |t_test| >= 2; with 14 looks a lone |t| ~ 2 is lead-level only. TRADEABLE only if that side's runner odds (2:1 ATR) beat 33.3% in train and test.
+820 RESULTS (xs/report_820.log; first run had 2016-17 counted as 19-21 - fixed before reading, 2018+ only). FAIL - none of 14 looks; no Greek explains the drift.
+ LOW minus HIGH per-day top-fifth CONT, train | test (t): 5m PCV +0.3 | -3.0 (-1.0), DEX -5.1 | -0.7, VANNA +8.0 (2.3) | +1.8 (0.7), CHARM +5.8 | -0.1, SKEW +6.0 (2.2) | +0.8, IV +3.9 | +1.0, VEGA -0.8 | -3.0;
+ 15m PCV +3.3 | -6.2 (-1.3), DEX -3.1 | -3.0, VANNA +1.4 | +4.9 (1.2), CHARM +6.8 | +1.5, SKEW +5.8 | -2.5, IV -1.8 | +5.1 (1.4), VEGA -2.8 | +2.1.
+ Closest = VANNA: low vanna (own 252d history) -> more drift in EVERY era on BOTH timeframes (5m 2018 +2.9, 22-23 +1.3, 24-26 +2.0; 15m +6.3 / +4.8 / +6.3) but test t 0.7 / 1.2 -> lead only.
+ Runner odds on low-vanna days (5m) 35.7% train / 36.6% test vs high 34.6% / 33.7%. Every read moves the SIZE of the hour (high IV / skew / vanna / charm -> ~1.2x vs ~1.05x; low DEX / vega -> 1.2x).
+ READ: across gamma (819) and the rest of the QQQ options state, nothing explains the NQ intraday drift; options state predicts how big the hour is, not whether moves continue.
