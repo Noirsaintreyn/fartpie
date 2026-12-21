@@ -4120,3 +4120,9 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  R8 LEARNER (Rey's rule: rolling lookback, not old years): ridge regression (alpha 1, standardized) of trade return on R1-R7 + log ratio, fit on the last 300 flips that EXITED before the
  entry time, refit each day; rank by the prediction. AAII / breadth excluded (same value for every flip on a day).
  VERDICT: 740 rule vs the ratio-order base (Sharpe higher, max DD no worse, >= 2 of 3 eras, P >= 80%). 8 looks.
+811 RESULTS (xs/report_811.log). NO PASS (0 of 8). The options-ratio order stays the best way to fill the 6 slots.
+ Base (ratio order) +34.2% / Sh 1.73 / DD -15.6% (49.9 | 22.4 | 30.2). Closest: R2 TURTLE BREAKOUT rank +29.8% / 1.61 / -15.4% (50.3 | 30.6 | 14.1; 2/3 eras, P 23%); R7 4h spring +28.8%;
+ R1 ADX +27.7% / DD -24.2%; R8 rolling ridge learner (last 300 exited flips, refit daily) +26.2% / 1.49 / -21.8%, 0/3 eras; R3 Gann swing +24.6%; R6 most shorted +23.7%; momentum +20.0%; Gann angle +19.3%.
+ Per-flip rank correlation with return is tiny for all (R2 +0.055, R1 +0.045, rest within +-0.03; learner -0.009).
+ READ: every alternative rank loses most in 2024-26 (+14% or less vs +30.2%): the ratio order picks the options-driven names whose flips run now; trend-quality ranks pick already-extended names.
+ Turtle-breakout rank helped in 22-23 (+30.6 vs +22.4) only - a bear-year effect, not something to switch to.

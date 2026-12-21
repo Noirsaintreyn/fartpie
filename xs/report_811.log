@@ -1,0 +1,14 @@
+feature coverage: R1 100%, R2 100%, R3 100%, R4 99%, R5 100%, R6 100%, R7 100%, LR 100%
+rank correlation with trade return (all candidates): R1 +0.045, R2 +0.055, R3 +0.025, R4 +0.008, R5 -0.007, R6 +0.017, R7 -0.020, R8 -0.009, LR -0.015
+
+  BASE (ratio order)             trades  3674 | CAGR +34.2% Sh 1.73 DD -15.6% | 19-21 +49.9% 22-23 +22.4% 24-26 +30.2%
+  R1 ADX                         trades  3709 | CAGR +27.7% Sh 1.45 DD -24.2% | 19-21 +44.4% 22-23 +23.8% 24-26 +17.5% | eras 1/3 P 11% -> fail
+  R2 Turtle breakout             trades  3653 | CAGR +29.8% Sh 1.61 DD -15.4% | 19-21 +50.3% 22-23 +30.6% 24-26 +14.1% | eras 2/3 P 23% -> fail
+  R3 Gann swing                  trades  3566 | CAGR +24.6% Sh 1.35 DD -25.5% | 19-21 +49.6% 22-23 +22.9% 24-26 +7.7% | eras 1/3 P 6% -> fail
+  R4 Gann angle speed            trades  3650 | CAGR +19.3% Sh 1.14 DD -30.8% | 19-21 +44.2% 22-23 +24.0% 24-26 -1.3% | eras 1/3 P 0% -> fail
+  R5 momentum pct                trades  3658 | CAGR +20.0% Sh 1.09 DD -23.6% | 19-21 +43.9% 22-23 +20.8% 24-26 +2.4% | eras 0/3 P 0% -> fail
+  R6 most shorted pct            trades  3655 | CAGR +23.7% Sh 1.38 DD -29.5% | 19-21 +40.9% 22-23 +21.6% 24-26 +12.1% | eras 0/3 P 6% -> fail
+  R7 4h spring                   trades  3688 | CAGR +28.8% Sh 1.53 DD -19.7% | 19-21 +41.5% 22-23 +37.8% 24-26 +13.2% | eras 1/3 P 8% -> fail
+  R8 rolling ridge learner       trades  3710 | CAGR +26.2% Sh 1.49 DD -21.8% | 19-21 +45.5% 22-23 +16.6% 24-26 +18.3% | eras 0/3 P 14% -> fail
+
+PASSES: none of 8
