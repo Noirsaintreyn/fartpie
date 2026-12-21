@@ -4103,3 +4103,6 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
    24-26 +10.8 vs +6.0) - same direction as 808's standalone ADX on sub-$5. Turtle 55/20 ON is WORSE (+5.3 vs +11.2): breakouts already extended.
  READ: on large caps none of the seven adds to the vector + options ratio; the ratio order is the better rank. On sub-$5, ADX trend strength is the one consistent read (per flip every era,
  book drawdown halved) but the 149-trade book cannot prove it; 809 checks it on fresh names.
+809 NOTE BEFORE RESULTS: Yahoo rate-limited the pull after 526 fresh names (alphabetical, roughly A-G); 809 runs on those 526 as declared (a fresh subset, never used before); the rest can be added later.
+810b DECLARED (confirm of 810's sub-$5 lead on the same 526 fresh names): every daily vector bull flip of an eligible name (close < $5, $vol >= $500k), bought at the flip close, sold at the bear-flip
+ close, 40bp; ADX(14) state at the flip close ON vs OFF. CONFIRMS if ON beats OFF per flip in >= 2 of 3 eras AND overall (mean), with the 22-23 sign the same as 810 not required (bad-year allowance).
