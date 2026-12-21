@@ -78,7 +78,7 @@ def gann_swings(h, l):
     return top, bot, botb
 
 # ------------------------------------------------------------------ strategies -> trades (entry bar, exit bar, entry px, exit px, rank)
-def s_gann_swing(q):
+def s_gann_swing(q, open_end=False):
     h, l, c = q.high.values, q.low.values, q.close.values; top, bot, _ = gann_swings(h, l); a = atr(h, l, c, 14)
     tr = []; up = False; e = None
     for i in range(2, len(c)):
@@ -86,8 +86,9 @@ def s_gann_swing(q):
             up = True; e = i; rk = (c[i] - top[i - 1]) / a[i] if a[i] > 0 else 0
         elif up and np.isfinite(bot[i - 1]) and c[i] < bot[i - 1]:
             tr.append((e, i, rk)); up = False
+    if open_end and up: tr.append((e, len(c), rk))
     return tr
-def s_gann_angle(q):
+def s_gann_angle(q, open_end=False):
     h, l, c = q.high.values, q.low.values, q.close.values; _, bot, botb = gann_swings(h, l); a = atr(h, l, c, 14)
     tr = []; inpos = False; used = -1; e = None
     for i in range(2, len(c)):
@@ -99,8 +100,9 @@ def s_gann_angle(q):
         else:
             b0, lo, u = anchor; n = i - b0
             if c[i] < lo + .25 * u * n or c[i] < lo: tr.append((e, i, rk)); inpos = False
+    if open_end and inpos: tr.append((e, len(c), rk))
     return tr
-def s_turtle(q, ent=55, ex=20):
+def s_turtle(q, ent=55, ex=20, open_end=False):
     h, l, c = q.high.values, q.low.values, q.close.values; N = atr(h, l, c, 20); tr = []; inpos = False
     for i in range(ent, len(c)):
         if not inpos:
@@ -108,15 +110,17 @@ def s_turtle(q, ent=55, ex=20):
             if c[i] > hi and np.isfinite(N[i]) and N[i] > 0: inpos = True; e = i; stop = c[i] - 2 * N[i]; rk = (c[i] - hi) / N[i]
         else:
             if c[i] < l[i - ex:i].min() or c[i] < stop: tr.append((e, i, rk)); inpos = False
+    if open_end and inpos: tr.append((e, len(c), rk))
     return tr
-def s_adx(q):
+def s_adx(q, open_end=False):
     ad, p, m = adx(q.high.values, q.low.values, q.close.values); tr = []; inpos = False
     ok = (ad >= 25) & (p > m)
     for i in range(1, len(ok)):
         if not inpos and ok[i] and not ok[i - 1]: inpos = True; e = i; rk = ad[i]
         elif inpos and p[i] < m[i]: tr.append((e, i, rk)); inpos = False
+    if open_end and inpos: tr.append((e, len(ok), rk))
     return tr
-def s_fake4h(g, vector=False):
+def s_fake4h(g, vector=False, open_end=False):
     h, l, c = g.high.values, g.low.values, g.close.values; tr = []; inpos = False
     if vector:
         reg, lev, _, _ = run_state_machine(g.assign(datetime=g.index)[['open', 'high', 'low', 'close', 'volume', 'datetime']])
@@ -130,6 +134,7 @@ def s_fake4h(g, vector=False):
             if l[i] < lo and c[i] > lo: inpos = True; e = i; stop = l[i]; top = h[i - 20:i].max(); rk = (c[i] - l[i]) / max(c[i], 1e-9)
         else:
             if c[i] < stop or c[i] > top: tr.append((e, i, rk)); inpos = False
+    if open_end and inpos: tr.append((e, len(c), rk))
     return tr
 
 # ------------------------------------------------------------------ books
@@ -164,3 +169,9 @@ def stats(s):
     if len(s) < 20 or s.std() == 0: return dict(sh=np.nan, cagr=np.nan, dd=np.nan)
     e = (1 + s).cumprod(); yr = (s.index[-1] - s.index[0]).days / 365.25
     return dict(sh=s.mean() / s.std() * 252 ** .5, cagr=e.iloc[-1] ** (1 / yr) - 1 if e.iloc[-1] > 0 else -1, dd=(e / e.cummax() - 1).min())
+
+def state(q, fn, **kw):
+    """1.0 on bars where the strategy holds a long (entered at that bar's close or earlier, not yet exited), else 0.0."""
+    z = np.zeros(len(q))
+    for e, x, _ in fn(q, open_end=True, **kw): z[e:x] = 1.0
+    return pd.Series(z, index=q.index)

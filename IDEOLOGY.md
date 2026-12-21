@@ -4094,3 +4094,12 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
 810 AMENDED BEFORE RESULTS (Rey: "not only skipping but rating flips higher"). Each filter is also run as a PRIORITY: nothing is skipped, flips with the condition ON take free slots first
  (then the book's own order: LC ratio, SC score). Plus a COUNT rank: flips ordered by how many of the 9 conditions are on (ties: the book's order). Same 740 verdict vs base. Looks now 17 skip
  + 17 priority + 2 count = 36: expect ~3-4 false passes at P 80%; anything that passes is a lead for a fresh-sample confirm, not a change to the book.
+810 RESULTS (xs/report_810.log). NO PASS in 36 looks. Market-level conditions (AAII, breadth) cannot re-order same-day flips, so their priority runs equal the base.
+ LC (base +34.2% / Sh 1.73 / DD -15.6%): every SKIP cuts the book hard (ADX +10.5%, Turtle +14.9%, Gann swing +22.4% best, most-shorted +0.1%); every PRIORITY is below the ratio order
+   (Turtle prio +33.0% / Sh 1.68 closest; Gann swing prio +24.5%; momentum +24.5%; COUNT rank +27.2%). Per flip the conditions barely move the mean (+-0.1pp; breadth-contrarian ON +0.39 vs +0.28
+   is the only one positive in all 3 eras, market-level, info).
+ SC (772 book +37.0% / Sh 0.67 / DD -47.8%, 149 trades; slots are rarely full so priority changes almost nothing): ADX(14) SKIP +35.6% / Sh 0.68 / DD -22.1% (DD halved, 67 trades, eras 2/3,
+   P 56% -> fail); Gann angle skip +43.5% / DD -45.0% (P 48%). PER FLIP on all 1,807 gated sub-$5 flips: ADX ON +17.3% vs OFF +8.1%, better in EVERY era (19-21 +32.0 vs +25.1 | 22-23 +15.4 vs -1.5 |
+   24-26 +10.8 vs +6.0) - same direction as 808's standalone ADX on sub-$5. Turtle 55/20 ON is WORSE (+5.3 vs +11.2): breakouts already extended.
+ READ: on large caps none of the seven adds to the vector + options ratio; the ratio order is the better rank. On sub-$5, ADX trend strength is the one consistent read (per flip every era,
+ book drawdown halved) but the 149-trade book cannot prove it; 809 checks it on fresh names.
