@@ -4029,3 +4029,32 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
 807 (descriptive, Rey: "we couldn't identify a clear trend"). xs/report_807.log. The 2x daily reset on 17,032 large-cap flips held to the vector exit: stock +0.35%, 2x of the trade +0.71%,
  2x daily-reset ETF +0.70% -> reset costs -0.007% per trade. Short holds (0-1 closes, n 9,846) -0.06%; 2-4 closes -0.08%; 5+ closes (n 2,971, the trends) +0.26% in your favour; top 10% +0.53%.
  The vector exit already does the sorting: chop is cut before drag builds, trends stay long enough for compounding to help. No need to predict the trend at entry.
+
+808 DECLARED (Rey, Dec 20: "do gann swings, betting against the crowd, long short factor basket, 14 day trend, 4 hour fake breakouts, turtle rules, gann angles"; answers: STANDALONE strategies;
+ markets large-cap, sub-$5 daily, SPY/QQQ since 2000; 14-day = ADX(14); crowd = try all). Already in the ledger: 641 (4h same-bar fake breakouts, no pass), 89/777 (crowded flips worse),
+ 321 (hedged flip book: small residual alpha), 555b (Gann-cycle FFT: 49-50% hit). Descriptive comparison, no admission: nothing here touches a live book.
+ MARKETS. LC = the 54 large-cap book names, daily660 daily bars, 2019-08-13 -> 2026-12-08, 6 equal slots, 10bp round trip. SC = the 738-name mid/small file (daily.pkl, split-adjusted as 772),
+ a name is eligible on a day if adjusted close < $5 and $ volume >= $500k (772's gate), 2019-01 -> 2026-12, 8 equal slots, 40bp. IX = SPY and QQQ themselves, Yahoo total return (px805),
+ 2000-01 -> 2026-12, 100% in or out, 5bp. Basket strategies on IX use the point-in-time S&P 500 members of 805 (survivorship flatters; delisted names mostly missing).
+ Slot books: one slot per name, same-day entries ranked by the strategy's own strength (ties random, seed 0), daily mark-to-market, no breaker. Fills at the signal bar's close (Rey's rule).
+ STRATEGIES (long-only unless stated; exits are signals, never time):
+ S1 GANN SWINGS: 2-day swing chart (swing turns up after 2 consecutive higher highs, down after 2 consecutive lower lows; swing tops/bottoms recorded). Buy the close that breaks above the
+   last swing top while the swing trend is down; exit the close below the last swing bottom. Rank: break size / ATR14.
+ S2 GANN ANGLES: anchor = latest 2-day swing low, unit u = ATR14 at the anchor; 1x1 = low + u*n, 1x2 = low + u*n/2, 1x4 = low + u*n/4 (n = bars since the low). Buy the first close above the 1x2
+   after a new anchor; exit the close below the 1x4 or below the anchor low. Rank: (close - low)/(u*n).
+ S3 TURTLE (System 2): buy the close above the prior 55-day high; exit the close below the prior 20-day low or below entry - 2N (N = 20-day ATR at entry). Equal slots, no unit sizing or
+   pyramiding (cash book). Rank: breakout size / N. Info: System 1 (20/10, no skip rule).
+ S4 4H FAKE BREAKDOWN: 4h bars from the 15m cache (LC + SPY/QQQ, 2018+ only; SC has no intraday data -> not testable). Bar low < prior 20-bar low and close back above it: buy the close;
+   exit the close below the signal bar's low (failed) or the close above the prior 20-bar high at entry (range top). Info: VECTOR wick = 4h vector bull, low pierces the level, close holds
+   above (no flip): buy the close, exit at the 4h vector bear flip (641's open item).
+ S5 ADX(14): Wilder DMI. Buy the close where ADX >= 25 and +DI > -DI first holds; exit the close where +DI < -DI. Rank: ADX.
+ S6 AGAINST THE CROWD: (a) AAII bull-minus-bear (1987 -> Jun 2024, GitHub mirror), IX: buy at the survey week's Thursday close when the spread <= its trailing 52-week 10th pct, exit when >= 90th pct;
+   (b) CBOE equity put/call 10-day mean (Nov 2006 -> Oct 2019), IX: buy when >= trailing 252-day 90th pct (fear), exit when <= 10th pct; (c) SHORT INTEREST (FINRA, 2018-06+, used 8 business
+   days after settlement = publication lag), LC + SC: hold the top-decile days-to-cover names (LC top 5) equal weight, re-formed at each publication (squeeze side); (d) EVERYONE FLIPPING:
+   breadth = share of the universe in a daily vector bull state (IX: S&P members, LC: 54, SC: eligible names); buy (IX: SPY/QQQ; LC/SC: equal-weight universe) when breadth < 20%, exit > 80%.
+   Per-stock options crowd untestable (no options history since ThetaData ended).
+ S7 LONG/SHORT FACTOR BASKET: 12-1 momentum at each month-end close; long top decile, short bottom decile (LC: 5 vs 5), equal weight, dollar neutral; universes LC, S&P members since 2000, SC.
+   Costs: 10bp per side traded (SC 40bp); borrow 0.5%/yr (LC, S&P) and 10%/yr (SC, hard-to-borrow). Info: long leg and short leg alone.
+ COMPARE: Sharpe (rf 0) / CAGR / maxDD / time in market / trades, by era (LC & SC: 19-21 | 22-23 | 24-26; IX: 2000-02 | 03-07 | 08-09 | 10-19 | 20-21 | 22-23 | 24-26), against
+ buy-and-hold (LC: equal-weight 54 + SPY; SC: equal-weight eligible names; IX: the ETF itself) and the vector books (LC live book MTM Sharpe 1.54 / +33.7% from 804; SC book 772; IX 805 engine).
+ READ: "beats buy-and-hold" = higher Sharpe in >= 2 of 3 eras (IX >= 4 of 7) with no worse max DD. One run per strategy x market as declared; info variants labelled.
