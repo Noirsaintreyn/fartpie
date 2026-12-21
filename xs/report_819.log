@@ -1,0 +1,44 @@
+
+================ 5m: 133,443 bars, 2,031 days, top-fifth TRENDZ bars 27,211 (cut 0.84) ================
+  --- RANK: LOW rank (short gamma for its own history) vs HIGH rank
+    ALL    CONT  +2.6 vs  +2.9 pt (diff  -1.3, day-t -0.6, days 617/647) | RUN 34.5% vs 35.9% | REL 1.26x vs 1.03x
+    train  CONT  +0.2 vs  +1.4 pt (diff  -4.2, day-t -1.5, days 237/248) | RUN 37.5% vs 35.8% | REL 1.26x vs 1.03x
+    test   CONT  +4.0 vs  +3.9 pt (diff  +0.6, day-t +0.2, days 380/399) | RUN 32.7% vs 35.9% | REL 1.26x vs 1.04x
+    2018   CONT  +0.1 vs  +1.0 pt (diff  -2.6, day-t -0.8, days 62/28) | RUN 33.1% vs 34.6% | REL 1.33x vs 1.28x
+    19-21  CONT  +0.2 vs  +1.4 pt (diff  -4.2, day-t -1.5, days 237/248) | RUN 37.5% vs 35.8% | REL 1.26x vs 1.03x
+    22-23  CONT  +1.3 vs  +1.8 pt (diff  -0.4, day-t -0.1, days 149/188) | RUN 32.5% vs 36.9% | REL 1.14x vs 0.99x
+    24-26  CONT  +7.4 vs  +6.5 pt (diff  +2.1, day-t +0.4, days 169/183) | RUN 32.8% vs 35.1% | REL 1.37x vs 1.06x
+    -> mechanism fail (test eras with contrast ['22-23', '24-26'], positive ['24-26']); short-gamma side RUN above breakeven train & test: no
+    rho(TRENDZ, CONT) all bars: LOW train -0.013 test +0.027 | HIGH train +0.014 test +0.027
+  --- NEG: net GEX < 0 vs net GEX >= 0
+    ALL    CONT  +2.9 vs  +2.8 pt (diff  +0.1, day-t +0.1, days 1283/695) | RUN 35.2% vs 35.3% | REL 1.13x vs 1.08x
+    train  CONT  +1.5 vs  +1.7 pt (diff  -3.0, day-t -1.6, days 450/283) | RUN 36.2% vs 36.0% | REL 1.13x vs 1.09x
+    test   CONT  +3.6 vs  +3.5 pt (diff  +2.0, day-t +0.9, days 833/412) | RUN 34.6% vs 34.8% | REL 1.14x vs 1.07x
+    2018   CONT  +1.4 vs  -2.2 pt (diff  +0.6, day-t +0.3, days 221/25) | RUN 35.4% vs 29.3% | REL 1.22x vs 1.14x
+    19-21  CONT  +1.5 vs  +1.7 pt (diff  -3.0, day-t -1.6, days 450/283) | RUN 36.2% vs 36.0% | REL 1.13x vs 1.09x
+    22-23  CONT  +5.1 vs  +1.3 pt (diff  +2.9, day-t +0.9, days 378/114) | RUN 35.5% vs 36.9% | REL 1.03x vs 1.03x
+    24-26  CONT  +3.4 vs  +4.9 pt (diff  +0.7, day-t +0.2, days 234/273) | RUN 32.6% vs 34.4% | REL 1.30x vs 1.08x
+    -> mechanism fail (test eras with contrast ['22-23', '24-26'], positive ['22-23', '24-26']); short-gamma side RUN above breakeven train & test: YES
+    rho(TRENDZ, CONT) all bars: 1 train +0.015 test +0.024 | 0 train +0.005 test +0.014
+
+================ 15m: 44,484 bars, 2,031 days, top-fifth TRENDZ bars 9,055 (cut 0.83) ================
+  --- RANK: LOW rank (short gamma for its own history) vs HIGH rank
+    ALL    CONT  +6.0 vs  +1.1 pt (diff  -0.8, day-t -0.2, days 455/452) | RUN 31.5% vs 29.8% | REL 1.16x vs 1.00x
+    train  CONT  +4.1 vs  -0.5 pt (diff  -0.3, day-t -0.1, days 170/177) | RUN 34.4% vs 29.1% | REL 1.12x vs 1.00x
+    test   CONT  +7.2 vs  +2.0 pt (diff  -0.9, day-t -0.2, days 285/275) | RUN 29.6% vs 30.2% | REL 1.18x vs 1.01x
+    2018   CONT  +0.1 vs  +4.6 pt (diff  -8.8, day-t -1.4, days 45/16) | RUN 31.2% vs 43.6% | REL 1.44x vs 1.37x
+    19-21  CONT  +4.1 vs  -0.5 pt (diff  -0.3, day-t -0.1, days 170/177) | RUN 34.4% vs 29.1% | REL 1.12x vs 1.00x
+    22-23  CONT  +3.8 vs  +1.1 pt (diff  -4.1, day-t -0.6, days 106/134) | RUN 30.5% vs 29.9% | REL 1.03x vs 0.95x
+    24-26  CONT +11.9 vs  +2.5 pt (diff  +2.9, day-t +0.4, days 134/125) | RUN 28.5% vs 28.6% | REL 1.23x vs 1.06x
+    -> mechanism fail (test eras with contrast ['22-23', '24-26'], positive ['24-26']); short-gamma side RUN above breakeven train & test: no
+    rho(TRENDZ, CONT) all bars: LOW train +0.045 test +0.030 | HIGH train -0.014 test +0.035
+  --- NEG: net GEX < 0 vs net GEX >= 0
+    ALL    CONT  +4.9 vs  +1.6 pt (diff  +0.6, day-t +0.3, days 959/471) | RUN 32.7% vs 30.4% | REL 1.04x vs 1.06x
+    train  CONT  +2.5 vs  +0.7 pt (diff  -0.6, day-t -0.2, days 326/199) | RUN 31.8% vs 30.7% | REL 1.02x vs 1.07x
+    test   CONT  +6.1 vs  +2.2 pt (diff  +1.9, day-t +0.5, days 633/272) | RUN 33.2% vs 30.3% | REL 1.05x vs 1.06x
+    2018   CONT  +3.1 vs  -0.8 pt (diff  +2.8, day-t +0.6, days 169/13) | RUN 36.8% vs 43.5% | REL 1.23x vs 1.23x
+    19-21  CONT  +2.5 vs  +0.7 pt (diff  -0.6, day-t -0.2, days 326/199) | RUN 31.8% vs 30.7% | REL 1.02x vs 1.07x
+    22-23  CONT  +6.3 vs  -0.7 pt (diff  +1.4, day-t +0.3, days 288/74) | RUN 34.4% vs 28.4% | REL 0.93x vs 1.01x
+    24-26  CONT  +8.8 vs  +3.4 pt (diff  -1.0, day-t -0.2, days 176/185) | RUN 27.3% vs 30.0% | REL 1.18x vs 1.07x
+    -> mechanism fail (test eras with contrast ['22-23', '24-26'], positive ['22-23']); short-gamma side RUN above breakeven train & test: no
+    rho(TRENDZ, CONT) all bars: 1 train +0.029 test +0.041 | 0 train +0.002 test +0.028

@@ -4259,3 +4259,9 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  Per gamma state: next-hour CONT (pts, DI direction), RUN (+2 ATR before -1 ATR), REL; plus rho(TRENDZ, CONT) on all bars. Day-clustered t on the state difference (per-day means).
  PASS (mechanism supported) if, for RANK LOW minus HIGH (NEG minus POS as a second read), top-fifth CONT is higher in train 2019-21, in test (2018 + 2022 on), and in >= 2 of the test eras that have
  >= 30 days on both sides, with |t| >= 2 in test. TRADEABLE only if the short-gamma side's RUN is above 33.3% (2:1 breakeven) in train AND test. Eras 2018 / 19-21 / 22-23 / 24-26.
+819 RESULTS (xs/report_819.log; 2,031 days 2018 -> 2026-01, top-fifth TRENDZ 27,211 5m / 9,055 15m bars). FAIL - dealer gamma does NOT explain the drift; it only makes the hour bigger.
+ RANK LOW (short gamma for its own history) minus HIGH, per-day top-fifth CONT (day-clustered): 5m train -4.2 pt (t -1.5), test +0.6 (t +0.2); eras 2018 -2.6, 22-23 -0.4, 24-26 +2.1.
+ 15m train -0.3, test -0.9 (t -0.2). NEG minus POS: 5m train -3.0 / test +2.0 (t 0.9); 15m -0.6 / +1.9 (t 0.5). No |t| >= 2 anywhere.
+ Bar-weighted averages LOOK supportive (15m LOW +6.0 vs HIGH +1.1 pt; 24-26 +11.9 vs +2.5) only because short-gamma days are more volatile and contribute more and bigger bars; per day it washes out.
+ Runner odds (2:1 ATR) on the short-gamma side: 5m test 32.7% (RANK) / 34.6% (NEG), 15m 29.6% / 33.2% -> not tradeable. Size: short gamma = bigger next hour, every cut (5m REL 1.26x vs 1.03x,
+ 15m 1.16x vs 1.00x) - same as 684 (gamma moves the range, not the trendiness). Remaining leads for the drift: time of day; real order flow (needs the Mac TBBO file).
