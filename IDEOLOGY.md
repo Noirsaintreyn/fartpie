@@ -4214,3 +4214,12 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  (test years 47 vs 97 pt). ADX adds ~nothing to it (partial +0.02).
  Direction (info): in the DI direction the next hour drifts slightly, every era: 5m test years ADXZ top fifth +2.7 pt vs +1.2; +2 ATR before -1 ATR 35.5% vs 33.2% (2:1 breakeven 33.3%), so ~+0.07 ATR
  (~1.5 pt) a trade before costs. 15m: 30.1% vs 28.4% (below breakeven). Not a strategy.
+
+817 DECLARED (Rey, Dec 20: "that zscore's awful, maybe the HAR or GJR z-score with the ADX 14 as the price"). Reading: model the ADX(14) line itself (not price) with HAR and GJR, then z-score.
+ Series: ADX(14) Wilder on NQ all-hours 5m (and 15m built from it), as in 816. Reads (parameters fit on 2019-21 only, then frozen):
+ HARZ = HAR surprise in trend strength: OLS of ADX(t) on ADX(t-h), mean ADX over the h bars before that, and over the 1-day window before that (h = 1 hour: 12 x 5m / 4 x 15m; day = 276 / 92 bars);
+   HARZ(t) = (ADX(t) - that forecast made an hour ago) / train residual sd. High = trend strength built faster than its own history said.
+ GJRZ = standardised residual of the ADX change: AR(1) mean + GJR-GARCH(1,1,1) on dADX x 10 (fit 2019-21, frozen params). High = an unusually big jump in ADX for its current volatility.
+ Targets as 816 at RTH bars, next hour: REL (range / median next-hour range at that time over the prior 20 sessions), EFF, CONT (DI direction, pt), RUN (DI direction +2 ATR before -1 ATR, by close).
+ HELPS (per read, timeframe, target) only if: rho same sign in train 2019-21, test (2018 + 2022 on) and >= 2 of 2018 / 22-23 / 24-26, AND |rho| >= 0.05 in train AND test (816 lesson: sign alone is
+ not enough on 200k bars), AND for REL its partial rho after ATRZ keeps the sign and >= 0.03, for EFF after PEFF likewise; for CONT / RUN it must beat ADXZ's |rho| (816) in train and test.
