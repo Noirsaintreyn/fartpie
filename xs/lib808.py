@@ -28,7 +28,8 @@ def load_members():
 def bars4h(tk):
     f = sorted(glob.glob(f'/mnt/user-data/uploads/fartpie/lse_ohlcv_cache/{tk}_15m_*.parquet'))
     if not f: return None
-    q = pd.read_parquet(f[-1]); q['datetime'] = pd.to_datetime(q['datetime']); q = q.set_index('datetime').sort_index()
+    q = pd.read_parquet(f[-1]); q['datetime'] = pd.to_datetime(q['datetime'], utc=True).dt.tz_convert('America/New_York').dt.tz_localize(None)   # Dec 20 (815): cache is UTC
+    q = q.drop_duplicates('datetime').set_index('datetime').sort_index(); q = q[q.volume > 0]
     q = q[(q.index.time >= pd.Timestamp('09:30').time()) & (q.index.time < pd.Timestamp('16:00').time())]
     key = q.index.normalize() + pd.to_timedelta(np.where(q.index.time < pd.Timestamp('13:30').time(), 13.5, 16.0), unit='h')
     g = q.groupby(key).agg(open=('open', 'first'), high=('high', 'max'), low=('low', 'min'), close=('close', 'last'), volume=('volume', 'sum'))

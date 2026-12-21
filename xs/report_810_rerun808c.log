@@ -1,0 +1,67 @@
+========================= LARGE-CAP BOOK (live rules: 6 slots, ratio order, 8% breaker, one per name) =========================
+  conditions ON share: F1 22%, F2 30%, F3 45%, F4 26%, F5 47%, F6a 41%, F6c 4%, F6d 24%, F7 33%
+    F1 ADX(14)               ON  22% | ON +0.26% vs OFF +0.32% | 19-21 +0.31 vs +0.70 | 22-23 +0.06 vs +0.21 | 24-26 +0.32 vs +0.23
+    F2 Turtle 55/20          ON  30% | ON +0.29% vs OFF +0.31% | 19-21 +0.63 vs +0.58 | 22-23 +0.05 vs +0.23 | 24-26 +0.23 vs +0.25
+    F3 Gann swing up         ON  45% | ON +0.35% vs OFF +0.26% | 19-21 +0.50 vs +0.70 | 22-23 +0.30 vs +0.10 | 24-26 +0.31 vs +0.20
+    F4 Gann angle            ON  26% | ON +0.28% vs OFF +0.31% | 19-21 +0.28 vs +0.71 | 22-23 +0.25 vs +0.16 | 24-26 +0.29 vs +0.23
+    F5 4h fake breakdown     ON  47% | ON +0.36% vs OFF +0.25% | 19-21 +0.88 vs +0.36 | 22-23 +0.23 vs +0.14 | 24-26 +0.23 vs +0.26
+    F6a AAII contrarian      ON  23% | ON +0.35% vs OFF +0.37% | 19-21 +0.74 vs +0.47 | 22-23 +0.04 vs +0.33 | 24-26 +nan vs +0.31
+    F6c most shorted         ON   4% | ON -0.02% vs OFF +0.32% | 19-21 +0.19 vs +0.60 | 22-23 +0.84 vs +0.17 | 24-26 -0.16 vs +0.27
+    F6d breadth contrarian   ON  24% | ON +0.39% vs OFF +0.28% | 19-21 +0.74 vs +0.58 | 22-23 +0.31 vs +0.00 | 24-26 +0.48 vs +0.21
+    F7 momentum top third    ON  33% | ON +0.33% vs OFF +0.29% | 19-21 +0.63 vs +0.58 | 22-23 +0.21 vs +0.17 | 24-26 +0.27 vs +0.24
+  BASE                                     trades  3674 | CAGR +34.2% Sh 1.73 DD -15.6% | 19-21 +49.9% 22-23 +22.4% 24-26 +30.2%
+  F1 ADX(14) [skip]                        trades  2039 | CAGR +10.5% Sh 0.94 DD -15.0% | 19-21 +12.0% 22-23 +0.8% 24-26 +16.7% | eras 0/3 P 2% -> fail
+  F1 ADX(14) [prio]                        trades  3728 | CAGR +27.2% Sh 1.46 DD -17.6% | 19-21 +45.5% 22-23 +23.5% 24-26 +16.0% | eras 1/3 P 2% -> fail
+  F2 Turtle 55/20 [skip]                   trades  2473 | CAGR +14.9% Sh 1.11 DD -23.3% | 19-21 +33.4% 22-23 -0.2% 24-26 +11.9% | eras 0/3 P 6% -> fail
+  F2 Turtle 55/20 [prio]                   trades  3635 | CAGR +33.0% Sh 1.68 DD -20.8% | 19-21 +54.2% 22-23 +22.3% 24-26 +24.5% | eras 1/3 P 36% -> fail
+  F3 Gann swing up [skip]                  trades  2973 | CAGR +22.4% Sh 1.39 DD -23.7% | 19-21 +36.4% 22-23 +16.2% 24-26 +15.9% | eras 0/3 P 15% -> fail
+  F3 Gann swing up [prio]                  trades  3655 | CAGR +24.5% Sh 1.35 DD -28.1% | 19-21 +49.1% 22-23 +23.9% 24-26 +7.1% | eras 1/3 P 4% -> fail
+  F4 Gann angle [skip]                     trades  2410 | CAGR +12.3% Sh 0.89 DD -17.9% | 19-21 +10.4% 22-23 +7.8% 24-26 +17.3% | eras 0/3 P 1% -> fail
+  F4 Gann angle [prio]                     trades  3683 | CAGR +27.6% Sh 1.47 DD -22.5% | 19-21 +49.2% 22-23 +20.8% 24-26 +16.0% | eras 0/3 P 4% -> fail
+  F5 4h fake breakdown [skip]              trades  3255 | CAGR +13.7% Sh 0.80 DD -42.9% | 19-21 +34.9% 22-23 +12.7% 24-26 -1.0% | eras 0/3 P 0% -> fail
+  F5 4h fake breakdown [prio]              trades  3740 | CAGR +26.4% Sh 1.36 DD -26.1% | 19-21 +50.8% 22-23 +27.2% 24-26 +8.3% | eras 2/3 P 2% -> fail
+  F6a AAII contrarian [skip]               trades  2410 | CAGR +17.4% Sh 1.10 DD -15.6% | 19-21 +22.5% 22-23 +7.3% 24-26 +20.8% | eras 0/3 P 0% -> fail
+  F6a AAII contrarian [prio]               trades  3674 | CAGR +34.2% Sh 1.73 DD -15.6% | 19-21 +49.9% 22-23 +22.4% 24-26 +30.2% | eras 3/3 P 0% -> fail
+  F6c most shorted [skip]                  trades   486 | CAGR  +0.1% Sh 0.04 DD -18.0% | 19-21 +1.5% 22-23 +3.9% 24-26 -3.7% | eras 0/3 P 0% -> fail
+  F6c most shorted [prio]                  trades  3728 | CAGR +29.4% Sh 1.57 DD -20.7% | 19-21 +50.9% 22-23 +23.5% 24-26 +17.5% | eras 2/3 P 10% -> fail
+  F6d breadth contrarian [skip]            trades   888 | CAGR  +7.9% Sh 0.86 DD -14.8% | 19-21 -0.2% 22-23 +26.1% 24-26 +3.3% | eras 1/3 P 1% -> fail
+  F6d breadth contrarian [prio]            trades  3674 | CAGR +34.2% Sh 1.73 DD -15.6% | 19-21 +49.9% 22-23 +22.4% 24-26 +30.2% | eras 3/3 P 0% -> fail
+  F7 momentum top third [skip]             trades  2976 | CAGR +13.2% Sh 0.88 DD -29.7% | 19-21 +35.2% 22-23 +9.0% 24-26 -0.2% | eras 0/3 P 0% -> fail
+  F7 momentum top third [prio]             trades  3734 | CAGR +24.5% Sh 1.34 DD -19.5% | 19-21 +48.5% 22-23 +18.8% 24-26 +10.7% | eras 0/3 P 0% -> fail
+  COUNT rank (more conditions first)       trades  3674 | CAGR +24.0% Sh 1.30 DD -21.6% | 19-21 +51.0% 22-23 +19.6% 24-26 +7.5% | eras 1/3 P 2% -> fail
+
+========================= SUB-$5 BOOK (772 group: score >= cut, 8 slots, score order) =========================
+  conditions ON share: F1 22%, F2 18%, F3 77%, F4 50%, F6a 48%, F6c 10%, F6d 92%, F7 31%
+  per flip (all gated sub-$5 flips):
+    F1 ADX(14)               ON  22% | ON +17.28% vs OFF +8.06% | 19-21 +32.00 vs +25.11 | 22-23 +15.42 vs -1.53 | 24-26 +10.78 vs +6.02
+    F2 Turtle 55/20          ON  18% | ON +5.31% vs OFF +11.20% | 19-21 +12.46 vs +30.06 | 22-23 -3.91 vs +3.28 | 24-26 +6.62 vs +7.17
+    F3 Gann swing up         ON  77% | ON +10.33% vs OFF +9.46% | 19-21 +25.31 vs +31.10 | 22-23 +4.12 vs -5.06 | 24-26 +7.29 vs +6.34
+    F4 Gann angle            ON  50% | ON +12.30% vs OFF +7.95% | 19-21 +21.97 vs +31.78 | 22-23 +7.90 vs -3.72 | 24-26 +10.29 vs +3.89
+    F6a AAII contrarian      ON  28% | ON +18.75% vs OFF +5.92% | 19-21 +40.16 vs +2.72 | 22-23 -3.77 vs +7.72 | 24-26 +nan vs +5.89
+    F6c most shorted         ON  10% | ON +6.17% vs OFF +10.55% | 19-21 +19.32 vs +27.63 | 22-23 -7.23 vs +2.99 | 24-26 +6.73 vs +7.11
+    F6d breadth contrarian   ON  92% | ON +7.86% vs OFF +36.97% | 19-21 +21.44 vs +36.97 | 22-23 +2.11 vs +nan | 24-26 +7.07 vs +nan
+    F7 momentum top third    ON  31% | ON +10.70% vs OFF +9.87% | 19-21 +37.59 vs +21.59 | 22-23 +2.26 vs +2.04 | 24-26 +2.49 vs +9.02
+  BASE                                     trades   149 | CAGR +37.0% Sh 0.67 DD -47.8% | 19-21 +93.0% 22-23 -20.4% 24-26 +39.3%
+  F1 ADX(14) [skip]                        trades    67 | CAGR +35.6% Sh 0.68 DD -22.1% | 19-21 +37.9% 22-23 +4.8% 24-26 +58.5% | eras 2/3 P 56% -> fail
+  F1 ADX(14) [prio]                        trades   149 | CAGR +36.2% Sh 0.66 DD -47.8% | 19-21 +93.0% 22-23 -20.4% 24-26 +37.2% | eras 2/3 P 0% -> fail
+  F2 Turtle 55/20 [skip]                   trades    47 | CAGR +14.1% Sh 0.39 DD -29.5% | 19-21 +28.0% 22-23 -0.5% 24-26 +11.4% | eras 1/3 P 6% -> fail
+  F2 Turtle 55/20 [prio]                   trades   149 | CAGR +37.0% Sh 0.67 DD -47.8% | 19-21 +93.0% 22-23 -20.4% 24-26 +39.3% | eras 3/3 P 0% -> fail
+  F3 Gann swing up [skip]                  trades   130 | CAGR +20.6% Sh 0.59 DD -49.1% | 19-21 +49.6% 22-23 -19.3% 24-26 +26.9% | eras 1/3 P 27% -> fail
+  F3 Gann swing up [prio]                  trades   149 | CAGR +37.0% Sh 0.67 DD -47.8% | 19-21 +93.0% 22-23 -20.4% 24-26 +39.3% | eras 3/3 P 0% -> fail
+  F4 Gann angle [skip]                     trades   107 | CAGR +43.5% Sh 0.67 DD -45.0% | 19-21 +53.8% 22-23 -16.6% 24-26 +93.0% | eras 2/3 P 48% -> fail
+  F4 Gann angle [prio]                     trades   149 | CAGR +37.0% Sh 0.67 DD -47.8% | 19-21 +93.0% 22-23 -20.4% 24-26 +39.3% | eras 3/3 P 0% -> fail
+  F6a AAII contrarian [skip]               trades   111 | CAGR +28.4% Sh 0.58 DD -48.5% | 19-21 +72.9% 22-23 -17.7% 24-26 +28.1% | eras 1/3 P 19% -> fail
+  F6a AAII contrarian [prio]               trades   149 | CAGR +37.0% Sh 0.67 DD -47.8% | 19-21 +93.0% 22-23 -20.4% 24-26 +39.3% | eras 3/3 P 0% -> fail
+  F6c most shorted [skip]                  trades    16 | CAGR  -1.3% Sh -0.20 DD -17.4% | 19-21 -0.2% 22-23 -2.2% 24-26 -1.8% | eras 1/3 P 2% -> fail
+  F6c most shorted [prio]                  trades   149 | CAGR +37.0% Sh 0.67 DD -47.8% | 19-21 +93.0% 22-23 -20.4% 24-26 +39.3% | eras 3/3 P 0% -> fail
+  F6d breadth contrarian [skip]            trades   139 | CAGR +20.9% Sh 0.50 DD -48.6% | 19-21 +38.7% 22-23 -20.4% 24-26 +39.3% | eras 2/3 P 9% -> fail
+  F6d breadth contrarian [prio]            trades   149 | CAGR +37.0% Sh 0.67 DD -47.8% | 19-21 +93.0% 22-23 -20.4% 24-26 +39.3% | eras 3/3 P 0% -> fail
+  F7 momentum top third [skip]             trades    35 | CAGR +24.9% Sh 0.54 DD -27.3% | 19-21 +66.1% 22-23 -4.5% 24-26 +11.9% | eras 1/3 P 26% -> fail
+  F7 momentum top third [prio]             trades   149 | CAGR +37.0% Sh 0.67 DD -47.8% | 19-21 +93.0% 22-23 -20.4% 24-26 +39.3% | eras 3/3 P 0% -> fail
+  COUNT rank (more conditions first)       trades   149 | CAGR +37.0% Sh 0.67 DD -47.8% | 19-21 +93.0% 22-23 -20.4% 24-26 +39.3% | eras 3/3 P 0% -> fail
+
+PASSES: none of 36 looks
+
+real	10m12.606s
+user	10m9.534s
+sys	0m0.722s

@@ -4175,3 +4175,22 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  4h vector (bars ending 13:30 / 16:00) and 1h vector (bars from 09:30). Reads per day: BREADTH = share bull; SPREAD = std of GICS sector bull shares (sectors with >= 3 names).
  Same metrics and rule as 814 / 814b: terciles cut on 2019-21; SPY next 20 sessions mean and worst tenth, and P(5% drop in 20d), low vs high tercile; a read PASSES a metric if its order holds
  in train, test (2018 + 2022+) and >= 2 of 2018 / 22-23 / 24-26. 4h / 1h is BETTER than daily if it passes a metric daily fails on these names, or both pass and its test-era gap is wider in >= 2 test eras.
+815 RESULTS (xs/report_815.log; 54 names with all three timeframes, 6 sectors with >= 3 names, 2,186 days 2018 -> 2026-09). NO for breadth; the sector spread on 54 names is a different read.
+ Correlation with the daily read: 4h breadth 0.77 / spread 0.52; 1h 0.43 / 0.17.
+ BREADTH (share bull): daily, 4h and 1h all pass only on the next-month mean (contrarian: low breadth -> better month; 24-26 reverses for all three); the daily gap is the widest in 2 of 3 test
+ eras (low-minus-high 2018 / 22-23 / 24-26: daily +1.24 / +1.66 / -0.17pp, 4h +1.50 / +0.85 / -0.58, 1h +1.57 / +0.41 / -0.08). Worst tenth and drop odds fail on every timeframe. -> 4h / 1h NOT better.
+ SPREAD: 1h WORSE (fails what daily passes). 4h scores "better" by the rule on drop odds (low 27% vs high 13%; 2018 51 vs 20, 24-26 25 vs 6, but 22-23 26 vs 31) and worst tenth, with ~0 on the mean
+ (+0.09pp). But on 54 large caps the sign is the OPPOSITE of the S&P 500 line (814b): here sectors moving TOGETHER is the risk (low spread = the names falling together), on the S&P 500 split
+ sectors are. Different read on a tech-heavy 54-name set; 1 pass in 12 looks; and 4h states for all 500 S&P names need intraday bars the bot does not pull. -> live line stays daily; 4h spread on
+ the book's names is a lead only.
+ DATA BUG FOUND: lib808.bars4h read the 15m cache timestamps as New York time, but the cache is UTC -> its "4h bars" covered 04:30-11:00 ET (premarket + first 90 min), not 09:30-16:00.
+ Every 808 "4h fake breakout" result (S4 large-cap / SPY / QQQ) and 810 / 812 / 812b F5 used those bars -> INVALID until re-run. 815 builds its 4h bars from bars15 (UTC -> ET), so it is unaffected.
+808c DECLARED (re-run after the 815 data-bug find, same rules as declared in 808 / 810 / 812 / 812b, nothing else changed): the 4h fake-breakdown strategy (S4) on the large caps, SPY and QQQ
+ and the F5 condition (810 skip / priority books, 812 market-grade join rule, 812b flip-grade rule) with 4h bars built from the correct RTH window (UTC cache -> New York time).
+808c RESULTS (xs/report_808c.log, xs/report_810_rerun808c.log). Verdicts UNCHANGED - the 4h fake breakdown still fails everywhere; the numbers change.
+ S4 standalone (fixed 4h bars): large caps Sh 0.56, CAGR +15.8%, DD -62.6% (was 0.66 / +20.2% / -52.7%) vs EW 1.06 -> no; SPY Sh 0.34 (was 0.18) vs B&H 0.76 -> no; QQQ 0.43 (was 0.33) vs 0.83 -> no.
+ 4h vector wick (info, not declared): LC Sh 1.07 vs EW 1.06, SPY 0.37 vs 0.76, QQQ 0.57 vs 0.83 - nothing near the live book (1.54).
+ F5 per flip now POSITIVE: on +0.36% vs off +0.25% (19-21 +0.88 vs +0.36, 22-23 +0.23 vs +0.14, 24-26 +0.23 vs +0.26) (was +0.26 vs +0.34). Books: skip +13.7% Sh 0.80 (P 0%), priority +26.4% Sh 1.36
+ (P 2%) vs base +34.2% -> fail. 812 market-grade rule: on-off +0.28 / +0.48 / +0.01 -> FAIL (24-26 flat); 5-pt split +0.26 vs +0.36 -> FAIL. 812b flip-grade rule: candidates 22-23 -0.11 vs -0.09,
+ taken 24-26 +0.25 vs +0.28 -> not better. Rule re-implementation checked: F3 reproduces 812 exactly. F1-F4 / F6 / F7 states unchanged (only F5 and COUNT moved; COUNT rank still fails: +24.0%, P 2%).
+ Gann swing (F3, now live) is unaffected.

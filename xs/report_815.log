@@ -1,0 +1,88 @@
+names with all three: 54; in S&P sector map: 52
+sectors used: {'Information Technology': 16, 'Consumer Discretionary': 11, 'Communication Services': 5, 'Industrials': 7, 'Financials': 6, 'Consumer Staples': 4}
+
+correlation with the daily read (same days): 4h breadth 0.77 / spread 0.52, 1h breadth 0.43 / spread 0.17
+
+==== BREADTH (terciles on 2019-21; low / mid / high) ====
+  1D: cuts 0.623 / 0.769, days 2186
+    ALL    low +1.81% w10 -5.2% drop  21% n1017 | mid +0.88% w10 -3.5% drop  11% n737 | high +0.17% w10 -4.6% drop  21% n432
+    train  low +3.23% w10 -1.9% drop  10% n263 | mid +1.92% w10 -1.5% drop   1% n240 | high +0.18% w10 -4.7% drop  21% n254
+    test   low +1.32% w10 -5.6% drop  24% n754 | mid +0.37% w10 -4.4% drop  15% n497 | high +0.15% w10 -4.5% drop  21% n178
+    2018   low -0.10% w10 -6.5% drop  34% n96 | mid -0.14% w10 -5.5% drop  25% n114 | high -1.35% w10 -4.5% drop  41% n41
+    19-21  low +3.23% w10 -1.9% drop  10% n263 | mid +1.92% w10 -1.5% drop   1% n240 | high +0.18% w10 -4.7% drop  21% n254
+    22-23  low +0.94% w10 -6.9% drop  32% n320 | mid -0.21% w10 -5.1% drop  24% n105 | high -0.72% w10 -5.3% drop  21% n76
+    24-26  low +2.08% w10 -3.0% drop  14% n338 | mid +0.80% w10 -2.9% drop   9% n278 | high +2.25% w10 -0.2% drop   7% n61
+    rule mean    : low-minus-high ALL +0.0165 train +0.0305 test +0.0116 | 2018 +0.0124 22-23 +0.0166 24-26 -0.0017 -> PASS
+    rule worst10 : low-minus-high ALL -0.0059 train +0.0278 test -0.0112 | 2018 -0.0202 22-23 -0.0168 24-26 -0.0276 -> fail
+    rule P(drop) : low-minus-high ALL +0.0051 train +0.1099 test -0.0335 | 2018 +0.0709 22-23 -0.1051 24-26 -0.0764 -> fail
+  4h: cuts 0.577 / 0.755, days 2186
+    ALL    low +1.40% w10 -5.2% drop  23% n1061 | mid +1.04% w10 -3.5% drop  11% n669 | high +0.82% w10 -4.3% drop  15% n456
+    train  low +2.92% w10 -2.0% drop  11% n254 | mid +1.47% w10 -2.9% drop   7% n247 | high +0.99% w10 -3.4% drop  15% n256
+    test   low +0.93% w10 -5.5% drop  26% n807 | mid +0.80% w10 -3.8% drop  13% n422 | high +0.61% w10 -4.6% drop  15% n200
+    2018   low -0.17% w10 -6.1% drop  37% n131 | mid -0.25% w10 -5.4% drop  22% n100 | high -1.68% w10 -4.8% drop  35% n20
+    19-21  low +2.92% w10 -2.0% drop  11% n254 | mid +1.47% w10 -2.9% drop   7% n247 | high +0.99% w10 -3.4% drop  15% n256
+    22-23  low +0.42% w10 -6.6% drop  36% n303 | mid +1.33% w10 -4.2% drop  13% n103 | high -0.43% w10 -5.5% drop  22% n95
+    24-26  low +1.72% w10 -3.4% drop  15% n373 | mid +1.02% w10 -2.8% drop   8% n219 | high +2.30% w10 -0.4% drop   2% n85
+    rule mean    : low-minus-high ALL +0.0059 train +0.0194 test +0.0032 | 2018 +0.0150 22-23 +0.0085 24-26 -0.0058 -> PASS
+    rule worst10 : low-minus-high ALL -0.0096 train +0.0138 test -0.0082 | 2018 -0.0130 22-23 -0.0115 24-26 -0.0303 -> fail
+    rule P(drop) : low-minus-high ALL -0.0749 train +0.0460 test -0.1139 | 2018 -0.0240 22-23 -0.1354 24-26 -0.1266 -> fail
+  1h: cuts 0.533 / 0.729, days 2186
+    ALL    low +1.47% w10 -4.7% drop  20% n920 | mid +1.05% w10 -4.2% drop  14% n706 | high +0.84% w10 -4.7% drop  17% n560
+    train  low +2.57% w10 -2.0% drop  11% n255 | mid +1.49% w10 -3.0% drop   7% n249 | high +1.31% w10 -3.3% drop  15% n253
+    test   low +1.05% w10 -5.2% drop  24% n665 | mid +0.81% w10 -4.7% drop  17% n457 | high +0.45% w10 -5.2% drop  19% n307
+    2018   low +0.47% w10 -5.1% drop  28% n127 | mid -1.15% w10 -6.0% drop  33% n72 | high -1.10% w10 -5.8% drop  37% n52
+    19-21  low +2.57% w10 -2.0% drop  11% n255 | mid +1.49% w10 -3.0% drop   7% n249 | high +1.31% w10 -3.3% drop  15% n253
+    22-23  low +0.40% w10 -7.1% drop  33% n240 | mid +1.17% w10 -5.2% drop  26% n109 | high -0.01% w10 -6.0% drop  23% n152
+    24-26  low +1.82% w10 -3.0% drop  16% n298 | mid +1.17% w10 -3.1% drop   9% n276 | high +1.90% w10 -1.8% drop   3% n103
+    rule mean    : low-minus-high ALL +0.0064 train +0.0126 test +0.0060 | 2018 +0.0157 22-23 +0.0041 24-26 -0.0008 -> PASS
+    rule worst10 : low-minus-high ALL -0.0004 train +0.0127 test +0.0004 | 2018 +0.0071 22-23 -0.0119 24-26 -0.0124 -> fail
+    rule P(drop) : low-minus-high ALL -0.0329 train +0.0483 test -0.0564 | 2018 +0.0898 22-23 -0.0989 24-26 -0.1286 -> fail
+
+==== SPREAD (terciles on 2019-21; low / mid / high) ====
+  1D: cuts 0.171 / 0.230, days 2186
+    ALL    low +0.91% w10 -4.5% drop  20% n791 | mid +1.41% w10 -4.3% drop  17% n726 | high +1.23% w10 -4.9% drop  16% n669
+    train  low +1.47% w10 -2.9% drop  14% n254 | mid +1.99% w10 -2.8% drop  13% n247 | high +1.92% w10 -3.0% drop   7% n256
+    test   low +0.65% w10 -4.8% drop  22% n537 | mid +1.10% w10 -4.7% drop  19% n479 | high +0.80% w10 -5.5% drop  21% n413
+    2018   low -1.06% w10 -6.1% drop  44% n118 | mid +0.74% w10 -3.8% drop  14% n73 | high -0.18% w10 -5.2% drop  27% n60
+    19-21  low +1.47% w10 -2.9% drop  14% n254 | mid +1.99% w10 -2.8% drop  13% n247 | high +1.92% w10 -3.0% drop   7% n256
+    22-23  low +0.93% w10 -3.9% drop  17% n181 | mid +0.36% w10 -6.6% drop  35% n167 | high -0.03% w10 -8.1% drop  35% n153
+    24-26  low +1.28% w10 -3.7% drop  16% n238 | mid +1.73% w10 -2.9% drop   9% n239 | high +1.72% w10 -2.8% drop   8% n200
+    rule mean    : low-minus-high ALL -0.0032 train -0.0045 test -0.0015 | 2018 -0.0088 22-23 +0.0096 24-26 -0.0044 -> PASS
+    rule worst10 : low-minus-high ALL +0.0045 train +0.0009 test +0.0067 | 2018 -0.0084 22-23 +0.0415 24-26 -0.0088 -> fail
+    rule P(drop) : low-minus-high ALL -0.0418 train -0.0753 test -0.0128 | 2018 -0.1740 22-23 +0.1872 24-26 -0.0747 -> PASS
+  4h: cuts 0.145 / 0.225, days 2186
+    ALL    low +0.95% w10 -5.0% drop  27% n641 | mid +1.64% w10 -3.9% drop  14% n792 | high +0.86% w10 -4.7% drop  13% n753
+    train  low +1.42% w10 -4.3% drop  21% n253 | mid +2.58% w10 -1.6% drop   5% n251 | high +1.38% w10 -3.1% drop   8% n253
+    test   low +0.65% w10 -5.5% drop  30% n388 | mid +1.21% w10 -4.6% drop  18% n541 | high +0.60% w10 -5.0% drop  16% n500
+    2018   low -0.97% w10 -6.0% drop  51% n72 | mid -0.57% w10 -6.2% drop  26% n76 | high +0.31% w10 -5.1% drop  20% n103
+    19-21  low +1.42% w10 -4.3% drop  21% n253 | mid +2.58% w10 -1.6% drop   5% n251 | high +1.38% w10 -3.1% drop   8% n253
+    22-23  low +0.53% w10 -5.5% drop  26% n167 | mid +0.52% w10 -6.1% drop  28% n190 | high +0.25% w10 -8.2% drop  31% n144
+    24-26  low +1.57% w10 -4.6% drop  25% n149 | mid +2.18% w10 -1.7% drop   9% n275 | high +0.91% w10 -2.9% drop   6% n253
+    rule mean    : low-minus-high ALL +0.0009 train +0.0004 test +0.0006 | 2018 -0.0127 22-23 +0.0028 24-26 +0.0066 -> PASS
+    rule worst10 : low-minus-high ALL -0.0033 train -0.0114 test -0.0056 | 2018 -0.0088 22-23 +0.0276 24-26 -0.0174 -> PASS
+    rule P(drop) : low-minus-high ALL -0.1324 train -0.1344 test -0.1395 | 2018 -0.3100 22-23 +0.0550 24-26 -0.1890 -> PASS
+  1h: cuts 0.174 / 0.245, days 2186
+    ALL    low +1.05% w10 -4.7% drop  19% n834 | mid +1.03% w10 -4.4% drop  17% n761 | high +1.52% w10 -4.2% drop  16% n591
+    train  low +1.11% w10 -3.9% drop  17% n253 | mid +1.59% w10 -2.5% drop   8% n251 | high +2.68% w10 -2.0% drop   9% n253
+    test   low +1.03% w10 -5.0% drop  19% n581 | mid +0.76% w10 -5.1% drop  21% n510 | high +0.65% w10 -4.9% drop  22% n338
+    2018   low +0.23% w10 -5.2% drop  30% n89 | mid -0.45% w10 -5.7% drop  33% n75 | high -0.78% w10 -6.0% drop  30% n87
+    19-21  low +1.11% w10 -3.9% drop  17% n253 | mid +1.59% w10 -2.5% drop   8% n251 | high +2.68% w10 -2.0% drop   9% n253
+    22-23  low +0.45% w10 -5.3% drop  23% n239 | mid -0.08% w10 -6.7% drop  37% n153 | high +1.17% w10 -8.2% drop  28% n109
+    24-26  low +1.86% w10 -2.9% drop  12% n253 | mid +1.54% w10 -2.7% drop  10% n282 | high +1.11% w10 -3.0% drop  13% n142
+    rule mean    : low-minus-high ALL -0.0046 train -0.0157 test +0.0038 | 2018 +0.0101 22-23 -0.0072 24-26 +0.0074 -> fail
+    rule worst10 : low-minus-high ALL -0.0054 train -0.0189 test -0.0013 | 2018 +0.0081 22-23 +0.0290 24-26 +0.0010 -> fail
+    rule P(drop) : low-minus-high ALL -0.0217 train -0.0791 test +0.0274 | 2018 -0.0045 22-23 +0.0543 24-26 +0.0042 -> fail
+
+==== VERDICT: is 4h / 1h better than daily (same names)? ====
+  BREADTH 4h mean    : daily PASS | 4h PASS -> both pass; wider in 1 of 3 test eras -> not better
+  BREADTH 4h worst10 : daily fail | 4h fail -> neither passes
+  BREADTH 4h P(drop) : daily fail | 4h fail -> neither passes
+  BREADTH 1h mean    : daily PASS | 1h PASS -> both pass; wider in 1 of 3 test eras -> not better
+  BREADTH 1h worst10 : daily fail | 1h fail -> neither passes
+  BREADTH 1h P(drop) : daily fail | 1h fail -> neither passes
+  SPREAD  4h mean    : daily PASS | 4h PASS -> passes with the opposite sign to daily
+  SPREAD  4h worst10 : daily fail | 4h PASS -> BETTER (passes, daily fails)
+  SPREAD  4h P(drop) : daily PASS | 4h PASS -> both pass; wider in 2 of 3 test eras -> BETTER
+  SPREAD  1h mean    : daily PASS | 1h fail -> WORSE (daily passes, it fails)
+  SPREAD  1h worst10 : daily fail | 1h fail -> neither passes
+  SPREAD  1h P(drop) : daily PASS | 1h fail -> WORSE (daily passes, it fails)
