@@ -1,0 +1,42 @@
+Crumb fetch rate-limited (HTTP 429), continuing without crumb
+data: LC 54 | SC 717 | S&P names with data 689
+
+============================== S6 AGAINST THE CROWD ==============================
+  (a) AAII bull-bear, 1987-07 -> 2024-06: buy when the spread is at its 52-week low decile, sell at the high decile
+  SPY AAII contrarian                    Sh  0.32 | CAGR  +3.9% | DD -39.1% | 00-02 -0.29 03-07  0.73 08-09  0.17 10-19  0.49 20-21  1.16 22-23 -0.29 24-26   nan | in market 54% | beats B&H Sharpe 3/7 eras, DD no worse -> no
+  SPY buy & hold (same window)           Sh  0.47 | CAGR  +7.4% | DD -55.2% | 00-02 -0.53 03-07  0.98 08-09 -0.15 10-19  0.93 20-21  0.96 22-23  0.18 24-26  2.84
+  QQQ AAII contrarian                    Sh  0.23 | CAGR  +2.7% | DD -62.6% | 00-02 -0.27 03-07  0.69 08-09 -0.00 10-19  0.54 20-21  1.31 22-23 -0.52 24-26   nan | in market 54% | beats B&H Sharpe 2/7 eras, DD no worse -> no
+  QQQ buy & hold (same window)           Sh  0.41 | CAGR  +7.7% | DD -83.0% | 00-02 -0.60 03-07  0.93 08-09  0.01 10-19  1.04 20-21  1.27 22-23  0.21 24-26  2.29
+
+  (b) CBOE equity put/call 10d, 2006-11 -> 2019-10: buy at the 1-year high decile (fear), sell at the low decile
+  SPY put/call contrarian                Sh  0.26 | CAGR  +3.1% | DD -51.8% | 00-02   nan 03-07  1.42 08-09 -0.69 10-19  0.77 20-21   nan 22-23   nan 24-26   nan | in market 55% | beats B&H Sharpe 1/3 eras, DD no worse -> no
+  SPY buy & hold (same window)           Sh  0.48 | CAGR  +7.8% | DD -53.9% | 00-02   nan 03-07 -1.27 08-09 -0.15 10-19  0.88 20-21   nan 22-23   nan 24-26   nan
+  QQQ put/call contrarian                Sh  0.40 | CAGR  +5.7% | DD -51.2% | 00-02   nan 03-07  1.44 08-09 -0.73 10-19  0.90 20-21   nan 22-23   nan 24-26   nan | in market 55% | beats B&H Sharpe 1/3 eras, DD no worse -> no
+  QQQ buy & hold (same window)           Sh  0.64 | CAGR +11.9% | DD -53.1% | 00-02   nan 03-07 -1.52 08-09  0.01 10-19  0.98 20-21   nan 22-23   nan 24-26   nan
+
+  (c) short interest (FINRA 2018-06 -> 2026-11, 789 names): hold the most-shorted (days to cover), squeeze side
+  LC most-shorted 5                      Sh  0.75 | CAGR +21.8% | DD -53.8% | 19-21  1.80 22-23  0.14 24-26  0.26 | beats B&H Sharpe 1/3 eras, DD WORSE -> no
+  LC EW 54 (B&H)                         Sh  1.06 | CAGR +27.4% | DD -39.3% | 19-21  1.44 22-23  0.48 24-26  1.20
+  SC most-shorted decile                 Sh  0.48 | CAGR +12.1% | DD -64.1% | 19-21  0.93 22-23 -0.01 24-26  0.37 | beats B&H Sharpe 0/3 eras, DD WORSE -> no
+  SC EW eligible (B&H, inflated)         Sh  1.70 | CAGR +79.0% | DD -54.2% | 19-21  2.11 22-23  1.13 24-26  1.67
+  IWM buy & hold (sanity)                Sh  0.53 | CAGR +10.4% | DD -41.1% | 19-21  0.79 22-23 -0.03 24-26  0.62
+
+  (d) everyone flipping: buy when < 20% of the universe is in a daily vector bull state, sell when > 80%
+  SPY breadth contrarian                 Sh  0.32 | CAGR  +3.7% | DD -58.4% | 00-02 -0.23 03-07  0.24 08-09 -0.31 10-19  0.61 20-21  0.34 22-23  1.89 24-26  1.07 | in market 35% | beats B&H Sharpe 3/7 eras, DD WORSE -> no
+  QQQ breadth contrarian                 Sh  0.29 | CAGR  +4.0% | DD -76.5% | 00-02 -0.31 03-07  0.44 08-09 -0.16 10-19  0.63 20-21  0.56 22-23  1.95 24-26  0.99 | in market 35% | beats B&H Sharpe 3/7 eras, DD no worse -> no
+  LC EW 54 timed by breadth              Sh  0.68 | CAGR +11.8% | DD -28.2% | 19-21  0.62 22-23  0.81 24-26  0.70 | in market 24% | beats B&H Sharpe 1/3 eras, DD no worse -> no
+  SC EW eligible timed by breadth        Sh  1.35 | CAGR +51.9% | DD -54.2% | 19-21  1.23 22-23  1.13 24-26  1.67 | in market 85% | beats B&H Sharpe 0/3 eras, DD no worse -> no
+  (info) IWM timed by SC breadth         Sh  0.36 | CAGR  +5.8% | DD -41.1% | 19-21  0.41 22-23 -0.03 24-26  0.62 | beats B&H Sharpe 0/3 eras, DD no worse -> no
+
+============================== S7 LONG/SHORT MOMENTUM BASKET (12-1, month-end, dollar neutral) ==============================
+  LC (top 5 / bottom 5 of 54) L/S        Sh  0.77 | CAGR +29.9% | DD -74.3% | 19-21  0.26 22-23 -0.05 24-26  1.75 | beats B&H Sharpe 1/3 eras, DD WORSE -> no
+     long leg (info)                     Sh  1.60 | CAGR +89.7% | DD -51.1% | 19-21  1.46 22-23  1.13 24-26  1.94
+     short leg (info)                    Sh -0.75 | CAGR -36.0% | DD -96.8% | 19-21 -1.39 22-23 -0.59 24-26 -0.38
+  S&P members since 2000 (deciles) L/S   Sh -0.26 | CAGR -11.1% | DD -97.6% | 00-02 -0.24 03-07  0.03 08-09 -1.20 10-19 -0.28 20-21 -0.40 22-23 -0.06 24-26  0.53 | beats B&H Sharpe 1/7 eras, DD WORSE -> no
+     long leg (info)                     Sh  0.57 | CAGR +11.1% | DD -55.8% | 00-02 -0.06 03-07  1.17 08-09 -0.43 10-19  0.72 20-21  0.65 22-23  0.41 24-26  0.93
+     short leg (info)                    Sh -0.57 | CAGR -21.7% | DD -99.9% | 00-02 -0.15 03-07 -1.12 08-09 -0.71 10-19 -0.79 20-21 -0.75 22-23 -0.27 24-26 -0.36
+  SC sub-$5 (deciles, 10%/yr borrow) L/S Sh -0.92 | CAGR -62.5% | DD -100.0% | 19-21 -0.83 22-23 -0.63 24-26 -1.36 | beats B&H Sharpe 0/3 eras, DD WORSE -> no
+     long leg (info)                     Sh  1.25 | CAGR +62.9% | DD -59.7% | 19-21  1.33 22-23  1.53 24-26  1.01
+     short leg (info)                    Sh -1.46 | CAGR -76.0% | DD -100.0% | 19-21 -1.46 22-23 -1.14 24-26 -1.81
+
+part 2 done

@@ -4058,3 +4058,19 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  COMPARE: Sharpe (rf 0) / CAGR / maxDD / time in market / trades, by era (LC & SC: 19-21 | 22-23 | 24-26; IX: 2000-02 | 03-07 | 08-09 | 10-19 | 20-21 | 22-23 | 24-26), against
  buy-and-hold (LC: equal-weight 54 + SPY; SC: equal-weight eligible names; IX: the ETF itself) and the vector books (LC live book MTM Sharpe 1.54 / +33.7% from 804; SC book 772; IX 805 engine).
  READ: "beats buy-and-hold" = higher Sharpe in >= 2 of 3 eras (IX >= 4 of 7) with no worse max DD. One run per strategy x market as declared; info variants labelled.
+808 RESULTS (xs/report_808_part1.log, _part2.log, _ref.log; xs/lib808.py). Sharpe MTM rf 0. BIASES: LC = today's 54 names (hindsight winners: every LC number is high, the vector
+ reference too); SC file and S&P-since-2000 miss names that died (shorts look far worse than reality, SC equal-weight daily +79% is inflated by rebalancing + survivors; IWM +10.4% shown).
+ Reference added after the declared runs (info, same book rules): DAILY VECTOR LC 0.63 (+12.7%, DD -41%), SC 1.02 (+42.0%, -54%), SPY 0.41, QQQ 0.57. Live LC book (804, 15m/1h + ratio) 1.54.
+ LC (EW 54 B&H 1.06 / +27.4% / -39.3%): S3 TURTLE 55/20 1.27 / +25.4% / -32.3% (1.62|0.96|1.19) PASS-by-rule; S5 ADX(14) 1.16 / +27.0% / -27.0% (1.49|0.85|1.16) PASS-by-rule;
+   S2 Gann angles 1.03 (fail); S1 Gann swings 0.92 (fail); Turtle 20/10 0.79; S4 4h fake breakdown 0.66, DD -52.7% (fail); 4h vector wick 0.89; S6c most-shorted 5 0.75 (DD -54%);
+   S6d breadth-timed EW 0.68 (in market 24%); S7 L/S momentum 0.77 / DD -74% (long leg alone 1.60 / +89.7% = APP/PLTR/NVDA hindsight; short leg -36%/yr).
+   Turtle and ADX beat the daily vector on the same names in every era, but stay below the live 15m/1h book (1.54, DD -19%).
+ SC (EW eligible 1.70 inflated; IWM 0.53): S5 ADX(14) 1.38 / +77.9% / -46.0% (1.48|0.51|1.79) best, beats the SC daily vector (1.02) in 19-21 and 24-26; Turtle 20/10 (info) 1.25 / +56.5% / -44.3%;
+   S1 Gann swings 0.96; S3 Turtle 55/20 0.88; S2 Gann angles 0.65; S6c most-shorted decile 0.48 / DD -64%; S6d breadth-timed 1.35 (in market 85%); S7 L/S -0.92 (short leg -76%/yr, untradeable).
+   By the declared rule (vs the inflated EW) none pass. S4 not testable (no intraday).
+ SPY / QQQ since 2000 (B&H 0.50 / 0.44): nothing beats buy-and-hold on Sharpe except Turtle 20/10 on QQQ (info, 0.38 vs 0.44 overall, 4/7 eras). Everything cuts drawdown (ADX SPY DD -12.6%,
+   QQQ -21.4%) but gives up most of the return (+1.6..+4.3%/yr). AAII contrarian SPY 0.32 (B&H 0.47 same window), put/call contrarian SPY 0.26 (0.48), breadth contrarian SPY 0.32 / QQQ 0.29,
+   4h fake breakdown SPY 0.18 / QQQ 0.33 (2018+, B&H 0.76/0.83), S&P L/S momentum -0.26 (long leg 0.57 / +11.1%).
+ READ: the two that work are both "stay in strong trends": Turtle 55/20 and ADX(14) on single stocks. Every contrarian / against-the-crowd version loses to just holding, on every market;
+ Gann swings and angles are mid-pack (no better than equal-weight); fake breakdowns lose. Nothing beats the live large-cap book. Leads for a confirm: ADX(14) on the sub-$5 book and
+ Turtle/ADX as a daily large-cap book (both beat the daily vector on the same names); needs a universe without hindsight (point-in-time list) before it means anything.

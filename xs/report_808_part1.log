@@ -1,0 +1,45 @@
+============================== LARGE CAPS (54 names, 6 slots, 10bp) ==============================
+  comparators:
+  EW 54 buy & hold                   Sh  1.06 | CAGR +27.4% | DD -39.3% | 19-21  1.44 22-23  0.48 24-26  1.20
+  SPY buy & hold                     Sh  0.81 | CAGR +15.1% | DD -33.7% | 19-21  1.08 22-23  0.18 24-26  1.04
+  (vector live book, 804 MTM: Sh 1.54 | CAGR +33.7% | DD -19.1%)
+  S1 Gann swings                     Sh  0.92 | CAGR +20.3% | DD -35.6% | 19-21  1.78 22-23  0.34 24-26  0.74 | 323 trades | beats B&H Sharpe 1/3 eras, DD no worse -> no
+  S2 Gann angles                     Sh  1.03 | CAGR +26.5% | DD -37.0% | 19-21  1.22 22-23  1.20 24-26  0.75 | 830 trades | beats B&H Sharpe 1/3 eras, DD no worse -> no
+  S3 Turtle (55/20, 2N)              Sh  1.27 | CAGR +25.4% | DD -32.3% | 19-21  1.62 22-23  0.96 24-26  1.19 | 227 trades | beats B&H Sharpe 2/3 eras, DD no worse -> YES
+     Turtle S1 20/10 (info)          Sh  0.79 | CAGR +15.0% | DD -33.5% | 19-21  1.66 22-23  0.18 24-26  0.53 | 384 trades | beats B&H Sharpe 1/3 eras, DD no worse -> no
+  S5 ADX(14)                         Sh  1.16 | CAGR +27.0% | DD -27.0% | 19-21  1.49 22-23  0.85 24-26  1.16 | 502 trades | beats B&H Sharpe 2/3 eras, DD no worse -> YES
+  S4 4h fake breakdown               Sh  0.66 | CAGR +20.2% | DD -52.7% | 19-21  0.91 22-23  0.56 24-26  0.48 | 1299 trades | beats B&H Sharpe 1/3 eras, DD WORSE -> no
+     4h vector wick (info)           Sh  0.89 | CAGR +22.5% | DD -33.1% | 19-21  1.26 22-23  0.34 24-26  0.97 | 566 trades | beats B&H Sharpe 0/3 eras, DD no worse -> no
+
+============================== SUB-$5 (738-name file, eligible < $5 & $vol >= $500k, 8 slots, 40bp) ==============================
+  comparators:
+  EW eligible sub-$5 (daily)         Sh  1.70 | CAGR +79.0% | DD -54.2% | 19-21  2.11 22-23  1.13 24-26  1.67
+  (sub-$5 vector book, 772: CAGR +37.0% | DD -47.8%, 149 trades, booked at exit)
+  S1 Gann swings                     Sh  0.96 | CAGR +46.8% | DD -55.7% | 19-21  0.87 22-23  0.28 24-26  1.44 | 537 trades | beats B&H Sharpe 0/3 eras, DD WORSE -> no
+  S2 Gann angles                     Sh  0.65 | CAGR +22.2% | DD -61.7% | 19-21  0.74 22-23  0.94 24-26  0.36 | 1159 trades | beats B&H Sharpe 0/3 eras, DD WORSE -> no
+  S3 Turtle (55/20, 2N)              Sh  0.88 | CAGR +31.1% | DD -48.2% | 19-21  1.59 22-23  0.02 24-26  0.68 | 385 trades | beats B&H Sharpe 0/3 eras, DD no worse -> no
+     Turtle S1 20/10 (info)          Sh  1.25 | CAGR +56.5% | DD -44.3% | 19-21  1.63 22-23  0.56 24-26  1.29 | 629 trades | beats B&H Sharpe 0/3 eras, DD no worse -> no
+  S5 ADX(14)                         Sh  1.38 | CAGR +77.9% | DD -46.0% | 19-21  1.48 22-23  0.51 24-26  1.79 | 743 trades | beats B&H Sharpe 1/3 eras, DD no worse -> no
+  S4 4h fake breakdown: not testable (no intraday bars for sub-$5 names)
+
+============================== SPY / QQQ (100% in or out, 5bp) ==============================
+  SPY
+  SPY buy & hold                     Sh  0.50 | CAGR  +8.0% | DD -55.2% | 00-02 -0.53 03-07  0.98 08-09 -0.15 10-19  0.93 20-21  0.96 22-23  0.18 24-26  1.04
+  S1 Gann swings                     Sh  0.24 | CAGR  +2.1% | DD -57.1% | 00-02 -1.36 03-07  0.31 08-09 -0.56 10-19  0.78 20-21  1.16 22-23  0.12 24-26  0.97 | 129 trades | beats B&H Sharpe 1/7 eras, DD WORSE -> no
+  S2 Gann angles                     Sh  0.16 | CAGR  +1.1% | DD -31.4% | 00-02 -0.02 03-07  0.35 08-09 -0.25 10-19  0.30 20-21 -0.18 22-23  0.09 24-26  0.59 | 305 trades | beats B&H Sharpe 1/7 eras, DD no worse -> no
+  S3 Turtle (55/20, 2N)              Sh  0.27 | CAGR  +1.9% | DD -28.9% | 00-02 -1.50 03-07  0.39 08-09  0.49 10-19  0.46 20-21  0.70 22-23 -0.39 24-26  0.67 | 71 trades | beats B&H Sharpe 1/7 eras, DD no worse -> no
+     Turtle S1 20/10 (info)          Sh  0.46 | CAGR  +4.0% | DD -31.8% | 00-02 -0.60 03-07  0.15 08-09  0.11 10-19  0.95 20-21  0.84 22-23  0.56 24-26  0.74 | 117 trades | beats B&H Sharpe 3/7 eras, DD no worse -> no
+  S5 ADX(14)                         Sh  0.30 | CAGR  +1.6% | DD -12.6% | 00-02  0.12 03-07  0.49 08-09 -0.02 10-19  0.26 20-21  0.66 22-23  0.56 24-26  0.23 | 83 trades | beats B&H Sharpe 3/7 eras, DD no worse -> no
+  S4 4h fake breakdown (2018+)       Sh  0.18 | CAGR  +1.6% | DD -21.2% | 19-21  0.29 22-23  0.10 24-26  0.08 | 39 trades (B&H same window Sh 0.76) | beats B&H Sharpe 0/3 eras, DD no worse -> no
+     4h vector wick (info)           Sh  0.29 | CAGR  +3.2% | DD -13.7% | 19-21  0.92 22-23 -0.12 24-26 -0.33 | 14 trades (B&H same window Sh 0.76) | beats B&H Sharpe 0/3 eras, DD no worse -> no
+  QQQ
+  QQQ buy & hold                     Sh  0.44 | CAGR  +8.4% | DD -83.0% | 00-02 -0.60 03-07  0.93 08-09  0.01 10-19  1.04 20-21  1.27 22-23  0.21 24-26  0.90
+  S1 Gann swings                     Sh  0.25 | CAGR  +2.7% | DD -61.6% | 00-02 -0.55 03-07  0.32 08-09  0.69 10-19  0.33 20-21  0.96 22-23 -0.18 24-26  1.14 | 126 trades | beats B&H Sharpe 3/7 eras, DD no worse -> no
+  S2 Gann angles                     Sh  0.21 | CAGR  +1.9% | DD -32.8% | 00-02  0.15 03-07  0.19 08-09  0.22 10-19  0.20 20-21 -0.11 22-23  0.24 24-26  0.72 | 288 trades | beats B&H Sharpe 3/7 eras, DD no worse -> no
+  S3 Turtle (55/20, 2N)              Sh  0.42 | CAGR  +4.3% | DD -37.6% | 00-02 -1.14 03-07  0.26 08-09  1.25 10-19  0.54 20-21  0.66 22-23  1.19 24-26  0.64 | 64 trades | beats B&H Sharpe 2/7 eras, DD no worse -> no
+     Turtle S1 20/10 (info)          Sh  0.38 | CAGR  +4.1% | DD -45.8% | 00-02 -0.37 03-07  0.29 08-09  0.35 10-19  0.58 20-21  1.42 22-23  0.40 24-26  0.61 | 121 trades | beats B&H Sharpe 4/7 eras, DD no worse -> YES
+  S5 ADX(14)                         Sh  0.40 | CAGR  +3.6% | DD -21.4% | 00-02  0.31 03-07  0.21 08-09  0.34 10-19  0.37 20-21  1.53 22-23  0.21 24-26  0.50 | 90 trades | beats B&H Sharpe 3/7 eras, DD no worse -> no
+  S4 4h fake breakdown (2018+)       Sh  0.33 | CAGR  +3.9% | DD -27.1% | 19-21  0.42 22-23  0.35 24-26 -0.30 | 42 trades (B&H same window Sh 0.83) | beats B&H Sharpe 1/3 eras, DD no worse -> no
+     4h vector wick (info)           Sh  0.62 | CAGR  +6.8% | DD -21.3% | 19-21  1.18 22-23  0.08 24-26  0.25 | 19 trades (B&H same window Sh 0.83) | beats B&H Sharpe 0/3 eras, DD no worse -> no
+
+part 1 done
