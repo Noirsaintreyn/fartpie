@@ -4144,3 +4144,13 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
 
 813 DECLARED (Rey, Dec 20: "add the gann swings to the book, and aligning with adx14 aren't better"): Gann swing up AND ADX(14) long state together (810 states, prior close) on the large-cap book.
  Per flip (17,032 candidates and 3,751 taken) by era for the four GS x ADX cells; books (live rules, 740 verdict vs base): SKIP unless GS up; SKIP unless both; PRIORITY both first. 3 looks.
+813 RESULTS (xs/report_813.log). NO - lining Gann swing up with ADX(14) is worse, not better. ADX ON cuts the Gann swing edge in half.
+ Taken trades: GS up & ADX off +0.68% (n 931; +0.79 / +0.61 / +0.64 by era) > GS up & ADX on +0.31% (764) > GS down & ADX off +0.27% > GS down & ADX on -0.07%. Candidates same order overall (+0.41 / +0.28 / +0.27 / +0.10).
+ Books vs BASE (+34.2%, Sh 1.73, DD -15.6%): SKIP unless GS up +22.4% / 1.39 / -23.7% (0/3 eras, P 15%); SKIP unless both +10.4% / 1.00 (P 4%); PRIORITY both first +29.5% / 1.55 (P 7%). All fail.
+ READ: Gann swing belongs as a grade point (812/812b), not a filter or slot rule; ADX adds nothing on top. DECISION (Rey, Dec 20): add Gann swing to the book as a grade point -> wired as the 5th flip-grade part (812b read: name-level).
+
+814 DECLARED (Rey, Dec 20: "for the market breadth or vector breadth just give the score and tell how this effects markets overall going forward"). Calibrate the market-read breadth line on the LIVE definition
+ (story.sector_peers: daily vector state of the S&P 500 names in sp500_sectors.json, GICS sectors), using the 777 panel (r777 B, 2016-06 -> 2026-12-08, 493 of the 503 live names).
+ BREADTH = share of names bull; SECT_DISP = std (ddof 1) of the 11 sector bull shares. Target = 658's: SPY closes 5%+ under today's close at some point in the next 20 sessions.
+ Cuts = SECT_DISP terciles on 2019-21 (Rey's split: train 2019-21, test 2018 + 2022+). WIRE the risk level only if P(target) high tercile > low tercile in train, in test, and in >= 2 of the test eras
+ (2018, 22-23, 24-26); the displayed odds = all-years rate per tercile (2016-06 on). Otherwise show breadth % only, with no forward claim. Breadth % itself: P(target) by tercile reported, not judged.
