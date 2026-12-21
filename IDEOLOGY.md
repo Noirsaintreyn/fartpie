@@ -4126,3 +4126,8 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  Per-flip rank correlation with return is tiny for all (R2 +0.055, R1 +0.045, rest within +-0.03; learner -0.009).
  READ: every alternative rank loses most in 2024-26 (+14% or less vs +30.2%): the ratio order picks the options-driven names whose flips run now; trend-quality ranks pick already-extended names.
  Turtle-breakout rank helped in 22-23 (+30.6 vs +22.4) only - a bear-year effect, not something to switch to.
+
+812 DECLARED (Rey, Dec 20: "add it to the grade?" - the 808 conditions as grade points). Same test as 803 (775's join rule, verbatim) on the 3,751 taken trades of the live large-cap book (s776),
+ conditions from 810 (read at the prior close): F1 ADX, F2 Turtle 55/20, F3 Gann swing up, F4 Gann angle, F5 4h spring, F6a AAII contrarian (to Jun 2024), F6c most shorted, F6d breadth contrarian,
+ F7 momentum top third. Rule: on-minus-off same sign, |diff| >= 0.15pp in every era with >= 100 trades on both sides, in >= 2 eras (bad-year allowance reported too) AND the 5-pt 0-2 vs 3-5 split beats
+ the 4-pt 0-1 vs 2-4 split overall and in >= 2 eras. 9 looks. Info: rank IC of the 5-pt grade.
