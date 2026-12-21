@@ -4141,3 +4141,6 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  taken FG +0.56 | +0.34 | +0.28 -> FG5 +0.68 | +0.66 | +0.28(+). Breadth contrarian is better on candidates by hair-widths (+0.00 vs -0.09, +0.16 vs +0.15) and not on taken; market-level, so not a flip part.
  READ: Gann swing (close above the last 2-day swing top = swing trend up) is a name-level read that improves BOTH grades by the house rules; it belongs in the FLIP grade. 784's fresh-sample leg
  could not run (Yahoo 429), so per the wiring rule it is a lead until that check runs; wiring needs Rey's OK.
+
+813 DECLARED (Rey, Dec 20: "add the gann swings to the book, and aligning with adx14 aren't better"): Gann swing up AND ADX(14) long state together (810 states, prior close) on the large-cap book.
+ Per flip (17,032 candidates and 3,751 taken) by era for the four GS x ADX cells; books (live rules, 740 verdict vs base): SKIP unless GS up; SKIP unless both; PRIORITY both first. 3 looks.
