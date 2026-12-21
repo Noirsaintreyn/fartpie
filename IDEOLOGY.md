@@ -4194,3 +4194,15 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  (P 2%) vs base +34.2% -> fail. 812 market-grade rule: on-off +0.28 / +0.48 / +0.01 -> FAIL (24-26 flat); 5-pt split +0.26 vs +0.36 -> FAIL. 812b flip-grade rule: candidates 22-23 -0.11 vs -0.09,
  taken 24-26 +0.25 vs +0.28 -> not better. Rule re-implementation checked: F3 reproduces 812 exactly. F1-F4 / F6 / F7 states unchanged (only F5 and COUNT moved; COUNT rank still fails: +24.0%, P 2%).
  Gann swing (F3, now live) is unaffected.
+
+816 DECLARED (Rey, Dec 20: "create something with adx14 for a better intraday trading strat, it doesn't have to have alpha, just help my intraday trades, maybe a zscore").
+ Ledger: ADX(14) as a DAILY filter on stock flips fails (810 / 813: ADX on hurts). Nothing yet on ADX intraday on NQ. Rey trades NQ on the 5m / 15m with a 10-15 pt stop and targets from 30 to 200 pts,
+ so the help asked for is context: is the next stretch going to trend (hold for the runner) or chop (take the first target)? Mechanism: ADX is smoothed directional movement; trends and volatility
+ cluster, so a high ADX for the time of day should mean more range and straighter moves next. It does NOT say which way (DI direction tested as info only).
+ Data: NQ 5m (nq5_real, back-adjusted at rolls), 2014-01 -> 2026-01; ADX(14) Wilder (= TradingView ta.dmi 14/14) on all-hours 5m bars and on 15m bars built from them; measured at RTH bars.
+ ADXZ = (ADX - mean of the same time-of-day bar over the prior 20 sessions) / their std. Info variant ADXZ1000 = z over the last 1,000 bars (simpler for Pine).
+ Targets from each RTH bar close t over the next hour (12 x 5m / 4 x 15m bars, same session only): RANGE (high-low of the hour, NQ points, and in ATR(14) units), EFF (|net move| / path, 1 = straight line),
+ CONT (net move in the DI direction, points; info), RUN (in the DI direction, +2 ATR before -1 ATR by the session close; info).
+ Baselines: RANGE vs ATRZ (ATR(14) z vs the same time of day, 20 sessions); EFF vs the last hour's own efficiency.
+ HELPS (per timeframe and target) if Spearman rho(ADXZ, target) has one sign in train 2019-21, in test (2018 + 2022 on) and in >= 2 of 2018 / 22-23 / 24-26, AND the partial rho after its baseline keeps
+ that sign in train and test. 2014-17 reported (pre-train). Display numbers = ADXZ quintiles (cuts 2019-21), in NQ points, all years and by era.
