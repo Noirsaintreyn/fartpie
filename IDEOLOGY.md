@@ -4106,3 +4106,8 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
 809 NOTE BEFORE RESULTS: Yahoo rate-limited the pull after 526 fresh names (alphabetical, roughly A-G); 809 runs on those 526 as declared (a fresh subset, never used before); the rest can be added later.
 810b DECLARED (confirm of 810's sub-$5 lead on the same 526 fresh names): every daily vector bull flip of an eligible name (close < $5, $vol >= $500k), bought at the flip close, sold at the bear-flip
  close, 40bp; ADX(14) state at the flip close ON vs OFF. CONFIRMS if ON beats OFF per flip in >= 2 of 3 eras AND overall (mean), with the 22-23 sign the same as 810 not required (bad-year allowance).
+809 / 810b RESULTS (xs/report_809.log; 508 fresh names with data, 218 ever sub-$5-eligible since 2019). BOTH DO NOT CONFIRM - the sub-$5 ADX lead was specific to the 738-name file.
+ 809 books: daily vector Sh 1.18 / +47.4% / DD -45.9% (1.72 | 1.12 | 0.69) vs ADX(14) 0.66 / +23.0% / -79.2% (2.09 | 0.06 | -0.05); Turtle 20/10 0.44. ADX wins 19-21 only.
+ 810b per flip (637 vector flips, 133 names): ADX ON +24.1% vs OFF +14.6% overall, but all of it is 19-21 (+86.6 vs +15.4, a few huge runners); 22-23 +4.2 vs +29.6 and 24-26 -6.0 vs +8.8 go
+ the wrong way; medians worse (-11.3% vs -8.9%). ON flips reach +30% more often (47% vs 36%) and give it back (same shape as 800).
+ READ: nothing from 808 survives as a use for the algo. On fresh small caps the plain daily vector beats every 808 strategy. Pull stopped at 526 names (Yahoo 429); finishing it is unlikely to flip this.
