@@ -4311,3 +4311,9 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  to run (A_UP, NEWS better; A_DN worse).
  Universe: the live large-cap book's 17,032 candidates (f782, 54 names, 2019-08 -> 2026-10). Per flip: ON vs OFF mean by era (19-21 train, 22-23, 24-26). Books (live rules; Rey: judge the whole book):
  PRIORITY A_UP first, SKIP A_DN, PRIORITY NEWS first; 740 verdict vs base. A source HELPS only if its book passes.
+822 RESULTS (xs/report_822.log; 32,812 analyst actions, 4,456 non-earnings 8-Ks; same-day analyst actions counted only if stamped before 09:30 - Yahoo's time zone is unstated). ALL THREE BOOKS FAIL.
+ Per flip ON vs OFF: A_UP (16% of flips) +0.42 vs +0.28% (t 1.3; 19-21 +0.73 vs +0.57, 22-23 +0.48 vs +0.14, 24-26 +0.28 vs +0.24); A_DN (12%) +0.26 vs +0.31 (t -0.5);
+ NEWS (12%) +0.43 vs +0.29 (t 1.5) but all of it 22-23 (+0.68 vs +0.12; 19-21 and 24-26 flat).
+ Books vs base +34.2% / Sh 1.73 / DD -15.6%: PRIORITY analyst-up +34.9% / 1.75 / -17.0% (1/3 eras, P 55%); SKIP analyst-down +33.0% / 1.73 / -22.0% (P 49%); PRIORITY news +21.1% / 1.20 / -21.9% (P 0%).
+ Why news-first hurts: 71% of candidates share an entry time, so priority decides who gets the slot; news-first swapped ~600 trades - the news flips it let in averaged -0.09%, the higher-ratio flips they
+ displaced +0.66%. READ: the book's stock-specific edge is the options-ratio order (attention as measured by options activity); analyst and news narratives do not add to it and override it badly.

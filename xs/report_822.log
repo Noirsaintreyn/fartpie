@@ -1,0 +1,13 @@
+analyst actions: up 9,008, down 5,132; non-earnings 8-Ks 4,456
+
+PER FLIP (mean ret, ON vs OFF):
+  A_UP  on 15.9% of flips | all +0.42% vs +0.28% (t +1.3) | 19-21 +0.73% vs +0.57% | 22-23 +0.48% vs +0.14% | 24-26 +0.28% vs +0.24%
+  A_DN  on 12.2% of flips | all +0.26% vs +0.31% (t -0.5) | 19-21 +0.48% vs +0.61% | 22-23 +0.15% vs +0.19% | 24-26 +0.28% vs +0.24%
+  NEWS  on 11.8% of flips | all +0.43% vs +0.29% (t +1.5) | 19-21 +0.61% vs +0.60% | 22-23 +0.68% vs +0.12% | 24-26 +0.24% vs +0.25%
+
+BOOKS
+  BASE (live rules)          trades  3674 | CAGR +34.2% Sh 1.73 DD -15.6% | 19-21 +49.9% 22-23 +22.4% 24-26 +30.2%
+  taken trades with the flag: A_UP 17.5% (+0.56% vs +0.34%), A_DN 11.7% (+0.47% vs +0.36%), NEWS 12.8% (+0.33% vs +0.38%)
+  PRIORITY analyst-up first  trades  3670 | CAGR +34.9% Sh 1.75 DD -17.0% | 19-21 +60.6% 22-23 +22.1% 24-26 +24.7% | eras 1/3 P 55% -> fail
+  SKIP analyst-down          trades  3675 | CAGR +33.0% Sh 1.73 DD -22.0% | 19-21 +50.0% 22-23 +17.9% 24-26 +30.7% | eras 2/3 P 49% -> fail
+  PRIORITY non-earnings news trades  3649 | CAGR +21.1% Sh 1.20 DD -21.9% | 19-21 +44.4% 22-23 +20.3% 24-26 +4.7% | eras 0/3 P 0% -> fail
