@@ -4302,3 +4302,12 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
     22-23 +22.0 vs +15.9, 24-26 +6.3 vs +7.5; n 420) -> BETTER by the rule (24-26 the exception; overlapping entries, lead-level). Daily buy 13 worse (+6.6%); 4h buy 9 (+2.3 vs +3.0) and buy 13 (+0.6) worse.
  T3 NQ intraday fade after TD 9 / 13 (5m, 15m): no signal tradeable; next-hour fade mostly negative in test (continuation wins: 5m sell 9 -3.6 pt, buy 9 -2.1, 15m buy 9 -7.0), fade runner odds 20-33% (< 33.3%).
  Rey's 7s: rule not given yet -> not tested.
+
+822 DECLARED (Rey, Dec 22: "idiosyncratic narrative is better than macro" -> "try it": news / narrative attention at the flip). Ledger first: 316 PEAD and earnings proximity FAIL; 414 volume / gap catalyst
+ proxy era-dependent (2020-21 only) FAIL; 456 earnings 8-K vs no news FAIL, and its lead X2 says flips on SYSTEMATIC legs beat stock-specific legs (+31bp 15m, every timeframe, not significant).
+ New here - two narrative sources never tested: ANALYST ACTIONS (Yahoo upgrades_downgrades, 2012 on: firm, action, price target) and NON-EARNINGS COMPANY NEWS (SEC 8-K accepted times; items 1.01 / 1.02 /
+ 2.01 / 2.03 / 2.05 / 2.06 / 3.02 / 5.02 / 7.01 / 8.01; filings that include 2.02 excluded). Window: the 5 trading days before the flip, and only events timestamped before the flip bar closes.
+ Flags: A_UP = an upgrade or a price-target raise >= 10%; A_DN = a downgrade or a target cut >= 10%; NEWS = any such 8-K. Mechanism: fresh stock-specific information + attention -> the flip has a reason
+ to run (A_UP, NEWS better; A_DN worse).
+ Universe: the live large-cap book's 17,032 candidates (f782, 54 names, 2019-08 -> 2026-10). Per flip: ON vs OFF mean by era (19-21 train, 22-23, 24-26). Books (live rules; Rey: judge the whole book):
+ PRIORITY A_UP first, SKIP A_DN, PRIORITY NEWS first; 740 verdict vs base. A source HELPS only if its book passes.
