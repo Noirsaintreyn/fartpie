@@ -4408,3 +4408,13 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  B) High-prob book (697 B3, 179 trades): base +15.6% / Sh 0.88 / DD -28.6% (2018 +8.5, 19-21 +22.5, 22-23 +12.8, 24-26 +13.1); H1 biggest predicted run first +13.5% / 0.75 / -34.0%
     (-5.1, +25.0, -6.0, +24.3); H2 top-half predicted run only +11.4% / 0.69 / -39.1% (-7.9, +25.3, -1.0, +14.1) -> both DO NOT ADD. H1 is better in the up years (19-21, 24-26) and much worse in 2018 / 22-23:
     bigger predicted runners are higher-beta names; overall return / risk is worse even allowing for bad years.
+
+830 DECLARED (Rey, Dec 22: "test it on sub 1 names"). Data limit first: daily vector bull flips with close < $1 in the 1,264 small-cap names on disk (772 file + 809 fresh) = 202 flips / 49 names (2018-26); with $vol >= $500k
+ only 26, >= $250k 37 - too few to train on, and the lists hold only names still listed (sub-$1 names delist often). So: TRAIN the 829 daily run model (12m window, monthly refit, min 150) on ALL daily flips
+ with close < $5 (sub-$1 included, no $vol gate), SCORE it on the sub-$1 flips only (pooled years). Spearman with log run; share of the sub-$1 top-10% runs (within year) in the top fifth; median run top vs
+ bottom fifth; mean trade return by fifth (info). Same scores on the $1-5 flips for comparison. A first read, not a verdict.
+830 RESULTS (xs/report_830.log; model trained on 3,207 sub-$5 daily flips / 406 names, 2,819 forecast). Sub-$1: NOT CONFIRMED (too few, survivor-biased); $1-5: works.
+ Sub-$1 (167 scored): rho +0.12 (p 0.13); top-10% runs in the top fifth 33% (21 big runs); median run by fifth 4 / 30 / 6 / 21 / 45% (noisy); runs >= +100% top fifth 29% vs bottom 24%.
+ Sub-$1 with $vol >= $250k (34): rho -0.25 (p 0.16) - noise. Mean trade returns of +29% to +144% per sub-$1 flip are survivor bias (only names still listed today), not tradeable estimates.
+ $1-5 (2,652): rho +0.24 (p < 0.001); top-10% runs in the top fifth 35%; median run by fifth 7 / 9 / 15 / 18 / 28%; runs >= +100% top fifth 24% vs bottom 6%.
+ To test sub-$1 properly needs a universe with delisted names (Yahoo has none); more listed names (809 stopped at A-G) would add sample but keep the survivor bias.

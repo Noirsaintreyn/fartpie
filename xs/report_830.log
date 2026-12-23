@@ -1,0 +1,4 @@
+all sub-$5 daily flips 3,207 (406 names); with a forecast 2,819
+  sub-$1                 n  167 | rho +0.12 (p 0.128) | top-10% runs in the top fifth 33% (n big 21) | median run by fifth 4% / 30% / 6% / 21% / 45% | mean trade ret by fifth +29% / +89% / +58% / +144% / +122% | runs >= +100%: top fifth 29% vs bottom 24%
+  sub-$1, $vol >= 250k   n   34 | rho -0.25 (p 0.161) | top-10% runs in the top fifth 12% (n big 8) | median run by fifth 263% / 184% / 240% / 346% / 19% | mean trade ret by fifth +222% / +179% / +340% / +162% / +5% | runs >= +100%: top fifth 29% vs bottom 71%
+  $1-5                   n 2652 | rho +0.24 (p 0.000) | top-10% runs in the top fifth 35% (n big 269) | median run by fifth 7% / 9% / 15% / 18% / 28% | mean trade ret by fifth +6% / +8% / +8% / +29% / +24% | runs >= +100%: top fifth 24% vs bottom 6%
