@@ -4532,3 +4532,19 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  D shorts (bear flips): the ridge ranks the size of the drop (rho lc 15m .319 / lc 1h .253 / sc 1h .230 / sc 4h .175; 24m slightly better on large caps), but shorting to the
    vector exit loses on every set and the top fifth loses MORE: lc 15m -0.45% a trade (25-29% win) vs -0.24% all bear flips; lc 1h -1.13% vs -0.46%; sc 1h -7.5% vs -2.0%;
    sc 4h -7.3% vs -4.3%. The big drops are bought back before the vector flips bull (large caps drift up; sub-$5 squeeze). Fails both conditions.
+
+838 (Dec 23 2026, Rey: "wanna use volatility tp or a exit rule for this model"). The expected-move top fifth finds big runs but the vector exit gives most back
+ (832: large-cap top fifth peaks within ~0.6 days; kept +0.42%). Mechanism: a target sized to the move the model expects, or to volatility, sells into the run before the
+ giveback; the vector flip stays the stop. No time-based exits. Entry = flip bar close; exit = first of: take-profit (limit: filled at the target when the bar's high reaches it,
+ at the open if it gaps through) / trail (close of the bar that closes below the highest high since entry - m x ATR14 of that timeframe) / vector exit (close of the bar that
+ ends the bull state). Costs 2bp large caps, 20bp sub-$5. Flips: the 12m ridge's out-of-sample top fifth (837 R12), all four books; all flips shown for reference.
+ PRIMARY variants (fixed now): FC1 = target at entry x (1 + the forecast run); ATR1 = target at entry + 1 daily ATR (prior close); CH3 = trail 3 x ATR14 of the flip timeframe.
+ Grid shown for shape only (not for picking): FC 0.5 / 0.75, ATR 0.5 / 1.5 / 2, CH 2.
+ An exit replaces the vector exit on the channel's posts if its mean net return per top-fifth trade beats the vector exit overall AND in >= 2 of 3 eras (large caps) /
+ >= 4 of 6 half-years (sub-$5), in >= 3 of 4 books. Also reported: median, win rate, bars held, return per day held.
+838 RESULTS (xs/report_838.log). FAIL: the vector exit stays. No primary exit (FC1, ATR1, CH3) beats it in any book; mean per top-fifth trade:
+ lc 15m VEC +0.24% vs FC1 +0.13 / ATR1 +0.20 / CH3 +0.06 (grid ATR2 +0.26, 3/3 eras, by 0.02%); lc 1h VEC +0.91% vs +0.52 / +0.41 / +0.39;
+ sc 1h VEC +3.86% vs +1.44 / +0.28 / +0.75; sc 4h VEC +14.81% vs +6.05 / +1.56 / +2.07.
+ Targets lift the win rate (sc 4h ATR0.5 82% win, median +3.5%; lc 1h FC0.5 52% win, median +2.9%) but cut the runners that carry the mean: the giveback is the price
+ of holding the few flips that keep going. Return per day held is a little higher for some targets (lc 15m ATR1.5 +0.17%/day vs +0.12%; sc 4h ATR0.5 +0.40% vs +0.34%),
+ which only matters in a slot-limited book: a book test would be needed before reading anything into it.

@@ -1,0 +1,96 @@
+
+lc 15m TOP FIFTH: 10,185 trades (median run 2.0%)
+   VEC     mean +0.24% median -1.10% win 32% | held 56.8 bars / 1.97 days | per day held +0.12% | eras 19-21 +0.24% 22-23 +0.23% 24-26 +0.26%
+   FC0.5   mean +0.05% median +1.39% win 52% | held 18.4 bars / 0.64 days | per day held +0.07% | eras 19-21 +0.01% 22-23 -0.01% 24-26 +0.14% | beats VEC in 0/3
+   FC0.75  mean +0.09% median -0.79% win 43% | held 25.1 bars / 0.88 days | per day held +0.11% | eras 19-21 +0.04% 22-23 +0.05% 24-26 +0.19% | beats VEC in 0/3
+   FC1     mean +0.13% median -0.96% win 38% | held 30.7 bars / 1.07 days | per day held +0.12% | eras 19-21 +0.09% 22-23 +0.08% 24-26 +0.22% | beats VEC in 0/3
+   ATR0.5  mean +0.09% median -0.75% win 45% | held 22.4 bars / 0.78 days | per day held +0.12% | eras 19-21 +0.05% 22-23 +0.02% 24-26 +0.21% | beats VEC in 0/3
+   ATR1    mean +0.20% median -1.06% win 34% | held 36.4 bars / 1.27 days | per day held +0.16% | eras 19-21 +0.16% 22-23 +0.12% 24-26 +0.32% | beats VEC in 1/3
+   ATR1.5  mean +0.26% median -1.09% win 32% | held 44.8 bars / 1.55 days | per day held +0.17% | eras 19-21 +0.25% 22-23 +0.22% 24-26 +0.30% | beats VEC in 2/3
+   ATR2    mean +0.26% median -1.10% win 32% | held 49.5 bars / 1.71 days | per day held +0.15% | eras 19-21 +0.24% 22-23 +0.25% 24-26 +0.27% | beats VEC in 3/3
+   CH2     mean -0.06% median -0.51% win 36% | held 12.0 bars / 0.40 days | per day held -0.16% | eras 19-21 -0.06% 22-23 -0.10% 24-26 -0.03% | beats VEC in 0/3
+   CH3     mean +0.06% median -0.68% win 36% | held 22.3 bars / 0.75 days | per day held +0.08% | eras 19-21 +0.04% 22-23 +0.00% 24-26 +0.14% | beats VEC in 0/3
+
+lc 15m all flips: 50,923 trades (median run 0.8%)
+   VEC     mean +0.01% median -0.58% win 26% | held 46.9 bars / 1.65 days | per day held +0.01% | eras 19-21 +0.02% 22-23 -0.03% 24-26 +0.03%
+   FC0.5   mean -0.05% median -0.03% win 48% | held 13.5 bars / 0.47 days | per day held -0.10% | eras 19-21 -0.06% 22-23 -0.07% 24-26 -0.02% | beats VEC in 0/3
+   FC0.75  mean -0.04% median -0.40% win 40% | held 18.4 bars / 0.65 days | per day held -0.05% | eras 19-21 -0.05% 22-23 -0.05% 24-26 -0.01% | beats VEC in 0/3
+   FC1     mean -0.02% median -0.47% win 35% | held 22.4 bars / 0.79 days | per day held -0.03% | eras 19-21 -0.03% 22-23 -0.04% 24-26 +0.01% | beats VEC in 0/3
+   ATR0.5  mean -0.04% median -0.44% win 38% | held 18.1 bars / 0.64 days | per day held -0.06% | eras 19-21 -0.05% 22-23 -0.06% 24-26 -0.01% | beats VEC in 0/3
+   ATR1    mean +0.00% median -0.55% win 28% | held 29.6 bars / 1.04 days | per day held +0.00% | eras 19-21 -0.00% 22-23 -0.03% 24-26 +0.04% | beats VEC in 1/3
+   ATR1.5  mean +0.02% median -0.57% win 27% | held 36.6 bars / 1.29 days | per day held +0.01% | eras 19-21 +0.01% 22-23 -0.01% 24-26 +0.04% | beats VEC in 2/3
+   ATR2    mean +0.02% median -0.57% win 26% | held 40.6 bars / 1.43 days | per day held +0.01% | eras 19-21 +0.02% 22-23 -0.01% 24-26 +0.03% | beats VEC in 1/3
+   CH2     mean -0.09% median -0.31% win 33% | held 11.9 bars / 0.41 days | per day held -0.22% | eras 19-21 -0.08% 22-23 -0.11% 24-26 -0.07% | beats VEC in 0/3
+   CH3     mean -0.05% median -0.40% win 31% | held 20.3 bars / 0.70 days | per day held -0.07% | eras 19-21 -0.04% 22-23 -0.08% 24-26 -0.03% | beats VEC in 0/3
+
+lc 1h TOP FIFTH: 2,742 trades (median run 4.2%)
+   VEC     mean +0.91% median -1.92% win 33% | held 56.3 bars / 6.95 days | per day held +0.13% | eras 19-21 +1.19% 22-23 +0.46% 24-26 +0.93%
+   FC0.5   mean +0.30% median +2.89% win 52% | held 17.5 bars / 2.12 days | per day held +0.14% | eras 19-21 +0.26% 22-23 +0.30% 24-26 +0.35% | beats VEC in 0/3
+   FC0.75  mean +0.51% median -1.42% win 44% | held 24.1 bars / 2.94 days | per day held +0.18% | eras 19-21 +0.57% 22-23 +0.43% 24-26 +0.51% | beats VEC in 0/3
+   FC1     mean +0.52% median -1.69% win 39% | held 29.9 bars / 3.65 days | per day held +0.14% | eras 19-21 +0.71% 22-23 +0.22% 24-26 +0.51% | beats VEC in 0/3
+   ATR0.5  mean +0.23% median +1.82% win 62% | held 11.9 bars / 1.45 days | per day held +0.16% | eras 19-21 +0.25% 22-23 +0.16% 24-26 +0.26% | beats VEC in 0/3
+   ATR1    mean +0.41% median -1.42% win 45% | held 21.8 bars / 2.63 days | per day held +0.16% | eras 19-21 +0.52% 22-23 +0.19% 24-26 +0.44% | beats VEC in 0/3
+   ATR1.5  mean +0.49% median -1.78% win 37% | held 30.2 bars / 3.68 days | per day held +0.13% | eras 19-21 +0.75% 22-23 +0.06% 24-26 +0.50% | beats VEC in 0/3
+   ATR2    mean +0.62% median -1.85% win 35% | held 36.4 bars / 4.44 days | per day held +0.14% | eras 19-21 +1.03% 22-23 -0.00% 24-26 +0.58% | beats VEC in 0/3
+   CH2     mean +0.23% median -0.71% win 40% | held 12.9 bars / 1.55 days | per day held +0.15% | eras 19-21 +0.20% 22-23 +0.32% 24-26 +0.19% | beats VEC in 0/3
+   CH3     mean +0.39% median -1.18% win 39% | held 23.0 bars / 2.78 days | per day held +0.14% | eras 19-21 +0.56% 22-23 +0.38% 24-26 +0.19% | beats VEC in 0/3
+
+lc 1h all flips: 13,710 trades (median run 2.0%)
+   VEC     mean +0.37% median -1.05% win 29% | held 50.5 bars / 6.25 days | per day held +0.06% | eras 19-21 +0.53% 22-23 +0.18% 24-26 +0.33%
+   FC0.5   mean +0.10% median +0.20% win 51% | held 13.7 bars / 1.68 days | per day held +0.06% | eras 19-21 +0.15% 22-23 +0.08% 24-26 +0.06% | beats VEC in 0/3
+   FC0.75  mean +0.16% median -0.72% win 42% | held 19.0 bars / 2.32 days | per day held +0.07% | eras 19-21 +0.23% 22-23 +0.13% 24-26 +0.11% | beats VEC in 0/3
+   FC1     mean +0.20% median -0.87% win 38% | held 23.5 bars / 2.87 days | per day held +0.07% | eras 19-21 +0.30% 22-23 +0.11% 24-26 +0.16% | beats VEC in 0/3
+   ATR0.5  mean +0.08% median +0.86% win 57% | held 10.6 bars / 1.29 days | per day held +0.06% | eras 19-21 +0.11% 22-23 +0.07% 24-26 +0.05% | beats VEC in 0/3
+   ATR1    mean +0.16% median -0.79% win 41% | held 19.1 bars / 2.34 days | per day held +0.07% | eras 19-21 +0.25% 22-23 +0.09% 24-26 +0.11% | beats VEC in 0/3
+   ATR1.5  mean +0.24% median -0.96% win 34% | held 26.2 bars / 3.21 days | per day held +0.07% | eras 19-21 +0.35% 22-23 +0.11% 24-26 +0.19% | beats VEC in 0/3
+   ATR2    mean +0.27% median -1.01% win 31% | held 31.7 bars / 3.90 days | per day held +0.07% | eras 19-21 +0.44% 22-23 +0.06% 24-26 +0.22% | beats VEC in 0/3
+   CH2     mean +0.05% median -0.51% win 37% | held 12.6 bars / 1.54 days | per day held +0.03% | eras 19-21 +0.06% 22-23 +0.05% 24-26 +0.04% | beats VEC in 0/3
+   CH3     mean +0.13% median -0.71% win 35% | held 21.9 bars / 2.69 days | per day held +0.05% | eras 19-21 +0.23% 22-23 +0.08% 24-26 +0.05% | beats VEC in 0/3
+
+sc 1h TOP FIFTH: 1,302 trades (median run 9.5%)
+   VEC     mean +3.86% median -5.45% win 31% | held 60.1 bars / 12.45 days | per day held +0.31% | eras 2024H1 -0.16% 2024H2 +12.52% 2025H1 +4.08% 2025H2 +8.33% 2026H1 +0.66% 2026H2 -2.64%
+   FC0.5   mean +0.34% median -3.28% win 47% | held 21.8 bars / 4.47 days | per day held +0.08% | eras 2024H1 +0.37% 2024H2 +2.42% 2025H1 -0.06% 2025H2 +1.00% 2026H1 +0.30% 2026H2 -1.53% | beats VEC in 2/6
+   FC0.75  mean +0.88% median -4.70% win 40% | held 28.6 bars / 5.92 days | per day held +0.15% | eras 2024H1 +0.31% 2024H2 +2.47% 2025H1 +0.71% 2025H2 +1.63% 2026H1 +1.63% 2026H2 -1.51% | beats VEC in 3/6
+   FC1     mean +1.44% median -5.07% win 36% | held 33.6 bars / 6.96 days | per day held +0.21% | eras 2024H1 +0.68% 2024H2 +2.84% 2025H1 +1.81% 2025H2 +2.74% 2026H1 +1.64% 2026H2 -1.18% | beats VEC in 3/6
+   ATR0.5  mean +0.03% median +3.33% win 65% | held 11.1 bars / 2.23 days | per day held +0.01% | eras 2024H1 +0.37% 2024H2 +1.00% 2025H1 -0.27% 2025H2 +0.04% 2026H1 +0.59% 2026H2 -1.17% | beats VEC in 2/6
+   ATR1    mean +0.28% median -2.29% win 50% | held 19.1 bars / 3.94 days | per day held +0.07% | eras 2024H1 +0.46% 2024H2 +2.23% 2025H1 +0.12% 2025H2 +0.38% 2026H1 +0.78% 2026H2 -1.80% | beats VEC in 3/6
+   ATR1.5  mean +0.51% median -4.60% win 41% | held 25.8 bars / 5.33 days | per day held +0.09% | eras 2024H1 +1.12% 2024H2 +2.43% 2025H1 +0.09% 2025H2 +1.29% 2026H1 +0.52% 2026H2 -1.61% | beats VEC in 2/6
+   ATR2    mean +0.89% median -5.20% win 36% | held 30.9 bars / 6.37 days | per day held +0.14% | eras 2024H1 -0.01% 2024H2 +2.95% 2025H1 +0.65% 2025H2 +1.89% 2026H1 +1.51% 2026H2 -1.79% | beats VEC in 3/6
+   CH2     mean +0.25% median -2.41% win 36% | held 10.0 bars / 1.97 days | per day held +0.13% | eras 2024H1 -0.37% 2024H2 +1.37% 2025H1 +0.07% 2025H2 -0.27% 2026H1 +0.37% 2026H2 +0.13% | beats VEC in 1/6
+   CH3     mean +0.75% median -3.25% win 35% | held 18.7 bars / 3.76 days | per day held +0.20% | eras 2024H1 -1.54% 2024H2 +2.00% 2025H1 +0.47% 2025H2 +1.08% 2026H1 +1.48% 2026H2 -0.22% | beats VEC in 2/6
+
+sc 1h all flips: 6,498 trades (median run 4.3%)
+   VEC     mean +1.08% median -3.11% win 25% | held 47.7 bars / 9.93 days | per day held +0.11% | eras 2024H1 -0.20% 2024H2 +3.52% 2025H1 +1.74% 2025H2 +2.86% 2026H1 +0.87% 2026H2 -2.51%
+   FC0.5   mean -0.04% median -1.80% win 46% | held 14.8 bars / 3.11 days | per day held -0.01% | eras 2024H1 -0.40% 2024H2 +0.35% 2025H1 -0.01% 2025H2 +0.55% 2026H1 +0.08% 2026H2 -0.92% | beats VEC in 1/6
+   FC0.75  mean +0.12% median -2.56% win 37% | held 19.6 bars / 4.13 days | per day held +0.03% | eras 2024H1 -0.57% 2024H2 +0.47% 2025H1 +0.17% 2025H2 +0.86% 2026H1 +0.53% 2026H2 -1.06% | beats VEC in 1/6
+   FC1     mean +0.32% median -2.78% win 33% | held 23.5 bars / 4.93 days | per day held +0.06% | eras 2024H1 -0.45% 2024H2 +0.59% 2025H1 +0.56% 2025H2 +1.32% 2026H1 +0.74% 2026H2 -1.24% | beats VEC in 1/6
+   ATR0.5  mean -0.12% median +1.69% win 58% | held 8.9 bars / 1.88 days | per day held -0.07% | eras 2024H1 -0.57% 2024H2 +0.02% 2025H1 -0.10% 2025H2 +0.28% 2026H1 +0.04% 2026H2 -0.65% | beats VEC in 1/6
+   ATR1    mean -0.01% median -2.19% win 43% | held 15.7 bars / 3.31 days | per day held -0.00% | eras 2024H1 -0.53% 2024H2 +0.32% 2025H1 +0.16% 2025H2 +0.55% 2026H1 +0.19% 2026H2 -0.96% | beats VEC in 1/6
+   ATR1.5  mean +0.10% median -2.69% win 35% | held 21.2 bars / 4.47 days | per day held +0.02% | eras 2024H1 -0.31% 2024H2 +0.51% 2025H1 +0.29% 2025H2 +0.88% 2026H1 +0.42% 2026H2 -1.36% | beats VEC in 1/6
+   ATR2    mean +0.26% median -2.91% win 30% | held 25.5 bars / 5.34 days | per day held +0.05% | eras 2024H1 -0.43% 2024H2 +0.66% 2025H1 +0.70% 2025H2 +1.12% 2026H1 +0.80% 2026H2 -1.65% | beats VEC in 1/6
+   CH2     mean -0.02% median -1.55% win 34% | held 10.6 bars / 2.18 days | per day held -0.01% | eras 2024H1 -0.20% 2024H2 +0.35% 2025H1 -0.17% 2025H2 +0.32% 2026H1 +0.12% 2026H2 -0.58% | beats VEC in 1/6
+   CH3     mean +0.27% median -2.14% win 32% | held 18.8 bars / 3.88 days | per day held +0.07% | eras 2024H1 -0.60% 2024H2 +0.95% 2025H1 +0.34% 2025H2 +0.85% 2026H1 +0.58% 2026H2 -0.91% | beats VEC in 1/6
+
+sc 4h TOP FIFTH: 312 trades (median run 19.9%)
+   VEC     mean +14.81% median -8.59% win 33% | held 60.4 bars / 44.15 days | per day held +0.34% | eras 2024H2 +16.81% 2025H1 +34.60% 2025H2 +32.05% 2026H1 +1.12% 2026H2 -10.17%
+   FC0.5   mean +4.54% median -0.76% win 50% | held 21.9 bars / 16.14 days | per day held +0.28% | eras 2024H2 +2.61% 2025H1 +10.84% 2025H2 +8.75% 2026H1 +4.37% 2026H2 -4.96% | beats VEC in 2/5
+   FC0.75  mean +5.76% median -6.81% win 42% | held 29.1 bars / 21.38 days | per day held +0.27% | eras 2024H2 +5.66% 2025H1 +12.99% 2025H2 +10.00% 2026H1 +3.95% 2026H2 -4.36% | beats VEC in 2/5
+   FC1     mean +6.05% median -7.75% win 37% | held 35.2 bars / 25.85 days | per day held +0.23% | eras 2024H2 +8.42% 2025H1 +12.60% 2025H2 +11.58% 2026H1 +3.32% 2026H2 -5.53% | beats VEC in 2/5
+   ATR0.5  mean +1.58% median +3.45% win 82% | held 5.3 bars / 3.94 days | per day held +0.40% | eras 2024H2 +1.38% 2025H1 +3.88% 2025H2 +1.29% 2026H1 +1.19% 2026H2 -0.00% | beats VEC in 2/5
+   ATR1    mean +1.56% median +6.65% win 69% | held 9.2 bars / 6.87 days | per day held +0.23% | eras 2024H2 +2.57% 2025H1 +3.41% 2025H2 +1.56% 2026H1 +1.50% 2026H2 -1.20% | beats VEC in 2/5
+   ATR1.5  mean +1.98% median +8.93% win 60% | held 13.2 bars / 9.81 days | per day held +0.20% | eras 2024H2 +2.78% 2025H1 +4.55% 2025H2 +2.61% 2026H1 +2.55% 2026H2 -2.83% | beats VEC in 2/5
+   ATR2    mean +3.18% median +10.99% win 55% | held 17.0 bars / 12.55 days | per day held +0.25% | eras 2024H2 +6.69% 2025H1 +6.44% 2025H2 +4.85% 2026H1 +3.43% 2026H2 -5.22% | beats VEC in 2/5
+   CH2     mean +2.53% median -3.30% win 38% | held 9.3 bars / 6.83 days | per day held +0.37% | eras 2024H2 +2.27% 2025H1 +4.35% 2025H2 +5.32% 2026H1 +2.97% 2026H2 -2.68% | beats VEC in 2/5
+   CH3     mean +2.07% median -4.47% win 37% | held 18.3 bars / 13.38 days | per day held +0.15% | eras 2024H2 +5.05% 2025H1 +3.13% 2025H2 +7.78% 2026H1 -0.50% 2026H2 -4.36% | beats VEC in 1/5
+
+sc 4h all flips: 1,555 trades (median run 8.7%)
+   VEC     mean +5.49% median -5.86% win 25% | held 47.4 bars / 34.70 days | per day held +0.16% | eras 2024H2 +8.48% 2025H1 +12.80% 2025H2 +12.34% 2026H1 +1.28% 2026H2 -7.07%
+   FC0.5   mean +0.93% median -0.77% win 47% | held 13.5 bars / 9.93 days | per day held +0.09% | eras 2024H2 -0.23% 2025H1 +3.05% 2025H2 +3.45% 2026H1 +1.50% 2026H2 -3.77% | beats VEC in 2/5
+   FC0.75  mean +1.25% median -4.39% win 39% | held 18.0 bars / 13.19 days | per day held +0.09% | eras 2024H2 +1.19% 2025H1 +3.31% 2025H2 +4.50% 2026H1 +1.08% 2026H2 -4.15% | beats VEC in 1/5
+   FC1     mean +1.44% median -4.98% win 34% | held 21.9 bars / 16.04 days | per day held +0.09% | eras 2024H2 +2.34% 2025H1 +3.24% 2025H2 +5.22% 2026H1 +0.86% 2026H2 -4.50% | beats VEC in 1/5
+   ATR0.5  mean +0.37% median +2.38% win 75% | held 4.4 bars / 3.24 days | per day held +0.11% | eras 2024H2 +0.17% 2025H1 +1.15% 2025H2 +0.59% 2026H1 +0.81% 2026H2 -1.07% | beats VEC in 1/5
+   ATR1    mean +0.34% median +3.67% win 60% | held 7.9 bars / 5.81 days | per day held +0.06% | eras 2024H2 -0.19% 2025H1 +1.11% 2025H2 +1.20% 2026H1 +1.22% 2026H2 -2.00% | beats VEC in 1/5
+   ATR1.5  mean +0.44% median +1.01% win 50% | held 11.0 bars / 8.11 days | per day held +0.05% | eras 2024H2 +0.27% 2025H1 +1.83% 2025H2 +1.74% 2026H1 +1.27% 2026H2 -3.27% | beats VEC in 1/5
+   ATR2    mean +0.92% median -3.40% win 44% | held 13.9 bars / 10.19 days | per day held +0.09% | eras 2024H2 +1.30% 2025H1 +2.89% 2025H2 +2.67% 2026H1 +1.45% 2026H2 -4.00% | beats VEC in 2/5
+   CH2     mean +0.54% median -2.61% win 36% | held 9.8 bars / 7.10 days | per day held +0.08% | eras 2024H2 +1.00% 2025H1 +1.95% 2025H2 +1.82% 2026H1 +0.81% 2026H2 -3.01% | beats VEC in 1/5
+   CH3     mean +0.62% median -3.59% win 33% | held 17.2 bars / 12.54 days | per day held +0.05% | eras 2024H2 +1.48% 2025H1 +2.51% 2025H2 +3.13% 2026H1 +0.12% 2026H2 -4.15% | beats VEC in 1/5
