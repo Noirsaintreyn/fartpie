@@ -4341,3 +4341,13 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  top forecast fifth. Books (live rules otherwise; Rey: judge the whole book), 740 verdict vs base (ratio order):
  B1 forecast-vol order (highest first) replaces the ratio order; B2 combined order = ratio percentile + forecast percentile (each vs the trailing 12 months of candidates); B3 ratio order, skip the bottom
  forecast fifth (trailing 12m cut).
+824 RESULTS (xs/report_824.log; 16,384 flips with forecast + run). The forecast FINDS big movers but picking them FAILS.
+ Forecast vs the flip's run (MFE) Spearman +0.24 (+0.27 / +0.23 / +0.24 by era), vs |ret| +0.38; the ratio vs run only +0.05. Median run by forecast fifth 1.23 / 1.43 / 1.75 / 2.21 / 3.32%;
+ the year's biggest movers (top-10% run) sit in the top forecast fifth 35% of the time (random 20%), top two fifths 60%.
+ Books vs base +34.2% / 1.73 / -15.6% (49.9 | 22.4 | 30.2): B1 forecast order +18.7% / 1.06 / -36.5% (42.7 | 23.6 | -1.3), P 0%; B2 ratio + forecast +20.1% / 1.08 / -21.2% (48.3 | 17.3 | 2.0), P 0%;
+ B3 ratio order skipping the bottom forecast fifth +32.3% / 1.64 / -17.8% (36.4 | 26.5 | 32.9), 2/3 eras, P 32% -> all FAIL. READ: high-forecast flips move more BOTH ways; the ratio order picks better.
+825 DECLARED (Rey, Dec 22: "forecasting a day's volatility doesn't measure how much of it the vector captures - directly forecast the vector flip's volatility"). Train on the FLIP's own move, not stock vol.
+ Ledger: 811 R8 (rolling ridge on the flip's return, last 300 exited flips) failed (+26.2%, rank corr -0.009). New: targets RUN = log MFE (how far the flip ran before its exit) and CAPTURE = the trade return.
+ Features at the flip close (f782 + 823): ATRP15, DATRP, HAR RV d / w / m, SPYRV, RVOL15, PUSH15, STR15, BULL1H, DBULL, WBULL, RS5, D20, D50, D200, RATIO, h1, TOD. Standardised OLS, rolling: refit monthly on
+ flips that exited before the month and entered in the prior 12 months. Spearman with the realised run / capture by era. Books vs base (740 verdict): C1 order by predicted RUN; C2 order by predicted CAPTURE;
+ C3 ratio order, skip the bottom fifth of predicted CAPTURE (trailing 12m cut).
