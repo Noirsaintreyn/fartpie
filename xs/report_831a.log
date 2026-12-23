@@ -1,0 +1,12 @@
+A1 sub-$5 ($vol >= 500k, 2022+): 1424 flips, flagged 40%; ATRP top-third cut 6.5%
+  ATRP top third 22-23: flagged n  99 vs  26 | +10% 69% vs 46% | +30% 53% vs 27% | +100% 22% vs 19% | mean trade +32% vs +3% ok
+  ATRP top third 24-26: flagged n 226 vs 124 | +10% 65% vs 56% | +30% 48% vs 31% | +100% 23% vs 16% | mean trade +18% vs +10% ok
+  ATRP rest      22-23: flagged n  65 vs 191 | +10% 66% vs 46% | +30% 34% vs 18% | +100% 12% vs 3% | mean trade +2% vs +2% ok
+  ATRP rest      24-26: flagged n 179 vs 514 | +10% 58% vs 42% | +30% 35% vs 20% | +100% 16% vs 4% | mean trade +14% vs +0% ok
+  A1 -> ADD +1 point
+
+A2 large-cap flip grade (taken trades 3751, with RUNTOP 91%):
+  19-21: current 4-5 minus 0-1 +0.62pp | with RUNTOP 5-6 minus 0-1 +0.31pp (n top 180)
+  22-23: current 4-5 minus 0-1 +0.66pp | with RUNTOP 5-6 minus 0-1 +0.56pp (n top 246)
+  24-26: current 4-5 minus 0-1 +0.28pp | with RUNTOP 5-6 minus 0-1 +0.37pp (n top 368)
+  A2 -> do not add

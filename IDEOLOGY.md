@@ -4430,3 +4430,10 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
     (22d realised up / down semivariance), YZ22 / PK22 (Yang-Zhang, Parkinson), JUMP (1 - bipower / realised variance, 22d), VOV (std / mean of |r|, 22d), SKEW60, BMAX (daily vol x sqrt(the stock's median
     flip length over its last 5 flips, pooled if none) x sqrt(2/pi) = expected Brownian high over a typical vector leg). Universes: sub-$5 daily (scored 2022+) and large-cap 15m/1h (828 M0 + these daily inputs
     at the prior close). An input HELPS a universe if it raises both Spearman and the top-fifth catch vs M0 in >= 2 scored eras (sub-$5: both 22-23 and 24-26).
+831 RESULTS (xs/report_831a.log, xs/report_831b_sub5.log, xs/report_831b_lc.log).
+ A1 sub-$5 scorecard +1 for a top-two-fifths run forecast: PASSES - inside both ATRP groups and both eras flagged flips reach +30% and +100% more often: ATRP top third 22-23 +30% 53 vs 27%, +100% 22 vs 19%;
+    24-26 48 vs 31%, 23 vs 16%; rest 22-23 34 vs 18%, 12 vs 3%; 24-26 35 vs 20%, 16 vs 4% (1,424 flips with $vol >= $500k, 2022+). -> ADD (Rey asked to add it).
+ A2 large-cap flip grade + RUNTOP: top minus bottom 19-21 +0.31 vs +0.62pp, 22-23 +0.56 vs +0.66, 24-26 +0.37 vs +0.28 -> do not add (fails 22-23; the flip grade shows return, and run does not turn into return).
+ B new inputs: NONE helps either universe. Sub-$5 (2,474 scored; M0 rho +0.29 / +0.23, catch 43 / 35%): every input within +-0.01 rho, ALL together -0.03. Large caps (16,510; M0 +0.28 / +0.30 / +0.35,
+    catch 33 / 41 / 37%): GJR, semivariances, YZ, Parkinson, jumps, vol-of-vol, skew, Brownian max all within +-0.01; ALL -0.01 to -0.04. READ: ATRP + HAR RV already carry the vol information; GJR / range
+    estimators are the same signal; the Fractal-X reach design was already null (591-596). The forecast is at its ceiling for vol-type inputs.

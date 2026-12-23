@@ -1,0 +1,13 @@
+
+==== LARGE CAPS 15m/1h: scored by every variant 16,510 ====
+  M0 (current inputs)    19-21 rho +0.284 catch 33% | 22-23 rho +0.296 catch 41% | 24-26 rho +0.350 catch 37%
+  +GJR                   19-21 rho +0.280 (-0.003) catch 34% | 22-23 rho +0.294 (-0.002) catch 39% | 24-26 rho +0.350 (-0.000) catch 37% -> no
+  +RSUP                  19-21 rho +0.273 (-0.011) catch 31% | 22-23 rho +0.296 (+0.000) catch 39% | 24-26 rho +0.350 (-0.001) catch 37% -> no
+  +RSDN                  19-21 rho +0.281 (-0.003) catch 33% | 22-23 rho +0.298 (+0.002) catch 41% | 24-26 rho +0.351 (+0.000) catch 37% -> no
+  +YZ22                  19-21 rho +0.278 (-0.005) catch 33% | 22-23 rho +0.291 (-0.005) catch 40% | 24-26 rho +0.351 (+0.001) catch 37% -> no
+  +PK22                  19-21 rho +0.278 (-0.006) catch 33% | 22-23 rho +0.293 (-0.003) catch 40% | 24-26 rho +0.345 (-0.006) catch 37% -> no
+  +JUMP                  19-21 rho +0.283 (-0.000) catch 34% | 22-23 rho +0.295 (-0.000) catch 40% | 24-26 rho +0.349 (-0.001) catch 37% -> no
+  +VOV                   19-21 rho +0.281 (-0.002) catch 34% | 22-23 rho +0.295 (-0.001) catch 40% | 24-26 rho +0.350 (-0.000) catch 37% -> no
+  +SKEW60                19-21 rho +0.276 (-0.007) catch 33% | 22-23 rho +0.294 (-0.002) catch 40% | 24-26 rho +0.350 (-0.000) catch 38% -> no
+  +BMAX                  19-21 rho +0.276 (-0.007) catch 34% | 22-23 rho +0.296 (+0.000) catch 41% | 24-26 rho +0.350 (-0.001) catch 37% -> no
+  +ALL                   19-21 rho +0.248 (-0.035) catch 31% | 22-23 rho +0.283 (-0.013) catch 39% | 24-26 rho +0.340 (-0.010) catch 37% -> no
