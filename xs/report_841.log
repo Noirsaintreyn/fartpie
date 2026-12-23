@@ -1,0 +1,32 @@
+
+lc 15m top fifth: 10,185 trades, mean +0.24% | median forecast 3.6% | median initial risk 1.7% (0.46x the forecast)
+   WINNER               32% | P&L share +54% | mean +5.11% | run 7.2% vs forecast 3.6% | risk 1.9% | bars to peak 71, peak to exit 25 | gave back 3.7% from the peak
+   NO JUMP              48% | P&L share -33% | mean -2.08% | run 0.5% vs forecast 3.6% | risk 1.5% | bars to peak 2, peak to exit 7 | gave back 2.3% from the peak
+   PARTIAL              14% | P&L share -8% | mean -1.86% | run 2.5% vs forecast 3.6% | risk 1.8% | bars to peak 17, peak to exit 20 | gave back 4.0% from the peak
+   JUMP THEN GIVEBACK    6% | P&L share -4% | mean -2.14% | run 5.0% vs forecast 3.6% | risk 2.0% | bars to peak 26, peak to exit 26 | gave back 6.7% from the peak
+   regime SPY > 50d          no : n 3853, mean +0.25%, win 34%, gave back after the jump 8%, no jump 44% | yes: n 6332, mean +0.24%, win 31%, gave back after the jump 6%, no jump 51%
+   regime VIX > its 20d avg  no : n 5198, mean +0.42%, win 33%, gave back after the jump 6%, no jump 49% | yes: n 4987, mean +0.06%, win 31%, gave back after the jump 7%, no jump 47%
+
+lc 1h top fifth: 2,742 trades, mean +0.91% | median forecast 7.3% | median initial risk 2.9% (0.39x the forecast)
+   WINNER               33% | P&L share +58% | mean +10.25% | run 13.5% vs forecast 7.4% | risk 3.2% | bars to peak 68, peak to exit 24 | gave back 7.3% from the peak
+   NO JUMP              48% | P&L share -31% | mean -3.74% | run 1.2% vs forecast 7.3% | risk 2.6% | bars to peak 3, peak to exit 7 | gave back 4.5% from the peak
+   PARTIAL              13% | P&L share -8% | mean -3.30% | run 5.2% vs forecast 7.4% | risk 3.5% | bars to peak 17, peak to exit 18 | gave back 8.1% from the peak
+   JUMP THEN GIVEBACK    6% | P&L share -4% | mean -3.62% | run 9.8% vs forecast 7.3% | risk 3.5% | bars to peak 26, peak to exit 25 | gave back 13.6% from the peak
+   regime SPY > 50d          no : n 1050, mean +0.84%, win 34%, gave back after the jump 8%, no jump 42% | yes: n 1692, mean +0.96%, win 32%, gave back after the jump 5%, no jump 51%
+   regime VIX > its 20d avg  no : n 1441, mean +1.29%, win 34%, gave back after the jump 6%, no jump 47% | yes: n 1301, mean +0.50%, win 32%, gave back after the jump 5%, no jump 49%
+
+sc 1h top fifth: 1,302 trades, mean +3.86% | median forecast 19.6% | median initial risk 7.4% (0.37x the forecast)
+   WINNER               31% | P&L share +62% | mean +31.21% | run 39.7% vs forecast 19.9% | risk 8.1% | bars to peak 67, peak to exit 31 | gave back 23.3% from the peak
+   NO JUMP              53% | P&L share -30% | mean -8.92% | run 2.9% vs forecast 19.4% | risk 7.0% | bars to peak 3, peak to exit 11 | gave back 11.0% from the peak
+   PARTIAL              11% | P&L share -5% | mean -7.55% | run 13.8% vs forecast 19.4% | risk 7.7% | bars to peak 14, peak to exit 22 | gave back 19.4% from the peak
+   JUMP THEN GIVEBACK    5% | P&L share -3% | mean -9.25% | run 26.7% vs forecast 19.2% | risk 9.2% | bars to peak 20, peak to exit 33 | gave back 32.9% from the peak
+   regime SPY > 50d          no : n 399, mean +0.86%, win 26%, gave back after the jump 6%, no jump 57% | yes: n 903, mean +5.18%, win 34%, gave back after the jump 4%, no jump 51%
+   regime VIX > its 20d avg  no : n 744, mean +3.47%, win 31%, gave back after the jump 5%, no jump 53% | yes: n 558, mean +4.37%, win 32%, gave back after the jump 4%, no jump 53%
+
+sc 4h top fifth: 312 trades, mean +14.81% | median forecast 43.4% | median initial risk 12.8% (0.30x the forecast)
+   WINNER               33% | P&L share +72% | mean +73.21% | run 88.2% vs forecast 44.4% | risk 13.5% | bars to peak 71, peak to exit 31 | gave back 49.5% from the peak
+   NO JUMP              50% | P&L share -22% | mean -14.43% | run 5.6% vs forecast 43.1% | risk 12.4% | bars to peak 2, peak to exit 10 | gave back 19.7% from the peak
+   PARTIAL              12% | P&L share -4% | mean -11.47% | run 30.7% vs forecast 43.3% | risk 12.3% | bars to peak 22, peak to exit 23 | gave back 41.0% from the peak
+   JUMP THEN GIVEBACK    4% | P&L share -2% | mean -15.81% | run 59.5% vs forecast 34.8% | risk 13.5% | bars to peak 28, peak to exit 21 | gave back 83.2% from the peak
+   regime SPY > 50d          no : n 87, mean +11.92%, win 32%, gave back after the jump 3%, no jump 54% | yes: n 225, mean +15.93%, win 33%, gave back after the jump 4%, no jump 49%
+   regime VIX > its 20d avg  no : n 189, mean +15.91%, win 34%, gave back after the jump 3%, no jump 50% | yes: n 123, mean +13.13%, win 32%, gave back after the jump 7%, no jump 51%

@@ -4568,3 +4568,29 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  lc 15m +0.035 ATR (top) / -0.009 / -0.051, every era (top +0.03-0.04, bottom -0.01 to -0.08); lc 1h +0.18 / +0.10 / +0.06; sc 1h +0.39 / +0.08 / -0.09; sc 4h +1.58 / +0.54 / +0.17.
  Win rate rises too (lc 15m 32% vs 18%); the median stays negative (positive-skew trades). Mechanism: the vector stop sits a fixed ~0.35 ATR under the level, while the
  upside scales with the forecast, so a bigger expected run is a better payoff for the same risk. Small per trade on 15m large caps; large on 1h and sub-$5.
+
+841 (Dec 23 2026, Rey: "we know direction, we have jump, how is it wrong" - regimes allowed only to split the analysis). DIAGNOSTIC of where the top fifth loses.
+ Each top-fifth trade (12m ridge, out of sample) is sorted into: NO JUMP (run < half the forecast), JUMP THEN GIVEBACK (run >= the forecast, vector exit <= 0),
+ PARTIAL (in between, exit <= 0), WINNER (exit > 0). Reported: shares, P&L contribution, initial risk (flip close - vector stop, % and in multiples of the forecast),
+ bars to the peak vs bars from the peak to the exit, giveback from the peak. Split by regime: SPY above / below its 50-day and VIX above / below its 20-day average.
+841 RESULTS (xs/report_841.log). The top fifth is NOT losing to giveback after the jump; it loses to flips that never jump.
+ NO JUMP is 48-53% of top-fifth trades in every book: the run tops out at 0.5% (lc 15m, forecast 3.6%) / 1.2% (lc 1h) / 2.9% (sc 1h) / 5.6% (sc 4h), the peak comes
+ 2-3 bars after the flip and the vector stops them out ~7-11 bars later; they cost 22-33% of the gross P&L. JUMP THEN GIVEBACK is only 4-6% of trades (2-4% of P&L).
+ WINNERS (31-33%) peak ~70 bars after the flip and give back a lot from the peak (lc 15m 3.7%, sc 4h 49.5%) but still net +5.1% / +10.3% / +31% / +73%.
+ Regimes barely move the failure rate (no-jump 44% vs 51% with SPY below / above its 50-day on lc 15m); VIX above its 20-day average shrinks the large-cap top fifth's
+ mean (lc 15m +0.06% vs +0.42%, lc 1h +0.50% vs +1.29%) through smaller winners, not more failures.
+ READ: size and side are right on average; what is missing is FOLLOW-THROUGH - about half the flips the model rates highest are false breaks that fail within a few bars.
+
+842 (Dec 23 2026, follows 841). CONFIRMATION ENTRY: the failed flips peak within 2-3 bars while winners take ~70 bars to peak, so waiting for the flip to follow through
+ should skip most no-jump flips at a small cost to winners. Enter at the close of the first bar that confirms, while the vector is still bull; no confirmation before the
+ vector exits = no trade. Exit unchanged (vector). PRIMARY: C1 = a close above the flip bar's high; C2 = a close >= the flip close + 0.5 x ATR14 of the flip timeframe.
+ Grid (shape only): C3 = + 1.0 ATR. Compared with entering at the flip on the same top-fifth flips (and all flips for reference): trades taken, mean net per trade, win rate,
+ total P&L, return per day held, by era / half-year. Adopt for the channel if mean per trade is higher overall and in >= 2 of 3 eras (large caps) / >= 4 of 6 half-years
+ (sub-$5), in >= 3 of 4 books, with the top fifth's total P&L no more than 20% lower.
+842 RESULTS (xs/report_842.log). PASS (3 of 4 books) for both primaries; C2 slightly better. Top fifth, mean net per trade, confirmation vs entering at the flip:
+ lc 15m C2 +0.34% vs +0.24% (eras +0.32/+0.40/+0.32 vs +0.24/+0.23/+0.26, 3/3), takes 71%, total 99%, win 37% vs 32%.
+ lc 1h C2 +1.06% vs +0.91% (3/3), takes 73%, total 85%.   sc 1h C2 +5.07% vs +3.86% (4/6 half-years), takes 71%, total 94%.
+ sc 4h C2 +17.06% vs +14.81% overall but only 2/5 half-years (worse in 2026), total 84% -> fails there.
+ All flips (reference): lc 15m +0.10% vs +0.01% a trade (every era, total 5x), lc 1h +0.48% vs +0.37%, sc 1h +1.58% vs +1.08%: the confirmation helps every flip, not only the top fifth.
+ READ: the missing piece was follow-through. Waiting for a close 0.5 ATR above the flip close skips ~30% of flips, mostly the no-jump false breaks, and costs little of
+ the winners (they peak ~70 bars later). Not yet tested inside the large-cap BOOK (slots, options-ratio order, breaker) - needed before it touches live trading.
