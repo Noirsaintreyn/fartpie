@@ -4471,3 +4471,15 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  Same flips as 828 (16,368 of the 17,032 book candidates matched): port rho +0.28 vs M0 +0.24 (eras 0.30/0.25/0.29 vs 0.19/0.21/0.28); top fifth median 3.0% vs 0.9% (M0 2.4% vs 0.9%); +2% 60 vs 29%.
  sc 1h / 4h: identical to 833 (rho +0.28 / +0.28; 4h top fifth median 19.9% vs 3.8%, +30% 41 vs 15%, +100% 16 vs 1%).
  Seed ledger for the live nightly refit: wt_main/live_data/expmove_seed.parquet (flips exiting since Sep 2025).
+
+835 (Dec 22 2026, Rey: "maybe a ml model on the big move flips"). Does a nonlinear model rank the big-move flips better than the live ridge?
+ Same flips and inputs as 834 (large caps 15m / 1h on premarket+RTH bars, sub-$5 1h / 4h), same 12-month rolling window refit monthly, target log(1 + run).
+ Model: gradient-boosted trees (sklearn HistGradientBoosting), settings fixed before the run (200 trees, learning rate 0.05, 15 leaves, >= 50 flips per leaf, L2 1.0), no tuning.
+ Mechanism to look for: interactions the ridge cannot see (e.g. a wide flip bar matters more when ATR is high or the stock is far below its 200-day).
+ Scores per book x tf: Spearman with the run, catch of the top-10% runs in the top fifth, median run top vs bottom fifth, by era / half-year; plus an equal blend of the two ranks.
+ Replace the ridge only if the trees beat it on rho in every era / half-year AND on the top-fifth median run, in at least 3 of the 4 books.
+835 RESULTS (xs/report_835.log). FAIL: the trees lose to the ridge in all 4 books; the live ridge stays.
+ lc 15m: ridge rho +0.340 / trees +0.333 / blend +0.354; top-fifth median 2.0% / 1.8% / 1.9%.   lc 1h: +0.287 / +0.231 / +0.281; 4.2% / 3.6% / 4.1%.
+ sc 1h: +0.278 / +0.223 / +0.272; 9.5% / 8.2% / 9.2%.   sc 4h: +0.281 / +0.233 / +0.282; 19.9% / 16.9% / 19.2%; +100% in the top fifth 16% / 15% / 16%.
+ READ: no interaction the trees find survives a 12-month window; with a few thousand flips a year the extra flexibility fits noise (worst on the smallest sets, 1h large cap and sub-$5).
+ The blend's small rho gain on lc 15m does not reach the top fifth (where the channel picks), so it is not used.
