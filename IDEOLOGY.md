@@ -4317,3 +4317,12 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  Books vs base +34.2% / Sh 1.73 / DD -15.6%: PRIORITY analyst-up +34.9% / 1.75 / -17.0% (1/3 eras, P 55%); SKIP analyst-down +33.0% / 1.73 / -22.0% (P 49%); PRIORITY news +21.1% / 1.20 / -21.9% (P 0%).
  Why news-first hurts: 71% of candidates share an entry time, so priority decides who gets the slot; news-first swapped ~600 trades - the news flips it let in averaged -0.09%, the higher-ratio flips they
  displaced +0.66%. READ: the book's stock-specific edge is the options-ratio order (attention as measured by options activity); analyst and news narratives do not add to it and override it badly.
+
+823 DECLARED (Rey, Dec 22: "if volatility is relatively easy to model the timeframe isn't the difference maker - model volatility per flip rather than per day"). Ledger: 135 vol-target 1/ATRP on the sub-$5 book
+ ~ equal (inside noise); never tested on the live large-cap book with a per-flip forecast.
+ TARGET per flip = the trade's own volatility: std of 15m log returns from the flip to the vector exit (>= 3 bars; 15m cache to 2026-09-15).
+ PREDICTORS at the flip close: the vector's stop distance at the flip ((close - (level - 0.35 ATR)) / close, on the trade's own 15m / 1h bars), ATRP15, daily ATR% (DATRP), HAR of the stock's daily realised
+ variance from 15m bars (prior day, 5-day, 22-day means), market vol (SPYRV). Model: OLS of log flip-vol on the logs, ROLLING - refit monthly on flips that EXITED before the month and entered in the prior
+ 12 months (Rey Dec 17: train on a recent rolling lookback). Forecast quality: Spearman(pred, realised) and vs ATRP15 alone, by era (19-21 / 22-23 / 24-26).
+ USE in the book (live rules: 6 slots, ratio order, 8% breaker; total exposure capped at 100%): S1 EQUAL-RISK = weight (1/6) x clip(trailing-12m median forecast / this forecast, 0.5, 2);
+ S2 EQUAL-STOP-RISK = same with the stop distance in place of the forecast. 740 verdict vs base (equal weight). Info: return per unit of forecast vol by forecast quintile (tells whether equal risk should help).
