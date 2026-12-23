@@ -1,0 +1,56 @@
+
+lc 15m: 50,923 flips scored by every model (2018-02 ->)
+   R6      rho +0.329 [19-21 +0.33 22-23 +0.35 24-26 +0.29] | catch 44% | top-fifth median 1.9% +2% 49% | P(better than R12) 0%
+   R12     rho +0.340 [19-21 +0.34 22-23 +0.36 24-26 +0.31] | catch 45% | top-fifth median 2.0% +2% 50%
+   R24     rho +0.342 [19-21 +0.35 22-23 +0.36 24-26 +0.31] ALL ERAS | catch 45% | top-fifth median 1.9% +2% 49% | P(better than R12) 87%
+   MLP6    rho +0.319 [19-21 +0.33 22-23 +0.34 24-26 +0.29] | catch 42% | top-fifth median 1.8% +2% 48% | P(better than R12) 0%
+   MLP12   rho +0.339 [19-21 +0.35 22-23 +0.35 24-26 +0.31] | catch 44% | top-fifth median 1.9% +2% 48% | P(better than R12) 44%
+   MLP24   rho +0.349 [19-21 +0.36 22-23 +0.38 24-26 +0.32] ALL ERAS | catch 47% | top-fifth median 2.0% +2% 50% | P(better than R12) 97%
+   HYB6    rho +0.333 [19-21 +0.35 22-23 +0.35 24-26 +0.30] | catch 43% | top-fifth median 1.9% +2% 48% | P(better than R12) 6%
+   HYB12   rho +0.347 [19-21 +0.36 22-23 +0.36 24-26 +0.32] | catch 45% | top-fifth median 1.9% +2% 49% | P(better than R12) 96%
+   HYB24   rho +0.359 [19-21 +0.37 22-23 +0.38 24-26 +0.33] ALL ERAS | catch 46% | top-fifth median 2.0% +2% 50% | P(better than R12) 100%
+   HCLS12  rho +0.330 [19-21 +0.33 22-23 +0.35 24-26 +0.31] | catch 43% | top-fifth median 1.8% +2% 48% | P(better than R12) 18%
+   LOG12   rho +0.346 [19-21 +0.36 22-23 +0.36 24-26 +0.31] ALL ERAS | catch 46% | top-fifth median 2.0% +2% 49% | P(better than R12) 94%
+   BLEND   rho +0.357 [19-21 +0.37 22-23 +0.37 24-26 +0.32] ALL ERAS | catch 46% | top-fifth median 2.0% +2% 50% | P(better than R12) 100%
+
+lc 1h: 13,710 flips scored by every model (2018-03 ->)
+   R6      rho +0.258 [19-21 +0.25 22-23 +0.29 24-26 +0.23] | catch 39% | top-fifth median 3.7% +2% 65% | P(better than R12) 0%
+   R12     rho +0.287 [19-21 +0.29 22-23 +0.30 24-26 +0.27] | catch 42% | top-fifth median 4.2% +2% 67%
+   R24     rho +0.293 [19-21 +0.30 22-23 +0.30 24-26 +0.27] | catch 43% | top-fifth median 4.3% +2% 68% | P(better than R12) 91%
+   MLP6    rho +0.247 [19-21 +0.25 22-23 +0.26 24-26 +0.23] | catch 39% | top-fifth median 3.7% +2% 65% | P(better than R12) 0%
+   MLP12   rho +0.273 [19-21 +0.29 22-23 +0.26 24-26 +0.26] | catch 42% | top-fifth median 3.9% +2% 66% | P(better than R12) 4%
+   MLP24   rho +0.288 [19-21 +0.30 22-23 +0.29 24-26 +0.27] | catch 43% | top-fifth median 4.1% +2% 67% | P(better than R12) 56%
+   HYB6    rho +0.267 [19-21 +0.27 22-23 +0.28 24-26 +0.25] | catch 41% | top-fifth median 3.8% +2% 66% | P(better than R12) 1%
+   HYB12   rho +0.290 [19-21 +0.30 22-23 +0.29 24-26 +0.27] | catch 43% | top-fifth median 4.1% +2% 68% | P(better than R12) 65%
+   HYB24   rho +0.301 [19-21 +0.31 22-23 +0.32 24-26 +0.27] ALL ERAS | catch 45% | top-fifth median 4.2% +2% 67% | P(better than R12) 94%
+   HCLS12  rho +0.199 [19-21 +0.15 22-23 +0.26 24-26 +0.24] | catch 29% | top-fifth median 2.9% +2% 58% | P(better than R12) 0%
+   LOG12   rho +0.296 [19-21 +0.31 22-23 +0.30 24-26 +0.27] | catch 43% | top-fifth median 4.2% +2% 68% | P(better than R12) 89%
+   BLEND   rho +0.302 [19-21 +0.31 22-23 +0.31 24-26 +0.28] ALL ERAS | catch 43% | top-fifth median 4.2% +2% 68% | P(better than R12) 100%
+
+sc 1h: 6,498 flips scored by every model (2024-04 ->)
+   R6      rho +0.256 [2024H1 +0.25 2024H2 +0.26 2025H1 +0.24 2025H2 +0.25 2026H1 +0.26 2026H2 +0.28] | catch 38% | top-fifth median 8.9% +30% 22% +100% 5% | P(better than R12) 0%
+   R12     rho +0.278 [2024H1 +0.25 2024H2 +0.27 2025H1 +0.29 2025H2 +0.27 2026H1 +0.29 2026H2 +0.29] | catch 41% | top-fifth median 9.5% +30% 23% +100% 5%
+   R24     rho +0.279 [2024H1 +0.25 2024H2 +0.27 2025H1 +0.29 2025H2 +0.28 2026H1 +0.30 2026H2 +0.29] | catch 39% | top-fifth median 9.6% +30% 23% +100% 5% | P(better than R12) 60%
+   MLP6    rho +0.256 [2024H1 +0.27 2024H2 +0.25 2025H1 +0.25 2025H2 +0.27 2026H1 +0.28 2026H2 +0.26] | catch 35% | top-fifth median 8.9% +30% 21% +100% 4% | P(better than R12) 2%
+   MLP12   rho +0.265 [2024H1 +0.27 2024H2 +0.26 2025H1 +0.29 2025H2 +0.27 2026H1 +0.29 2026H2 +0.28] | catch 37% | top-fifth median 9.5% +30% 22% +100% 5% | P(better than R12) 12%
+   MLP24   rho +0.270 [2024H1 +0.27 2024H2 +0.26 2025H1 +0.28 2025H2 +0.27 2026H1 +0.29 2026H2 +0.28] | catch 36% | top-fifth median 9.4% +30% 22% +100% 5% | P(better than R12) 16%
+   HYB6    rho +0.262 [2024H1 +0.30 2024H2 +0.28 2025H1 +0.28 2025H2 +0.27 2026H1 +0.28 2026H2 +0.26] | catch 38% | top-fifth median 9.6% +30% 22% +100% 5% | P(better than R12) 8%
+   HYB12   rho +0.264 [2024H1 +0.30 2024H2 +0.28 2025H1 +0.29 2025H2 +0.26 2026H1 +0.28 2026H2 +0.28] | catch 38% | top-fifth median 9.4% +30% 22% +100% 5% | P(better than R12) 7%
+   HYB24   rho +0.274 [2024H1 +0.30 2024H2 +0.28 2025H1 +0.30 2025H2 +0.28 2026H1 +0.29 2026H2 +0.28] | catch 40% | top-fifth median 9.7% +30% 23% +100% 5% | P(better than R12) 31%
+   HCLS12  rho +0.195 [2024H1 +0.14 2024H2 +0.12 2025H1 +0.28 2025H2 +0.28 2026H1 +0.28 2026H2 +0.28] | catch 33% | top-fifth median 8.6% +30% 19% +100% 3% | P(better than R12) 0%
+   LOG12   rho +0.275 [2024H1 +0.22 2024H2 +0.26 2025H1 +0.29 2025H2 +0.28 2026H1 +0.30 2026H2 +0.30] | catch 39% | top-fifth median 9.2% +30% 22% +100% 5% | P(better than R12) 35%
+   BLEND   rho +0.278 [2024H1 +0.27 2024H2 +0.28 2025H1 +0.29 2025H2 +0.27 2026H1 +0.29 2026H2 +0.29] | catch 40% | top-fifth median 9.6% +30% 22% +100% 5% | P(better than R12) 54%
+
+sc 4h: 1,555 flips scored by every model (2024-08 ->)
+   R6      rho +0.222 [2024H2 +0.32 2025H1 +0.22 2025H2 +0.19 2026H1 +0.19 2026H2 +0.24] | catch 34% | top-fifth median 15.9% +30% 36% +100% 13% | P(better than R12) 2%
+   R12     rho +0.281 [2024H2 +0.30 2025H1 +0.29 2025H2 +0.29 2026H1 +0.28 2026H2 +0.23] | catch 40% | top-fifth median 19.9% +30% 41% +100% 16%
+   R24     rho +0.263 [2024H2 +0.30 2025H1 +0.30 2025H2 +0.34 2026H1 +0.25 2026H2 +0.22] | catch 42% | top-fifth median 19.7% +30% 39% +100% 17% | P(better than R12) 10%
+   MLP6    rho +0.226 [2024H2 +0.24 2025H1 +0.24 2025H2 +0.22 2026H1 +0.33 2026H2 +0.15] | catch 40% | top-fifth median 17.4% +30% 38% +100% 16% | P(better than R12) 6%
+   MLP12   rho +0.215 [2024H2 +0.25 2025H1 +0.26 2025H2 +0.29 2026H1 +0.28 2026H2 +0.08] | catch 34% | top-fifth median 17.2% +30% 38% +100% 13% | P(better than R12) 1%
+   MLP24   rho +0.254 [2024H2 +0.25 2025H1 +0.23 2025H2 +0.34 2026H1 +0.34 2026H2 +0.15] | catch 38% | top-fifth median 16.1% +30% 37% +100% 14% | P(better than R12) 16%
+   HYB6    rho +0.260 [2024H2 +0.30 2025H1 +0.29 2025H2 +0.25 2026H1 +0.32 2026H2 +0.18] | catch 39% | top-fifth median 17.6% +30% 38% +100% 15% | P(better than R12) 18%
+   HYB12   rho +0.254 [2024H2 +0.31 2025H1 +0.28 2025H2 +0.29 2026H1 +0.33 2026H2 +0.18] | catch 40% | top-fifth median 18.8% +30% 38% +100% 16% | P(better than R12) 12%
+   HYB24   rho +0.279 [2024H2 +0.31 2025H1 +0.30 2025H2 +0.33 2026H1 +0.33 2026H2 +0.21] | catch 40% | top-fifth median 19.5% +30% 40% +100% 16% | P(better than R12) 50%
+   HCLS12  rho +0.116 [2024H2 +0.13 2025H1 -0.05 2025H2 +0.17 2026H1 +0.26 2026H2 +0.20] | catch 26% | top-fifth median 11.8% +30% 28% +100% 9% | P(better than R12) 0%
+   LOG12   rho +0.272 [2024H2 +0.23 2025H1 +0.33 2025H2 +0.35 2026H1 +0.29 2026H2 +0.18] | catch 37% | top-fifth median 20.0% +30% 39% +100% 14% | P(better than R12) 38%
+   BLEND   rho +0.288 [2024H2 +0.33 2025H1 +0.30 2025H2 +0.32 2026H1 +0.32 2026H2 +0.21] | catch 37% | top-fifth median 18.4% +30% 39% +100% 14% | P(better than R12) 81%

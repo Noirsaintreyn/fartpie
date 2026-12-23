@@ -1,0 +1,32 @@
+
+lc 15m BEAR flips: 51,965
+   6m: scored 50,923 | rho +0.305 [19-21 +0.29 22-23 +0.34 24-26 +0.27] | median drop top fifth 1.6% vs bottom 0.3% | reach -2%: 45% vs 15%
+  12m: scored 50,923 | rho +0.319 [19-21 +0.31 22-23 +0.34 24-26 +0.29] | median drop top fifth 1.7% vs bottom 0.3% | reach -2%: 46% vs 14%
+       short P&L to the vector exit, after costs, top fifth     : mean -0.45% median -1.21% | 19-21 -0.49% (25% win, n 4268) 22-23 -0.11% (29% win, n 2545) 24-26 -0.67% (28% win, n 3373)
+       short P&L to the vector exit, after costs, all bear flips: mean -0.24% median -0.62% | 19-21 -0.25% (21% win, n 21338) 22-23 -0.13% (24% win, n 12723) 24-26 -0.32% (25% win, n 16862)
+       short P&L to the vector exit, after costs, bottom fifth  : mean -0.18% median -0.40% | 19-21 -0.22% (14% win, n 4268) 22-23 -0.21% (17% win, n 2545) 24-26 -0.10% (21% win, n 3373)
+  24m: scored 50,923 | rho +0.330 [19-21 +0.33 22-23 +0.35 24-26 +0.30] | median drop top fifth 1.8% vs bottom 0.3% | reach -2%: 47% vs 14%
+
+lc 1h BEAR flips: 14,081
+   6m: scored 13,711 | rho +0.233 [19-21 +0.22 22-23 +0.27 24-26 +0.21] | median drop top fifth 3.0% vs bottom 0.9% | reach -2%: 60% vs 33%
+  12m: scored 13,711 | rho +0.253 [19-21 +0.23 22-23 +0.27 24-26 +0.25] | median drop top fifth 3.1% vs bottom 0.8% | reach -2%: 61% vs 32%
+       short P&L to the vector exit, after costs, top fifth     : mean -1.13% median -2.36% | 19-21 -1.51% (21% win, n 1119) 22-23 -0.61% (29% win, n 690) 24-26 -1.04% (26% win, n 934)
+       short P&L to the vector exit, after costs, all bear flips: mean -0.46% median -1.23% | 19-21 -0.47% (21% win, n 5593) 22-23 -0.19% (27% win, n 3451) 24-26 -0.63% (25% win, n 4667)
+       short P&L to the vector exit, after costs, bottom fifth  : mean -0.18% median -0.79% | 19-21 -0.19% (18% win, n 1119) 22-23 -0.17% (24% win, n 691) 24-26 -0.17% (21% win, n 934)
+  24m: scored 13,711 | rho +0.273 [19-21 +0.26 22-23 +0.27 24-26 +0.27] | median drop top fifth 3.3% vs bottom 0.9% | reach -2%: 62% vs 32%
+
+sc 1h BEAR flips: 6,896
+   6m: scored 6,580 | rho +0.208 [2024H1 +0.22 2024H2 +0.10 2025H1 +0.17 2025H2 +0.25 2026H1 +0.27 2026H2 +0.22] | median drop top fifth 7.8% vs bottom 2.4% | reach -20%: 23% vs 10%
+  12m: scored 6,580 | rho +0.230 [2024H1 +0.22 2024H2 +0.14 2025H1 +0.21 2025H2 +0.28 2026H1 +0.27 2026H2 +0.25] | median drop top fifth 8.2% vs bottom 2.3% | reach -20%: 26% vs 8%
+       short P&L to the vector exit, after costs, top fifth     : mean -7.48% median -5.38% | 2024H1 -64.62% (36% win, n 101) 2024H2 -1.29% (26% win, n 209) 2025H1 -3.01% (23% win, n 247) 2025H2 -3.58% (24% win, n 245) 2026H1 -2.43% (30% win, n 260) 2026H2 -3.17% (30% win, n 256)
+       short P&L to the vector exit, after costs, all bear flips: mean -2.02% median -3.11% | 2024H1 -13.71% (29% win, n 504) 2024H2 -1.19% (26% win, n 1043) 2025H1 -0.92% (25% win, n 1233) 2025H2 -1.89% (22% win, n 1223) 2026H1 -1.43% (24% win, n 1299) 2026H2 +0.11% (29% win, n 1278)
+       short P&L to the vector exit, after costs, bottom fifth  : mean -0.55% median -1.93% | 2024H1 -1.08% (30% win, n 101) 2024H2 -0.75% (27% win, n 209) 2025H1 -1.20% (18% win, n 247) 2025H2 -0.75% (21% win, n 245) 2026H1 -0.63% (18% win, n 260) 2026H2 +0.75% (26% win, n 256)
+  24m: scored 6,580 | rho +0.239 [2024H1 +0.22 2024H2 +0.14 2025H1 +0.22 2025H2 +0.27 2026H1 +0.27 2026H2 +0.29] | median drop top fifth 8.2% vs bottom 2.3% | reach -20%: 25% vs 8%
+
+sc 4h BEAR flips: 1,869
+   6m: scored 1,623 | rho +0.085 [2024H2 +0.23 2025H1 -0.09 2025H2 +0.04 2026H1 +0.10 2026H2 +0.13] | median drop top fifth 10.0% vs bottom 5.8% | reach -20%: 28% vs 24%
+  12m: scored 1,623 | rho +0.175 [2024H2 +0.19 2025H1 +0.13 2025H2 +0.21 2026H1 +0.19 2026H2 +0.16] | median drop top fifth 13.0% vs bottom 5.7% | reach -20%: 38% vs 18%
+       short P&L to the vector exit, after costs, top fifth     : mean -7.25% median -10.56% | 2024H2 -7.23% (23% win, n 57) 2025H1 -8.95% (17% win, n 65) 2025H2 -9.18% (21% win, n 72) 2026H1 -5.59% (35% win, n 74) 2026H2 -5.09% (21% win, n 58)
+       short P&L to the vector exit, after costs, all bear flips: mean -4.25% median -6.40% | 2024H2 -3.49% (21% win, n 282) 2025H1 -3.15% (24% win, n 322) 2025H2 -5.03% (22% win, n 360) 2026H1 -3.70% (28% win, n 371) 2026H2 -5.97% (16% win, n 288)
+       short P&L to the vector exit, after costs, bottom fifth  : mean -2.05% median -3.48% | 2024H2 -2.81% (19% win, n 57) 2025H1 -0.18% (28% win, n 65) 2025H2 -2.86% (21% win, n 72) 2026H1 -2.36% (25% win, n 75) 2026H2 -2.01% (24% win, n 58)
+  24m: scored 1,623 | rho +0.173 [2024H2 +0.19 2025H1 +0.10 2025H2 +0.22 2026H1 +0.19 2026H2 +0.13] | median drop top fifth 12.4% vs bottom 4.7% | reach -20%: 35% vs 18%

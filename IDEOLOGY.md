@@ -4509,3 +4509,26 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  P: pooling only helps lc 1h (+0.007, P 82%); worse elsewhere. META: the filtered top fifth is worse than the ridge's own top tenth in all four (e.g. sc 4h median 16.1% vs 20.1%).
  READ: with this target (run to the vector exit) the linear model on the daily state + flip bar is close to what the data supports; the only extra information is in
   the bar path before the flip, worth ~0.02 rho on 15m large caps and 4h sub-$5. Not worth a torch model in the live worker for that; revisit with more data.
+
+837 (Dec 23 2026, Rey: "test a lookback for some, they may need recent data, and maybe nn + bi lstm, I think we have a lead but we're modeling the data wrong somewhere ... and does this add shorts").
+ Same flips and walk-forward as 836 (monthly refit, train only on flips that exited before the test month). Pre-flip sequence now in ATR units (return / ATR, range / ATR,
+ log volume vs its 20-bar median, (close - level) / ATR, vector state +1 / 0 / -1), 32 bars.
+ A LOOKBACK: train windows 6, 12 and 24 months for the ridge, the neural net (MLP) and the hybrid below. Do the nets want more (or more recent) data than the ridge?
+ B HYBRID nn + BiLSTM: a bidirectional LSTM (16 units each way) over the pre-flip bars, joined with an MLP on the ridge inputs; 10 epochs, fixed; 2 seeds averaged
+   (836b showed seed noise). C "MODELED WRONG?": (1) the target. The channel picks the top fifth, so train the hybrid and a logistic on "run in the top fifth of the window"
+   instead of the run size; (2) blend: average rank of ridge and hybrid.
+ D SHORTS: the same expected-move ridge on BEAR flips (vector flips bear; run = close / lowest low until the vector flips back bull - 1; P&L = short from the flip close to the
+   close of the bar that ends the bear state, minus 2bp large caps / 20bp sub-$5). Adds shorts only if rho >= 0.20 in every era / half-year AND the top-fifth shorts average
+   > 0 after costs in >= 2 of 3 eras (large caps) / >= 4 of 6 half-years (sub-$5) and beat all bear flips.
+ Pass for A-C as 836 (beat the 12m ridge on rho in every era AND top-fifth median in >= 3 of 4 books, bootstrap P >= 80%); per-book wins reported as leads.
+837 RESULTS (xs/report_837s.log A-C, 837d.log D). A-C FAIL the rule (top-fifth median never improves); D: does NOT add shorts.
+ A lookback: 6 months is worse for every model in every book. The nets want MORE data: 24m is their best window. Ridge 24m vs 12m: lc 15m .342 vs .340, lc 1h .293 vs .287,
+   sc 1h .279 vs .278, sc 4h .263 vs .281.
+ B hybrid MLP + BiLSTM: 24m best. lc 15m .359 (every era, P 100%), lc 1h .301 (every era, P 94%), sc 1h .274 (< .278), sc 4h .279 (= .281).
+   But the top fifth does not move: lc 15m median 2.0% vs 2.0%, +2% 50 vs 50%; lc 1h 4.2% vs 4.2%. The gain is in sorting the middle of the distribution.
+ C target: the BiLSTM trained on "top fifth of the window" is worse everywhere (lc 1h .199, sc 4h .116); a logistic on that label is about the ridge (lc 15m .346, 1h .296,
+   top fifth unchanged). Blend ridge12 + hybrid12: lc 15m .357, lc 1h .302 (every era, P 100%), sc 1h .278, sc 4h .288 (P 81%, top-fifth median 18.4% vs 19.9%).
+ READ: five model classes and three windows land on the same top fifth. The cap is the information in the inputs, not the model; more flexible models only re-sort the middle.
+ D shorts (bear flips): the ridge ranks the size of the drop (rho lc 15m .319 / lc 1h .253 / sc 1h .230 / sc 4h .175; 24m slightly better on large caps), but shorting to the
+   vector exit loses on every set and the top fifth loses MORE: lc 15m -0.45% a trade (25-29% win) vs -0.24% all bear flips; lc 1h -1.13% vs -0.46%; sc 1h -7.5% vs -2.0%;
+   sc 4h -7.3% vs -4.3%. The big drops are bought back before the vector flips bull (large caps drift up; sub-$5 squeeze). Fails both conditions.
