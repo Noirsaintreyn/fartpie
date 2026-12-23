@@ -4444,3 +4444,11 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  READ: the big runs come fast (inside the first session) and the vector gives most of it back - the case for a quick take-profit vehicle (options) on top-fifth flips. Untested: (1) a real scalp exit rule
  (a forecast-scaled target / first-day trail, measured on the stock first); (2) option P&L - needs option prices / IV history (ThetaData trial ended); top-fifth names carry high IV, which prices part of the move.
  ALSO DEPLOYED Dec 22: sub-$5 grade +1 for the expected-move forecast (runfc.py; 831 A1); report_card no longer crashes without a reach curve in daily_base5_ref.json.
+
+833 DECLARED (Rey, Dec 22: "test it on sub 5 1h and 4h"). The expected-move (run) model on sub-$5 INTRADAY vector flips. Data limit: Yahoo 1h bars go back 730 days (the old 3y lowpx_1h file is gone), so flips
+ ~Dec 2024 -> Dec 2026; with the 12m rolling window only ~2026 is scored (Rey's 2019-21 / 2018 + 2022+ split is not possible here). Names: every name in the 772 + 809 daily files with a close < $5 in the last 2 years.
+ Bars: 1h RTH (Yahoo 60m, prepost off); 4h = RTH bars ending 13:30 / 16:00 built from the 1h. Flips: vector bull flips (same state machine) with flip close < $5 and 20d median daily $vol >= $500k; exit at the
+ close of the bar that ends the bull state; run = highest high after the flip bar up to the exit / flip close - 1.
+ Inputs: the daily set at the prior close (ATR%, daily RV d/w/m, D20 / D50 / D200, R5, R20, log price, log $vol) + flip bar: range / ATR(14) on that timeframe, volume vs the median of its prior 20 bars, hour of day,
+ (close - vector level) / ATR. Model = ridge on log(1 + run), 12m rolling window refit monthly (min 150); info variant 6m window (scores more months).
+ Scores: Spearman with log run; share of the top-10% runs caught in the top fifth (random 20%); median run and share reaching +30% / +100% in the top vs bottom fifth; daily sub-$5 (829/830) for reference.
