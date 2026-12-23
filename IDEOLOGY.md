@@ -4652,3 +4652,15 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  TF trapped at the flip (climax volume, close in the lower half): right sign in all four books on means (lc 15m -0.26 vs +0.25, lc 1h -0.42 vs +0.94, sc 1h +1.3 vs +4.0,
   sc 4h +9.6 vs +15.1; all flips sc 4h -0.6 vs +5.8, 4/4) but only 2-6% of flips, too few per year to confirm - a skip candidate for the forward log, not admitted.
  GOOD + C2 vs C2: lc 15m +0.23 vs +0.34, lc 1h +0.94 vs +1.06 (worse); sc 1h +6.4 vs +5.1 (3/6), sc 4h +29.2 vs +17.2 (3/5): fails the 3-of-4 rule.
+
+846 (Dec 23 2026, Rey: "find one way to define if a flip is real, think of each path we went to unlock more edge"). Every edge so far came from measuring the flip in its
+ OWN units (vol failed as stock vol, worked as the flip's run; the options ratio measures participation in that flip); every overlay judged by an outside yardstick failed
+ (843-845). 841: false flips top out at ~14% of their forecast within 2-3 bars; winners run ~2x the forecast. DEFINITION: a flip is REAL once a close (vector still bull)
+ reaches flip close x (1 + 0.25 x its forecast run) - progress measured in the flip's expected move, not in bar ATR. Entry at that close, vector exit; no such close before
+ the vector exits = not real, no trade. Grid for shape: 0.10 / 0.50 of the forecast. Same top fifth / all flips, costs as 842; bear years 2018 and 2022 shown apart.
+ ADOPT (replaces C2 in the channel) if, in >= 3 of 4 books: mean per trade above C2's, in most non-bear years (large caps) / half-years (sub-$5), AND total P&L >= 90% of C2's.
+846 RESULTS (xs/report_846.log). The DEFINITION works, the trade does not improve: FAIL vs C2 (0 of 4 books meet all three conditions).
+ REAL25 cuts the false flips among entries from ~48-53% to 14-16% (REAL50: 0%), and 38-40% of REAL entries end as winners, but waiting for it costs about what it saves:
+ mean per trade lc 15m +0.35% vs C2 +0.34% (5/7 years, total 86%); lc 1h +1.03 vs +1.06; sc 1h +5.86 vs +5.07 (5/6, total 89%); sc 4h +18.1 vs +17.1 (2/5, total 81%).
+ Median bars to REAL: 5 (lc 15m), 7 (lc 1h / sc 1h), 8 (sc 4h) vs 2-3 for C2. READ: certainty and entry price trade off one for one; C2 sits at the cheapest point.
+ REAL25 is a valid "this flip is real" marker (14% false) for conviction / adding size / options, not a better entry by itself.

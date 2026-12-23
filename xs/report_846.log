@@ -1,0 +1,56 @@
+
+lc 15m TOP FIFTH: 10,185 flips (no-jump 48%)
+   FLIP    taken 100% | no-jump among taken  48% | winners  32% | mean +0.24% | total  101% of C2 | median bars to confirm 0 | bear yrs 2018 +0.20% 2022 -0.06%
+   C2      taken  71% | no-jump among taken  28% | winners  37% | mean +0.34% | total  100% of C2 | median bars to confirm 2 | bear yrs 2018 +0.27% 2022 +0.02%
+   REAL10  taken  71% | no-jump among taken  27% | winners  37% | mean +0.34% | total  100% of C2 | median bars to confirm 2 | beats C2 in 4/7 non-bear periods | bear yrs 2018 +0.34% 2022 +0.04%
+   REAL25  taken  59% | no-jump among taken  14% | winners  39% | mean +0.35% | total   86% of C2 | median bars to confirm 5 | beats C2 in 5/7 non-bear periods | bear yrs 2018 +0.43% 2022 -0.03%
+   REAL50  taken  47% | no-jump among taken   0% | winners  39% | mean +0.30% | total   58% of C2 | median bars to confirm 14 | beats C2 in 4/7 non-bear periods | bear yrs 2018 +0.37% 2022 -0.10%
+
+lc 15m all flips: 50,923 flips (no-jump 50%)
+   FLIP    taken 100% | no-jump among taken  50% | winners  26% | mean +0.01% | total   20% of C2 | median bars to confirm 0 | bear yrs 2018 -0.12% 2022 -0.23%
+   C2      taken  65% | no-jump among taken  26% | winners  33% | mean +0.10% | total  100% of C2 | median bars to confirm 2 | bear yrs 2018 -0.09% 2022 -0.19%
+   REAL10  taken  67% | no-jump among taken  26% | winners  33% | mean +0.09% | total   92% of C2 | median bars to confirm 2 | beats C2 in 1/7 non-bear periods | bear yrs 2018 -0.08% 2022 -0.19%
+   REAL25  taken  56% | no-jump among taken  13% | winners  35% | mean +0.09% | total   79% of C2 | median bars to confirm 5 | beats C2 in 4/7 non-bear periods | bear yrs 2018 -0.08% 2022 -0.22%
+   REAL50  taken  45% | no-jump among taken   0% | winners  36% | mean +0.08% | total   59% of C2 | median bars to confirm 10 | beats C2 in 5/7 non-bear periods | bear yrs 2018 -0.10% 2022 -0.28%
+
+lc 1h TOP FIFTH: 2,742 flips (no-jump 48%)
+   FLIP    taken 100% | no-jump among taken  48% | winners  33% | mean +0.91% | total  118% of C2 | median bars to confirm 0 | bear yrs 2018 +0.82% 2022 -0.87%
+   C2      taken  73% | no-jump among taken  29% | winners  37% | mean +1.06% | total  100% of C2 | median bars to confirm 3 | bear yrs 2018 +1.33% 2022 -1.30%
+   REAL10  taken  73% | no-jump among taken  29% | winners  36% | mean +1.00% | total   94% of C2 | median bars to confirm 3 | beats C2 in 3/7 non-bear periods | bear yrs 2018 +1.16% 2022 -1.48%
+   REAL25  taken  61% | no-jump among taken  15% | winners  38% | mean +1.03% | total   81% of C2 | median bars to confirm 7 | beats C2 in 4/7 non-bear periods | bear yrs 2018 +1.73% 2022 -1.43%
+   REAL50  taken  47% | no-jump among taken   0% | winners  37% | mean +0.95% | total   58% of C2 | median bars to confirm 14 | beats C2 in 4/7 non-bear periods | bear yrs 2018 +1.09% 2022 -1.87%
+
+lc 1h all flips: 13,710 flips (no-jump 47%)
+   FLIP    taken 100% | no-jump among taken  47% | winners  29% | mean +0.37% | total  113% of C2 | median bars to confirm 0 | bear yrs 2018 -0.03% 2022 -0.58%
+   C2      taken  69% | no-jump among taken  26% | winners  35% | mean +0.48% | total  100% of C2 | median bars to confirm 3 | bear yrs 2018 -0.03% 2022 -0.84%
+   REAL10  taken  70% | no-jump among taken  26% | winners  35% | mean +0.46% | total   98% of C2 | median bars to confirm 3 | beats C2 in 3/7 non-bear periods | bear yrs 2018 -0.05% 2022 -0.86%
+   REAL25  taken  59% | no-jump among taken  13% | winners  36% | mean +0.48% | total   85% of C2 | median bars to confirm 6 | beats C2 in 4/7 non-bear periods | bear yrs 2018 -0.08% 2022 -0.90%
+   REAL50  taken  47% | no-jump among taken   0% | winners  38% | mean +0.47% | total   67% of C2 | median bars to confirm 11 | beats C2 in 4/7 non-bear periods | bear yrs 2018 -0.08% 2022 -1.06%
+
+sc 1h TOP FIFTH: 1,302 flips (no-jump 53%)
+   FLIP    taken 100% | no-jump among taken  53% | winners  31% | mean +3.86% | total  107% of C2 | median bars to confirm 0 | bear yrs 
+   C2      taken  71% | no-jump among taken  35% | winners  36% | mean +5.07% | total  100% of C2 | median bars to confirm 2 | bear yrs 
+   REAL10  taken  68% | no-jump among taken  31% | winners  36% | mean +5.15% | total   96% of C2 | median bars to confirm 4 | beats C2 in 2/6 non-bear periods | bear yrs 
+   REAL25  taken  55% | no-jump among taken  16% | winners  40% | mean +5.86% | total   89% of C2 | median bars to confirm 7 | beats C2 in 5/6 non-bear periods | bear yrs 
+   REAL50  taken  42% | no-jump among taken   0% | winners  41% | mean +6.36% | total   74% of C2 | median bars to confirm 15 | beats C2 in 4/6 non-bear periods | bear yrs 
+
+sc 1h all flips: 6,498 flips (no-jump 53%)
+   FLIP    taken 100% | no-jump among taken  53% | winners  25% | mean +1.08% | total  102% of C2 | median bars to confirm 0 | bear yrs 
+   C2      taken  67% | no-jump among taken  31% | winners  31% | mean +1.58% | total  100% of C2 | median bars to confirm 3 | bear yrs 
+   REAL10  taken  66% | no-jump among taken  30% | winners  31% | mean +1.52% | total   95% of C2 | median bars to confirm 3 | beats C2 in 2/6 non-bear periods | bear yrs 
+   REAL25  taken  53% | no-jump among taken  14% | winners  34% | mean +1.75% | total   88% of C2 | median bars to confirm 6 | beats C2 in 4/6 non-bear periods | bear yrs 
+   REAL50  taken  41% | no-jump among taken   0% | winners  36% | mean +1.85% | total   72% of C2 | median bars to confirm 11 | beats C2 in 4/6 non-bear periods | bear yrs 
+
+sc 4h TOP FIFTH: 312 flips (no-jump 51%)
+   FLIP    taken 100% | no-jump among taken  51% | winners  33% | mean +14.81% | total  119% of C2 | median bars to confirm 0 | bear yrs 
+   C2      taken  73% | no-jump among taken  33% | winners  39% | mean +17.06% | total  100% of C2 | median bars to confirm 2 | bear yrs 
+   REAL10  taken  69% | no-jump among taken  29% | winners  40% | mean +17.07% | total   94% of C2 | median bars to confirm 4 | beats C2 in 2/5 non-bear periods | bear yrs 
+   REAL25  taken  56% | no-jump among taken  14% | winners  39% | mean +18.12% | total   81% of C2 | median bars to confirm 8 | beats C2 in 2/5 non-bear periods | bear yrs 
+   REAL50  taken  44% | no-jump among taken   0% | winners  39% | mean +15.87% | total   56% of C2 | median bars to confirm 21 | beats C2 in 1/5 non-bear periods | bear yrs 
+
+sc 4h all flips: 1,555 flips (no-jump 50%)
+   FLIP    taken 100% | no-jump among taken  50% | winners  25% | mean +5.49% | total  119% of C2 | median bars to confirm 0 | bear yrs 
+   C2      taken  68% | no-jump among taken  30% | winners  31% | mean +6.79% | total  100% of C2 | median bars to confirm 2 | bear yrs 
+   REAL10  taken  68% | no-jump among taken  29% | winners  30% | mean +6.53% | total   97% of C2 | median bars to confirm 2 | beats C2 in 1/5 non-bear periods | bear yrs 
+   REAL25  taken  55% | no-jump among taken  12% | winners  33% | mean +7.77% | total   92% of C2 | median bars to confirm 4 | beats C2 in 3/5 non-bear periods | bear yrs 
+   REAL50  taken  43% | no-jump among taken   0% | winners  34% | mean +7.91% | total   74% of C2 | median bars to confirm 8 | beats C2 in 2/5 non-bear periods | bear yrs 
