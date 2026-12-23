@@ -1,0 +1,4 @@
+('lc', '15m') seed 1: GRU rho +0.352 vs ridge +0.340 [19-21 +0.36 (ridge +0.34) 22-23 +0.35 (ridge +0.36) 24-26 +0.32 (ridge +0.31)] | top-fifth median 2.0% | avg of seeds 0-1 rho +0.360
+('lc', '15m') seed 2: GRU rho +0.359 vs ridge +0.340 [19-21 +0.37 (ridge +0.34) 22-23 +0.37 (ridge +0.36) 24-26 +0.32 (ridge +0.31)] | top-fifth median 2.0% | avg of seeds 0-2 rho +0.364
+('sc', '4h') seed 1: GRU rho +0.278 vs ridge +0.286 [2024H2 +0.33 (ridge +0.33) 2025H1 +0.30 (ridge +0.29) 2025H2 +0.30 (ridge +0.29) 2026H1 +0.32 (ridge +0.28) 2026H2 +0.23 (ridge +0.23)] | top-fifth median 19.9% | avg of seeds 0-1 rho +0.301
+('sc', '4h') seed 2: GRU rho +0.293 vs ridge +0.286 [2024H2 +0.34 (ridge +0.33) 2025H1 +0.32 (ridge +0.29) 2025H2 +0.31 (ridge +0.29) 2026H1 +0.32 (ridge +0.28) 2026H2 +0.22 (ridge +0.23)] | top-fifth median 19.7% | avg of seeds 0-2 rho +0.307

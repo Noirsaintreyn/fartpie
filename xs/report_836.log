@@ -1,0 +1,44 @@
+done sc 1h in 31s
+done sc 4h in 39s
+done lc 15m in 358s
+done lc 1h in 434s
+
+sc 1h: scored 6,492 (2024-04 ->)
+   ridge (live)           rho +0.279 [2024H1 +0.23 2024H2 +0.27 2025H1 +0.29 2025H2 +0.27 2026H1 +0.29 2026H2 +0.29] | catch 40% | median top 9.3% vs bottom 1.8%
+   M1 neural net          rho +0.259 [2024H1 +0.26 2024H2 +0.23 2025H1 +0.28 2025H2 +0.26 2026H1 +0.27 2026H2 +0.26] | catch 37% | median top 8.7% vs bottom 2.3% | P(better) 4%
+   M2 SVR                 rho +0.215 [2024H1 +0.18 2024H2 +0.18 2025H1 +0.24 2025H2 +0.20 2026H1 +0.25 2026H2 +0.21] | catch 33% | median top 8.5% vs bottom 2.6% | P(better) 0%
+   M3 GRU sequence        rho +0.261 [2024H1 +0.31 2024H2 +0.26 2025H1 +0.28 2025H2 +0.26 2026H1 +0.27 2026H2 +0.25] | catch 38% | median top 9.5% vs bottom 2.2% | P(better) 4%
+   F ridge + new inputs   rho +0.257 [2024H1 +0.23 2024H2 +0.18 2025H1 +0.27 2025H2 +0.26 2026H1 +0.30 2026H2 +0.29] | catch 38% | median top 8.2% vs bottom 2.0% | P(better) 1%
+   P pooled ridge         rho +0.256 [2024H1 +0.24 2024H2 +0.18 2025H1 +0.28 2025H2 +0.26 2026H1 +0.29 2026H2 +0.29] | catch 38% | median top 8.1% vs bottom 2.0% | P(better) 0%
+   ridge top tenth                  picks 658 (10%) | median run 10.9% | big-run share 23% | +30% 27% | +2% 84%
+   META filter (top fifth -> half)  picks 595 (9%) | median run 10.2% | big-run share 23% | +30% 25% | +2% 79%
+
+sc 4h: scored 1,501 (2024-09 ->)
+   ridge (live)           rho +0.286 [2024H2 +0.33 2025H1 +0.29 2025H2 +0.29 2026H1 +0.28 2026H2 +0.23] | catch 39% | median top 19.1% vs bottom 3.8%
+   M1 neural net          rho +0.269 [2024H2 +0.29 2025H1 +0.27 2025H2 +0.29 2026H1 +0.32 2026H2 +0.21] | catch 40% | median top 19.9% vs bottom 4.0% | P(better) 18%
+   M2 SVR                 rho +0.284 [2024H2 +0.24 2025H1 +0.31 2025H2 +0.35 2026H1 +0.26 2026H2 +0.28] | catch 41% | median top 20.7% vs bottom 4.9% | P(better) 51%
+   M3 GRU sequence        rho +0.308 [2024H2 +0.36 2025H1 +0.35 2025H2 +0.34 2026H1 +0.30 2026H2 +0.24] | catch 41% | median top 21.2% vs bottom 3.6% | P(better) 99%
+   F ridge + new inputs   rho +0.239 [2024H2 +0.23 2025H1 +0.26 2025H2 +0.27 2026H1 +0.26 2026H2 +0.18] | catch 37% | median top 16.1% vs bottom 4.4% | P(better) 0%
+   P pooled ridge         rho +0.274 [2024H2 +0.31 2025H1 +0.30 2025H2 +0.27 2026H1 +0.31 2026H2 +0.25] | catch 42% | median top 19.7% vs bottom 4.2% | P(better) 23%
+   ridge top tenth                  picks 165 (11%) | median run 20.1% | big-run share 19% | +30% 42% | +2% 89%
+   META filter (top fifth -> half)  picks 139 (9%) | median run 16.1% | big-run share 17% | +30% 36% | +2% 88%
+
+lc 15m: scored 50,923 (2018-02 ->)
+   ridge (live)           rho +0.340 [19-21 +0.34 22-23 +0.36 24-26 +0.31] | catch 45% | median top 2.0% vs bottom 0.3%
+   M1 neural net          rho +0.347 [19-21 +0.36 22-23 +0.36 24-26 +0.31] | catch 45% | median top 1.9% vs bottom 0.3% | P(better) 96%
+   M2 SVR                 rho +0.321 [19-21 +0.33 22-23 +0.34 24-26 +0.28] | catch 42% | median top 1.8% vs bottom 0.3% | P(better) 0%
+   M3 GRU sequence        rho +0.355 [19-21 +0.35 22-23 +0.37 24-26 +0.33] | catch 45% | median top 2.0% vs bottom 0.3% | P(better) 100%
+   F ridge + new inputs   rho +0.337 [19-21 +0.33 22-23 +0.35 24-26 +0.31] | catch 45% | median top 1.9% vs bottom 0.3% | P(better) 14%
+   P pooled ridge         rho +0.329 [19-21 +0.32 22-23 +0.35 24-26 +0.31] | catch 45% | median top 1.9% vs bottom 0.3% | P(better) 0%
+   ridge top tenth                  picks 5,338 (10%) | median run 2.3% | big-run share 27% | +30% 2% | +2% 54%
+   META filter (top fifth -> half)  picks 5,644 (11%) | median run 2.1% | big-run share 25% | +30% 1% | +2% 52%
+
+lc 1h: scored 13,710 (2018-03 ->)
+   ridge (live)           rho +0.287 [19-21 +0.29 22-23 +0.30 24-26 +0.27] | catch 42% | median top 4.2% vs bottom 0.9%
+   M1 neural net          rho +0.284 [19-21 +0.31 22-23 +0.27 24-26 +0.26] | catch 43% | median top 4.2% vs bottom 0.9% | P(better) 32%
+   M2 SVR                 rho +0.254 [19-21 +0.27 22-23 +0.24 24-26 +0.24] | catch 39% | median top 3.6% vs bottom 1.0% | P(better) 0%
+   M3 GRU sequence        rho +0.289 [19-21 +0.30 22-23 +0.29 24-26 +0.26] | catch 43% | median top 4.1% vs bottom 0.9% | P(better) 61%
+   F ridge + new inputs   rho +0.272 [19-21 +0.27 22-23 +0.28 24-26 +0.26] | catch 40% | median top 4.0% vs bottom 0.9% | P(better) 1%
+   P pooled ridge         rho +0.294 [19-21 +0.30 22-23 +0.30 24-26 +0.28] | catch 41% | median top 4.2% vs bottom 0.9% | P(better) 82%
+   ridge top tenth                  picks 1,558 (11%) | median run 4.8% | big-run share 24% | +30% 6% | +2% 69%
+   META filter (top fifth -> half)  picks 1,454 (11%) | median run 4.5% | big-run share 22% | +30% 5% | +2% 68%

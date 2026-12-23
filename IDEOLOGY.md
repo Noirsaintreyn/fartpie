@@ -4483,3 +4483,29 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  sc 1h: +0.278 / +0.223 / +0.272; 9.5% / 8.2% / 9.2%.   sc 4h: +0.281 / +0.233 / +0.282; 19.9% / 16.9% / 19.2%; +100% in the top fifth 16% / 15% / 16%.
  READ: no interaction the trees find survives a 12-month window; with a few thousand flips a year the extra flexibility fits noise (worst on the smallest sets, 1h large cap and sub-$5).
  The blend's small rho gain on lc 15m does not reach the top fifth (where the channel picks), so it is not used.
+
+836 (Dec 22 2026, Rey: "maybe something other than a gradient boosted tree", with two research notes: HAR baseline; trees / SVM / small nets / LSTM-GRU;
+ implied vol, Amihud illiquidity, pooling, meta-labeling, purged walk-forward). Same flips as 834; walk-forward monthly refit on the trailing 12 months, training only
+ on flips that EXITED before the test month (purged: no label overlaps the test month). Baseline = the live ridge (already HAR-shaped: RV day / week / month).
+ M1 neural net, same inputs: MLP 32-16, L2 1e-3, early stopping on the last 15% of the window (by time).
+ M2 SVR (RBF kernel, C 1, epsilon 0.1), same inputs, train capped at the latest 6,000 flips of the window.
+ M3 sequence net: a GRU (16 units) over the last 32 bars up to the flip bar (log return, range / ATR, log volume vs its 20-bar median, (close - level) / ATR, bull state)
+    joined with the ridge inputs; 12 epochs, fixed. The only model that sees the bar path before the flip.
+ F  ridge + inputs from the notes: Amihud illiquidity (20d mean |return| / $volume, log), VIX, VIX / VIX3M, VIX9D / VIX (prior close), bars since the previous bull flip,
+    bear-leg length and depth (log close / lowest low of the bear leg) before the flip.
+ P  pooled ridge (F inputs): large cap 15m + 1h together and sub-$5 1h + 4h together with a timeframe flag (more rows per fit).
+ META filter: inside the ridge's top fifth, a logistic classifier on the F inputs predicts "run in the top 10% of the training window"; keep the top half of the
+    candidates. Compared with the ridge's own top tenth (same count): median run and share of top-10% runs among the picks.
+ Scores: Spearman with the run, catch, top-fifth median run, by era / half-year; month-block bootstrap P(rho better than ridge).
+ Replace the ridge only if a model beats it on rho in every era / half-year AND on the top-fifth median, in >= 3 of 4 books, with bootstrap P >= 80%.
+ META replaces the top-fifth rule only if its picks beat the ridge's top tenth on median run and big-run share in >= 3 of 4 books.
+836 RESULTS (xs/report_836.log, 836b.log). FAIL overall: nothing beats the live ridge in >= 3 of 4 books; the ridge stays. One lead: the GRU on the pre-flip bar path.
+ rho vs the live ridge (lc 15m / lc 1h / sc 1h / sc 4h): ridge .340 / .287 / .279 / .286
+  M1 neural net .347 / .284 / .259 / .269   M2 SVR .321 / .254 / .215 / .284   M3 GRU .355 / .289 / .261 / .308
+  F ridge + new inputs .337 / .272 / .257 / .239   P pooled ridge .329 / .294 / .256 / .274
+ GRU seeds (836b): lc 15m .355 / .352 / .359 (3-seed average .364; every era above the ridge except seed 1 in 22-23), top-fifth median 2.0% = ridge 2.0%;
+  sc 4h .308 / .278 / .293 (average .307), top-fifth median 19.7-21.2% vs 19.1%. So +0.02 rho on those two sets, seed-sensitive on sc 4h, no gain on the 1h sets.
+ F: the notes' inputs (Amihud, VIX / VIX3M / VIX9D, bars since the last flip, bear-leg length / depth) LOWER rho in all four books: no information the daily state and flip bar lack.
+ P: pooling only helps lc 1h (+0.007, P 82%); worse elsewhere. META: the filtered top fifth is worse than the ridge's own top tenth in all four (e.g. sc 4h median 16.1% vs 20.1%).
+ READ: with this target (run to the vector exit) the linear model on the daily state + flip bar is close to what the data supports; the only extra information is in
+  the bar path before the flip, worth ~0.02 rho on 15m large caps and 4h sub-$5. Not worth a torch model in the live worker for that; revisit with more data.
