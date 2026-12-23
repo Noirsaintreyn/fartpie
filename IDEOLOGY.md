@@ -4392,3 +4392,11 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  COMBO +0.27 / +0.31 / +0.33 | 31 / 44 / 36%. M3 last 600 + the stock's own flip lookback +0.27 / +0.28 / +0.31 | 33 / 35 / 33% (adds nothing).
  READ: flip size is driven by slow-moving traits (the stock's vol level, flip volume, trend distance), so a short window only adds noise; splicing by flip type ties the 12m model; by the declared rule
  M0 stays best. Its top fifth catches ~40% of each year's biggest runs (2x random), median run 3.8% vs 0.8% in the bottom fifth.
+
+829 DECLARED (Rey, Dec 22: "is it better on small cap or large cap, and should I add it to my high prob system"). The 828 winner (M0: ridge, 12m window, monthly refit) on DAILY flips, same daily inputs for both:
+ ATR(14)%, daily RV (flip day / 5d / 22d means of r^2), volume vs its 20d median, log distance to SMA 20 / 50 / 200, 5d and 20d return, flip-bar range / ATR, opening gap, log price, log 20d $volume.
+ Target = log(1 + run), run = highest high after the flip day up to the exit / flip close - 1.
+ A) universes: S&P daily flips (tables695 'daily', close >= $5, S&P list, exits e682, 2017 ->) and the sub-$5 book's flips (flips772, 2019 ->; 12m window min 150 flips). Scores by era (2018 / 19-21 / 22-23 / 24-26):
+    Spearman with log run; share of each year's top-10% runs caught in the top fifth (random 20%); median run top vs bottom fifth. Large caps 15m/1h (828) for reference.
+ B) high-prob book = 697 B3 (frozen 695 selector top 20% + VIX relief gate, 6 slots, 4bp; the live bot uses the online learner - same universe and gate): H1 order the qualifying flips by predicted run instead of
+    score; H2 keep only qualifying flips whose predicted run is in the top half of the trailing 12 months. ADD only if 2018-26 Sharpe is higher, max DD no worse, and CAGR not lower in >= 2 of 19-21 / 22-23 / 24-26.
