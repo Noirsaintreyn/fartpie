@@ -5,7 +5,7 @@ Books
   LC  large cap    the large-cap screener's OPTIONS-RATIO names (live_screener's own rule), 15m and 1h vectors on premarket + RTH 15m bars read from
                    the screener's own store (live/{tk}_15m.parquet, same levels as #large-cap). Posts to #large-cap (LARGECAP_CHANNEL_ID).
                    No NEW buys from 14:00 ET (live_screener.pm_blocked rule).
-  NG  neg gamma    an LC early buy whose name/timeframe passes the signal-model gates (NEG: 15m, 20d options ratio >= 2 and prior-close net gamma < 0;
+  NG  (retired Dec 22 2026: the channel is now the expected-move channel, posted at the bar close by live_screener) was: an LC early buy whose name/timeframe passes the signal-model gates (NEG: 15m, 20d options ratio >= 2 and prior-close net gamma < 0;
                    PCV / P/C z / SKEW / CHARM via option_models.tags) is ALSO posted to the neg-gamma channel (NEGGAMMA_CHANNEL_ID), follow-ups too.
   SC  small cap    the sub-$5 watch list cross_watch builds each morning (price < $5, 20d median $vol >= $500k, ATRP >= the top-third cut), DAILY, 1h and
                    4h vectors on RTH bars. Posts to the small-cap channel (daily_small's channel). Open positions from the after-close daily BUY alert are
@@ -237,14 +237,9 @@ def chart(tk, tf, S, kind, price, B, pos):
         fig.tight_layout(); out = f'{LIVE}/fast_{tk}_{tf}_{kind}.png'; fig.savefig(out, facecolor=BG); return out
     except Exception as e: log('chart error', tk, str(e)[:80]); return None
 def ng_tags(tk, tf):
-    """neg-gamma channel gates for an LC name/timeframe (same calls live_screener.post_neg_gamma makes)."""
-    try:
-        import live_screener as LS, option_models as OM
-        ng = LS.neg_gamma_ok(tk)                                          # always called: it loads today's options ratios (NEGG) used just below, also for 1h
-        tg = ['NEG'] if tf == '15m' and ng else []
-        if (LS.NEGG['ratio'].get(tk) or 0) >= 1.5: tg += OM.tags(tk, tf)
-        return [OM.LABEL.get(k, k) for k in tg]
-    except Exception as e: log('ng tags', tk, str(e)[:60]); return []
+    """Dec 22 2026: the neg-gamma channel became the EXPECTED-MOVE channel (expmove.py). Its model scores the CLOSED flip bar (range, volume, distance to the level),
+    which a 5m early signal does not have yet, so early buys are no longer posted there: live_screener.post_neg_gamma posts the top-fifth flips at the bar close."""
+    return []
 
 # ---------------------------------------------------------------- data
 def _sess(x, first):
@@ -365,6 +360,9 @@ def step(B, U, st, X15, book='LC', dry=False, p5_fn=p5_all, post_fn=post, sink=N
                             if not dry: RG.log_cta_tag(tk, B, float(price), cg, f'fast_watch_{tf}')
                     except Exception as e: log('gate / cta line', str(e)[:60])
                 mid = post_fn(txt, png, reply_to=(pos or {}).get('msg') if kind != 'EARLY' else None, channel=ch)
+                if kind == 'SELL' and book == 'SC':                                                # Dec 22 2026: exit of a sub-$5 flip the expected-move channel posted (reply under it)
+                    try: import expmove as EM; EM.exit_post(f"sc|{tk}|{tf}", txt, [png] if png else [])
+                    except Exception as e: log('expmove exit', str(e)[:60])
                 if kind == 'EARLY' and new is not None:
                     new['msg'] = mid
                     if cfg['ng'] and (os.getenv('NEGGAMMA_CHANNEL_ID') or os.getenv('NEGGAMMA_WEBHOOK_URL')):

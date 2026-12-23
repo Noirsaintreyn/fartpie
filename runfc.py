@@ -51,7 +51,7 @@ def model(D, asof, cache=True):
     if cache:
         try:
             m = json.load(open(f))
-            if m.get('asof') == f"{asof:%Y-%m-%d}": return m
+            if m.get('asof') == f"{asof:%Y-%m-%d}" and 'cut80' in m: return m
         except Exception: pass
     R = flips(D, asof)
     if R.empty: return None
@@ -61,7 +61,7 @@ def model(D, asof, cache=True):
     A = X[tr].values; mu, sd = A.mean(0), A.std(0); sd[sd == 0] = 1; Az = np.c_[np.ones(len(A)), (A - mu) / sd]
     beta = np.linalg.solve(Az.T @ Az + np.eye(Az.shape[1]), Az.T @ y[tr].values)
     w = (R.t >= lo) & (R.t < asof) & X.notna().all(axis=1); P = np.c_[np.ones(w.sum()), (X[w].values - mu) / sd] @ beta
-    m = dict(asof=f"{asof:%Y-%m-%d}", n=int(tr.sum()), cut=float(np.quantile(P, TOP)), mu=mu.tolist(), sd=sd.tolist(), beta=beta.tolist())
+    m = dict(asof=f"{asof:%Y-%m-%d}", n=int(tr.sum()), cut=float(np.quantile(P, TOP)), cut80=float(np.quantile(P, .8)), mu=mu.tolist(), sd=sd.tolist(), beta=beta.tolist())
     try: os.makedirs(LIVE, exist_ok=True); json.dump(m, open(f, 'w'))
     except Exception: pass
     return m
@@ -74,4 +74,5 @@ def score(m, q, day=None):
     x = _x(feats(b)).iloc[-1]
     if x.isna().any(): return None
     p = float(np.r_[1.0, (x.values - np.array(m['mu'])) / np.array(m['sd'])] @ np.array(m['beta']))
-    return dict(run=float(np.expm1(p)), flag=bool(p >= m['cut']), cut_run=float(np.expm1(m['cut'])), n=m['n'])
+    c80 = m.get('cut80', float('inf'))                                     # Dec 22 2026: top fifth -> also posted to the expected-move channel
+    return dict(run=float(np.expm1(p)), flag=bool(p >= m['cut']), cut_run=float(np.expm1(m['cut'])), n=m['n'], top=bool(p >= c80), cut80_run=float(np.expm1(c80)))

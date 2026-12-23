@@ -265,6 +265,33 @@ def run_highprob():
     threading.Thread(target=loop, daemon=True).start(); log('high-prob job on')
 
 
+def run_expmove():
+    """Dec 22 2026 (Rey: "replace the neg gamma flips and add this small caps and large cap signals"): nightly refit of the expected-move models (expmove.py)
+    that pick the flips for the expected-move channel (the old neg-gamma channel). Builds at start-up if the models are older than the last close, then
+    weekdays at 18:10 ET (after the sub-$5 daily scan, reusing its daily bars). EXPMOVE_OFF=1 disables it."""
+    import threading
+    if os.environ.get('EXPMOVE_OFF') == '1': return log('expmove job off (EXPMOVE_OFF=1)')
+    def go(tag):
+        try:
+            import expmove as EM, daily_small as DS
+            D = DS._LAST_D.get('d') if DS._LAST_D.get('day') == pd_today() else None
+            M = EM.build(D_sc=D); log(f"expmove build ({tag}): {len(M.get('models', {}))} models, {len(M.get('daily', {}))} names")
+            if len(M.get('models', {})) < 4: notify(f"\u26a0\ufe0f expected-move build ({tag}) fitted only {len(M.get('models', {}))} of 4 models: {sorted(M.get('models', {}))}")
+        except Exception as e: log('expmove build error', str(e)[:160]); notify(f'\u26a0\ufe0f expected-move build failed ({tag}): {str(e)[:300]}')
+    def loop():
+        try:
+            import expmove as EM
+            if EM.stale(): go('start-up')
+        except Exception as e: log('expmove start-up error', str(e)[:120])
+        n0 = dt.datetime.now(ET); done = {n0.date()} if n0.hour * 60 + n0.minute >= 18 * 60 + 10 else set()
+        while True:
+            n = dt.datetime.now(ET); nm = n.hour * 60 + n.minute
+            if n.weekday() < 5 and nm >= 18 * 60 + 10 and n.date() not in done: done.add(n.date()); go('nightly')
+            time.sleep(120)
+    threading.Thread(target=loop, daemon=True).start(); log('expmove job on')
+def pd_today():
+    import pandas as pd; return pd.Timestamp.now(tz='America/New_York').tz_localize(None).normalize()
+
 def run_cross_watch():
     """Dec 1 2026: intraday CROSS alert for the sub-$5 daily vector (cross_watch.py): watch list built before the premarket, Webull quotes polled every ~30 s, one alert per name per day. CROSSWATCH_OFF=1 disables it."""
     import threading
@@ -289,7 +316,7 @@ def main():
     setup(); webull_env(); log('screener worker up; args', ARGS)
     run_midsmall()
     if os.environ.get('RUN_BOT') == '1': run_bot()
-    run_site_push(); run_note_refresh(); run_gamma_job(); run_daily_small(); run_highprob(); run_cross_watch(); run_fast_watch()
+    run_site_push(); run_note_refresh(); run_gamma_job(); run_daily_small(); run_highprob(); run_cross_watch(); run_fast_watch(); run_expmove()
     done, warned = None, None
     while True:
         now = dt.datetime.now(ET)

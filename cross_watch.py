@@ -118,7 +118,12 @@ def alert_close(tk, tf, fl, L, G):
            f"The {tf} bar ending {pd.Timestamp(fl['t']) + pd.Timedelta(hours=1 if tf == '1h' else 4):%H:%M} ET closed {c:.4g}, above the old {tf} level {fl['prev']:.4g}; the vector is now bull with its level at {fl['lev']:.4g} ({fl['lev'] / c - 1:+.1%} from the close). That level is the exit: a {tf} bear flip ends the trade.\n"
            f"Tags: {tag(t['HA'], f'ATR {F['ATRP']:.1%}')} · {tag(t['V'], f'volume {F['VOLR']:.1f}x')} · {tag(t['F'], f'body {F['BODY']:.2f} ATR')} (daily cuts: ATR>{cuts['ATRP']:.1%}, vol>{cuts['VOLR']:.1f}x, body>{cuts['BODY']:.2f}).\n"
            f"Ribbon: {rtxt}.\n{_daily_ctx(tk, L)}.\nEntry next bar open (limit). Targets are in the chart: chance the run reaches each one.\nNot backtested as an alert; 1h/4h flips grade on uncalibrated cuts.")
+    try:                                                                                          # Dec 22 2026 (Rey): expected move on the sub-$5 1h/4h flips (research 833); top fifth -> the expected-move channel too
+        import expmove as EM; x = EM.score_bars('sc', tf, tk, k['q'].iloc[:k['nc']]); _EMX[(tk, tf)] = x
+        if x: txt += '\n' + EM.line(x)
+    except Exception as e: log('expmove score', tk, tf, str(e)[:80]); _EMX[(tk, tf)] = None
     return txt, png
+_EMX = {}
 def alert(tk, p, L):
     n = DS.now_et()
     return (f"⚡ CROSSING {tk} {p:.2f} — through its daily vector level {L['lev']:.2f} ({p / L['lev'] - 1:+.1%}) at {n:%H:%M} ET (prior close {L['px']:.2f}).\n"
@@ -181,7 +186,14 @@ def poll(lv, st, dry=False):
             st['seen'].append(k); _SENT.add(k)
             if not dry: _save(ST_F, st)                                                             # write-ahead: mark as sent BEFORE posting, so a later error in this poll cannot cause a re-post
             try:
-                send(*alert_close(tk, tf, fl, L, G)); hit.append(f'{tk}:{tf}:close')
+                txt, png = alert_close(tk, tf, fl, L, G); send(txt, png); hit.append(f'{tk}:{tf}:close')
+                x = _EMX.get((tk, tf))
+                if x and x.get('top'):
+                    import expmove as EM; cap = EM.caption('sc', tk, tf, x, fl['close'], lev=fl.get('lev'), extra=f"The {tf} bar closed {fl['close']:.4g} above the old level {fl['prev']:.4g}: entry next bar open (limit, thin book). Not backtested as an alert.")
+                    log('expected move TOP', tk, tf, f"+{x['run']:.1%}")
+                    if not dry:
+                        mid = EM.post(cap, [png] if png else [])
+                        if mid: EM.remember(f"sc|{tk}|{tf}", mid, entry=fl['close']); EM.site_log(tk, tf, x, fl['close'])
                 if not dry and tk in G:
                     R = _load(RUNG_F, {}); rung_add(R, tk, tf, fl['close'], (G[tk].get('atrp') or G[tk].get('atr')) * G[tk]['px'], fl.get('lev', float('nan'))); json.dump(R, open(RUNG_F, 'w'))
             except Exception as e: log('close alert error', tk, tf, str(e)[:100])

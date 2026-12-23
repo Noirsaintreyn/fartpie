@@ -1311,44 +1311,23 @@ def stamp(path, left, right, out):
     c.save(out); return out
 
 def post_neg_gamma(r, path):
-    """The signal-models channel (Nov 24 2026). Same flip as the main screener, posted here when at least one option model fires: NEG (negative gamma, 15m), PCV (put/call volume, 15m), SKW (skew), CHM (charm); caption names the models. Top-left of the chart: model + its backtest (all names); top-right: the same model on this ticker. P/C VOL signals swap the heatmap for the put/call volume chart. See option_models.py."""
-    tgt = os.getenv('NEGGAMMA_CHANNEL_ID'); hook = os.getenv('NEGGAMMA_WEBHOOK_URL')
-    if not (tgt or hook): return
+    """Dec 22 2026 (Rey: "replace the neg gamma flips and add this small caps and large cap signals"): this channel (NEGGAMMA_CHANNEL_ID, or EXPMOVE_CHANNEL_ID)
+    is now the EXPECTED-MOVE channel. A large-cap 15m / 1h BUY whose forecast run to the vector exit is in the top fifth of the last 12 months' flips
+    (expmove.py, research 828 / 834) is posted here with its chart; its SELL follows as a reply. The old option-model tags (NEG / PCV / SKW / CHM) are retired here."""
     try:
-        import option_models as OM
-        base = r.get('base') or r['ticker']; track = r.get('track', '15m'); tg = []
-        if track == '15m' and neg_gamma_ok(base): tg.append('NEG')
-        if (NEGG['ratio'].get(base) or 0) >= 1.5: tg += OM.tags(base, track)
-        if not tg: return
-        vg = RG.vix_gate(); held = [k for k in tg if k in RG.VIX_GATED] if RG.blocks(vg) else []      # Dec 10 2026 (report 699): VIX relief gates CHM / NEG / PCZ / SKW; PCV only shows it
-        tg = [k for k in tg if k not in held]
-        if held and not tg:
-            post(f"\u23f8\ufe0f {base} {track}: {' / '.join(OM.LABEL[k] for k in held)} signal held back. {RG.vix_line(vg)} (report 699: these models' flips while VIX is above its 20-day average averaged 0.5-0.7% worse per trade).", [], channel=tgt, hook=hook)
+        import expmove as EM
+        base = r.get('base') or r['ticker'].split()[0]; track = r.get('track', '15m'); key = f"lc|{base}|{track}"; files = path if isinstance(path, list) else [path]
+        if r.get('action') in ('SELL', 'FLAT'):
+            pnl = r.get('pnl'); EM.exit_post(key, f"\U0001f6aa EXIT {base} {track}: the vector flipped back bear, last {r.get('last', float('nan')):.4g}" + (f" (P&L {pnl:+.1%} from the entry)" if pnl == pnl and pnl is not None else '') + '.', files[:1])
             return
-        files = path if isinstance(path, list) else [path]; L = []; R = []
-        for k in tg:
-            a, b = _mstat(k, track, base)
-            L.append(f"{OM.LABEL[k]} {track}" + (f"  n {a['n']} \u00b7 {a['bp']:+.0f}bp \u00b7 {a['win']}% win" if a else ''))
-            R.append(f"{base}  n {b['n']} \u00b7 {b['bp']:+.0f}bp \u00b7 {b['win']}% win" if b else f'{base}  n<5')
-        try: files = [stamp(files[0], L, R, os.path.join(LIVE, f'ng_{base}.png'))] + files[1:]
-        except Exception as e: print(f'  ! stamp: {str(e)[:60]}')
-        try:                                                              # Nov 26 2026: one page per model that tagged the flip: the paired feature chart + the backtest of the last times it fired (model_pages.py)
-            import model_pages as MP; pages = [MP.model_page(base, track, k, os.path.join(LIVE, f'mp_{base}_{k}.png')) for k in tg]; pages = [p_ for p_ in pages if p_]
-            if pages: files = files[:1] + pages + (files[1:] if 'NEG' in tg else [])
-            elif 'PCV' in tg or 'PCZ' in tg:
-                pc = pcv_chart(base, z='PCZ' in tg)
-                if pc: files = files[:1] + [pc]
-        except Exception as e: print(f'  ! model pages: {str(e)[:60]}')
-        cap = ' \u00b7 '.join(OM.LABEL[x] for x in tg) + '\n' + RG.vix_line(vg) + (f" \u00b7 held back: {' / '.join(OM.LABEL[k] for k in held)}" if held else '')
-        try:
-            import catalysts as CAT; _ci = CAT.report_image(base)       # Nov 26 2026: the catalyst / news / insider report is a picture (Rey); text only if the image fails
-            if _ci: files = list(files) + [_ci]
-            else: cap += '\n' + CAT.report(base, extra=None)
-        except Exception as e: print(f'  ! catalyst report: {str(e)[:60]}')
-        post(cap, files, channel=tgt, hook=hook)
-        try: import site_extras as SX; SX.log_ng(LIVE, now_et(), base, track, [OM.LABEL[x] for x in tg], r.get('last'), [OM.LABEL[k] for k in held])   # Dec 17 2026: for the site's Neg Gamma tab
-        except Exception as e: print(f'  ! ng log: {str(e)[:60]}')
-    except Exception as e: print(f'  ! signal-model post: {str(e)[:60]}')
+        if r.get('action') != 'BUY' or 'H' not in r: return
+        b = r['H'].set_index('dt')[['open', 'high', 'low', 'close', 'volume']]
+        x = EM.score_latest('lc', track, base, b)
+        print(f"  expected move {base} {track}: " + (f"+{x['run']:.1%} (cut +{x['cut_run']:.1%}){' TOP' if x['top'] else ''}" if x else 'no score'))
+        if not x or not x['top']: return
+        mid = EM.post(EM.caption('lc', base, track, x, r.get('last'), r.get('stop')), files[:1])
+        if mid: EM.remember(key, mid, entry=r.get('last')); EM.site_log(base, track, x, r.get('last'))
+    except Exception as e: print(f'  ! expected-move post: {str(e)[:80]}')
 
 def signal_card(r, meta, path):
     buy = r['action'] == 'BUY'; accent = GOOD if buy else CRIT; H = r['H']

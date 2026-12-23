@@ -95,11 +95,13 @@ def alert_text(a):
             f"Size: ~{size:.1%} of the book (1/8 slot = {SLOT:.1%}, scaled by 10%/distance-to-level, floor 30%).\n"
             f"Score {a['score']:.2f} (cut {REF['cut']:.2f}) · ATRP {F['ATRP']:.1%} · volume {F['VOLX']:.1f}x" + (f" · mcap ${np.exp(F['LMC'])/1e6:,.0f}M" if F['LMC'] == F['LMC'] else '') + "\n"
             f"Backtest (sub-$5 high-vol group, 2022+): {bt['reach']:.0%} of these flips reach +10% at some point, usually within about 3 trading days (median); the rest lose. Not a promise.")
+_LAST_D = {}
 def scan(dry=False, asof_check=True):
     st = load_state(); cache = {}
     try: cache = json.load(open(SH_F))
     except Exception: pass
     tks = universe(); D = get_daily(tks); today = now_et().normalize(); fired = []; exits = []; nfl = 0
+    _LAST_D.update(d=D, day=today)                                                                     # Dec 22 2026: reused by the nightly expected-move build (expmove.py)
     for tk, q in D.items():
         if asof_check and q.index[-1] != today and not dry: continue                                        # only today's completed bar
         try:
@@ -122,6 +124,9 @@ def scan(dry=False, asof_check=True):
     for tk, a, p in exits:
         t = f"\U0001f534 DAILY SELL {tk}: the daily vector flipped bear on the {a['day']:%a %b %d} close {a['px']:.2f}. Exit next open. In from {p['px']:.2f} ({p['day'][:10]}): {a['px']/p['px']-1:+.1%} on the close (before costs).\n" + __import__('catalysts').SIGN
         print(t); (None if dry else post(t))
+        if not dry:
+            try: import expmove as EM; EM.exit_post(f"sc|{tk}|D", t)                                   # Dec 22 2026: exit of a flip the expected-move channel posted
+            except Exception as e: print('  ! expmove exit', str(e)[:60])
         st.setdefault('closed', []).append(dict(tk=tk, day=str(p['day'])[:10], px=float(p['px']), exit_day=f"{a['day']:%Y-%m-%d}", exit_px=float(a['px']), ret=float(a['px'] / p['px'] - 1)))   # Dec 17 2026: closed-trade log for the site
         st['pos'].pop(tk, None); st.get('marks', {}).pop(tk, None)
     RFM = None
@@ -164,6 +169,16 @@ def scan(dry=False, asof_check=True):
                 import report_pages as RP; p2 = os.path.join(LIVE, f'ctx_{tk}.png'); p3 = os.path.join(LIVE, f'cat_{tk}.png'); RP.context_page(a, D[tk], p2, name=nm.title() if nm else None); RP.catalyst_page(a, rep, p3, name=nm.title() if nm else None); pages += [p2, p3]
             except Exception as e: print('  ! pages 2-3', str(e)[:100])
             print(cap); sent = True if dry else post(cap, pages)
+            x = a.get('runfc') or {}
+            if x.get('top'):                                                                               # Dec 22 2026 (Rey): top-fifth expected move -> the expected-move channel (old neg-gamma channel)
+                try:
+                    import expmove as EM; xx = dict(run=x['run'], top=True, cut_run=x['cut80_run'], n=x['n'], stats=EM.STATS[('sc', 'D')])
+                    capx = EM.caption('sc', tk, 'daily', xx, a['px'], lev=a['lev'], extra=f"Daily flip {a['day']:%a %b %d} close {a['px']:.2f}: entry next open (the backtested sub-$5 daily signal)" + (f" \u00b7 grade {a['grade']}" if a.get('grade') else ''))
+                    print(capx)
+                    if not dry:
+                        mid = EM.post(capx, pages[:1])
+                        if mid: EM.remember(f"sc|{tk}|D", mid, entry=a['px']); EM.site_log(tk, 'D', xx, a['px'])
+                except Exception as e: print('  ! expmove post', str(e)[:80])
         except Exception as e: print('  ! report card', str(e)[:100])
         if not sent: full = t + ('\n' + gl.rstrip() if 'gl' in dir() and gl else '') + ('\n\n' + sc_text(a) if a.get('sc') else '') + ('\n\n' + rep if rep else ''); print(full); (None if dry else post(full, ([fcard] if fcard else []) + ([path] if path else []) or None))
         st['pos'][tk] = dict(px=a['px'], day=str(a['day']), lev=a['lev'], atrp=float(a['F']['ATRP']))
