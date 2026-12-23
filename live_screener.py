@@ -1329,8 +1329,9 @@ def post_neg_gamma(r, path):
         if x.get('model') == 'NN + BiLSTM' and x.get('q') is not None:                 # Dec 23 2026 (Rey): the NN + BiLSTM card with the post
             try: import expmove_nn as NN; fx.append(NN.card(base, track, x['q'], len(x['q']) - 1, x, f"{LIVE}/nn_{base}_{track}.png"))
             except Exception as e: print(f'  ! nn card: {str(e)[:60]}')
-        mid = EM.post(EM.caption('lc', base, track, x, r.get('last'), r.get('stop')), fx)
-        if mid: EM.remember(key, mid, entry=r.get('last')); EM.site_log(base, track, x, r.get('last'))
+        lv = EM.levels(x); cap = EM.caption('lc', base, track, x, r.get('last'), r.get('stop')) + ('\n' + EM.levels_line(lv).replace('{tf}', track) if lv else '')
+        mid = EM.post(cap, fx)
+        if mid: EM.remember(key, mid, entry=r.get('last')); EM.arm(key, mid, 'lc', track, base, x); EM.site_log(base, track, x, r.get('last'))
     except Exception as e: print(f'  ! expected-move post: {str(e)[:80]}')
 
 def signal_card(r, meta, path):
@@ -1667,6 +1668,9 @@ def _flip_bar(r):
     return H.dt.iloc[j]
 
 def post_new_signals(rows, meta, st):
+    try:                                                                   # Dec 23 2026: ENTRY / REAL replies on the expected-move channel's large-cap posts
+        import expmove as EM; EM.check('lc', {tk: H.set_index('dt')[['open', 'high', 'low', 'close', 'volume']] for tk, H in (meta.get('HS') or {}).items()})
+    except Exception as e: print(f'  ! expmove check: {str(e)[:80]}')
     # Nov 11 2026: HIGH/LOW LIKELY IN alerts removed from Discord (Rey); day_extremes() kept for reference but not called
     held = st.setdefault('held', {}); today = now_et().strftime('%Y-%m-%d')
     try: import story as STY; STY.refresh_async(sys.modules[__name__], rows)     # Dec 17 2026: day reads for the signal story, once a session in the background

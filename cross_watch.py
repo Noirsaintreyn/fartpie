@@ -176,6 +176,9 @@ def rung_check(st, dry=False):
     return out
 def poll(lv, st, dry=False):
     L = lv.get('levels', {}); G = lv.get('gate', {}); I = lv.get('intra', {}); FL = lv.get('flips', {}); hit = []
+    if not dry and _RAW15.get('x'):                                                              # Dec 23 2026: ENTRY / REAL replies on the expected-move channel's sub-$5 posts
+        try: import expmove as EM; EM.check('sc', {tk: _rth(df) for tk, df in _RAW15['x'].items()})
+        except Exception as e: log('expmove check', str(e)[:80])
     def send(txt, png):
         log(txt.split('\n')[0])
         if not dry: DS.post(txt, path=png)
@@ -192,8 +195,9 @@ def poll(lv, st, dry=False):
                     import expmove as EM; cap = EM.caption('sc', tk, tf, x, fl['close'], lev=fl.get('lev'), extra=f"The {tf} bar closed {fl['close']:.4g} above the old level {fl['prev']:.4g}: entry next bar open (limit, thin book). Not backtested as an alert.")
                     log('expected move TOP', tk, tf, f"+{x['run']:.1%}")
                     if not dry:
+                        lv = EM.levels(x); cap += ('\n' + EM.levels_line(lv).replace('{tf}', tf)) if lv else ''
                         mid = EM.post(cap, [png] if png else [])
-                        if mid: EM.remember(f"sc|{tk}|{tf}", mid, entry=fl['close']); EM.site_log(tk, tf, x, fl['close'])
+                        if mid: EM.remember(f"sc|{tk}|{tf}", mid, entry=fl['close']); EM.arm(f"sc|{tk}|{tf}", mid, 'sc', tf, tk, x); EM.site_log(tk, tf, x, fl['close'])
                 if not dry and tk in G:
                     R = _load(RUNG_F, {}); rung_add(R, tk, tf, fl['close'], (G[tk].get('atrp') or G[tk].get('atr')) * G[tk]['px'], fl.get('lev', float('nan'))); json.dump(R, open(RUNG_F, 'w'))
             except Exception as e: log('close alert error', tk, tf, str(e)[:100])

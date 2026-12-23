@@ -51,6 +51,7 @@ def _bar_feats(q):
     B = pd.DataFrame(dict(FRNG=(q.high.values - q.low.values) / np.where(iatr > 0, iatr, np.nan), FVOL=v / np.where(vm > 0, vm, np.nan),
                           HOUR=q.index.hour + q.index.minute / 60, DIST=(c - lv) / np.where(atr > 0, atr, np.nan)), index=q.index)
     h, l = q.high.values.astype(float), q.low.values.astype(float)
+    B['IATR'] = iatr; B['C'] = c
     S = np.nan_to_num(np.clip(np.c_[(c - pc) / iatr, (h - l) / iatr, np.log((v + 1) / (np.nan_to_num(vm) + 1)), (c - lv) / atr, reg.astype(float)], -20, 20)).astype(np.float32)
     return reg, B, S
 
@@ -228,7 +229,7 @@ def score_bars(book, tf, tk, q, i=None, M=None):
     i = len(q) - 1 if i is None else i; t = q.index[i]
     if not (pd.Timestamp(d['d']) < t.normalize() <= pd.Timestamp(d['d']) + pd.Timedelta(days=6)): return None     # daily inputs: a PRIOR, recent close
     reg, B, S = _bar_feats(q); x = {**{k: d[k] for k in DFEAT}, **B.iloc[i].to_dict()}; r = predict(m, x)
-    if r: r.update(stats=STATS.get((book, tf), ''), t=str(t), book=book, tf=tf, model='ridge')
+    if r: r.update(stats=STATS.get((book, tf), ''), t=str(t), book=book, tf=tf, model='ridge', close=float(B.C.iat[i]), atr_tf=float(B.IATR.iat[i]))
     if r and book == 'lc':                                                 # Dec 23 2026 (Rey): the NN + BiLSTM picks the large-cap posts (837 HYB24); the ridge is shown beside it
         try:
             import expmove_nn as NN; z = NN.score(tf, x, seq_at(S, i))
@@ -312,6 +313,56 @@ def exit_post(key, text, files=()):
     P = _posted(); p = P.pop(key, None)
     if p is None: return False
     post(text, files, reply_to=p.get('mid')); json.dump(P, open(POSTED + '.tmp', 'w')); os.replace(POSTED + '.tmp', POSTED); return True
+
+
+# ---------------------------------------------------------------- Dec 23 2026: ENTRY trigger and REAL marker on every channel post (research 842 / 846)
+# ENTRY (842 C2): the first close >= flip close + 0.5 x ATR14 of the flip timeframe, vector still bull: false flips among entries fall from ~50% to ~30%,
+#   mean per top-fifth trade +0.24% -> +0.34% (lc 15m), +0.91 -> +1.06% (lc 1h), +3.9 -> +5.1% (sc 1h).
+# REAL (846): the first close >= flip close x (1 + 0.25 x the forecast run): only 14-16% of flips that reach it are false breaks, 38-40% end as winners.
+#   Not a better entry than ENTRY (it costs what it saves); a conviction marker (add size, options).
+def levels(r):
+    c = r.get('close'); a = r.get('atr_tf'); run = max(r.get('run') or 0, 0)
+    if not c or not a or a != a: return None
+    return dict(entry=float(c + .5 * a), real=float(c * (1 + .25 * run)))
+
+
+def levels_line(lv):
+    return (f"ENTRY trigger: a {{tf}} close at or above {lv['entry']:.4g} (follow-through; skips most false breaks). "
+            f"REAL at {lv['real']:.4g} (25% of the expected move: only ~15% of flips that get there are false). I'll reply when each one closes.") if lv else ''
+
+
+def arm(key, mid, book, tf, tk, r):
+    """remember a posted flip's levels so check() can reply when they close"""
+    lv = levels(r)
+    if not lv: return
+    P = _posted(); p = P.get(key, {}); p.update(mid=(mid if mid is not True else None) if mid else p.get('mid'), book=book, tf=tf, tk=tk, flip=str(r['t']), close=r['close'], **lv, done=[])
+    P[key] = p; json.dump(P, open(POSTED + '.tmp', 'w')); os.replace(POSTED + '.tmp', POSTED)
+
+
+def check(book, bars):
+    """bars: {tk: 15m bars (ET index)} for this book's names. Replies ENTRY / REAL when a closed bar of the flip timeframe closes through the level while the vector is
+    still bull; 'not confirmed' if the vector flips back first. -> number of replies posted"""
+    P = _posted(); n = 0; ch = False
+    for key, p in list(P.items()):
+        if p.get('book') != book or 'entry' not in p or p['tk'] not in bars or len(p.get('done', [])) >= 2: continue
+        try:
+            q = resample(bars[p['tk']], p['tf'], SESSION[book]); t0 = pd.Timestamp(p['flip'])
+            if t0 not in q.index: continue
+            i = q.index.get_loc(t0); reg = np.asarray(_bar_feats(q)[0]); last = len(q) - 1; L_ = pd.Timedelta({'15m': '15min', '1h': '60min', '4h': '240min'}[p['tf']])
+            if _now() < min(q.index[-1] + L_, q.index[-1].normalize() + pd.Timedelta('16h')): last -= 1          # closed bars only
+            for k in range(i + 1, last + 1):
+                if reg[k] != 1:
+                    if 'entry' not in p['done']: post(f"\u274c {p['tk']} {p['tf']}: the vector flipped back before the ENTRY close (false break, no trade).", reply_to=p.get('mid'))
+                    p['done'] = ['entry', 'real']; ch = True; n += 1; break
+                cl = float(q.close.iat[k])
+                for lvl, tag, txt in (('entry', 'entry', 'ENTRY confirmed'), ('real', 'real', 'REAL: 25% of the expected move done')):
+                    if tag not in p['done'] and cl >= p[lvl]:
+                        post(f"\u2705 {txt} \u00b7 {p['tk']} {p['tf']} closed {cl:.4g} at {q.index[k]:%H:%M} (level {p[lvl]:.4g}, flip close {p['close']:.4g}). Exit stays the vector.", reply_to=p.get('mid'))
+                        p['done'].append(tag); ch = True; n += 1
+                if len(p['done']) >= 2: break
+        except Exception as e: log('check', key, str(e)[:80])
+    if ch: json.dump(P, open(POSTED + '.tmp', 'w')); os.replace(POSTED + '.tmp', POSTED)
+    return n
 
 
 def site_log(base, tf, r, price):
