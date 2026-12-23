@@ -4614,3 +4614,22 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  all flips +0.13% vs +0.10% (3/3); also sc4h +19.9% vs +17.1% (4/5) and sc1h +5.8% (5/6) but totals 77-78% (< 80%); worse on lc 1h. SWEEP-RECLAIM and SPRING+SOS: mixed / worse.
  READ: the follow-through close already says "the push is real"; the structure rules mostly cut trades. Only the intraday dip-under-the-open-then-reclaim adds a little,
  on 15m large caps, where session structure is meaningful.
+
+844 (Dec 23 2026, Rey: "when we realized it was a breakout strategy we tested many strategies ... they didn't trust the signal alone, they had a bunch of strats behind it,
+ maybe those"). THE BREAKOUT CHECKLIST as a stack behind the intraday expected-move flips. 687-693 tested the schools one at a time on DAILY flips (only the gap-built push
+ and earnings gap-ups held); never as a stacked checklist, never on the intraday top fifth, never against the no-jump false breaks (841). Eight tells, fixed rules, no fitting:
+  T1 TREND TEMPLATE (Minervini): daily close > SMA50 > SMA150 > SMA200, SMA200 above its value 20 days ago, close >= 75% of the 52-week high and >= 130% of the 52-week low.
+  T2 PRIOR MOMENTUM (Qullamaggie): 63-day return >= 1 x ATRP x sqrt(63) (a one-sigma 3-month advance).   T3 RELATIVE STRENGTH: 20-day return > SPY's (large) / IWM's (sub-$5).
+  T4 CONTRACTION (VCP): daily ATR5 / ATR50 at the close 5 sessions earlier < 0.8.   T5 GAP-BUILT PUSH (687/692 lead): the overnight gap is >= half of the push over the last
+   session's worth of bars (push > 0).   T6 PUSH VOLUME: volume over that window >= 1.5 x the same number of bars before it.   T7 EARNINGS GAP-UP: an Item 2.02 reaction session
+   in the last 5 sessions with an up gap (names with earnings data; else 0).   T8 MARKET: SPY daily vector bull at the prior close.
+ All daily tells at the prior close. STACK = score >= 4 of 8. Top fifth (12m ridge, out of sample), costs and vector exit as 842.
+ PRIMARY: STACK + C2 vs C2 alone: mean net per trade higher overall and in >= 2 of 3 eras (large caps) / >= 4 of 6 half-years (sub-$5), in >= 3 of 4 books. Reported: no-jump share
+ with / without STACK, each tell alone, trades kept and total P&L.
+844 RESULTS (xs/report_844.log). FAIL (2 of 4 books). The checklist does not tell real pushes from false ones: the no-jump share is ~48-53% with or without every tell
+ (STACK 49% vs 48% lc 15m, 50 vs 48 lc 1h, 62 vs 53 sc 1h, 61 vs 50 sc 4h - worse on sub-$5). STACK + C2 vs C2, mean per trade: lc 15m +0.40 vs +0.34 (eras +0.28/+0.14/+0.61,
+ 1/3); lc 1h +2.18 vs +1.06 (+2.67/-0.62/+2.54, 2/3, 10% of trades); sc 1h +11.4 vs +5.1 (4/6, 5% of trades, n ~65); sc 4h +7.1 vs +17.1.
+ Single tells change the SIZE of winners, not the failure rate, and flip sign across books: trend template lc 1h +1.47 vs +0.73; gap-built push lc 1h +1.67 vs +0.79 but sc 1h
+ +0.31 vs +4.46; VCP contraction lc 15m +0.39 vs +0.20, sc 4h +18.1 vs +11.9, sc 1h +2.05 vs +4.98; push volume sc 4h +10.0 vs +21.3.
+ READ: at the moment of the break a false break and a real one look the same on every school's checklist; the only thing that separates them is what price does next
+ (842 C2). Intraday sub-$5 gap / volume pushes are exhaustion, the opposite of the daily gap-built lead.

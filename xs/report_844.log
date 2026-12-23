@@ -1,0 +1,60 @@
+
+lc 15m top fifth: 10,185 | score distribution {0: 0.09, 1: 0.28, 2: 0.29, 3: 0.18, 4: 0.12, 5: 0.03, 6: 0.0, 7: 0.0}
+   trend template     on  25% | no-jump 50% vs 48% | flip entry +0.22% vs +0.25%
+   prior momentum     on  17% | no-jump 49% vs 48% | flip entry +0.21% vs +0.25%
+   relative strength  on  43% | no-jump 47% vs 49% | flip entry +0.27% vs +0.22%
+   contraction (VCP)  on  21% | no-jump 48% vs 48% | flip entry +0.39% vs +0.20%
+   gap-built push     on  19% | no-jump 49% vs 48% | flip entry +0.35% vs +0.22%
+   push volume        on   8% | no-jump 49% vs 48% | flip entry -0.00% vs +0.27%
+   earnings gap-up    on   4% | no-jump 47% vs 48% | flip entry +0.57% vs +0.23%
+   SPY vector bull    on  72% | no-jump 51% vs 43% | flip entry +0.25% vs +0.21%
+   STACK (>=4) on 16% | no-jump 49% vs 48%
+   flip entry     trades 100% | mean +0.24% | win 32% | total  100% | eras 19-21 +0.24% 22-23 +0.23% 24-26 +0.26%
+   C2             trades  71% | mean +0.34% | win 37% | total   99% | eras 19-21 +0.32% 22-23 +0.40% 24-26 +0.32%
+   STACK at flip  trades  16% | mean +0.25% | win 32% | total   17% | eras 19-21 +0.22% 22-23 +0.13% 24-26 +0.33%
+   STACK + C2     trades  12% | mean +0.40% | win 37% | total   19% | eras 19-21 +0.28% 22-23 +0.14% 24-26 +0.61%
+
+lc 1h top fifth: 2,742 | score distribution {0: 0.1, 1: 0.28, 2: 0.29, 3: 0.19, 4: 0.11, 5: 0.03, 6: 0.0, 7: 0.0}
+   trend template     on  25% | no-jump 52% vs 47% | flip entry +1.47% vs +0.73%
+   prior momentum     on  16% | no-jump 51% vs 47% | flip entry +1.11% vs +0.88%
+   relative strength  on  41% | no-jump 50% vs 47% | flip entry +1.23% vs +0.70%
+   contraction (VCP)  on  23% | no-jump 46% vs 49% | flip entry +1.08% vs +0.87%
+   gap-built push     on  14% | no-jump 47% vs 48% | flip entry +1.67% vs +0.79%
+   push volume        on  11% | no-jump 46% vs 48% | flip entry +1.07% vs +0.89%
+   earnings gap-up    on   3% | no-jump 53% vs 48% | flip entry +1.93% vs +0.88%
+   SPY vector bull    on  72% | no-jump 50% vs 44% | flip entry +0.87% vs +1.02%
+   STACK (>=4) on 14% | no-jump 50% vs 48%
+   flip entry     trades 100% | mean +0.91% | win 33% | total  100% | eras 19-21 +1.19% 22-23 +0.46% 24-26 +0.93%
+   C2             trades  73% | mean +1.06% | win 37% | total   85% | eras 19-21 +1.47% 22-23 +0.46% 24-26 +1.04%
+   STACK at flip  trades  14% | mean +1.78% | win 36% | total   28% | eras 19-21 +2.45% 22-23 -0.23% 24-26 +1.68%
+   STACK + C2     trades  10% | mean +2.18% | win 44% | total   25% | eras 19-21 +2.67% 22-23 -0.62% 24-26 +2.54%
+
+sc 1h top fifth: 1,302 | score distribution {0: 0.04, 1: 0.23, 2: 0.4, 3: 0.25, 4: 0.07, 5: 0.01}
+   trend template     on   3% | no-jump 44% vs 53% | flip entry +4.90% vs +3.83%
+   prior momentum     on   4% | no-jump 58% vs 53% | flip entry +15.62% vs +3.34%
+   relative strength  on  30% | no-jump 56% vs 52% | flip entry +8.38% vs +1.88%
+   contraction (VCP)  on  38% | no-jump 53% vs 53% | flip entry +2.05% vs +4.98%
+   gap-built push     on  15% | no-jump 61% vs 52% | flip entry +0.31% vs +4.46%
+   push volume        on  37% | no-jump 55% vs 52% | flip entry +2.44% vs +4.70%
+   earnings gap-up    n 18
+   SPY vector bull    on  82% | no-jump 53% vs 56% | flip entry +4.54% vs +0.80%
+   STACK (>=4) on 8% | no-jump 62% vs 53%
+   flip entry     trades 100% | mean +3.86% | win 31% | total  100% | eras 2024H1 -0.16% 2024H2 +12.52% 2025H1 +4.08% 2025H2 +8.33% 2026H1 +0.66% 2026H2 -2.64%
+   C2             trades  71% | mean +5.07% | win 36% | total   94% | eras 2024H1 -1.06% 2024H2 +14.97% 2025H1 +5.90% 2025H2 +10.17% 2026H1 +0.59% 2026H2 -2.25%
+   STACK at flip  trades   8% | mean +5.55% | win 29% | total   11% | eras 2024H1 +6.06% 2024H2 +13.49% 2025H1 -0.27% 2025H2 +13.97% 2026H1 +8.21% 2026H2 -5.30%
+   STACK + C2     trades   5% | mean +11.35% | win 38% | total   14% | eras 2024H1 +9.44% 2024H2 +15.67% 2025H1 +2.45% 2025H2 +21.43% 2026H1 +19.09% 2026H2 -3.65%
+
+sc 4h top fifth: 312 | score distribution {0: 0.02, 1: 0.14, 2: 0.4, 3: 0.32, 4: 0.11, 5: 0.01}
+   trend template     n 4
+   prior momentum     n 9
+   relative strength  on  41% | no-jump 52% vs 50% | flip entry +14.30% vs +15.17%
+   contraction (VCP)  on  47% | no-jump 52% vs 50% | flip entry +18.09% vs +11.85%
+   gap-built push     on  12% | no-jump 58% vs 50% | flip entry +6.75% vs +15.87%
+   push volume        on  57% | no-jump 48% vs 55% | flip entry +9.97% vs +21.25%
+   earnings gap-up    n 3
+   SPY vector bull    on  79% | no-jump 50% vs 56% | flip entry +15.34% vs +12.85%
+   STACK (>=4) on 12% | no-jump 61% vs 50%
+   flip entry     trades 100% | mean +14.81% | win 33% | total  100% | eras 2024H2 +16.81% 2025H1 +34.60% 2025H2 +32.05% 2026H1 +1.12% 2026H2 -10.17%
+   C2             trades  73% | mean +17.06% | win 39% | total   84% | eras 2024H2 +15.91% 2025H1 +36.39% 2025H2 +40.25% 2026H1 -0.32% 2026H2 -12.44%
+   STACK at flip  trades  12% | mean +6.36% | win 29% | total    5% | eras 2024H2 +11.56% 2025H1 +45.10% 2025H2 +0.05% 2026H1 +1.17% 2026H2 -17.10%
+   STACK + C2     trades   9% | mean +7.06% | win 36% | total    4% | eras 2024H2 +4.24% 2025H1 +39.98% 2025H2 +9.57% 2026H1 -4.08% 2026H2 -17.45%
