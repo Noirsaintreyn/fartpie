@@ -1,0 +1,11 @@
+A) BIG-FLIP FORECAST ON DAILY FLIPS (rho = Spearman with run; catch = share of the year's top-10% runs in the top fifth, random 20%)
+  S&P daily        n 12,852 | 2018 rho +0.03 catch 18% | 19-21 rho +0.13 catch 29% | 22-23 rho +0.16 catch 37% | 24-26 rho +0.12 catch 37% | median run top 8.0% vs bottom 4.1%
+  sub-$5 daily     n 1,214 | 2018 n/a | 19-21 n/a | 22-23 rho +0.23 catch 38% | 24-26 rho +0.22 catch 39% | median run top 28.0% vs bottom 6.3%
+  (reference, 828: large caps 15m/1h rho +0.33 / +0.33 / +0.38, catch 36 / 43 / 40% for 19-21 / 22-23 / 24-26)
+
+B) HIGH-PROB BOOK (697 B3: top-20% selector + VIX relief, 6 slots): 1879 qualifying flips, 98% with a run forecast
+  BASE (score order)               trades  179 win 40% | 2018-26 CAGR +15.6% Sh 0.88 DD -28.6% | 2018 +8.5% 19-21 +22.5% 22-23 +12.8% 24-26 +13.1%
+  H1 biggest predicted run first   trades  181 win 40% | 2018-26 CAGR +13.5% Sh 0.75 DD -34.0% | 2018 -5.1% 19-21 +25.0% 22-23 -6.0% 24-26 +24.3%
+  H2 only top-half predicted run   trades  145 win 41% | 2018-26 CAGR +11.4% Sh 0.69 DD -39.1% | 2018 -7.9% 19-21 +25.3% 22-23 -1.0% 24-26 +14.1%
+  H1 biggest predicted run first -> do not add
+  H2 only top-half predicted run -> do not add

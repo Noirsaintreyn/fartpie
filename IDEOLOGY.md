@@ -4400,3 +4400,11 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
     Spearman with log run; share of each year's top-10% runs caught in the top fifth (random 20%); median run top vs bottom fifth. Large caps 15m/1h (828) for reference.
  B) high-prob book = 697 B3 (frozen 695 selector top 20% + VIX relief gate, 6 slots, 4bp; the live bot uses the online learner - same universe and gate): H1 order the qualifying flips by predicted run instead of
     score; H2 keep only qualifying flips whose predicted run is in the top half of the trailing 12 months. ADD only if 2018-26 Sharpe is higher, max DD no worse, and CAGR not lower in >= 2 of 19-21 / 22-23 / 24-26.
+829 RESULTS (xs/report_829.log).
+ A) Daily big-flip forecast (rho with run | catch of the year's top-10% runs in the top fifth, random 20%): S&P daily (12,852 scored) 2018 +0.03 | 18%, 19-21 +0.13 | 29%, 22-23 +0.16 | 37%, 24-26 +0.12 | 37%;
+    median run top fifth 8.0% vs bottom 4.1%. Sub-$5 daily (1,214 scored; forecasts only from 2022 - the 12m window needs 150 flips) 22-23 +0.23 | 38%, 24-26 +0.22 | 39%; median run top 28.0% vs bottom 6.3%.
+    Large caps 15m/1h (828) +0.33 / +0.33 / +0.38 | 36 / 43 / 40%. READ: ranks best on large-cap intraday flips; on small caps it catches as many of the big runs (~39%) with the widest gap in size
+    (28% vs 6% median run); weakest on S&P daily flips. Small-cap sample short (2022+).
+ B) High-prob book (697 B3, 179 trades): base +15.6% / Sh 0.88 / DD -28.6% (2018 +8.5, 19-21 +22.5, 22-23 +12.8, 24-26 +13.1); H1 biggest predicted run first +13.5% / 0.75 / -34.0%
+    (-5.1, +25.0, -6.0, +24.3); H2 top-half predicted run only +11.4% / 0.69 / -39.1% (-7.9, +25.3, -1.0, +14.1) -> both DO NOT ADD. H1 is better in the up years (19-21, 24-26) and much worse in 2018 / 22-23:
+    bigger predicted runners are higher-beta names; overall return / risk is worse even allowing for bad years.
