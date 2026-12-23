@@ -4358,3 +4358,8 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  fifth +24.4% / 1.37 / -27.2% (P 1%).
  READ: Rey's distinction is right - modelling the flip itself forecasts its run better than stock vol (+0.37 vs +0.24). But the vector gives back the extra run on the big movers, so run does not turn into
  capture; the gap between run and capture is the exit. Next lever (not tested; Rey's rule is vector exit only): exits that keep more of a predicted big run.
+
+826 DECLARED (Rey, Dec 22: "use a lookback instead"). Reading: forecast each flip from the SAME STOCK's own recent flips (HAR in flip time) instead of cross-sectional features.
+ Per name and timeframe track (15m / 1h), using only flips that EXITED before this flip's entry: L1 = last flip, L5 = mean of the last 5, L20 = mean of the last 20 - of RUN (log MFE) and of CAPTURE (ret).
+ Forecasts: the raw lookbacks, and HAR-F = rolling 12m OLS of the target on (L1, L5, L20) (refit monthly, flips exited before the month). Spearman with realised run / capture by era (19-21 / 22-23 / 24-26).
+ Books (live rules, 740 verdict vs base): D1 order by HAR-F run; D2 order by HAR-F capture; D3 ratio order, skip names whose L20 capture is in the bottom fifth (trailing 12m cut).
