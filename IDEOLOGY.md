@@ -4452,3 +4452,9 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  Inputs: the daily set at the prior close (ATR%, daily RV d/w/m, D20 / D50 / D200, R5, R20, log price, log $vol) + flip bar: range / ATR(14) on that timeframe, volume vs the median of its prior 20 bars, hour of day,
  (close - vector level) / ATR. Model = ridge on log(1 + run), 12m rolling window refit monthly (min 150); info variant 6m window (scores more months).
  Scores: Spearman with log run; share of the top-10% runs caught in the top fifth (random 20%); median run and share reaching +30% / +100% in the top vs bottom fifth; daily sub-$5 (829/830) for reference.
+833 RESULTS (xs/report_833.log; 449 names with 1h bars, 318 with flips; 1h 6,833 / 4h 1,808 flips 2024-02 -> 2026-12, $vol >= $500k, close < $5). WORKS on both, stable every half-year; 12m window beats 6m.
+ 1h (12m; 6,498 scored): rho +0.28 (half-years +0.25 to +0.29); top-10% runs in the top fifth 41%; median run top fifth 9.5% vs bottom 1.9%; +30% 23 vs 3%; +100% 5 vs 0%; kept at the vector exit +4.1% vs 0.0%.
+ 4h (12m; 1,555 scored): rho +0.28 (half-years +0.23 to +0.30); catch 40%; median run 19.9% vs 3.8%; +30% 41 vs 15%; +100% 16 vs 1%; kept at the vector exit +15.0% vs +0.9%.
+ 6m window: 1h rho +0.26 / catch 38%; 4h +0.22 / 34% (worse, as 828). Daily sub-$5 reference: rho +0.22-0.23, catch 38-39%.
+ READ: on sub-$5 names the top fifth is where the big moves and most of the kept return sit, on 1h and especially 4h (unlike large caps, where run did not turn into capture). Caveats: survivor list (names still
+ listed), < 3 years, overlapping flips per name, means carried by runners; Rey's train/test split not possible on 2 years of 1h data.
