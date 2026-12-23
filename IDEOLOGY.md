@@ -4633,3 +4633,22 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  +0.31 vs +4.46; VCP contraction lc 15m +0.39 vs +0.20, sc 4h +18.1 vs +11.9, sc 1h +2.05 vs +4.98; push volume sc 4h +10.0 vs +21.3.
  READ: at the moment of the break a false break and a real one look the same on every school's checklist; the only thing that separates them is what price does next
  (842 C2). Intraday sub-$5 gap / volume pushes are exhaustion, the opposite of the daily gap-built lead.
+
+845 (Dec 23 2026, Rey: "do trapped traders work, buying vol at the high, selling vol at the low"). Ledger: 239 / 241 / 1900 (NQ trapped-breakout fades, wick rejections) and
+ 482 (daily capitulation climax) all failed - none as a follow-through tell on vector flips. Mechanism: sellers who hit the low on heavy volume are trapped short once the
+ vector flips bull and must cover (fuel); buyers trapped above (heavy volume transacted over the current price) sell into the rally at breakeven (supply).
+ Tells at the flip (fixed rules), flip timeframe bars:
+  TS trapped sellers (+): the bar that made the bear leg's low traded >= 2x its 20-bar median volume.
+  TB trapped buyers overhead (-): >= 50% of the volume of the last 60 bars traded at closes above the flip close.
+  TF trapped at the flip (-): the flip bar traded >= 2x median volume and closed in the lower half of its range.
+  GOOD = TS and not TB and not TF.
+ Top fifth (12m ridge, out of sample) and all flips; flip entry and C2; costs / vector exit as 842. Bear years 2018 and 2022 shown apart (Rey: not weighted equally).
+ A tell works if flagged vs unflagged has the hypothesised sign on mean per trade AND on the no-jump share in >= 3 of 4 books, and in most non-bear years (large caps) /
+ half-years (sub-$5). GOOD + C2 replaces C2 under the 843 rule (mean per trade higher, majority of non-bear periods, >= 3 of 4 books).
+845 RESULTS (xs/report_845.log). FAIL: trapped traders do not fix the no-jump false breaks (no-jump share unchanged or higher with every tell). Top fifth, flip entry:
+ TS trapped sellers: WRONG sign on large caps (lc 15m +0.15% vs +0.38%, right in 1/7 non-bear years); sub-$5 right on average (sc 1h +5.0 vs +2.9, sc 4h +19.5 vs +12.6) but
+  3/6 and 1/5 half-years (a few runners) and no-jump higher (sc 4h 57% vs 48%).
+ TB trapped buyers overhead: mostly WRONG sign - heavy volume above the price made flips better (lc 1h +1.45 vs +0.84, sc 4h +24.3 vs +13.0); right only on sc 1h (+1.7 vs +4.2, 3/5).
+ TF trapped at the flip (climax volume, close in the lower half): right sign in all four books on means (lc 15m -0.26 vs +0.25, lc 1h -0.42 vs +0.94, sc 1h +1.3 vs +4.0,
+  sc 4h +9.6 vs +15.1; all flips sc 4h -0.6 vs +5.8, 4/4) but only 2-6% of flips, too few per year to confirm - a skip candidate for the forward log, not admitted.
+ GOOD + C2 vs C2: lc 15m +0.23 vs +0.34, lc 1h +0.94 vs +1.06 (worse); sc 1h +6.4 vs +5.1 (3/6), sc 4h +29.2 vs +17.2 (3/5): fails the 3-of-4 rule.
