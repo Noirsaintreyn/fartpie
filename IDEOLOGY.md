@@ -4379,3 +4379,9 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  U2 skip cold MACRO +28.4% (P 37%), FLIP +28.0% (P 42%), DOW +19.2% (P 2%), COMBO +33.9% / Sh 1.80 / -16.2% (2/3 eras, P 64% - closest, not a pass); F1 FAST-RIDGE +25.3% (P 8%).
  READ: recent capture in a regime does not persist into the next flips at any lookback from ~75 to 600 flips (about 1 to 12 weeks); a regime switch-off mostly removes good trades.
  Across 823-827: a flip's run / vol is forecastable (rho 0.2-0.6); its capture is not, by any model, lookback or regime split tried - the ratio order remains the only selector that adds.
+
+828 DECLARED (Rey, Dec 22: "not flip returns - we're looking for the biggest flips; the return is another problem"). IDENTIFICATION ONLY: forecast each flip's RUN (MFE to the vector exit), no capture,
+ no book. Candidates (all causal, flips exited before the entry): M0 825 ridge, 12m monthly refit (baseline +0.37); M1 same features, last N exited flips, refit daily (N 300 / 600 / 1200); M2 M1 trained only on
+ recent flips in the SAME regime cell (MACRO, FLIP, DOW, COMBO; N 600, COMBO 300); M3 M1 (N 600) + the stock's own flip lookback (RUN_L1 / L5 / L20, 826) as features.
+ Scores by era (19-21 / 22-23 / 24-26): Spearman with log run; share of each year's top-10% runs that land in the model's top fifth (random 20%); median run of the top vs bottom fifth.
+ Best = highest top-fifth catch rate in >= 2 of 3 eras without losing Spearman.
