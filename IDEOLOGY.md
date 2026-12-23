@@ -4594,3 +4594,23 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  All flips (reference): lc 15m +0.10% vs +0.01% a trade (every era, total 5x), lc 1h +0.48% vs +0.37%, sc 1h +1.58% vs +1.08%: the confirmation helps every flip, not only the top fifth.
  READ: the missing piece was follow-through. Waiting for a close 0.5 ATR above the flip close skips ~30% of flips, mostly the no-jump false breaks, and costs little of
  the winners (they peak ~70 bars later). Not yet tested inside the large-cap BOOK (slots, options-ratio order, breaker) - needed before it touches live trading.
+
+843 (Dec 23 2026, Rey: "find another way to confirm if a push is real or not, this is where AMD or CRT or Wyckoff comes to play"). Rules as plain price structure
+ (neutral names; the AMD / CRT ideas come from the ICT family). Same flips, vector exit, costs as 842; baseline to beat = C2 (+0.5 ATR close confirmation).
+ PRIMARY (each a mechanism for "the push is real"):
+  W-LPS (Wyckoff last point of support): after the flip, a pullback bar (close below the prior close) whose low holds above the flip bar's low, then enter on the first close
+   above the highest high since the flip. A low at or under the flip bar's low before that = no trade.
+  RANGE BREAK (higher-timeframe candle range, CRT idea): enter on the first close above the prior session's high (15m / 1h flips) or the prior week's high (4h flips);
+   at the flip if it already closed above.
+  SESSION FALSE MOVE (accumulation-manipulation-distribution idea): take the flip only if the day's low before it is under the day's open and the flip closes above the open.
+ INFO (filters, alone and + C2): SWEEP-RECLAIM (the bear leg traded under the prior session's / week's low and the flip closes back above it); WYCKOFF SPRING + SOS (a bar in
+  the 20 before the flip broke the prior 20-bar low and closed back above it, and the flip bar's range >= 1.2 ATR on volume >= 1.5x its median).
+ Adopt over C2 if mean net per trade is higher overall and in >= 2 of 3 eras (large caps) / >= 4 of 6 half-years (sub-$5), in >= 3 of 4 books, with the top fifth's total
+ P&L >= 80% of entering at the flip.
+843 RESULTS (xs/report_843.log). FAIL: no structure rule beats the plain +0.5 ATR close (C2). Top fifth, mean net per trade vs C2:
+ W-LPS lc15 +0.33 vs +0.34 / lc1h +1.08 vs +1.06 / sc1h +5.46 vs +5.07 / sc4h +13.95 vs +17.06, and it keeps only 43-46% of flips (total 42-61% of flip entry).
+ RANGE BREAK worse in all four (+0.26 / +0.91 / +4.10 / +14.41). SESSION FALSE MOVE alone worse in three (+0.30 / +0.88 / +4.31; sc4h +17.22).
+ Lead (info variant, needs a fresh sample): SESSION FALSE MOVE + C2 on large-cap 15m: top fifth +0.38% vs +0.34% (eras +0.37/+0.46/+0.34, 3/3, total 88%),
+ all flips +0.13% vs +0.10% (3/3); also sc4h +19.9% vs +17.1% (4/5) and sc1h +5.8% (5/6) but totals 77-78% (< 80%); worse on lc 1h. SWEEP-RECLAIM and SPRING+SOS: mixed / worse.
+ READ: the follow-through close already says "the push is real"; the structure rules mostly cut trades. Only the intraday dip-under-the-open-then-reclaim adds a little,
+ on 15m large caps, where session structure is meaningful.
