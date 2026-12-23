@@ -4385,3 +4385,10 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  recent flips in the SAME regime cell (MACRO, FLIP, DOW, COMBO; N 600, COMBO 300); M3 M1 (N 600) + the stock's own flip lookback (RUN_L1 / L5 / L20, 826) as features.
  Scores by era (19-21 / 22-23 / 24-26): Spearman with log run; share of each year's top-10% runs that land in the model's top fifth (random 20%); median run of the top vs bottom fifth.
  Best = highest top-fifth catch rate in >= 2 of 3 eras without losing Spearman.
+828 RESULTS (xs/report_828.log; 14,630 flips scored by every model). Identifying the biggest flips: MORE history wins; the 12m model stays best.
+ Spearman with log run (19-21 / 22-23 / 24-26) | share of each year's top-10% runs caught in the top fifth (random 20%) | median run top vs bottom fifth:
+ M0 12m monthly +0.33 / +0.33 / +0.38 | 36 / 43 / 40% | 3.80 vs 0.82%. M1 daily, last 300 +0.22 / +0.22 / +0.26 | 30 / 30 / 33%; last 600 +0.28 / +0.29 / +0.32 | 32 / 37 / 33%; last 1200 +0.30 / +0.33 / +0.36 | 35 / 43 / 37%.
+ M2 same-regime cells (last 600; COMBO 300): FLIP +0.31 / +0.34 / +0.36 | 34 / 45 / 37% (best catch in 22-23 only); MACRO +0.26 / +0.30 / +0.33 | 35 / 41 / 36%; DOW +0.28 / +0.31 / +0.32 | 34 / 41 / 35%;
+ COMBO +0.27 / +0.31 / +0.33 | 31 / 44 / 36%. M3 last 600 + the stock's own flip lookback +0.27 / +0.28 / +0.31 | 33 / 35 / 33% (adds nothing).
+ READ: flip size is driven by slow-moving traits (the stock's vol level, flip volume, trend distance), so a short window only adds noise; splicing by flip type ties the 12m model; by the declared rule
+ M0 stays best. Its top fifth catches ~40% of each year's biggest runs (2x random), median run 3.8% vs 0.8% in the bottom fifth.
