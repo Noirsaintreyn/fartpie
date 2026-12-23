@@ -4437,3 +4437,10 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  B new inputs: NONE helps either universe. Sub-$5 (2,474 scored; M0 rho +0.29 / +0.23, catch 43 / 35%): every input within +-0.01 rho, ALL together -0.03. Large caps (16,510; M0 +0.28 / +0.30 / +0.35,
     catch 33 / 41 / 37%): GJR, semivariances, YZ, Parkinson, jumps, vol-of-vol, skew, Brownian max all within +-0.01; ALL -0.01 to -0.04. READ: ATRP + HAR RV already carry the vol information; GJR / range
     estimators are the same signal; the Fractal-X reach design was already null (591-596). The forecast is at its ceiling for vol-type inputs.
+
+832 (info, Rey Dec 22: "could scalping this model be useful for options trading") - speed of the runs, large caps 15m/1h, 828 M0 forecast fifths (16,510 flips). Descriptive only, no rule.
+ Bottom -> top fifth: median run 0.89 / 1.20 / 1.78 / 2.39 / 3.82%; median time to the peak 0.5-0.7 trading days (trades last ~1-1.3 days); best move within 1 day 0.77 / 0.94 / 1.30 / 1.73 / 2.77%;
+ reached +2% within 1 day 19 / 23 / 32 / 43 / 64%, within 3 days 30 / 34 / 44 / 54 / 71%; kept at the vector exit +0.13 / +0.15 / +0.33 / +0.46 / +0.42%.
+ READ: the big runs come fast (inside the first session) and the vector gives most of it back - the case for a quick take-profit vehicle (options) on top-fifth flips. Untested: (1) a real scalp exit rule
+ (a forecast-scaled target / first-day trail, measured on the stock first); (2) option P&L - needs option prices / IV history (ThetaData trial ended); top-fifth names carry high IV, which prices part of the move.
+ ALSO DEPLOYED Dec 22: sub-$5 grade +1 for the expected-move forecast (runfc.py; 831 A1); report_card no longer crashes without a reach curve in daily_base5_ref.json.

@@ -1,0 +1,6 @@
+16,510 large-cap 15m/1h flips with a forecast; time in trading days (26 x 15m bars = 1 day)
+  fifth 1: median run 0.89% | median days to the peak 0.5 (trade length 0.9) | best move within 1 day 0.77%, within 3 days 0.89% | reached +2% in 1 day 19%, in 3 days 30% | kept at the vector exit +0.13%
+  fifth 2: median run 1.20% | median days to the peak 0.5 (trade length 1.0) | best move within 1 day 0.94%, within 3 days 1.16% | reached +2% in 1 day 23%, in 3 days 34% | kept at the vector exit +0.15%
+  fifth 3: median run 1.78% | median days to the peak 0.7 (trade length 1.3) | best move within 1 day 1.30%, within 3 days 1.69% | reached +2% in 1 day 32%, in 3 days 44% | kept at the vector exit +0.33%
+  fifth 4: median run 2.39% | median days to the peak 0.7 (trade length 1.2) | best move within 1 day 1.73%, within 3 days 2.25% | reached +2% in 1 day 43%, in 3 days 54% | kept at the vector exit +0.46%
+  fifth 5: median run 3.82% | median days to the peak 0.6 (trade length 1.2) | best move within 1 day 2.77%, within 3 days 3.57% | reached +2% in 1 day 64%, in 3 days 71% | kept at the vector exit +0.42%
