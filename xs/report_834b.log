@@ -1,0 +1,7 @@
+matched 16,368 of 17,032 f782 candidates
+  all: n 16,368 | port rho vs run +0.28 | M0 rho vs run +0.24 | port-M0 corr +0.51
+  19-21: n 2,987 | port rho vs run +0.30 | M0 rho vs run +0.19 | port-M0 corr +0.45
+  22-23: n 4,166 | port rho vs run +0.25 | M0 rho vs run +0.21 | port-M0 corr +0.45
+  24-26: n 9,215 | port rho vs run +0.29 | M0 rho vs run +0.28 | port-M0 corr +0.56
+  port: median run top fifth 3.0% vs bottom 0.9% | +2% 60% vs 29%
+  M0: median run top fifth 2.4% vs bottom 0.9% | +2% 56% vs 29%

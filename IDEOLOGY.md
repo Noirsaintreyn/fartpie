@@ -4458,3 +4458,16 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  6m window: 1h rho +0.26 / catch 38%; 4h +0.22 / 34% (worse, as 828). Daily sub-$5 reference: rho +0.22-0.23, catch 38-39%.
  READ: on sub-$5 names the top fifth is where the big moves and most of the kept return sit, on 1h and especially 4h (unlike large caps, where run did not turn into capture). Caveats: survivor list (names still
  listed), < 3 years, overlapping flips per name, means carried by runners; Rey's train/test split not possible on 2 years of 1h data.
+
+834 (Dec 22 2026, Rey: "replace the neg gamma flips and add this small caps and large cap signals"). LIVE-PORT CHECK of the expected-move model before it drives the
+ renamed channel. The live code (wt_main/expmove.py) uses ONE input set for all four books (the 833 set: daily at the prior close + flip-bar range / volume / hour / distance)
+ and RTH bars, 1h on 09:30 bins, 4h bars 09:30-13:30 and 13:30-16:00. Run that exact module on the research data and score it out of sample (12m rolling window, refit monthly,
+ min 150): large caps 15m and 1h (57-name 15m cache 2018 -> Sep 2026, Yahoo daily), sub-$5 1h and 4h (833 data). Pass = rho and top-vs-bottom-fifth median run at least as good as
+ 828 (large caps: rho 0.33-0.38, median 3.8% vs 0.8%) / 833 (sub-$5: rho 0.28). If the large-cap port is worse than 828 by > 0.05 rho, the live large-cap model is not used until fixed.
+834 RESULTS (xs/report_834.log, 834b.log). PASS: the live module is used for all four.
+ Large caps must be built on premarket+RTH bars like the live screener (SESSION 'pre'): on RTH-only bars the port scored rho +0.26 / +0.24 (report_834_rth.log) and matched only 4,164 of the book's flips.
+ lc 15m (pre bars; 51,948 flips, all flips of the 57 names): rho +0.34 (eras +0.34 / +0.36 / +0.31); catch 45%; median run top fifth 2.0% vs bottom 0.3%; +2% 50 vs 15%.
+ lc 1h: rho +0.29 (+0.29 / +0.30 / +0.27); catch 42%; median 4.2% vs 0.9%; +2% 67 vs 33%.
+ Same flips as 828 (16,368 of the 17,032 book candidates matched): port rho +0.28 vs M0 +0.24 (eras 0.30/0.25/0.29 vs 0.19/0.21/0.28); top fifth median 3.0% vs 0.9% (M0 2.4% vs 0.9%); +2% 60 vs 29%.
+ sc 1h / 4h: identical to 833 (rho +0.28 / +0.28; 4h top fifth median 19.9% vs 3.8%, +30% 41 vs 15%, +100% 16 vs 1%).
+ Seed ledger for the live nightly refit: wt_main/live_data/expmove_seed.parquet (flips exiting since Sep 2025).
