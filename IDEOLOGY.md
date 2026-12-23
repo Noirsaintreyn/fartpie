@@ -4334,3 +4334,10 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  Books vs base +34.2% / Sh 1.73 / DD -15.6%: S1 equal risk (weights x0.55-x1.50) +29.9% / 1.69 / -19.2% (1/3 eras, P 37%) -> FAIL; S2 stop-distance +29.1% / 1.51 / -20.8% (P 4%) -> fail (unreliable input).
  READ: Rey is right that the timeframe is not the difference - a flip's vol is about as forecastable as the next NQ hour's (rho ~0.6). But in this book the edge sits in the higher-vol flips (same as the
  flip grade's ATRP / YZ parts), so sizing them DOWN to equal risk gives back return and adds drawdown. Sizing high-vol flips UP was not declared (post-hoc after seeing the fifths).
+
+824 DECLARED (Rey, Dec 22: "no dude, it's to find the biggest moving flips"). Use the 823 per-flip vol forecast (rolling 12m model, ATRP15 / DATRP / HAR / SPYRV) to PICK flips, not to size them.
+ NOTE: 823's fifths (high-forecast flips earn more) were seen before this declaration; the direction is Rey's stated purpose, and the forecast itself is rolling (no fit on later data).
+ Per flip: Spearman of the forecast with the flip's run (MFE = highest high from entry to exit / entry - 1, 15m bars) and with |return|; share of the biggest movers (top-decile MFE within year) found in the
+ top forecast fifth. Books (live rules otherwise; Rey: judge the whole book), 740 verdict vs base (ratio order):
+ B1 forecast-vol order (highest first) replaces the ratio order; B2 combined order = ratio percentile + forecast percentile (each vs the trailing 12 months of candidates); B3 ratio order, skip the bottom
+ forecast fifth (trailing 12m cut).
