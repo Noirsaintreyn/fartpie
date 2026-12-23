@@ -4351,3 +4351,10 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  Features at the flip close (f782 + 823): ATRP15, DATRP, HAR RV d / w / m, SPYRV, RVOL15, PUSH15, STR15, BULL1H, DBULL, WBULL, RS5, D20, D50, D200, RATIO, h1, TOD. Standardised OLS, rolling: refit monthly on
  flips that exited before the month and entered in the prior 12 months. Spearman with the realised run / capture by era. Books vs base (740 verdict): C1 order by predicted RUN; C2 order by predicted CAPTURE;
  C3 ratio order, skip the bottom fifth of predicted CAPTURE (trailing 12m cut).
+825 RESULTS (xs/report_825.log; 16,510 flips with both forecasts). Run is forecastable directly; what the vector CAPTURES is not. All books FAIL.
+ Spearman by era (19-21 / 22-23 / 24-26): RUN model -> run +0.35 / +0.34 / +0.39 (vs 823 stock-vol model ~+0.23); RUN model -> capture -0.10 / -0.14 / -0.10 (bigger predicted runs capture LESS);
+ CAPTURE model -> capture -0.01 / -0.06 / 0.00 (as 811 R8); ratio -> capture ~0. By predicted run fifth: median run 0.82 / 1.24 / 1.76 / 2.34 / 3.91% but mean capture +0.24 / +0.22 / +0.36 / +0.39 / +0.27%.
+ Books vs base +34.2% / 1.73 / -15.6%: C1 predicted-run order +23.9% / 1.34 / -18.6% (P 2%); C2 predicted-capture order +22.7% / 1.29 / -21.2% (P 3%); C3 ratio order skipping the bottom predicted-capture
+ fifth +24.4% / 1.37 / -27.2% (P 1%).
+ READ: Rey's distinction is right - modelling the flip itself forecasts its run better than stock vol (+0.37 vs +0.24). But the vector gives back the extra run on the big movers, so run does not turn into
+ capture; the gap between run and capture is the exit. Next lever (not tested; Rey's rule is vector exit only): exits that keep more of a predicted big run.
