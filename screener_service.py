@@ -276,6 +276,7 @@ def run_expmove():
             import expmove as EM, daily_small as DS
             D = DS._LAST_D.get('d') if DS._LAST_D.get('day') == pd_today() else None
             M = EM.build(D_sc=D); log(f"expmove build ({tag}): {len(M.get('models', {}))} models, {len(M.get('daily', {}))} names")
+            if M.get('nn') and M.get('nn') != 'ok': notify(f"\u26a0\ufe0f NN + BiLSTM training ({tag}) {M['nn'][:300]} - large caps fall back to the ridge")
             if len(M.get('models', {})) < 4: notify(f"\u26a0\ufe0f expected-move build ({tag}) fitted only {len(M.get('models', {}))} of 4 models: {sorted(M.get('models', {}))}")
         except Exception as e: log('expmove build error', str(e)[:160]); notify(f'\u26a0\ufe0f expected-move build failed ({tag}): {str(e)[:300]}')
     def loop():

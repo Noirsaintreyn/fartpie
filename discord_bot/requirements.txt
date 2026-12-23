@@ -6,3 +6,5 @@ python-dotenv
 pyarrow>=14,<19
 tzdata
 webull-openapi-python-sdk
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.16.0+cpu        # Dec 23 2026: trains the large-cap NN + BiLSTM nightly (expmove_nn.py, own process); scoring is numpy

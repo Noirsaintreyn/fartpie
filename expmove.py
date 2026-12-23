@@ -50,13 +50,20 @@ def _bar_feats(q):
     vm = pd.Series(v).rolling(20).median().shift(1).values
     B = pd.DataFrame(dict(FRNG=(q.high.values - q.low.values) / np.where(iatr > 0, iatr, np.nan), FVOL=v / np.where(vm > 0, vm, np.nan),
                           HOUR=q.index.hour + q.index.minute / 60, DIST=(c - lv) / np.where(atr > 0, atr, np.nan)), index=q.index)
-    return reg, B
+    h, l = q.high.values.astype(float), q.low.values.astype(float)
+    S = np.nan_to_num(np.clip(np.c_[(c - pc) / iatr, (h - l) / iatr, np.log((v + 1) / (np.nan_to_num(vm) + 1)), (c - lv) / atr, reg.astype(float)], -20, 20)).astype(np.float32)
+    return reg, B, S
 
 
-def flips(bars, DF, max_px=None, min_dv=None):
-    """bars: one timeframe's bars for one name; DF: daily_feats of that name. -> DataFrame of bull flips that have exited: t, exit, px, run + FEAT"""
+SEQ = 32; SCOLS = [f'S{k}' for k in range(SEQ * 5)]                    # pre-flip sequence for the NN + BiLSTM (expmove_nn.py), 32 bars x 5 channels, flattened
+def seq_at(S, i):
+    return S[i - SEQ + 1:i + 1] if i >= SEQ - 1 else None
+
+
+def flips(bars, DF, max_px=None, min_dv=None, seq=False):
+    """bars: one timeframe's bars for one name; DF: daily_feats of that name. -> DataFrame of bull flips that have exited: t, exit, px, run + FEAT (+ SCOLS if seq)"""
     if len(bars) < 80: return pd.DataFrame()
-    reg, B = _bar_feats(bars); c, h = bars.close.values, bars.high.values; rows = []; dfi = DF.index
+    reg, B, S = _bar_feats(bars); c, h = bars.close.values, bars.high.values; rows = []; dfi = DF.index
     for i in np.where((reg == 1) & (np.r_[0, reg[:-1]] != 1))[0]:
         if i < 60 or (max_px and c[i] >= max_px): continue
         nx = np.where(reg[i + 1:] != 1)[0]
@@ -65,7 +72,8 @@ def flips(bars, DF, max_px=None, min_dv=None):
         if k < 0: continue
         d = DF.iloc[k]
         if min_dv and not (d.DV >= min_dv): continue
-        rows.append(dict(t=bars.index[i], exit=bars.index[j], px=c[i], run=h[i + 1:j + 1].max() / c[i] - 1, **d[DFEAT].to_dict(), **B.iloc[i].to_dict()))
+        rows.append(dict(t=bars.index[i], exit=bars.index[j], px=c[i], run=h[i + 1:j + 1].max() / c[i] - 1, **d[DFEAT].to_dict(), **B.iloc[i].to_dict(),
+                         **(dict(zip(SCOLS, S[i - SEQ + 1:i + 1].ravel().tolist())) if seq else {})))
     return pd.DataFrame(rows)
 
 
@@ -158,7 +166,7 @@ def build(D_sc=None, quick=False):
             if quick: continue
             b = _disk15(tk)
             for tf in ('15m', '1h'):
-                f = flips(resample(b, tf, 'pre'), DF)
+                f = flips(resample(b, tf, 'pre'), DF, seq=True)
                 if len(f): new.append(f.assign(book='lc', tf=tf, tk=tk))
         except Exception as e: log('lc skip', tk, str(e)[:60])
     try:
@@ -179,19 +187,26 @@ def build(D_sc=None, quick=False):
                     f = flips(resample(b, tf, 'rth'), sc[tk], 5.0, 5e5)
                     if len(f): new.append(f.assign(book='sc', tf=tf, tk=tk))
     except Exception as e: log('sc build error', str(e)[:100])
-    keep = ['book', 'tf', 'tk', 't', 'exit', 'px', 'run'] + FEAT; parts = []
+    keep = ['book', 'tf', 'tk', 't', 'exit', 'px', 'run'] + FEAT + SCOLS; parts = []
     for f in (SEED, LEDGER):
-        try: parts.append(pd.read_parquet(f)[keep])
+        try: parts.append(pd.read_parquet(f).reindex(columns=keep))
         except Exception: pass
-    if new: parts.append(pd.concat(new, ignore_index=True)[keep])
+    if new: parts.append(pd.concat(new, ignore_index=True).reindex(columns=keep))
     L = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=keep)
     L['t'] = pd.to_datetime(L.t); L['exit'] = pd.to_datetime(L.exit)
-    L = L.drop_duplicates(['book', 'tf', 'tk', 't'], keep='last'); L = L[L.exit >= asof - pd.DateOffset(months=15)].reset_index(drop=True)
+    L = L.drop_duplicates(['book', 'tf', 'tk', 't'], keep='last'); L = L[L.exit >= pd.Series(np.where(L.book == 'lc', asof - pd.DateOffset(months=26), asof - pd.DateOffset(months=15)), index=L.index)].reset_index(drop=True)
+    L[SCOLS] = L[SCOLS].astype('float32')
     os.makedirs(LIVE, exist_ok=True); L.to_parquet(LEDGER + '.tmp', index=False); os.replace(LEDGER + '.tmp', LEDGER)
     for (book, tf), g in L.groupby(['book', 'tf']):
         m = fit(g.reset_index(drop=True), asof)
         if m: out['models'][f"{book}|{tf}"] = m
         log(f"{book} {tf}: ledger {len(g):,} flips, model {'n ' + str(m['n']) + f' | top-fifth cut run +{np.expm1(m["cut80"]):.1%}' if m else 'NOT fitted'}")
+    json.dump(out, open(MF + '.tmp', 'w')); os.replace(MF + '.tmp', MF)
+    try:                                                                   # Dec 23 2026: the large-cap NN + BiLSTM (expmove_nn.py) trains in its own process (torch stays out of the screener)
+        import subprocess
+        p = subprocess.run([sys.executable, os.path.join(HERE, 'expmove_nn.py'), '--train'], capture_output=True, text=True, timeout=2400, env={**os.environ, 'LIVE_DIR': LIVE})
+        out['nn'] = 'ok' if p.returncode == 0 else f"failed (exit {p.returncode}): {(p.stderr or p.stdout)[-300:]}"; log('nn train:', (p.stdout or '')[-400:].strip(), (p.stderr or '')[-300:].strip() if p.returncode else '')
+    except Exception as e: out['nn'] = f'failed: {str(e)[:200]}'; log('nn train error', str(e)[:200])
     json.dump(out, open(MF + '.tmp', 'w')); os.replace(MF + '.tmp', MF)
     log(f"built {len(out['models'])} models, {len(out['daily'])} daily rows, {len(new)} new name-tf flip sets in {time.time() - t0:.0f}s")
     return out
@@ -212,8 +227,22 @@ def score_bars(book, tf, tk, q, i=None, M=None):
     if not m or not d or len(q) < 30: return None
     i = len(q) - 1 if i is None else i; t = q.index[i]
     if not (pd.Timestamp(d['d']) < t.normalize() <= pd.Timestamp(d['d']) + pd.Timedelta(days=6)): return None     # daily inputs: a PRIOR, recent close
-    reg, B = _bar_feats(q); r = predict(m, {**{k: d[k] for k in DFEAT}, **B.iloc[i].to_dict()})
-    if r: r.update(stats=STATS.get((book, tf), ''), t=str(t), book=book, tf=tf)
+    reg, B, S = _bar_feats(q); x = {**{k: d[k] for k in DFEAT}, **B.iloc[i].to_dict()}; r = predict(m, x)
+    if r: r.update(stats=STATS.get((book, tf), ''), t=str(t), book=book, tf=tf, model='ridge')
+    if r and book == 'lc':                                                 # Dec 23 2026 (Rey): the NN + BiLSTM picks the large-cap posts (837 HYB24); the ridge is shown beside it
+        try:
+            import expmove_nn as NN; z = NN.score(tf, x, seq_at(S, i))
+            if z:
+                r.update(ridge_run=r['run'], ridge_top=r['top'], ridge_cut=r['cut_run'], run=z['run'], top=z['top'], cut_run=z['cut_run'], n=z['n'], model='NN + BiLSTM', stats=NN.STATS.get(tf, r['stats']))
+                r['seq'] = seq_at(S, i).tolist()
+        except Exception as e: log('nn score', tk, tf, str(e)[:80])
+    if r and book == 'lc':
+        try:
+            f = os.path.join(LIVE, 'expmove_scores.csv'); new = not os.path.exists(f)
+            with open(f, 'a') as fh:
+                if new: fh.write('scored,tk,tf,flip,model,run,top,ridge_run,ridge_top\n')
+                fh.write(f"{_now():%Y-%m-%d %H:%M},{tk},{tf},{t},{r['model']},{r['run']:.5f},{int(r['top'])},{r.get('ridge_run', r['run']):.5f},{int(r.get('ridge_top', r['top']))}\n")
+        except Exception: pass
     return r
 
 
@@ -221,9 +250,12 @@ def score_latest(book, tf, tk, b15, within=3, M=None):
     """score the most recent bull-flip bar (in the last `within` bars) of tk on tf, from 15m bars (ET index); None if no recent flip / no model"""
     q = resample(b15, tf, SESSION[book])
     if len(q) < 60: return None
-    reg, _ = _bar_feats(q); reg = np.asarray(reg); n = len(q)
+    reg = np.asarray(_bar_feats(q)[0]); n = len(q)
     for i in range(n - 1, max(n - 1 - within, 0), -1):
-        if reg[i] == 1 and reg[i - 1] != 1: return score_bars(book, tf, tk, q, i, M)
+        if reg[i] == 1 and reg[i - 1] != 1:
+            r = score_bars(book, tf, tk, q, i, M)
+            if r: r.update(q=q.iloc[:i + 1], i=i)                        # for the NN card (in-process only)
+            return r
     return None
 
 
@@ -237,7 +269,8 @@ def caption(book, tk, tf, r, last=None, stop=None, extra='', lev=None):
     nm = {'lc': 'large cap', 'sc': 'sub-$5'}[book]; ok = lambda v: v is not None and v == v
     px = (f"Last {last:.4g}" + (f" \u00b7 vector stop {stop:.4g}" if ok(stop) else '') + (f" \u00b7 vector level {lev:.4g}" if ok(lev) else '') + ". Exit when the vector flips back bear.\n") if ok(last) else ''
     return (f"\U0001f4c8 EXPECTED MOVE \u00b7 {tk} \u00b7 {nm} {tf} vector flip\n"
-            f"Forecast run to the vector exit: {r['run']:+.1%} (top fifth of the last 12 months: >= +{r['cut_run']:.1%}, {r['n']} flips).\n" + px
+            f"Forecast run to the vector exit{' (' + r['model'] + ')' if r.get('model') == 'NN + BiLSTM' else ''}: {r['run']:+.1%} (top fifth of the last 12 months: >= +{r['cut_run']:.1%}, {r['n']} flips)"
+            + (f" \u00b7 ridge {r['ridge_run']:+.1%}" if r.get('ridge_run') is not None else '') + ".\n" + px
             + f"Research: {r['stats']}. The forecast ranks how far the move runs, not whether the trade makes money." + (f"\n{extra}" if extra else ''))
 
 

@@ -1325,7 +1325,11 @@ def post_neg_gamma(r, path):
         x = EM.score_latest('lc', track, base, b)
         print(f"  expected move {base} {track}: " + (f"+{x['run']:.1%} (cut +{x['cut_run']:.1%}){' TOP' if x['top'] else ''}" if x else 'no score'))
         if not x or not x['top']: return
-        mid = EM.post(EM.caption('lc', base, track, x, r.get('last'), r.get('stop')), files[:1])
+        fx = list(files[:1])
+        if x.get('model') == 'NN + BiLSTM' and x.get('q') is not None:                 # Dec 23 2026 (Rey): the NN + BiLSTM card with the post
+            try: import expmove_nn as NN; fx.append(NN.card(base, track, x['q'], len(x['q']) - 1, x, f"{LIVE}/nn_{base}_{track}.png"))
+            except Exception as e: print(f'  ! nn card: {str(e)[:60]}')
+        mid = EM.post(EM.caption('lc', base, track, x, r.get('last'), r.get('stop')), fx)
         if mid: EM.remember(key, mid, entry=r.get('last')); EM.site_log(base, track, x, r.get('last'))
     except Exception as e: print(f'  ! expected-move post: {str(e)[:80]}')
 
