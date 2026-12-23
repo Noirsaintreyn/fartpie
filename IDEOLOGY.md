@@ -4561,3 +4561,10 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  sc 1h: ridge .276 -> .265 (worse); NN .267 -> .271.   sc 4h: ridge .281 -> .247 (worse, top fifth 19.9% -> 16.9%); NN .279 -> .293 (P 78%, not every half-year, top fifth 17.1%).
  READ: VWAP d/w/m, EMAs, volume trend / RVOL, ADX14 (flip tf and daily), Gann swing, Yang-Zhang, Turtle 55/20 are already in the daily state + flip bar + the
  bar path the BiLSTM reads; on the small sub-$5 sets the extra inputs mostly add noise (ridge drops). Same story as 813 (ADX), 831 B and 836 F.
+
+840 (Dec 23 2026, Rey: "direction is predictable if it's the vector, if we get a large universe and find stocks that are gonna run far above vector"). CHECK (no new model):
+ is the expected-move top fifth a direction edge or only bigger swings? Vector-exit returns per unit of risk (mean / sd per trade, mean in daily ATRs), top / middle / bottom
+ fifth of the 12m ridge, out of sample (xs/report_840.log). RESULT: it is more than volatility. In all four books mean / sd and mean-in-ATRs rise from bottom to top fifth:
+ lc 15m +0.035 ATR (top) / -0.009 / -0.051, every era (top +0.03-0.04, bottom -0.01 to -0.08); lc 1h +0.18 / +0.10 / +0.06; sc 1h +0.39 / +0.08 / -0.09; sc 4h +1.58 / +0.54 / +0.17.
+ Win rate rises too (lc 15m 32% vs 18%); the median stays negative (positive-skew trades). Mechanism: the vector stop sits a fixed ~0.35 ATR under the level, while the
+ upside scales with the forecast, so a bigger expected run is a better payoff for the same risk. Small per trade on 15m large caps; large on 1h and sub-$5.

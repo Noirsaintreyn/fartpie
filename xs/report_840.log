@@ -1,0 +1,20 @@
+
+lc 15m (vector exit, after costs)
+   top fifth    n 10,185 | mean +0.24% | per trade mean/sd +0.044 | daily ATR 5.1% | mean in ATRs +0.035 (median -0.21) | win 32% | ATR-units by era 19-21 +0.04 22-23 +0.03 24-26 +0.03
+   middle 3     n 30,552 | mean -0.02% | per trade mean/sd -0.009 | daily ATR 2.8% | mean in ATRs -0.009 (median -0.22) | win 27% | ATR-units by era 19-21 -0.00 22-23 -0.02 24-26 -0.01
+   bottom fifth n 10,186 | mean -0.11% | per trade mean/sd -0.069 | daily ATR 1.9% | mean in ATRs -0.051 (median -0.20) | win 18% | ATR-units by era 19-21 -0.08 22-23 -0.06 24-26 -0.01
+
+lc 1h (vector exit, after costs)
+   top fifth    n  2,742 | mean +0.91% | per trade mean/sd +0.087 | daily ATR 5.1% | mean in ATRs +0.177 (median -0.39) | win 33% | ATR-units by era 19-21 +0.23 22-23 +0.10 24-26 +0.18
+   middle 3     n  8,225 | mean +0.28% | per trade mean/sd +0.051 | daily ATR 2.8% | mean in ATRs +0.097 (median -0.40) | win 29% | ATR-units by era 19-21 +0.16 22-23 +0.05 24-26 +0.06
+   bottom fifth n  2,743 | mean +0.12% | per trade mean/sd +0.038 | daily ATR 1.9% | mean in ATRs +0.064 (median -0.38) | win 24% | ATR-units by era 19-21 +0.07 22-23 +0.01 24-26 +0.10
+
+sc 1h (vector exit, after costs)
+   top fifth    n  1,302 | mean +3.86% | per trade mean/sd +0.098 | daily ATR 9.0% | mean in ATRs +0.394 (median -0.53) | win 31% | ATR-units by era 2024H1 +0.02 2024H2 +1.21 2025H1 +0.44 2025H2 +0.87 2026H1 +0.04 2026H2 -0.24
+   middle 3     n  3,894 | mean +0.58% | per trade mean/sd +0.036 | daily ATR 6.3% | mean in ATRs +0.078 (median -0.54) | win 25% | ATR-units by era 2024H1 -0.03 2024H2 +0.25 2025H1 +0.18 2025H2 +0.27 2026H1 +0.19 2026H2 -0.41
+   bottom fifth n  1,302 | mean -0.22% | per trade mean/sd -0.026 | daily ATR 3.6% | mean in ATRs -0.085 (median -0.54) | win 21% | ATR-units by era 2024H1 -0.17 2024H2 +0.09 2025H1 -0.11 2025H2 +0.10 2026H1 -0.12 2026H2 -0.30
+
+sc 4h (vector exit, after costs)
+   top fifth    n    312 | mean +14.81% | per trade mean/sd +0.194 | daily ATR 8.0% | mean in ATRs +1.576 (median -1.00) | win 33% | ATR-units by era 2024H2 +1.62 2025H1 +3.52 2025H2 +3.92 2026H1 +0.19 2026H2 -1.38
+   middle 3     n    930 | mean +3.97% | per trade mean/sd +0.100 | daily ATR 6.0% | mean in ATRs +0.540 (median -1.09) | win 24% | ATR-units by era 2024H2 +1.23 2025H1 +1.12 2025H2 +1.22 2026H1 +0.37 2026H2 -1.15
+   bottom fifth n    313 | mean +0.74% | per trade mean/sd +0.040 | daily ATR 3.6% | mean in ATRs +0.172 (median -0.97) | win 19% | ATR-units by era 2024H2 -0.11 2025H1 +0.77 2025H2 +1.19 2026H1 -0.22 2026H2 -0.87
