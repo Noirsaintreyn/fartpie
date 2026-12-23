@@ -4418,3 +4418,15 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  Sub-$1 with $vol >= $250k (34): rho -0.25 (p 0.16) - noise. Mean trade returns of +29% to +144% per sub-$1 flip are survivor bias (only names still listed today), not tradeable estimates.
  $1-5 (2,652): rho +0.24 (p < 0.001); top-10% runs in the top fifth 35%; median run by fifth 7 / 9 / 15 / 18 / 28%; runs >= +100% top fifth 24% vs bottom 6%.
  To test sub-$1 properly needs a universe with delisted names (Yahoo has none); more listed names (809 stopped at A-G) would add sample but keep the survivor bias.
+
+831 DECLARED (Rey, Dec 22: "add it to the grade? and research other models to improve it - the fractals algorithm, how they modeled the vector, HAR, GJR, ATRP or whatever").
+ Fractal-X check: public material (Russell Capital / TradeWellX) defines probability bands as the share of past cycles reaching a level after the pivot cross, varying with wave length; no formulas. Already
+ covered by 591 (reach curve), 594 (own-history ladder), 595 (tail re-anchoring), 596 (wave age): the reach curve is pooled and smooth; ATRP sets scale; open levels, own history and age add nothing. Not repeated.
+ A) GRADE. A1 sub-$5 scorecard (A-D points): +1 when the daily run forecast (829/830 model, trained on sub-$5 daily flips) is in the top two fifths (trailing 12m cut). Test on sub-$5 daily flips with
+    $vol >= $500k and a forecast (2022 on): ADD if, inside BOTH ATRP groups (top third vs not - ATRP is already a point), flagged flips reach +30% AND +100% more often than unflagged in BOTH 22-23 and 24-26.
+    A2 large-cap flip grade 0-5 + RUNTOP (828 M0 forecast top two fifths) as a 6th part: ADD if top (5-6) minus bottom (0-1) on the book's taken trades is wider than the current 4-5 minus 0-1 in BOTH 22-23 and 24-26
+    (784 rule; outcome = trade return, as the grade shows).
+ B) INPUTS to the run model, each added alone to M0 and all together: GJR (per-stock GJR-GARCH(1,1)-t daily vol forecast; fit on the stock's first 500 days, filtered forward with fixed params), RSUP / RSDN
+    (22d realised up / down semivariance), YZ22 / PK22 (Yang-Zhang, Parkinson), JUMP (1 - bipower / realised variance, 22d), VOV (std / mean of |r|, 22d), SKEW60, BMAX (daily vol x sqrt(the stock's median
+    flip length over its last 5 flips, pooled if none) x sqrt(2/pi) = expected Brownian high over a typical vector leg). Universes: sub-$5 daily (scored 2022+) and large-cap 15m/1h (828 M0 + these daily inputs
+    at the prior close). An input HELPS a universe if it raises both Spearman and the top-fifth catch vs M0 in >= 2 scored eras (sub-$5: both 22-23 and 24-26).
