@@ -4363,3 +4363,12 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  Per name and timeframe track (15m / 1h), using only flips that EXITED before this flip's entry: L1 = last flip, L5 = mean of the last 5, L20 = mean of the last 20 - of RUN (log MFE) and of CAPTURE (ret).
  Forecasts: the raw lookbacks, and HAR-F = rolling 12m OLS of the target on (L1, L5, L20) (refit monthly, flips exited before the month). Spearman with realised run / capture by era (19-21 / 22-23 / 24-26).
  Books (live rules, 740 verdict vs base): D1 order by HAR-F run; D2 order by HAR-F capture; D3 ratio order, skip names whose L20 capture is in the bottom fifth (trailing 12m cut).
+826 RESULTS (xs/report_826.log). Per-stock flip lookback: run forecastable, capture not; books FAIL.
+ Run: last flip +0.09, last 5 +0.15, last 20 +0.21 (stable by era), HAR-F +0.19; HAR-F run -> capture -0.07. Capture: L1 +0.04, L5 +0.02, L20 +0.01, HAR-F +0.03 (~0 every era).
+ Books vs base +34.2%: D1 HAR-F run order +23.9% / 1.27 / -24.1% (P 4%); D2 HAR-F capture order +32.5% / 1.66 / -18.3% (24-26 +33.2 vs +30.2; 1/3 eras, P 35%); D3 skip bottom L20 capture +25.0% (P 10%).
+827 DECLARED (Rey, Dec 22: "training on the prior year is too slow and misses regime changes - use a lookback and splice by macro or flip regimes or day of the week").
+ FAST, REGIME-SPLICED forecasts of each flip's CAPTURE (trade return; per-trade clipped at +-10% for the means), strictly causal (only flips that exited before this flip's entry):
+ Regime cells: MACRO = MKT x VIXREL (4); FLIP = track (15m / 1h) x higher timeframe agrees (15m: BULL1H, 1h: DBULL) (4); DOW = entry weekday (5); COMBO = MACRO x FLIP (16).
+ Forecast = mean capture of the last K exited flips in the same cell (K 300; COMBO K 150; K 150 / 600 reported as info). FAST-RIDGE = ridge on the 825 features, trained on the last 300 exited flips, refit daily.
+ Per flip: Spearman with capture by era. Books (live rules, 740 verdict vs base; K 300 decides): U1 cell forecast first, ratio within; U2 SKIP flips whose cell's recent mean capture < 0 (regime switch-off),
+ for each of MACRO / FLIP / DOW / COMBO; F1 FAST-RIDGE order. 9 book looks.
