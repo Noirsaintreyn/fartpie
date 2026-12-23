@@ -1,0 +1,40 @@
+FORECAST vs CAPTURE (Spearman):
+  MACRO K150             cov 99% | rho all -0.007 | 19-21 -0.038 22-23 +0.065 24-26 -0.047
+  MACRO K300             cov 99% | rho all +0.026 | 19-21 -0.036 22-23 +0.074 24-26 -0.008
+  MACRO K600             cov 99% | rho all +0.041 | 19-21 -0.019 22-23 +0.047 24-26 +0.019
+  FLIP K150              cov 99% | rho all +0.015 | 19-21 -0.091 22-23 +0.023 24-26 +0.013
+  FLIP K300              cov 99% | rho all +0.006 | 19-21 -0.072 22-23 -0.004 24-26 -0.003
+  FLIP K600              cov 99% | rho all +0.002 | 19-21 -0.071 22-23 -0.030 24-26 -0.008
+  DOW K150               cov 98% | rho all +0.008 | 19-21 +0.024 22-23 +0.019 24-26 -0.018
+  DOW K300               cov 98% | rho all +0.008 | 19-21 +0.019 22-23 +0.004 24-26 -0.021
+  DOW K600               cov 98% | rho all -0.001 | 19-21 +0.013 22-23 -0.045 24-26 -0.018
+  COMBO K150             cov 95% | rho all +0.003 | 19-21 -0.089 22-23 +0.040 24-26 -0.011
+  COMBO K75              cov 95% | rho all -0.006 | 19-21 -0.068 22-23 +0.047 24-26 -0.025
+  COMBO K300             cov 95% | rho all +0.012 | 19-21 -0.074 22-23 +0.022 24-26 +0.002
+  FAST-RIDGE (300)       cov 98% | rho all +0.010 | 19-21 -0.007 22-23 +0.000 24-26 +0.010
+  MACRO: flips whose cell's recent mean < 0: 40%, their capture +0.24% vs +0.35%
+  FLIP: flips whose cell's recent mean < 0: 33%, their capture +0.34% vs +0.29%
+  DOW: flips whose cell's recent mean < 0: 31%, their capture +0.45% vs +0.23%
+  COMBO: flips whose cell's recent mean < 0: 35%, their capture +0.30% vs +0.29%
+
+BOOKS
+  BASE (ratio order)                 trades  3674 | CAGR +34.2% Sh 1.73 DD -15.6% | 19-21 +49.9% 22-23 +22.4% 24-26 +30.2%
+  U1 MACRO cell first                trades  3674 | CAGR +34.2% Sh 1.73 DD -15.6% | 19-21 +49.9% 22-23 +22.4% 24-26 +30.2% | eras 3/3 P 0% -> fail
+  U2 MACRO skip cold cells           trades  2721 | CAGR +28.4% Sh 1.65 DD -15.7% | 19-21 +37.9% 22-23 +26.3% 24-26 +22.3% | eras 1/3 P 37% -> fail
+  U1 FLIP cell first                 trades  3624 | CAGR +22.4% Sh 1.25 DD -29.7% | 19-21 +46.0% 22-23 +23.1% 24-26 +4.8% | eras 1/3 P 0% -> fail
+  U2 FLIP skip cold cells            trades  3152 | CAGR +28.0% Sh 1.67 DD -18.8% | 19-21 +44.4% 22-23 +14.5% 24-26 +24.9% | eras 0/3 P 42% -> fail
+  U1 DOW cell first                  trades  3674 | CAGR +34.2% Sh 1.73 DD -15.6% | 19-21 +49.9% 22-23 +22.4% 24-26 +30.2% | eras 3/3 P 0% -> fail
+  U2 DOW skip cold cells             trades  3194 | CAGR +19.2% Sh 1.26 DD -29.3% | 19-21 +48.0% 22-23 -1.1% 24-26 +13.2% | eras 0/3 P 2% -> fail
+  U1 COMBO cell first                trades  3654 | CAGR +33.6% Sh 1.71 DD -17.9% | 19-21 +54.9% 22-23 +30.3% 24-26 +19.7% | eras 2/3 P 44% -> fail
+  U2 COMBO skip cold cells           trades  3291 | CAGR +33.9% Sh 1.80 DD -16.2% | 19-21 +51.0% 22-23 +22.8% 24-26 +28.4% | eras 2/3 P 64% -> fail
+  F1 FAST-RIDGE order                trades  3716 | CAGR +25.3% Sh 1.45 DD -21.9% | 19-21 +34.3% 22-23 +19.7% 24-26 +22.1% | eras 0/3 P 8% -> fail
+
+info - U2 skip cold cells at other K:
+  MACRO K150: CAGR +19.3% Sh 1.23 DD -25.5%
+  MACRO K600: CAGR +27.2% Sh 1.57 DD -11.4%
+  FLIP K150: CAGR +23.5% Sh 1.45 DD -20.6%
+  FLIP K600: CAGR +25.8% Sh 1.39 DD -29.1%
+  DOW K150: CAGR +24.0% Sh 1.50 DD -23.0%
+  DOW K600: CAGR +21.5% Sh 1.27 DD -28.9%
+
+[exited with code 0]

@@ -4372,3 +4372,10 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  Forecast = mean capture of the last K exited flips in the same cell (K 300; COMBO K 150; K 150 / 600 reported as info). FAST-RIDGE = ridge on the 825 features, trained on the last 300 exited flips, refit daily.
  Per flip: Spearman with capture by era. Books (live rules, 740 verdict vs base; K 300 decides): U1 cell forecast first, ratio within; U2 SKIP flips whose cell's recent mean capture < 0 (regime switch-off),
  for each of MACRO / FLIP / DOW / COMBO; F1 FAST-RIDGE order. 9 book looks.
+827 RESULTS (xs/report_827.log). FAIL - fast, regime-spliced lookbacks do not forecast what a flip captures; 0 of 9 books pass.
+ Spearman with capture (K 300; COMBO K 150), 19-21 / 22-23 / 24-26: MACRO -0.04 / +0.07 / -0.01; FLIP -0.07 / 0.00 / 0.00; DOW +0.02 / 0.00 / -0.02; COMBO -0.09 / +0.04 / -0.01; FAST-RIDGE (last 300, daily)
+ -0.01 / 0.00 / +0.01. Other K (75 / 150 / 600) the same. Cold cells (recent mean < 0) did NOT capture less: MACRO +0.24 vs +0.35%, FLIP +0.34 vs +0.29, DOW +0.45 vs +0.23 (reverses), COMBO +0.30 vs +0.29.
+ Books vs base +34.2% / 1.73 / -15.6%: U1 MACRO / DOW order = base exactly (every flip at a given bar shares the cell - degenerate looks); U1 FLIP +22.4% (P 0%); U1 COMBO +33.6% / 1.71 / -17.9% (P 44%);
+ U2 skip cold MACRO +28.4% (P 37%), FLIP +28.0% (P 42%), DOW +19.2% (P 2%), COMBO +33.9% / Sh 1.80 / -16.2% (2/3 eras, P 64% - closest, not a pass); F1 FAST-RIDGE +25.3% (P 8%).
+ READ: recent capture in a regime does not persist into the next flips at any lookback from ~75 to 600 flips (about 1 to 12 weeks); a regime switch-off mostly removes good trades.
+ Across 823-827: a flip's run / vol is forecastable (rho 0.2-0.6); its capture is not, by any model, lookback or regime split tried - the ratio order remains the only selector that adds.
