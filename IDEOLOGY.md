@@ -4548,3 +4548,16 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  Targets lift the win rate (sc 4h ATR0.5 82% win, median +3.5%; lc 1h FC0.5 52% win, median +2.9%) but cut the runners that carry the mean: the giveback is the price
  of holding the few flips that keep going. Return per day held is a little higher for some targets (lc 15m ATR1.5 +0.17%/day vs +0.12%; sc 4h ATR0.5 +0.40% vs +0.34%),
  which only matters in a slot-limited book: a book test would be needed before reading anything into it.
+
+839 (Dec 23 2026, Rey: "maybe should add vwap multi time frame and emas and volume and adx14 or gann swings or that other bs we backtested"). Do the indicators we have
+ tested add to the expected-move model? Baseline = what is live: large caps NN + BiLSTM 24m (837 HYB24), sub-$5 ridge 12m. Same flips, same walk-forward.
+ New inputs (flip timeframe unless "daily"): close vs session / weekly / monthly VWAP (anchored, in ATR); close vs EMA 9 / 21 / 50 and EMA 9-21 spread (ATR);
+ volume: last-5-bar volume vs its 20-bar median and day volume so far vs the same time of day over the last 20 sessions (RVOL); ADX14 and (+DI - -DI);
+ daily at the prior close: ADX14 and (+DI - -DI), Gann 2-day swing up (the flip-grade part), Yang-Zhang 22-day volatility, close vs the 55-day high (Turtle) and the 20-day low.
+ Fit: ridge 12m and NN + BiLSTM 24m, each with base and base + new inputs.
+ Adopt the new inputs for a book only if they beat that book's live model on rho in every era / half-year AND on the top-fifth median run, bootstrap P >= 80%.
+839 RESULTS (xs/report_839s.log). FAIL in every book: the indicators add nothing; live models unchanged.
+ lc 15m: NN + BiLSTM .358 -> .357 with the indicators (top fifth 2.0% both); ridge .338 -> .339.   lc 1h: .306 -> .304 (4.3% -> 4.4%, P 34%); ridge .287 -> .286.
+ sc 1h: ridge .276 -> .265 (worse); NN .267 -> .271.   sc 4h: ridge .281 -> .247 (worse, top fifth 19.9% -> 16.9%); NN .279 -> .293 (P 78%, not every half-year, top fifth 17.1%).
+ READ: VWAP d/w/m, EMAs, volume trend / RVOL, ADX14 (flip tf and daily), Gann swing, Yang-Zhang, Turtle 55/20 are already in the daily state + flip bar + the
+ bar path the BiLSTM reads; on the small sub-$5 sets the extra inputs mostly add noise (ridge drops). Same story as 813 (ADX), 831 B and 836 F.

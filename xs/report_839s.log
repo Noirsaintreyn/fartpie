@@ -1,0 +1,24 @@
+
+lc 15m: 50,869 flips (live model HYB24)
+   R12            rho +0.338 [19-21 +0.34 22-23 +0.36 24-26 +0.31] | catch 45% | top-fifth median 2.0% +2% 49% | P(better than live) 0%
+   R12N           rho +0.339 [19-21 +0.34 22-23 +0.36 24-26 +0.31] | catch 46% | top-fifth median 1.9% +2% 49% | P(better than live) 0%
+   HYB24   (live) rho +0.358 [19-21 +0.37 22-23 +0.38 24-26 +0.33] | catch 46% | top-fifth median 2.0% +2% 50%
+   HYB24N         rho +0.357 [19-21 +0.37 22-23 +0.38 24-26 +0.33] | catch 46% | top-fifth median 2.0% +2% 50% | P(better than live) 19%
+
+lc 1h: 13,590 flips (live model HYB24)
+   R12            rho +0.287 [19-21 +0.29 22-23 +0.30 24-26 +0.27] | catch 42% | top-fifth median 4.2% +2% 67% | P(better than live) 0%
+   R12N           rho +0.286 [19-21 +0.29 22-23 +0.29 24-26 +0.27] | catch 42% | top-fifth median 4.2% +2% 68% | P(better than live) 0%
+   HYB24   (live) rho +0.306 [19-21 +0.32 22-23 +0.32 24-26 +0.27] | catch 44% | top-fifth median 4.3% +2% 67%
+   HYB24N         rho +0.304 [19-21 +0.32 22-23 +0.32 24-26 +0.27] | catch 45% | top-fifth median 4.4% +2% 68% | P(better than live) 34%
+
+sc 1h: 6,488 flips (live model R12)
+   R12     (live) rho +0.276 [2024H1 +0.25 2024H2 +0.27 2025H1 +0.29 2025H2 +0.27 2026H1 +0.29 2026H2 +0.29] | catch 40% | top-fifth median 9.5% +30% 23% +100% 5%
+   R12N           rho +0.265 [2024H1 +0.20 2024H2 +0.26 2025H1 +0.25 2025H2 +0.27 2026H1 +0.29 2026H2 +0.29] | catch 40% | top-fifth median 9.2% +30% 23% +100% 5% | P(better than live) 2%
+   HYB24          rho +0.267 [2024H1 +0.30 2024H2 +0.28 2025H1 +0.29 2025H2 +0.27 2026H1 +0.28 2026H2 +0.28] | catch 40% | top-fifth median 9.8% +30% 23% +100% 5% | P(better than live) 14%
+   HYB24N         rho +0.271 [2024H1 +0.26 2024H2 +0.28 2025H1 +0.30 2025H2 +0.27 2026H1 +0.28 2026H2 +0.27] | catch 38% | top-fifth median 9.6% +30% 22% +100% 5% | P(better than live) 24%
+
+sc 4h: 1,555 flips (live model R12)
+   R12     (live) rho +0.281 [2024H2 +0.30 2025H1 +0.29 2025H2 +0.29 2026H1 +0.28 2026H2 +0.23] | catch 40% | top-fifth median 19.9% +30% 41% +100% 16%
+   R12N           rho +0.247 [2024H2 +0.25 2025H1 +0.22 2025H2 +0.25 2026H1 +0.26 2026H2 +0.22] | catch 33% | top-fifth median 16.9% +30% 37% +100% 13% | P(better than live) 2%
+   HYB24          rho +0.279 [2024H2 +0.31 2025H1 +0.30 2025H2 +0.33 2026H1 +0.33 2026H2 +0.21] | catch 40% | top-fifth median 19.5% +30% 40% +100% 16% | P(better than live) 50%
+   HYB24N         rho +0.293 [2024H2 +0.31 2025H1 +0.32 2025H2 +0.33 2026H1 +0.34 2026H2 +0.22] | catch 41% | top-fifth median 17.1% +30% 39% +100% 16% | P(better than live) 78%
