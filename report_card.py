@@ -30,7 +30,7 @@ def make_card(a, rep_text, d_df, five_m_png, path, ref, name=None):
     y = top - .034
     if gr:
         co = sc.get('cohort') or {}; ct = sc.get('cohort_test') or {}
-        fig.text(.054, y, f'GRADE {gr}', fontsize=11, color=GC[gr], fontweight='bold', va='top'); fig.text(.17, y - .001, f"setups scoring like this: {co.get('hits', 0)}/{co.get('n', 0)} reached +10% ({co.get('hits', 0) / max(co.get('n', 1), 1):.0%}) since 2019 · test 2022+ only {ct.get('hits', 0)}/{ct.get('n', 0)} ({ct.get('hits', 0) / max(ct.get('n', 1), 1):.0%}) · median {((co.get('median') or 0)):+.0%}", fontsize=8, color=T1, va='top')
+        fig.text(.054, y, f'GRADE {gr}', fontsize=11, color=GC[gr], fontweight='bold', va='top'); fig.text(.17, y - .001, f"setups scoring like this (pre-Dec 22 grade): {co.get('hits', 0)}/{co.get('n', 0)} reached +10% ({co.get('hits', 0) / max(co.get('n', 1), 1):.0%}) since 2019 · test 2022+ only {ct.get('hits', 0)}/{ct.get('n', 0)} ({ct.get('hits', 0) / max(ct.get('n', 1), 1):.0%}) · median {((co.get('median') or 0)):+.0%}", fontsize=8, color=T1, va='top')
         y -= rh * 1.25
     for nm, today, tone, stat in rows:
         g_, c_ = TONE[tone]; fig.text(.054, y, nm, fontsize=7.6, color=T2, va='top'); fig.text(.215, y, textwrap.shorten(today, 40, placeholder='...'), fontsize=7.6, color=T1, va='top'); fig.text(.485, y, g_, fontsize=8, color=c_, va='top'); fig.text(.51, y, textwrap.shorten(stat, 92, placeholder='...'), fontsize=6.8, color=T2, va='top'); y -= rh
@@ -50,7 +50,11 @@ def make_card(a, rep_text, d_df, five_m_png, path, ref, name=None):
         im = plt.imread(five_m_png); h_ = im.shape[0]; im = im[int(h_ * .105):int(h_ * .765)]; a5 = fig.add_axes([.05, y2 - h5 + .004, .90, h5 - .026]); a5.imshow(im, aspect='auto'); a5.axis('off')
     # track record + catalysts
     y3 = y2 - h5 - .012; h3 = .148; _panel(fig, .04, y3 - h3, .34, h3, 'Track record'); at = fig.add_axes([.075, y3 - h3 + .034, .28, h3 - .07]); at.set_facecolor(PANEL)
-    ks = [1, 2, 3, 5, 10, 20, 40]; ys = [cv.get(str(k), np.nan) * 100 for k in ks]; at.plot(ks, ys, color=GOOD, lw=2, marker='o', ms=3.5); at.set_ylim(0, 100); at.set_xscale('log'); at.set_xticks(ks); at.set_xticklabels([str(k) for k in ks], color=MUT, fontsize=7); at.tick_params(colors=MUT, labelsize=7); at.grid(color=GRID, lw=.5); [s.set_visible(False) for s in at.spines.values()]
+    ks = [1, 2, 3, 5, 10, 20, 40]; ys = [cv.get(str(k), np.nan) * 100 for k in ks]; at.set_ylim(0, 100)
+    if np.isfinite(ys).any():                                   # Dec 22 2026: the rebuilt daily_base5_ref.json has no 'curve' -> a log axis with no data crashed savefig
+        at.plot(ks, ys, color=GOOD, lw=2, marker='o', ms=3.5); at.set_xscale('log'); at.set_xticks(ks); at.set_xticklabels([str(k) for k in ks], color=MUT, fontsize=7)
+    else: at.set_xticks([]); at.text(.5, .5, 'reach-by-day curve not in the reference file', color=MUT, fontsize=7, ha='center', va='center', transform=at.transAxes)
+    at.tick_params(colors=MUT, labelsize=7); at.grid(color=GRID, lw=.5); [s.set_visible(False) for s in at.spines.values()]
     fig.text(.365, y3 - .008, f"{bt['reach']:.0%} reach +10%", fontsize=11, color=T1, fontweight='bold', ha='right', va='top'); fig.text(.365, y3 - .024, f"median {cv.get('median_days', 3):.0f} trading days", fontsize=7, color=T2, ha='right', va='top'); fig.text(.055, y3 - h3 + .006, f"cumulative % of flips by trading day, 2022-Mar 2026, n {cv.get('n', bt['n'])}", fontsize=6.2, color=MUT)
     _panel(fig, .39, y3 - h3, .57, h3, 'Verdict · more on the next pages')
     L0 = [l.replace('⚠️ ', '').replace('• ', '').replace('★ ', '').strip() for l in rep_text.split('\n')[1:-1] if l.strip()]; flag = L0[-1] if L0 else ''; B_ = L0[:-1]; ins = [x for x in B_ if x.startswith('insiders') or x.startswith('GRADE A') or x.startswith('insider size')]; nw = [x for x in B_ if x.startswith('news:')]; oth = [x for x in B_ if x not in ins and x not in nw]; L = ([flag] if flag else []) + ['', 'Page 2: overhead supply, breadth and past flips in this spot', 'Page 3: news, filings, insiders and what carried edge']

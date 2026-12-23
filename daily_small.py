@@ -86,7 +86,7 @@ def sc_text(a):
     sc = a.get('sc')
     if not sc: return ''
     co = sc.get('cohort') or {}
-    return f"GRADE {sc['grade']}: setups like this reached +10% in {co.get('hits', 0)}/{co.get('n', 0)} since 2019\n" + '\n'.join(f"{ {'+': '\u25b2', '0': '\u25cf', '-': '\u25bc'}[t] } {n}: {tod} \u2014 {st}" if st else f"{ {'+': '\u25b2', '0': '\u25cf', '-': '\u25bc'}[t] } {n}: {tod}" for n, tod, t, st in sc['rows'])
+    return f"GRADE {sc['grade']}: setups like this reached +10% in {co.get('hits', 0)}/{co.get('n', 0)} since 2019 (grade history from before the Dec 22 expected-move point)\n" + '\n'.join(f"{ {'+': '\u25b2', '0': '\u25cf', '-': '\u25bc'}[t] } {n}: {tod} \u2014 {st}" if st else f"{ {'+': '\u25b2', '0': '\u25cf', '-': '\u25bc'}[t] } {n}: {tod}" for n, tod, t, st in sc['rows'])
 def alert_text(a):
     F = a['F']; bt = REF['bt']; risk = F['F11']; size = SLOT * float(np.clip(0.10 / risk, 0.3, 1.0)) if risk == risk and risk > 0 else SLOT
     a['size'] = size
@@ -124,10 +124,16 @@ def scan(dry=False, asof_check=True):
         print(t); (None if dry else post(t))
         st.setdefault('closed', []).append(dict(tk=tk, day=str(p['day'])[:10], px=float(p['px']), exit_day=f"{a['day']:%Y-%m-%d}", exit_px=float(a['px']), ret=float(a['px'] / p['px'] - 1)))   # Dec 17 2026: closed-trade log for the site
         st['pos'].pop(tk, None); st.get('marks', {}).pop(tk, None)
+    RFM = None
+    if fired:                                                              # Dec 22 2026: expected-move model (runfc.py, research 831 A1), fit once per scan on the last 12 months of sub-$5 flips
+        try: import runfc; RFM = runfc.model(D, today)
+        except Exception as e: print('  ! runfc model', str(e)[:80])
     for a in fired:
         tk = a['tk']; path = os.path.join(LIVE, f"d5m_{tk}.png"); card = os.path.join(LIVE, f"card_{tk}.png")
+        try: a['runfc'] = runfc.score(RFM, D[tk], a['day']) if RFM else None
+        except Exception as e: a['runfc'] = None; print('  ! runfc score', str(e)[:80])
         try:
-            import catalysts as C; a['sc'] = C.scorecard(tk, a['day'], a['F']['ATRP'], shares=a.get('shares')); a['grade'] = a['sc']['grade']
+            import catalysts as C; a['sc'] = C.scorecard(tk, a['day'], a['F']['ATRP'], shares=a.get('shares'), runfc=a.get('runfc')); a['grade'] = a['sc']['grade']
         except Exception as e: a['sc'] = None; a['grade'] = None; print('  ! scorecard', str(e)[:80])
         t = alert_text(a)
         fcard = None

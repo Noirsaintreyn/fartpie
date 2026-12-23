@@ -224,7 +224,7 @@ def short_interest(tk, asof, shares=None):
     return None
 
 
-def scorecard(tk, asof, atrp, gr=None, shares=None):
+def scorecard(tk, asof, atrp, gr=None, shares=None, runfc=None):
     """-> dict(grade, pts, cohort (all years), cohort_test, rows=[(factor, today, tone '+'/'0'/'-', history stat)]). Points (report 492): +1 ATRP top third of the group, +1 unusual insider buy, +1 stock record >= 60% over >= 5 flips, -1 earnings filed early, -2 bad 8-K. Filing-text change is shown with its measured result but carries NO points (report 491/493: no edge; the paper's direction failed here)."""
     FS = _fstats(); fa = FS.get('factors', {}); rows = []; pts = 0; asof = pd.Timestamp(asof)
     hi = atrp is not None and atrp == atrp and atrp >= FS.get('atrp_cut', 9); pts += hi
@@ -250,6 +250,13 @@ def scorecard(tk, asof, atrp, gr=None, shares=None):
         rows.append(('SPY CTA flow', 'unknown' if cg['state'] == 'unknown' else f"{cg['state'].upper()} ({cg['prev']:+.2f} -> {cg['pos']:+.2f})", '-' if cut else ('+' if cg['state'] == 'adding' else '0'),
                      'cutting days: -1.2% avg, 21% reached +30% (94 flips) vs +11% / 32% otherwise · -1 point, lead (703)' if cut else 'cutting days avg -1.2% (94 flips); flat +11%, adding +15% · no points unless cutting'))
     except Exception as e: print(f'  ! cta grade: {str(e)[:60]}')
+    if runfc:                                                              # Dec 22 2026 (Rey: 'add it to the grade'): expected-move forecast, +1 when in the top 40% (research 831 A1)
+        try:
+            import runfc as RF
+            pts += bool(runfc['flag'])
+            rows.append(('Expected move', f"forecast run ~{runfc['run']:.0%} to the vector exit" + (' · top 40% of sub-$5 flips' if runfc['flag'] else f" · below the top-40% line (~{runfc['cut_run']:.0%})"),
+                         '+' if runfc['flag'] else '0', RF.STATS))
+        except Exception as e: print(f'  ! runfc row: {str(e)[:60]}')
     grd = 'A' if pts >= 2 else ('B' if pts == 1 else ('C' if pts == 0 else 'D'))
     return dict(grade=grd, pts=int(pts), cohort=FS.get('grades', {}).get(grd), cohort_test=FS.get('grades_test', {}).get(grd), rows=rows)
 
