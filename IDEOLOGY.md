@@ -4326,3 +4326,11 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  12 months (Rey Dec 17: train on a recent rolling lookback). Forecast quality: Spearman(pred, realised) and vs ATRP15 alone, by era (19-21 / 22-23 / 24-26).
  USE in the book (live rules: 6 slots, ratio order, 8% breaker; total exposure capped at 100%): S1 EQUAL-RISK = weight (1/6) x clip(trailing-12m median forecast / this forecast, 0.5, 2);
  S2 EQUAL-STOP-RISK = same with the stop distance in place of the forecast. 740 verdict vs base (equal weight). Info: return per unit of forecast vol by forecast quintile (tells whether equal risk should help).
+823 RESULTS (xs/report_823.log). The per-flip vol model WORKS as a forecast; equal-risk sizing with it FAILS.
+ Runs: (1) stop distance matched only 45% of flips (09:30 entries = prior day's last bar) -> fixed; (2) after the fix the rebuilt stop sits ABOVE the close on 44.8% of flips, so it is not the book's vector
+ stop -> STOPD dropped from the model and S2 is unreliable (reported for the record). Final model = ATRP15, DATRP, HAR (prior day / 5d / 22d RV), SPYRV; forecast coverage 96%.
+ Forecast vs the flip's own realised vol: Spearman +0.64 (19-21 +0.67, 22-23 +0.66, 24-26 +0.62) vs ATRP15 alone +0.58; vs |trade return| +0.38.
+ By forecast-vol fifth (within year): mean ret +0.18 / +0.27 / +0.20 / +0.52 / +0.38%, per unit of forecast vol 0.95 / 1.07 / 0.69 / 1.34 / 0.75, win 31 / 30 / 30 / 34 / 37% - the high-vol flips earn more.
+ Books vs base +34.2% / Sh 1.73 / DD -15.6%: S1 equal risk (weights x0.55-x1.50) +29.9% / 1.69 / -19.2% (1/3 eras, P 37%) -> FAIL; S2 stop-distance +29.1% / 1.51 / -20.8% (P 4%) -> fail (unreliable input).
+ READ: Rey is right that the timeframe is not the difference - a flip's vol is about as forecastable as the next NQ hour's (rho ~0.6). But in this book the edge sits in the higher-vol flips (same as the
+ flip grade's ATRP / YZ parts), so sizing them DOWN to equal risk gives back return and adds drawdown. Sizing high-vol flips UP was not declared (post-hoc after seeing the fifths).
