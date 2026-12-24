@@ -1,0 +1,82 @@
+HYPOTHESIS (1999-2018): QUAD GOLDILOCKS: good [] bad [] | QUAD REFLATION: good ['Cons Disc'] bad ['Cons Staples', 'Real Estate'] | QUAD STAGFLATION: good [] bad ['Financials'] | QUAD SLOWDOWN: good ['Materials'] bad [] | FED HIKING: good [] bad [] | FED HOLD: good ['Cons Disc'] bad [] | FED CUTTING: good ['Health Care'] bad [] | CURVE NORMAL: good ['Cons Disc'] bad [] | CURVE INVERTED: good ['Financials', 'Energy', 'Industrials', 'Utilities'] bad ['Tech'] | SLOPE STEEPENING: good ['Cons Disc', 'Industrials', 'Materials'] bad ['Tech'] | SLOPE FLATTENING: good ['Tech'] bad ['Industrials'] | CREDIT TIGHTENING: good ['Industrials'] bad ['Cons Staples'] | CREDIT WIDENING: good ['Cons Disc'] bad ['Financials']
+
+== SECTOR ETFs 2019-2026 (monthly excess over SPY): 1,056 trades with a sector
+   QUAD   good -0.31% (n 52) | neutral -0.13% (n 781) | bad +0.05% (n 72) | good > bad in 4/8 yrs
+   FED    good -0.35% (n 72) | neutral -0.13% (n 860) | bad +nan% (n 0) | good > bad in 0/0 yrs
+   CURVE  good -0.18% (n 171) | neutral -0.15% (n 739) | bad +0.49% (n 25) | good > bad in 2/3 yrs
+   SLOPE  good +0.16% (n 198) | neutral -0.35% (n 615) | bad +0.38% (n 96) | good > bad in 2/8 yrs
+   CREDIT good -0.12% (n 96) | neutral -0.16% (n 768) | bad -0.28% (n 96) | good > bad in 4/8 yrs
+
+== LARGE-CAP BOOK candidates (f782, trade return): 17,032 trades with a sector
+   QUAD   good -0.01% (n 939) | neutral +0.36% (n 12,978) | bad +0.02% (n 849) | good > bad in 1/7 yrs
+   FED    good +0.31% (n 1,917) | neutral +0.30% (n 13,167) | bad +nan% (n 0) | good > bad in 0/0 yrs
+   CURVE  good +0.18% (n 3,749) | neutral +0.33% (n 9,853) | bad +0.49% (n 1,482) | good > bad in 0/3 yrs
+   SLOPE  good +0.30% (n 5,488) | neutral +0.18% (n 5,259) | bad +0.47% (n 4,337) | good > bad in 3/8 yrs
+   CREDIT good +0.20% (n 2,653) | neutral +0.34% (n 10,809) | bad +0.26% (n 1,622) | good > bad in 4/8 yrs
+   large-cap book candidates by sector x QUAD, mean trade return (n):
+QUAD            GOLDILOCKS      REFLATION       SLOWDOWN    STAGFLATION
+sector                                                                 
+Comm Svcs     +0.49% (373)   -0.14% (464)   +0.72% (570)   -0.02% (506)
+Cons Disc     +0.49% (577)   -0.01% (939)   +0.41% (988)  +0.08% (1134)
+Cons Staples  +0.00% (249)   +0.09% (327)   +0.20% (416)   +0.51% (466)
+Energy         +0.45% (24)    -0.33% (45)    +0.58% (41)    -0.83% (21)
+Financials    +0.86% (269)   -0.09% (429)   +0.19% (491)   -0.02% (522)
+Health Care    +1.79% (66)    +1.44% (53)   -0.40% (118)    +1.17% (95)
+Industrials   -0.02% (316)   +0.14% (520)   +0.53% (562)   +0.05% (645)
+Tech          +1.42% (809)  -0.06% (1451)  +0.47% (1573)  +0.50% (1620)
+
+== CHANNEL FLIPS lc 15m (all flips, money at the flip): 49,926 trades with a sector
+   QUAD   good +0.11% (n 2,344) | neutral +0.02% (n 40,225) | bad -0.14% (n 2,423) | good > bad in 5/9 pers
+   FED    good -0.06% (n 5,009) | neutral +0.02% (n 40,522) | bad +nan% (n 0) | good > bad in 0/0 pers
+   CURVE  good +0.03% (n 11,301) | neutral -0.02% (n 29,946) | bad +0.15% (n 4,284) | good > bad in 0/3 pers
+   SLOPE  good +0.02% (n 16,878) | neutral -0.04% (n 17,483) | bad +0.07% (n 11,170) | good > bad in 4/9 pers
+   CREDIT good +0.03% (n 8,081) | neutral +0.01% (n 33,093) | bad -0.04% (n 4,357) | good > bad in 4/9 pers
+
+== CHANNEL FLIPS lc 15m (top fifth): 10,105 trades with a sector
+   QUAD   good +0.72% (n 682) | neutral +0.23% (n 8,238) | bad -0.30% (n 353) | good > bad in 6/8 pers
+   FED    good +0.22% (n 1,054) | neutral +0.22% (n 8,388) | bad +nan% (n 0) | good > bad in 0/0 pers
+   CURVE  good +0.34% (n 2,380) | neutral +0.15% (n 6,075) | bad +0.36% (n 987) | good > bad in 1/3 pers
+   SLOPE  good +0.33% (n 3,869) | neutral +0.14% (n 2,900) | bad +0.15% (n 2,673) | good > bad in 6/9 pers
+   CREDIT good +0.52% (n 1,466) | neutral +0.18% (n 7,427) | bad +0.07% (n 549) | good > bad in 5/9 pers
+
+== CHANNEL FLIPS lc 1h (all flips, money at the flip): 13,283 trades with a sector
+   QUAD   good +0.14% (n 668) | neutral +0.44% (n 10,631) | bad -0.11% (n 661) | good > bad in 5/9 pers
+   FED    good +0.05% (n 1,384) | neutral +0.42% (n 10,745) | bad +nan% (n 0) | good > bad in 0/0 pers
+   CURVE  good +0.37% (n 3,047) | neutral +0.33% (n 7,899) | bad +0.73% (n 1,183) | good > bad in 1/3 pers
+   SLOPE  good +0.42% (n 4,543) | neutral +0.16% (n 4,630) | bad +0.66% (n 2,956) | good > bad in 4/9 pers
+   CREDIT good +0.36% (n 2,142) | neutral +0.40% (n 8,798) | bad +0.29% (n 1,189) | good > bad in 5/9 pers
+
+== CHANNEL FLIPS lc 1h (top fifth): 2,688 trades with a sector
+   QUAD   good +0.77% (n 199) | neutral +1.01% (n 2,208) | bad +0.16% (n 97) | good > bad in 3/7 pers
+   FED    good +0.21% (n 330) | neutral +1.06% (n 2,185) | bad +nan% (n 0) | good > bad in 0/0 pers
+   CURVE  good +1.20% (n 651) | neutral +0.90% (n 1,576) | bad +0.67% (n 288) | good > bad in 2/3 pers
+   SLOPE  good +0.97% (n 1,059) | neutral +0.88% (n 739) | bad +0.99% (n 717) | good > bad in 3/8 pers
+   CREDIT good +1.44% (n 390) | neutral +0.85% (n 1,970) | bad +1.05% (n 155) | good > bad in 7/9 pers
+
+== CHANNEL FLIPS sc 1h (all flips, money at the flip): 4,950 trades with a sector
+   QUAD   good -0.05% (n 279) | neutral +1.77% (n 3,803) | bad -0.45% (n 222) | good > bad in 2/6 pers
+   FED    good +1.20% (n 937) | neutral +1.59% (n 3,483) | bad +nan% (n 0) | good > bad in 0/0 pers
+   CURVE  good +1.70% (n 579) | neutral +1.45% (n 3,833) | bad +0.34% (n 78) | good > bad in 1/2 pers
+   SLOPE  good +2.24% (n 1,170) | neutral +0.83% (n 2,581) | bad +2.69% (n 629) | good > bad in 4/6 pers
+   CREDIT good +2.20% (n 470) | neutral +1.42% (n 3,822) | bad +0.75% (n 214) | good > bad in 3/6 pers
+
+== CHANNEL FLIPS sc 1h (top fifth): 927 trades with a sector
+   QUAD   good +6.21% (n 46) | neutral +5.82% (n 743) | bad -0.82% (n 28) | good > bad in 3/6 pers
+   FED    good +3.65% (n 253) | neutral +6.23% (n 595) | bad +nan% (n 0) | good > bad in 0/0 pers
+   CURVE  good +6.57% (n 91) | neutral +5.34% (n 758) | bad -1.34% (n 9) | good > bad in 2/2 pers
+   SLOPE  good +6.96% (n 226) | neutral +2.91% (n 512) | bad +13.14% (n 101) | good > bad in 5/6 pers
+   CREDIT good +8.10% (n 99) | neutral +5.03% (n 756) | bad +5.22% (n 8) | good > bad in 2/5 pers
+
+== CHANNEL FLIPS sc 4h (all flips, money at the flip): 1,103 trades with a sector
+   QUAD   good +6.68% (n 60) | neutral +6.18% (n 858) | bad +0.22% (n 50) | good > bad in 2/4 pers
+   FED    good +1.61% (n 221) | neutral +7.77% (n 771) | bad +nan% (n 0) | good > bad in 0/0 pers
+   CURVE  good +6.59% (n 116) | neutral +6.35% (n 895) | bad +nan% (n 0) | good > bad in 0/0 pers
+   SLOPE  good +8.94% (n 247) | neutral +3.20% (n 624) | bad +11.99% (n 125) | good > bad in 2/5 pers
+   CREDIT good +15.25% (n 100) | neutral +5.65% (n 857) | bad +1.40% (n 54) | good > bad in 3/5 pers
+
+== CHANNEL FLIPS sc 4h (top fifth): 211 trades with a sector
+   QUAD   good +23.77% (n 8) | neutral +13.24% (n 179) | bad -12.61% (n 4) | good > bad in 2/3 pers
+   FED    good +2.89% (n 56) | neutral +21.95% (n 143) | bad +nan% (n 0) | good > bad in 0/0 pers
+   CURVE  good +15.65% (n 16) | neutral +16.66% (n 184) | bad +nan% (n 0) | good > bad in 0/0 pers
+   SLOPE  good +17.24% (n 48) | neutral +7.66% (n 125) | bad +34.08% (n 25) | good > bad in 1/4 pers
+   CREDIT good +70.63% (n 19) | neutral +11.11% (n 175) | bad +4.92% (n 6) | good > bad in 2/4 pers

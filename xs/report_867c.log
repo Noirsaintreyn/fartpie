@@ -1,0 +1,37 @@
+months 2019-26 per state: QUAD: GOLDILOCKS 15, REFLATION 22, STAGFLATION 28, SLOWDOWN 30 | FED: HIKING 24, HOLD 44, CUTTING 28 | SLOPE: STEEPENING 51, FLATTENING 45 | CREDIT: TIGHTENING 62, WIDENING 34 | CURVE: NORMAL 71, INVERTED 25
+SPY monthly 2019-26 per state: QUAD: GOLDILOCKS +1.5%, REFLATION +0.4%, STAGFLATION +1.0%, SLOWDOWN +2.6% | FED: HIKING +0.9%, HOLD +1.9%, CUTTING +1.0% | SLOPE: STEEPENING +1.7%, FLATTENING +1.0% | CREDIT: TIGHTENING +0.9%, WIDENING +2.3% | CURVE: NORMAL +1.3%, INVERTED +1.5%
+
+== large-cap book candidates (17,032 trades), mean per trade by regime [periods where it is the best state]
+   QUAD   GOLDILOCKS +0.73% (n 2,683, best 4/8) | REFLATION -0.01% (n 4,228, best 1/8) | STAGFLATION +0.25% (n 5,009, best 1/8) | SLOWDOWN +0.42% (n 4,759, best 2/8)
+   FED    HIKING +0.22% (n 3,481, best 1/8) | HOLD +0.37% (n 7,924, best 4/8) | CUTTING +0.26% (n 5,627, best 3/8)
+   SLOPE  STEEPENING +0.44% (n 10,086, best 5/8) | FLATTENING +0.10% (n 6,946, best 3/8)
+   CREDIT TIGHTENING +0.27% (n 10,617, best 4/8) | WIDENING +0.35% (n 6,415, best 4/8)
+   CURVE  NORMAL +0.31% (n 11,867, best 6/8) | INVERTED +0.29% (n 5,165, best 2/8)
+
+== lc 15m top fifth (10,107 trades), mean per trade by regime [periods where it is the best state]
+   QUAD   GOLDILOCKS +0.30% (n 1,177, best 2/9) | REFLATION +0.18% (n 2,962, best 3/9) | STAGFLATION -0.08% (n 2,950, best 0/9) | SLOWDOWN +0.66% (n 2,838, best 4/9)
+   FED    HIKING +0.20% (n 2,784, best 2/9) | HOLD +0.24% (n 3,861, best 6/9) | CUTTING +0.26% (n 3,462, best 1/9)
+   SLOPE  STEEPENING +0.33% (n 5,681, best 4/9) | FLATTENING +0.12% (n 4,426, best 5/9)
+   CREDIT TIGHTENING +0.06% (n 5,844, best 2/9) | WIDENING +0.48% (n 4,263, best 7/9)
+   CURVE  NORMAL +0.20% (n 7,737, best 8/9) | INVERTED +0.36% (n 2,370, best 1/9)
+
+== lc 1h top fifth (2,688 trades), mean per trade by regime [periods where it is the best state]
+   QUAD   GOLDILOCKS +1.67% (n 336, best 2/9) | REFLATION +0.49% (n 805, best 2/9) | STAGFLATION +0.22% (n 786, best 1/9) | SLOWDOWN +1.79% (n 748, best 4/9)
+   FED    HIKING +0.90% (n 664, best 4/9) | HOLD +0.82% (n 1,185, best 4/9) | CUTTING +1.06% (n 839, best 1/9)
+   SLOPE  STEEPENING +1.34% (n 1,539, best 4/9) | FLATTENING +0.35% (n 1,149, best 5/9)
+   CREDIT TIGHTENING +0.47% (n 1,583, best 4/9) | WIDENING +1.56% (n 1,105, best 5/9)
+   CURVE  NORMAL +0.82% (n 2,012, best 8/9) | INVERTED +1.19% (n 676, best 1/9)
+
+== sc 1h top fifth (1,232 trades), mean per trade by regime [periods where it is the best state]
+   QUAD   GOLDILOCKS +3.70% (n 233, best 2/6) | REFLATION +3.89% (n 379, best 2/6) | STAGFLATION +2.57% (n 298, best 1/6) | SLOWDOWN +8.69% (n 271, best 1/6)
+   FED    HIKING -10.81% (n 31, best 0/6) | HOLD +4.65% (n 610, best 5/6) | CUTTING +4.54% (n 591, best 1/6)
+   SLOPE  STEEPENING +5.32% (n 794, best 3/6) | FLATTENING +2.20% (n 438, best 3/6)
+   CREDIT TIGHTENING +3.76% (n 639, best 3/6) | WIDENING +4.69% (n 593, best 3/6)
+   CURVE  NORMAL +4.10% (n 1,151, best 5/6) | INVERTED +5.71% (n 81, best 1/6)
+
+== sc 4h top fifth (267 trades), mean per trade by regime [periods where it is the best state]
+   QUAD   GOLDILOCKS +24.84% (n 59, best 2/5) | REFLATION +4.90% (n 83, best 0/5) | STAGFLATION +8.43% (n 69, best 2/5) | SLOWDOWN +24.62% (n 47, best 1/5)
+   FED    HIKING -19.03% (n 3, best 0/5) | HOLD +20.18% (n 115, best 3/5) | CUTTING +10.37% (n 149, best 2/5)
+   SLOPE  STEEPENING +26.69% (n 146, best 4/5) | FLATTENING -0.73% (n 121, best 1/5)
+   CREDIT TIGHTENING +6.96% (n 144, best 2/5) | WIDENING +22.82% (n 123, best 3/5)
+   CURVE  NORMAL +14.27% (n 267, best 5/5) | INVERTED +nan% (n 0, best 0/5)

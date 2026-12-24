@@ -4986,3 +4986,28 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
   DOUBLE-ONLY (skip the rest) at 2x the size of the base leg ~ the base leg at 1x on passes, with fewer trades.
  READ: a x1.5 double / x0.5 against-the-200 tilt is the safe version (small gain in 2022-25, no 2018 damage); the x2 version needs the full algo to judge its risk. The standalone leg
  is not a prop strategy; the real test is inside variant J (blocked on gex_walls_nq.csv).
+
+867 (Dec 24 2026, Rey: "analyze each sector per macro economic regime, test all sectors then my universes' sectors"). Macro is used ONLY to split the market into regimes (Rey's rule).
+ REGIMES (monthly, using only data published by the start of the month; FRED final values, so revisions are a caveat):
+  QUAD  growth x inflation: growth rising = CFNAI 3-month average (month m-2, the latest out) above its value 3 months earlier; inflation rising = CPI YoY (m-2) above its value 3 months
+        earlier -> GOLDILOCKS (growth up, inflation down), REFLATION (both up), STAGFLATION (growth down, inflation up), SLOWDOWN (both down).
+  FED   fed funds 6-month change at the prior month-end: HIKING > +25 bp, CUTTING < -25 bp, else HOLD.
+  CURVE 10y-2y at the prior month-end: INVERTED (< 0) vs NORMAL;  and its 3-month change: STEEPENING vs FLATTENING.
+  CREDIT Baa-10y spread 3-month change at the prior month-end: WIDENING vs TIGHTENING.
+ PART 1 (all sectors): the 9 original SPDR sector ETFs (XLK XLF XLE XLV XLY XLP XLI XLB XLU, 1999 ->) + XLRE (2015 ->) + XLC (2018 ->), monthly total-return EXCESS over SPY by regime:
+  mean, Newey-West t, hit rate, n; stability = same sign in 1999-2012 and 2013-2026. SPY's own return by regime alongside (the regime's beta effect).
+ PART 2 (Rey's universes): hypothesis from Part 1 using 1999-2018 ONLY (per regime, 'good' sectors = excess > 0 with t >= 1.5, 'bad' = excess < 0 with t <= -1.5), tested 2019-2026 on
+  (a) the large-cap book's candidates (f782, 54 names, 2019-08 -> 2026-10, trade returns), (b) the expected-move channel flips (lc 15m / 1h, sc 1h / 4h; sub-$5 sectors where known,
+  236 of 332 names), and (c) the sector ETFs themselves 2019-26. Read-out: per regime, mean trade return in good vs neutral vs bad sectors, by year; plus the full sector x regime
+  table of the universe's flips with counts. A tilt for the book is only proposed if good > bad in most regimes and years.
+867 RESULTS (xs/report_867.log, 867b.log, 867c.log; chart xs/charts/sector_regime_heatmap.png). SECTOR x REGIME tilts FAIL; the regime moves the BOOKS as a whole.
+ PART 1 (1999-2026, monthly excess over SPY): only 3 of 121 sector/regime cells have |t| >= 2 with the same sign in both halves: Financials when credit widens -0.66%/month (2019-26
+  -0.72%), Tech when the curve flattens +0.55% (2019-26 +0.60%), Industrials when it steepens +0.45% (2013-26 +0.01%: faded). Textbook rotations are weak (Energy in stagflation +0.66%,
+  t 1.2). SPY itself: SLOWDOWN +1.50%/month, REFLATION +1.06, GOLDILOCKS +0.42, STAGFLATION +0.16; Fed CUTTING -0.22% (crisis cuts) vs HOLD +1.35%.
+ PART 2 (1999-2018 hypothesis -> 2019-2026): ETFs good -0.31% vs bad +0.05% (QUAD); large-cap book candidates good -0.01% vs bad +0.02% (1/7 yrs; CURVE / SLOPE reversed); channel
+  flips mixed (lc15 top fifth QUAD good +0.72% vs bad -0.30%, 6/8 periods, n 682 / 353; lc1h top fifth 3/7; sub-$5 too thin). 2019-26 slowdown months = growth-led rallies (Tech +1.1%,
+  Comm +0.7%, defensives -1.2..-2.0%), the reverse of 1999-2018. No sector tilt proposed.
+ BOOK BY REGIME (2019-26, not by sector): large-cap candidates GOLDILOCKS +0.73% / SLOWDOWN +0.42 / STAGFLATION +0.25 / REFLATION -0.01% (reflation best 1/8 yrs, goldilocks 4/8);
+  lc15 top fifth STAGFLATION -0.08% (best 0/9) vs SLOWDOWN +0.66%; lc1h top fifth STAGFLATION +0.22 vs SLOWDOWN +1.79 / GOLDILOCKS +1.67%; credit WIDENING better (lc15 +0.48 vs
+  +0.06, 7/9; lc1h +1.56 vs +0.47, 5/9); SLOPE steepening better on lc1h (+1.34 vs +0.35) and sc4h (+26.7 vs -0.7%). Dec 2026 reads STAGFLATION / Fed HIKING / curve normal,
+  flattening / credit tightening. Next: a regime switch or size rule on the books through the 740 book verdict (regimes flip often month to month: needs the book sim, not per-flip means).
