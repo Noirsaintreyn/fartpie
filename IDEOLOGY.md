@@ -4853,3 +4853,42 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
      the flip-time top fifth simply entered at bar k (+0.27..+0.32%) and below C2 (+0.34%); lc1h, sc1h, sc4h below the flip-time top fifth. NEW catches earn less
      (lc15 +0.19..+0.23% vs +0.24%; sc1h +1.3..+1.8% vs +4.2%). Waiting (C2) is what helps, not the post-flip volume/range.
  Again rho of run rises while money does not: the run is predictable, the giveback to the vector exit is not.
+
+858 (Dec 24 2026). (A) TRAVEL DONE RIGHT. 854's cascade model was trained with already-aligned flips counted as cascaded, so it learned 'already bull' = late. Here only flips
+ whose next timeframe is NOT bull at the flip (NEAR / FAR); target = the next timeframe flips bull before the vector exits (the travel Rey described). Logistic, walk-forward
+ monthly on 12m, inputs = base + room + VWAP + force (nothing after the flip). Also the daily version (daily not bull -> daily flips bull before exit) on the 1h / 4h books.
+ Ranked by P(cascade), by forecast x P, and by the rank sum; top fifth (among the same non-aligned flips) vs the forecast alone, money at the flip and at C2, by period; for
+ lc 15m also at equal count vs 855b's FILTER. Adopt if a travel ranking beats the forecast alone in >= 3/4 books and most non-bear periods.
+ (B) RESIDUAL AUTOPSY: walk-forward residual log(1+run) - forecast; Spearman of every flip-time input with the residual, by period: what information the model leaves on the
+ table, conditional on what it already knows.
+858 RESULTS (xs/report_858.log). (A) The travel IS predictable: among flips whose next timeframe is not bull, P(cascade) AUC .73-.75 (the forecast alone .52-.57), and cascading
+ flips are where the money is (lc15 +1.86% vs -1.03%; lc1h +5.19 vs -1.70; sc1h +10.6 vs -4.4; sc4h +13.1 vs -8.3). But ranking by P(cascade) picks EASY cascades (close to the
+ trigger, small runs: lc15 run 1.4% vs 2.1%) and earns less (lc15 +0.15% vs +0.44%). Forecast x P(cascade): sc1h +3.24 vs +3.00 (4/5), lc1h +0.64 vs +0.62 (4/7),
+ lc15 +0.37 vs +0.44 (2/7), sc4h +12.2 vs +12.1 (2/4). Not adopted (needs 3/4 books). At equal count vs FILTER on lc15: +0.34 vs +0.36 (3/7).
+ (B) The forecast's misses correlate with vol (ATRP rho -.18..-.24 with the miss, every period, every book): high-vol flips have higher MEAN runs but lower MEDIAN runs than
+ forecast (wider, skewed outcomes: more false breaks). The room inputs (HI_D, OVH, THIN, POC/VAH) carry the same sign but are tied to vol.
+
+859 (Dec 24 2026). MARKET CONTEXT at the flip (technical state of the market, not macro; allowed as a regime split). New information the model has never had:
+  MKT_REG  SPY vector regime on the flip's own timeframe at the same bar (lc: SPY 'pre' bars; sc: SPY rth bars);  MKT_POS (SPY close - its level) / its ATR;  MKT_AGE bars since
+  SPY's last flip;  MKT_D  daily regime of SPY (lc) / IWM (sc) at the prior close;  COFLIP_B / COFLIP_S  share of the book's names flipping bull / bear on the same bar;
+  RS5 / RS20  stock 5/20-day return minus SPY's (lc) / IWM's (sc);  RSD  stock return since today's open minus SPY's, in the stock's daily ATR.
+ Mechanisms: (1) idiosyncratic flips (few co-flips, market not flipping) are the stock's own demand and travel further / give back less when the market turns; (2) a tailwind
+ market regime helps the travel; (3) relative strength persists. Tests as 856: (a) money by quintile / state inside the top fifth by period; (b) ridge + context;
+ (c) gates vs a stricter cutoff; plus the top fifth split by SPY daily x same-timeframe regime. SPY intraday ends 2026-08-14, so later flips drop out of the SPY tests.
+859 RESULTS (xs/report_859.log). Market context adds little. Ridge + context lowers rho in every book (.341->.328, .290->.276, .276->.251, .281->.238). Market regime
+ splits of the top fifth do not hold by period (every skip-a-market-state gate beats stricter in <= 1/7 on lc15). Small, consistent pieces:
+  lc 15m: the stock WEAKER than SPY since today's open at the flip (RSD worst fifth) -0.12% vs +0.40..+0.62% (7/7); skip beats stricter +0.33 vs +0.30 (4/7). In a daily-bear
+   market a 15m flip that comes with SPY's own 15m bounce earns -0.07% (14% of the top fifth) while one against a falling SPY earns +0.59% (relative strength).
+  lc 1h: skip worst RS20 +1.15 vs +0.98 (4/7); skip daily-bear market +1.22 vs +0.98 (4/7).
+ Same theme as 856c: a flip against today's market / today's volume (below session VWAP, weaker than SPY since the open) is weak.
+
+860 (Dec 24 2026). WEAK-FLIP SCORE: the consistent small gates combined, one flag set for all books (no per-book choice): below session VWAP; below the VWAP anchored at the
+ next timeframe's regime start; RSD in the worst fifth (trailing 12m cut-off); OVH in the worst fifth (trailing). NOTE: 'below VWAP is bad' was found in 856c (the declared
+ hypothesis was the opposite side), so the flag set carries selection look-ahead; checked also on Rey's strict split periods (2018 + 2022+ vs 2019-2021). Skip top-fifth flips
+ with >= 1 / >= 2 flags vs a stricter cutoff at the same count, by period. Adopt for the channel tag if >= 2 flags beats stricter in >= 3/4 books and most non-bear periods.
+860 RESULTS (xs/report_860.log). PASSES on the 1h / 4h books, FAILS on lc 15m (3 of 4 books; selection look-ahead noted above).
+ Money falls with the score in every book: lc15 0/1/2/3 flags +0.31/+0.21/+0.20/-0.63%; lc1h +1.21/+1.08/+0.20/-1.13%; sc1h +7.97/+2.43/-0.04/+1.78% (3 = 3%); sc4h +12.5/+22.1/+0.7/-10.0%.
+ Skip >= 2 flags (12-25% of the top fifth) vs a stricter cutoff at the same count: lc15 +0.28 vs +0.32 (0/7, fail); lc1h +1.17 vs +1.03 (4/7; strict-split test years +1.05 vs
+ +0.85); sc1h +5.57 vs +5.14 (4/6); sc4h +15.7 vs +14.8 (3/5). sc1h skip >= 1 flag: +7.97 vs +6.92 (4/6).
+ Candidate for the channel: a WEAK tag (>= 2 of: below session VWAP, below the next-tf regime AVWAP, weaker than the market since the open, heavy overhead volume) on lc 1h,
+ sc 1h, sc 4h top-fifth posts. Not on lc 15m. Forward-log before trusting it (the VWAP side was found, not declared).

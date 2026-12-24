@@ -1,0 +1,24 @@
+/home/claude/fartpie/xs/report_860_weakscore.py:15: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  T['score'] = F.sum(1); T['strict_split'] = np.where(T.t.dt.year.between(2019, 2021), 'train 19-21', 'test 18+22+')
+
+lc 15m: top fifth 10,107 | flag rates belowVWAP 4% belowAVWAP 33% weak_vs_mkt 15% overhead 21% | by score: 0: 50% +0.31% | 1: 30% +0.21% | 2: 16% +0.20% | 3: 3% -0.63% | 4: 0% +0.56%
+   skip score >= 1: skips  50% | skipped +0.16% | kept +0.31% C2 +0.48% vs stricter +0.44% C2 +0.57% | beats stricter 1/7 | strict split: test 18+22+ +0.31% vs +0.35% train 19-21 +0.32% vs +0.59% | 2018 +0.12%/-0.11% 2019 +0.22%/+0.54% 2020 +0.52%/+0.83% 2021 -0.06%/+0.07% 2022 +0.05%/-0.03% 2023 +0.72%/+1.11% 2024 +0.56%/+0.70% 2025 +0.29%/+0.44% 2026 -0.00%/-0.12%
+   skip score >= 2: skips  20% | skipped +0.07% | kept +0.28% C2 +0.42% vs stricter +0.32% C2 +0.43% | beats stricter 0/7 | strict split: test 18+22+ +0.26% vs +0.31% train 19-21 +0.31% vs +0.34% | 2018 -0.01%/+0.05% 2019 +0.37%/+0.41% 2020 +0.47%/+0.47% 2021 -0.04%/+0.06% 2022 -0.01%/+0.02% 2023 +0.74%/+0.86% 2024 +0.56%/+0.70% 2025 +0.23%/+0.27% 2026 -0.03%/-0.01%
+/home/claude/fartpie/xs/report_860_weakscore.py:15: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  T['score'] = F.sum(1); T['strict_split'] = np.where(T.t.dt.year.between(2019, 2021), 'train 19-21', 'test 18+22+')
+
+lc 1h: top fifth 2,688 | flag rates belowVWAP 4% belowAVWAP 33% weak_vs_mkt 15% overhead 21% | by score: 0: 53% +1.21% | 1: 26% +1.08% | 2: 18% +0.20% | 3: 3% -1.13% | 4: 0% -1.81%
+   skip score >= 1: skips  47% | skipped +0.59% | kept +1.21% C2 +1.22% vs stricter +1.27% C2 +1.25% | beats stricter 4/7 | strict split: test 18+22+ +1.11% vs +0.95% train 19-21 +1.39% vs +1.80% | 2018 +1.91%/+2.00% 2019 +1.26%/+2.76% 2020 +2.40%/+2.85% 2021 -0.05%/-0.11% 2022 -0.30%/-0.89% 2023 +1.12%/+2.98% 2024 +2.23%/+1.76% 2025 +0.99%/+0.29% 2026 +1.01%/-0.07%
+   skip score >= 2: skips  21% | skipped -0.02% | kept +1.17% C2 +1.23% vs stricter +1.03% C2 +1.10% | beats stricter 4/7 | strict split: test 18+22+ +1.05% vs +0.85% train 19-21 +1.36% vs +1.31% | 2018 +1.62%/+0.79% 2019 +0.90%/+1.76% 2020 +2.36%/+2.10% 2021 -0.00%/+0.09% 2022 -0.83%/-0.81% 2023 +2.69%/+2.67% 2024 +1.90%/+2.11% 2025 +0.44%/+0.10% 2026 +1.40%/+0.83%
+/home/claude/fartpie/xs/report_860_weakscore.py:15: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  T['score'] = F.sum(1); T['strict_split'] = np.where(T.t.dt.year.between(2019, 2021), 'train 19-21', 'test 18+22+')
+
+sc 1h: top fifth 1,232 | flag rates belowVWAP 6% belowAVWAP 45% weak_vs_mkt 16% overhead 21% | by score: 0: 42% +7.97% | 1: 32% +2.43% | 2: 21% -0.04% | 3: 3% +1.78% | 4: 1% -1.23%
+   skip score >= 1: skips  58% | skipped +1.45% | kept +7.97% C2 +10.16% vs stricter +6.92% C2 +8.10% | beats stricter 4/6 | strict split: test 18+22+ +7.97% vs +6.92% | 2024H1 +3.60%/-4.07% 2024H2 +24.50%/+18.15% 2025H1 +6.32%/+5.92% 2025H2 +10.56%/+10.34% 2026H1 +1.78%/+2.46% 2026H2 -2.67%/-1.56%
+   skip score >= 2: skips  25% | skipped +0.17% | kept +5.57% C2 +7.16% vs stricter +5.14% C2 +6.38% | beats stricter 4/6 | strict split: test 18+22+ +5.57% vs +5.14% | 2024H1 +4.39%/+4.51% 2024H2 +15.67%/+13.67% 2025H1 +4.36%/+5.66% 2025H2 +9.12%/+8.48% 2026H1 +0.92%/+0.58% 2026H2 -2.05%/-2.67%
+/home/claude/fartpie/xs/report_860_weakscore.py:15: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  T['score'] = F.sum(1); T['strict_split'] = np.where(T.t.dt.year.between(2019, 2021), 'train 19-21', 'test 18+22+')
+
+sc 4h: top fifth 267 | flag rates belowVWAP 6% belowAVWAP 29% weak_vs_mkt 10% overhead 11% | by score: 0: 59% +12.54% | 1: 29% +22.08% | 2: 10% +0.65% | 3: 1% -9.97% | 4: 0% +140.76%
+   skip score >= 1: skips  41% | skipped +16.73% | kept +12.54% C2 +14.45% vs stricter +15.72% C2 +19.45% | beats stricter 2/5 | strict split: test 18+22+ +12.54% vs +15.72% | 2024H2 +17.66%/+8.51% 2025H1 +37.29%/+38.82% 2025H2 +27.88%/+43.89% 2026H1 -1.27%/-1.02% 2026H2 -7.50%/-12.40%
+   skip score >= 2: skips  12% | skipped +3.70% | kept +15.71% C2 +17.33% vs stricter +14.75% C2 +17.99% | beats stricter 3/5 | strict split: test 18+22+ +15.71% vs +14.75% | 2024H2 +13.88%/+17.17% 2025H1 +34.97%/+29.90% 2025H2 +32.86%/+35.52% 2026H1 +1.31%/+0.92% 2026H2 -9.80%/-10.95%

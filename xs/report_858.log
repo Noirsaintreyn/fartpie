@@ -1,0 +1,44 @@
+
+==================== lc 15m
+  (B) inputs vs the forecast's miss (rho with log run - forecast; same sign in non-bear periods): ATRP -0.239 (7/7) | RVm -0.199 (7/7) | RVw -0.167 (7/7) | HI_D -0.142 (7/7) | OVH -0.139 (7/7) | THIN -0.137 (7/7) | VAH_D -0.134 (7/7) | BDD -0.134 (7/7) | POC_D -0.132 (7/7) | D_POS +0.127 (7/7) | LPX +0.107 (7/7) | RVd -0.099 (7/7)
+  (A) cascade to the next tf among flips where it is not bull: 27,851 flips, 38% cascade | money if it cascades +1.86% vs not -1.03% | AUC of P(cascade) 0.747 (forecast alone 0.547)
+      top fifth by BASE: cascade 43% | run 2.1% | flip +0.44% C2 +0.59% | 2018 +0.06% 2019 +0.66% 2020 +0.64% 2021 +0.04% 2022 +0.06% 2023 +0.86% 2024 +0.84% 2025 +0.32% 2026 +0.69%
+      top fifth by PC  : cascade 70% | run 1.4% | flip +0.15% C2 +0.27% | > BASE 1/7 | 2018 -0.02% 2019 +0.01% 2020 +0.68% 2021 -0.06% 2022 -0.01% 2023 +0.43% 2024 +0.28% 2025 +0.06% 2026 -0.20%
+      top fifth by PROD: cascade 62% | run 1.9% | flip +0.37% C2 +0.50% | > BASE 2/7 | 2018 +0.36% 2019 +0.17% 2020 +0.76% 2021 +0.06% 2022 +0.00% 2023 +0.82% 2024 +0.56% 2025 +0.25% 2026 +0.19%
+      top fifth by RSUM: cascade 62% | run 1.9% | flip +0.39% C2 +0.53% | > BASE 3/7 | 2018 +0.34% 2019 +0.22% 2020 +0.81% 2021 +0.05% 2022 +0.06% 2023 +0.90% 2024 +0.59% 2025 +0.24% 2026 +0.13%
+      equal count vs FILTER (6,456): PROD +0.34% C2 +0.48% vs FILTER +0.36% C2 +0.50% | beats FILTER 3/7
+      equal count vs FILTER (6,456): RSUM +0.33% C2 +0.45% vs FILTER +0.36% C2 +0.50% | beats FILTER 2/7
+
+==================== lc 1h
+  (B) inputs vs the forecast's miss (rho with log run - forecast; same sign in non-bear periods): ATRP -0.202 (7/7) | RVm -0.170 (7/7) | RVw -0.140 (7/7) | BDD -0.117 (7/7) | OVH -0.108 (7/7) | THIN -0.106 (7/7) | HI_D -0.105 (7/7) | D_POS +0.098 (6/7) | VAH_D -0.097 (7/7) | LPX +0.096 (6/7) | POC_D -0.095 (7/7) | AMI -0.085 (7/7)
+  (A) cascade to the next tf among flips where it is not bull: 6,494 flips, 29% cascade | money if it cascades +5.19% vs not -1.70% | AUC of P(cascade) 0.730 (forecast alone 0.523)
+      top fifth by BASE: cascade 32% | run 4.6% | flip +0.62% C2 +0.67% | 2018 +0.23% 2019 +2.06% 2020 +2.04% 2021 +0.44% 2022 -1.40% 2023 +1.99% 2024 +1.18% 2025 -0.49% 2026 +1.68%
+      top fifth by PC  : cascade 56% | run 2.6% | flip +0.18% C2 +0.22% | > BASE 2/7 | 2018 -1.47% 2019 -0.14% 2020 +2.07% 2021 +0.45% 2022 +0.26% 2023 +0.89% 2024 +0.25% 2025 -0.84% 2026 -0.69%
+      top fifth by PROD: cascade 51% | run 3.4% | flip +0.64% C2 +0.73% | > BASE 4/7 | 2018 -2.39% 2019 +1.03% 2020 +2.95% 2021 +0.76% 2022 -0.51% 2023 +1.36% 2024 +1.58% 2025 -0.34% 2026 -0.31%
+      top fifth by RSUM: cascade 49% | run 3.6% | flip +0.58% C2 +0.67% | > BASE 3/7 | 2018 -2.54% 2019 +1.35% 2020 +2.58% 2021 +0.70% 2022 -0.58% 2023 +1.48% 2024 +1.55% 2025 -0.53% 2026 -0.16%
+  (A) cascade to the daily among flips where it is not bull: 5,647 flips, 20% cascade | money if it cascades +7.01% vs not -1.27% | AUC of P(cascade) 0.728 (forecast alone 0.515)
+      top fifth by BASE: cascade 20% | run 4.8% | flip +0.52% C2 +0.51% | 2018 +2.42% 2019 +3.77% 2020 +1.32% 2021 -0.14% 2022 -0.90% 2023 +3.44% 2024 +0.70% 2025 -0.80% 2026 +0.74%
+      top fifth by PC  : cascade 38% | run 2.4% | flip +0.24% C2 +0.22% | > BASE 2/7 | 2018 -2.15% 2019 +1.61% 2020 +0.51% 2021 -0.06% 2022 +0.12% 2023 +0.39% 2024 +0.60% 2025 -0.21% 2026 -0.50%
+      top fifth by PROD: cascade 39% | run 3.3% | flip +0.58% C2 +0.65% | > BASE 4/7 | 2018 -2.01% 2019 +3.35% 2020 +1.45% 2021 +0.02% 2022 -0.01% 2023 +1.00% 2024 +0.87% 2025 -0.11% 2026 -0.43%
+      top fifth by RSUM: cascade 34% | run 3.7% | flip +0.62% C2 +0.66% | > BASE 4/7 | 2018 -1.96% 2019 +3.65% 2020 +1.40% 2021 -0.07% 2022 -0.29% 2023 +1.94% 2024 +1.24% 2025 -0.11% 2026 -1.17%
+
+==================== sc 1h
+  (B) inputs vs the forecast's miss (rho with log run - forecast; same sign in non-bear periods): ATRP -0.180 (5/6) | LPX +0.160 (5/6) | RVm -0.159 (6/6) | RVw -0.139 (5/6) | BDD -0.126 (5/6) | FVOL -0.114 (6/6) | FV0 -0.114 (6/6) | FRNG -0.094 (6/6) | RVd -0.090 (4/6) | D200 +0.087 (6/6) | DIST -0.085 (6/6) | HI_D -0.053 (5/6)
+  (A) cascade to the next tf among flips where it is not bull: 4,002 flips, 34% cascade | money if it cascades +10.62% vs not -4.42% | AUC of P(cascade) 0.731 (forecast alone 0.559)
+      top fifth by BASE: cascade 44% | run 9.8% | flip +3.00% C2 +3.68% | 2024H2 +12.35% 2025H1 +3.60% 2025H2 +5.67% 2026H1 +1.51% 2026H2 -3.29%
+      top fifth by PC  : cascade 66% | run 6.6% | flip +1.54% C2 +1.91% | > BASE 1/5 | 2024H2 +5.03% 2025H1 +2.17% 2025H2 +4.09% 2026H1 +0.79% 2026H2 -2.05%
+      top fifth by PROD: cascade 60% | run 8.8% | flip +3.24% C2 +3.69% | > BASE 4/5 | 2024H2 +12.44% 2025H1 +4.43% 2025H2 +5.23% 2026H1 +1.51% 2026H2 -2.84%
+      top fifth by RSUM: cascade 60% | run 9.1% | flip +3.23% C2 +3.83% | > BASE 2/5 | 2024H2 +12.34% 2025H1 +4.61% 2025H2 +4.59% 2026H1 +1.03% 2026H2 -2.10%
+  (A) cascade to the daily among flips where it is not bull: 3,979 flips, 21% cascade | money if it cascades +15.83% vs not -3.61% | AUC of P(cascade) 0.727 (forecast alone 0.544)
+      top fifth by BASE: cascade 27% | run 9.6% | flip +1.93% C2 +2.46% | 2024H2 +9.35% 2025H1 +4.10% 2025H2 +2.73% 2026H1 +0.73% 2026H2 -3.56%
+      top fifth by PC  : cascade 44% | run 5.2% | flip +1.12% C2 +1.42% | > BASE 2/5 | 2024H2 +6.53% 2025H1 +1.42% 2025H2 +2.93% 2026H1 -0.11% 2026H2 -2.17%
+      top fifth by PROD: cascade 41% | run 7.6% | flip +1.55% C2 +1.81% | > BASE 2/5 | 2024H2 +6.33% 2025H1 +3.89% 2025H2 +3.42% 2026H1 -0.12% 2026H2 -2.90%
+      top fifth by RSUM: cascade 38% | run 7.9% | flip +1.55% C2 +1.94% | > BASE 2/5 | 2024H2 +7.19% 2025H1 +3.85% 2025H2 +3.44% 2026H1 -0.46% 2026H2 -3.05%
+
+==================== sc 4h
+  (B) inputs vs the forecast's miss (rho with log run - forecast; same sign in non-bear periods): LPX +0.199 (4/5) | ATRP -0.180 (4/5) | RVm -0.168 (4/5) | BDD -0.144 (4/5) | RVw -0.111 (3/5) | NX_CONS +0.080 (5/5) | D_CONS +0.080 (5/5) | R5 -0.075 (3/5) | AMI -0.074 (4/5) | NX_AGE +0.073 (5/5) | D_AGE +0.073 (5/5) | D50 +0.066 (4/5)
+  (A) cascade to the next tf among flips where it is not bull: 728 flips, 55% cascade | money if it cascades +13.06% vs not -8.32% | AUC of P(cascade) 0.727 (forecast alone 0.567)
+      top fifth by BASE: cascade 65% | run 16.8% | flip +12.14% C2 +15.76% | 2025H1 +47.02% 2025H2 +47.92% 2026H1 -0.76% 2026H2 -12.30%
+      top fifth by PC  : cascade 83% | run 14.1% | flip +4.71% C2 +5.05% | > BASE 0/4 | 2025H1 +26.54% 2025H2 +28.08% 2026H1 -1.54% 2026H2 -13.49%
+      top fifth by PROD: cascade 76% | run 15.1% | flip +12.20% C2 +15.61% | > BASE 2/4 | 2025H1 +46.48% 2025H2 +45.67% 2026H1 +1.17% 2026H2 -12.14%
+      top fifth by RSUM: cascade 78% | run 15.1% | flip +12.38% C2 +14.86% | > BASE 3/4 | 2025H1 +50.80% 2025H2 +44.31% 2026H1 +2.00% 2026H2 -12.14%
