@@ -5034,3 +5034,8 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
   (The live grade is display-only, which is right.)
  Channel top fifths: per-bit grades mixed or reversed (lc1h U top third +0.94 vs bottom +1.47%). Macro-beta STOCK grade is the one with the right sign on the intraday channel:
   lc1h top fifth +1.07 vs +0.30% (5/7 yrs), sc1h +4.18 vs +0.41% (2/2, thin), lc15 +0.29 vs +0.21% (6/9). Lead for a channel tag, not the book.
+
+869 (Dec 24 2026, Rey: "what's my large cap beta to SPY and Nasdaq"). Large-cap book with live rules (6 slots, one per name, 8% breaker; 3,674 trades 2019-08 -> 2026-10), MARKED TO
+ MARKET daily from 15m bars (book() books P&L only at exits): CAGR +34.8%, vol 21.4%, max DD -21.1% (deeper than the exit-only -15.6%), invested 80% on average.
+ SPY: daily beta 0.71 (weekly 0.78), corr 0.66, alpha +20.0%/yr, up-day 0.62 / down-day 0.48; 2019-21 0.49 (alpha +31.5%), 2022-23 0.91 (+19.4%), 2024-26 0.94 (weekly 1.02, +10.3%),
+  2022 up 0.91 / down 0.47.  QQQ: daily 0.60 (weekly 0.72), corr 0.69, alpha +18.5%; 2019-21 0.47, 2022-23 0.70, 2024-26 0.69 (weekly 0.75, +13.1%). Per unit invested: 0.90 SPY / 0.76 QQQ.
