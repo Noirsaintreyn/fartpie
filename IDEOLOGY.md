@@ -4927,3 +4927,23 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  5 flags, skip >= 2: lc1h kept +1.34 vs stricter +1.00 (5/7; was +1.17 vs +1.03 4/7 with 4 flags); sc1h +6.10 vs +5.43 (4/6); sc4h +16.2 vs +14.5 (3/5); the skipped flips
  earned -0.39 / -0.33 / +2.0%. Score ladder lc1h 0/1/2/3/4 flags +1.25/+1.51/+0.17/-1.06/-1.56%; sc1h +7.96/+3.45/+0.65/-1.35/-3.39%.
  LIVE (wt_main, Dec 24): the 5th flag deployed; live port agrees 99-100% on all five flags (xs/check_860_live_port.py).
+
+864 (Dec 24 2026, Rey: "see if this is useful on the stocks and for the propfirm"). VOL-TARGET FUND REBALANCING INTO THE CLOSE (from a shared write-up: S&P 10% risk-control rule;
+ K = 10% / max(EWMA vol 0.94, 0.97) lagged two days, capped 150%; trade per $1 = K_t(1 + K_{t-1} r) - K_{t-1}(1 + r), r = S&P return since yesterday's close; they found the last 30
+ minutes t = 3.02 in 2010-24 on ES 1m, but t = 0.50 on unseen 2025-26; last hour t = 1.30; next-morning reversal t = -1.14).
+ Here: vol from ^GSPC daily closes; r from SPY at 15:30 (15m bars, 2018 -> Aug 2026 + Yahoo's last 60 days). Regressions with Newey-West (5 lags), controlling for r:
+  (1) SPY 15:30 -> 16:00 on the flow; last hour 15:00 -> 16:00 (flow at 15:00); next morning 16:00 -> 10:00.  (2) NQ futures (real 5m, 2014 -> Jan 2026, roll / contract-change days
+  dropped; + Yahoo NQ=F last 60 days) same windows, S&P flow and an NDX version (vol from ^NDX, r from NQ).  (3) the 54 large caps' 15:30 -> 16:00 (pooled, own r and SPY r controlled).
+  By era (2014-17 NQ only, 2018-19, 2020, 2021, 2022, 2023-24, 2025-26) and Rey's split (train 2019-21, test 2018 + 2022+). Tradable = the top / bottom 10% flow days earn more than
+  costs in the flow's direction (SPY 1 bp; NQ 0.75 pt round trip; stocks 2 bp), in the test years. Mechanism: forced rebalancing at the close by funds that hold K x equity.
+ Uses if it holds: stocks = time close entries (buy flips at 16:00 instead of 15:30 on forced-selling days); prop = a 15:30 -> 16:00 NQ leg on extreme-flow days (adds winning days).
+864 RESULTS (xs/report_864.log). FAIL for both uses.
+ SPY 15:30 -> 16:00 on the flow (r controlled): t +1.71 overall (the write-up: 3.02 on ES 2010-24); by era 18-19 +0.8, 2020 -0.6, 2021 +4.0, 2022 +1.4, 23-24 +2.3, 25-26 +0.2; train 19-21
+  +0.71, test 18+22+ +1.54. Last hour +0.17; next morning -0.45. Extreme 10% days in the flow's direction +1.12 bp net of 1 bp, test years -0.08 bp. Only the SELL side behaves (bottom
+  10% -7.8 bp into the close; top 10% also falls, -3.5 bp): mostly big-down-day momentum.
+ NQ futures: S&P flow t +0.99 (25-26 +0.5); NDX version t +1.48 (2014-26; 25-26 +0.4). Extreme days +0.63 (S&P flow) / +1.05 (NDX flow) NQ points per contract net, ~60 days a year,
+  negative in 2025-26 (-3.0 / -6.7 bp). Not a prop leg.
+ 54 large caps: pooled t +1.12 after own and SPY r; on forced-selling days stocks fall -8.0 bp into the close (2025-26 -1.7 bp). Too small to time book entries with.
+ The write-up's own out-of-sample failure (2025-26) shows here too.
+ PROP SIM NOTE: the variant J simulator (xs/report_39_addon_stack.py) cannot run in this workspace now: gex_walls_nq.csv (Rey's upload) is gone, and nq_days.pkl / amt_models_T.pkl
+  (built from it via dump_legs280 / report_19_amt_papers) went with the old scratchpad. Needed to test adaptive prop rules.
