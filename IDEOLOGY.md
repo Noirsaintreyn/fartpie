@@ -4682,3 +4682,15 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
 848 RESULTS (xs/report_848.log). FAIL: volume per range does not separate false breaks (no-jump share equal or higher in the LOW third everywhere). It sorts winner SIZE, by timeframe:
  slow books favour EASY moves (big range, light volume): lc 1h top fifth C2 +1.62% (low) / +0.90 / +0.72 (high), 5/7 years; all flips 6/7; sc 4h +28.8 / +19.2 / +1.1 (3/5), all flips +8.4 vs +5.0 (4/5).
  Fast books the reverse: lc 15m high +0.38 vs low +0.32; sc 1h high +6.6 vs low +4.6. Post hoc split (2 books each way), so not admitted; the BiLSTM already reads bar volume and range.
+
+849 (Dec 23 2026, Rey: "does the 300 lookback on this model improve it to find better trades"; "can we model this as a statistical equation").
+ A LOOKBACK: train the expected-move ridge on the last N EXITED flips of the book (N = 300 as in the high-prob bot, 1,000, 3,000) instead of 12 months, refit monthly; score
+ rho, top-fifth median run and top-fifth mean at the C2 entry by era. Better trades = higher top-fifth C2 mean than the 12m window in >= 3 of 4 books, most non-bear periods.
+ B EQUATION: each flip as a two-barrier race: gain W = the forecast run, loss L = entry - vector stop (known at entry). A driftless random walk reaches +W before -L with
+ p0 = L / (W + L). Measure the actual share reaching the forecast before the vector exits (p) by forecast fifth; edge per flip = (p - p0)(W + L). If p > p0 the model's
+ flips beat a coin with the same payoff, and EV = p W - (1 - p) L sizes each signal (Kelly f = p / L - (1 - p) / W).
+849 RESULTS (xs/report_849.log). A FAIL: a last-300-flips window is worse in every book (rho lc 15m .225 vs .338, lc 1h .202 vs .289, sc 1h .164 vs .286, sc 4h .254 vs .282;
+ top-fifth C2 mean +0.20 vs +0.34%, +0.61 vs +1.05%, +0.34 vs +3.54%, +15.5 vs +17.3%). 1,000 also worse; 3,000 ties 12m on large caps, worse on sub-$5. The 12m window stays.
+ B the two-barrier race holds: in EVERY forecast fifth of every book the share reaching the forecast before the vector exits beats the random-walk p0 = L / (W + L) by 2-7 points
+ (top fifth lc 15m 34 vs 32%, lc 1h 33 vs 29%, sc 1h 32 vs 28%, sc 4h 30 vs 23%); edge (p - p0)(W + L) rises with the forecast (lc 1h +0.14% -> +0.41%, sc 4h +0.56% -> +3.64%).
+ p W - (1 - p) L understates the top fifth's realized mean (sc 4h +4.0% vs +14.8%: winners run past W) and overstates the bottom fifths (lc 15m +0.08% vs -0.09%: giveback).

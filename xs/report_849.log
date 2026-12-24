@@ -1,0 +1,43 @@
+A LOOKBACK (top fifth by each model)
+   lc 15m   12m: scored 46,328 | rho +0.338 | top-fifth median run 2.0% | top-fifth C2 mean +0.34%
+   lc 15m   300: scored 46,328 | rho +0.225 | top-fifth median run 1.5% | top-fifth C2 mean +0.20% | better than 12m in 2/7 non-bear periods
+   lc 15m  1000: scored 46,328 | rho +0.294 | top-fifth median run 1.8% | top-fifth C2 mean +0.24% | better than 12m in 1/7 non-bear periods
+   lc 15m  3000: scored 46,328 | rho +0.327 | top-fifth median run 1.9% | top-fifth C2 mean +0.35% | better than 12m in 4/7 non-bear periods
+   lc 1h   12m: scored 12,573 | rho +0.289 | top-fifth median run 4.3% | top-fifth C2 mean +1.05%
+   lc 1h   300: scored 12,573 | rho +0.202 | top-fifth median run 3.4% | top-fifth C2 mean +0.61% | better than 12m in 2/7 non-bear periods
+   lc 1h  1000: scored 12,573 | rho +0.267 | top-fifth median run 3.9% | top-fifth C2 mean +0.91% | better than 12m in 1/7 non-bear periods
+   lc 1h  3000: scored 12,573 | rho +0.294 | top-fifth median run 4.3% | top-fifth C2 mean +0.97% | better than 12m in 5/7 non-bear periods
+   sc 1h   12m: scored 5,019 | rho +0.286 | top-fifth median run 9.2% | top-fifth C2 mean +3.54%
+   sc 1h   300: scored 5,019 | rho +0.164 | top-fifth median run 6.4% | top-fifth C2 mean +0.34% | better than 12m in 0/4 non-bear periods
+   sc 1h  1000: scored 5,019 | rho +0.257 | top-fifth median run 7.9% | top-fifth C2 mean +2.30% | better than 12m in 0/4 non-bear periods
+   sc 1h  3000: scored 5,019 | rho +0.281 | top-fifth median run 9.4% | top-fifth C2 mean +3.07% | better than 12m in 1/4 non-bear periods
+   sc 4h   12m: scored 1,312 | rho +0.282 | top-fifth median run 19.9% | top-fifth C2 mean +17.29%
+   sc 4h   300: scored 1,312 | rho +0.254 | top-fifth median run 17.0% | top-fifth C2 mean +15.52% | better than 12m in 1/4 non-bear periods
+   sc 4h  1000: scored 1,312 | rho +0.243 | top-fifth median run 19.9% | top-fifth C2 mean +18.22% | better than 12m in 2/4 non-bear periods
+   sc 4h  3000: scored 1,312 | rho +0.260 | top-fifth median run 19.8% | top-fifth C2 mean +16.88% | better than 12m in 2/4 non-bear periods
+
+B TWO-BARRIER RACE (top-fifth by the live 12m ridge; W = forecast run, L = entry - vector stop)
+  lc 15m:
+     fifth 1: W 0.7% L 0.3% | random walk p0 37% vs actual 40% | edge (p - p0)(W + L) +0.02% | EV p W - (1-p) L +0.08% | actual mean at the vector exit -0.09% | Kelly f +38.0x of capital per 100% risk
+     fifth 2: W 1.4% L 0.5% | random walk p0 28% vs actual 32% | edge (p - p0)(W + L) +0.08% | EV p W - (1-p) L +0.10% | actual mean at the vector exit -0.04% | Kelly f +14.6x of capital per 100% risk
+     fifth 3: W 1.9% L 0.7% | random walk p0 28% vs actual 31% | edge (p - p0)(W + L) +0.08% | EV p W - (1-p) L +0.10% | actual mean at the vector exit -0.01% | Kelly f +7.8x of capital per 100% risk
+     fifth 4: W 2.5% L 1.0% | random walk p0 29% vs actual 30% | edge (p - p0)(W + L) +0.05% | EV p W - (1-p) L +0.09% | actual mean at the vector exit -0.03% | Kelly f +3.5x of capital per 100% risk
+     fifth 5: W 3.6% L 1.7% | random walk p0 32% vs actual 34% | edge (p - p0)(W + L) +0.07% | EV p W - (1-p) L +0.09% | actual mean at the vector exit +0.24% | Kelly f +1.5x of capital per 100% risk
+  lc 1h:
+     fifth 1: W 1.6% L 0.7% | random walk p0 37% vs actual 43% | edge (p - p0)(W + L) +0.14% | EV p W - (1-p) L +0.27% | actual mean at the vector exit +0.13% | Kelly f +24.3x of capital per 100% risk
+     fifth 2: W 2.9% L 1.0% | random walk p0 28% vs actual 35% | edge (p - p0)(W + L) +0.29% | EV p W - (1-p) L +0.36% | actual mean at the vector exit +0.22% | Kelly f +12.3x of capital per 100% risk
+     fifth 3: W 3.9% L 1.3% | random walk p0 27% vs actual 32% | edge (p - p0)(W + L) +0.25% | EV p W - (1-p) L +0.32% | actual mean at the vector exit +0.16% | Kelly f +6.1x of capital per 100% risk
+     fifth 4: W 5.2% L 1.8% | random walk p0 27% vs actual 33% | edge (p - p0)(W + L) +0.41% | EV p W - (1-p) L +0.49% | actual mean at the vector exit +0.46% | Kelly f +5.1x of capital per 100% risk
+     fifth 5: W 7.3% L 2.9% | random walk p0 29% vs actual 33% | edge (p - p0)(W + L) +0.41% | EV p W - (1-p) L +0.50% | actual mean at the vector exit +0.91% | Kelly f +2.3x of capital per 100% risk
+  sc 1h:
+     fifth 1: W 4.9% L 1.7% | random walk p0 30% vs actual 34% | edge (p - p0)(W + L) +0.28% | EV p W - (1-p) L +0.54% | actual mean at the vector exit -0.15% | Kelly f +6.4x of capital per 100% risk
+     fifth 2: W 8.5% L 2.7% | random walk p0 25% vs actual 30% | edge (p - p0)(W + L) +0.59% | EV p W - (1-p) L +0.67% | actual mean at the vector exit +0.71% | Kelly f +2.9x of capital per 100% risk
+     fifth 3: W 11.4% L 3.7% | random walk p0 25% vs actual 31% | edge (p - p0)(W + L) +0.92% | EV p W - (1-p) L +1.01% | actual mean at the vector exit +0.45% | Kelly f +2.4x of capital per 100% risk
+     fifth 4: W 14.5% L 4.8% | random walk p0 25% vs actual 28% | edge (p - p0)(W + L) +0.56% | EV p W - (1-p) L +0.63% | actual mean at the vector exit +0.58% | Kelly f +0.9x of capital per 100% risk
+     fifth 5: W 19.6% L 7.4% | random walk p0 28% vs actual 32% | edge (p - p0)(W + L) +1.02% | EV p W - (1-p) L +1.21% | actual mean at the vector exit +3.86% | Kelly f +0.8x of capital per 100% risk
+  sc 4h:
+     fifth 1: W 7.6% L 3.4% | random walk p0 38% vs actual 43% | edge (p - p0)(W + L) +0.56% | EV p W - (1-p) L +1.31% | actual mean at the vector exit +0.40% | Kelly f +5.2x of capital per 100% risk
+     fifth 2: W 15.0% L 5.2% | random walk p0 27% vs actual 31% | edge (p - p0)(W + L) +0.86% | EV p W - (1-p) L +1.06% | actual mean at the vector exit +3.92% | Kelly f +1.4x of capital per 100% risk
+     fifth 3: W 21.3% L 7.0% | random walk p0 26% vs actual 28% | edge (p - p0)(W + L) +0.60% | EV p W - (1-p) L +0.88% | actual mean at the vector exit +5.21% | Kelly f +0.6x of capital per 100% risk
+     fifth 4: W 28.3% L 8.5% | random walk p0 24% vs actual 30% | edge (p - p0)(W + L) +2.25% | EV p W - (1-p) L +2.55% | actual mean at the vector exit +2.78% | Kelly f +1.1x of capital per 100% risk
+     fifth 5: W 43.4% L 12.8% | random walk p0 23% vs actual 30% | edge (p - p0)(W + L) +3.64% | EV p W - (1-p) L +3.97% | actual mean at the vector exit +14.81% | Kelly f +0.7x of capital per 100% risk
