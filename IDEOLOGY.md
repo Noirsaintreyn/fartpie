@@ -4966,3 +4966,23 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
   MA length (20 / 50 / 100 / 200 / 300 SMA: +8.9 / +11.6 / +15.2 / +18.9 / +19.2; EMA 200 +18.0). Fat-tailed: half the trades lose, medians negative in 14-17 / 18-19, the top 10
   trades = 59% of the total, trimmed 1/99 +16.8, ex-2022 +13.8; median adverse 22 pts (90th 98). 60% of months positive.
  LEAD for the prop: a DOUBLE-flip size boost on the algo's vector leg, or its own leg; needs the prop simulator (blocked on gex_walls_nq.csv) for payout stats.
+
+866 (Dec 24 2026, Rey: "test it as a size boost"). 865's NQ DOUBLE flip as a SIZE BOOST on the algo's vector leg, on REAL NQ (the full variant J simulator is blocked on gex_walls_nq.csv).
+ Leg = NQ 15m vector flips (real 5m -> 15m RTH, same state machine as 794), signal bars ending 09:45-11:30, both ways, <= 2 a day, one position at a time, roll days skipped, 0.75 pt.
+  ALGO exits: 75 pt target / 50 pt stop on 5m bars (stop first if both), flat 12:00 (the V15a spec).   VECTOR exits: the vector flipping back, flat 16:00 (865).
+ Boosts (per trade, on the base size): BASE x1 | D1.5 = DOUBLE x1.5 | D2 = DOUBLE x2 | D2/A.5 = DOUBLE x2 and AGAINST x0.5 | D1.5/A.5. Base 3 and 5 MNQ, whole micros.
+ Sim = 794's LucidFlex 50K: eval (+$3,000, $2,000 EOD trailing, 50% consistency, $1,000 daily stop, flat sizing) and funded ($1,000 daily stop, payout as soon as allowed at $500,
+ 5 winning days of $150+, 50% of profit up to $2,000), starts every 2nd day from Feb 2018, eval and funded reported separately: passed / busted / still running at 30 / 60 / 90 days;
+ funded alive 30 / 60 / 90, paid once, payouts, $ in 90 / 180 days; by Rey's split (train 19-21, test 2018, test 22-25) and Jan 2026. Plus the leg's points per trade by state and era.
+ Adopt the boost if it raises eval passes by 60 days and funded $ in 180 days in the test starts without more busts by 90 days.
+866 RESULTS (xs/report_866.log). MILD: the boost helps 2022-25 starts a little with the algo's own exits, hurts with vector exits; not a payout fix by itself.
+ LEG (NY AM 15m vector flips on real NQ, per contract): ALGO exits (75/50, flat 12:00) all +3.6 pts; DOUBLE +11.1 (train +16.0, test 22-25 +12.1, test 2018 -1.1) vs AGAINST +1.2,
+  WITH -1.0, so nearly all of the leg's money is in double flips. VECTOR exits all +13.6; DOUBLE +29.1 (train +19.5, test 22-25 +47.9, 2018 -7.1) vs AGAINST +3.8, WITH +12.2.
+ PROP (LucidFlex 50K, standalone leg; eval pass by 30/60/90d, bust and still running at 90d; funded alive 90d and $ in 180d):
+  ALGO 5 MNQ  BASE      test 22-25 eval 4/12/20% bust 57% running 23% | funded alive90 28% $180d 775 || 2018 eval bust 34% | funded alive90 57%
+              D1.5/A.5  test 22-25 eval 4/14/22% bust 56% running 21% | funded alive90 27% $180d 965 || 2018 eval bust 29% | funded alive90 58%   (passes the declared rule except 2018 funded $ 131 -> 104)
+              D2/A.5    test 22-25 eval 7/19/28% bust 52% running 21% | funded alive90 34% $180d 1,376 || 2018 eval bust 73% | funded alive90 7%   (fails: 2018 blows up)
+  ALGO 3 MNQ  D1.5/A.5 = neutral (22-25 eval 0/1/5% vs 0/1/2%, funded $769 vs $766). VECTOR exits: every boost adds busts (e.g. 5 MNQ 22-25 eval bust 81% -> 87-90%).
+  DOUBLE-ONLY (skip the rest) at 2x the size of the base leg ~ the base leg at 1x on passes, with fewer trades.
+ READ: a x1.5 double / x0.5 against-the-200 tilt is the safe version (small gain in 2022-25, no 2018 damage); the x2 version needs the full algo to judge its risk. The standalone leg
+ is not a prop strategy; the real test is inside variant J (blocked on gex_walls_nq.csv).
