@@ -4780,3 +4780,23 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  READ: the HTF regime does not change how FAR a flip runs (853: aligned 1.9% vs 2.0%); it changes whether the flip is early or late in the travel, i.e. the money at the vector
  exit. A run-size model cannot use it. It belongs as a filter / tag on the flips the run model already ranks (lc 15m top fifth: 1h already bull +0.04% vs +0.35%, 7/7 years;
  sc 1h top fifth: 4h far +1.45% vs +6.93%), not as a model input.
+
+855 (Dec 23 2026, Rey: "maybe we can remodel this in a non linear way"). Hypothesis: 854 failed because the HTF state entered ADDITIVELY, but the mechanism is an INTERACTION
+ (a big forecast with the next timeframe already bull = late; with it far = the start of the travel), and it acts on the MONEY at the vector exit, not on the run size.
+ Models, per book, walk-forward (ridge monthly on 12m; MLP quarterly on 24m, as 837 found nets need 24m):
+  BASE   live-style ridge on log(1+run).
+  GATE   BASE rank with 853's hand rule (late flips pushed to the bottom: lc 15m 1h ALIGNED; sc 1h 4h FAR; lc 1h and sc 4h daily not bull). Benchmark; the rule was found on
+         the full sample (853), so it carries some look-ahead in choosing the rule.
+  INT    ridge on log(1+run) with inputs + HTF dummies + every input x HTF-dummy interaction (separate slopes per state, shrunk together).
+  INT$   the same on the money (flip-entry return, winsorized 1/99 in the training window).
+  MLP    MLP (32,16) relu on inputs + HTF, log(1+run).   MLP$  the same on the money.
+ Scored on rho (run and money), top fifth: median run, flip-entry mean, C2 mean, by period. Adopt for the channel only if a non-linear model beats GATE's top-fifth mean in
+ >= 3 of 4 books and most non-bear periods; otherwise the hand gate stays the better form.
+855 RESULTS (xs/report_855.log, 855b.log). FAIL: no non-linear form beats the hand gate in >= 3 of 4 books.
+ Fixed-quota top fifth (855): INT / MLP > GATE in 2/7, 4/7, 3/5, 2/4 (INT) and 3/7, 5/7, 2/5, 2/4 (MLP). Money-target models (INT$, MLP$) collapse: rho with money ~0, top fifth
+ lc 15m +0.11 / +0.02% vs +0.24%. Money is not predictable directly; size is (again).
+ Equal count, late flips skipped without replacement (855b, the channel's real choice): FILTER lc15 +0.35% (n 6,529), INT +0.35% (5/7 yrs, but 2026 +0.01 vs +0.63), MLP +0.26%,
+ BASE just stricter +0.33%. lc 1h FILTER +1.41 vs stricter +1.15, INT +1.12, MLP +1.16. sc 1h FILTER +7.47 vs stricter +6.59, MLP +6.97. sc 4h FILTER thin (52) and worse.
+ READ: model form is not the bottleneck: ridge, interactions, MLP, BiLSTM all land near the same ceiling on the same information. Most of the gate's gain is just being pickier
+ (a stricter cutoff gets lc15 +0.33 of the gate's +0.35); the late rule adds a little on lc 15m / 1h and sc 1h, with look-ahead in how it was chosen. More edge needs NEW
+ information about the travel, not a new model shape.
