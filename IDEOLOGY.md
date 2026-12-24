@@ -5011,3 +5011,26 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
   lc15 top fifth STAGFLATION -0.08% (best 0/9) vs SLOWDOWN +0.66%; lc1h top fifth STAGFLATION +0.22 vs SLOWDOWN +1.79 / GOLDILOCKS +1.67%; credit WIDENING better (lc15 +0.48 vs
   +0.06, 7/9; lc1h +1.56 vs +0.47, 5/9); SLOPE steepening better on lc1h (+1.34 vs +0.35) and sc4h (+26.7 vs -0.7%). Dec 2026 reads STAGFLATION / Fed HIKING / curve normal,
   flattening / credit tightening. Next: a regime switch or size rule on the books through the 740 book verdict (regimes flip often month to month: needs the book sim, not per-flip means).
+
+868 (Dec 24 2026, Rey: "my market grade / macro regime that grades each flip is fit on the full universe when each sector performs differently per macro regime: a lookback with a
+ stock's individual regime performance, or per sector"). Mechanism: names and sectors have different macro sensitivities (rates, inflation, growth), and 867 showed those shift over
+ decades, so learn them on a ROLLING lookback (Rey's rule) per sector / per stock instead of one universe-wide mapping.
+ REGIME BITS = the live overlay's six (market_news.overlay), rebuilt daily, each known at the prior close: SPY daily vector bull, VIX <= its 20-day mean, rate vol (2y yield 20-day
+ std of daily bp moves > its 1-year median), discount tape (63-day SPY vs 10y-change correlation < 0), growth slowing (WEI 13-week change < 0, 6-day release lag), inflation risk
+ (5y breakeven AND WTI up over 63 days).
+ GRADE for a flip = sum over the six bits of the lift (mean in the current bit state - overall mean) learned on the prior 24 months, refit monthly, only exited trades:
+  U    universe flips (the current approach)         S   same-sector flips, shrunk to U (k = 30)          K   the stock's own flips, shrunk to S (k = 15)
+  S-ETF the sector ETF's next-day excess over SPY in each bit state, last 2 years of days      K-RET the stock's own next-day excess over SPY in each bit state, last 2 years
+ Universes: the large-cap book candidates (f782, 2019-08 -> 2026-10; grades from 2021 once 24 months exist) and the channel top fifths (lc 15m / 1h; sc 1h / 4h where sectors are known).
+ Read-outs: Spearman rho of each grade with the trade return, top vs bottom tercile by year; then the BOOK (740 verdict, live rules) skipping the bottom-tercile grade.
+ Adopt the per-sector or per-stock grade only if it beats U on the flips in most years AND passes the book verdict.
+868b (declared before results). MACRO SENSITIVITY grade (the stock's own regime behaviour through its exposures): at each month start, per stock, OLS of its daily return in excess
+ of SPY on daily changes in the 10y yield, ln(WTI), the 5y breakeven and ln(broad dollar) over the prior 252 days; grade at a flip = sum of beta x that factor's change over the 21
+ sessions before the flip (does the current macro drift favour this name's exposures; macro trends persist). Also the sector-ETF version. Same read-outs and book test as 868.
+868 / 868b RESULTS (xs/report_868.log, 868b.log). Per-sector / per-stock regime grades are NOT better than the universe grade; none passes the book.
+ Large-cap book candidates (2020-26, top vs bottom third of the grade, per trade): U (current) +0.40 vs +0.27% (5/7 yrs); S sector flips +0.40 vs +0.26 (5/7); K stock flips +0.32 vs
+  +0.24 (4/7); S-ETF sector days +0.42 vs +0.22 (5/7); K-RET stock days +0.39 vs +0.28 (4/7); macro-beta stock +0.37 vs +0.33 (3/7), sector +0.38 vs +0.18 (5/7). Rho 0.00-0.03.
+ BOOK (base +34.2% Sh 1.70 DD -15.6%), skip the bottom third: U +23.9% / S +25.2% / K +29.3% / S-ETF +30.0% (DD -14.8%) / K-RET +19.0% / macro-beta +22.2% / +20.5%: all FAIL.
+  (The live grade is display-only, which is right.)
+ Channel top fifths: per-bit grades mixed or reversed (lc1h U top third +0.94 vs bottom +1.47%). Macro-beta STOCK grade is the one with the right sign on the intraday channel:
+  lc1h top fifth +1.07 vs +0.30% (5/7 yrs), sc1h +4.18 vs +0.41% (2/2, thin), lc15 +0.29 vs +0.21% (6/9). Lead for a channel tag, not the book.

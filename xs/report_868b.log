@@ -1,0 +1,23 @@
+
+== large-cap book candidates: 16,668 trades
+   U          rho +0.013 (positive 5/7 yrs) | top third +0.40% vs bottom +0.27%, top > bottom 5/7
+   MB_STOCK   rho -0.004 (positive 3/7 yrs) | top third +0.37% vs bottom +0.33%, top > bottom 3/7
+   MB_SECTOR  rho +0.004 (positive 3/7 yrs) | top third +0.38% vs bottom +0.18%, top > bottom 5/7
+  base                                         trades  3524 | CAGR +34.2% Sh 1.70 DD -15.6% | 19-21 +53.3% 22-23 +22.4% 24-26 +30.2%
+  skip bottom-third MB_STOCK                   trades  3383 | CAGR +22.2% Sh 1.32 DD -19.6% | 19-21 +45.4% 22-23 +18.5% 24-26 +10.4% | eras 0/3 P 3% -> fail
+  skip bottom-third MB_SECTOR                  trades  3343 | CAGR +20.5% Sh 1.18 DD -25.1% | 19-21 +46.2% 22-23 +21.6% 24-26 +4.3% | eras 0/3 P 2% -> fail
+
+== lc 15m top fifth: 9,789 trades
+   U          rho +0.005 (positive 6/9 yrs) | top third +0.33% vs bottom +0.29%, top > bottom 5/9
+   MB_STOCK   rho +0.029 (positive 5/9 yrs) | top third +0.29% vs bottom +0.21%, top > bottom 6/9
+   MB_SECTOR  rho +0.027 (positive 6/9 yrs) | top third +0.36% vs bottom +0.10%, top > bottom 5/9
+
+== lc 1h top fifth: 2,323 trades
+   U          rho +0.021 (positive 5/7 yrs) | top third +0.94% vs bottom +1.47%, top > bottom 2/7
+   MB_STOCK   rho +0.039 (positive 5/7 yrs) | top third +1.07% vs bottom +0.30%, top > bottom 5/7
+   MB_SECTOR  rho +0.027 (positive 5/7 yrs) | top third +1.03% vs bottom +0.50%, top > bottom 4/7
+
+== sc 1h top fifth: 909 trades
+   U          rho -0.036 (positive 0/2 yrs) | top third +1.87% vs bottom +5.73%, top > bottom 0/2
+   MB_STOCK   rho +0.039 (positive 2/2 yrs) | top third +4.18% vs bottom +0.41%, top > bottom 2/2
+   MB_SECTOR  rho -0.006 (positive 1/2 yrs) | top third +3.87% vs bottom +2.42%, top > bottom 1/2
