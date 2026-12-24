@@ -253,7 +253,7 @@ def score_bars(book, tf, tk, q, i=None, M=None):
         except Exception as e: log('nn score', tk, tf, str(e)[:80])
     if r:                                                                  # Dec 24 2026: weak-flip check (research 860), forward-logged on every scored flip
         try:
-            qL = _longer(book, tf, tk, q.iloc[:i + 1]); r['weak'] = weak(book, tf, qL, len(qL) - 1, d); w = r['weak']; f = os.path.join(LIVE, 'expmove_weak.csv'); new = not os.path.exists(f)
+            qL = _longer(book, tf, tk, q.iloc[:i + 1]); r['weak'] = weak(book, tf, qL, len(qL) - 1, d, run=r.get('ridge_run', r['run'])); w = r['weak']; f = os.path.join(LIVE, 'expmove_weak.csv'); new = not os.path.exists(f)
             with open(f, 'a') as fh:
                 if new: fh.write('scored,book,tk,tf,flip,close,run,top,n,weak,flags,unknown\n')
                 fh.write(f"{_now():%Y-%m-%d %H:%M},{book},{tk},{tf},{t},{r['close']:.5g},{r['run']:.5f},{int(r['top'])},{w['n']},{int(w['weak'])},{'|'.join(w['flags'])},{'|'.join(w['unknown'])}\n")
@@ -394,10 +394,14 @@ def check(book, bars):
 # close, above the top fifth's 80th percentile). Research 860: top-fifth flips with 2+ flags earned +0.20% (lc 1h), -0.04% (sc 1h), +0.7% (sc 4h) vs
 # +1.21% / +7.97% / +12.5% with none; skipping them beat a stricter cutoff on lc 1h, sc 1h, sc 4h (not lc 15m: logged there, not shown).
 # The VWAP side was found in the data, not declared beforehand, so every scored flip is forward-logged to live/expmove_weak.csv.
-WEAK_CUT = {('lc', '15m'): dict(rsd=.032, ovh=.871), ('lc', '1h'): dict(rsd=.172, ovh=.683), ('sc', '1h'): dict(rsd=.322, ovh=.826), ('sc', '4h'): dict(rsd=.726, ovh=.595)}  # last 12 months of research top fifth
-WEAK_TAG = {('lc', '1h'): 'top-fifth large-cap 1h flips with 2+ flags earned +0.20% (3 flags -1.13%) vs +1.21% with none',
-            ('sc', '1h'): 'top-fifth sub-$5 1h flips with 2+ flags earned -0.04% vs +7.97% with none',
-            ('sc', '4h'): 'top-fifth sub-$5 4h flips with 2+ flags earned +0.7% (3 flags -10%) vs +12.5% with none'}
+# (5) Dec 24 2026 (research 863): REACH = the forecast run / the distance up to the next timeframe's trigger (its vector level + BREAK_ATR x its ATR) when the next
+# timeframe is not bull; the lowest fifth = the expected move stops short of flipping the higher timeframe (a bounce into its vector). 5 flags, 2+ = WEAK:
+# kept vs a stricter cutoff lc 1h +1.34 vs +1.00% (5/7 yrs), sc 1h +6.10 vs +5.43% (4/6), sc 4h +16.2 vs +14.5% (3/5); the WEAK flips earned -0.39 / -0.33 / +2.0%.
+WEAK_CUT = {('lc', '15m'): dict(rsd=.032, ovh=.871, reach=.583), ('lc', '1h'): dict(rsd=.172, ovh=.683, reach=.516), ('sc', '1h'): dict(rsd=.322, ovh=.826, reach=.532),
+            ('sc', '4h'): dict(rsd=.726, ovh=.595, reach=1.81)}                     # last 12 months of the research top fifth
+WEAK_TAG = {('lc', '1h'): 'top-fifth large-cap 1h flips with 2+ of these 5 flags earned -0.39% vs +1.34% for the rest (3 flags -1.06%)',
+            ('sc', '1h'): 'top-fifth sub-$5 1h flips with 2+ of these 5 flags earned -0.33% vs +6.10% for the rest (3 flags -1.35%)',
+            ('sc', '4h'): 'top-fifth sub-$5 4h flips with 2+ of these 5 flags earned +2.0% vs +16.2% for the rest (3 flags -9%)'}
 NEXT_TF = {('lc', '15m'): ('1h', 'pre'), ('lc', '1h'): ('4h', 'rth'), ('sc', '1h'): ('4h', 'rth'), ('sc', '4h'): ('D', None)}
 _TFLEN = {'15m': pd.Timedelta('15min'), '1h': pd.Timedelta('1h'), '4h': pd.Timedelta('4h')}
 _SPY = {}; SC60 = os.path.join(LIVE, 'expmove_sc60m.pkl'); LC60 = os.path.join(LIVE, 'expmove_lc60m.pkl'); _H60 = {}
@@ -430,7 +434,8 @@ def daily_extras(z):
         edges = np.linspace(a, b, 41); p = np.zeros(40); i0 = np.clip(np.searchsorted(edges, lo) - 1, 0, 39); i1 = np.clip(np.searchsorted(edges, hi) - 1, 0, 39)
         for x0, x1, w in zip(i0, i1, vv): p[x0:x1 + 1] += w / (x1 - x0 + 1)
         out['prof'] = [a, b] + (p / p.sum()).round(6).tolist() if p.sum() > 0 else None
-    reg = np.asarray(run_state_machine(z[['open', 'high', 'low', 'close']].reset_index(drop=True).assign(datetime=np.arange(len(z))))[0])
+    reg, lv, sa, _ = run_state_machine(z[['open', 'high', 'low', 'close']].reset_index(drop=True).assign(datetime=np.arange(len(z)))); reg = np.asarray(reg)
+    out.update(dreg=int(reg[-1]), dlev=float(np.asarray(lv, float)[-1]), dsatr=float(np.asarray(sa, float)[-1]))
     ch = np.where(reg[1:] != reg[:-1])[0]
     out['dreg_start'] = f"{z.index[ch[-1] + 1]:%Y-%m-%d}" if len(ch) else None
     return out
@@ -458,17 +463,21 @@ def _end(idx, tf):
     return np.minimum((idx + _TFLEN[tf]).values, (idx.normalize() + pd.Timedelta('16h')).values)
 
 
-def weak(book, tf, q, i, d, spy=None):
-    """q: flip-timeframe bars (bar-start index, with volume), i: the flip bar, d: the name's daily row from the nightly build. -> dict(n, flags, unknown, weak)"""
+def weak(book, tf, q, i, d, spy=None, run=None):
+    """q: flip-timeframe bars (bar-start index, with volume), i: the flip bar, d: the name's daily row from the nightly build, run: the ridge forecast run.
+    -> dict(n, flags, unknown, weak)"""
+    from vector_core import BREAK_ATR
     F = {}; c = float(q.close.iat[i]); t = q.index[i]; s = int(q.index.searchsorted(t.normalize(), 'left'))
     F['below session VWAP'] = bool(c < _vwap(q, s, i))
-    nt, ns = NEXT_TF.get((book, tf), (None, None)); anchor = None
-    if nt == 'D': anchor = pd.Timestamp(d['dreg_start']) if d.get('dreg_start') else None
+    nt, ns = NEXT_TF.get((book, tf), (None, None)); anchor = None; nx = None              # nx: (regime, level, atr) of the next timeframe at the flip
+    if nt == 'D':
+        anchor = pd.Timestamp(d['dreg_start']) if d.get('dreg_start') else None
+        if d.get('dreg') is not None: nx = (d['dreg'], d.get('dlev'), d.get('dsatr'))
     elif nt:
         qq = resample(q.iloc[:i + 1], nt, ns); qq = qq[_end(qq.index, nt) <= _end(q.index[i:i + 1], tf)[0]]
         if len(qq) >= 20:
-            reg = np.asarray(run_state_machine(qq[['open', 'high', 'low', 'close']].reset_index(drop=True).assign(datetime=np.arange(len(qq))))[0]); ch = np.where(reg[1:] != reg[:-1])[0]
-            if len(ch): anchor = qq.index[ch[-1] + 1]
+            reg, lv, sa, _ = run_state_machine(qq[['open', 'high', 'low', 'close']].reset_index(drop=True).assign(datetime=np.arange(len(qq)))); reg = np.asarray(reg); ch = np.where(reg[1:] != reg[:-1])[0]
+            if len(ch): anchor = qq.index[ch[-1] + 1]; nx = (int(reg[-1]), float(np.asarray(lv, float)[-1]), float(np.asarray(sa, float)[-1]))
     F['below the next-timeframe regime AVWAP'] = bool(c < _vwap(q, int(q.index.searchsorted(anchor, 'left')), i)) if anchor is not None and anchor >= q.index[0] else None
     cut = WEAK_CUT.get((book, tf), {}); A, atrp = d.get('datr'), d.get('ATRP'); F['weaker than SPY since the open'] = None
     try:
@@ -482,6 +491,10 @@ def weak(book, tf, q, i, d, spy=None):
     pr = d.get('prof'); F['heavy overhead volume'] = None
     if pr and cut:
         e = np.linspace(pr[0], pr[1], 41); mid = (e[:-1] + e[1:]) / 2; p = np.array(pr[2:]); F['heavy overhead volume'] = bool(p[mid > c].sum() / p.sum() > cut['ovh'])
+    F['expected move short of the next-timeframe trigger'] = None
+    if nx and run is not None and cut.get('reach') and nx[1] == nx[1] and nx[2] == nx[2]:
+        if nx[0] == 1: F['expected move short of the next-timeframe trigger'] = False
+        else: dist = (nx[1] + BREAK_ATR * nx[2]) / c - 1; F['expected move short of the next-timeframe trigger'] = bool(dist > 0 and run / max(dist, 1e-4) < cut['reach'])
     n = sum(v is True for v in F.values())
     return dict(n=n, flags=[k for k, v in F.items() if v is True], unknown=[k for k, v in F.items() if v is None], weak=bool(n >= 2 and (book, tf) in WEAK_TAG))
 
@@ -490,8 +503,8 @@ def weak_line(book, tf, r):
     w = r.get('weak')
     if not w or (book, tf) not in WEAK_TAG: return ''
     unk = f" (n/a: {', '.join(w['unknown'])})" if w['unknown'] else ''
-    if w['weak']: return f"\u26a0\ufe0f WEAK FLIP {w['n']}/4: {', '.join(w['flags'])}{unk}. Research 860: {WEAK_TAG[(book, tf)]}. Being forward-tested."
-    return f"Weak-flip check {w['n']}/4" + (f": {', '.join(w['flags'])}" if w['flags'] else ': clean') + unk + '.'
+    if w['weak']: return f"\u26a0\ufe0f WEAK FLIP {w['n']}/5: {', '.join(w['flags'])}{unk}. Research 860/863: {WEAK_TAG[(book, tf)]}. Being forward-tested."
+    return f"Weak-flip check {w['n']}/5" + (f": {', '.join(w['flags'])}" if w['flags'] else ': clean') + unk + '.'
 
 
 def site_log(base, tf, r, price):
