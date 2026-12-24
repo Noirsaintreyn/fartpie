@@ -4664,3 +4664,21 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  mean per trade lc 15m +0.35% vs C2 +0.34% (5/7 years, total 86%); lc 1h +1.03 vs +1.06; sc 1h +5.86 vs +5.07 (5/6, total 89%); sc 4h +18.1 vs +17.1 (2/5, total 81%).
  Median bars to REAL: 5 (lc 15m), 7 (lc 1h / sc 1h), 8 (sc 4h) vs 2-3 for C2. READ: certainty and entry price trade off one for one; C2 sits at the cheapest point.
  REAL25 is a valid "this flip is real" marker (14% false) for conviction / adding size / options, not a better entry by itself.
+
+847 (Dec 23 2026, Rey: "what about momentum, speed of volume, volume at flip"). Does participation INTO the flip separate real flips from the no-jump false breaks (841)?
+ Mechanism: a real break is fuelled by volume arriving (accelerating) and heavy on the break; false breaks come on thin or fading volume. Tells from the 32-bar pre-flip
+ sequence (log volume vs its 20-bar median): VSPEED = mean of the last 3 bars (flip included) minus mean of bars -10..-4; ACCEL = VSPEED > +0.5 (volume ~65% higher),
+ FADE = VSPEED < 0; FLIPVOL high = flip bar >= 2x its median, low = <= 1x. Also price momentum into the flip: MOM = close change over the last 3 bars in ATR (seq ch. 0) > +1.
+ Top fifth and all flips; flip entry and C2 (842); bear years 2018 / 2022 shown apart. A tell works if (ACCEL vs FADE, high vs low, MOM vs not) it lowers the no-jump share AND
+ raises mean per trade at the C2 entry in >= 3 of 4 books and in most non-bear years (large caps) / half-years (sub-$5).
+847 RESULTS (xs/report_847.log). FAIL (no tell in >= 3 of 4 books). Volume into / at the flip trims the no-jump share a little on large caps (flip bar >= 2x: 47 vs 54% lc 15m, 7/7 years;
+ 46 vs 53% lc 1h, 6/7) but the money does not follow: C2 lc 15m +0.37 vs +0.35 (4/7); lc 1h +0.79 vs +1.93 - low-volume 1h flips made MORE; speeding volume lc 1h +0.57 vs +1.72.
+ Price momentum > 1 ATR in 3 bars: lc 15m C2 +0.38 vs +0.11 (5/7), lc 1h +1.04 vs +1.17, sc 1h +5.2 vs +3.7 (2/6), sc 4h worse. Sub-$5: no no-jump effect.
+
+848 (Dec 23 2026, Rey: "volume relative to volatility"). Effort vs result (Wyckoff) / ease of movement (Arms): volume spent per unit of range. HIGH = heavy volume, small range =
+ absorption (supply meeting the break) -> false breaks; LOW = big range on light volume = no supply -> real, longer runs (fits 847: low-volume lc 1h flips made more).
+ EFF1 = flip-bar volume multiple / flip-bar range in ATR (FVOL / FRNG); EFF3 = the same over the last 3 bars (sequence: sum of volume multiples / sum of range in ATR).
+ Low vs high third (terciles within era, like the top fifth). Works if LOW has fewer no-jumps AND higher C2 mean per trade in >= 3 of 4 books, most non-bear periods.
+848 RESULTS (xs/report_848.log). FAIL: volume per range does not separate false breaks (no-jump share equal or higher in the LOW third everywhere). It sorts winner SIZE, by timeframe:
+ slow books favour EASY moves (big range, light volume): lc 1h top fifth C2 +1.62% (low) / +0.90 / +0.72 (high), 5/7 years; all flips 6/7; sc 4h +28.8 / +19.2 / +1.1 (3/5), all flips +8.4 vs +5.0 (4/5).
+ Fast books the reverse: lc 15m high +0.38 vs low +0.32; sc 1h high +6.6 vs low +4.6. Post hoc split (2 books each way), so not admitted; the BiLSTM already reads bar volume and range.

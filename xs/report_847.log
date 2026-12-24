@@ -1,0 +1,40 @@
+
+lc 15m TOP FIFTH: 10,185 (no-jump 48%)
+   volume speeding up (vs fading)     on  64% vs  28% | no-jump 47% vs 52% | flip entry +0.26% vs +0.14% | C2 +0.34% vs +0.27% | non-bear periods: C2 better 3/7, fewer no-jumps 6/7
+   flip bar >= 2x volume (vs <= 1x)   on  70% vs  18% | no-jump 47% vs 54% | flip entry +0.31% vs +0.13% | C2 +0.37% vs +0.35% | non-bear periods: C2 better 4/7, fewer no-jumps 7/7
+   price momentum > 1 ATR in 3 bars   on  83% vs  17% | no-jump 48% vs 52% | flip entry +0.30% vs -0.01% | C2 +0.38% vs +0.11% | non-bear periods: C2 better 5/7, fewer no-jumps 5/7
+
+lc 15m all flips: 50,923 (no-jump 49%)
+   volume speeding up (vs fading)     on  50% vs  41% | no-jump 48% vs 51% | flip entry +0.07% vs -0.08% | C2 +0.13% vs +0.03% | non-bear periods: C2 better 5/7, fewer no-jumps 5/7
+   flip bar >= 2x volume (vs <= 1x)   on  51% vs  35% | no-jump 47% vs 52% | flip entry +0.11% vs -0.12% | C2 +0.16% vs +0.02% | non-bear periods: C2 better 5/7, fewer no-jumps 6/7
+   price momentum > 1 ATR in 3 bars   on  75% vs  25% | no-jump 49% vs 50% | flip entry +0.03% vs -0.06% | C2 +0.12% vs +0.03% | non-bear periods: C2 better 4/7, fewer no-jumps 4/7
+
+lc 1h TOP FIFTH: 2,742 (no-jump 48%)
+   volume speeding up (vs fading)     on  60% vs  34% | no-jump 46% vs 52% | flip entry +0.64% vs +1.24% | C2 +0.57% vs +1.72% | non-bear periods: C2 better 1/7, fewer no-jumps 5/7
+   flip bar >= 2x volume (vs <= 1x)   on  62% vs  24% | no-jump 46% vs 53% | flip entry +0.74% vs +1.39% | C2 +0.79% vs +1.93% | non-bear periods: C2 better 1/7, fewer no-jumps 6/7
+   price momentum > 1 ATR in 3 bars   on  81% vs  19% | no-jump 46% vs 56% | flip entry +0.90% vs +1.00% | C2 +1.04% vs +1.17% | non-bear periods: C2 better 3/7, fewer no-jumps 7/7
+
+lc 1h all flips: 13,710 (no-jump 47%)
+   volume speeding up (vs fading)     on  53% vs  40% | no-jump 47% vs 48% | flip entry +0.36% vs +0.39% | C2 +0.39% vs +0.58% | non-bear periods: C2 better 2/7, fewer no-jumps 3/7
+   flip bar >= 2x volume (vs <= 1x)   on  50% vs  34% | no-jump 46% vs 49% | flip entry +0.40% vs +0.26% | C2 +0.45% vs +0.45% | non-bear periods: C2 better 2/7, fewer no-jumps 5/7
+   price momentum > 1 ATR in 3 bars   on  77% vs  23% | no-jump 46% vs 49% | flip entry +0.38% vs +0.35% | C2 +0.48% vs +0.45% | non-bear periods: C2 better 5/7, fewer no-jumps 7/7
+
+sc 1h TOP FIFTH: 1,302 (no-jump 53%)
+   volume speeding up (vs fading)     on  49% vs  19% | no-jump 55% vs 54% | flip entry +4.36% vs +1.25% | C2 +5.70% vs +1.57% | non-bear periods: C2 better 3/6, fewer no-jumps 2/6
+   flip bar >= 2x volume (vs <= 1x)   on  68% vs   7% | no-jump 54% vs 57% | flip entry +4.08% vs +4.63% | C2 +5.39% vs +6.81% | non-bear periods: C2 better 4/5, fewer no-jumps 3/5
+   price momentum > 1 ATR in 3 bars   on  89% vs  11% | no-jump 53% vs 59% | flip entry +4.03% vs +2.42% | C2 +5.21% vs +3.74% | non-bear periods: C2 better 2/6, fewer no-jumps 4/6
+
+sc 1h all flips: 6,498 (no-jump 53%)
+   volume speeding up (vs fading)     on  35% vs  27% | no-jump 54% vs 52% | flip entry +1.62% vs +0.99% | C2 +2.25% vs +1.30% | non-bear periods: C2 better 3/6, fewer no-jumps 2/6
+   flip bar >= 2x volume (vs <= 1x)   on  42% vs  22% | no-jump 53% vs 53% | flip entry +1.62% vs +0.40% | C2 +2.28% vs +0.80% | non-bear periods: C2 better 3/6, fewer no-jumps 3/6
+   price momentum > 1 ATR in 3 bars   on  81% vs  19% | no-jump 53% vs 55% | flip entry +1.24% vs +0.35% | C2 +1.70% vs +0.98% | non-bear periods: C2 better 3/6, fewer no-jumps 4/6
+
+sc 4h TOP FIFTH: 312 (no-jump 51%)
+   volume speeding up (vs fading)     on  48% vs  21% | no-jump 46% vs 58% | flip entry +8.69% vs +16.38% | C2 +7.35% vs +22.16% | non-bear periods: C2 better 2/4, fewer no-jumps 3/4
+   flip bar >= 2x volume (vs <= 1x)   on  64% vs  13% | no-jump 50% vs 57% | flip entry +14.50% vs +2.47% | C2 +16.55% vs +4.00% | non-bear periods: C2 better 2/2, fewer no-jumps 1/2
+   price momentum > 1 ATR in 3 bars   on  85% vs  15% | no-jump 50% vs 59% | flip entry +14.28% vs +17.88% | C2 +15.66% vs +26.69% | non-bear periods: C2 better 0/2, fewer no-jumps 1/2
+
+sc 4h all flips: 1,555 (no-jump 50%)
+   volume speeding up (vs fading)     on  31% vs  28% | no-jump 49% vs 53% | flip entry +6.19% vs +2.52% | C2 +6.59% vs +3.35% | non-bear periods: C2 better 4/5, fewer no-jumps 3/5
+   flip bar >= 2x volume (vs <= 1x)   on  40% vs  19% | no-jump 51% vs 45% | flip entry +7.40% vs +2.14% | C2 +8.88% vs +2.06% | non-bear periods: C2 better 4/5, fewer no-jumps 0/5
+   price momentum > 1 ATR in 3 bars   on  83% vs  17% | no-jump 50% vs 49% | flip entry +5.41% vs +5.89% | C2 +6.36% vs +9.07% | non-bear periods: C2 better 1/5, fewer no-jumps 2/5

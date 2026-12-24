@@ -1,0 +1,32 @@
+
+lc 15m TOP FIFTH: 10,185 (no-jump 48%)
+   flip bar: volume per range     LOW (easy) / mid / HIGH (absorbed): no-jump 50% / 50% / 45% | flip entry +0.19% / +0.12% / +0.42% | C2 +0.32% / +0.30% / +0.38% | non-bear periods LOW better 3/7, fewer no-jumps 2/7
+   last 3 bars: volume per range  LOW (easy) / mid / HIGH (absorbed): no-jump 50% / 50% / 45% | flip entry +0.10% / +0.26% / +0.37% | C2 +0.26% / +0.43% / +0.32% | non-bear periods LOW better 3/7, fewer no-jumps 2/7
+
+lc 15m all flips: 50,923 (no-jump 49%)
+   flip bar: volume per range     LOW (easy) / mid / HIGH (absorbed): no-jump 51% / 49% / 47% | flip entry -0.06% / -0.02% / +0.12% | C2 +0.06% / +0.06% / +0.16% | non-bear periods LOW better 3/7, fewer no-jumps 1/7
+   last 3 bars: volume per range  LOW (easy) / mid / HIGH (absorbed): no-jump 50% / 50% / 48% | flip entry -0.03% / -0.03% / +0.10% | C2 +0.06% / +0.06% / +0.16% | non-bear periods LOW better 3/7, fewer no-jumps 1/7
+
+lc 1h TOP FIFTH: 2,742 (no-jump 48%)
+   flip bar: volume per range     LOW (easy) / mid / HIGH (absorbed): no-jump 50% / 50% / 44% | flip entry +1.22% / +0.79% / +0.73% | C2 +1.62% / +0.90% / +0.72% | non-bear periods LOW better 5/7, fewer no-jumps 0/7
+   last 3 bars: volume per range  LOW (easy) / mid / HIGH (absorbed): no-jump 49% / 50% / 46% | flip entry +1.02% / +1.22% / +0.50% | C2 +1.39% / +1.36% / +0.48% | non-bear periods LOW better 5/7, fewer no-jumps 3/7
+
+lc 1h all flips: 13,710 (no-jump 47%)
+   flip bar: volume per range     LOW (easy) / mid / HIGH (absorbed): no-jump 48% / 47% / 46% | flip entry +0.35% / +0.36% / +0.41% | C2 +0.52% / +0.49% / +0.42% | non-bear periods LOW better 6/7, fewer no-jumps 2/7
+   last 3 bars: volume per range  LOW (easy) / mid / HIGH (absorbed): no-jump 46% / 48% / 46% | flip entry +0.43% / +0.37% / +0.32% | C2 +0.57% / +0.51% / +0.36% | non-bear periods LOW better 5/7, fewer no-jumps 5/7
+
+sc 1h TOP FIFTH: 1,302 (no-jump 53%)
+   flip bar: volume per range     LOW (easy) / mid / HIGH (absorbed): no-jump 51% / 56% / 53% | flip entry +3.70% / +2.66% / +5.20% | C2 +4.56% / +3.99% / +6.63% | non-bear periods LOW better 2/6, fewer no-jumps 4/6
+   last 3 bars: volume per range  LOW (easy) / mid / HIGH (absorbed): no-jump 52% / 55% / 53% | flip entry +2.81% / +3.29% / +5.47% | C2 +3.48% / +4.97% / +6.77% | non-bear periods LOW better 2/6, fewer no-jumps 3/6
+
+sc 1h all flips: 6,498 (no-jump 53%)
+   flip bar: volume per range     LOW (easy) / mid / HIGH (absorbed): no-jump 53% / 53% / 53% | flip entry +0.58% / +1.34% / +1.32% | C2 +0.89% / +2.01% / +1.85% | non-bear periods LOW better 3/6, fewer no-jumps 2/6
+   last 3 bars: volume per range  LOW (easy) / mid / HIGH (absorbed): no-jump 52% / 54% / 53% | flip entry +0.97% / +1.26% / +0.99% | C2 +1.32% / +2.11% / +1.32% | non-bear periods LOW better 4/6, fewer no-jumps 4/6
+
+sc 4h TOP FIFTH: 312 (no-jump 51%)
+   flip bar: volume per range     LOW (easy) / mid / HIGH (absorbed): no-jump 52% / 51% / 50% | flip entry +24.18% / +19.30% / +0.69% | C2 +28.80% / +19.23% / +1.13% | non-bear periods LOW better 3/5, fewer no-jumps 2/5
+   last 3 bars: volume per range  LOW (easy) / mid / HIGH (absorbed): no-jump 53% / 50% / 50% | flip entry +17.76% / +24.38% / +2.22% | C2 +20.76% / +26.11% / +2.94% | non-bear periods LOW better 2/5, fewer no-jumps 1/5
+
+sc 4h all flips: 1,555 (no-jump 50%)
+   flip bar: volume per range     LOW (easy) / mid / HIGH (absorbed): no-jump 51% / 50% / 50% | flip entry +6.68% / +5.69% / +4.11% | C2 +8.36% / +6.87% / +5.03% | non-bear periods LOW better 4/5, fewer no-jumps 2/5
+   last 3 bars: volume per range  LOW (easy) / mid / HIGH (absorbed): no-jump 51% / 50% / 50% | flip entry +5.58% / +6.06% / +4.84% | C2 +6.69% / +7.70% / +5.98% | non-bear periods LOW better 3/5, fewer no-jumps 3/5
