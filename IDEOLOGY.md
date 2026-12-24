@@ -4912,3 +4912,18 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
   lc1h lowest-reach fifth -1.22% (cascade 7%) vs +0.57..+1.37%; sc1h -1.51% (cascade 10%) vs +1.9..+11.2% (highest reach +11.2%). Skipping the lowest-reach fifth beats a stricter
   cutoff on lc1h (+1.01 vs +0.79, 4/7) and sc1h (+4.57 vs +3.75, 5/6); not lc15 (1-2/7) or sc4h (2/5). Mechanism: a 1h flip whose expected move stops short of the 4h trigger is a
   bounce into the 4h vector (resistance) inside a 4h bear. Same books as 860's weak score; next: test it as a 5th weak flag and check the overlap with below-regime-AVWAP.
+
+862 (Dec 24 2026, Rey: "30/45 min vector"). Large-cap 30m and 45m vector flips as their own books, built identically to 15m and 1h (premarket+RTH bars; 30m bins on :00/:30,
+ 45m bins anchored at 09:30 like the 1h bins; same 55 names / dates): bull flips, run to the vector exit, money at the flip close -> exit close, C2 (+0.5 ATR of that timeframe).
+ Expected-move ridge (15 inputs, log(1+run), walk-forward monthly on 12m) per timeframe. Report per timeframe: rho, top / bottom fifth median run, money at the flip and at C2,
+ by year (2018 / 2022 apart), signals per day. Question: are 30m / 45m flips better per trade or per day than 15m / 1h, and does the model rank them as well.
+ (Sub-$5 cannot be tested: its intraday history is 60m.)
+862 RESULTS (xs/report_862.log). 30m / 45m flips are an interpolation between 15m and 1h, not a new edge.
+ rho .339 / .307 / .301 / .288 (15m / 30m / 45m / 1h). Top fifth per trade +0.25 / +0.46 / +0.65 / +0.96% (C2 +0.35 / +0.64 / +0.86 / +1.08%); per unit of risk +0.04 / +0.07 /
+ +0.13 / +0.19 ATR; per day (equal size, all top-fifth flips) +1.17 / +1.08 / +1.08 / +1.23%. 71-73% of 30m / 45m top-fifth flips sit inside a 15m top-fifth move, 43-55% inside
+ a 1h one. Recent years are weak on 30m / 45m (2026 -0.09% / -0.35% vs 1h +1.03%). 1h stays the best large-cap intraday timeframe per trade and per day.
+863 RESULTS (xs/report_863.log). REACH as a 5th weak flag (lowest fifth by trailing cut; 0 if the next tf is already bull). PASSES on lc 1h / sc 1h / sc 4h, fails lc 15m.
+ Low-reach top-fifth flips: lc1h -1.66% vs +1.29%; sc1h -2.73% vs +5.38%; sc4h -4.62% vs +16.05%; lc15 +0.20 vs +0.24. 85-88% of them are also below the regime AVWAP (52% sc4h).
+ 5 flags, skip >= 2: lc1h kept +1.34 vs stricter +1.00 (5/7; was +1.17 vs +1.03 4/7 with 4 flags); sc1h +6.10 vs +5.43 (4/6); sc4h +16.2 vs +14.5 (3/5); the skipped flips
+ earned -0.39 / -0.33 / +2.0%. Score ladder lc1h 0/1/2/3/4 flags +1.25/+1.51/+0.17/-1.06/-1.56%; sc1h +7.96/+3.45/+0.65/-1.35/-3.39%.
+ LIVE (wt_main, Dec 24): the 5th flag deployed; live port agrees 99-100% on all five flags (xs/check_860_live_port.py).
