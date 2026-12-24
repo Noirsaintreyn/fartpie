@@ -148,6 +148,11 @@ def _daily_ok(z):
     return z[z.index < n.normalize()] if n.hour * 60 + n.minute < 16 * 60 + 30 else z
 
 
+def _extras(z):
+    try: return daily_extras(z)
+    except Exception: return {}
+
+
 def build(D_sc=None, quick=False):
     """Nightly (and at start-up when the models are stale). Large caps: every name with 15m bars on disk (the screener's universe over time), premarket+RTH.
     Sub-$5: names priced < $5 with 20d median $vol >= $500k (daily_small universe), Yahoo 60m bars of the last 60 days. New exited flips join the ledger
@@ -158,12 +163,17 @@ def build(D_sc=None, quick=False):
         import daily_small as DS
         DL = DS.get_daily(lc) if lc else {}
     except Exception as e: log('lc daily error', str(e)[:80]); DL = {}
+    if not quick:                                                          # Dec 24 2026: a year of 60m bars behind the screener's 15m files for the weak-flip check's 4h regime
+        try:
+            H1 = _yahoo(lc, '1y', '60m')
+            if H1: pd.to_pickle(H1, LC60 + '.tmp'); os.replace(LC60 + '.tmp', LC60)
+        except Exception as e: log('lc60 save', str(e)[:60])
     for tk in lc:
         try:
             z = _daily_ok(DL.get(tk))
             if z is None or len(z) < 220: continue
             DF = daily_feats(z); r = DF.iloc[-1]
-            if r[DFEAT].notna().all(): out['daily'][f"lc|{tk}"] = {k: float(r[k]) for k in DFEAT + ['DV']} | {'d': f"{DF.index[-1]:%Y-%m-%d}"}
+            if r[DFEAT].notna().all(): out['daily'][f"lc|{tk}"] = {k: float(r[k]) for k in DFEAT + ['DV']} | {'d': f"{DF.index[-1]:%Y-%m-%d}"} | _extras(z)
             if quick: continue
             b = _disk15(tk)
             for tf in ('15m', '1h'):
@@ -180,9 +190,13 @@ def build(D_sc=None, quick=False):
             DF = daily_feats(z); r = DF.iloc[-1]
             if r.LPX == r.LPX and np.exp(r.LPX) < 5.5 and r.DV >= 4e5:
                 sc[tk] = DF
-                if r[DFEAT].notna().all(): out['daily'][f"sc|{tk}"] = {k: float(r[k]) for k in DFEAT + ['DV']} | {'d': f"{DF.index[-1]:%Y-%m-%d}"}
+                if r[DFEAT].notna().all(): out['daily'][f"sc|{tk}"] = {k: float(r[k]) for k in DFEAT + ['DV']} | {'d': f"{DF.index[-1]:%Y-%m-%d}"} | _extras(z)
         if not quick:
             H = _yahoo(sorted(sc), '60d', '60m')
+            try:                                                           # Dec 24 2026: a year of 60m bars for the weak-flip check's 4h regime (cross_watch holds a few weeks;
+                H1 = _yahoo(sorted(sc), '1y', '60m')                           #   the state machine needs the history: 30 / 45 / 60 days agree with full history 57 / 69 / 81%)
+                pd.to_pickle(H1 or H, SC60 + '.tmp'); os.replace(SC60 + '.tmp', SC60)
+            except Exception as e: log('sc60 save', str(e)[:60])
             for tk, b in H.items():
                 for tf in ('1h', '4h'):
                     f = flips(resample(b, tf, 'rth'), sc[tk], 5.0, 5e5)
@@ -237,6 +251,13 @@ def score_bars(book, tf, tk, q, i=None, M=None):
                 r.update(ridge_run=r['run'], ridge_top=r['top'], ridge_cut=r['cut_run'], run=z['run'], top=z['top'], cut_run=z['cut_run'], n=z['n'], model='NN + BiLSTM', stats=NN.STATS.get(tf, r['stats']))
                 r['seq'] = seq_at(S, i).tolist()
         except Exception as e: log('nn score', tk, tf, str(e)[:80])
+    if r:                                                                  # Dec 24 2026: weak-flip check (research 860), forward-logged on every scored flip
+        try:
+            qL = _longer(book, tf, tk, q.iloc[:i + 1]); r['weak'] = weak(book, tf, qL, len(qL) - 1, d); w = r['weak']; f = os.path.join(LIVE, 'expmove_weak.csv'); new = not os.path.exists(f)
+            with open(f, 'a') as fh:
+                if new: fh.write('scored,book,tk,tf,flip,close,run,top,n,weak,flags,unknown\n')
+                fh.write(f"{_now():%Y-%m-%d %H:%M},{book},{tk},{tf},{t},{r['close']:.5g},{r['run']:.5f},{int(r['top'])},{w['n']},{int(w['weak'])},{'|'.join(w['flags'])},{'|'.join(w['unknown'])}\n")
+        except Exception as e: log('weak check', tk, tf, str(e)[:80])
     if r and book == 'lc':
         try:
             f = os.path.join(LIVE, 'expmove_scores.csv'); new = not os.path.exists(f)
@@ -272,7 +293,8 @@ def caption(book, tk, tf, r, last=None, stop=None, extra='', lev=None):
     return (f"\U0001f4c8 EXPECTED MOVE \u00b7 {tk} \u00b7 {nm} {tf} vector flip\n"
             f"Forecast run to the vector exit{' (' + r['model'] + ')' if r.get('model') == 'NN + BiLSTM' else ''}: {r['run']:+.1%} (top fifth of the last 12 months: >= +{r['cut_run']:.1%}, {r['n']} flips)"
             + (f" \u00b7 ridge {r['ridge_run']:+.1%}" if r.get('ridge_run') is not None else '') + ".\n" + px
-            + f"Research: {r['stats']}. The forecast ranks how far the move runs, not whether the trade makes money." + (f"\n{extra}" if extra else ''))
+            + f"Research: {r['stats']}. The forecast ranks how far the move runs, not whether the trade makes money."
+            + (f"\n{weak_line(book, tf, r)}" if weak_line(book, tf, r) else '') + (f"\n{extra}" if extra else ''))
 
 
 def chan():
@@ -363,6 +385,113 @@ def check(book, bars):
         except Exception as e: log('check', key, str(e)[:80])
     if ch: json.dump(P, open(POSTED + '.tmp', 'w')); os.replace(POSTED + '.tmp', POSTED)
     return n
+
+
+# ---------------------------------------------------------------- Dec 24 2026 (Rey: "wire this"): WEAK-FLIP check on every scored flip (research 860)
+# Four flags at the flip bar: (1) close below the session VWAP; (2) close below the VWAP anchored at the start of the NEXT timeframe's current vector regime
+# (lc 15m -> 1h, lc 1h -> 4h, sc 1h -> 4h, sc 4h -> daily); (3) weaker than SPY since today's open (stock move since the open in daily ATRs minus SPY's
+# move / the stock's ATR %, below the top fifth's 20th percentile); (4) heavy overhead supply (share of the last 60 sessions' volume-at-price above the
+# close, above the top fifth's 80th percentile). Research 860: top-fifth flips with 2+ flags earned +0.20% (lc 1h), -0.04% (sc 1h), +0.7% (sc 4h) vs
+# +1.21% / +7.97% / +12.5% with none; skipping them beat a stricter cutoff on lc 1h, sc 1h, sc 4h (not lc 15m: logged there, not shown).
+# The VWAP side was found in the data, not declared beforehand, so every scored flip is forward-logged to live/expmove_weak.csv.
+WEAK_CUT = {('lc', '15m'): dict(rsd=.032, ovh=.871), ('lc', '1h'): dict(rsd=.172, ovh=.683), ('sc', '1h'): dict(rsd=.322, ovh=.826), ('sc', '4h'): dict(rsd=.726, ovh=.595)}  # last 12 months of research top fifth
+WEAK_TAG = {('lc', '1h'): 'top-fifth large-cap 1h flips with 2+ flags earned +0.20% (3 flags -1.13%) vs +1.21% with none',
+            ('sc', '1h'): 'top-fifth sub-$5 1h flips with 2+ flags earned -0.04% vs +7.97% with none',
+            ('sc', '4h'): 'top-fifth sub-$5 4h flips with 2+ flags earned +0.7% (3 flags -10%) vs +12.5% with none'}
+NEXT_TF = {('lc', '15m'): ('1h', 'pre'), ('lc', '1h'): ('4h', 'rth'), ('sc', '1h'): ('4h', 'rth'), ('sc', '4h'): ('D', None)}
+_TFLEN = {'15m': pd.Timedelta('15min'), '1h': pd.Timedelta('1h'), '4h': pd.Timedelta('4h')}
+_SPY = {}; SC60 = os.path.join(LIVE, 'expmove_sc60m.pkl'); LC60 = os.path.join(LIVE, 'expmove_lc60m.pkl'); _H60 = {}
+
+
+def _longer(book, tf, tk, q):
+    """q extended back in time with stored bars (large caps: the screener's 15m file; sub-$5: the nightly 60-day 60m bars), so the next timeframe's vector
+    regime has enough history (the state machine needs ~100 bars to settle)"""
+    parts = [q]
+    if book == 'lc':
+        try: d15 = resample(_disk15(tk), tf, 'pre'); parts.insert(0, d15[d15.index < parts[0].index[0]])
+        except Exception: pass
+    f = LC60 if book == 'lc' else SC60
+    try:
+        if os.path.exists(f) and (f not in _H60 or os.path.getmtime(f) > _H60[f][1]): _H60[f] = (pd.read_pickle(f), time.time())
+        b = _H60[f][0].get(tk) if f in _H60 else None
+        if b is not None and len(b):
+            h = resample(b, tf, 'pre' if book == 'lc' else 'rth'); parts.insert(0, h[h.index < parts[0].index[0]])
+    except Exception: pass
+    parts = [x for x in parts if len(x)]
+    return pd.concat(parts) if len(parts) > 1 else q
+
+
+def daily_extras(z):
+    """daily bars up to the PRIOR close -> what the weak-flip check needs from them: 60-session volume profile, daily ATR14 (mean TR), daily regime start"""
+    z = z.tail(260); h, l, c, v = (z[k].values.astype(float) for k in ('high', 'low', 'close', 'volume')); pc = np.r_[np.nan, c[:-1]]
+    tr = np.nanmax(np.c_[h - l, np.abs(h - pc), np.abs(l - pc)], axis=1); out = dict(datr=float(pd.Series(tr).rolling(14).mean().iat[-1]))
+    lo, hi, vv = l[-60:], h[-60:], v[-60:]; a, b = float(np.nanmin(lo)), float(np.nanmax(hi))
+    if b > a and len(lo) == 60:
+        edges = np.linspace(a, b, 41); p = np.zeros(40); i0 = np.clip(np.searchsorted(edges, lo) - 1, 0, 39); i1 = np.clip(np.searchsorted(edges, hi) - 1, 0, 39)
+        for x0, x1, w in zip(i0, i1, vv): p[x0:x1 + 1] += w / (x1 - x0 + 1)
+        out['prof'] = [a, b] + (p / p.sum()).round(6).tolist() if p.sum() > 0 else None
+    reg = np.asarray(run_state_machine(z[['open', 'high', 'low', 'close']].reset_index(drop=True).assign(datetime=np.arange(len(z))))[0])
+    ch = np.where(reg[1:] != reg[:-1])[0]
+    out['dreg_start'] = f"{z.index[ch[-1] + 1]:%Y-%m-%d}" if len(ch) else None
+    return out
+
+
+def _spy15():
+    """SPY 15m bars incl. premarket (ET-naive), refreshed every 10 minutes"""
+    if time.time() - _SPY.get('t', 0) > 600:
+        _SPY['t'] = time.time()
+        try:
+            import yfinance as yf
+            y = yf.Ticker('SPY').history(period='5d', interval='15m', prepost=True)
+            if len(y):
+                y.index = y.index.tz_convert('America/New_York').tz_localize(None); _SPY['b'] = y.rename(columns=str.lower)[['open', 'high', 'low', 'close', 'volume']]
+        except Exception as e: log('spy bars', str(e)[:60])
+    return _SPY.get('b')
+
+
+def _vwap(q, s, i):
+    x = q.iloc[s:i + 1]; v = x.volume.values.astype(float); tp = (x.high.values + x.low.values + x.close.values) / 3
+    return float((tp * v).sum() / v.sum()) if v.sum() > 0 else np.nan
+
+
+def _end(idx, tf):
+    return np.minimum((idx + _TFLEN[tf]).values, (idx.normalize() + pd.Timedelta('16h')).values)
+
+
+def weak(book, tf, q, i, d, spy=None):
+    """q: flip-timeframe bars (bar-start index, with volume), i: the flip bar, d: the name's daily row from the nightly build. -> dict(n, flags, unknown, weak)"""
+    F = {}; c = float(q.close.iat[i]); t = q.index[i]; s = int(q.index.searchsorted(t.normalize(), 'left'))
+    F['below session VWAP'] = bool(c < _vwap(q, s, i))
+    nt, ns = NEXT_TF.get((book, tf), (None, None)); anchor = None
+    if nt == 'D': anchor = pd.Timestamp(d['dreg_start']) if d.get('dreg_start') else None
+    elif nt:
+        qq = resample(q.iloc[:i + 1], nt, ns); qq = qq[_end(qq.index, nt) <= _end(q.index[i:i + 1], tf)[0]]
+        if len(qq) >= 20:
+            reg = np.asarray(run_state_machine(qq[['open', 'high', 'low', 'close']].reset_index(drop=True).assign(datetime=np.arange(len(qq))))[0]); ch = np.where(reg[1:] != reg[:-1])[0]
+            if len(ch): anchor = qq.index[ch[-1] + 1]
+    F['below the next-timeframe regime AVWAP'] = bool(c < _vwap(q, int(q.index.searchsorted(anchor, 'left')), i)) if anchor is not None and anchor >= q.index[0] else None
+    cut = WEAK_CUT.get((book, tf), {}); A, atrp = d.get('datr'), d.get('ATRP'); F['weaker than SPY since the open'] = None
+    try:
+        sp = spy if spy is not None else _spy15()
+        if sp is not None and A and atrp and cut:
+            sq = resample(sp, tf, SESSION[book])
+            if t in sq.index:
+                ss = sq[sq.index.normalize() == t.normalize()]; sret = float(sq.close.at[t]) / float(ss.open.iat[0]) - 1
+                F['weaker than SPY since the open'] = bool((c - float(q.open.iat[s])) / A - sret / atrp < cut['rsd'])
+    except Exception: pass
+    pr = d.get('prof'); F['heavy overhead volume'] = None
+    if pr and cut:
+        e = np.linspace(pr[0], pr[1], 41); mid = (e[:-1] + e[1:]) / 2; p = np.array(pr[2:]); F['heavy overhead volume'] = bool(p[mid > c].sum() / p.sum() > cut['ovh'])
+    n = sum(v is True for v in F.values())
+    return dict(n=n, flags=[k for k, v in F.items() if v is True], unknown=[k for k, v in F.items() if v is None], weak=bool(n >= 2 and (book, tf) in WEAK_TAG))
+
+
+def weak_line(book, tf, r):
+    w = r.get('weak')
+    if not w or (book, tf) not in WEAK_TAG: return ''
+    unk = f" (n/a: {', '.join(w['unknown'])})" if w['unknown'] else ''
+    if w['weak']: return f"\u26a0\ufe0f WEAK FLIP {w['n']}/4: {', '.join(w['flags'])}{unk}. Research 860: {WEAK_TAG[(book, tf)]}. Being forward-tested."
+    return f"Weak-flip check {w['n']}/4" + (f": {', '.join(w['flags'])}" if w['flags'] else ': clean') + unk + '.'
 
 
 def site_log(base, tf, r, price):
