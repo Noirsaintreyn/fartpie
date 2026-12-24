@@ -1,0 +1,10 @@
+853b: lc 15m flips, 1h ALIGNED vs not, by sector (flip-entry mean per trade)
+  ?                        names  1 flips    619 | 1h aligned +0.063% vs not +0.099% | aligned worse in 5/7 non-bear years
+  Communication Services   names  5 flips  4,431 | 1h aligned +0.040% vs not +0.085% | aligned worse in 4/7 non-bear years
+  Consumer Discretionary   names 12 flips 10,917 | 1h aligned -0.024% vs not +0.115% | aligned worse in 6/7 non-bear years
+  Consumer Staples         names  4 flips  3,925 | 1h aligned -0.123% vs not -0.108% | aligned worse in 3/7 non-bear years
+  Energy                   names  1 flips  1,014 | 1h aligned +0.061% vs not -0.160% | aligned worse in 3/7 non-bear years
+  Financials               names  6 flips  5,115 | 1h aligned -0.030% vs not +0.018% | aligned worse in 5/7 non-bear years
+  Health Care              names  2 flips  2,120 | 1h aligned -0.179% vs not -0.065% | aligned worse in 6/7 non-bear years
+  Industrials              names  7 flips  6,127 | 1h aligned -0.085% vs not -0.011% | aligned worse in 6/7 non-bear years
+  Information Technology   names 17 flips 16,655 | 1h aligned -0.039% vs not +0.114% | aligned worse in 6/7 non-bear years

@@ -1,0 +1,72 @@
+
+lc 15m (next timeframe 1h): 50,923 flips | cascade to 1h 65%; among the top-10% runs 95% | value migrated 44%, top-10% runs 91%
+  TOP FIFTH: 10,185
+    1h ALIGNED                35% | cascade 100% | migrated 50% vs 48% | no-jump 49% vs 48% | run 1.9% vs 2.0% | flip +0.04% vs +0.35% | C2 +0.07% vs +0.48% | flip-entry better in 0/7 non-bear periods
+    1h NEAR                   13% | cascade 79% | migrated 63% vs 46% | no-jump 46% vs 49% | run 2.1% vs 1.9% | flip +0.46% vs +0.21% | C2 +0.63% vs +0.29% | flip-entry better in 4/7 non-bear periods
+    1h FAR                    52% | cascade 33% | migrated 44% vs 54% | no-jump 49% vs 48% | run 2.0% vs 1.9% | flip +0.33% vs +0.15% | C2 +0.44% vs +0.22% | flip-entry better in 7/7 non-bear periods
+    daily bull                52% | cascade 68% | migrated 48% vs 49% | no-jump 50% vs 47% | run 1.9% vs 2.1% | flip +0.22% vs +0.27% | C2 +0.35% vs +0.32% | flip-entry better in 1/7 non-bear periods
+    daily bear                48% | cascade 56% | migrated 49% vs 48% | no-jump 47% vs 50% | run 2.1% vs 1.9% | flip +0.27% vs +0.22% | C2 +0.32% vs +0.35% | flip-entry better in 6/7 non-bear periods
+    FORCE (breaks value)      37% | cascade 71% | migrated 78% vs 31% | no-jump 47% vs 49% | run 2.1% vs 1.9% | flip +0.19% vs +0.28% | C2 +0.28% vs +0.37% | flip-entry better in 2/7 non-bear periods
+    NATURAL (inside value)    63% | cascade 57% | migrated 31% vs 78% | no-jump 49% vs 47% | run 1.9% vs 2.1% | flip +0.28% vs +0.19% | C2 +0.37% vs +0.28% | flip-entry better in 5/7 non-bear periods
+  all flips: 50,923
+    1h ALIGNED                44% | cascade 100% | migrated 44% vs 44% | no-jump 49% vs 49% | run 0.8% vs 0.9% | flip -0.04% vs +0.06% | C2 +0.02% vs +0.16% | flip-entry better in 0/7 non-bear periods
+    1h NEAR                   11% | cascade 74% | migrated 59% vs 42% | no-jump 46% vs 49% | run 1.0% vs 0.8% | flip +0.06% vs +0.01% | C2 +0.20% vs +0.08% | flip-entry better in 6/7 non-bear periods
+    1h FAR                    45% | cascade 29% | migrated 41% vs 47% | no-jump 50% vs 48% | run 0.9% vs 0.8% | flip +0.06% vs -0.02% | C2 +0.15% vs +0.05% | flip-entry better in 6/7 non-bear periods
+    daily bull                60% | cascade 71% | migrated 43% vs 45% | no-jump 49% vs 50% | run 0.8% vs 1.0% | flip -0.01% vs +0.04% | C2 +0.08% vs +0.13% | flip-entry better in 2/7 non-bear periods
+    daily bear                40% | cascade 57% | migrated 45% vs 43% | no-jump 50% vs 49% | run 1.0% vs 0.8% | flip +0.04% vs -0.01% | C2 +0.13% vs +0.08% | flip-entry better in 5/7 non-bear periods
+    FORCE (breaks value)      34% | cascade 70% | migrated 76% vs 28% | no-jump 49% vs 49% | run 0.9% vs 0.8% | flip -0.03% vs +0.04% | C2 +0.06% vs +0.12% | flip-entry better in 1/7 non-bear periods
+    NATURAL (inside value)    66% | cascade 63% | migrated 28% vs 76% | no-jump 49% vs 49% | run 0.8% vs 0.9% | flip +0.04% vs -0.03% | C2 +0.12% vs +0.06% | flip-entry better in 6/7 non-bear periods
+
+lc 1h (next timeframe 4h): 13,710 flips | cascade to 4h 65%; among the top-10% runs 91% | value migrated 73%, top-10% runs 98%
+  TOP FIFTH: 2,742
+    4h ALIGNED                44% | cascade 100% | migrated 73% vs 80% | no-jump 51% vs 46% | run 3.9% vs 4.3% | flip +1.26% vs +0.64% | C2 +1.46% vs +0.76% | flip-entry better in 3/7 non-bear periods
+    4h NEAR                    7% | cascade 76% | migrated 89% vs 76% | no-jump 47% vs 48% | run 4.4% vs 4.1% | flip +1.23% vs +0.89% | C2 +1.16% vs +1.06% | flip-entry better in 2/7 non-bear periods
+    4h FAR                    49% | cascade 25% | migrated 79% vs 75% | no-jump 46% vs 50% | run 4.3% vs 4.0% | flip +0.56% vs +1.26% | C2 +0.70% vs +1.41% | flip-entry better in 3/7 non-bear periods
+    daily bull                50% | cascade 86% | migrated 75% vs 79% | no-jump 51% vs 45% | run 3.8% vs 4.5% | flip +1.34% vs +0.49% | C2 +1.57% vs +0.58% | flip-entry better in 5/7 non-bear periods
+    daily bear                50% | cascade 37% | migrated 79% vs 75% | no-jump 45% vs 51% | run 4.5% vs 3.8% | flip +0.49% vs +1.34% | C2 +0.58% vs +1.57% | flip-entry better in 2/7 non-bear periods
+    FORCE (breaks value)      77% | cascade 59% | migrated 88% vs 40% | no-jump 48% vs 48% | run 4.2% vs 3.9% | flip +0.73% vs +1.52% | C2 +0.85% vs +1.79% | flip-entry better in 3/7 non-bear periods
+    NATURAL (inside value)    23% | cascade 70% | migrated 40% vs 88% | no-jump 48% vs 48% | run 3.9% vs 4.2% | flip +1.52% vs +0.73% | C2 +1.79% vs +0.85% | flip-entry better in 4/7 non-bear periods
+  all flips: 13,710
+    4h ALIGNED                50% | cascade 100% | migrated 69% vs 77% | no-jump 47% vs 47% | run 1.8% vs 2.2% | flip +0.44% vs +0.31% | C2 +0.54% vs +0.41% | flip-entry better in 2/7 non-bear periods
+    4h NEAR                    6% | cascade 70% | migrated 85% vs 72% | no-jump 45% vs 47% | run 2.2% vs 2.0% | flip +0.25% vs +0.38% | C2 +0.36% vs +0.48% | flip-entry better in 3/7 non-bear periods
+    4h FAR                    44% | cascade 23% | migrated 76% vs 71% | no-jump 47% vs 47% | run 2.1% vs 1.8% | flip +0.31% vs +0.42% | C2 +0.42% vs +0.52% | flip-entry better in 4/7 non-bear periods
+    daily bull                57% | cascade 86% | migrated 70% vs 76% | no-jump 47% vs 46% | run 1.8% vs 2.3% | flip +0.39% vs +0.35% | C2 +0.51% vs +0.43% | flip-entry better in 3/7 non-bear periods
+    daily bear                43% | cascade 37% | migrated 76% vs 70% | no-jump 46% vs 47% | run 2.3% vs 1.8% | flip +0.35% vs +0.39% | C2 +0.43% vs +0.51% | flip-entry better in 4/7 non-bear periods
+    FORCE (breaks value)      73% | cascade 62% | migrated 86% vs 36% | no-jump 47% vs 48% | run 2.1% vs 1.7% | flip +0.35% vs +0.43% | C2 +0.44% vs +0.57% | flip-entry better in 3/7 non-bear periods
+    NATURAL (inside value)    27% | cascade 74% | migrated 36% vs 86% | no-jump 48% vs 47% | run 1.7% vs 2.1% | flip +0.43% vs +0.35% | C2 +0.57% vs +0.44% | flip-entry better in 4/7 non-bear periods
+
+sc 1h (next timeframe 4h): 6,498 flips | cascade to 4h 55%; among the top-10% runs 95% | value migrated 77%, top-10% runs 99%
+  TOP FIFTH: 1,302
+    4h ALIGNED                30% | cascade 100% | migrated 77% vs 82% | no-jump 56% vs 52% | run 8.0% vs 9.8% | flip +6.01% vs +2.92% | C2 +8.72% vs +3.54% | flip-entry better in 5/6 non-bear periods
+    4h NEAR                   14% | cascade 85% | migrated 91% vs 79% | no-jump 47% vs 54% | run 11.4% vs 8.9% | flip +9.02% vs +3.05% | C2 +10.28% vs +4.18% | flip-entry better in 3/6 non-bear periods
+    4h FAR                    56% | cascade 33% | migrated 80% vs 82% | no-jump 53% vs 53% | run 9.3% vs 9.8% | flip +1.45% vs +6.93% | C2 +1.77% vs +9.24% | flip-entry better in 2/6 non-bear periods
+    daily bull                31% | cascade 86% | migrated 78% vs 82% | no-jump 53% vs 53% | run 9.7% vs 9.5% | flip +8.09% vs +1.98% | C2 +10.64% vs +2.61% | flip-entry better in 5/6 non-bear periods
+    daily bear                69% | cascade 49% | migrated 82% vs 78% | no-jump 53% vs 53% | run 9.5% vs 9.7% | flip +1.98% vs +8.09% | C2 +2.61% vs +10.64% | flip-entry better in 1/6 non-bear periods
+    FORCE (breaks value)      89% | cascade 60% | migrated 87% vs 29% | no-jump 52% vs 64% | run 9.9% vs 5.6% | flip +3.86% vs +3.87% | C2 +4.88% vs +6.79% | flip-entry better in 3/6 non-bear periods
+    NATURAL (inside value)    11% | cascade 61% | migrated 29% vs 87% | no-jump 64% vs 52% | run 5.6% vs 9.9% | flip +3.87% vs +3.86% | C2 +6.79% vs +4.88% | flip-entry better in 3/6 non-bear periods
+  all flips: 6,498
+    4h ALIGNED                32% | cascade 100% | migrated 72% vs 80% | no-jump 53% vs 53% | run 4.4% vs 4.3% | flip +1.59% vs +0.84% | C2 +2.41% vs +1.20% | flip-entry better in 3/6 non-bear periods
+    4h NEAR                   10% | cascade 78% | migrated 88% vs 76% | no-jump 49% vs 53% | run 5.8% vs 4.2% | flip +4.28% vs +0.70% | C2 +5.20% vs +1.11% | flip-entry better in 5/6 non-bear periods
+    4h FAR                    58% | cascade 27% | migrated 79% vs 76% | no-jump 53% vs 52% | run 4.1% vs 4.7% | flip +0.22% vs +2.26% | C2 +0.41% vs +3.15% | flip-entry better in 2/6 non-bear periods
+    daily bull                33% | cascade 84% | migrated 74% vs 79% | no-jump 52% vs 53% | run 4.3% vs 4.3% | flip +1.97% vs +0.65% | C2 +2.92% vs +0.93% | flip-entry better in 4/6 non-bear periods
+    daily bear                67% | cascade 41% | migrated 79% vs 74% | no-jump 53% vs 52% | run 4.3% vs 4.3% | flip +0.65% vs +1.97% | C2 +0.93% vs +2.92% | flip-entry better in 2/6 non-bear periods
+    FORCE (breaks value)      84% | cascade 54% | migrated 86% vs 35% | no-jump 53% vs 55% | run 4.5% vs 3.6% | flip +1.14% vs +0.74% | C2 +1.64% vs +1.27% | flip-entry better in 4/6 non-bear periods
+    NATURAL (inside value)    16% | cascade 62% | migrated 35% vs 86% | no-jump 55% vs 53% | run 3.6% vs 4.5% | flip +0.74% vs +1.14% | C2 +1.27% vs +1.64% | flip-entry better in 2/6 non-bear periods
+
+sc 4h (next timeframe daily): 1,555 flips | cascade to daily 67%; among the top-10% runs 98% | value migrated 79%, top-10% runs 100%
+  TOP FIFTH: 312
+    daily ALIGNED             24% | cascade 100% | migrated 77% vs 82% | no-jump 46% vs 53% | run 24.6% vs 19.0% | flip +24.83% vs +11.70% | C2 +27.12% vs +13.94% | flip-entry better in 4/5 non-bear periods
+    daily NEAR                32% | cascade 87% | migrated 89% vs 77% | no-jump 50% vs 51% | run 20.0% vs 19.4% | flip +11.76% vs +16.26% | C2 +15.11% vs +17.98% | flip-entry better in 1/5 non-bear periods
+    daily FAR                 44% | cascade 46% | migrated 77% vs 84% | no-jump 54% vs 48% | run 18.4% vs 21.6% | flip +11.66% vs +17.32% | C2 +13.10% vs +20.21% | flip-entry better in 2/5 non-bear periods
+    daily bull                24% | cascade 100% | migrated 77% vs 82% | no-jump 46% vs 53% | run 24.6% vs 19.0% | flip +24.83% vs +11.70% | C2 +27.12% vs +13.94% | flip-entry better in 4/5 non-bear periods
+    daily bear                76% | cascade 63% | migrated 82% vs 77% | no-jump 53% vs 46% | run 19.0% vs 24.6% | flip +11.70% vs +24.83% | C2 +13.94% vs +27.12% | flip-entry better in 1/5 non-bear periods
+    FORCE (breaks value)      88% | cascade 71% | migrated 85% vs 50% | no-jump 52% vs 44% | run 18.8% vs 23.7% | flip +15.60% vs +8.81% | C2 +18.49% vs +5.94% | flip-entry better in 0/0 non-bear periods
+    NATURAL (inside value)    12% | cascade 78% | migrated 50% vs 85% | no-jump 44% vs 52% | run 23.7% vs 18.8% | flip +8.81% vs +15.60% | C2 +5.94% vs +18.49% | flip-entry better in 0/0 non-bear periods
+  all flips: 1,555
+    daily ALIGNED             29% | cascade 100% | migrated 75% vs 80% | no-jump 46% vs 52% | run 9.4% vs 8.3% | flip +8.07% vs +4.46% | C2 +9.24% vs +5.77% | flip-entry better in 3/5 non-bear periods
+    daily NEAR                26% | cascade 82% | migrated 86% vs 76% | no-jump 51% vs 50% | run 9.4% vs 8.5% | flip +5.13% vs +5.62% | C2 +6.42% vs +6.93% | flip-entry better in 2/5 non-bear periods
+    daily FAR                 45% | cascade 38% | migrated 77% vs 80% | no-jump 52% vs 49% | run 7.7% vs 9.4% | flip +4.07% vs +6.66% | C2 +5.37% vs +7.88% | flip-entry better in 2/5 non-bear periods
+    daily bull                29% | cascade 100% | migrated 75% vs 80% | no-jump 46% vs 52% | run 9.4% vs 8.3% | flip +8.07% vs +4.46% | C2 +9.24% vs +5.77% | flip-entry better in 3/5 non-bear periods
+    daily bear                71% | cascade 54% | migrated 80% vs 75% | no-jump 52% vs 46% | run 8.3% vs 9.4% | flip +4.46% vs +8.07% | C2 +5.77% vs +9.24% | flip-entry better in 2/5 non-bear periods
+    FORCE (breaks value)      87% | cascade 67% | migrated 85% vs 39% | no-jump 50% vs 50% | run 8.7% vs 8.5% | flip +5.91% vs +2.69% | C2 +7.35% vs +2.88% | flip-entry better in 3/5 non-bear periods
+    NATURAL (inside value)    13% | cascade 67% | migrated 39% vs 85% | no-jump 50% vs 50% | run 8.5% vs 8.7% | flip +2.69% vs +5.91% | C2 +2.88% vs +7.35% | flip-entry better in 2/5 non-bear periods

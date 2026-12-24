@@ -4743,3 +4743,27 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  sc 1h +5.41 vs +2.87, 4/4 half-years) and worse on sc 4h (+5.0 vs +25.0).
  LEAD (corroborated): on sub-$5 1h, flips BORN FROM AN UP-JUMP are exhaustion / take-profit moves: C2 +1.03% vs +5.95%, worse in 4/4 non-bear half-years, same as 844's
  gap-built push on sc 1h (+0.31 vs +4.46). Down-jump (capitulation) legs too (+1.30 vs +5.13). Reverses on sc 4h. Needs a sub-$5 1h book test / forward log before use.
+
+853 (Dec 23 2026, Rey: "we're looking for price to break a value area and travel to new fair value ... the biggest 15m moves are also the 1h and 4h moves later ... there are
+ flips that don't come from force, just natural flips"; "should we analyze higher time frame flips regime"). Auction framing measured three ways per flip:
+ HTF REGIME at the flip (last COMPLETED higher-timeframe bar, no look-ahead): next timeframe up (lc 15m -> 1h, lc 1h -> 4h, sc 1h -> 4h, sc 4h -> daily) and the daily:
+   ALIGNED (HTF vector already bull) / NEAR (HTF bear, its bull trigger level + 0.35 ATR within 0.5 HTF-ATR of the price) / FAR (further).
+ FORCE vs NATURAL: volume profile of the prior ~2 sessions (lc 15m 96 bars, lc 1h 26, sc 1h 14, sc 4h 10; 40 price bins, each bar's volume spread over its range, value
+   area = 70% around the POC); FORCE = the flip closes above the value-area high, NATURAL = it flips inside value.
+ OUTCOMES: CASCADE (the next-timeframe vector flips bull before the base vector exits), MIGRATION (the volume POC of the bull leg sits above the old value-area high =
+   value travelled), run, no-jump share, mean at the flip entry and C2; check Rey's claim: share of the top-10% runs that cascaded.
+ A flip-time class (ALIGNED / NEAR vs FAR, daily bull vs bear, FORCE vs NATURAL) is useful if it raises the mean per trade AND migration in >= 3 of 4 books and most non-bear
+ periods; useful classes then go to the book test before anything live.
+853 RESULTS (xs/report_853.log, 853b.log). Rey's claim holds: 91-98% of the top-10% runs cascaded to the next timeframe (55-67% of all flips) and 91-100% migrated value
+ (44-79% of all flips). At the flip, the HTF regime splits by timeframe:
+ lc 15m: 15m flips with the 1h ALREADY bull are late - top fifth +0.04% vs +0.35% a trade, worse in 7/7 non-bear years (all flips -0.04% vs +0.06%, 7/7), and in 8 of 9
+  sector groups (853b): the profitable 15m flips start the travel while the 1h is still bear (FAR +0.33 vs +0.15, 7/7; NEAR +0.46 vs +0.21, migrated 63% vs 46%).
+ 1h / 4h flips do better WITH the daily already bull (lc 1h top fifth +1.34 vs +0.49, 5/7; sc 1h +8.1 vs +2.0, 5/6; sc 4h +24.8 vs +11.7, 4/5), sub-$5 1h best with the 4h NEAR
+  its trigger (+9.0 vs +3.1; all flips +4.3 vs +0.7, 5/6). NATURAL flips (inside value) are NOT worse: lc 15m +0.28 vs +0.19, lc 1h +1.52 vs +0.73 (FORCE migrates by construction).
+ By the rule (mean AND migration in 3 of 4) nothing passes outright; the 15m 1h-aligned skip is the strongest single result -> book test 853c.
+853c BOOK TEST (declared now, before running): large-cap book, skip 15m candidates when the 1h vector is already bull at entry (last completed premarket+RTH 1h bar);
+ info: also take 1h candidates only with the daily vector bull. 740 verdict.
+853c RESULTS (xs/report_853c.log). FAIL - the book stays. Inside the book's candidates the late 15m flips (1h already bull, 26%) still earn +0.226% vs +0.269%, so skipping
+ them removes positive trades the slots do not replace: B7 +27.9% Sh 1.61 DD -17.5% (vs +34.2% / 1.73 / -15.6%); B8 (+ 1h only with daily bull) +30.3% Sh 1.70 DD -15.9%
+ (better 2021-23, 2022 +0.8% vs -7.8%, worse 2024-26). Same lesson as 851: the options-ratio candidates are all positive-EV; relative-quality filters only help where capacity
+ binds (channel, sub-$5).
