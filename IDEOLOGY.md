@@ -4892,3 +4892,23 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  +0.85); sc1h +5.57 vs +5.14 (4/6); sc4h +15.7 vs +14.8 (3/5). sc1h skip >= 1 flag: +7.97 vs +6.92 (4/6).
  Candidate for the channel: a WEAK tag (>= 2 of: below session VWAP, below the next-tf regime AVWAP, weaker than the market since the open, heavy overhead volume) on lc 1h,
  sc 1h, sc 4h top-fifth posts. Not on lc 15m. Forward-log before trusting it (the VWAP side was found, not declared).
+860 LIVE (wt_main 29c590c, Dec 24): weak-flip check deployed on every scored flip; WEAK shown on lc 1h / sc 1h / sc 4h posts; forward log live/expmove_weak.csv.
+ Live port check (xs/check_860_live_port.py): flags agree with research 99-100% given full history. The next-tf regime AVWAP flag needs history: 30 / 45 / 60 / 250 trading
+ days of bars agree 57-60% / 69-72% / 81-87% / 100% (Rey: "try 30/45 also"); the nightly build now stores a year of 60m bars per name.
+
+861 (Dec 24 2026, Rey: "rank on cascades"; "try 30/45 also"). Rank flips on the travel PAST the next timeframe's trigger, not on easy cascades.
+ Per flip and per next timeframe (lc 15m -> 30m, 45m, 1h; lc 1h -> 4h; sc 1h -> 4h; sc 4h -> daily): the trigger at the flip (next-tf vector level + BREAK_ATR x its ATR,
+ last completed next-tf bar), whether it cascades before the vector exit, and TGT = log(highest high to the vector exit / max(trigger, flip close)): the % travel beyond the
+ point where the higher timeframe flips (for already-bull next timeframes, beyond the flip close). Models (walk-forward monthly, 12m): ridge on TGT with base + room + VWAP +
+ HTF inputs; RSUM = rank(forecast) + rank(TGT model). Top fifth money at the flip and C2 by period vs the forecast alone; lc 15m also at equal count vs FILTER.
+ Adopt if a cascade ranking beats the forecast alone in >= 3/4 books and most non-bear periods.
+861 RESULTS (xs/report_861.log, 861c.log). Ranking on travel past the next timeframe's trigger FAILS; REACH is a lead on the 1h books.
+ The travel is predictable: rho with travel past the trigger, travel model .50 / .58 / .61 (lc15 -> 30m / 45m / 1h), .68 (lc1h -> 4h), .66 (sc1h -> 4h), .43 (sc4h -> D); the
+ forecast alone ~0. Its top fifth cascades far more (60-80% vs 43-65%) but runs smaller and earns less: lc15 +0.24..+0.28% vs +0.43..+0.45% (forecast); lc1h +0.30 vs +0.62;
+ sc1h +2.94 vs +2.98; sc4h +14.4 vs +12.1 (2/4). Per unit of risk the same (lc15 +0.04 vs +0.07 ATR). Two-stage (travel picks the half of the forecast's top fifth): lc1h +0.94
+ vs +0.58 (4/7), sc1h +4.76 vs +4.83 (3/5), lc15 worse (1-2/7). 30m / 45m cascade steps for 15m flips: same picture as 1h (no gain).
+ READ: 'cascading flips make the money' is mostly a selection effect of move size; picking likely cascades picks near-trigger, smaller moves.
+ 861c REACH = forecast run / distance to the next-tf trigger (top fifth, next tf not bull): when the expected move cannot reach the 4h trigger the flip fails on the 1h books:
+  lc1h lowest-reach fifth -1.22% (cascade 7%) vs +0.57..+1.37%; sc1h -1.51% (cascade 10%) vs +1.9..+11.2% (highest reach +11.2%). Skipping the lowest-reach fifth beats a stricter
+  cutoff on lc1h (+1.01 vs +0.79, 4/7) and sc1h (+4.57 vs +3.75, 5/6); not lc15 (1-2/7) or sc4h (2/5). Mechanism: a 1h flip whose expected move stops short of the 4h trigger is a
+  bounce into the 4h vector (resistance) inside a 4h bear. Same books as 860's weak score; next: test it as a 5th weak flag and check the overlap with below-regime-AVWAP.
