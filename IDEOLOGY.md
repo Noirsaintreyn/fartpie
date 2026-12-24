@@ -4767,3 +4767,16 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  them removes positive trades the slots do not replace: B7 +27.9% Sh 1.61 DD -17.5% (vs +34.2% / 1.73 / -15.6%); B8 (+ 1h only with daily bull) +30.3% Sh 1.70 DD -15.9%
  (better 2021-23, 2022 +0.8% vs -7.8%, worse 2024-26). Same lesson as 851: the options-ratio candidates are all positive-EV; relative-quality filters only help where capacity
  binds (channel, sub-$5).
+
+854 (Dec 23 2026, Rey: "this gives us a lead for more research for the model"). Put 853's auction / HTF information INTO the expected-move model.
+ Inputs at the flip (853): next-timeframe ALIGNED / NEAR (FAR baseline), daily vector bull, FORCE (closed above the value-area high). Per book, 12m walk-forward as 834.
+ (a) ridge run model base vs base + HTF;  (b) TRAVEL model: logistic on "cascades to the next timeframe before the vector exits" with base + HTF inputs, flips ranked by
+ P(cascade);  (c) blend of the (a) and (b) ranks. Scored on rho with the run and on the top fifth: median run, mean at the flip entry and at C2, by era / half-year.
+ Adopt into the channel's ranking if it beats the live-style ridge's top-fifth mean in >= 3 of 4 books and most non-bear periods without lowering rho; the large-cap NN is
+ retried with the inputs only if the ridge gains.
+854 RESULTS (xs/report_854.log). FAIL as model inputs. Ridge + HTF / force: rho .338 vs .339 (lc 15m), .286 vs .290, .275 vs .276, .275 vs .281; top-fifth flip-entry mean
+ +0.24 vs +0.23 (4/7), +0.87 vs +0.92 (4/7), +4.39 vs +4.31 (2/6), +13.0 vs +14.0 (2/5). TRAVEL (P(cascade)) picks cascades (top fifth 100%, but ALIGNED counts as cascaded by
+ definition) with SMALLER runs and worse money (lc 15m -0.04%, sc 1h +1.9% vs +4.3%). BLEND only helps sc 4h (+14.6 vs +14.0, 4/5).
+ READ: the HTF regime does not change how FAR a flip runs (853: aligned 1.9% vs 2.0%); it changes whether the flip is early or late in the travel, i.e. the money at the vector
+ exit. A run-size model cannot use it. It belongs as a filter / tag on the flips the run model already ranks (lc 15m top fifth: 1h already bull +0.04% vs +0.35%, 7/7 years;
+ sc 1h top fifth: 4h far +1.45% vs +6.93%), not as a model input.

@@ -1,0 +1,24 @@
+
+lc 15m: 50,540 flips scored
+   BASE   rho +0.339 | top fifth: median run 2.0% | cascade 62% | flip entry +0.23% | C2 +0.33% | by period 2018 +0.02% 2019 +0.28% 2020 +0.38% 2021 +0.00% 2022 -0.06% 2023 +0.69% 2024 +0.60% 2025 +0.20% 2026 +0.02%
+   HTF    rho +0.338 | top fifth: median run 1.9% | cascade 63% | flip entry +0.24% | C2 +0.34% | flip-entry better than BASE in 4/7 non-bear periods | by period 2018 -0.00% 2019 +0.30% 2020 +0.38% 2021 +0.04% 2022 -0.03% 2023 +0.72% 2024 +0.60% 2025 +0.16% 2026 +0.04%
+   TRAVEL rho +0.056 | top fifth: median run 1.1% | cascade 100% | flip entry -0.04% | C2 -0.02% | flip-entry better than BASE in 0/7 non-bear periods | by period 2018 -0.23% 2019 +0.05% 2020 +0.15% 2021 -0.02% 2022 -0.32% 2023 +0.25% 2024 +0.03% 2025 -0.06% 2026 -0.74%
+   BLEND  rho +0.263 | top fifth: median run 1.4% | cascade 95% | flip entry +0.06% | C2 +0.13% | flip-entry better than BASE in 0/7 non-bear periods | by period 2018 -0.02% 2019 +0.02% 2020 +0.34% 2021 -0.02% 2022 -0.29% 2023 +0.56% 2024 +0.14% 2025 +0.10% 2026 -0.66%
+
+lc 1h: 13,444 flips scored
+   BASE   rho +0.290 | top fifth: median run 4.2% | cascade 61% | flip entry +0.92% | C2 +1.03% | by period 2018 +1.15% 2019 +1.61% 2020 +2.00% 2021 +0.05% 2022 -0.87% 2023 +2.38% 2024 +1.69% 2025 +0.28% 2026 +1.06%
+   HTF    rho +0.286 | top fifth: median run 4.2% | cascade 62% | flip entry +0.87% | C2 +0.96% | flip-entry better than BASE in 4/7 non-bear periods | by period 2018 +1.20% 2019 +1.95% 2020 +2.07% 2021 +0.11% 2022 -0.89% 2023 +2.15% 2024 +1.72% 2025 +0.20% 2026 +0.37%
+   TRAVEL rho +0.014 | top fifth: median run 2.5% | cascade 100% | flip entry +0.62% | C2 +0.66% | flip-entry better than BASE in 1/7 non-bear periods | by period 2018 +0.55% 2019 +0.19% 2020 +1.46% 2021 -0.03% 2022 -0.53% 2023 +1.06% 2024 +1.35% 2025 +0.70% 2026 +0.02%
+   BLEND  rho +0.203 | top fifth: median run 3.2% | cascade 97% | flip entry +0.95% | C2 +1.03% | flip-entry better than BASE in 3/7 non-bear periods | by period 2018 +1.44% 2019 +1.63% 2020 +1.55% 2021 -0.02% 2022 -0.16% 2023 +2.03% 2024 +1.82% 2025 +0.71% 2026 -0.34%
+
+sc 1h: 6,173 flips scored
+   BASE   rho +0.276 | top fifth: median run 9.5% | cascade 62% | flip entry +4.31% | C2 +5.82% | by period 2024H1 +3.57% 2024H2 +13.13% 2025H1 +4.38% 2025H2 +8.33% 2026H1 +0.66% 2026H2 -2.64%
+   HTF    rho +0.275 | top fifth: median run 9.5% | cascade 64% | flip entry +4.39% | C2 +5.75% | flip-entry better than BASE in 2/6 non-bear periods | by period 2024H1 +3.28% 2024H2 +14.02% 2025H1 +4.35% 2025H2 +7.79% 2026H1 +0.93% 2026H2 -2.69%
+   TRAVEL rho +0.067 | top fifth: median run 4.7% | cascade 100% | flip entry +1.90% | C2 +3.00% | flip-entry better than BASE in 0/6 non-bear periods | by period 2024H1 +1.87% 2024H2 +6.07% 2025H1 +2.42% 2025H2 +5.20% 2026H1 -0.28% 2026H2 -2.71%
+   BLEND  rho +0.212 | top fifth: median run 7.7% | cascade 89% | flip entry +4.41% | C2 +5.81% | flip-entry better than BASE in 2/6 non-bear periods | by period 2024H1 +2.18% 2024H2 +16.22% 2025H1 +3.86% 2025H2 +6.87% 2026H1 +0.54% 2026H2 -2.48%
+
+sc 4h: 1,350 flips scored
+   BASE   rho +0.281 | top fifth: median run 19.9% | cascade 73% | flip entry +13.96% | C2 +16.74% | by period 2024H2 +6.89% 2025H1 +33.66% 2025H2 +31.96% 2026H1 +1.12% 2026H2 -10.17%
+   HTF    rho +0.275 | top fifth: median run 19.8% | cascade 75% | flip entry +13.03% | C2 +14.59% | flip-entry better than BASE in 2/5 non-bear periods | by period 2024H2 +6.89% 2025H1 +33.65% 2025H2 +26.74% 2026H1 +1.81% 2026H2 -9.74%
+   TRAVEL rho +0.104 | top fifth: median run 11.9% | cascade 100% | flip entry +8.60% | C2 +9.33% | flip-entry better than BASE in 2/5 non-bear periods | by period 2024H2 +61.61% 2025H1 +21.74% 2025H2 +10.65% 2026H1 +0.08% 2026H2 -4.87%
+   BLEND  rho +0.231 | top fifth: median run 19.3% | cascade 95% | flip entry +14.56% | C2 +16.44% | flip-entry better than BASE in 4/5 non-bear periods | by period 2024H2 +14.43% 2025H1 +38.61% 2025H2 +27.12% 2026H1 +1.20% 2026H2 -9.05%
