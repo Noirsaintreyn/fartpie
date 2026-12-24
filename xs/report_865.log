@@ -1,0 +1,68 @@
+
+================== lc 15m: 50,539 flips with a 200 MA
+   all flips, 15m 200 SMA       BELOW 39%: flip +0.03% C2 +0.12% run 0.9% | DOUBLE 26%: flip +0.05% C2 +0.19% run 0.9% | ABOVE 36%: flip -0.04% C2 +0.01% run 0.8%
+   all flips, 15m 200 EMA       BELOW 34%: flip +0.02% C2 +0.10% run 0.8% | DOUBLE 29%: flip +0.07% C2 +0.22% run 0.9% | ABOVE 37%: flip -0.04% C2 -0.00% run 0.7%
+   all flips, daily 200 SMA     daily below 35%: flip +0.03% C2 +0.13% run 1.0% | daily cross <5d 6%: flip -0.02% C2 +0.09% run 0.9% | daily above 59%: flip +0.00% C2 +0.08% run 0.8%
+      by period (flip entry) BELOW: 2018 -0.19% 2019 +0.28% 2020 +0.10% 2021 -0.00% 2022 -0.32% 2023 +0.13% 2024 +0.09% 2025 +0.08% 2026 +0.26% | DOUBLE: 2018 -0.13% 2019 +0.05% 2020 +0.20% 2021 -0.05% 2022 -0.03% 2023 +0.43% 2024 +0.07% 2025 +0.06% 2026 -0.28% | ABOVE: 2018 -0.06% 2019 -0.05% 2020 +0.13% 2021 -0.04% 2022 -0.28% 2023 +0.06% 2024 +0.14% 2025 -0.01% 2026 -0.41%
+      DOUBLE beats BELOW 2/7, beats ABOVE 5/7; ABOVE beats BELOW 2/7
+      MA-ENTRY on BELOW flips: 48% get a cross back above before the exit | those at the cross +0.14% vs the same flips at the flip +1.32% | flips with no cross -1.14%
+   top fifth, 15m 200 SMA       BELOW 43%: flip +0.27% C2 +0.38% run 1.9% | DOUBLE 28%: flip +0.26% C2 +0.39% run 2.0% | ABOVE 29%: flip +0.16% C2 +0.22% run 1.9%
+   top fifth, 15m 200 EMA       BELOW 39%: flip +0.24% C2 +0.31% run 1.9% | DOUBLE 32%: flip +0.31% C2 +0.50% run 2.0% | ABOVE 29%: flip +0.14% C2 +0.18% run 1.9%
+   top fifth, daily 200 SMA     daily below 43%: flip +0.31% C2 +0.35% run 2.1% | daily cross <5d 6%: flip +0.07% C2 +0.13% run 1.9% | daily above 51%: flip +0.19% C2 +0.35% run 1.8%
+      by period (flip entry) BELOW: 2018 -0.13% 2019 +0.83% 2020 +0.41% 2021 +0.02% 2022 -0.30% 2023 +0.58% 2024 +0.39% 2025 +0.24% 2026 +0.86% | DOUBLE: 2018 -0.20% 2019 -0.30% 2020 +0.34% 2021 -0.02% 2022 +0.36% 2023 +1.45% 2024 +0.39% 2025 +0.27% 2026 -0.60% | ABOVE: 2018 +0.42% 2019 +0.33% 2020 +0.38% 2021 -0.15% 2022 -0.12% 2023 +0.28% 2024 +0.96% 2025 +0.11% 2026 -0.97%
+      DOUBLE beats BELOW 2/7, beats ABOVE 4/7; ABOVE beats BELOW 1/7
+      MA-ENTRY on BELOW flips: 53% get a cross back above before the exit | those at the cross +0.41% vs the same flips at the flip +2.43% | flips with no cross -2.16%
+   top-fifth gate skip BELOW        keeps  57%: +0.21% C2 +0.31% vs stricter +0.40% C2 +0.52% | beats stricter 1/7
+   top-fifth gate skip not-DOUBLE   keeps  28%: +0.26% C2 +0.39% vs stricter +0.69% C2 +0.86% | beats stricter 0/7
+   top-fifth gate skip daily below  keeps  54%: +0.20% C2 +0.34% vs stricter +0.39% C2 +0.51% | beats stricter 1/7
+
+================== lc 1h: 13,444 flips with a 200 MA
+   all flips, 1h 200 SMA        BELOW 37%: flip +0.23% C2 +0.35% run 2.0% | DOUBLE 24%: flip +0.47% C2 +0.61% run 2.1% | ABOVE 39%: flip +0.48% C2 +0.54% run 1.9%
+   all flips, 1h 200 EMA        BELOW 33%: flip +0.25% C2 +0.35% run 2.0% | DOUBLE 27%: flip +0.35% C2 +0.47% run 2.2% | ABOVE 40%: flip +0.51% C2 +0.60% run 1.8%
+   all flips, daily 200 SMA     daily below 37%: flip +0.33% C2 +0.40% run 2.4% | daily cross <5d 5%: flip +0.02% C2 +0.04% run 2.1% | daily above 57%: flip +0.46% C2 +0.58% run 1.8%
+      by period (flip entry) BELOW: 2018 +0.07% 2019 +1.06% 2020 +0.78% 2021 +0.57% 2022 -0.98% 2023 +0.96% 2024 +0.42% 2025 +0.05% 2026 -0.23% | DOUBLE: 2018 -0.16% 2019 +1.08% 2020 +0.80% 2021 +0.32% 2022 -0.15% 2023 +0.52% 2024 +1.45% 2025 +0.23% 2026 -0.12% | ABOVE: 2018 +0.07% 2019 +0.43% 2020 +1.37% 2021 -0.12% 2022 -0.32% 2023 +1.25% 2024 +0.42% 2025 +0.57% 2026 +0.06%
+      DOUBLE beats BELOW 5/7, beats ABOVE 3/7; ABOVE beats BELOW 5/7
+      MA-ENTRY on BELOW flips: 51% get a cross back above before the exit | those at the cross +0.31% vs the same flips at the flip +2.54% | flips with no cross -2.22%
+   top fifth, 1h 200 SMA        BELOW 39%: flip +0.20% C2 +0.42% run 3.9% | DOUBLE 25%: flip +1.02% C2 +1.00% run 4.5% | ABOVE 35%: flip +1.63% C2 +1.62% run 4.3%
+   top fifth, 1h 200 EMA        BELOW 36%: flip +0.43% C2 +0.47% run 4.2% | DOUBLE 29%: flip +0.53% C2 +0.74% run 3.7% | ABOVE 35%: flip +1.74% C2 +1.75% run 4.6%
+   top fifth, daily 200 SMA     daily below 45%: flip +0.43% C2 +0.52% run 4.4% | daily cross <5d 5%: flip -0.70% C2 -0.85% run 3.4% | daily above 50%: flip +1.52% C2 +1.62% run 3.9%
+      by period (flip entry) BELOW: 2018 -0.16% 2019 +2.55% 2020 +1.15% 2021 +0.22% 2022 -1.64% 2023 +1.93% 2024 +1.04% 2025 -0.95% 2026 +0.03% | DOUBLE: 2018 +1.56% 2019 +1.57% 2020 +1.90% 2021 +0.78% 2022 -0.21% 2023 -0.08% 2024 +3.14% 2025 +0.16% 2026 +1.05% | ABOVE: 2018 +2.49% 2019 +0.57% 2020 +2.80% 2021 -0.80% 2022 -0.25% 2023 +3.31% 2024 +1.63% 2025 +1.50% 2026 +1.71%
+      DOUBLE beats BELOW 5/7, beats ABOVE 3/7; ABOVE beats BELOW 5/7
+      MA-ENTRY on BELOW flips: 54% get a cross back above before the exit | those at the cross +0.30% vs the same flips at the flip +4.00% | flips with no cross -4.19%
+   top-fifth gate skip BELOW        keeps  61%: +1.38% C2 +1.37% vs stricter +1.09% C2 +1.08% | beats stricter 4/7
+   top-fifth gate skip not-DOUBLE   keeps  25%: +1.02% C2 +1.00% vs stricter +1.59% C2 +1.42% | beats stricter 3/7
+   top-fifth gate skip daily below  keeps  53%: +1.39% C2 +1.50% vs stricter +1.30% C2 +1.32% | beats stricter 5/7
+
+================== sc 1h: 6,159 flips with a 200 MA
+   all flips, 1h 200 SMA        BELOW 47%: flip +0.49% C2 +0.75% run 4.3% | DOUBLE 27%: flip +1.80% C2 +2.31% run 4.7% | ABOVE 26%: flip +1.74% C2 +2.69% run 4.0%
+   all flips, 1h 200 EMA        BELOW 47%: flip +0.30% C2 +0.65% run 4.0% | DOUBLE 30%: flip +2.02% C2 +2.23% run 5.3% | ABOVE 23%: flip +1.82% C2 +2.99% run 3.8%
+   all flips, daily 200 SMA     daily below 70%: flip +1.15% C2 +1.55% run 4.4% | daily cross <5d 6%: flip +0.36% C2 +1.00% run 3.8% | daily above 25%: flip +1.37% C2 +2.18% run 4.1%
+      by period (flip entry) BELOW: 2024H1 +0.51% 2024H2 +1.14% 2025H1 +1.84% 2025H2 +1.73% 2026H1 +1.31% 2026H2 -2.61% | DOUBLE: 2024H1 -1.25% 2024H2 +6.83% 2025H1 +1.44% 2025H2 +3.48% 2026H1 +0.22% 2026H2 -2.18% | ABOVE: 2024H1 +2.05% 2024H2 +4.20% 2025H1 +1.99% 2025H2 +3.62% 2026H1 +0.84% 2026H2 -2.62%
+      DOUBLE beats BELOW 3/6, beats ABOVE 2/6; ABOVE beats BELOW 4/6
+      MA-ENTRY on BELOW flips: 46% get a cross back above before the exit | those at the cross +0.80% vs the same flips at the flip +6.88% | flips with no cross -4.93%
+   top fifth, 1h 200 SMA        BELOW 41%: flip +1.23% C2 +0.82% run 9.6% | DOUBLE 33%: flip +5.66% C2 +7.32% run 10.6% | ABOVE 26%: flip +7.02% C2 +10.99% run 7.2%
+   top fifth, 1h 200 EMA        BELOW 41%: flip +0.41% C2 +0.02% run 9.2% | DOUBLE 38%: flip +6.45% C2 +7.98% run 10.9% | ABOVE 21%: flip +7.56% C2 +12.05% run 6.6%
+   top fifth, daily 200 SMA     daily below 78%: flip +3.63% C2 +4.69% run 9.6% | daily cross <5d 3%: flip +5.23% C2 +10.96% run 8.5% | daily above 20%: flip +6.29% C2 +7.80% run 8.7%
+      by period (flip entry) BELOW: 2024H1 +0.16% 2024H2 +1.15% 2025H1 +5.18% 2025H2 +1.93% 2026H1 +2.83% 2026H2 -2.86% | DOUBLE: 2024H1 -4.67% 2024H2 +24.18% 2025H1 +0.76% 2025H2 +7.61% 2026H1 +0.59% 2026H2 -3.32% | ABOVE: 2024H1 +21.89% 2024H2 +19.30% 2025H1 +7.64% 2025H2 +12.97% 2026H1 -1.81% 2026H2 -3.58%
+      DOUBLE beats BELOW 2/6, beats ABOVE 3/6; ABOVE beats BELOW 4/6
+      MA-ENTRY on BELOW flips: 51% get a cross back above before the exit | those at the cross +1.78% vs the same flips at the flip +10.40% | flips with no cross -8.38%
+   top-fifth gate skip BELOW        keeps  59%: +6.26% C2 +8.85% vs stricter +5.57% C2 +6.86% | beats stricter 3/6
+   top-fifth gate skip not-DOUBLE   keeps  33%: +5.66% C2 +7.32% vs stricter +7.69% C2 +8.47% | beats stricter 2/6
+   top-fifth gate skip daily below  keeps  21%: +6.61% C2 +8.38% vs stricter +11.70% C2 +13.17% | beats stricter 2/6
+
+================== sc 4h: 1,343 flips with a 200 MA
+   all flips, 4h 200 SMA        BELOW 53%: flip +5.86% C2 +7.56% run 7.8% | DOUBLE 27%: flip +0.59% C2 +1.24% run 9.3% | ABOVE 20%: flip +9.78% C2 +9.94% run 13.9%
+   all flips, 4h 200 EMA        BELOW 52%: flip +5.75% C2 +7.82% run 7.9% | DOUBLE 31%: flip +3.50% C2 +3.26% run 10.5% | ABOVE 17%: flip +6.79% C2 +8.52% run 9.8%
+   all flips, daily 200 SMA     daily below 73%: flip +5.13% C2 +6.05% run 9.0% | daily cross <5d 7%: flip +6.60% C2 +9.92% run 6.4% | daily above 20%: flip +5.12% C2 +6.56% run 9.1%
+      by period (flip entry) BELOW: 2024H2 +26.61% 2025H1 +13.03% 2025H2 +10.44% 2026H1 +3.04% 2026H2 -6.61% | DOUBLE: 2024H2 -3.13% 2025H1 +0.77% 2025H2 +12.02% 2026H1 -1.11% 2026H2 -8.81% | ABOVE: 2024H2 +10.93% 2025H1 +31.22% 2025H2 +14.90% 2026H1 +1.16% 2026H2 -5.67%
+      DOUBLE beats BELOW 1/5, beats ABOVE 0/5; ABOVE beats BELOW 3/5
+      MA-ENTRY on BELOW flips: 44% get a cross back above before the exit | those at the cross +8.50% vs the same flips at the flip +23.85% | flips with no cross -8.35%
+   top fifth, 4h 200 SMA        BELOW 52%: flip +13.81% C2 +16.98% run 20.2% | DOUBLE 32%: flip +6.51% C2 +8.61% run 16.5% | ABOVE 16%: flip +32.96% C2 +37.60% run 38.9%
+   top fifth, 4h 200 EMA        BELOW 52%: flip +16.33% C2 +21.55% run 20.2% | DOUBLE 36%: flip +11.76% C2 +11.74% run 23.8% | ABOVE 11%: flip +15.53% C2 +22.78% run 11.2%
+   top fifth, daily 200 SMA     daily below 80%: flip +14.37% C2 +16.52% run 23.6% | daily cross <5d n/a | daily above 14%: flip +6.66% C2 +12.30% run 11.2%
+      by period (flip entry) BELOW: 2024H2 +16.05% 2025H1 +29.18% 2025H2 +29.26% 2026H1 +5.69% 2026H2 -10.73% | DOUBLE: 2024H2 +5.74% 2025H1 +6.92% 2025H2 +37.66% 2026H1 -8.41% 2026H2 -12.12% | ABOVE: 2024H2 +20.58% 2025H1 +170.73% 2025H2 +27.44% 2026H1 +9.00% 2026H2 -4.54%
+      DOUBLE beats BELOW 1/5, beats ABOVE 1/5; ABOVE beats BELOW 4/5
+      MA-ENTRY on BELOW flips: 56% get a cross back above before the exit | those at the cross +14.25% vs the same flips at the flip +35.45% | flips with no cross -13.60%
+   top-fifth gate skip BELOW        keeps  48%: +15.39% C2 +18.68% vs stricter +17.48% C2 +22.32% | beats stricter 2/5
+   top-fifth gate skip not-DOUBLE   keeps  32%: +6.51% C2 +8.61% vs stricter +21.59% C2 +27.20% | beats stricter 0/5
+   top-fifth gate skip daily below  keeps  19%: +12.01% C2 +17.83% vs stricter +27.45% C2 +39.91% | beats stricter 0/5

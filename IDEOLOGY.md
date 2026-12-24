@@ -4947,3 +4947,22 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  The write-up's own out-of-sample failure (2025-26) shows here too.
  PROP SIM NOTE: the variant J simulator (xs/report_39_addon_stack.py) cannot run in this workspace now: gex_walls_nq.csv (Rey's upload) is gone, and nq_days.pkl / amt_models_T.pkl
   (built from it via dump_legs280 / report_19_amt_papers) went with the old scratchpad. Needed to test adaptive prop rules.
+
+865 (Dec 24 2026, Rey: "what about vector flips ++ 200 ma flips"). Vector flips together with the 200 MA.
+ Per bull flip, on the flip's own timeframe: 200-bar SMA (and EMA as a check) state at the flip: BELOW (close still under it), DOUBLE (close crossed above it on the flip bar or the
+ 2 bars before = both flip together), ABOVE (crossed earlier). Daily: above / below the 200-day SMA at the prior close, and a daily cross-up within the last 5 sessions.
+ MA-ENTRY: for flips still BELOW, enter at the first close back above the 200 MA before the vector exit (like C2). Books: lc 15m, lc 1h, sc 1h, sc 4h (all flips and the expected-move
+ top fifth), money at the flip -> vector exit and at C2, by period; skipping a state vs a stricter cutoff at the same count. NQ futures 15m vector flips (real 5m -> 15m RTH, both
+ ways, flat by 16:00 like the prop, 0.75 pt cost, roll days dropped, 2014 -> Jan 2026): points per contract by the same states (bear flips mirrored), by era and Rey's split.
+ Mechanism: the 200 MA is the level most traders watch; a vector flip that also takes it back has the crowd's trend line behind it, one still under it trades into overhead supply.
+865 RESULTS (xs/report_865.log, 865b.log, 865c.log).
+ STOCK BOOKS: the DOUBLE flip (vector + 200 MA cross together) is not special. lc 15m: no ordering (top fifth BELOW +0.27 / DOUBLE +0.26 / ABOVE +0.16%). 1h books: under the 200 MA is
+  weak, DOUBLE and ABOVE similar: lc1h top fifth +0.20 / +1.02 / +1.63%, sc1h +1.23 / +5.66 / +7.02%; skip-BELOW gate vs stricter lc1h +1.38 vs +1.09 (4/7), sc1h +6.26 vs +5.57 (3/6);
+  lc1h skip daily-below +1.39 vs +1.30 (5/7). sc 4h: DOUBLE is the WORST state (+0.6% all flips vs +5.9 / +9.8%). MA-ENTRY (wait for the cross back above) gives up most of the move
+  (lc1h top fifth +0.30% at the cross vs +4.00% at the flip for the same flips). Likely the same information as 860/863's weak flags on the 1h books (not yet checked for overlap).
+ NQ FUTURES 15m (both ways, vector exit, flat by 16:00, 0.75 pt): DOUBLE = +18.9 pts per contract per trade (n 369, 2.6 a month) vs WITH +5.6, AGAINST +2.4; longs +20.0, shorts +17.8;
+  NY AM +19.4. Train 19-21 +19.1, test 18+22+ +18.8. By era 14-17 +2.9, 18-19 +6.3, 2020 +29.6, 2021 +16.0, 2022 +131.7 (n 16), 23-24 +22.0, 25-26 +36.6 (in % of price: +0.06 /
+  +0.09 / +0.36 / +0.12 / +1.10 / +0.14 / +0.13%; ~+33 pts a trade at today's price ex-2022). Not window-picked (cross within 0..8 bars: +22.1 .. +15.6) and the edge grows with the
+  MA length (20 / 50 / 100 / 200 / 300 SMA: +8.9 / +11.6 / +15.2 / +18.9 / +19.2; EMA 200 +18.0). Fat-tailed: half the trades lose, medians negative in 14-17 / 18-19, the top 10
+  trades = 59% of the total, trimmed 1/99 +16.8, ex-2022 +13.8; median adverse 22 pts (90th 98). 60% of months positive.
+ LEAD for the prop: a DOUBLE-flip size boost on the algo's vector leg, or its own leg; needs the prop simulator (blocked on gex_walls_nq.csv) for payout stats.

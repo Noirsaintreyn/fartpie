@@ -1,0 +1,20 @@
+DOUBLE (200 SMA, window 2) per era: 14-17 n 128 mean +2.9 median -1.9 win 46% | 18-19 n 61 mean +6.3 median -10.8 win 48% | 2020 n 27 mean +29.6 median +17.8 win 59% | 2021 n 29 mean +16.0 median +12.0 win 55% | 2022 n 16 mean +131.7 median +131.4 win 75% | 23-24 n 77 mean +22.0 median +4.0 win 53% | 25-26 n 31 mean +36.6 median +13.8 win 52%
+  per year: 2014 +2(n37) 2015 -1(n28) 2016 +0(n31) 2017 +11(n32) 2018 -2(n27) 2019 +13(n34) 2020 +30(n27) 2021 +16(n29) 2022 +132(n16) 2023 +14(n39) 2024 +30(n38) 2025 +46(n26) 2026 -11(n5)
+  all +18.87 | trimmed 1/99 +16.80 | without 2022 +13.75 | top 5 trades [872.0, 660.0, 367.0, 353.0, 343.0] | share of total from the top 10 trades 59%
+  excursions: median adverse 22.0 pts (90th 98.5), median favourable 35.5, median bars held 17 | other states: adverse 22.5, favourable 26.0
+
+window (bars since the 200 SMA cross, inclusive) -> DOUBLE mean pts (n) | rest:
+   0: +22.09 (n 262, 2014-21 +13.5 / 2022-26 +38.8) | rest +4.32
+   1: +18.36 (n 335, 2014-21 +9.2 / 2022-26 +36.5) | rest +4.28
+   2: +18.87 (n 369, 2014-21 +8.3 / 2022-26 +39.8) | rest +3.73
+   3: +17.44 (n 388, 2014-21 +8.0 / 2022-26 +35.7) | rest +3.95
+   5: +17.38 (n 421, 2014-21 +9.2 / 2022-26 +33.6) | rest +3.59
+   8: +15.64 (n 462, 2014-21 +9.8 / 2022-26 +26.9) | rest +3.80
+
+MA length / type (window 2) -> DOUBLE mean pts (n) | WITH | AGAINST:
+   SMA  20: DOUBLE +8.85 (n 722, 2022-26 +12.1) | WITH +5.75 | AGAINST +6.65
+   SMA  50: DOUBLE +11.64 (n 758, 2022-26 +21.0) | WITH -0.04 | AGAINST +9.85
+   SMA 100: DOUBLE +15.16 (n 667, 2022-26 +27.8) | WITH -0.61 | AGAINST +3.48
+   SMA 200: DOUBLE +18.87 (n 369, 2022-26 +39.8) | WITH +5.56 | AGAINST +2.35
+   SMA 300: DOUBLE +19.19 (n 193, 2022-26 +27.0) | WITH +7.18 | AGAINST +4.40
+   EMA 200: DOUBLE +17.98 (n 409, 2022-26 +35.1) | WITH +5.02 | AGAINST +2.35
