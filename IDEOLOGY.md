@@ -4800,3 +4800,38 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  READ: model form is not the bottleneck: ridge, interactions, MLP, BiLSTM all land near the same ceiling on the same information. Most of the gate's gain is just being pickier
  (a stricter cutoff gets lc15 +0.33 of the gate's +0.35); the late rule adds a little on lc 15m / 1h and sc 1h, with look-ahead in how it was chosen. More edge needs NEW
  information about the travel, not a new model shape.
+
+856 (Dec 23 2026, Rey: keep testing, don't call a ceiling). NEW INFORMATION about the travel: how much room is left at the flip. Continuous, measured at the flip bar with
+ prior data only (daily inputs from sessions before the flip day):
+  NX_POS  (close - next-timeframe vector level) / next-tf ATR   (signed: below a bear level = room to the trigger; above a bull level = extension)
+  NX_CONS travel the next timeframe has already done since its own bull flip, in its ATR (0 if not bull);  NX_AGE its bars since that flip
+  D_POS / D_CONS / D_AGE   the same on the daily vector
+  OVH     share of the last 60 sessions' volume-at-price traded above the flip close (overhead supply)
+  THIN    60-session volume density in the 1 daily ATR above the close vs uniform (<1 = thin air above)
+  POC_D / VAH_D / HI_D     distance from the close up to the 60-session POC / value-area high / 60-day high, in daily ATR
+  VA_EXT  (close - intraday value-area high) / flip-tf ATR (how hard the flip broke value; 853's FORCE as a number)
+  DAYUSED today's range so far / daily ATR;  DAYOPEN (close - today's open) / daily ATR
+ Mechanism hypotheses: more room (far from / below the next trigger, little travel consumed, low overhead, thin air, room to the high, day range not used) = longer travel and
+ better money. Tests: (a) within the top fifth, money by quintile of each input, by period; (b) ridge base + room on log(1+run), walk-forward 12m, rho / top fifth / equal
+ count vs 855b's FILTER; (c) the room inputs as a gate on the top fifth. Adopt anything that beats the FILTER or BASE-same-count in >= 3/4 books and most non-bear periods.
+
+856b (Dec 23 2026, Rey: "does distance below or above vwap help ... unless the volatility is spent from the move we should be able to declare the move is spent").
+ 839 tested VWAPs as model inputs for run size; this asks whether they say the move is SPENT. Added at the flip, prior data only:
+  VW_S   (close - session VWAP) / flip-tf ATR      VW_W  (close - weekly VWAP) / daily ATR
+  AV_NX  (close - VWAP anchored at the start of the next timeframe's current regime) / next-tf ATR      AV_D  the same anchored at the daily regime start, / daily ATR
+  SPENT_NX  travel since the next timeframe's bull flip / THAT flip's forecast run (the expected-move model's own forecast; lc 15m uses the lc 1h model, sc 1h the sc 4h model);
+            0 if the next timeframe is not bull.  SPENT_NX > 1 = the higher timeframe has used its expected move.
+ Hypothesis: far above VWAP / anchored VWAP and SPENT_NX >= 1 = spent move, worse money. Same tests (a)-(c) as 856.
+856 / 856b RESULTS (xs/report_856.log, 856b.log, 856c.log).
+ (b) ridge + room or + VWAP/spent inputs: no gain in any book (rho .341->.339/.340, .290->.280/.285, .276->.267/.269, .281->.259/.277). Room is mostly already in the vol inputs.
+ (a)/(c) inside the top fifth:
+  lc 15m: extension above the 1h vector is bad (NX_POS Q5 -0.12% vs +0.26..+0.38%, 5/7); consumed 1h travel, 1h age and consumed daily travel point the same way (6/7, 6/7, 7/7);
+   as gates vs a stricter cutoff only NX_POS holds (+0.33 vs +0.31, 4/7). SPENT_NX: once the 1h is bull the flip is weak at ANY spent level (0-50% +0.15% vs 1h not bull
+   +0.33%), so 'spent' adds nothing beyond 853's 'late'.
+  sub-$5 1h is the OPPOSITE: consumed / older 4h and daily moves are better (4h not bull -0.22..-0.58%; 4h spent >= 100% +9.8% vs +3.7%, thin) = runners keep running.
+  Overhead supply (OVH worst fifth skipped) beats stricter on lc 1h (+1.17 vs +0.99, 4/7) and sc 1h (+5.37 vs +5.02, 4/6), not lc 15m (0/7).
+  VWAP (856c, sign threshold 0, nothing fitted): flips BELOW session VWAP are rare (4-6% of the top fifth) but bad in all 4 books (lc15 -0.26 vs +0.26%; lc1h -0.78 vs +0.98%;
+   sc1h -0.11 vs +4.48%; sc4h +5.3 vs +14.8%); skipping them beats stricter 3/7, 4/7, 4/6, 4/5. Below the VWAP anchored at the next timeframe's regime start is bad on the 1h
+   books (lc1h +0.37 vs +1.19%, rest better 5/7; sc1h +1.57 vs +6.39%), skip beats stricter 4/7, 4/6; not on lc15 or sc4h.
+ READ: leads, not yet adoptable: below-session-VWAP (all books, small), below-regime-AVWAP + overhead supply (1h books), extension above the 1h vector (lc 15m). 'Spent' behaves
+ differently by universe: large caps = late is late; sub-$5 = momentum.

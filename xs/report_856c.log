@@ -1,0 +1,28 @@
+
+lc 15m: top fifth 10,107
+   below session VWAP            4% of top fifth | those -0.26% vs rest +0.26% (rest better 4/7) | skip them: +0.26% vs stricter +0.26%, C2 +0.36% vs +0.36%, beats stricter 3/7
+   below weekly VWAP            22% of top fifth | those +0.20% vs rest +0.25% (rest better 3/7) | skip them: +0.25% vs stricter +0.33%, C2 +0.32% vs +0.44%, beats stricter 3/7
+   below next-tf regime AVWAP   33% of top fifth | those +0.25% vs rest +0.23% (rest better 2/7) | skip them: +0.23% vs stricter +0.36%, C2 +0.36% vs +0.50%, beats stricter 1/7
+   below daily regime AVWAP     43% of top fifth | those +0.29% vs rest +0.20% (rest better 1/7) | skip them: +0.20% vs stricter +0.39%, C2 +0.33% vs +0.50%, beats stricter 0/7
+   below both AVWAPs            21% of top fifth | those +0.33% vs rest +0.21% (rest better 2/7) | skip them: +0.21% vs stricter +0.32%, C2 +0.34% vs +0.43%, beats stricter 0/7
+
+lc 1h: top fifth 2,688
+   below session VWAP            4% of top fifth | those -0.78% vs rest +0.98% (rest better 3/3) | skip them: +0.98% vs stricter +0.94%, C2 +1.06% vs +1.02%, beats stricter 4/7
+   below weekly VWAP             8% of top fifth | those +0.56% vs rest +0.95% (rest better 4/6) | skip them: +0.95% vs stricter +0.95%, C2 +0.99% vs +1.04%, beats stricter 4/7
+   below next-tf regime AVWAP   33% of top fifth | those +0.37% vs rest +1.19% (rest better 5/7) | skip them: +1.19% vs stricter +1.03%, C2 +1.22% vs +1.06%, beats stricter 4/7
+   below daily regime AVWAP     35% of top fifth | those +0.39% vs rest +1.20% (rest better 3/7) | skip them: +1.20% vs stricter +1.10%, C2 +1.31% vs +1.14%, beats stricter 4/7
+   below both AVWAPs            25% of top fifth | those +0.38% vs rest +1.10% (rest better 3/7) | skip them: +1.10% vs stricter +1.07%, C2 +1.11% vs +1.13%, beats stricter 4/7
+
+sc 1h: top fifth 1,232
+   below session VWAP            6% of top fifth | those -0.11% vs rest +4.48% (rest better 3/4) | skip them: +4.48% vs stricter +4.26%, C2 +5.72% vs +5.55%, beats stricter 4/6
+   below weekly VWAP             7% of top fifth | those -0.42% vs rest +4.55% (rest better 2/4) | skip them: +4.55% vs stricter +4.34%, C2 +5.86% vs +5.69%, beats stricter 3/6
+   below next-tf regime AVWAP   45% of top fifth | those +1.57% vs rest +6.39% (rest better 3/6) | skip them: +6.39% vs stricter +5.86%, C2 +8.28% vs +7.08%, beats stricter 4/6
+   below daily regime AVWAP     55% of top fifth | those +3.92% vs rest +4.56% (rest better 2/6) | skip them: +4.56% vs stricter +6.46%, C2 +5.71% vs +7.51%, beats stricter 1/6
+   below both AVWAPs            40% of top fifth | those +2.03% vs rest +5.66% (rest better 3/6) | skip them: +5.66% vs stricter +5.46%, C2 +7.23% vs +6.74%, beats stricter 3/6
+
+sc 4h: top fifth 267
+   below session VWAP            6% of top fifth | those +5.29% vs rest +14.80% (rest better 0/0) | skip them: +14.80% vs stricter +13.56%, C2 +17.30% vs +16.78%, beats stricter 4/5
+   below weekly VWAP             4% of top fifth | those -15.07% vs rest +15.41% (rest better 0/0) | skip them: +15.41% vs stricter +14.00%, C2 +18.02% vs +17.17%, beats stricter 4/5
+   below next-tf regime AVWAP   29% of top fifth | those +24.88% vs rest +9.89% (rest better 2/3) | skip them: +9.89% vs stricter +13.11%, C2 +11.73% vs +16.75%, beats stricter 2/5
+   below daily regime AVWAP     29% of top fifth | those +24.88% vs rest +9.89% (rest better 2/3) | skip them: +9.89% vs stricter +13.11%, C2 +11.73% vs +16.75%, beats stricter 2/5
+   below both AVWAPs            29% of top fifth | those +24.88% vs rest +9.89% (rest better 2/3) | skip them: +9.89% vs stricter +13.11%, C2 +11.73% vs +16.75%, beats stricter 2/5
