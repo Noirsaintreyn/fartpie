@@ -4722,3 +4722,24 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  quality at the flip (+0.94% a trade on the ones that confirm), so waiting gives up entry on the runners. B2 skip bottom-2/5 15m: +34.8% Sh 1.76 but DD -21.0% (fail).
  B3 +16.5% DD -37.4%; B4 +21.0%. LESSON: per-trade gains on all flips (842) do not carry into the slot book; for book-type large-cap trades, enter at the flip.
  Extra (flip entry): B5 1h before 15m +23.5% Sh 1.34 DD -16.5% (fail); B6 skip bottom-fifth expected-move 15m +31.4% Sh 1.63 DD -22.7% (fail). The book stays as it is.
+
+852 (Dec 23 2026, Rey: "remodel the vector as a statistical model ... we have the jump and the bias, classify flips as taking profit / exhausted moves or trends we want to catch
+ ... some moves just have flips, no jumps - analyze that in a unique mathematical way"). The vector is a hard bull / bear state; model the price process directly instead.
+ A JUMP ORIGIN (jump-diffusion split, Lee-Mykland style): per bar J = |log return| / sqrt(bipower variation per bar over the previous 50 bars, (pi/2) mean |r_s||r_s-1|),
+   robust to jumps; JUMP bar if J > 4. Flip classes: UP-JUMP FLIP = an up jump in the flip bar or the 3 bars before it; ZERO-JUMP FLIP = no jump bar in the bear leg or the flip
+   bar (Rey's "flips, no jumps"); DOWN-JUMP LEG = a down jump in the bear leg (capitulation).
+ B HIDDEN REGIMES: a 3-state Gaussian hidden Markov model on every bar (return / ATR14, range / ATR14, log volume vs its 20-bar median), fit by EM on the trailing 12 months
+   (monthly refits for sub-$5, quarterly for large caps; fit on a sample of names), FORWARD-filtered only (no look-ahead) - P(state | bars so far) is the "bullish until proven
+   wrong" belief. States named after each fit by volatility: QUIET / NORMAL / WILD (mean return per state reported). Flip class = the most likely state at the flip bar.
+ Outcomes per class (top fifth and all flips): no-jump share, median run, share that peak within 3 bars (quick "take-profit" moves), mean at flip entry and C2.
+ A class is useful if skipping or favouring it moves the no-jump share by >= 5 points AND the mean per trade the same way in >= 3 of 4 books, most non-bear periods;
+ anything that passes then needs the book test (851 lesson) before it touches the live book.
+852 RESULTS (xs/report_852.log). FAIL by the rule; one corroborated lead. States came out QUIET (range 0.5 ATR, thin volume) / NORMAL / WILD (range 1.7-2.1 ATR, heavy volume).
+ Hidden regimes classify trend vs chop by SIZE and failure, not by money: WILD flips fail less in every large-cap year (no-jump lc 15m top fifth 46% vs 54%, 6/7; lc 1h 45% vs
+ 56%, 7/7) and run further (lc 1h 4.8% vs 2.9%, sc 1h 10.3% vs 7.4%), but the mean is not better (lc 15m C2 +0.31 vs +0.36, sc 1h +2.4 vs +7.1; sc 4h better +23.4 vs +6.7):
+ the regime is mostly the volatility state the expected-move model already uses (71% of the lc 15m top fifth is WILD). QUIET = chop (more no-jumps, 39-49% peak within 3 bars,
+ lower returns on all flips: lc 15m C2 -0.06 vs +0.13, lc 1h +0.24 vs +0.52 (5/7 years), sc 1h -0.79 vs +1.34) but it is 5-17% of flips and not consistent on lc 15m.
+ ZERO-JUMP flips (Rey's "flips, no jumps") are NOT the false breaks (no-jump share +1-3 pts only); on the 1h books they do BETTER (lc 1h top fifth C2 +1.23 vs +0.86, 5/7;
+ sc 1h +5.41 vs +2.87, 4/4 half-years) and worse on sc 4h (+5.0 vs +25.0).
+ LEAD (corroborated): on sub-$5 1h, flips BORN FROM AN UP-JUMP are exhaustion / take-profit moves: C2 +1.03% vs +5.95%, worse in 4/4 non-bear half-years, same as 844's
+ gap-built push on sc 1h (+0.31 vs +4.46). Down-jump (capitulation) legs too (+1.30 vs +5.13). Reverses on sc 4h. Needs a sub-$5 1h book test / forward log before use.
