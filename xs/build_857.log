@@ -1,0 +1,16 @@
+book  tf 
+lc    15m    50923
+      1h     13710
+sc    1h      6498
+      4h      1555
+dtype: int64
+          ALIVE1  ALIVE2  ALIVE3
+book tf                         
+lc   15m    0.93    0.88    0.84
+     1h     0.96    0.92    0.88
+sc   1h     0.97    0.94    0.90
+     4h     0.97    0.92    0.88
+
+real	1m29.987s
+user	1m27.716s
+sys	0m1.070s

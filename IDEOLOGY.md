@@ -4835,3 +4835,21 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
    books (lc1h +0.37 vs +1.19%, rest better 5/7; sc1h +1.57 vs +6.39%), skip beats stricter 4/7, 4/6; not on lc15 or sc4h.
  READ: leads, not yet adoptable: below-session-VWAP (all books, small), below-regime-AVWAP + overhead supply (1h books), extension above the 1h vector (lc 15m). 'Spent' behaves
  differently by universe: large caps = late is late; sub-$5 = momentum.
+
+857 (Dec 24 2026, Rey: "we aren't properly modeling volatility if we aren't catching moves"). Two parts.
+ (1) AUTOPSY: share of each book's biggest runs (top 10% by run within era; and top 10% SURPRISE = log(1+run) - forecast) that the top fifth catches; where the missed big
+     runs sit by forecast quintile; and how missed big runs (forecast below the top fifth) differ from the other low-forecast flips on every input we have (flip inputs, room,
+     VWAP, HTF state, post-flip bars), as standardized mean differences with the sign checked by period.
+ (2) SECOND LOOK: information the model has never seen: the first k = 1, 2, 3 bars AFTER the flip (price progress / ATR, volume vs the 20-bar median, range / ATR, close
+     location, max extension). At the close of bar k, among flips still alive (vector not exited), a ridge (walk-forward monthly, 12m) on log(1+remaining run) with base inputs
+     + the flip forecast + post-flip inputs. Entry at that close, exit at the vector exit. Compare per trade: second-look top fifth vs the flip-time top fifth entered at the
+     flip and entered at bar k; and the NEW catches (second-look top fifth that were not flip-time top fifth). Adopt if the second-look top fifth beats the flip-time top fifth
+     per trade in >= 3/4 books and most non-bear periods, or if the new catches earn at least the flip-time top fifth (more posts at the same quality).
+857 RESULTS (xs/report_857.log). Second look FAILS; autopsy points elsewhere.
+ (1) The top fifth holds 46% / 42% / 40% / 39% of each book's biggest 10% runs; the missed ones sit mostly in the 4th fifth (24-26%), i.e. just under the cut. Surprises (run far
+     above forecast) are spread across all fifths (lc15 12/15/17/22/34%). Missed big runs differ from other low-forecast flips mainly on vol (ATRP, RVm, RVw: the model already
+     uses them), on BDD (distance above the base low, +0.34..+0.64 sd, same sign every period) and on what happens AFTER the flip (PR/PHI 2-3 bars: they go immediately).
+ (2) Post-flip bars raise rho of the remaining run (lc15 .292->.314; sc1h .272->.323 at bar 3) but the money does not follow: lc15 second-look top fifth +0.29..+0.32% =
+     the flip-time top fifth simply entered at bar k (+0.27..+0.32%) and below C2 (+0.34%); lc1h, sc1h, sc4h below the flip-time top fifth. NEW catches earn less
+     (lc15 +0.19..+0.23% vs +0.24%; sc1h +1.3..+1.8% vs +4.2%). Waiting (C2) is what helps, not the post-flip volume/range.
+ Again rho of run rises while money does not: the run is predictable, the giveback to the vector exit is not.
