@@ -4708,3 +4708,17 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  sc 1h +5.5 pts (+2.6 to +8.4) -> +1.43% net (+0.57 to +2.29), every year: REAL.   sc 4h +1.3 pts (-5.2 to +6.7), n 300, 2026 negative: NOT established.
  READ: this tests the flip MOMENT vs a random moment on the same stock. 15m large-cap flip timing has no measurable race edge; its realized edge (840) comes from the model's
  selection and from holding the runners to the vector exit. Sizing from it: use the interval's lower bound (zero on lc 15m / sc 4h -> no extra size there).
+
+851 (Dec 23 2026, Rey: "so how can we use it to improve the book"). The large-cap book (f782 candidates, options-ratio order, 6 slots, one per name, 8% breaker vs the
+ 28-day high; 824 simulator; 740 verdict: Sharpe up, max DD no worse, >= 2 of 3 eras, bootstrap P >= 80%) with what 840-850 found:
+ B1 ENTRY confirmation (842 C2) on every candidate: enter at the first close >= entry + 0.5 x ATR14 of its timeframe (15m or 1h RTH bars) before the vector exit, same exit;
+    unconfirmed = no trade (the slot stays free).
+ B2 skip 15m candidates in the bottom two fifths of the expected move (828 M0 run forecast, trailing-12-month percentile): 15m flip timing has no race edge (850), its edge
+    is selection (840: 15m bottom fifth negative every era); 1h kept whole (race edge real).
+ B3 = B1 + B2.   B4 = B1 + 1h before 15m when candidates compete at the same time.
+851 RESULTS (xs/report_851.log). FAIL - none improves the book; the base stays (flip entry, ratio order): BASE CAGR +34.2% Sh 1.73 DD -15.6%.
+ B1 confirmation: +22.1% Sh 1.18 DD -24.9% (2025 +9.5 vs +29.9, 2026 -19.5 vs +29.3). Per trade it is higher in every group (+0.355% vs +0.304%) but it keeps 74% of the trades,
+ total P&L falls to ~84%, and in the expected-move top fifth of the book's candidates per trade is flat (+0.364 vs +0.362, total 80%): the book's candidates are already high
+ quality at the flip (+0.94% a trade on the ones that confirm), so waiting gives up entry on the runners. B2 skip bottom-2/5 15m: +34.8% Sh 1.76 but DD -21.0% (fail).
+ B3 +16.5% DD -37.4%; B4 +21.0%. LESSON: per-trade gains on all flips (842) do not carry into the slot book; for book-type large-cap trades, enter at the flip.
+ Extra (flip entry): B5 1h before 15m +23.5% Sh 1.34 DD -16.5% (fail); B6 skip bottom-fifth expected-move 15m +31.4% Sh 1.63 DD -22.7% (fail). The book stays as it is.
