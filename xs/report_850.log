@@ -1,0 +1,40 @@
+
+lc 15m top fifth: 10,173 races | mean W 3.8% L 2.1%
+   p flip 39.4% | placebo (same stock, random time) 38.4% | zero-drift p0 32.2% | drift-adjusted p0 33.4%
+   p flip - placebo +0.9% (90% interval -0.6% to +2.7%) -> edge (W+L)(p - p_placebo) +0.06%, net of costs +0.04% (interval -0.05% to +0.14%)
+      2018 (bear): flip 37% vs placebo 38% (n 507)
+      2019: flip 40% vs placebo 42% (n 486)
+      2020: flip 38% vs placebo 38% (n 2007)
+      2021: flip 36% vs placebo 34% (n 1266)
+      2022 (bear): flip 42% vs placebo 40% (n 1562)
+      2023: flip 39% vs placebo 41% (n 984)
+      2024: flip 41% vs placebo 40% (n 969)
+      2025: flip 41% vs placebo 37% (n 1371)
+      2026: flip 39% vs placebo 39% (n 1021)
+
+lc 1h top fifth: 2,736 races | mean W 7.8% L 3.7%
+   p flip 39.3% | placebo (same stock, random time) 35.7% | zero-drift p0 29.4% | drift-adjusted p0 31.6%
+   p flip - placebo +3.6% (90% interval +0.9% to +6.7%) -> edge (W+L)(p - p_placebo) +0.41%, net of costs +0.39% (interval +0.08% to +0.75%)
+      2018 (bear): flip 39% vs placebo 32% (n 106)
+      2019: flip 47% vs placebo 35% (n 135)
+      2020: flip 42% vs placebo 39% (n 507)
+      2021: flip 31% vs placebo 25% (n 371)
+      2022 (bear): flip 38% vs placebo 37% (n 407)
+      2023: flip 44% vs placebo 36% (n 282)
+      2024: flip 38% vs placebo 36% (n 318)
+      2025: flip 38% vs placebo 39% (n 413)
+      2026: flip 45% vs placebo 39% (n 197)
+
+sc 1h top fifth: 1,297 races | mean W 21.1% L 8.7%
+   p flip 37.6% | placebo (same stock, random time) 32.2% | zero-drift p0 27.9% | drift-adjusted p0 27.0%
+   p flip - placebo +5.5% (90% interval +2.6% to +8.4%) -> edge (W+L)(p - p_placebo) +1.63%, net of costs +1.43% (interval +0.57% to +2.29%)
+      2024: flip 37% vs placebo 30% (n 296)
+      2025: flip 40% vs placebo 37% (n 485)
+      2026: flip 36% vs placebo 28% (n 516)
+
+sc 4h top fifth: 300 races | mean W 45.6% L 13.7%
+   p flip 35.7% | placebo (same stock, random time) 34.3% | zero-drift p0 22.9% | drift-adjusted p0 22.2%
+   p flip - placebo +1.3% (90% interval -5.2% to +6.7%) -> edge (W+L)(p - p_placebo) +0.79%, net of costs +0.59% (interval -3.26% to +3.77%)
+      2024: flip 45% vs placebo 39% (n 49)
+      2025: flip 43% vs placebo 40% (n 130)
+      2026: flip 24% vs placebo 26% (n 121)

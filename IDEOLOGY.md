@@ -4694,3 +4694,17 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  B the two-barrier race holds: in EVERY forecast fifth of every book the share reaching the forecast before the vector exits beats the random-walk p0 = L / (W + L) by 2-7 points
  (top fifth lc 15m 34 vs 32%, lc 1h 33 vs 29%, sc 1h 32 vs 28%, sc 4h 30 vs 23%); edge (p - p0)(W + L) rises with the forecast (lc 1h +0.14% -> +0.41%, sc 4h +0.56% -> +3.64%).
  p W - (1 - p) L understates the top fifth's realized mean (sc 4h +4.0% vs +14.8%: winners run past W) and overstates the bottom fifths (lc 15m +0.08% vs -0.09%: giveback).
+
+850 (Dec 23 2026, Rey sent a critique of 849 B: zero-drift baseline, no costs, no uncertainty on p, EV vs growth). FIXES, measured not assumed:
+ Race measured the same way for flips and for a placebo: from the entry close, WIN = a high reaches entry x (1 + W) before a close at or under entry x (1 - L) (W = forecast run,
+ L = entry - vector stop), no vector exit, no time limit (up to 3,000 bars). PLACEBO = for each top-fifth flip, a random bar of the same stock within +-60 days, same W and L
+ in % -> the empirical coin (carries the stock's real drift, vol clustering, gaps, fat tails). Also the analytic drift-adjusted p0 for Brownian motion with drift, using the
+ stock's trailing 252-day daily log drift and variance at the prior close. Edge = (W + L)(p_flip - p_placebo) - costs (2bp large caps, 20bp sub-$5); 90% interval for
+ p_flip - p_placebo from a month-block bootstrap (flips cluster). Skill is real only if the interval excludes zero.
+850 RESULTS (xs/report_850.log). The critique was right: the zero-drift p0 overstated the edge, but not because of drift (drift-adjusted p0 moves only 1-2 points) - the
+ empirical coin is far above p0 (lc 15m 38.4% vs 32.2%, sc 4h 34.3% vs 22.9%): targets hit on highs, stops on closes, plus fat tails and vol clustering.
+ Against the placebo (same stock, random time, same W / L), top fifth, 90% month-block interval:
+ lc 15m +0.9 pts (-0.6 to +2.7) -> edge net of costs +0.04% (-0.05 to +0.14): NOT established.   lc 1h +3.6 pts (+0.9 to +6.7) -> +0.39% net (+0.08 to +0.75): REAL.
+ sc 1h +5.5 pts (+2.6 to +8.4) -> +1.43% net (+0.57 to +2.29), every year: REAL.   sc 4h +1.3 pts (-5.2 to +6.7), n 300, 2026 negative: NOT established.
+ READ: this tests the flip MOMENT vs a random moment on the same stock. 15m large-cap flip timing has no measurable race edge; its realized edge (840) comes from the model's
+ selection and from holding the runners to the vector exit. Sizing from it: use the interval's lower bound (zero on lc 15m / sc 4h -> no extra size there).
