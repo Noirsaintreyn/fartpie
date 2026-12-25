@@ -5360,3 +5360,24 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
    | G5 big-|REL| only +972 | G6 +1,028. -> G3 PASSES (more points and Sharpe, same DD, all eras); G4 best Sharpe at a slightly deeper DD.
  (B) PROP NY AM leg (flat 12:00, only 32 month-end days; only the morning gate applies): no gate helps. ALGO exits: test 22-25 bust 57% -> 59-71%, funded $180d 775 -> 630-764;
    VECTOR exits: unchanged within 1-2 pts. The flow pays mostly AFTER the fix, when the prop leg is already flat.
+
+885 (Dec 25 2026, Rey: "if this works on Nasdaq shouldn't it work on the stocks"). 883 P3 / 883c (c) scored stock flips by their vector-exit returns (held ~1+ days), which dilutes a one-
+ afternoon flow; NQ was intraday, flat 16:00. Like for like (15m bars 2018 .. Oct 2026, 55 large caps; bad prints cleaned; the Dec 2026 'event' dated Dec 24 is dropped - the month is not over;
+ it was the last row of events883c and only touched 883c (a)'s FX count, n 204 -> 203):
+ (a) RAW: each name's LD move, morning 09:30 open -> fix (rule: fade SPY MTD) and afternoon fix -> close (rule: fade REL in USD); equal-weight basket per event; megacaps (AAPL MSFT NVDA AMZN
+     GOOGL META AVGO TSLA) vs the rest; QQQ as the NQ reference. bps per event, t, eras 18-19 / 20-21 / 22-23 / 24-26, train / test.
+ (b) INTRADAY 15m VECTOR BOOK on the stocks (both sides, fill at the flip bar's close, exit at the close of the bar that flips back, flat at 16:00, 2 bp): LD aligned vs against vs other days,
+     and the 884 size gates (G3 aligned x1.5 / against x0.5, G4 x2 / skip), both sides and long-only. Per-trade %, daily Sharpe, max DD, eras.
+ (c) LIVE LONG-ONLY BOOK (c851, ratio order, 6 slots): month-end entries AGAINST the flow (before the fix: S&P up MTD; after: US led the world) at half size or skipped; aligned entries x1.5.
+     Whole-book rule (880).
+885 RESULTS (xs/report_885.log, xs/report_885c.log; 105 month-ends 2018-01 .. 2026-09).
+ (a) RAW - yes, the stocks carry it. Afternoon fix -> close, fade REL: SPY +26.8 bps (t 3.50, win 68%; train +23.2, test +28.8; eras +29.4 / +26.0 / +52.7 / +4.0); equal-weight 55 names
+   +21.8 bps (t 2.04, win 66%); megacaps +33.7 bps (t 3.05; big |REL| +61.8 vs +17.7); rest +19.7 (24-26 -21.0); 94% of names positive. Morning, fade SPY MTD: equal-weight +14.4 bps
+   (t 2.29; train +14.0, test +14.6), rest +14.2 (t 2.31), megacaps +16.3, SPY +6.4. The effect scales with index weight; in 2024-26 only the megacaps keep the afternoon leg.
+ (b) INTRADAY 15m VECTOR BOOK on the stocks (flat 16:00, 56,231 flips): both sides FAIL - LD aligned -0.225% (month-end shorts are bad whatever the flow). LONG-ONLY: LD aligned +0.337%
+   (n 541; train -0.241%, test +0.476%) vs against -0.103% vs other days +0.027%; size gate G3 sum +106%/yr vs +91.7%, Sharpe 0.55 vs 0.49, DD -250 vs -264 (units), eras 18-19 +47.5 vs +44.7,
+   20-21 +190.5 vs +190.2, 22-23 +217 vs +191, 24-26 +18.3 vs -5.7; G4 (x2 / skip) Sharpe 0.60, every era equal or better. -> works long-only as a size gate (no era worse), weak in train per trade.
+ (c) LIVE LONG-ONLY BOOK (multi-day holds): month-end candidates AGAINST the flow average +0.93% vs aligned +0.48% vs other days +0.30% - buying into the forced month-end selling pays over
+   the following days (the flow is temporary, as the EUR retrace on LD+1). Gates: against half -> +31.3% Sh 1.64; against skipped +34.7% Sh 1.75 but marked DD -21.9% vs -21.1%;
+   aligned x1.5 variants +31.9 / +35.5%, DD -21.3 / -22.2% -> all fail the whole-book rule.
+ LEAD: for multi-day holds the flow is a CONTRARIAN entry (buy the forced selling); declared next: month-end against-flow candidates as a same-bar priority in the live book.
