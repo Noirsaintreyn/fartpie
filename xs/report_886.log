@@ -1,0 +1,59 @@
+(a) NQ 5m vector book, flat 16:00: 4,989 flips, median hold 15 bars; month-end flips 272
+  NQ 5m both sides n 4,989 | LD aligned 144 +5.96 (train -7.47 test +10.60) | LD against 128 +1.18 | other days +2.61
+      BASE           per yr   +1064.0 pts | Sharpe  0.74 | max DD -1899.8 pts | 14-17 -196.2 18-19 +984.4 20-21 +2048.5 22-23 +1992.9 24-26 +1345.7
+      G1 x1.5        per yr   +1098.3 pts | Sharpe  0.75 | max DD -2102.6 pts | 14-17 -191.6 18-19 +1014.2 20-21 +1973.6 22-23 +1936.8 24-26 +1550.0
+      G2 x2          per yr   +1132.6 pts | Sharpe  0.76 | max DD -2359.2 pts | 14-17 -187.1 18-19 +1044.1 20-21 +1898.8 22-23 +1880.6 24-26 +1754.4
+      G3 x1.5 / x.5  per yr   +1092.2 pts | Sharpe  0.76 | max DD -1929.5 pts | 14-17 -178.3 18-19 +1086.0 20-21 +1909.4 22-23 +1867.4 24-26 +1548.4
+      G4 x2 / skip   per yr   +1120.5 pts | Sharpe  0.76 | max DD -1994.0 pts | 14-17 -160.5 18-19 +1187.6 20-21 +1770.2 22-23 +1741.9 24-26 +1751.2
+  NQ 5m long-only  n 2,496 | LD aligned 54 +1.68 (train -25.75 test +11.28) | LD against 75 +0.71 | other days +2.44
+      BASE           per yr    +474.5 pts | Sharpe  0.47 | max DD -1539.0 pts | 14-17 -38.1 18-19 +477.5 20-21 +1231.4 22-23 +622.1 24-26 +473.8
+      G1 x1.5        per yr    +478.1 pts | Sharpe  0.47 | max DD -1503.2 pts | 14-17 -41.3 18-19 +501.9 20-21 +1140.1 22-23 +516.4 24-26 +608.4
+      G2 x2          per yr    +481.8 pts | Sharpe  0.46 | max DD -1714.0 pts | 14-17 -44.6 18-19 +526.4 20-21 +1048.9 22-23 +410.6 24-26 +742.9
+      G3 x1.5 / x.5  per yr    +476.0 pts | Sharpe  0.47 | max DD -1470.4 pts | 14-17 -28.0 18-19 +557.6 20-21 +1096.1 22-23 +368.6 24-26 +672.5
+      G4 x2 / skip   per yr    +477.5 pts | Sharpe  0.47 | max DD -1648.2 pts | 14-17 -17.9 18-19 +637.6 20-21 +960.8 22-23 +115.0 24-26 +871.2
+  NQ 5m short-only n 2,493 | LD aligned 90 +8.53 (train +3.66 test +10.20) | LD against 53 +1.84 | other days +2.77
+      BASE           per yr    +589.6 pts | Sharpe  0.55 | max DD -1470.5 pts | 14-17 -158.1 18-19 +506.9 20-21 +817.1 22-23 +1370.8 24-26 +871.8
+      G1 x1.5        per yr    +620.3 pts | Sharpe  0.57 | max DD -1492.9 pts | 14-17 -150.3 18-19 +512.3 20-21 +833.5 22-23 +1420.4 24-26 +941.7
+      G2 x2          per yr    +651.0 pts | Sharpe  0.59 | max DD -1515.2 pts | 14-17 -142.4 18-19 +517.8 20-21 +849.9 22-23 +1470.0 24-26 +1011.5
+      G3 x1.5 / x.5  per yr    +616.4 pts | Sharpe  0.57 | max DD -1590.8 pts | 14-17 -150.4 18-19 +528.4 20-21 +813.3 22-23 +1498.8 24-26 +875.9
+      G4 x2 / skip   per yr    +643.2 pts | Sharpe  0.59 | max DD -1720.0 pts | 14-17 -142.6 18-19 +550.0 20-21 +809.5 22-23 +1626.9 24-26 +880.0
+
+(b) QQQ 5m vector book, flat 16:00: 3,671 flips 2018-01 .. 2026-10, median hold 15 bars; month-end flips 194
+  QQQ 5m both sides n 3,671 | LD aligned 103 +0.052% (train -0.039% test +0.103%) | LD against 91 -0.011% | other days +0.012%
+      BASE           per yr      +5.0% | Sharpe  0.39 | max DD -24.3% | 18-19 +9.8 20-21 +6.8 22-23 +7.4 24-26 -1.0
+      G1 x1.5        per yr      +5.3% | Sharpe  0.41 | max DD -25.2% | 18-19 +10.1 20-21 +6.4 22-23 +7.2 24-26 +0.1
+      G2 x2          per yr      +5.5% | Sharpe  0.43 | max DD -26.2% | 18-19 +10.4 20-21 +5.9 22-23 +7.0 24-26 +1.2
+      G3 x1.5 / x.5  per yr      +5.3% | Sharpe  0.42 | max DD -25.6% | 18-19 +11.2 20-21 +6.0 22-23 +6.6 24-26 +0.2
+      G4 x2 / skip   per yr      +5.7% | Sharpe  0.44 | max DD -27.0% | 18-19 +12.5 20-21 +5.3 22-23 +5.8 24-26 +1.4
+  QQQ 5m long-only  n 1,834 | LD aligned 47 +0.035% (train -0.175% test +0.133%) | LD against 51 -0.002% | other days +0.008%
+      BASE           per yr      +1.7% | Sharpe  0.19 | max DD -15.0% | 18-19 +4.3 20-21 +4.9 22-23 +1.4 24-26 -1.8
+      G1 x1.5        per yr      +1.8% | Sharpe  0.20 | max DD -16.1% | 18-19 +4.6 20-21 +4.2 22-23 +0.7 24-26 -0.9
+      G2 x2          per yr      +1.9% | Sharpe  0.20 | max DD -17.2% | 18-19 +4.9 20-21 +3.6 22-23 +0.1 24-26 +0.1
+      G3 x1.5 / x.5  per yr      +1.8% | Sharpe  0.20 | max DD -16.0% | 18-19 +5.4 20-21 +4.1 22-23 -0.4 24-26 -0.5
+      G4 x2 / skip   per yr      +1.9% | Sharpe  0.21 | max DD -19.6% | 18-19 +6.5 20-21 +3.3 22-23 -2.2 24-26 +0.8
+  QQQ 5m short-only n 1,837 | LD aligned 56 +0.066% (train +0.053% test +0.074%) | LD against 40 -0.022% | other days +0.015%
+      BASE           per yr      +3.2% | Sharpe  0.35 | max DD -14.7% | 18-19 +5.5 20-21 +1.9 22-23 +6.0 24-26 +0.8
+      G1 x1.5        per yr      +3.4% | Sharpe  0.37 | max DD -14.1% | 18-19 +5.5 20-21 +2.1 22-23 +6.5 24-26 +1.0
+      G2 x2          per yr      +3.7% | Sharpe  0.39 | max DD -14.0% | 18-19 +5.6 20-21 +2.3 22-23 +7.0 24-26 +1.2
+      G3 x1.5 / x.5  per yr      +3.5% | Sharpe  0.38 | max DD -13.5% | 18-19 +5.8 20-21 +2.0 22-23 +7.0 24-26 +0.7
+      G4 x2 / skip   per yr      +3.7% | Sharpe  0.40 | max DD -13.3% | 18-19 +6.1 20-21 +2.0 22-23 +8.0 24-26 +0.6
+
+(b) SPY 5m vector book, flat 16:00: 2,253 flips 2021-01 .. 2026-08, median hold 15 bars; month-end flips 109
+  SPY 5m both sides n 2,253 | LD aligned 59 +0.156% (train -0.088% test +0.218%) | LD against 50 -0.120% | other days +0.011%
+      BASE           per yr      +4.7% | Sharpe  0.51 | max DD -16.0% | 20-21 +8.1 22-23 +5.1 24-26 +3.0
+      G1 x1.5        per yr      +5.5% | Sharpe  0.57 | max DD -14.7% | 20-21 +7.6 22-23 +6.0 24-26 +4.1
+      G2 x2          per yr      +6.3% | Sharpe  0.63 | max DD -14.0% | 20-21 +7.0 22-23 +6.8 24-26 +5.3
+      G3 x1.5 / x.5  per yr      +6.0% | Sharpe  0.63 | max DD -13.8% | 20-21 +6.6 22-23 +7.7 24-26 +4.3
+      G4 x2 / skip   per yr      +7.3% | Sharpe  0.74 | max DD -12.3% | 20-21 +5.1 22-23 +10.3 24-26 +5.6
+  SPY 5m long-only  n 1,124 | LD aligned 32 +0.179% (train -0.220% test +0.253%) | LD against 25 -0.158% | other days +0.006%
+      BASE           per yr      +1.3% | Sharpe  0.21 | max DD -12.5% | 20-21 +2.6 22-23 +0.5 24-26 +1.4
+      G1 x1.5        per yr      +1.8% | Sharpe  0.27 | max DD -10.3% | 20-21 +2.1 22-23 +0.8 24-26 +2.3
+      G2 x2          per yr      +2.3% | Sharpe  0.33 | max DD -9.6% | 20-21 +1.5 22-23 +1.2 24-26 +3.2
+      G3 x1.5 / x.5  per yr      +2.2% | Sharpe  0.32 | max DD -9.2% | 20-21 +2.1 22-23 +1.5 24-26 +2.5
+      G4 x2 / skip   per yr      +3.0% | Sharpe  0.42 | max DD -8.3% | 20-21 +1.6 22-23 +2.6 24-26 +3.6
+  SPY 5m short-only n 1,129 | LD aligned 27 +0.127% (train +0.006% test +0.170%) | LD against 25 -0.082% | other days +0.017%
+      BASE           per yr      +3.4% | Sharpe  0.49 | max DD -8.9% | 20-21 +5.4 22-23 +4.6 24-26 +1.6
+      G1 x1.5        per yr      +3.7% | Sharpe  0.53 | max DD -8.5% | 20-21 +5.5 22-23 +5.1 24-26 +1.9
+      G2 x2          per yr      +4.0% | Sharpe  0.55 | max DD -8.0% | 20-21 +5.5 22-23 +5.6 24-26 +2.1
+      G3 x1.5 / x.5  per yr      +3.8% | Sharpe  0.56 | max DD -8.3% | 20-21 +4.4 22-23 +6.1 24-26 +1.8
+      G4 x2 / skip   per yr      +4.3% | Sharpe  0.61 | max DD -7.6% | 20-21 +3.4 22-23 +7.7 24-26 +2.1

@@ -5381,3 +5381,16 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
    the following days (the flow is temporary, as the EUR retrace on LD+1). Gates: against half -> +31.3% Sh 1.64; against skipped +34.7% Sh 1.75 but marked DD -21.9% vs -21.1%;
    aligned x1.5 variants +31.9 / +35.5%, DD -21.3 / -22.2% -> all fail the whole-book rule.
  LEAD: for multi-day holds the flow is a CONTRARIAN entry (buy the forced selling); declared next: month-end against-flow candidates as a same-bar priority in the live book.
+
+886 (Dec 25 2026, Rey: "maybe just a lower time frame vector, 5m or 15m tend to be intraday"). The month-end flow size gate (884 G1-G4; flow per flip: before the fix fade SPY MTD, after the
+ fix fade REL in USD) on 5m vectors: (a) NQ 5m vector book, all RTH flips, flat 16:00, 0.75 pt, NQ points per contract, both sides / long-only / short-only; (b) QQQ 5m (2018+) and SPY 5m
+ (2021+), %, both sides and long-only (stock-like; single names have no 5m bars); (c) the live long-only book with the gate on its 15m-vector candidates only (1h candidates untouched),
+ whole-book rule; plus the live 15m vs 1h candidates' median hold. Same reporting as 884 / 885.
+886 RESULTS (xs/report_886.log, xs/report_886c.log).
+ (a) NQ 5m (4,989 flips, median hold 15 bars, 272 on month-ends): both sides aligned +5.96 pts (train -7.47, test +10.60) vs against +1.18 vs other +2.61; G3 Sharpe 0.76 vs 0.74, DD -1,930 vs
+   -1,900, 20-21 / 22-23 worse = weaker than 15m (884). Short-only: aligned +8.53 (train +3.66, test +10.20); G1 / G2 Sharpe 0.57 / 0.59 vs 0.55, every era better. Long-only: nothing.
+ (b) SPY 5m (2021+): both sides aligned +0.156% vs against -0.120% vs other +0.011%; G3 +6.0%/yr Sh 0.63 DD -13.8% vs BASE +4.7% Sh 0.51 DD -16.0%; G4 +7.3% Sh 0.74 DD -12.3%
+   (2021 worse, 22-23 and 24-26 better); long-only G4 Sh 0.42 vs 0.21, DD -8.3% vs -12.5%. QQQ 5m: G4 Sh 0.44 vs 0.39 but DD -27.0% vs -24.3% (weak).
+ (c) LIVE BOOK, gate on its 15m candidates only: the live 15m trades are not intraday - median hold 1.0 calendar day, only 36% close the same day (1h: 3.9 days, 15%). Aligned +0.64% vs against
+   +0.60%; every gate worse (+31.6 to +33.5%, Sh 1.62-1.68) -> fail.
+ READ: the flow pays on vectors whose trades END the same day (NQ 15m best; SPY 5m; stock 15m intraday long-only, 885 b); the live book's 15m trades carry overnight, so the gate does nothing there.
