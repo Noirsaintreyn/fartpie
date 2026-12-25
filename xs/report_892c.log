@@ -1,0 +1,84 @@
+  NZ engine: 2956 trades; pts/day (1 contract) 2014-21 +2.12 | 2022-26 +5.02
+    long: 1464 trades, avg +4.24 pts | 2014-21 +2.39 | 2022-26 +7.93
+    short: 1492 trades, avg +2.27 pts | 2014-21 +2.12 | 2022-26 +2.53
+  S1 up-lever days (low vanna or room>0.5ATR) in regime-ON trades: 0 of 221 | IFVG near-wall trades: 0 of 0
+  S1 regime-ON trades: below/at ON VWAP 58 above 163 no data 0
+  V15a LVR train 2/3 cut 0.254 high-LVR trades 343 of 1058
+  ACCD cut nan IFVG high-acceptance trades 0 of 0 | LON_R cut 0.347 S1 regime-ON high-London trades 71 of 221
+  V15a stop (0.15 ADR) median 21.3 pts; contracts at $100: (array([ 1.,  2.,  3.,  4.,  5.,  6.,  7.,  8.,  9., 10., 11., 12., 13.]), array([474, 102,  78,  58,  82,  55,  94,  32,  23,  25,  16,  14,   5]))
+harness built in 183s
+RA rebuild check: old leg vs ra_full2 matched 100%, pts difference median +0.50 (expected +0.50 cost credit), max |dev| 0.50
+ADR ref (2019-21 median) 157 pts -> RA bracket today = +75 / -50 at ADR 157; e.g. 2019 ADR 85 -> +40 / -27, 2025 ADR 289 -> +138 / -92
+
+(a) EVAL ON ITS OWN: one eval on every trading day 2018-02 .. 2025-10; passed / failed / running
+  OLD bracket, FIX contracts
+    all      (n 1933) 30d pass  17% fail   3% run  79% | 60d pass  41% fail   8% run  51% | 90d pass  60% fail  11% run  30%
+    train    (n  751) 30d pass   8% fail   0% run  92% | 60d pass  27% fail   0% run  73% | 90d pass  44% fail   0% run  56%
+    test     (n 1182) 30d pass  23% fail   5% run  71% | 60d pass  51% fail  12% run  37% | 90d pass  70% fail  17% run  13%
+    2018-19  (n  476) 30d pass   1% fail   3% run  96% | 60d pass  22% fail   7% run  71% | 90d pass  43% fail  11% run  46%
+    2020-21  (n  502) 30d pass  13% fail   0% run  87% | 60d pass  35% fail   0% run  65% | 90d pass  57% fail   1% run  42%
+    2022     (n  250) 30d pass  21% fail   0% run  79% | 60d pass  43% fail   7% run  50% | 90d pass  71% fail   9% run  20%
+    2023     (n  248) 30d pass  32% fail  15% run  54% | 60d pass  50% fail  27% run  23% | 90d pass  61% fail  34% run   5%
+    2024-26  (n  457) 30d pass  30% fail   3% run  67% | 60d pass  63% fail   5% run  32% | 90d pass  72% fail  10% run  18%
+  ATR bracket, FIX contracts
+    all      (n 1933) 30d pass  16% fail   5% run  78% | 60d pass  38% fail   9% run  52% | 90d pass  53% fail  12% run  35%
+    train    (n  751) 30d pass  10% fail   0% run  90% | 60d pass  27% fail   0% run  73% | 90d pass  43% fail   0% run  57%
+    test     (n 1182) 30d pass  20% fail   8% run  71% | 60d pass  45% fail  15% run  39% | 90d pass  60% fail  19% run  21%
+    2018-19  (n  476) 30d pass   0% fail   0% run 100% | 60d pass  17% fail   0% run  83% | 90d pass  26% fail   0% run  74%
+    2020-21  (n  502) 30d pass  15% fail   0% run  85% | 60d pass  38% fail   0% run  62% | 90d pass  61% fail   1% run  39%
+    2022     (n  250) 30d pass  17% fail   0% run  83% | 60d pass  46% fail   8% run  46% | 90d pass  74% fail  11% run  15%
+    2023     (n  248) 30d pass  28% fail  19% run  53% | 60d pass  45% fail  33% run  23% | 90d pass  54% fail  40% run   6%
+    2024-26  (n  457) 30d pass  28% fail  12% run  60% | 60d pass  53% fail  18% run  29% | 90d pass  60% fail  23% run  17%
+  ATR bracket, VOL contracts
+    all      (n 1933) 30d pass  17% fail   3% run  80% | 60d pass  39% fail   6% run  55% | 90d pass  58% fail   9% run  33%
+    train    (n  751) 30d pass  13% fail   0% run  87% | 60d pass  32% fail   0% run  68% | 90d pass  53% fail   0% run  47%
+    test     (n 1182) 30d pass  19% fail   5% run  76% | 60d pass  44% fail   9% run  47% | 90d pass  62% fail  14% run  24%
+    2018-19  (n  476) 30d pass   9% fail   0% run  91% | 60d pass  25% fail   0% run  75% | 90d pass  37% fail   0% run  63%
+    2020-21  (n  502) 30d pass  15% fail   0% run  85% | 60d pass  40% fail   0% run  60% | 90d pass  67% fail   1% run  32%
+    2022     (n  250) 30d pass  15% fail   0% run  85% | 60d pass  44% fail   8% run  48% | 90d pass  77% fail  11% run  12%
+    2023     (n  248) 30d pass  28% fail  20% run  52% | 60d pass  42% fail  33% run  25% | 90d pass  52% fail  40% run   7%
+    2024-26  (n  457) 30d pass  21% fail   2% run  76% | 60d pass  48% fail   2% run  49% | 90d pass  63% fail   9% run  28%
+
+(b) FUNDED ON ITS OWN: a funded account started on every trading day 2018-02 .. 2025-10 (12-month stats: starts to 2024-12)
+  OLD bracket, FIX contracts
+    all      (n 1933) 30d paid  60% blown  18% run  23% | 60d paid  75% blown  20% run   6% | 90d paid  78% blown  21% run   2% | 12m: no payout  21%, $ mean  2,874 (P10 0 / median 1,399 / P90 7,999), graduated 24%
+    train    (n  751) 30d paid  57% blown   9% run  34% | 60d paid  74% blown  12% run  15% | 90d paid  81% blown  15% run   4% | 12m: no payout  17%, $ mean  2,228 (P10 0 / median 1,233 / P90 6,616), graduated 17%
+    test     (n 1182) 30d paid  61% blown  23% run  15% | 60d paid  75% blown  25% run   0% | 90d paid  75% blown  25% run   0% | 12m: no payout  23%, $ mean  3,372 (P10 0 / median 1,678 / P90 8,602), graduated 30%
+    2018-19  (n  476) 30d paid  38% blown   5% run  57% | 60d paid  76% blown   7% run  17% | 90d paid  82% blown  12% run   6% | 12m: no payout  16%, $ mean  2,286 (P10 0 / median 1,265 / P90 6,598), graduated 16%
+    2020-21  (n  502) 30d paid  65% blown  13% run  21% | 60d paid  77% blown  16% run   6% | 90d paid  84% blown  16% run   0% | 12m: no payout  16%, $ mean  2,779 (P10 0 / median 1,499 / P90 7,004), graduated 25%
+    2022     (n  250) 30d paid  70% blown  24% run   6% | 60d paid  75% blown  25% run   0% | 90d paid  75% blown  25% run   0% | 12m: no payout  25%, $ mean  4,400 (P10 0 / median 2,263 / P90 9,000), graduated 46%
+    2023     (n  248) 30d paid  62% blown  27% run  11% | 60d paid  73% blown  27% run   0% | 90d paid  73% blown  27% run   0% | 12m: no payout  27%, $ mean  2,713 (P10 0 / median 979 / P90 8,246), graduated 21%
+    2024-26  (n  457) 30d paid  70% blown  28% run   3% | 60d paid  71% blown  29% run   0% | 90d paid  71% blown  29% run   0% | 12m: no payout  28%, $ mean  2,818 (P10 0 / median 1,644 / P90 7,540), graduated 20%
+  ATR bracket, FIX contracts
+    all      (n 1933) 30d paid  56% blown  19% run  25% | 60d paid  73% blown  21% run   6% | 90d paid  76% blown  22% run   2% | 12m: no payout  21%, $ mean  2,901 (P10 0 / median 1,382 / P90 8,267), graduated 26%
+    train    (n  751) 30d paid  52% blown   9% run  40% | 60d paid  74% blown  11% run  15% | 90d paid  81% blown  14% run   4% | 12m: no payout  17%, $ mean  2,324 (P10 0 / median 1,149 / P90 6,899), graduated 21%
+    test     (n 1182) 30d paid  59% blown  25% run  16% | 60d paid  72% blown  27% run   1% | 90d paid  73% blown  27% run   0% | 12m: no payout  24%, $ mean  3,345 (P10 0 / median 1,931 / P90 8,694), graduated 30%
+    2018-19  (n  476) 30d paid  29% blown   3% run  68% | 60d paid  69% blown   9% run  22% | 90d paid  79% blown  14% run   7% | 12m: no payout  18%, $ mean  1,898 (P10 0 / median 1,140 / P90 5,559), graduated 14%
+    2020-21  (n  502) 30d paid  64% blown  13% run  23% | 60d paid  81% blown  16% run   3% | 90d paid  84% blown  16% run   0% | 12m: no payout  16%, $ mean  3,020 (P10 0 / median 1,657 / P90 7,329), graduated 31%
+    2022     (n  250) 30d paid  74% blown  19% run   7% | 60d paid  81% blown  19% run   0% | 90d paid  81% blown  19% run   0% | 12m: no payout  19%, $ mean  4,896 (P10 0 / median 7,200 / P90 9,000), graduated 48%
+    2023     (n  248) 30d paid  59% blown  29% run  11% | 60d paid  70% blown  29% run   0% | 90d paid  71% blown  29% run   0% | 12m: no payout  29%, $ mean  2,504 (P10 0 / median 886 / P90 8,245), graduated 21%
+    2024-26  (n  457) 30d paid  64% blown  35% run   1% | 60d paid  65% blown  35% run   0% | 90d paid  65% blown  35% run   0% | 12m: no payout  29%, $ mean  2,969 (P10 0 / median 1,800 / P90 7,705), graduated 21%
+  ATR bracket, VOL contracts
+    all      (n 1933) 30d paid  60% blown  15% run  25% | 60d paid  78% blown  21% run   2% | 90d paid  79% blown  21% run   0% | 12m: no payout  20%, $ mean  2,808 (P10 0 / median 1,428 / P90 7,634), graduated 23%
+    train    (n  751) 30d paid  54% blown  15% run  31% | 60d paid  75% blown  21% run   3% | 90d paid  79% blown  21% run   0% | 12m: no payout  21%, $ mean  2,267 (P10 0 / median 901 / P90 6,725), graduated 20%
+    test     (n 1182) 30d paid  63% blown  15% run  22% | 60d paid  79% blown  20% run   1% | 90d paid  80% blown  20% run   0% | 12m: no payout  19%, $ mean  3,224 (P10 0 / median 2,028 / P90 7,841), graduated 25%
+    2018-19  (n  476) 30d paid  45% blown  20% run  35% | 60d paid  63% blown  37% run   0% | 90d paid  63% blown  37% run   0% | 12m: no payout  37%, $ mean  1,591 (P10 0 / median 628 / P90 5,085), graduated 5%
+    2020-21  (n  502) 30d paid  60% blown   8% run  32% | 60d paid  87% blown   8% run   5% | 90d paid  92% blown   8% run   0% | 12m: no payout   8%, $ mean  2,828 (P10 458 / median 1,435 / P90 7,176), graduated 24%
+    2022     (n  250) 30d paid  69% blown   2% run  29% | 60d paid  94% blown   2% run   3% | 90d paid  98% blown   2% run   0% | 12m: no payout   2%, $ mean  5,579 (P10 651 / median 6,507 / P90 8,770), graduated 62%
+    2023     (n  248) 30d paid  62% blown  22% run  16% | 60d paid  75% blown  25% run   0% | 90d paid  75% blown  25% run   0% | 12m: no payout  25%, $ mean  2,549 (P10 0 / median 1,160 / P90 7,709), graduated 19%
+    2024-26  (n  457) 30d paid  68% blown  20% run  12% | 60d paid  75% blown  25% run   0% | 90d paid  75% blown  25% run   0% | 12m: no payout  27%, $ mean  2,568 (P10 0 / median 1,800 / P90 6,679), graduated 18%
+
+(c) CHAINED (eval sizing / funded sizing; RA bracket ATR-scaled unless OLD). Net per eval = lifetime payouts - $90, starts to Jun 2024. One account at a time from each 2018 start day.
+  OLD (fixed bracket, FIX/FIX)   net/eval P10 -90 / median 662 / P90 7,996 mean $ 2,302 positive  65% (train mean $2,041 / test $2,532) | funded blown unpaid 27% | one account net/yr median $9,017 (P10 $7,559), losing yrs median 0, longest wait median 318 d
+      by year (median across start days): 2019 $450 2020 $5,251 2021 $10,459 2022 $14,588 2023 $2,957 2024 $14,050 2025 $15,365
+  FIX/FIX                        net/eval P10 -90 / median 559 / P90 8,094 mean $ 2,274 positive  67% (train mean $2,136 / test $2,396) | funded blown unpaid 27% | one account net/yr median $7,299 (P10 $7,183), losing yrs median 1, longest wait median 345 d
+      by year (median across start days): 2019 $435 2020 $671 2021 $8,616 2022 $14,041 2023 $594 2024 $12,479 2025 $14,118
+  VOL/VOL                        net/eval P10 -90 / median 792 / P90 6,465 mean $ 1,798 positive  77% (train mean $1,647 / test $1,932) | funded blown unpaid 12% | one account net/yr median $5,345 (P10 $5,061), losing yrs median 1, longest wait median 330 d
+      by year (median across start days): 2019 $-171 2020 $1,261 2021 $7,210 2022 $10,915 2023 $1,046 2024 $12,735 2025 $5,046
+  FIX/VOL                        net/eval P10 -90 / median 792 / P90 6,465 mean $ 1,878 positive  78% (train mean $1,772 / test $1,971) | funded blown unpaid 15% | one account net/yr median $6,215 (P10 $5,508), losing yrs median 1, longest wait median 336 d
+      by year (median across start days): 2019 $-31 2020 $6,216 2021 $7,260 2022 $8,626 2023 $2,063 2024 $9,750 2025 $9,623
+  VOL/FIX                        net/eval P10 -90 / median 536 / P90 8,094 mean $ 2,090 positive  69% (train mean $1,691 / test $2,442) | funded blown unpaid 22% | one account net/yr median $7,576 (P10 $7,325), losing yrs median 0, longest wait median 321 d
+      by year (median across start days): 2019 $143 2020 $906 2021 $8,616 2022 $14,731 2023 $1,092 2024 $14,174 2025 $12,348
+
+saved /home/claude/data833/r892c.pkl | total 192s
+exit 0

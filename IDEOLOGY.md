@@ -5553,3 +5553,27 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  READ: equal-$-risk sizing moves risk from the high-volatility years (2022-25) to the quiet ones (2018-19). The stack's edge per unit of ATR was weakest in 2019 (.03) and strongest in 2025 (.11),
  so OLD's fixed contracts happened to lever up into the best per-ATR years: more dollars and more blow-ups. The volatility-scaled rules give steadier accounts (funded blow-ups
  27% -> 12-18%, evals positive 65% -> 72-77%) and fewer dollars (mean per eval -$450 to -$500). Topstep / MFFU 90-day pass: OLD 63%, CORRECT 62% (train 54% -> 55%, test 69% -> 66%).
+
+892c (Dec 25 2026, Rey: "yea try it" = fixed contracts in the eval, volatility-scaled contracts once funded; eval and funded are separate algos). DECLARED BEFORE RESULTS.
+ Same harness, legs and Lucid rules as 892b. RA's bracket is ATR-scaled in every variant (standing rule: no fixed TP / SL); OLD (fixed bracket, fixed contracts) kept only as the reference.
+ Sizing per phase: FIX = deployed contracts; VOL = x clip(ATR_ref / prior-day ATR, .25, 4) on every model except RULES (ATR_ref = 2019-21 median, as 892b).
+ Variants (eval / funded): FIX/FIX, VOL/VOL (= 892b CORRECT), FIX/VOL (the proposal), VOL/FIX (for completeness).
+ EACH PHASE ON ITS OWN: (a) eval from every trading day 2018-02 .. 2025-10 for FIX and VOL eval sizing: pass / fail / running at 30 / 60 / 90 days, train 2019-21 / test 2018 + 2022+, eras;
+ (b) a funded account started on EVERY trading day (not only after a pass) for FIX and VOL funded sizing: paid / blown before any payout / running unpaid at 30 / 60 / 90 days, payouts
+ and $ in the first 12 months (P10 / median / P90), graduated, by train / test and era. (c) The four combinations chained (eval -> funded): net per eval bought (P10 / median / P90, mean,
+ share positive) and one account at a time from every 2018 start day (net per year, losing years, longest wait for a payout).
+ PASS for FIX/VOL over VOL/VOL: FIX eval passes more within 90 days than VOL eval in both train and test, and FIX/VOL's mean net per eval is not lower. Otherwise VOL/VOL stays.
+892c RESULTS (xs/report_892c.log). EVAL ON ITS OWN (ATR bracket): FIX contracts pass 53% within 90 days (train 43%, test 60%; 2024-26 fail 23%), VOL 58% (train 53%, test 62%; 2024-26 fail 9%).
+ -> VOL beats FIX in both halves: with an ATR-wide stop, fixed contracts risk more dollars every time ATR rises (RA's stop is 92 pts in 2025 = $1,840 at 1 NQ against a $2,000 max loss),
+ so ATR exits only make sense with equal-$-risk contracts. The OLD eval's 70% test-year pass came from the fixed 75 / 50 bracket being small in dollars-at-risk terms in high-ATR years.
+ FUNDED ON ITS OWN (an account started on every day): blown before any payout by 90 days FIX 22% vs VOL 21% overall, but by era VOL 2018-19 37% (x2 size in the weakest per-ATR years)
+ vs FIX 14%, 2020-21 8% vs 16%, 2022 2% vs 19%, 2024-26 25% vs 35%. CHAINED (funded right after a pass, which tends to land in rising volatility): funded blown unpaid FIX/FIX 27%,
+ VOL/VOL 12%, FIX/VOL 15%, VOL/FIX 22%; mean net per eval $2,274 / $1,798 / $1,878 / $2,090; positive 67% / 77% / 78% / 69%; one account net / yr $7,299 / $5,345 / $6,215 / $7,576.
+ DECLARED TEST: FIX eval does not beat VOL eval (53% vs 58%, train and test both lower) -> FAILS; VOL/VOL stays. FIX/VOL's extra $80 per eval is inside noise.
+ Where VOL loses to OLD in the eval: 2023-26 starts are SLOWER, not failing more (2024-26 running at 90 days 28% vs 18%, fail 9% vs 10%) - VOL trades ~0.55x size in high-ATR years.
+892d (declared before results): the eval's loss is capped at the fee, so it can carry more size than the funded account. EVAL size = VOL x m, m in 1.25 / 1.5 / 2.0, funded VOL x 1, chained.
+ Report eval pass / fail / running 30 / 60 / 90, train / test, eras; chained net per eval and positive share; one account net / yr. PASS for an m: mean net per eval above VOL/VOL in BOTH train
+ and test and eval 90-day fail not above OLD's 11%. If several pass, the smallest m that passes.
+892d RESULTS (xs/report_892d.log). Eval 90-day pass / fail: VOL x1 58% / 9% | x1.25 59% / 13% | x1.5 59% / 18% | x2 54% / 24% (bigger size buys speed in the first 30 days, 17% -> 21%, and pays it back
+ in fails). Chained mean net per eval: x1 $1,798 (train $1,647 / test $1,932) | x1.25 $1,794 ($1,671 / $1,902) | x1.5 $1,420 | x2 $1,391; positive 77% / 76% / 59% / 56%.
+ DECLARED TEST: no m beats x1 in both train and test (x1.25 wins train by $24, loses test by $30; x1.5 fails 18% > 11%) -> FAILS. The eval stays at VOL x1 = VOL/VOL.
