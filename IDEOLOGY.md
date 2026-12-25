@@ -5433,3 +5433,22 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  quad-witching close fade, post-crash rebound as a vector gate.
  Next declared leads: index ADDITIONS (S&P 500 / Nasdaq-100 inclusion = forced index-fund buying at the effective close; several of the 55 names were added 2023-25) paired with the vector;
  week-after-OPEX strength checked on the stock basket.
+
+888 (Dec 25 2026, Rey: "yea run it"). S&P 500 ADDITIONS among the 55 names, 2018+ (effective dates: Wikipedia constituents table; announcement dates: S&P DJI releases - COIN May 12 2025,
+ LULU Oct 13 2023, ENPH Dec 30 2020; TSLA Nov 16 2020; the quarterly adds on the standard first-Friday-of-the-month announcement: PENN Mar 5 2021, PANW Jun 2 2023, ABNB Sep 1 2023, UBER Dec 1 2023,
+ SMCI Mar 1 2024, CRWD Jun 7 2024, PLTR Sep 6 2024, APP + HOOD Sep 5 2025, CVNA Dec 5 2025; GEV excluded - added at its spin-off, no announcement). All announcements after the close.
+ MECHANISM: index funds must own the name at the close before the effective date (E-1); arbs pre-buy after the announcement and sell to the funds at that close; the price pressure then fades.
+ PHASES (stock minus SPY, %): P0 announcement gap (close A -> open A+1) and A+1 day; P1 run-up (close A+1 -> 15:00 on E-1); P2 index close (15:00 -> 16:00 on E-1); P3 after (close E-1 -> close E+5).
+ PAIRED WITH THE 15m VECTOR: the name's intraday 15m bull flips (885 b book, flat 16:00) and its lc 15m / 1h flips (vector exit) inside P1 vs inside P3 vs the name's other days;
+ gate = P1 bull flips x1.5, P3 bull flips x0.5. n is ~14 events - reported event by event; a lead, not an adoption test.
+ Also (887 lead): the week after OPEX on the 55-name basket, Mon open -> Fri close, vs other weeks, 2018+.
+888 RESULTS (xs/report_888.log, xs/report_888_events.csv; 14 additions 2020-2025, stock minus SPY).
+ P0 announcement gap +7.47% mean (median +6.69%, 14/14 positive); A+1 day +2.08% (79%). P1 RUN-UP (close A+1 -> 15:00 E-1) +8.02% mean, median +4.29%, 13/14 positive (TSLA +50.2%;
+ without TSLA +4.8% mean). P2 index close (15:00 -> 16:00 E-1) -0.38% (50%) - no closing pop; P3 after (E-1 close -> E+5) -0.51% mean, median -0.13% (50%) - no average reversal
+ (PENN -17.9%, APP / HOOD +9.7%).
+ 15m VECTOR: bull flips inside the run-up - intraday (flat 16:00) +1.28% (19 flips) vs the names' other days +0.09% (8/10 events better); lc 15m / 1h vector-exit flips +2.55% (55 flips)
+ vs +0.28% (9/13 events better); after the effective date +0.60% / +0.81%. As a gate on the whole intraday book: Sharpe 0.486 -> 0.490 (too few events to move a book).
+ READ: index inclusion is real forced buying that keeps pushing the stock from announcement to the index close, and bull vector flips in that window are 9-14x the normal flip.
+ Rare for the 55 names (~2-4 a year). Lead: the small-cap book's universe gets many more forced adds (S&P MidCap 400 / SmallCap 600, Russell) - same test there; a live 'index add'
+ watch (S&P DJI press releases) to flag the run-up window.
+ WEEK AFTER OPEX on the 55-name basket: +0.68% vs +0.42% for other weeks (64% up), better in 4/9 years -> weak; the NQ post-hoc result is not confirmed on the stocks.
