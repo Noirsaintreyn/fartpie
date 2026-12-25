@@ -5039,3 +5039,26 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  MARKET daily from 15m bars (book() books P&L only at exits): CAGR +34.8%, vol 21.4%, max DD -21.1% (deeper than the exit-only -15.6%), invested 80% on average.
  SPY: daily beta 0.71 (weekly 0.78), corr 0.66, alpha +20.0%/yr, up-day 0.62 / down-day 0.48; 2019-21 0.49 (alpha +31.5%), 2022-23 0.91 (+19.4%), 2024-26 0.94 (weekly 1.02, +10.3%),
   2022 up 0.91 / down 0.47.  QQQ: daily 0.60 (weekly 0.72), corr 0.69, alpha +18.5%; 2019-21 0.47, 2022-23 0.70, 2024-26 0.69 (weekly 0.75, +13.1%). Per unit invested: 0.90 SPY / 0.76 QQQ.
+
+870 (Dec 24 2026, Rey: "improve the volatility model on vector flips ... we don't have an accurate volatility model, because if we could forecast the flip's jump we wouldn't get
+ faked out"; "we could even plug in the stock's own IV"). TARGET = 841's JUMP: run >= half the forecast (else NO JUMP, ~50% of the top fifth). The run model only sees daily vol
+ LEVELS (RV d/w/m, ATRP, flip-bar range). New intraday volatility STRUCTURE at the flip (prior bars only; lc on 15m RTH bars, sc on 1h RTH bars; returns standardised by the
+ name's own time-of-day profile, trailing 20 days):
+  HAWK / HAWK_UP  Hawkes-style intensity: sum of exp(-age / tau) over recent bars with |z| > 2.5 (up moves only), tau 8 bars (15m) / 3 bars (1h): big moves cluster, so recent
+                  bursts should forecast a burst after the flip.
+  JSH  jump share of variance over the last 2 sessions (RV vs bipower variation).   SQZ  recent / longer realised variance (8/80 bars 15m, 4/40 1h): compression before expansion.
+  USV  upside share of realised semivariance (last day).   VAHEAD  time-of-day vol expected over the next bars vs the last bars (is the flip walking into the active part of the day).
+  ONS  overnight share of variance (20 days).   VOV  vol of daily realised vol (20 days).
+  IV (26 large caps with ThetaData ATM IV, 2018 -> Dec 2025): IV level, IV / 20-day realised vol, 5-day IV change, IV z-score vs 1 year.
+ Tests per book (top fifth from 857): (a) JUMP rate and money by quintile of each input, by period; (b) logistic P(JUMP) with base inputs + forecast (+ new inputs), walk-forward 12m,
+ AUC; skip the lowest-P(JUMP) fifth of the top fifth vs a stricter cutoff at the same count; (c) the run ridge + new inputs (rho). Adopt for the channel if (b) beats stricter in
+ >= 3/4 books (IV: in both large-cap books) and most non-bear periods.
+870b (after 870's tables, so selection look-ahead in picking these four): SPENT-VOL gate = skip top-fifth flips in the TOP fifth of HAWK, IVZ or IVCH5 (trailing 12-month
+ cut-offs among top-fifth flips), and the union HAWK or IV. Vs a stricter cutoff at the same count, by period; also Rey's split (train 19-21, test 18 + 22+).
+870 / 870b RESULTS (xs/report_870.log, 870b.log). The JUMP is not forecastable from volatility structure or IV; what they flag is SPENT volatility.
+ P(JUMP) AUC: base .551 / .533 / .523 (lc15 / lc1h / sc1h) -> + vol structure .546 / .533 / .527; + IV (lc15, IV names) .555 vs .553. Run-model rho unchanged or lower.
+ Inside the top fifth, bursts (HAWK), upside variance (USV) and rising / high IV (IVCH5, IVZ) RAISE the jump rate (lc15 HAWK 47% -> 56%, 7/7 periods; IVZ 49% -> 57%) and the run, but
+  the jumps give back more (lc15 +2.7% -> +1.9%) and the failures lose more (-1.8% -> -2.9%): top fifth of HAWK / IVCH5 / IVZ earns -0.05 / -0.08 / -0.06 ATR per trade on lc15,
+  +0.03 / -0.07 / -0.34 on lc1h. Volatility measures are sign-blind: they forecast bigger swings both ways, not follow-through.
+ 870b gate (skip the top fifth of HAWK, trailing cut): lc1h kept +1.12% vs stricter +0.95% (5/7; train +1.58 vs +1.35, test +0.85 vs +0.71); HAWK or IV +1.18 vs +0.94 (5/7);
+  lc15 +0.32 vs +0.32 (4/7, test slightly worse); sc1h / sc4h fail (1/6, 1/5). IV-only on lc1h (469 flips): +1.11 vs +0.50 (4/6). Passes 1 of 4 books: candidate 6th weak flag for lc 1h.

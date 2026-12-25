@@ -1,0 +1,67 @@
+
+================== lc 15m: top fifth 10,107, JUMP 51% (jump +2.45% vs no jump -2.07%)
+  (a) inside the top fifth, by quintile of each input (low .. high): JUMP rate | money at the flip | high fifth more jumps than low in non-bear periods
+     HAWK     jump 47% 48% 53% 51% 56% | money +0.34% +0.29% +0.51% +0.24% -0.20% | 7/7 (n 10,107)
+     HAWK_UP  jump 49% 49% 51% 51% 56% | money +0.35% +0.40% +0.30% +0.17% -0.03% | 6/7 (n 10,107)
+     JSH      jump 52% 49% 49% 51% 54% | money +0.48% +0.33% +0.04% +0.04% +0.30% | 4/7 (n 10,107)
+     SQZ      jump 50% 51% 50% 51% 54% | money +0.04% +0.31% +0.35% +0.38% +0.10% | 5/7 (n 10,107)
+     USV      jump 48% 50% 51% 53% 54% | money +0.15% +0.21% +0.41% +0.36% +0.06% | 7/7 (n 10,107)
+     VAHEAD   jump 54% 56% 53% 54% 48% | money +0.29% +0.53% +0.53% +0.26% +0.15% | 3/7 (n 7,427)
+     ONS      jump 50% 50% 52% 51% 53% | money +0.11% +0.29% +0.30% +0.20% +0.28% | 4/7 (n 10,107)
+     VOV      jump 51% 51% 50% 50% 54% | money +0.29% +0.37% +0.20% +0.22% +0.10% | 7/7 (n 10,107)
+     IV       jump 50% 46% 49% 52% 54% | money +0.42% +0.06% +0.16% +0.17% -0.00% | 3/5 (n 1,939)
+     IVRV     jump 49% 54% 49% 48% 51% | money +0.32% +0.18% -0.18% +0.12% +0.37% | 2/5 (n 1,939)
+     IVCH5    jump 48% 43% 46% 57% 55% | money +0.22% +0.48% +0.17% +0.44% -0.52% | 3/5 (n 1,935)
+     IVZ      jump 49% 44% 50% 51% 57% | money +0.20% +0.30% +0.35% +0.21% -0.16% | 3/4 (n 1,751)
+  (b) P(JUMP) walk-forward 12m on the top fifth
+     base                 n 9,914 AUC 0.551 (base 0.551) | skip lowest-P(jump) fifth: jumps kept 53% vs 51% | +0.27% C2 +0.34% vs stricter +0.32% C2 +0.43% | beats stricter 3/7
+     +vol structure       n 9,914 AUC 0.546 (base 0.551) | skip lowest-P(jump) fifth: jumps kept 53% vs 51% | +0.25% C2 +0.33% vs stricter +0.32% C2 +0.43% | beats stricter 2/7
+     +vol structure +IV   n 1,058 AUC 0.555 (base 0.553) | skip lowest-P(jump) fifth: jumps kept 53% vs 52% | +0.35% C2 +0.39% vs stricter +0.52% C2 +0.57% | beats stricter 1/5
+  (c) run model rho: base +0.342 -> + vol structure +0.342
+
+================== lc 1h: top fifth 2,688, JUMP 52% (jump +5.21% vs no jump -3.75%)
+  (a) inside the top fifth, by quintile of each input (low .. high): JUMP rate | money at the flip | high fifth more jumps than low in non-bear periods
+     HAWK     jump 51% 50% 53% 55% 51% | money +0.56% +1.42% +1.14% +1.32% +0.15% | 4/7 (n 2,688)
+     HAWK_UP  jump 49% 55% 51% 51% 54% | money +0.79% +1.23% +1.22% +0.77% +0.57% | 5/7 (n 2,688)
+     JSH      jump 52% 54% 50% 51% 53% | money +1.01% +0.92% +0.77% +0.72% +1.16% | 5/7 (n 2,688)
+     SQZ      jump 49% 55% 52% 53% 52% | money +0.56% +1.56% +1.02% +1.03% +0.41% | 6/7 (n 2,688)
+     USV      jump 47% 52% 51% 55% 54% | money +1.12% +0.70% +1.15% +0.66% +0.95% | 5/7 (n 2,688)
+     VAHEAD   jump 53% 55% 59% 50% 53% | money -0.37% +0.83% +1.92% +0.91% +1.71% | 5/7 (n 1,894)
+     ONS      jump 55% 53% 51% 49% 52% | money +1.35% +1.24% +0.84% +0.77% +0.38% | 1/7 (n 2,688)
+     VOV      jump 54% 51% 50% 51% 54% | money +1.57% +1.01% +0.56% +1.16% +0.28% | 4/7 (n 2,688)
+     IV       jump 41% 52% 55% 52% 49% | money +0.43% +2.13% +1.33% +0.68% -1.62% | 1/1 (n 469)
+     IVRV     jump 51% 48% 46% 52% 52% | money +0.38% +0.13% +0.19% +0.49% +1.75% | 1/2 (n 469)
+     IVCH5    jump 51% 46% 58% 43% 52% | money +1.35% +0.52% +2.03% +0.18% -1.12% | 1/2 (n 469)
+     IVZ      jump 49% 51% 51% 49% 43% | money +0.37% +2.88% +1.32% +0.37% -2.26% | 0/0 (n 435)
+  (b) P(JUMP) walk-forward 12m on the top fifth
+     base                 n 2,373 AUC 0.533 (base 0.533) | skip lowest-P(jump) fifth: jumps kept 53% vs 52% | +1.01% C2 +1.04% vs stricter +1.11% C2 +1.18% | beats stricter 4/6
+     +vol structure       n 2,373 AUC 0.533 (base 0.533) | skip lowest-P(jump) fifth: jumps kept 53% vs 52% | +1.09% C2 +1.18% vs stricter +1.11% C2 +1.18% | beats stricter 4/6
+  (c) run model rho: base +0.289 -> + vol structure +0.283
+
+================== sc 1h: top fifth 1,232, JUMP 48% (jump +18.56% vs no jump -9.03%)
+  (a) inside the top fifth, by quintile of each input (low .. high): JUMP rate | money at the flip | high fifth more jumps than low in non-bear periods
+     HAWK     jump 45% 46% 47% 51% 51% | money +1.23% +7.25% +4.01% +5.56% +3.01% | 4/5 (n 1,232)
+     HAWK_UP  jump 43% 43% 50% 54% 49% | money +3.69% +3.58% +4.62% +4.79% +4.36% | 4/5 (n 1,232)
+     JSH      jump 42% 48% 50% 44% 55% | money +5.39% +3.54% +1.15% +4.87% +6.08% | 4/5 (n 1,232)
+     SQZ      jump 46% 51% 45% 48% 49% | money +2.69% +5.86% +5.75% +3.14% +3.49% | 1/5 (n 1,230)
+     USV      jump 42% 43% 48% 54% 52% | money +6.64% +1.18% +4.68% +4.89% +3.65% | 4/5 (n 1,232)
+     VAHEAD   jump 49% 50% 47% 48% 48% | money +8.14% +2.11% +2.88% +2.44% +6.24% | 3/5 (n 1,172)
+     ONS      jump 49% 47% 51% 49% 44% | money +1.43% +6.63% +5.86% +4.19% +3.06% | 2/5 (n 1,229)
+     VOV      jump 52% 50% 40% 47% 51% | money +2.74% +3.31% +7.49% +2.28% +5.15% | 2/5 (n 1,229)
+  (b) P(JUMP) walk-forward 12m on the top fifth
+     base                 n 1,044 AUC 0.523 (base 0.523) | skip lowest-P(jump) fifth: jumps kept 48% vs 47% | +1.61% C2 +1.80% vs stricter +4.59% C2 +5.83% | beats stricter 1/5
+     +vol structure       n 1,044 AUC 0.527 (base 0.523) | skip lowest-P(jump) fifth: jumps kept 48% vs 47% | +2.04% C2 +2.35% vs stricter +4.59% C2 +5.83% | beats stricter 0/5
+  (c) run model rho: base +0.278 -> + vol structure +0.266
+
+================== sc 4h: top fifth 267, JUMP 48% (jump +45.12% vs no jump -14.57%)
+  (a) inside the top fifth, by quintile of each input (low .. high): JUMP rate | money at the flip | high fifth more jumps than low in non-bear periods
+     HAWK     jump 41% 57% 53% 47% 44% | money +9.19% +13.61% +14.60% +25.33% +8.80% | 2/4 (n 267)
+     HAWK_UP  jump 43% 53% 58% 43% 44% | money +6.60% +12.35% +17.83% +15.21% +19.40% | 3/4 (n 267)
+     JSH      jump 48% 47% 42% 49% 56% | money +19.82% +13.04% -3.26% +32.54% +9.19% | 3/3 (n 267)
+     SQZ      jump 41% 58% 43% 45% 54% | money +8.43% +21.55% +21.58% +7.42% +12.50% | 3/4 (n 267)
+     USV      jump 37% 60% 57% 36% 52% | money +11.98% +16.28% +23.74% +0.51% +18.79% | 3/4 (n 267)
+     VAHEAD   jump 59% 44% 45% 51% 49% | money +23.22% +2.70% +21.03% +36.90% +4.50% | 0/1 (n 204)
+     ONS      jump 46% 47% 47% 55% 46% | money +7.81% +8.26% +21.56% +31.61% +2.45% | 1/3 (n 267)
+     VOV      jump 44% 51% 45% 49% 52% | money +7.19% +6.76% +19.98% +20.81% +16.69% | 2/4 (n 267)
+  (b) P(JUMP) walk-forward 12m on the top fifth
+  (c) run model rho: base +0.229 -> + vol structure +0.218

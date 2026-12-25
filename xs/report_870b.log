@@ -1,0 +1,16 @@
+
+lc 15m: top fifth 10,107
+   skip HAWK top fifth                     skips  19% (those -0.13%) | kept +0.32% C2 +0.45% vs stricter +0.32% C2 +0.42% | beats stricter 4/7 | train +0.40% vs +0.34%, test +0.28% vs +0.30%
+   skip IVZ or IVCH5 top fifth (IV names)  skips  30% (those -0.23%) | kept +0.36% C2 +0.56% vs stricter +0.24% C2 +0.35% | beats stricter 2/6 | train +0.49% vs +0.17%, test +0.19% vs +0.32%
+   skip HAWK or IV                         skips  22% (those -0.09%) | kept +0.33% C2 +0.45% vs stricter +0.32% C2 +0.44% | beats stricter 3/7 | train +0.45% vs +0.35%, test +0.26% vs +0.31%
+
+lc 1h: top fifth 2,688
+   skip HAWK top fifth                     skips  20% (those +0.08%) | kept +1.12% C2 +1.18% vs stricter +0.95% C2 +0.99% | beats stricter 5/7 | train +1.58% vs +1.35%, test +0.85% vs +0.71%
+   skip IVZ or IVCH5 top fifth (IV names)  skips  22% (those -1.54%) | kept +1.11% C2 +1.57% vs stricter +0.50% C2 +0.77% | beats stricter 4/6 | train +1.10% vs +1.02%, test +1.13% vs -0.18%
+   skip HAWK or IV                         skips  22% (those -0.02%) | kept +1.18% C2 +1.24% vs stricter +0.94% C2 +0.94% | beats stricter 5/7 | train +1.62% vs +1.30%, test +0.92% vs +0.71%
+
+sc 1h: top fifth 1,232
+   skip HAWK top fifth                     skips  19% (those +2.04%) | kept +4.71% C2 +6.05% vs stricter +4.85% C2 +6.13% | beats stricter 1/6 | train +nan% vs +nan%, test +4.71% vs +4.85%
+
+sc 4h: top fifth 267
+   skip HAWK top fifth                     skips  14% (those +11.26%) | kept +14.75% C2 +16.74% vs stricter +16.79% C2 +20.10% | beats stricter 1/5 | train +nan% vs +nan%, test +14.75% vs +16.79%
