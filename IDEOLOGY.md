@@ -5452,3 +5452,23 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  Rare for the 55 names (~2-4 a year). Lead: the small-cap book's universe gets many more forced adds (S&P MidCap 400 / SmallCap 600, Russell) - same test there; a live 'index add'
  watch (S&P DJI press releases) to flag the run-up window.
  WEEK AFTER OPEX on the 55-name basket: +0.68% vs +0.42% for other weeks (64% up), better in 4/9 years -> weak; the NQ post-hoc result is not confirmed on the stocks.
+
+889 (Dec 25 2026, Rey: "we can try it on small cap or a bigger universe"). INDEX ADDITIONS, BIG UNIVERSE: S&P 500 (current members' Wikipedia 'date added'), S&P MidCap 400 and SmallCap 600
+ (Wikipedia change tables: date, added, removed, reason), effective dates 2018-01 .. 2026-10. Clean announcement dates only for the QUARTERLY rebalance (effective the Monday / Tuesday after
+ the 3rd Friday of Mar / Jun / Sep / Dec -> announced after the close on the first Friday of that month); off-cycle adds get only the windows that need no announcement date.
+ Daily OHLC (daily660 / daily772 / fresh809), relative to the index ETF (SPY for 500, MDY for 400, IJR for 600; yfinance).
+ PHASES (daily): P0 gap close A -> open A+1, A+1 day; P1 run-up close A+1 -> close E-2; P2 index day close E-2 -> close E-1; P3 after close E-1 -> close E+5. Off-cycle: P2, P3 and the
+ pre-window close E-6 -> close E-2. Split by index, by quarterly vs off-cycle, by migration (moved from another S&P index) vs new to the S&P family, and by year.
+ PAIRED WITH THE VECTOR: the names' small-cap 1h / 4h and large-cap 15m / 1h bull flips (flips837, vector exit) inside P1 vs P3 vs their other days; and the P1 x1.5 / P3 x0.5 gate on
+ the small-cap flip set. Same reading as 888: a lead with event counts shown.
+889 RESULTS (xs/report_889.log, xs/report_889_events.csv; 1,016 additions listed, 412 with daily data and usable windows).
+ Announcement gap (quarterly, announced after the close): S&P 500 +3.24% (79% up, n 52), S&P 400 +0.95% (62%, n 42), S&P 600 +2.51% (91%, n 86; new to the S&P family +3.81%, 94%, n 32).
+ RUN-UP after the announcement (P1, quarterly): S&P 500 +1.47% (median +0.94%, 60%), S&P 400 -0.71%, S&P 600 -0.38% (new names +0.56%); by year +3.0 / +3.3 / +4.5% in 2019-21, then
+ -1.5 / +0.2 / -1.3 / -0.8 / +0.7% in 2022-26 -> the post-announcement run-up has been arbitraged away since 2022; the 888 result on our 55 names (mostly 2023-25) was momentum selection -
+ the names S&P adds are already the strongest stocks.
+ AFTER THE EFFECTIVE DATE (P3, 5 days): S&P 500 -0.46% quarterly / -0.88% off-cycle; S&P 400 -1.89%; S&P 600 -0.98% (35% up; new names -1.24%, 31% up) -> the forced buying partly reverses
+ in the week after the index close, in every index. Off-cycle S&P 600 PRE window +6.54% (84%) is the announcement jump itself (off-cycle adds are announced 3-5 days before).
+ VECTOR: only 40 event names have flips; the small-cap flip universe (sub-$5 / micro caps) barely overlaps S&P 400 / 600 adds (2 flips) -> the sc gate changes nothing. lc 15m flips:
+ run-up +0.85% (42), after +1.19% (52), other +0.13%.
+ READ: the forced-buying price impact lands overnight at the announcement (not tradable from flat); the run-up is gone since 2022; the post-effective giveback is the consistent piece.
+ For the small-cap book the matching forced flow is the Russell reconstitution (Russell 2000 / Microcap adds), which needs FTSE Russell's addition lists.
