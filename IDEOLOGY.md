@@ -5213,3 +5213,39 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  SHORTS: the down-run is about as predictable as the up-run (rho +.315 lc15m / +.202 lc1h), and vol inputs lift it slightly (lc1h capture 30% -> 33-34%, JUMP AUC .536 -> .560),
    but no model unlocks shorts: top fifths lose after 2 bp - lc15m base -0.20% (train -0.59%, test -0.03%), best +vol -0.15%; lc1h base -0.61%, best +both -0.51% (train -1.42%).
    When options AGREE with the short it is no better and often worse (lc1h put-heavy PCV top fifth -0.57%, downside vanna flow -0.43 to -0.56%). High options ratio is the least bad (-0.06% lc15m, -0.25% lc1h). FAIL.
+
+879 (Dec 25 2026, Rey: "what about adding the put skew, call skew or put/call volume or vanna, vega, charm, or improve the volatility model the big flips model is using").
+ The big-flips model's vol inputs today: ATR14% + close-to-close r^2 over 1 / 5 / 22 days (single-day r^2 is very noisy; no range, no overnight split, no asymmetry, no GARCH, no IV).
+ (A) VOL MODEL UPGRADE, from daily OHLC (every book; lc daily660, sc daily772 + fresh809, as the model uses):
+   v = overnight (ln O/Cprev)^2 + Rogers-Satchell range variance; HAR means V1 / V5 / V22 / V66; DN22 = downside share of 22-day variance; TREND = ln(V5/V22), ln(V22/V66);
+   GJ5 = GJR-GARCH(1,1)-t forecast of the next 5 days' average variance, refit every January on the trailing 3 years, filtered forward with fixed parameters (no look-ahead).
+   Vol-model check: walk-forward monthly pooled ridge on the trailing 24 months of name-days predicting ln(mean v over the next 5 days) - current inputs vs upgraded -> out-of-sample R^2.
+   VOLF = the upgraded walk-forward forecast.
+ (B) BIG-FLIPS MODEL (run ridge, walk-forward 12m, lambda 1 as live), all 4 books (lc15m, lc1h, sc1h, sc4h):
+   B1 base + VOLF | B2 base with ATRP/RVd/RVw/RVm REPLACED by V1/V5/V22/V66/DN22/TREND/GJ5 |
+   B3 (lc, 38 chain names) base + option levels: PSKEW = put 25-delta IV - ATM, CSKEW = call 25-delta IV - ATM, VRP = ATM IV / realized (sqrt 252 V22), PCV = ln put/call volume,
+      VNAF, VNAOI, VEGR (vega traded / its 252-day median), CHARM (own 252-day pct, 23 names) | B4 = B2 + B3.
+   Metrics: run rho; big-move capture (share of each era's top-10% runs in the model's top fifth); JUMP AUC inside the top fifth.
+   IMPROVES = rho AND capture both up on the same flips in >= 2/3 eras (lc) or >= half the half-years (sc), or JUMP AUC +.02 in >= 2/3 eras.
+   Declared hypotheses inside the top fifth: high CSKEW (upside jump priced) -> more JUMPs; high PSKEW (hedged = fuel, as put-heavy PCV) -> more JUMPs; rich IV (high VRP) -> more JUMPs.
+ 879 panels (Rey, mid-run: "test it on full universe and specifically my options ratio universe"): every lc comparison is run on (1) the full large-cap universe (all 55 names' flips),
+ (2) the OPTIONS-RATIO UNIVERSE = flips passing the book gate (screener ratio >= 1.5 and in the S&P, from wide_T, the trade's own day), (3) the 38 chain names (option levels),
+ (4) chain names inside the ratio universe. sc books: all flips (no options).
+879 RESULTS (xs/report_879.log).
+ (A) vol forecast, out-of-sample R^2 for ln(next-5-day variance): lc current .643 vs upgraded .632 (better 2/10 yrs); sc .646 vs .652 (8/10 yrs, +.006). The model's simple RV inputs already
+   forecast vol about as well as range/HAR/GJR-GARCH - the vol model is not where the big-flips model loses.
+ (B) no variant improves the big-flips model in any universe (eras with rho AND capture both up: 0-2 of 3-5 everywhere). lc15m full: base rho +.342 / capture 46%, +VOLF +.341 / 46%,
+   upgraded vol +.339 / 45%; options-ratio universe (34% of lc15m flips, 45% of lc1h): base +.295 / 41%, +VOLF +.294 / 41%; chain names +option levels +.318 vs +.324. lc1h, sc1h, sc4h: same.
+   JUMP AUC moves <= .01 (option levels lc15m chain .529 -> .535; ratio-universe chain .521 -> .527-.530). lc1h chain-name top fifth too small for the 12m JUMP model (nan).
+ Declared hypotheses inside the top fifth (lc15m chain names): PSKEW (put skew level) 48% -> 58% JUMP low to high, 7/7 yrs (ratio universe 50% -> 61%, 4/7) = CONFIRMED on lc15m;
+   CSKEW: declared high -> more jumps, found the REVERSE: 57% low vs 52% high, low > high in 6/7 yrs (ratio universe 64% vs 55%, 7/7); VRP mixed (3/7 full, 6/7 ratio universe, 6/7 lc1h);
+   CHARM 4/7. lc1h: no skew effect (PSKEW 3/7, CSKEW 2/7).
+ READ: the level of skew tilt (puts bid, calls flat) goes with follow-through on 15m flips; the flow/vol inputs add nothing to the run-size ranking.
+
+879b (declared after the 879 hypothesis table, so the reversed CSKEW direction is now the hypothesis): TILT = CSKEW - PSKEW (low = put-tilted). Inside the base top fifth, lc15m and lc1h,
+ chain names, full and ratio universe: skip the most call-tilted fifth (TILT above the trailing-12-month 80th percentile of top-fifth TILT) vs STRICTER (skip the same count of the lowest
+ forecasts per era). Scored on move quality, not returns: JUMP rate kept and share of the era's biggest-10% runs kept; wins by year (excl. 2018, 2022). Passes if TILT keeps more JUMPs
+ AND more big runs than stricter in >= 5/7 years on lc15m.
+879b RESULTS (xs/report_879b.log): FAIL. lc15m chain names: skipping the most call-tilted fifth keeps JUMP 52.1% vs stricter 50.9% but keeps fewer big runs (78% vs 81%); more JUMPs 3/7 yrs,
+ more big runs 2/7. Ratio universe: 54.6% vs 52.8%, big runs 75% vs 74%, 3/6 and 2/6. lc1h (info): 49.1% vs 48.7%, big runs 77% vs 68% (4/6); ratio universe 2/5. The skew-tilt effect in the
+ 879 quintile table is real in direction but too small to beat simply being stricter on the forecast.

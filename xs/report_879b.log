@@ -1,0 +1,17 @@
+   TILT vs STRICTER by year (JUMP rate / big runs): 2019 -1%/-1 2020 +4%/-3 2021 -2%/+1 2023 +6%/+2 2024 -2%/-3 2025 +1%/-1 2026 -1%/-5 | more JUMPs 3/7 | more big runs 2/7 -> fail
+
+lc 15m - chain names, options-ratio universe: top fifth 943 (JUMP 53%, big runs 194) | TILT skips 29% (skipped JUMP 48%)
+   kept: TILT JUMP 54.6% big runs kept 75% | STRICTER JUMP 52.8% big runs kept 74%
+   TILT vs STRICTER by year (JUMP rate / big runs): 2020 +8%/+6 2021 +0%/+0 2023 +11%/+1 2024 +0%/+0 2025 +2%/-2 2026 -1%/-4 | more JUMPs 3/6 | more big runs 2/6 -> fail
+
+lc 1h - chain names, full universe: top fifth 303 (JUMP 50%, big runs 60) | TILT skips 25% (skipped JUMP 51%)
+   kept: TILT JUMP 49.1% big runs kept 77% | STRICTER JUMP 48.7% big runs kept 68%
+   TILT vs STRICTER by year (JUMP rate / big runs): 2019 +11%/+1 2020 -1%/+3 2021 -6%/+1 2024 -3%/-1 2025 +2%/+1 2026 +0%/+0 | more JUMPs 2/6 | more big runs 4/6 -> info
+
+lc 1h - chain names, options-ratio universe: top fifth 137 (JUMP 47%, big runs 24) | TILT skips 26% (skipped JUMP 44%)
+   kept: TILT JUMP 48.5% big runs kept 79% | STRICTER JUMP 45.5% big runs kept 71%
+   TILT vs STRICTER by year (JUMP rate / big runs): 2020 +23%/+2 2021 +0%/+0 2024 -3%/-1 2025 +2%/+1 2026 +0%/+0 | more JUMPs 2/5 | more big runs 2/5 -> info
+lc 15m - chain names, full universe: top fifth 2,009 (JUMP 50%, big runs 409) | TILT skips 25% (skipped JUMP 45%)
+   kept: TILT JUMP 52.1% big runs kept 78% | STRICTER JUMP 50.9% big runs kept 81%
+   TILT vs STRICTER by year (JUMP rate / big runs): 2019 -1%/-1 2020 +4%/-3 2021 -2%/+1 2023 +6%/+2 2024 -2%/-3 2025 +1%/-1 2026 -1%/-5 | more JUMPs 3/7 | more big runs 2/7 -> fail
+
