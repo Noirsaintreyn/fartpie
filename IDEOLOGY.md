@@ -5098,3 +5098,27 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
   flip): more jumps (7/7 yrs, all flips) and the worst money in its top fifth = 870's spent vol again. P(JUMP) AUC lc15 top fifth .552 -> .559.
  BOOK (live rules; 24 of 54 names can be skipped): skip the trailing put-ward 20% +33.6% Sh 1.70 DD -21.7% (vs +34.2% / 1.73 / -15.6%), 10% +31.4%: FAIL (skipped candidates still
   average +0.15-0.18%). Use: a channel tag ("options skew moved against the flip") on lc 15m / 1h, from live chains (Webull), forward-logged.
+
+873 (Dec 24 2026, Rey: "our max DD is 21" [869's marked-to-market figure]; "use it to RANK the stocks from the options ratio universe better and add the volatility to this
+ model, the fixed IV model"). The book takes candidates in time order and, among candidates on the same bar, by options RATIO; 6 slots, one per name, 8% breaker. Orderings
+ tested (only the order among same-bar candidates changes; nothing is skipped):
+  R0  RATIO (live)          R1  rank(RATIO) + rank(dRR5)          R2  rank(RATIO) + rank(dRR5) - rank(dATM5)   (call-ward skew good, IV rising into the flip bad, from 870 / 872)
+  R3  rolling model: ridge on trade return over the prior 24 months of exited candidates, inputs RATIO, dRR5, RR25 z, dATM5, ATM IV / 20-day RV, ATM IV z (skew-chain IV, parity spot)
+ Names without option chains get neutral skew / IV ranks. Book verdict (740) plus MAX DRAWDOWN MARKED TO MARKET DAILY (869 method) alongside the exit-only figure; how often the
+ ordering decides anything (same-bar candidates > free slots) is reported.
+873 RESULTS (xs/report_873.log). Ordering by skew / IV FAILS; RATIO stays the best same-bar ranker (2,871 same-bar contests lost: the order matters).
+ R0 RATIO +34.2% Sh 1.73, DD exit-only -15.6% / marked daily -21.1%. R1 ratio + skew change +20.1% Sh 1.15, DD -25.2% / -51.6% (0/3 eras). R2 ratio + skew change - IV rising +27.6% Sh 1.48,
+ -22.9% / -24.4%. R3 rolling ridge (ratio, skew, IV) +27.5% Sh 1.47, -17.7% / -19.2% (smallest marked DD; 22-23 +29.1% vs +22.4%, 24-26 +11.0% vs +30.2%; 1/3 eras). 23 of 54 names
+ have chains; neutral ranks for the rest pull the order away from high-ratio names without chains.
+
+874 (Dec 24 2026, Rey: "does PCV help this"; "if this works this may add long / short"). Declared before results.
+ (1) PCV = put / call option volume (all expiries, from the chains), PCVZ = z of log PCV vs its 60 days, prior day's EOD. Per trade by PCVZ fifth (book candidates, lc 15m / 1h flips),
+  by year; and book orderings R4a = rank(RATIO) + rank(-PCVZ) (call-heavy first), R4b = rank(RATIO) + rank(PCVZ) (contrarian: put-heavy first).
+ (2) SHORTS: lc 15m / 1h BEAR flips (837 D: shorts lose on average) by skew change dRR5 (put-ward = options agree with the bear flip) and by PCVZ, short P&L to the vector exit after
+  2 bp, by year. A short leg is only worth building if the options-agree fifth is positive after costs in most years.
+874 RESULTS (xs/report_874.log). PCV: a contrarian per-trade lead for longs, fails as a book ranker; SHORTS: no, even when the options agree.
+ Longs by PCVZ fifth (low = call-heavy .. high = put-heavy): book candidates +0.39 / +0.35 / +0.29 / +0.31 / +0.75% (put-heavy > call-heavy 7/8 yrs); lc1h all flips +0.04 -> +0.57%
+  (7/9); lc15 all +0.00 -> +0.09% (6/9); top fifths noisy (lc1h 4/9). Put-heavy volume before a bull flip = hedged / fearful positioning that unwinds.
+ Book orderings: R4a ratio + call-heavy first +28.2% Sh 1.46, DD -24.7% / marked -50.4%; R4b ratio + put-heavy first +30.0% Sh 1.57, -17.3% / -21.4% (base +34.2% / 1.73 / -15.6% /
+  -21.1%): both FAIL. With chains for only 23 of 54 names, blending any option read into the same-bar order displaces high-ratio names without chains.
+ Shorts (bear flips, after 2 bp): lc15 -0.16%, lc1h -0.36%; options agreeing (put-ward skew change AND put-heavy volume) -0.32% / -0.45% (negative 7-8 of 9 yrs). No short leg.
