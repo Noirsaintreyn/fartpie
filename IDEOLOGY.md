@@ -5283,3 +5283,12 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  READ: the per-trade options lifts (874/875) come from flips OUTSIDE the model's top fifth; inside the top fifth only put-heavy volume on 15m adds, and on 1h the flags mark the worse flips.
  LIVE (wt_main fb11a42, Rey: "to the same big move chat"): all four reads computed and logged (live/expmove_opt.csv) on every large-cap scored flip; the post shows only put-heavy
  volume on lc 15m. No trading change.
+881 note before the rerun: the first 881 run shows the bad-print signature (marked DD -50 to -52% and 24-26 collapsing to +3-10% on R11 / R13 / R12w) - the 4 CRWD / CMG candidates
+ found in 877 are still in c851, the live order never takes them but other orders can. 873-875's alternative orders show the same signature (R1 -51.6%, R4a -50.4% marked), so they
+ may be contaminated too. 881b: the same orderings plus 875's R5 / R7 / R8, with the 4 bad-print candidates dropped from every book (xs/clean877.flag_candidates). Same whole-book rule.
+881b RESULTS (xs/report_881b.log; the 4 bad-print candidates dropped: CMG 2024-06-03, CRWD 2026-05-04 / 05-15 / 05-29). The live book is unchanged (+34.2%, Sh 1.73, -15.6% / -21.1%).
+ R6 ratio + put-skewed +35.7% Sh 1.82 -15.8% / -19.0% -> BETTER OVERALL (the only one). R5 ratio + put-heavy +28.9% Sh 1.52; R7 + skew moving +27.7% 1.55; R8 +25.2% 1.38;
+ R10 + charm +28.4% 1.59; R11 + charm + put-heavy +28.0% 1.53 (marked DD -22.6%; the first run's -50.4% was the bad prints); R12 all four +25.5% 1.43; R13 +28.4% 1.55 (-25.0%, was -52.2%);
+ R10w +30.4% 1.59; R12w +28.8% 1.59 (-23.5%, was -51.6%). All fail the whole-book rule.
+ PATTERN: every options order beats the live order in 2019-21 (+51.6 to +57.4% vs +49.9%) and loses in 2024-26 (+7.0 to +20.5% vs +30.2%); R6 is flat in 24-26 (+30.15%) because skew covers
+ only 23 names (33-52% of 2024-26 candidates). The 873-875 alternative-order drawdowns near -50% were inflated by the same 4 bad prints; their CAGR / era conclusions stand.
