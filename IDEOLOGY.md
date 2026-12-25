@@ -5191,3 +5191,25 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  (VCS bottom fifth) +0.66% vs +0.26 to +0.50%; low vega traded (bottom two fifths) +0.70 / +0.76% vs +0.18 to +0.38%. Same direction as 874/875 (put-heavy at entry is better for longs).
  READ: options flow turning bearish DURING a long is mostly hedging into strength, not the thesis dying; the same put-side flow at entry is fuel. Exits on it cut runners.
  Lead for the next test: the downside-positioning shift (dVNAOI bottom fifth) as an entry priority, declared on the book.
+
+878 (Dec 25 2026, Rey: "do any of these unlock shorts, and forget about the returns and close - look at if these improve the big moves model or the new vol model"). Large caps only
+ (options data), lc 15m + lc 1h. OPTION INPUTS at the flip, from the prior completed day, each name's own trailing-252-day percentile: RAT (daily options ratio), PCV (put/call volume),
+ SKW5 (skew 5-day change), RR5 (RR25 5-day change), VCS (call share of vega volume), VNAF (vanna flow), dVNAOI5 (OI vanna 5-day change), VEG (vega traded). Scored on the flips where
+ the chain inputs exist (38 names) so uncovered flips don't dilute the comparison.
+ LONGS (the r857 sets: BASE = the live expected-move model; vol model = 870 structure + IV inputs):
+  (a) inside the top fifth, the JUMP rate by quintile of each option input (high fifth > low fifth in how many non-bear periods)
+  (b) P(JUMP) walk-forward 12m logistic on the top fifth: base | + vol | + options | + vol + options -> AUC
+  (c) run model walk-forward 12m ridge (all flips): base | + options | + vol | + vol + options -> rho with the run, and BIG-MOVE CAPTURE = share of each era's top-10% runs that land in
+      the model's top fifth (within-era fifths for every model, so they are compared on equal counts)
+ SHORTS (bear flips, flips837; the same ridge built on bear flips = the short big-moves model; vol inputs rebuilt at the bear flips): the same (b) / (c) metrics, plus the one money check
+  that decides "unlock": the model's top fifth (cut at the trailing-12-month 80th percentile of its own forecasts) short to the vector exit after 2 bp.
+  UNLOCK = top-fifth mean > 0 in train (2019-21) AND test (2018 + 2022+) AND >= 2/3 eras, for the best model; and better than the base short model's top fifth.
+878 RESULTS (xs/report_878.log; flips on the 38 chain names: lc15m longs 21,405 / lc1h 5,802 / bear 21,399 / 5,803).
+ LONGS (c) run model rho / big-move capture: lc15m base +.342 / 44% -> +options +.333 / 43%, +vol +.333 / 44%, +both +.325 / 43%; lc1h base +.241 / 34% -> +.226 / 34%, +.225 / 34%, +.218 / 34%.
+   No gain: the options inputs don't help find the big runs.
+ LONGS (b) P(JUMP) AUC in the top fifth: lc15m base .524 | +vol .524 | +options .533 | +both .533 (24-26 .564); lc1h .509 | .515 | .524 | .529. About +.01: small.
+ LONGS (a) PCV (put-heavy) inside the top fifth, lc15m: JUMP 47% -> 51 -> 53 -> 55 -> 55% low to high, high > low in 7/7 non-bear years; lc1h 47% -> 53% but 3/7. Every other input <= 5/7 or flat.
+   Same direction as 874/875: put-heavy flow at a bull flip = more follow-through (hedged / short positioning as fuel).
+ SHORTS: the down-run is about as predictable as the up-run (rho +.315 lc15m / +.202 lc1h), and vol inputs lift it slightly (lc1h capture 30% -> 33-34%, JUMP AUC .536 -> .560),
+   but no model unlocks shorts: top fifths lose after 2 bp - lc15m base -0.20% (train -0.59%, test -0.03%), best +vol -0.15%; lc1h base -0.61%, best +both -0.51% (train -1.42%).
+   When options AGREE with the short it is no better and often worse (lc1h put-heavy PCV top fifth -0.57%, downside vanna flow -0.43 to -0.56%). High options ratio is the least bad (-0.06% lc15m, -0.25% lc1h). FAIL.
