@@ -5263,3 +5263,23 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  The whole gain is 2019-21; 24-26 is flat. Per trade (875) the put-skew level lift is mostly train (+0.85 vs +0.36) and fades in test (+0.42 vs +0.39), while put-heavy volume
  (+0.51 vs +0.17) and charm (+0.47 vs +0.14) hold in test; skew coverage of candidates falls from ~60% (2019-23) to 48 / 52 / 33% (2024 / 25 / 26).
  (The swapped-trade counts printed by the add-on were a bug - book() returns positions, not labels - and are removed from the log.)
+
+881 (Dec 25 2026, Rey: "just add these - everything that added flip probability like skew moving, high charm, put heavy volume"). Before wiring into the live same-bar order, the
+ combinations Rey named, equal-weight trailing-percentile ranks (875 inputs, prior close; neutral 0.5 when missing), judged by the 880 whole-book rule:
+  R6  ratio + put-skewed (880 reference)          R10 ratio + put-skewed + high charm          R11 ratio + put-skewed + high charm + put-heavy volume
+  R12 ratio + put-skewed + high charm + put-heavy volume + call-ward skew change          R13 ratio + high charm + put-heavy volume + call-ward skew change (no skew level)
+ The live order gets the best version that is BETTER OVERALL; the reads go on the channel posts as tags either way.
+
+882 (Dec 25 2026, Rey: "to the same big move chat" + "would this improve the high prob book"). The HIGH-PROB BOOK = the big-move model's top-fifth flips (lc 15m / lc 1h; small caps
+ have no options). Flags exactly as live (option_models.tags, prior close, own trailing 252 rows): PC = put/call volume z > 1 (else pct >= 2/3), SKW = skew pct >= 2/3 (put-skewed),
+ CHM = charm pct >= 2/3, plus the new SKM = 5-day skew change in its own bottom fifth (moving toward calls). Per top-fifth flip: JUMP (run >= 0.5 x forecast), net to the vector exit
+ (as 857). Compare flips with >= 1 flag vs none, and by flag count; and as a book rule: keep flagged-first vs STRICTER at equal count. By year (non-bear wins), train 2019-21 / test 2018+2022+.
+ Improves the high-prob book if flagged flips beat unflagged on JUMP AND net in >= 5/7 non-bear years on lc 15m or lc 1h.
+882 RESULTS (xs/report_882.log). High-prob book = the big-move model's top fifth; flags as live.
+ lc15m (9,941 top-fifth flips with options rows): PC (put-heavy volume, 41% flagged) JUMP 53% vs 50% (6/7 yrs), net +0.29% vs +0.21% (5/7; train +0.32 vs +0.21, test +0.27 vs +0.22) = PASS.
+   SKW (put-skewed) net +0.07% vs +0.26% (3/7); CHM JUMP 55% vs 51% (5/7) but net +0.05% vs +0.26%; SKM (skew moving to calls) +0.04% vs +0.25% (train -0.32%, test +0.44%); any flag +0.24% vs +0.25%.
+   'Only flagged flips' +0.24% vs stricter at equal count +0.44% (3/7 yrs).
+ lc1h (2,658): every flag WORSE - PC +0.62% vs +1.13% (2/7), SKW -0.06% vs +1.03%, CHM +0.06% vs +0.97%, SKM -0.61% vs +0.98%, any +0.59% vs +1.23% (2/7).
+ READ: the per-trade options lifts (874/875) come from flips OUTSIDE the model's top fifth; inside the top fifth only put-heavy volume on 15m adds, and on 1h the flags mark the worse flips.
+ LIVE (wt_main fb11a42, Rey: "to the same big move chat"): all four reads computed and logged (live/expmove_opt.csv) on every large-cap scored flip; the post shows only put-heavy
+ volume on lc 15m. No trading change.

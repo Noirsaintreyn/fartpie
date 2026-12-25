@@ -1,0 +1,18 @@
+
+===== high-prob book lc 15m: top-fifth flips with options rows 9,941 (JUMP 51%, net +0.24%)
+  PC   flagged  41% | JUMP 53% vs 50% (6/7) | net +0.29% vs +0.21% (5/7) | train +0.32% vs +0.21% | test +0.27% vs +0.22%
+  SKW  flagged  10% | JUMP 53% vs 51% (3/7) | net +0.07% vs +0.26% (3/7) | train +0.09% vs +0.27% | test +0.05% vs +0.26%
+  CHM  flagged   7% | JUMP 55% vs 51% (5/7) | net +0.05% vs +0.26% (5/7) | train +0.02% vs +0.27% | test +0.07% vs +0.25%
+  SKM  flagged   5% | JUMP 49% vs 51% (4/7) | net +0.04% vs +0.25% (4/7) | train -0.32% vs +0.29% | test +0.44% vs +0.23%
+  any  flagged  49% | JUMP 53% vs 50% (6/7) | net +0.24% vs +0.25% (3/7) | train +0.28% vs +0.22% | test +0.22% vs +0.26%
+  by flag count (3 = 3+): 0: n 5110 JUMP 50% net +0.25% C2 +0.36% | 1: n 3797 JUMP 52% net +0.31% C2 +0.38% | 2: n 667 JUMP 53% net -0.25% C2 -0.24% | 3: n 367 JUMP 57% net +0.45% C2 +0.84%
+  rule 'only flagged flips' +0.24% JUMP 53% vs STRICTER same count +0.44% JUMP 53% | beats stricter 3/7 yrs | 2018 -0.27% 2019 +0.15% 2020 -0.71% 2021 +0.05% 2022 +0.07% 2023 -0.29% 2024 -0.22% 2025 -0.27% 2026 +0.09%
+
+===== high-prob book lc 1h: top-fifth flips with options rows 2,658 (JUMP 52%, net +0.92%)
+  PC   flagged  41% | JUMP 52% vs 52% (3/7) | net +0.62% vs +1.13% (2/7) | train +1.11% vs +1.40% | test +0.34% vs +0.97%
+  SKW  flagged  10% | JUMP 50% vs 52% (3/7) | net -0.06% vs +1.03% (3/7) | train +0.34% vs +1.43% | test -0.47% vs +0.81%
+  CHM  flagged   5% | JUMP 52% vs 52% (4/7) | net +0.06% vs +0.97% (3/7) | train +0.17% vs +1.37% | test -0.04% vs +0.74%
+  SKM  flagged   4% | JUMP 45% vs 52% (3/7) | net -0.61% vs +0.98% (2/7) | train -1.22% vs +1.42% | test -0.01% vs +0.73%
+  any  flagged  48% | JUMP 51% vs 52% (3/7) | net +0.59% vs +1.23% (2/7) | train +0.95% vs +1.62% | test +0.37% vs +1.02%
+  by flag count (3 = 3+): 0: n 1383 JUMP 52% net +1.23% C2 +1.18% | 1: n 1062 JUMP 52% net +0.80% C2 +0.99% | 2: n 141 JUMP 48% net -0.45% C2 -0.02% | 3: n 72 JUMP 56% net -0.53% C2 +0.02%
+  rule 'only flagged flips' +0.59% JUMP 51% vs STRICTER same count +0.93% JUMP 54% | beats stricter 3/7 yrs | 2018 -0.91% 2019 -1.55% 2020 -1.37% 2021 +0.21% 2022 +0.56% 2023 -2.43% 2024 +1.64% 2025 -0.87% 2026 +1.28%
