@@ -5394,3 +5394,42 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  (c) LIVE BOOK, gate on its 15m candidates only: the live 15m trades are not intraday - median hold 1.0 calendar day, only 36% close the same day (1h: 3.9 days, 15%). Aligned +0.64% vs against
    +0.60%; every gate worse (+31.6 to +33.5%, Sh 1.62-1.68) -> fail.
  READ: the flow pays on vectors whose trades END the same day (NQ 15m best; SPY 5m; stock 15m intraday long-only, 885 b); the live book's 15m trades carry overnight, so the gate does nothing there.
+
+887 (Dec 25 2026, Rey: "if we know forced buying from this, can you research to find more"). FORCED-FLOW SCAN on NQ (5m RTH, 2014-01 .. 2026-01, NQ points per contract; half days and roll
+ days dropped). Each hypothesis has a mechanism and a fixed rule; reported: per event, t, win, train 2019-21 / test 2018 + 2022+, eras 14-17 / 18-19 / 20-21 / 22-23 / 24-26.
+ Only rules positive in train AND test and in >= 4 of 5 eras go on to the 15m-vector size gate (887b).
+ F1 LEVERAGED-ETF REBALANCE (every day): daily-reset 2x / 3x ETFs must buy into up days and sell into down days near the close, sized by the day's move x AUM. Rule: trade 15:30 -> 16:00
+    (and 15:45 -> 16:00) in the direction of 09:30 -> 15:30; also only when |09:30 -> 15:30| is in its trailing-250-day top third.
+ F2 OPTIONS EXPIRATION (3rd Friday; the prior trading day if it is a holiday): (a) OPEX week long Mon open -> Fri close (pinning / positive dealer gamma), (b) the week after short
+    (hedges roll off - 'window of weakness'), (c) OPEX Friday: fade 09:30 -> 12:00 from 12:00 -> 16:00 (pin), (d) quad-witching months only (Mar / Jun / Sep / Dec) for (a)-(c).
+ F3 INDEX-EVENT CLOSES (quad-witching Fridays = S&P quarterly rebalance, the December one = Nasdaq-100 reconstitution; Russell reconstitution = last Friday of June): forced MOC flow is
+    temporary -> fade the 15:30 -> 16:00 move from the next session's 09:30 -> 10:30; compared with the same fade on normal days.
+ F4 TURN OF THE MONTH (payroll / 401k / pension inflows): long open -> close on the last trading day and the first 3 of the month vs other days.
+ F5 CTA TRIGGER: QQQ's daily close crosses its 50 / 100 / 200-day SMA (yfinance, adjusted) -> trend followers re-position over the next days: trade NQ open -> close in the cross direction
+    on each of the next 3 sessions.
+ F6 FORCED DELEVERAGING: QQQ close-to-close <= -3% (margin calls / risk targets) -> next session: continue (short) 09:30 -> 10:30, then 10:30 -> 16:00 separately; and >= +3% days
+    (short covering) the mirror.
+887 RESULTS (xs/report_887.log). CONSISTENT by the declared rule: F3 Russell reconstitution - fade the 15:30 -> 16:00 move from the next 09:30 -> 10:30: +37.7 pts (t 2.41, win 75%, n 12;
+ train +35.6, test +38.3; 4/5 eras) vs the same fade on normal days -3.3 (t -2.61: on normal days the last half hour CONTINUES into the next morning). F4 first 3 trading days of the month,
+ long open -> close: +9.7 pts/day (t 1.54, win 57%, n 432; train +2.4, test +12.2; 4/5 eras) vs other days -0.2.
+ FAILED as declared: F1 leveraged-ETF close (-0.8, nothing); F5 CTA SMA crosses (50 / 100 / 200: +5.2 / -3.7 / -7.9); last trading day long open -> close -7.2 (the month-end flow is two-sided
+ by REL, 883). REVERSED (strong in the opposite direction - found on the full sample, so POST HOC): F2(c) OPEX Friday 12:00 -> 16:00 CONTINUES the 09:30 -> 12:00 move (fade -19.4, t -3.27;
+ eras +4.5 / -2.2 / +35.4 / +37.1 / +36.6 for continuation - grows with options volume); F2(b) the week after OPEX is BULLISH (short -72.5, t -2.95; long beats the average week +30.1 by ~+42);
+ F6 after a QQQ <= -3% day the next 10:30 -> 16:00 REBOUNDS (short -38.1, t -2.36; 4/5 eras for the rebound).
+887b (declared now). (1) INDEPENDENT CHECK of the post-hoc OPEX-Friday continuation on the 55 single stocks (their own options expire): each name's 12:00 -> 16:00 move in the direction of its own
+ 09:30 -> 12:00 move, OPEX Fridays vs other Fridays, bps, 2018+, by year. (2) 15m-VECTOR SIZE GATES (x1.5 aligned / x0.5 against; NQ all-day book as 884, and the stock intraday long-only book
+ as 885 b): TOM = first 3 days, bull flips aligned / bear against; OPEX = OPEX Friday flips whose signal bar closes after 12:00, aligned with the 09:30 -> 12:00 direction; CRASH = the session
+ after a QQQ <= -3% day, flips after 10:30, bull aligned; RUS = Russell next morning flips before 10:30 against the recon-day last half hour. Post-hoc gates (OPEX, CRASH) are labelled as such.
+887b RESULTS (xs/report_887b.log).
+ (1) Independent stock check of the post-hoc OPEX-Friday continuation: +6.1 bps per OPEX Friday (t 1.63, win 63%, n 102) vs +0.7 on other Fridays; 67% of names positive; by year OPEX minus other
+   -1 / 0 / +15 / +10 / -2 / 0 / +9 / +23 / -4 (2018 .. 2026); quad witching +3.8. = weak, partial support (same direction, not significant, bunched in 2020-21 and 2024-25).
+ (2) NQ 15m book gates (BASE +920/yr, Sh 0.90): TOM aligned (bull flips, first 3 days) +20.5 pts but bear flips on those days also +17.5 -> gated Sh 0.91, DD -1,308 vs -1,217 (no);
+   OPEX 18 flips, CRASH 6, RUS 3 - too few to gate NQ.
+   Stocks 15m intraday long-only (BASE +91.7/yr, Sh 0.49): TOM bull flips on the first 3 days +0.09% (train +0.10, test +0.09) vs +0.03% average -> gated +112.5/yr, Sh 0.55, DD -285 vs -264,
+   3/4 eras better = a lead (higher return and Sharpe, slightly deeper DD); RUS next-morning bull flips +1.13% (n 37; train +1.37, test +0.85; 4/4 eras) - tiny; OPEX (post hoc) nothing;
+   CRASH (post hoc) bad (-0.23%, 0/4).
+ FORCED-FLOW MAP so far: month-end rebalancing (883-886, strongest); turn-of-month inflows (NQ open -> close +9.7 pts/day; stock intraday bull flips 3x); Russell reconstitution reversal
+ (+37.7 pts, n 12); OPEX-Friday afternoon continuation (post hoc, weak stock support); week-after-OPEX strength (post hoc, unvalidated). Dead: leveraged-ETF close, CTA SMA crosses,
+ quad-witching close fade, post-crash rebound as a vector gate.
+ Next declared leads: index ADDITIONS (S&P 500 / Nasdaq-100 inclusion = forced index-fund buying at the effective close; several of the 55 names were added 2023-25) paired with the vector;
+ week-after-OPEX strength checked on the stock basket.

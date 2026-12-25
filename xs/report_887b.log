@@ -1,0 +1,19 @@
+(1) STOCKS, OPEX-Friday continuation (12:00 -> 16:00 with each name's own 09:30 -> 12:00), equal-weight basket per Friday, 55 names 2018+:
+    OPEX Fridays +6.1 bps (t +1.63, win 63%, n 102) vs other Fridays +0.7 bps (n 341) | by year OPEX minus other: 2018 -1 2019 -0 2020 +15 2021 +10 2022 -2 2023 -0 2024 +9 2025 +23 2026 -4 | names positive on OPEX 67%
+    quad-witching Fridays only +3.8 bps (n 34)
+
+(2) NQ 15m all-day book (pts per contract): BASE +920.0/yr, Sharpe 0.90, max DD -1217.2 | 14-17 +84.8 18-19 +565.4 20-21 +2424.8 22-23 +2193.8 24-26 +255.9
+    TOM               aligned   119 +20.54 (train +22.32 test +19.88) | against   104 +17.46 | gated +945.2/yr Sh 0.91 DD -1307.8 | eras better 3/5
+    OPEX   (post hoc) aligned    18 +6.40 (train +29.88 test +3.47) | against    11 -6.14 | gated +927.3/yr Sh 0.91 DD -1217.2 | eras better 3/5
+    CRASH  (post hoc) aligned     6 -48.38 (train -107.17 test +10.42) | against     2 -89.25 | gated +915.5/yr Sh 0.90 DD -1217.2 | eras better 2/5
+    RUS               aligned     1 +10.00 (train +10.00 test +nan) | against     2 -65.88 | gated +925.7/yr Sh 0.91 DD -1217.2 | eras better 2/5
+
+(2) stocks 15m intraday long-only (sum of %, 1 unit per flip): BASE +91.7/yr, Sharpe 0.49, max DD -264.0 | 18-19 +44.7 20-21 +190.2 22-23 +191.2 24-26 -5.7
+    TOM               aligned  4148 +0.09 (train +0.10 test +0.09) | against     0 +nan | gated +112.5/yr Sh 0.55 DD -285.3 | eras better 3/4
+    OPEX   (post hoc) aligned   199 +0.07 (train -0.01 test +0.09) | against   178 +0.05 | gated +92.0/yr Sh 0.49 DD -260.1 | eras better 2/4
+    CRASH  (post hoc) aligned   495 -0.23 (train -0.07 test -0.36) | against     0 +nan | gated +85.6/yr Sh 0.45 DD -275.3 | eras better 0/4
+    RUS               aligned    37 +1.13 (train +1.37 test +0.85) | against    20 -0.19 | gated +94.2/yr Sh 0.50 DD -264.0 | eras better 4/4
+
+real	0m7.759s
+user	0m6.818s
+sys	0m0.517s

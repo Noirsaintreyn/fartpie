@@ -1,0 +1,25 @@
+rule,mean,t,n,ok
+15:30 -> 16:00 with the day (09:30 -> 15:30),-0.7764268828098615,-1.1210431898465936,2961,False
+15:45 -> 16:00 with the day,-0.17359000337723743,-0.31389328497334656,2961,False
+"15:30 -> 16:00 with the day, |move| top third",-0.44400187441424555,-0.30516105011247474,1067,False
+"  same, up days only (long)",-1.620644599303136,-0.9254965661291059,574,False
+"  same, down days only (short)",0.9259634888438134,0.3857506206204526,493,False
+(a) OPEX week long Mon open -> Fri close [all months],-7.584482758620689,-0.28115561632094593,145,False
+(b) week after OPEX short [all months],-72.51896551724138,-2.953038743153486,145,False
+(c) OPEX Friday: fade 09:30 -> 12:00 from 12:00 -> 16:00 [all months],-19.429310344827588,-3.2655288512946896,145,False
+(a) OPEX week long Mon open -> Fri close [quad-witching months],0.984375,0.020821292969897754,48,False
+(b) week after OPEX short [quad-witching months],-48.348958333333336,-1.1148759312781542,48,False
+(c) OPEX Friday: fade 09:30 -> 12:00 from 12:00 -> 16:00 [quad-witching months],-19.421875,-1.6958644678431736,48,False
+quad-witching Fridays (S&P rebalance; Dec = NDX reconstitution),-1.140625,-0.14145409600278688,48,False
+Russell reconstitution day,37.645833333333336,2.4056599008691815,12,True
+reference: the same fade on all other days,-3.3364091065884787,-2.6102541579654477,2899,False
+last trading day of the month,-7.151724137931034,-0.6612924676721115,145,False
+first 3 trading days of the month,9.735532407407407,1.5379009167207975,432,True
+reference: all other days,-0.17365771812080538,-0.06270072804460929,2384,False
+cross of the 50-day SMA (216 crosses),5.202192982456141,0.9703895540731868,570,False
+cross of the 100-day SMA (153 crosses),-3.7246376811594204,-0.6041247068662832,414,False
+cross of the 200-day SMA (61 crosses),-7.903273809523809,-0.6819824012083008,168,False
+"<= -3% day: continue SHORT, next 09:30 -> 10:30",2.056338028169014,0.16293036888190554,71,False
+"<= -3% day: continue SHORT, next 10:30 -> 16:00",-38.144366197183096,-2.3623974247377753,71,False
+">= +3% day: continue LONG, next 09:30 -> 10:30",-18.36413043478261,-1.0481721886063644,46,False
+">= +3% day: continue LONG, next 10:30 -> 16:00",12.652173913043478,0.5879119138016736,46,False
