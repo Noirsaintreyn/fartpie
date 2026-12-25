@@ -5079,3 +5079,22 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
   +0.54% vs +0.43%, noisy, 2026 -2.47%). Implied daily move / risk ranks worse than the forecast (lc15 -0.10%, lc1h +0.03%).
  READ: what separates movers from fake-outs is follow-through (a directional question), and the deeper the break the fewer fake-outs, exactly offset by the bigger stop. Vol and IV
  LEVELS size the swing; they don't pick the side. Next directional candidates: option skew (call vs put IV, from the ThetaData chains, 40 names), sector / peer co-flips.
+
+872 (Dec 24 2026, Rey: "try it"). OPTION SKEW as the DIRECTIONAL part of IV, vs the post-flip JUMP. Earlier, 355 (23 names, all flips, day-lagged skew level, trade return): steeper skew
+ +0.37% / +0.35% (t 1.7), not significant, opposite to its declared sign. New here: the expected-move top fifth, the JUMP / fake-out split (841), skew CHANGE into the flip.
+ Per name per day from the ThetaData EOD chains (39 names, 2018-01 -> 2026-10): the expiry nearest 30 days (10-60 DTE), mid quotes, spot from put-call parity (split-proof), BS implied
+ vols of OTM options (r = 3-month T-bill), interpolated at 25-delta: RR25 = IV(25d call) - IV(25d put) (higher = calls bid relative to puts), ATM IV, call share of option volume.
+ At a flip (prior day's EOD only): RR25 level, its 5-day change dRR5, ATM 5-day change, call-share z vs 60 days. Hypothesis: skew moving toward calls into a bull flip = the options
+ market leans the same way = more follow-through. Tests on lc 15m / 1h (names with chains): JUMP rate and money by quintile, by period; P(JUMP) AUC with vs without; skip the
+ lowest fifth vs a stricter cutoff. Adopt if the skew read beats stricter in both large-cap books and most non-bear periods.
+872 RESULTS (xs/report_872.log, 872b.log, 872c.log; data /home/claude/data867/skew872.pkl, 76,513 name-days, 39 names). SKEW CHANGE is the first options read with a consistent
+ sign on flip money; it does not raise the jump RATE, and the book still fails.
+ dRR5 (25-delta risk reversal change over the 5 days before the flip; put-ward = options leaning against the bull flip), per trade, put-ward fifth / middle / call-ward fifth:
+  large-cap book candidates (24 names, 7,381) +0.10 / +0.48 / +0.59% (call > put 6/8 yrs; train 19-21 +0.55 vs +0.40, test +0.60 vs +0.02);
+  lc15 all flips -0.01 / +0.02 / +0.15% (7/9); lc15 top fifth -0.25 / +0.17 / +0.60% (6/9; train +0.84 vs -0.75, test +0.40 vs +0.16);
+  lc1h all flips +0.01 / +0.43 / +0.54% (6/9; train reversed +0.34 vs +0.44, test +0.64 vs -0.21); lc1h top fifth -0.60 / +1.01 / +1.19% (5/9, 504 flips).
+  Gate vs stricter (top fifth): lc1h skip put-ward fifth +1.18 vs +0.52% (6/7); lc15 +0.27 vs +0.26 (2/7). Jump rate by dRR5 flat (lc15 top fifth 55 / 54 / 44 / 44 / 52%).
+ Skew LEVEL: the most put-skewed fifth is the worst in the top fifth (lc15 -0.14%, lc1h -2.50%) but with MORE jumps (58-59%): not monotone, not consistent. dATM5 (IV rising into the
+  flip): more jumps (7/7 yrs, all flips) and the worst money in its top fifth = 870's spent vol again. P(JUMP) AUC lc15 top fifth .552 -> .559.
+ BOOK (live rules; 24 of 54 names can be skipped): skip the trailing put-ward 20% +33.6% Sh 1.70 DD -21.7% (vs +34.2% / 1.73 / -15.6%), 10% +31.4%: FAIL (skipped candidates still
+  average +0.15-0.18%). Use: a channel tag ("options skew moved against the flip") on lc 15m / 1h, from live chains (Webull), forward-logged.
