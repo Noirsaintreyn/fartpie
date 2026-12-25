@@ -258,6 +258,15 @@ def score_bars(book, tf, tk, q, i=None, M=None):
                 if new: fh.write('scored,book,tk,tf,flip,close,run,top,n,weak,flags,unknown\n')
                 fh.write(f"{_now():%Y-%m-%d %H:%M},{book},{tk},{tf},{t},{r['close']:.5g},{r['run']:.5f},{int(r['top'])},{w['n']},{int(w['weak'])},{'|'.join(w['flags'])},{'|'.join(w['unknown'])}\n")
         except Exception as e: log('weak check', tk, tf, str(e)[:80])
+    if r and book == 'lc':                                                 # Dec 25 2026 (research 882): options reads, forward-logged on every large-cap scored flip
+        try:
+            import option_models as OM; o = OM.flags_all(tk); r['opt'] = o
+            if o:
+                f = os.path.join(LIVE, 'expmove_opt.csv'); new = not os.path.exists(f); b = lambda v: '' if v is None else int(v)
+                with open(f, 'a') as fh:
+                    if new: fh.write('scored,tk,tf,flip,close,run,top,opt_date,pc,skw,chm,skm\n')
+                    fh.write(f"{_now():%Y-%m-%d %H:%M},{tk},{tf},{t},{r['close']:.5g},{r['run']:.5f},{int(r['top'])},{o['date']},{b(o['pc'])},{b(o['skw'])},{b(o['chm'])},{b(o['skm'])}\n")
+        except Exception as e: log('options flags', tk, tf, str(e)[:80])
     if r and book == 'lc':
         try:
             f = os.path.join(LIVE, 'expmove_scores.csv'); new = not os.path.exists(f)
@@ -294,7 +303,7 @@ def caption(book, tk, tf, r, last=None, stop=None, extra='', lev=None):
             f"Forecast run to the vector exit{' (' + r['model'] + ')' if r.get('model') == 'NN + BiLSTM' else ''}: {r['run']:+.1%} (top fifth of the last 12 months: >= +{r['cut_run']:.1%}, {r['n']} flips)"
             + (f" \u00b7 ridge {r['ridge_run']:+.1%}" if r.get('ridge_run') is not None else '') + ".\n" + px
             + f"Research: {r['stats']}. The forecast ranks how far the move runs, not whether the trade makes money."
-            + (f"\n{weak_line(book, tf, r)}" if weak_line(book, tf, r) else '') + (f"\n{extra}" if extra else ''))
+            + (f"\n{weak_line(book, tf, r)}" if weak_line(book, tf, r) else '') + (f"\n{opt_line(book, tf, r)}" if opt_line(book, tf, r) else '') + (f"\n{extra}" if extra else ''))
 
 
 def chan():
@@ -497,6 +506,15 @@ def weak(book, tf, q, i, d, spy=None, run=None):
         else: dist = (nx[1] + BREAK_ATR * nx[2]) / c - 1; F['expected move short of the next-timeframe trigger'] = bool(dist > 0 and run / max(dist, 1e-4) < cut['reach'])
     n = sum(v is True for v in F.values())
     return dict(n=n, flags=[k for k, v in F.items() if v is True], unknown=[k for k, v in F.items() if v is None], weak=bool(n >= 2 and (book, tf) in WEAK_TAG))
+
+
+def opt_line(book, tf, r):
+    """Dec 25 2026 (research 882): on the big-move model's top-fifth flips only put-heavy put/call volume on large-cap 15m raised the jump rate AND the money
+    (jump 53% vs 50%, 6/7 yrs; +0.29% vs +0.21% to the vector exit, 5/7). Skew, charm and skew-moving did not (lower money); on 1h every options flag did worse. Shown only where it passed;
+    all four are forward-logged to live/expmove_opt.csv."""
+    o = r.get('opt')
+    if book != 'lc' or tf != '15m' or not o or not o.get('pc'): return ''
+    return f"\U0001f7e3 OPTIONS: put/call volume put-heavy (close {o['date']}). Research 882: top-fifth 15m flips with it jumped 53% vs 50% (6/7 yrs), +0.29% vs +0.21% to the vector exit. Being forward-tested."
 
 
 def weak_line(book, tf, r):

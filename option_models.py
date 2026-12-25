@@ -81,6 +81,22 @@ def tags(tk, track='15m', max_age_days=5):
     except Exception as e:
         print(f'  ! option_models tags {tk}: {str(e)[:60]}'); return []
 
+def flags_all(tk, max_age_days=5):
+    """Dec 25 2026 (research 882): every per-trade options read at once for the big-move channel -> dict or None. pc = put/call volume z > 1 or pct >= 2/3 (as tags);
+    skw = skew pct >= 2/3 (put-skewed); chm = charm pct >= 2/3; skm = 5-day skew change in its own bottom fifth (skew moving toward calls). Prior close; never raises."""
+    try:
+        if tk not in NAMES: return None
+        r = ranks(tk)
+        if not r or (pd.Timestamp.now() - pd.Timestamp(r['date'])).days > max_age_days: return None
+        out = dict(date=r['date'], pc=bool((r.get('pc_z') is not None and r['pc_z'] > 1) or (r['pc_vol'] is not None and r['pc_vol'] >= 2 / 3)), skw=None, chm=None, skm=None)
+        if tk not in ALLEXP:
+            h, _ = history(tk); d5 = h['skew'].astype(float).diff(5); last = d5.iloc[-1]; prev = d5.iloc[-253:-1].dropna().values
+            out['skw'] = None if r['skew'] is None else bool(r['skew'] >= 2 / 3); out['chm'] = None if r['charm'] is None else bool(r['charm'] >= 2 / 3)
+            out['skm'] = bool((prev < last).mean() <= .2) if len(prev) > 30 and pd.notna(last) else None
+        return out
+    except Exception as e:
+        print(f'  ! option_models flags_all {tk}: {str(e)[:60]}'); return None
+
 LABEL = dict(NEG='NEG γ', PCV='P/C VOL', PCZ='P/C VOL z>1', SKW='SKEW', CHM='CHARM')
 
 def update():
