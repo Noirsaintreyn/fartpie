@@ -1,0 +1,14 @@
+coverage (non-missing share): {'PCVP': 0.94, 'SKWP': 0.41, 'CHMP': 0.41, 'dSKW5': 0.43} | names with skew 23 with pc_vol 54
+
+book candidates with options rows: 96% (pc_vol), 53% (skew)
+coverage of book candidates: opt_feat skew 53% | chain put skew 43% | union 53%
+  R0 options ratio (live)                              trades  3674 | CAGR +34.2% Sh 1.73 DD exit-only -15.6% | DD marked daily -21.1% | 19-21 +49.9% 22-23 +22.4% 24-26 +30.2%
+  R6 ratio + put-skewed (23 names)                     trades  3732 | CAGR +35.7% Sh 1.82 DD exit-only -15.8% | DD marked daily -19.0% | 19-21 +56.7% 22-23 +21.2% 24-26 +30.2% | 740: eras 1/3 P 75% fail | WHOLE-BOOK: no
+  R6b ratio + chain put skew (38)                      trades  3745 | CAGR +35.2% Sh 1.79 DD exit-only -19.3% | DD marked daily -19.3% | 19-21 +55.9% 22-23 +23.1% 24-26 +28.0% | 740: eras 2/3 P 64% fail | WHOLE-BOOK: no
+  R6c ratio + put skew (union)                         trades  3732 | CAGR +35.7% Sh 1.82 DD exit-only -15.8% | DD marked daily -19.0% | 19-21 +56.7% 22-23 +21.2% 24-26 +30.2% | 740: eras 1/3 P 75% fail | WHOLE-BOOK: no
+  R6t ratio + put tilt (38)                            trades  3762 | CAGR +35.0% Sh 1.78 DD exit-only -17.9% | DD marked daily -21.0% | 19-21 +52.4% 22-23 +24.0% 24-26 +29.4% | 740: eras 2/3 P 62% fail | WHOLE-BOOK: no
+exact era CAGR and how many taken trades differ from the live book, by era:
+  R6: 19-21 +56.720% vs +49.915% | 22-23 +21.188% vs +22.445% | 24-26 +30.152% vs +30.237%
+  R6b: 19-21 +55.902% vs +49.915% | 22-23 +23.148% vs +22.445% | 24-26 +28.024% vs +30.237%
+  R6t: 19-21 +52.447% vs +49.915% | 22-23 +24.035% vs +22.445% | 24-26 +29.360% vs +30.237%
+  skew coverage of candidates by year: {2019: 0.59, 2020: 0.62, 2021: 0.67, 2022: 0.6, 2023: 0.57, 2024: 0.48, 2025: 0.52, 2026: 0.33}

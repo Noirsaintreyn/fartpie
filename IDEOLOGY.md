@@ -5249,3 +5249,17 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
 879b RESULTS (xs/report_879b.log): FAIL. lc15m chain names: skipping the most call-tilted fifth keeps JUMP 52.1% vs stricter 50.9% but keeps fewer big runs (78% vs 81%); more JUMPs 3/7 yrs,
  more big runs 2/7. Ratio universe: 54.6% vs 52.8%, big runs 75% vs 74%, 3/6 and 2/6. lc1h (info): 49.1% vs 48.7%, big runs 77% vs 68% (4/6); ratio universe 2/5. The skew-tilt effect in the
  879 quintile table is real in direction but too small to beat simply being stricter on the forecast.
+
+880 (Dec 25 2026, Rey: "I thought put/call skew improved the flips"). It does per trade (874/875/879: put-heavy volume, put-skewed level, call-ward skew change, high charm all better,
+ 6-8 of 8 years). 875 judged the R6 book (same-bar order = ratio + put-skewed) by the 740 rule and called it a near miss; Rey's standing rule for long-only books (Dec 10 / Dec 17) is
+ WHOLE-BOOK return / risk, and worse in bad years (2018, 2022) is alright. Decision rule here: BETTER OVERALL = Sharpe up, CAGR not lower, max DD marked daily not worse; an era containing
+ 2022 may be worse. 740 verdict reported alongside. Orderings (no skips; neutral 0.5 where a name has no data):
+  R0 ratio (live) | R6 ratio + put-skewed (opt_feat skew, 23 names, as 875) | R6b ratio + put skew level from the chains (IVP25 - ATM, own 252-day pct, 38 names)
+  R6c ratio + put skew: opt_feat where present else chain (union) | R6t ratio + put tilt (1 - pct of CSKEW - PSKEW, 38 names: puts bid AND calls flat, from 879)
+880 RESULTS (xs/report_880.log). Coverage: chain put skew reaches 43% of book candidates, the opt_feat skew 53%; the union adds nothing (R6c = R6).
+ R0 live +34.2% Sh 1.73 DD -15.6% / -21.1% marked. R6 ratio + put-skewed +35.7% Sh 1.82 DD -15.8% / -19.0%; eras 19-21 +56.72 vs +49.92, 22-23 +21.19 vs +22.45, 24-26 +30.15 vs +30.24.
+ R6b chain put skew (38) +35.2% Sh 1.79 DD -19.3% / -19.3% (24-26 +28.02 vs +30.24). R6t put tilt +35.0% Sh 1.78 DD -17.9% / -21.0% (24-26 +29.36).
+ Declared whole-book rule: R6 misses only because 24-26 is 0.09 pt lower (a tie); Sharpe, CAGR and marked DD are all better and the one clearly worse era contains 2022.
+ The whole gain is 2019-21; 24-26 is flat. Per trade (875) the put-skew level lift is mostly train (+0.85 vs +0.36) and fades in test (+0.42 vs +0.39), while put-heavy volume
+ (+0.51 vs +0.17) and charm (+0.47 vs +0.14) hold in test; skew coverage of candidates falls from ~60% (2019-23) to 48 / 52 / 33% (2024 / 25 / 26).
+ (The swapped-trade counts printed by the add-on were a bug - book() returns positions, not labels - and are removed from the log.)
