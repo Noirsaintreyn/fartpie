@@ -5320,3 +5320,26 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
 883b RESULTS (xs/report_883b.log). After the fix -> 15:45, REL flow: ALIGNED n 17 +78.8 pts (median +27.3, win 76%; train +25.3 n 7, test +116.2 n 10) vs AGAINST n 10 -39.1 vs other days
  n 496 +7.7 = PASS by the declared rule, but tiny (about 2 flips a year; 2022's 3 flips are +894 of +1,340 total; without 2022 +32 pts over 14). Morning flips aligned with the SPY-MTD
  flow: +9.2 (train -27.7) = fail; morning flips AGAINST either flow are bad (-46 / -33 pts, n 14 / 17).
+
+883c (Rey: "use lse or yfinance - but does this also give us leads"). yfinance daily 2010+ (EURUSD, GBPUSD, USDJPY, DXY, DAX, EuroStoxx50, Nikkei, FTSE, SPY, ACWX, EFA), hourly FX 2024-03+.
+ (a) HIS FX LEG: REL_X = SPY MTD (USD) - home index MTD (local currency) through LD-1's close, per pair: EUR (EuroStoxx50), GBP (FTSE), JPY (Nikkei). Prediction: US outperformed -> hedgers
+     sell USD at the fix -> the home currency rises on LD. Rule = long the home currency if REL_X > 0, short if < 0, LD-1 close -> LD close, in bps; DXY with REL = SPY - ACWX (short DXY if > 0).
+     Eras 2010-14 / 2015-18 / 2019-21 / 2022-26 (his chart: worked to 2022, broke after). Hourly 2024-03+: EURUSD 10:00 -> 16:05 London and 16:05 -> 21:00 on LD.
+ (b) LEADS on NQ, month-ends 2014-01 .. 2026-01 with REL from yfinance (SPY - ACWX, total return): the afternoon leg (fix -> close, REL rule) and the morning leg (open -> fix, SPY-MTD rule)
+     split by QUARTER-END (Mar / Jun / Sep / Dec: bigger rebalancing) vs other months, by |REL| tercile (trailing 36-month cut), and REL in local currency (SPY - EuroStoxx50) vs USD.
+ (c) LEAD on stocks: lc 15m / 1h bull flips entering AFTER the fix on LD, by REL sign (REL < 0 = flow buys US into the close) vs afternoons (after 11:00) on other days; net to the vector exit.
+ Read as leads (direction + consistency by era), not adoption tests; anything that looks usable gets its own declared test.
+883c RESULTS (xs/report_883c.log).
+ (a) FX LEG: EUR vs EuroStoxx50 on LD +7.4 bps / event (t 2.08, win 57%, n 204), positive in all 4 eras (+2.9 / +16.2 / +3.2 / +7.4; no post-2022 break in this daily version), and it gives
+   back -6.2 bps on LD+1 (t -1.6) = a temporary fix flow. GBP +2.3, JPY +3.3, DXY -1.9 bps: nothing. Hourly EURUSD 2024+ (n 33): +6.6 bps into the fix.
+ (b) NQ 2014-2026 (145 month-ends): afternoon fix -> close with REL in USD +22.9 pts (t 2.71, win 63%), positive in all 5 eras; QUARTER-ENDS +32.5 vs other +18.2; BIG |REL| (top third,
+   trailing cut) +59.6 vs rest +7.5. REL in LOCAL currency (vs EuroStoxx50): +2.9 (nothing) -> the afternoon flow follows USD-measured US-vs-world weight drift (global / ACWI-benchmarked
+   allocators rebalancing into the US close), not the FX hedge. Morning open -> fix with SPY MTD +14.8 pts (t 2.42), positive in every era, but only outside quarter-ends (+23.5 vs -2.7).
+ (c) stocks after the fix: 15m nothing (+0.03 / +0.11 vs +0.01%); 1h REL > 0 +1.72% (n 77) vs +0.36% = against the mechanism, too few -> no lead.
+883d (lead check, declared here): is the afternoon leg index-review flow? Split by MSCI review months (Feb / May / Aug / Nov, implemented at the close of the last business day),
+ quarter-ends (Mar / Jun / Sep / Dec) and other months (Jan / Apr / Jul / Oct), all and big-|REL| only.
+883d RESULTS (xs/report_883d.log). Afternoon REL rule by month type: MSCI review months +28.1 pts (n 48, win 65%; big |REL| +69.4, n 15), quarter-ends +32.5 (n 48; big |REL| +93.8, n 12, win 83%),
+ other months +8.4 (n 49; big +24.8). Big |REL| all months +59.6 pts (n 43, win 67%), positive in every era and growing: 14-16 +7.1, 17-19 +28.6, 20-21 +30.4, 22-23 +124.3, 24-26 +113.1.
+ LEAD: benchmark / index rebalancing at the close, sized by the USD weight drift of the US vs the world, concentrated in quarter-ends and MSCI review months, bigger since 2022.
+ Next declared tests: (1) NQ prop: big-|REL| month-end afternoons as a gate / size boost for aligned vector flips (LucidFlex sim); (2) the index-event calendar on NQ with the vector
+ (S&P quarterly rebalance Fridays, Russell reconstitution, Nasdaq-100 annual reconstitution / special rebalances, MSCI review closes).
