@@ -5122,3 +5122,18 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  Book orderings: R4a ratio + call-heavy first +28.2% Sh 1.46, DD -24.7% / marked -50.4%; R4b ratio + put-heavy first +30.0% Sh 1.57, -17.3% / -21.4% (base +34.2% / 1.73 / -15.6% /
   -21.1%): both FAIL. With chains for only 23 of 54 names, blending any option read into the same-bar order displaces high-ratio names without chains.
  Shorts (bear flips, after 2 bp): lc15 -0.16%, lc1h -0.36%; options agreeing (put-ward skew change AND put-heavy volume) -0.32% / -0.45% (negative 7-8 of 9 yrs). No short leg.
+
+875 (Dec 24 2026, Rey: "we pulled options data for mostly every stock, check again"). FULL COVERAGE: live_data/opt_feat_seed (Theta-built, the live option_models seed, updated daily
+ from Webull chains): 54 names, 2018 -> Oct 2026, daily gex, pc_vol (put / call volume, <= 45 DTE), skew (OTM put IV 93-97% minus OTM call IV 103-107%, 14-45 DTE; HIGH = put-skewed),
+ charm. Prior close only. Inputs: PCVP / SKWP / CHMP = percentile in the name's own trailing 252 days (as the live tags), dSKW5 = 5-day skew change (negative = toward calls, 872's lead).
+ (1) Per trade by fifth on the book candidates and lc 15m / 1h flips, by year.  (2) BOOK same-bar orderings (no skips), verdict + DD marked daily:
+  R5 ratio + PCV (put-heavy first) | R6 ratio + SKW (put-skewed first) | R7 ratio + call-ward skew change | R8 ratio + PCV + call-ward skew change | R9 rolling ridge (24 months) on
+  ratio, PCVP, SKWP, CHMP, dSKW5.
+875 RESULTS (xs/report_875.log). Coverage: put / call volume for all 54 names (94% of rows); skew and charm still only for 23 (the other 31 seed names carry put / call volume only).
+ Per trade, top vs bottom fifth (own-history percentile, prior close):
+  PCVP (put-heavy): book candidates +0.62% vs +0.21% (7/8 yrs; train +1.02 vs +0.37, test +0.51 vs +0.17); lc1h +0.72 vs +0.29% (7/9); lc15 +0.08 vs -0.07% (7/9).
+  CHMP (charm high, 23 names): book +0.56 vs +0.25% (8/8 yrs; test +0.47 vs +0.14). SKWP (put-skewed): book +0.53 vs +0.38% (6/8), top two fifths best.
+  dSKW5 (this skew = put - call, so LOW = moved toward calls): book +0.77% vs +0.14% (call-ward better 6/8), confirming 872.
+ BOOK orderings (no skips), base +34.2% Sh 1.73 DD -15.6% exit / -21.1% marked: R6 ratio + put-skewed +35.7% Sh 1.82 DD -15.8% / -19.0% (19-21 +56.7 vs +49.9, 22-23 +21.2 vs +22.4,
+  24-26 +30.2 vs +30.2; eras 1/3, P 75%): NEAR MISS, fails the 740 rule. R5 ratio + put-heavy volume +28.9% / 1.52 / -18.5% / -20.9% fail; R7 call-ward change +25.6% fail; R8 +25.2% fail;
+  R9 rolling ridge +23.1% fail. Per-trade lifts do not survive the slot competition except R6.
