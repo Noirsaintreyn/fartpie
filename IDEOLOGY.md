@@ -5062,3 +5062,20 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
   +0.03 / -0.07 / -0.34 on lc1h. Volatility measures are sign-blind: they forecast bigger swings both ways, not follow-through.
  870b gate (skip the top fifth of HAWK, trailing cut): lc1h kept +1.12% vs stricter +0.95% (5/7; train +1.58 vs +1.35, test +0.85 vs +0.71); HAWK or IV +1.18 vs +0.94 (5/7);
   lc15 +0.32 vs +0.32 (4/7, test slightly worse); sc1h / sc4h fail (1/6, 1/5). IV-only on lc1h (469 flips): +1.11 vs +0.50 (4/6). Passes 1 of 4 books: candidate 6th weak flag for lc 1h.
+
+871 (Dec 24 2026, Rey: "the flip gives the bias, so the volatility is for the jump; our biggest problem is we have the flips but can't decide which flips move ... find the biggest
+ move with a better IV model"). 870 showed vol forecasts swing SIZE both ways, not follow-through. Two ways a vol / IV model can still pick the moves that pay:
+ (A) IV AS THE SIZE MODEL: IV is forward-looking (prices events) where RV is backward-looking. On the 26 IV names (lc 15m / 1h, 2018 -> Dec 2025): ridge on log(1+run), base vs base +
+     IV inputs (IV, IV/RV20, 5-day IV change, IV z) vs IV replacing the RV inputs; rho and top-fifth money by year.
+ (B) REWARD / RISK: a fake-out costs the initial risk (flip close -> vector stop = level - 0.35 ATR, as 841), a jump pays the run. With the hit rate near 50% everywhere, EV ~ W - L, so
+     rank by RR = forecast run / initial risk (and the IV version: daily implied move / risk). Top fifth by RR vs by forecast: money at the flip and C2, fake-out rate and cost, by
+     period; and RR quintiles inside the forecast's top fifth vs a stricter cutoff. Adopt if RR ranking beats the forecast alone in >= 3/4 books and most non-bear periods.
+871 RESULTS (xs/report_871.log). Both FAIL; the market balances follow-through against stop distance.
+ (B) Ranking by forecast / risk loses everywhere (top fifth lc15 -0.00% vs +0.24%, 0/7; lc1h +0.20 vs +0.92, 0/7; sc1h +1.68 vs +4.21; sc4h +4.18 vs +14.27): high-RR flips are
+  marginal breaks with tight stops and fake out MORE (inside the top fifth, by RR fifth: lc15 37 / 44 / 50 / 52 / 63%, lc1h 37 -> 60%, sc1h 44 -> 58%). Deep breaks fake out less
+  but their fake-outs cost more (lc15 -3.70% vs -1.24%; lc1h -6.68% vs -2.14%): money is flat across RR (lc15 +0.09 / +0.30 / +0.31 / +0.41 / +0.07%). Forecast - risk ~ the
+  forecast (lc15 5/7, +0.23 vs +0.24). Skip the lowest-RR fifth vs stricter: 3/7, 3/7, 2/6, 3/5.
+ (A) IV in the size model (18 names with IV and flips): rho lc15 .357 -> .356 (+IV) / .358 (IV instead of RV); lc1h .257 -> .254 / .264; top-fifth money unchanged (lc1h IV-instead
+  +0.54% vs +0.43%, noisy, 2026 -2.47%). Implied daily move / risk ranks worse than the forecast (lc15 -0.10%, lc1h +0.03%).
+ READ: what separates movers from fake-outs is follow-through (a directional question), and the deeper the break the fewer fake-outs, exactly offset by the bigger stop. Vol and IV
+ LEVELS size the swing; they don't pick the side. Next directional candidates: option skew (call vs put IV, from the ThetaData chains, 40 names), sector / peer co-flips.
