@@ -5472,3 +5472,29 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  run-up +0.85% (42), after +1.19% (52), other +0.13%.
  READ: the forced-buying price impact lands overnight at the announcement (not tradable from flat); the run-up is gone since 2022; the post-effective giveback is the consistent piece.
  For the small-cap book the matching forced flow is the Russell reconstitution (Russell 2000 / Microcap adds), which needs FTSE Russell's addition lists.
+
+890 (Dec 25 2026, Rey: "let's focus on modeling the prop firm eval correctly" + a plan for a versioned historical rulebook, Topstep 2020-2026 and MFFU Sep 2023-2026).
+ RULEBOOK xs/prop_rules.py (50K), every version with effective dates, sources and per-field confidence: Topstep 2-step (to Sep 27 2021; EOD-check TMD, $1,000 hard DLL, Step 1 min 5,
+ Step 2 min 10 + weekly loss + FOMC rule), + Step 2 consistency (Sep 28 2021), no news / weekly (Sep 4 2022), 1-step soft DLL (Jul 21 2023; EOD floor, real-time breach, 50%), TopstepX
+ no DLL (Jul 7 2025), 55% consistency (Feb 5 2026); MFFU Starter / Expert (Sep 2023 - Jul 21 2025), Core / Rapid / Pro (Jul 22 2025), Builder, Rapid EOD (2026, what-if only).
+ ENGINE xs/prop_eval_engine.py: per-5m-bar path inside every trade (favourable extreme before adverse = worst case for trailing), intraday vs EOD trailing vs EOD-only check,
+ lock at start, hard / soft DLL, weekly loss (off once the floor locks), consistency (best day <= pct x profit), min days, contract caps, FOMC flat 13:59 for the news-rule versions,
+ multi-step evals, resets; unit tests pass (intraday trailing fails a path EOD trailing survives, EOD-check survives an intraday dip a real-time check fails, soft DLL, consistency).
+ TRADES: the current prop algo (profit algo + rules algo C + TPO) cannot be rebuilt here (gex_walls_nq.csv and the rules dataset are missing), so the run uses the NY AM 15m vector
+ leg with VECTOR exits (866; 629 trades Nov 2017 - Jan 2026, +13.4 pts / trade). Starts every 5th trading day Feb 2018 - Oct 2025; 3 / 5 / 10 MNQ.
+ REPORT: one eval bought -> share passed / failed / still running at 30 / 60 / 90 days, failure causes; with resets -> passed within 90 days and resets used; eras train 2019-21 /
+ test 2018 + 2022-25. AS-WAS = the rules in force at each start date; WHAT-IF = every version on every start (rulebooks compared on the same markets); sensitivities for the LOW fields;
+ LucidFlex as in 794 as the sanity reference.
+890 RESULTS (xs/report_890.log; 394 starts Feb 2018 - Oct 2025; NY AM 15m vector leg, VECTOR exits). CHECKS: engine unit tests pass; every trade's 5m path ends at its recorded result;
+ the LucidFlex reference through the new engine (5 MNQ) passes 30% of one-eval starts within 90 days in 2019-21 and 18% in the test years = the old 794 sim (30% / ~19%).
+ WHAT-IF at 5 MNQ, one eval bought, passed / failed / still running at 90 days (then pass within 90 days with resets):
+   Topstep 2-step (all three 2-step versions) 2% / 88% / 10% (2-5%) - the $1,000 hard daily loss on open P&L ends 90% of attempts; the 2-step era is effectively unpassable for this leg.
+   Topstep 1-step soft DLL 25% / 60% / 15% (40%); TopstepX no DLL 26% / 61% / 12% (48%); 55% consistency 27% / 61% / 12% (49%).
+   MFFU Starter 32% / 57% / 10% (55%) - no eval consistency, 1 day min; Expert ($4,000) 26% / 61% (53%); Core = Rapid = Pro = TopstepX (same rules) 26% / 61% (48%);
+   Builder (soft $1,000 DLL, no consistency) 33% / 58% / 9% (58%) = best; Rapid EOD (30% consistency, 4 days) 7% / 63% / 30% (15%) = worst; LucidFlex 23% / 69% (38%).
+   Train 2019-21 vs test 2018 + 2022-25 (one eval, 90 days): Topstep 1-step 31-34% vs 21-22%; MFFU Starter 38% vs 29%; Builder 39% vs 29%.
+ AS-WAS (rules in force at each start): Topstep 2018 - Jul 2023 2-step 0-5%; 1-step (Jul 2023 - Jul 2025) 15% (35% with resets); MFFU Starter (Sep 2023 - Jul 2025) 24% (53% with resets),
+   Expert 14% (63% with resets); Core / Rapid / Pro (Jul 2025 - Oct 2025, 15 starts) 13% (47%).
+ SENSITIVITY (LOW fields, 5 MNQ): MFFU Starter DLL hard instead of soft 22% (vs 32%) - matters; MFFU Rapid INTRADAY trailing instead of EOD 21% (vs 26%), 30-day fails 53% vs 39% - matters;
+   Topstep 2-step weekly loss $1,000 or real-time breach: no change (the DLL dominates); TopstepX with the optional DLL = the soft-DLL version (25%).
+ SIZE: 3 MNQ passes fewer within 90 days but fails far less early (Topstep 1-step 30-day fails 10-14% vs 31-39% at 5 MNQ); 10 MNQ passes about the same share and burns more resets.

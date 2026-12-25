@@ -1,0 +1,120 @@
+
+==================== 3 MNQ (6 $/pt) ====================
+AS-WAS: the rules in force on each start date (one eval bought; then with resets inside 90 days)
+  Topstep combine (all)                          n 394 | 30d pass   2% fail  22% run  76% | 60d pass   5% fail  43% run  52% | 90d pass   8% fail  56% run  36% | w/ resets: pass in 90d  16%, resets 0.81 | fails: daily loss 55%, max loss 36%, max loss (close) 9%
+     Combine 2-step (pre Sep 28 2021)            n 186 | 30d pass   0% fail   9% run  91% | 60d pass   0% fail  21% run  79% | 90d pass   2% fail  37% run  61% | w/ resets: pass in 90d   2%, resets 0.44 | fails: daily loss 71%, max loss (close) 29%
+     Combine 2-step + Step 2 consistency         n  48 | 30d pass   0% fail  54% run  46% | 60d pass   2% fail  83% run  15% | 90d pass   6% fail  92% run   2% | w/ resets: pass in 90d  17%, resets 1.77 | fails: daily loss 100%
+     Combine 2-step, no news / weekly rule       n  44 | 30d pass   0% fail  34% run  66% | 60d pass   0% fail  55% run  45% | 90d pass   0% fail  66% run  34% | w/ resets: pass in 90d   2%, resets 1.02 | fails: daily loss 100%
+     Combine 1-step, DLL soft                    n  99 | 30d pass   7% fail  26% run  67% | 60d pass  17% fail  59% run  24% | 90d pass  18% fail  73% run   9% | w/ resets: pass in 90d  43%, resets 1.02 | fails: max loss 100%
+     Combine 1-step, TopstepX (no DLL)           n  17 | 30d pass   0% fail  29% run  71% | 60d pass  18% fail  41% run  41% | 90d pass  41% fail  41% run  18% | w/ resets: pass in 90d  41%, resets 0.47 | fails: max loss 100%
+  MFFU starter->rapid (all)                      n 108 | 30d pass   6% fail  35% run  59% | 60d pass  16% fail  59% run  25% | 90d pass  20% fail  71% run   8% | w/ resets: pass in 90d  40%, resets 1.09 | fails: max loss 100%
+     Starter                                     n  93 | 30d pass   6% fail  37% run  57% | 60d pass  15% fail  63% run  22% | 90d pass  16% fail  77% run   6% | w/ resets: pass in 90d  39%, resets 1.22 | fails: max loss 100%
+     Rapid                                       n  15 | 30d pass   0% fail  27% run  73% | 60d pass  20% fail  33% run  47% | 90d pass  47% fail  33% run  20% | w/ resets: pass in 90d  47%, resets 0.33 | fails: max loss 100%
+  MFFU expert->pro (all)                         n 108 | 30d pass   4% fail  35% run  61% | 60d pass   8% fail  59% run  32% | 90d pass  16% fail  74% run  10% | w/ resets: pass in 90d  27%, resets 1.11 | fails: max loss 100%
+     Expert                                      n  93 | 30d pass   4% fail  37% run  59% | 60d pass   6% fail  63% run  30% | 90d pass  11% fail  81% run   9% | w/ resets: pass in 90d  24%, resets 1.24 | fails: max loss 100%
+     Pro                                         n  15 | 30d pass   0% fail  27% run  73% | 60d pass  20% fail  33% run  47% | 90d pass  47% fail  33% run  20% | w/ resets: pass in 90d  47%, resets 0.33 | fails: max loss 100%
+  MFFU core (all)                                n  15 | 30d pass   0% fail  27% run  73% | 60d pass  20% fail  33% run  47% | 90d pass  47% fail  33% run  20% | w/ resets: pass in 90d  47%, resets 0.33 | fails: max loss 100%
+     Core                                        n  15 | 30d pass   0% fail  27% run  73% | 60d pass  20% fail  33% run  47% | 90d pass  47% fail  33% run  20% | w/ resets: pass in 90d  47%, resets 0.33 | fails: max loss 100%
+WHAT-IF: every rule version on every start date (same markets), first attempt + resets
+  Topstep Combine 2-step (pre Sep 28 2021)       n 394 | 30d pass   0% fail  34% run  66% | 60d pass   0% fail  52% run  48% | 90d pass   1% fail  65% run  34% | w/ resets: pass in 90d   2%, resets 1.46 | fails: daily loss 92%, max loss (close) 8%
+  Topstep Combine 2-step + Step 2 consistency    n 394 | 30d pass   0% fail  34% run  66% | 60d pass   0% fail  52% run  48% | 90d pass   1% fail  65% run  34% | w/ resets: pass in 90d   3%, resets 1.44 | fails: daily loss 92%, max loss (close) 8%
+  Topstep Combine 2-step, no news / weekly rule  n 394 | 30d pass   0% fail  34% run  66% | 60d pass   0% fail  53% run  47% | 90d pass   1% fail  65% run  34% | w/ resets: pass in 90d   3%, resets 1.46 | fails: daily loss 92%, max loss (close) 8%
+  Topstep Combine 1-step, DLL soft               n 394 | 30d pass   5% fail  10% run  85% | 60d pass  18% fail  28% run  54% | 90d pass  26% fail  43% run  31% | w/ resets: pass in 90d  37%, resets 0.51 | fails: max loss 100%
+  Topstep Combine 1-step, TopstepX (no DLL)      n 394 | 30d pass   5% fail  14% run  81% | 60d pass  18% fail  30% run  52% | 90d pass  28% fail  43% run  29% | w/ resets: pass in 90d  39%, resets 0.53 | fails: max loss 100%
+  Topstep Combine 1-step, 55% consistency        n 394 | 30d pass   7% fail  14% run  80% | 60d pass  20% fail  30% run  50% | 90d pass  29% fail  43% run  28% | w/ resets: pass in 90d  41%, resets 0.53 | fails: max loss 100%
+  MFFU Starter                                   n 394 | 30d pass   9% fail  14% run  77% | 60d pass  23% fail  30% run  47% | 90d pass  29% fail  43% run  27% | w/ resets: pass in 90d  43%, resets 0.54 | fails: max loss 100%
+  MFFU Expert                                    n 394 | 30d pass   4% fail  14% run  82% | 60d pass  14% fail  30% run  57% | 90d pass  21% fail  43% run  36% | w/ resets: pass in 90d  30%, resets 0.53 | fails: max loss 100%
+  MFFU Core                                      n 394 | 30d pass   5% fail  14% run  81% | 60d pass  18% fail  30% run  52% | 90d pass  28% fail  43% run  29% | w/ resets: pass in 90d  39%, resets 0.53 | fails: max loss 100%
+  MFFU Rapid                                     n 394 | 30d pass   5% fail  14% run  81% | 60d pass  18% fail  30% run  52% | 90d pass  28% fail  43% run  29% | w/ resets: pass in 90d  39%, resets 0.53 | fails: max loss 100%
+  MFFU Pro                                       n 394 | 30d pass   5% fail  14% run  81% | 60d pass  18% fail  30% run  52% | 90d pass  28% fail  43% run  29% | w/ resets: pass in 90d  39%, resets 0.53 | fails: max loss 100%
+  MFFU Builder                                   n 394 | 30d pass   9% fail  10% run  80% | 60d pass  24% fail  28% run  48% | 90d pass  31% fail  42% run  28% | w/ resets: pass in 90d  43%, resets 0.50 | fails: max loss 100%
+  MFFU Rapid EOD                                 n 394 | 30d pass   0% fail  14% run  86% | 60d pass   3% fail  30% run  67% | 90d pass   7% fail  43% run  50% | w/ resets: pass in 90d  11%, resets 0.53 | fails: max loss 100%
+  LucidFlex Flex (794 sim reference)             n 394 | 30d pass   5% fail  10% run  85% | 60d pass  18% fail  30% run  52% | 90d pass  26% fail  45% run  29% | w/ resets: pass in 90d  37%, resets 0.55 | fails: max loss 100%
+
+==================== 5 MNQ (10 $/pt) ====================
+AS-WAS: the rules in force on each start date (one eval bought; then with resets inside 90 days)
+  Topstep combine (all)                          n 394 | 30d pass   2% fail  54% run  45% | 60d pass   4% fail  73% run  23% | 90d pass   7% fail  81% run  13% | w/ resets: pass in 90d  16%, resets 2.30 | fails: daily loss 61%, max loss 28%, max loss (close) 10%
+     Combine 2-step (pre Sep 28 2021)            n 186 | 30d pass   0% fail  35% run  65% | 60d pass   0% fail  60% run  40% | 90d pass   4% fail  74% run  22% | w/ resets: pass in 90d   4%, resets 1.45 | fails: daily loss 76%, max loss (close) 24%
+     Combine 2-step + Step 2 consistency         n  48 | 30d pass   0% fail  90% run  10% | 60d pass   0% fail 100% run   0% | 90d pass   0% fail 100% run   0% | w/ resets: pass in 90d   0%, resets 6.06 | fails: daily loss 100%
+     Combine 2-step, no news / weekly rule       n  44 | 30d pass   0% fail  84% run  16% | 60d pass   5% fail  95% run   0% | 90d pass   5% fail  95% run   0% | w/ resets: pass in 90d  27%, resets 3.57 | fails: daily loss 100%
+     Combine 1-step, DLL soft                    n  99 | 30d pass   6% fail  56% run  38% | 60d pass  13% fail  71% run  16% | 90d pass  15% fail  76% run   9% | w/ resets: pass in 90d  35%, resets 1.61 | fails: max loss 100%
+     Combine 1-step, TopstepX (no DLL)           n  17 | 30d pass   0% fail  71% run  29% | 60d pass  12% fail  88% run   0% | 90d pass  12% fail  88% run   0% | w/ resets: pass in 90d  41%, resets 1.88 | fails: max loss 100%
+  MFFU starter->rapid (all)                      n 108 | 30d pass  14% fail  62% run  24% | 60d pass  21% fail  75% run   4% | 90d pass  22% fail  78% run   0% | w/ resets: pass in 90d  52%, resets 1.93 | fails: max loss 100%
+     Starter                                     n  93 | 30d pass  16% fail  60% run  24% | 60d pass  23% fail  73% run   4% | 90d pass  24% fail  76% run   0% | w/ resets: pass in 90d  53%, resets 1.95 | fails: max loss 100%
+     Rapid                                       n  15 | 30d pass   0% fail  73% run  27% | 60d pass  13% fail  87% run   0% | 90d pass  13% fail  87% run   0% | w/ resets: pass in 90d  47%, resets 1.80 | fails: max loss 100%
+  MFFU expert->pro (all)                         n 108 | 30d pass   9% fail  69% run  22% | 60d pass  14% fail  84% run   2% | 90d pass  14% fail  86% run   0% | w/ resets: pass in 90d  61%, resets 2.31 | fails: max loss 100%
+     Expert                                      n  93 | 30d pass  11% fail  68% run  22% | 60d pass  14% fail  84% run   2% | 90d pass  14% fail  86% run   0% | w/ resets: pass in 90d  63%, resets 2.39 | fails: max loss 100%
+     Pro                                         n  15 | 30d pass   0% fail  73% run  27% | 60d pass  13% fail  87% run   0% | 90d pass  13% fail  87% run   0% | w/ resets: pass in 90d  47%, resets 1.80 | fails: max loss 100%
+  MFFU core (all)                                n  15 | 30d pass   0% fail  73% run  27% | 60d pass  13% fail  87% run   0% | 90d pass  13% fail  87% run   0% | w/ resets: pass in 90d  47%, resets 1.80 | fails: max loss 100%
+     Core                                        n  15 | 30d pass   0% fail  73% run  27% | 60d pass  13% fail  87% run   0% | 90d pass  13% fail  87% run   0% | w/ resets: pass in 90d  47%, resets 1.80 | fails: max loss 100%
+WHAT-IF: every rule version on every start date (same markets), first attempt + resets
+  Topstep Combine 2-step (pre Sep 28 2021)       n 394 | 30d pass   0% fail  65% run  35% | 60d pass   0% fail  81% run  19% | 90d pass   2% fail  88% run  10% | w/ resets: pass in 90d   2%, resets 3.70 | fails: daily loss 90%, max loss (close) 10%
+       by era, passed within 90d (one eval): test 2018+22-25 0% | train 19-21 5%
+  Topstep Combine 2-step + Step 2 consistency    n 394 | 30d pass   0% fail  65% run  35% | 60d pass   1% fail  80% run  19% | 90d pass   2% fail  87% run  11% | w/ resets: pass in 90d   5%, resets 3.68 | fails: daily loss 90%, max loss (close) 10%
+       by era, passed within 90d (one eval): test 2018+22-25 1% | train 19-21 5%
+  Topstep Combine 2-step, no news / weekly rule  n 394 | 30d pass   0% fail  65% run  35% | 60d pass   1% fail  80% run  19% | 90d pass   2% fail  87% run  11% | w/ resets: pass in 90d   5%, resets 3.68 | fails: daily loss 90%, max loss (close) 10%
+       by era, passed within 90d (one eval): test 2018+22-25 1% | train 19-21 5%
+  Topstep Combine 1-step, DLL soft               n 394 | 30d pass   7% fail  31% run  63% | 60d pass  19% fail  50% run  31% | 90d pass  25% fail  60% run  15% | w/ resets: pass in 90d  40%, resets 0.93 | fails: max loss 100%
+       by era, passed within 90d (one eval): test 2018+22-25 21% | train 19-21 31%
+  Topstep Combine 1-step, TopstepX (no DLL)      n 394 | 30d pass   9% fail  39% run  52% | 60d pass  20% fail  55% run  24% | 90d pass  26% fail  61% run  12% | w/ resets: pass in 90d  48%, resets 1.23 | fails: max loss 100%
+       by era, passed within 90d (one eval): test 2018+22-25 22% | train 19-21 34%
+  Topstep Combine 1-step, 55% consistency        n 394 | 30d pass  11% fail  39% run  49% | 60d pass  22% fail  55% run  22% | 90d pass  27% fail  61% run  12% | w/ resets: pass in 90d  49%, resets 1.23 | fails: max loss 100%
+       by era, passed within 90d (one eval): test 2018+22-25 22% | train 19-21 34%
+  MFFU Starter                                   n 394 | 30d pass  20% fail  32% run  48% | 60d pass  29% fail  50% run  21% | 90d pass  32% fail  57% run  10% | w/ resets: pass in 90d  55%, resets 0.98 | fails: max loss 100%
+       by era, passed within 90d (one eval): test 2018+22-25 29% | train 19-21 38%
+  MFFU Expert                                    n 394 | 30d pass  13% fail  39% run  47% | 60d pass  24% fail  55% run  21% | 90d pass  26% fail  61% run  13% | w/ resets: pass in 90d  53%, resets 1.18 | fails: max loss 100%
+       by era, passed within 90d (one eval): test 2018+22-25 21% | train 19-21 35%
+  MFFU Core                                      n 394 | 30d pass   9% fail  39% run  52% | 60d pass  20% fail  55% run  24% | 90d pass  26% fail  61% run  12% | w/ resets: pass in 90d  48%, resets 1.23 | fails: max loss 100%
+       by era, passed within 90d (one eval): test 2018+22-25 22% | train 19-21 34%
+  MFFU Rapid                                     n 394 | 30d pass   9% fail  39% run  52% | 60d pass  20% fail  55% run  24% | 90d pass  26% fail  61% run  12% | w/ resets: pass in 90d  48%, resets 1.23 | fails: max loss 100%
+       by era, passed within 90d (one eval): test 2018+22-25 22% | train 19-21 34%
+  MFFU Pro                                       n 394 | 30d pass   9% fail  39% run  52% | 60d pass  20% fail  55% run  24% | 90d pass  26% fail  61% run  12% | w/ resets: pass in 90d  48%, resets 1.23 | fails: max loss 100%
+       by era, passed within 90d (one eval): test 2018+22-25 22% | train 19-21 34%
+  MFFU Builder                                   n 394 | 30d pass  20% fail  30% run  49% | 60d pass  30% fail  49% run  21% | 90d pass  33% fail  58% run   9% | w/ resets: pass in 90d  58%, resets 0.87 | fails: max loss 100%
+       by era, passed within 90d (one eval): test 2018+22-25 29% | train 19-21 39%
+  MFFU Rapid EOD                                 n 394 | 30d pass   1% fail  39% run  60% | 60d pass   4% fail  56% run  41% | 90d pass   7% fail  63% run  30% | w/ resets: pass in 90d  15%, resets 1.25 | fails: max loss 100%
+       by era, passed within 90d (one eval): test 2018+22-25 7% | train 19-21 7%
+  LucidFlex Flex (794 sim reference)             n 394 | 30d pass   7% fail  34% run  60% | 60d pass  18% fail  57% run  24% | 90d pass  23% fail  69% run   8% | w/ resets: pass in 90d  38%, resets 1.19 | fails: max loss 100%
+       by era, passed within 90d (one eval): test 2018+22-25 18% | train 19-21 30%
+SENSITIVITY (LOW-confidence fields), what-if on all starts:
+  Topstep 2-step weekly loss $1,000              n 394 | 30d pass   0% fail  65% run  35% | 60d pass   0% fail  81% run  19% | 90d pass   2% fail  88% run  10% | w/ resets: pass in 90d   2%, resets 3.71 | fails: daily loss 90%, max loss (close) 9%, weekly loss 1%
+  Topstep 2-step breach in real time             n 394 | 30d pass   0% fail  66% run  34% | 60d pass   0% fail  83% run  17% | 90d pass   2% fail  90% run   8% | w/ resets: pass in 90d   2%, resets 3.75 | fails: daily loss 88%, max loss 12%
+  Topstep TopstepX + optional DLL                n 394 | 30d pass   7% fail  31% run  63% | 60d pass  19% fail  50% run  31% | 90d pass  25% fail  60% run  15% | w/ resets: pass in 90d  40%, resets 0.93 | fails: max loss 100%
+  MFFU Starter DLL hard                          n 394 | 30d pass  15% fail  54% run  31% | 60d pass  20% fail  66% run  13% | 90d pass  22% fail  70% run   8% | w/ resets: pass in 90d  56%, resets 1.83 | fails: daily loss 77%, max loss 23%
+  MFFU Rapid intraday trailing                   n 394 | 30d pass   8% fail  53% run  39% | 60d pass  17% fail  66% run  16% | 90d pass  21% fail  71% run   8% | w/ resets: pass in 90d  49%, resets 1.77 | fails: max loss 100%
+
+==================== 10 MNQ (20 $/pt) ====================
+AS-WAS: the rules in force on each start date (one eval bought; then with resets inside 90 days)
+  Topstep combine (all)                          n 394 | 30d pass   1% fail  85% run  14% | 60d pass   2% fail  94% run   4% | 90d pass   2% fail  97% run   1% | w/ resets: pass in 90d   8%, resets 5.52 | fails: daily loss 72%, max loss 27%, max loss (close) 1%
+     Combine 2-step (pre Sep 28 2021)            n 186 | 30d pass   0% fail  85% run  15% | 60d pass   0% fail  98% run   2% | 90d pass   0% fail 100% run   0% | w/ resets: pass in 90d   0%, resets 5.74 | fails: daily loss 98%, max loss (close) 2%
+     Combine 2-step + Step 2 consistency         n  48 | 30d pass   0% fail 100% run   0% | 60d pass   0% fail 100% run   0% | 90d pass   0% fail 100% run   0% | w/ resets: pass in 90d   0%, resets 10.54 | fails: daily loss 100%
+     Combine 2-step, no news / weekly rule       n  44 | 30d pass   0% fail  93% run   7% | 60d pass   0% fail 100% run   0% | 90d pass   0% fail 100% run   0% | w/ resets: pass in 90d   5%, resets 7.25 | fails: daily loss 100%
+     Combine 1-step, DLL soft                    n  99 | 30d pass   5% fail  72% run  23% | 60d pass   6% fail  83% run  11% | 90d pass   7% fail  88% run   5% | w/ resets: pass in 90d  23%, resets 2.33 | fails: max loss 100%
+     Combine 1-step, TopstepX (no DLL)           n  17 | 30d pass   0% fail  88% run  12% | 60d pass   6% fail  94% run   0% | 90d pass   6% fail  94% run   0% | w/ resets: pass in 90d  41%, resets 2.94 | fails: max loss 100%
+  MFFU starter->rapid (all)                      n 108 | 30d pass  19% fail  74% run   6% | 60d pass  23% fail  76% run   1% | 90d pass  23% fail  77% run   0% | w/ resets: pass in 90d  75%, resets 2.18 | fails: max loss 100%
+     Starter                                     n  93 | 30d pass  23% fail  72% run   5% | 60d pass  26% fail  73% run   1% | 90d pass  26% fail  74% run   0% | w/ resets: pass in 90d  80%, resets 2.09 | fails: max loss 100%
+     Rapid                                       n  15 | 30d pass   0% fail  87% run  13% | 60d pass   7% fail  93% run   0% | 90d pass   7% fail  93% run   0% | w/ resets: pass in 90d  47%, resets 2.73 | fails: max loss 100%
+  MFFU expert->pro (all)                         n 108 | 30d pass  10% fail  85% run   5% | 60d pass  13% fail  87% run   0% | 90d pass  13% fail  87% run   0% | w/ resets: pass in 90d  77%, resets 3.04 | fails: max loss 100%
+     Expert                                      n  93 | 30d pass  12% fail  85% run   3% | 60d pass  14% fail  86% run   0% | 90d pass  14% fail  86% run   0% | w/ resets: pass in 90d  82%, resets 3.09 | fails: max loss 100%
+     Pro                                         n  15 | 30d pass   0% fail  87% run  13% | 60d pass   7% fail  93% run   0% | 90d pass   7% fail  93% run   0% | w/ resets: pass in 90d  47%, resets 2.73 | fails: max loss 100%
+  MFFU core (all)                                n  15 | 30d pass   0% fail  87% run  13% | 60d pass   7% fail  93% run   0% | 90d pass   7% fail  93% run   0% | w/ resets: pass in 90d  47%, resets 2.73 | fails: max loss 100%
+     Core                                        n  15 | 30d pass   0% fail  87% run  13% | 60d pass   7% fail  93% run   0% | 90d pass   7% fail  93% run   0% | w/ resets: pass in 90d  47%, resets 2.73 | fails: max loss 100%
+WHAT-IF: every rule version on every start date (same markets), first attempt + resets
+  Topstep Combine 2-step (pre Sep 28 2021)       n 394 | 30d pass   0% fail  92% run   8% | 60d pass   0% fail  99% run   1% | 90d pass   0% fail 100% run   0% | w/ resets: pass in 90d   0%, resets 7.87 | fails: daily loss 99%, max loss (close) 1%
+  Topstep Combine 2-step + Step 2 consistency    n 394 | 30d pass   0% fail  92% run   8% | 60d pass   0% fail  99% run   1% | 90d pass   0% fail 100% run   0% | w/ resets: pass in 90d   0%, resets 7.87 | fails: daily loss 99%, max loss (close) 1%
+  Topstep Combine 2-step, no news / weekly rule  n 394 | 30d pass   0% fail  92% run   8% | 60d pass   0% fail  99% run   1% | 90d pass   0% fail 100% run   0% | w/ resets: pass in 90d   0%, resets 7.87 | fails: daily loss 99%, max loss (close) 1%
+  Topstep Combine 1-step, DLL soft               n 394 | 30d pass   6% fail  61% run  34% | 60d pass  13% fail  73% run  14% | 90d pass  17% fail  76% run   7% | w/ resets: pass in 90d  35%, resets 1.77 | fails: max loss 100%
+  Topstep Combine 1-step, TopstepX (no DLL)      n 394 | 30d pass   8% fail  67% run  25% | 60d pass  17% fail  75% run   8% | 90d pass  20% fail  78% run   2% | w/ resets: pass in 90d  55%, resets 2.44 | fails: max loss 100%
+  Topstep Combine 1-step, 55% consistency        n 394 | 30d pass  12% fail  66% run  22% | 60d pass  20% fail  74% run   6% | 90d pass  21% fail  77% run   2% | w/ resets: pass in 90d  63%, resets 2.34 | fails: max loss 100%
+  MFFU Starter                                   n 394 | 30d pass  24% fail  61% run  15% | 60d pass  30% fail  68% run   3% | 90d pass  30% fail  70% run   1% | w/ resets: pass in 90d  76%, resets 1.60 | fails: max loss 100%
+  MFFU Expert                                    n 394 | 30d pass  20% fail  66% run  14% | 60d pass  25% fail  71% run   4% | 90d pass  26% fail  73% run   1% | w/ resets: pass in 90d  74%, resets 2.10 | fails: max loss 100%
+  MFFU Core                                      n 394 | 30d pass   8% fail  67% run  25% | 60d pass  17% fail  75% run   8% | 90d pass  20% fail  78% run   2% | w/ resets: pass in 90d  55%, resets 2.44 | fails: max loss 100%
+  MFFU Rapid                                     n 394 | 30d pass   8% fail  67% run  25% | 60d pass  17% fail  75% run   8% | 90d pass  20% fail  78% run   2% | w/ resets: pass in 90d  55%, resets 2.44 | fails: max loss 100%
+  MFFU Pro                                       n 394 | 30d pass   8% fail  67% run  25% | 60d pass  17% fail  75% run   8% | 90d pass  20% fail  78% run   2% | w/ resets: pass in 90d  55%, resets 2.44 | fails: max loss 100%
+  MFFU Builder                                   n 394 | 30d pass  26% fail  59% run  15% | 60d pass  31% fail  67% run   2% | 90d pass  32% fail  68% run   0% | w/ resets: pass in 90d  74%, resets 1.48 | fails: max loss 100%
+  MFFU Rapid EOD                                 n 394 | 30d pass   1% fail  67% run  32% | 60d pass   4% fail  75% run  21% | 90d pass   8% fail  79% run  13% | w/ resets: pass in 90d  20%, resets 2.49 | fails: max loss 100%
+  LucidFlex Flex (794 sim reference)             n 394 | 30d pass   5% fail  71% run  24% | 60d pass   9% fail  87% run   4% | 90d pass  10% fail  90% run   0% | w/ resets: pass in 90d  28%, resets 2.90 | fails: max loss 100%
+
+real	0m16.280s
+user	0m16.231s
+sys	0m0.037s
