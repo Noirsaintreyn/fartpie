@@ -5498,3 +5498,18 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  SENSITIVITY (LOW fields, 5 MNQ): MFFU Starter DLL hard instead of soft 22% (vs 32%) - matters; MFFU Rapid INTRADAY trailing instead of EOD 21% (vs 26%), 30-day fails 53% vs 39% - matters;
    Topstep 2-step weekly loss $1,000 or real-time breach: no change (the DLL dominates); TopstepX with the optional DLL = the soft-DLL version (25%).
  SIZE: 3 MNQ passes fewer within 90 days but fails far less early (Topstep 1-step 30-day fails 10-14% vs 31-39% at 5 MNQ); 10 MNQ passes about the same share and burns more resets.
+
+891 (Dec 25 2026, Rey: "the skewed past results is because the rules don't adapt"). The firm's rules are fixed dollars ($3,000 target, $2,000 max loss) while NQ's point volatility
+ grew several-fold 2018 -> 2025; fixed contracts (and fixed-point exits) therefore risk a different share of the account every year. The 8-model trades cannot be rebuilt here, so the test
+ runs on the NY AM 15m vector leg (890 trades; its exits are already ATR-based via the vector, so only SIZE is fixed).
+ (a) MEASURE: NQ daily ATR(14) in points by year; the leg's points per trade and per day by year, raw and in ATR units (pts / prior-day ATR).
+ (b) ADAPT: size = round(5 MNQ x ATR_ref / prior-day ATR), 1-20 MNQ, ATR_ref = the median daily ATR of 2019-21 (train) -> equal dollar risk per trade relative to the fixed-dollar rules.
+     Through the 890 engine (Lucid reference, Topstep 1-step TopstepX, MFFU Rapid; what-if on every start): one-eval pass / fail / running at 90 days by YEAR, fixed 5 MNQ vs adaptive.
+ PASS if the adaptive size makes the yearly pass rates more even (lower spread across years, train and test both) without lowering the overall pass rate.
+891 RESULTS (xs/report_891.log). NQ daily ATR(14) median by year: 2018 103, 2019 94, 2020 214, 2021 189, 2022 317, 2023 219, 2024 255, 2025 342 pts (3.6x from 2019 to 2025).
+ THE 8-MODEL REPORT (Rey's image, pts/day all models 1 contract): raw 10.1 / 3.0 / 15.1 / 15.6 / 24.3 / 11.8 / 19.5 / 33.4 (2018-25, 11x max/min, CV .54) -> in ATR units
+ .098 / .032 / .071 / .083 / .077 / .054 / .076 / .098 (3.1x, CV .29; without 2019 1.8x) -> most of the yearly skew is volatility: the edge per unit of volatility is far steadier
+ than the points or the dollars; the payout skew to 2024-25 comes from fixed contracts against fixed-dollar firm rules. Rey's read holds for the 8 models.
+ VECTOR LEG (here): its yearly variation is edge, not volatility (spread of yearly means raw 1.14 vs ATR units 1.21). Adaptive size (5 MNQ x 171 / prior-day ATR, 1-20 MNQ):
+ one-eval pass within 90 days Lucid 23% -> 33% (train 30% -> 30%, test 18% -> 34%), Topstep 1-step / MFFU Rapid 26% -> 33% (train 34% -> 30%, test 22% -> 34%); by year 2022 37-49% -> 65-73%,
+ 2025 7% -> 14-26%, 2019 8% both. Declared evenness test FAILS (year spread .16-.18 -> .18-.20 - the leg's weak years are weak edge), but overall pass +7 to +10 pts and the train / test gap closes.

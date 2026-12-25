@@ -1,0 +1,24 @@
+(a) NQ daily ATR(14), RTH, points - median by year (sizing reference = 2019-21 median 171):
+   2018 103 2019 94 2020 214 2021 189 2022 317 2023 219 2024 255 2025 342 2026 301
+   leg per trade by year: raw pts | ATR units | adaptive size (median MNQ)
+   2017:  18 trades    -6.5 pts  -0.104 ATR  16 MNQ
+   2018:  76 trades    +7.3 pts  +0.054 ATR  9 MNQ
+   2019:  89 trades    -4.4 pts  -0.057 ATR  8 MNQ
+   2020:  61 trades   +29.8 pts  +0.183 ATR  4 MNQ
+   2021:  79 trades   +16.6 pts  +0.092 ATR  5 MNQ
+   2022:  70 trades   +49.8 pts  +0.160 ATR  3 MNQ
+   2023:  83 trades    +3.3 pts  +0.028 ATR  4 MNQ
+   2024:  73 trades    +1.5 pts  +0.009 ATR  3 MNQ
+   2025:  73 trades   +21.3 pts  +0.053 ATR  3 MNQ
+   2026:   7 trades   -24.6 pts  -0.069 ATR  3 MNQ
+   spread of yearly means (2018-2025, std / |mean|): raw pts 1.14 | ATR units 1.21
+
+(b) one eval bought, passed within 90 days, by start YEAR (fixed 5 MNQ vs adaptive size) | fail / running at 90 days overall
+  LucidFlex Flex (reference)                 fixed 5 MNQ  all  23% (fail 69%, run 8%; with resets 38%) | train 30% test 18% | by year 2018 11% 2019 8% 2020 51% 2021 29% 2022 37% 2023 16% 2024 18% 2025 7% | spread 0.16
+  LucidFlex Flex (reference)                 adaptive     all  33% (fail 58%, run 9%; with resets 43%) | train 30% test 34% | by year 2018 19% 2019 8% 2020 49% 2021 33% 2022 65% 2023 31% 2024 27% 2025 26% | spread 0.18
+  Topstep Combine 1-step, TopstepX (no DLL)  fixed 5 MNQ  all  26% (fail 61%, run 12%; with resets 48%) | train 34% test 22% | by year 2018 15% 2019 8% 2020 51% 2021 41% 2022 49% 2023 16% 2024 20% 2025 7% | spread 0.18
+  Topstep Combine 1-step, TopstepX (no DLL)  adaptive     all  33% (fail 60%, run 7%; with resets 46%) | train 30% test 34% | by year 2018 28% 2019 8% 2020 45% 2021 37% 2022 73% 2023 31% 2024 22% 2025 14% | spread 0.20
+  MFFU Rapid                                 fixed 5 MNQ  all  26% (fail 61%, run 12%; with resets 48%) | train 34% test 22% | by year 2018 15% 2019 8% 2020 51% 2021 41% 2022 49% 2023 16% 2024 20% 2025 7% | spread 0.18
+  MFFU Rapid                                 adaptive     all  33% (fail 60%, run 7%; with resets 46%) | train 30% test 34% | by year 2018 28% 2019 8% 2020 45% 2021 37% 2022 73% 2023 31% 2024 22% 2025 14% | spread 0.20
+8-model pts/day in ATR units: 2018 0.098 2019 0.032 2020 0.071 2021 0.083 2022 0.077 2023 0.054 2024 0.076 2025 0.098
+raw pts/day: max/min 11.1x, CV 0.52 | ATR units: max/min 3.1x, CV 0.28 | excl 2019: raw 3.3x, ATR 1.8x
