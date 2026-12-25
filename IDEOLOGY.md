@@ -5145,3 +5145,49 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  Upper bounds (oracles, not achievable): perfect same-bar picking +104%; never a fake-out below -0.5% +264%; keep 30% / 50% of every peak above +1% +103% / +139%; 1.5x size +54% (DD -22.8%).
  READ: direction and selection are fine on average; the leak is the trade path: fake-outs we cannot see in advance (every pre-flip read so far AUC ~.55) and the vector exit giving
  back ~half of each winner's peak and turning a quarter of trades from +1% into losses. Selection signals add ~0.05-0.1% a trade because each trade's outcome is mostly noise.
+
+877 (Dec 24 2026, Rey: "can we close positions when the data starts disagreeing"). Rey asked for this, so it replaces the vector-exit-only rule for this test. 876: winners keep 54% of their peak and
+ 24% of trades go +1% then lose. DISAGREEMENT EXITS on the large-cap book's candidates (c851, 15m bars): the vector exit stays the backstop; the trade also closes at the CLOSE of the
+ first 15m bar (after entry) where the data turns against it:
+  VWAP   close below the RTH session VWAP          RS   stock return since entry minus SPY's < -0.5 x the stock's daily ATR%
+  BURST  a 15m down bar with z < -2.5 (own time-of-day vol, trailing 20 days)        LTF  the 15m vector flips bear (1h trades only)
+  OPT    put / call volume percentile (own 252 days) drops below 1/3 or the skew 5-day change is in its put-ward top fifth at the EOD after entry -> exit at the next day's 09:45 close
+  ANY2   any two of VWAP, RS, BURST, LTF on the same bar
+ Book with live rules on the new returns / exit times; verdict (740) + DD marked daily; per trade: average, share of the peak kept, fake-out cost. Adopt if the book verdict passes.
+
+877 results (xs/report_877.log; candidates c851, book ordered by RATIO, 6 slots, 8% breaker). Base: 3,674 trades, +34.2% CAGR, Sharpe 1.73, DD -15.6% exit-only / -21.1% marked daily.
+ VWAP: cuts 95% of trades, +19.1% Sh 0.84 (DD -12.2%), fail. RS: +17.9% Sh 0.98 (24-26 +3.4%), fail. BURST: +27.0% Sh 1.68 (DD -14.2% / -15.6% marked daily), 1/3 eras, fail.
+ LTF (15m vector for 1h trades): +29.4% Sh 1.55, fail. OPT (put/call or skew turns): +36.8% but Sh 1.36 (more trades, more invested), 3/3 eras on CAGR, P 6%, fail. ANY2: +22.9% Sh 1.42, fail.
+ READ: cutting on intraday disagreement cuts the right tail; the trades that dip below VWAP / lag SPY / print a down burst are mostly the same trades that later run.
+ BURST is the only one that lowers the marked-daily DD (-21.1% -> -15.6%) at a cost of 7 CAGR points.
+
+877b (Rey, mid-run: "even the options ratio"). Daily options ratio = option contracts x 100 / RTH share volume, rebuilt from the ThetaData EOD chains (38 names; the other names keep the
+ vector exit). Checked against the book's RATIO first (Spearman of the 20-day median). Exits at the 09:45 close of the next session after a completed day where:
+  RAT1  the day's ratio < 1.0 (below the options-universe floor)        RAT2  the day's ratio < 0.5 x the RATIO the trade was picked on
+  RAT3  the 20-day median ratio drops below the 1.5 gate (the name leaves the universe)        RATOPT  RAT2 or OPT
+ Same book + verdict.
+
+877c (Rey, mid-run: "and options flow, like pcv or skew or whatever" + "would pairing vega or vanna with options flow improve it"). Daily per name from the ThetaData chains (38 names, 10-60 DTE,
+ IV per strike from the OTM mid, spot from put-call parity; vega = S phi(d1) sqrt(t), vanna = -phi(d1) d2 / sigma - positive on upside strikes, negative on downside strikes, same for calls and puts):
+  VCS   call share of vega-weighted volume          VNAF  sum(volume x vanna) / sum(volume x |vanna|): traded vol exposure on upside (+) vs downside (-) strikes
+  VNAOI the same on open interest (positioning), used as its 5-day change        VEGAR vega traded / its own 252-day median
+ Percentiles are each name's own trailing 252 days including that completed day. All exits check EVERY completed day of the hold and exit at the 09:45 close of the next session:
+  ratio  RAT1 / RAT2 / RAT3 (877b)
+  flow   PCVH put/call volume pct >= .8 (put-heavy: the intuitive disagree)     PCVL pct <= .2 (call-heavy: the 875 contrarian read)
+         SKW opt_feat skew 5-day change pct >= .8 (put-ward, 23 names)          RR  RR25 5-day change pct <= .2 (put-ward, 38 names)
+  greeks VCS pct <= .2 / VNAF pct <= .2 / VNAOI 5-day change pct <= .2
+  pairs  PAIR1 PCVH and VNAF <= .2      PAIR2 PCVH and VEGAR >= .8 (heavy put buying in vega terms)      PAIR3 VCS <= .2 and VNAF <= .2
+ Same book + 740 verdict + DD marked daily. Side check (selection, not exits): the book's taken trades by entry-day VCS / VNAF / dVNAOI5 / VEGAR fifth, by year.
+ 877 data fix (found during 877b): bad prints in the 15m bars (CRWD May 15 - Jun 2 2026: bars at 1/4 price that snap back; CMG Jun 3 2024: bars at 1/3). They gave fake +315% / -75%
+ early-exit returns and fake marked-daily drawdowns of -48% to -53% on rules that barely changed the trades. xs/clean877.py replaces a bar > 1.5x away from its centered 9-bar median
+ with the previous good close, and drops the 4 candidates whose hold touches one (3 CRWD, 1 CMG) from EVERY book, base included. 877 and 877b/c were rerun on the clean data; the numbers
+ above the fix are superseded by the rerun below.
+ 877 rerun on clean data (xs/report_877.log): base unchanged (+34.2%, Sh 1.73, -15.6% / -21.1%; the live book never took the 4 bad candidates). VWAP +14.4% Sh 1.11; RS +19.8% Sh 1.10;
+ BURST +27.0% Sh 1.68 DD -14.2% / -15.6%; LTF +29.4% Sh 1.55; OPT +29.2% Sh 1.55 (the earlier +36.8% was the CRWD bad print); ANY2 +22.9% Sh 1.42. All fail.
+ 877b/c results (xs/report_877d.log): ratio RAT1 +31.8% Sh 1.61 / RAT2 +28.9% 1.56 / RAT3 +33.1% 1.69 (fire on 2-4% of trades: the book's names stay high-ratio names);
+ flow PCVH +21.0% 1.34 / PCVL +24.9% 1.46 / SKW +27.7% 1.49 / RR +28.6% 1.51; greeks VCS +28.2% 1.58 / VNAF +26.4% 1.55 / VNAOI +26.2% 1.49;
+ pairs PAIR1 +25.5% 1.46 / PAIR2 (put-heavy volume + vega traded in its top fifth) +33.6% Sh 1.82 DD -16.6% / -20.0%, eras 1/3, P 80% -> near miss / PAIR3 +25.7% 1.48. All fail.
+ Side check (entry-day value, taken trades): OI vanna shifting to downside strikes over 5 days (dVNAOI bottom fifth) +1.22% (n147) vs +0.24 to +0.47% elsewhere; put-side vega share
+ (VCS bottom fifth) +0.66% vs +0.26 to +0.50%; low vega traded (bottom two fifths) +0.70 / +0.76% vs +0.18 to +0.38%. Same direction as 874/875 (put-heavy at entry is better for longs).
+ READ: options flow turning bearish DURING a long is mostly hedging into strength, not the thesis dying; the same put-side flow at entry is fuel. Exits on it cut runners.
+ Lead for the next test: the downside-positioning shift (dVNAOI bottom fifth) as an entry priority, declared on the book.
