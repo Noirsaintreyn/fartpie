@@ -5137,3 +5137,11 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  BOOK orderings (no skips), base +34.2% Sh 1.73 DD -15.6% exit / -21.1% marked: R6 ratio + put-skewed +35.7% Sh 1.82 DD -15.8% / -19.0% (19-21 +56.7 vs +49.9, 22-23 +21.2 vs +22.4,
   24-26 +30.2 vs +30.2; eras 1/3, P 75%): NEAR MISS, fails the 740 rule. R5 ratio + put-heavy volume +28.9% / 1.52 / -18.5% / -20.9% fail; R7 call-ward change +25.6% fail; R8 +25.2% fail;
   R9 rolling ridge +23.1% fail. Per-trade lifts do not survive the slot competition except R6.
+
+876 (Dec 24 2026, Rey: "how is this only 35.7%? we have the flip, we know we're bullish, we use the options market to pick the best flips; where are we going wrong"). DIAGNOSTIC
+ of the live large-cap book (xs/report_876.log): 494 trades a year x +0.376% avg / 6 slots = +31% simple (CAGR +34.2%). Win rate 33%, avg win +4.06%, avg loss -1.40%, median trade
+ -0.62%, top 10% of trades = 249% of the P&L, median hold 1.1 days. FAKE-OUTS (peak < +0.5%) 27% of trades at -1.32% = about -29% a year. GIVEBACK: winners peak at +7.54% and keep
+ +4.06% (54%); 24% of trades were up >= 1% and closed at a loss (-1.55%). Invested 80% of days, full 50%. Beta 0.71 x SPY +16.4% = ~+11.7%/yr of the return.
+ Upper bounds (oracles, not achievable): perfect same-bar picking +104%; never a fake-out below -0.5% +264%; keep 30% / 50% of every peak above +1% +103% / +139%; 1.5x size +54% (DD -22.8%).
+ READ: direction and selection are fine on average; the leak is the trade path: fake-outs we cannot see in advance (every pre-flip read so far AUC ~.55) and the vector exit giving
+ back ~half of each winner's peak and turning a quarter of trades from +1% into losses. Selection signals add ~0.05-0.1% a trade because each trade's outcome is mostly noise.

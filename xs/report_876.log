@@ -1,0 +1,16 @@
+BOOK (live rules): 3,674 trades in 7.4 years = 494 a year | CAGR +34.2% Sh 1.73 | avg trade +0.376%, median -0.623%
+   arithmetic: 494 trades x +0.376% / 6 slots = +31.0% a year simple (before compounding)
+   win rate 33% | avg win +4.06% | avg loss -1.40% | top 10% of trades = 249% of total P&L | median hold 1.1 days
+FAKE-OUTS (peak < +0.5% before the vector exit): 27% of trades, avg -1.32% -> cost -28.7% a year | the rest avg +0.99%
+GIVEBACK: winners peaked at +7.54% on average and kept +4.06% (54% of the peak); all trades peaked at +3.24% and kept +0.38%
+   losers that were up first: 24% of trades were +1% or more at some point and still closed at a loss (avg -1.55%)
+CAPITAL: invested 80% of days on average; all 6 slots full 50% of days; empty 5%; breaker or no-candidate idle
+COMPETITION: 17,032 candidates, 3,674 taken (22%); candidates average +0.304%, taken +0.376%, not taken +0.284%; same-bar contests lost 2,871
+MARKET: beta 0.71 x SPY +16.4%/yr = ~+11.7%/yr of the return is market exposure
+
+UPPER BOUNDS (not achievable; they show where the room is):
+   perfect same-bar picking (order by the actual result): CAGR +103.6% Sh 3.91
+   never take a fake-out that loses more than 0.5% (perfect skip): CAGR +263.7% Sh 7.48 (2,254 trades)
+   keep at least 50% of every peak above +1% (exit-quality bound): CAGR +138.9% Sh 5.00
+   keep at least 30% of every peak above +1% (exit-quality bound): CAGR +103.3% Sh 4.16
+   same trades at 1.5x size (9 slots of capital in 6): CAGR +53.7% Sh 1.73 DD -22.8%
