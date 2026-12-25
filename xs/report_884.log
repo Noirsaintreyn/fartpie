@@ -1,0 +1,41 @@
+(A) NQ 15m vector book, all RTH flips both ways, flat 16:00: 1,579 flips 2014-01 .. 2026-01; month-end flips 89
+    gate                       pts/yr (1-lot base) | daily Sharpe | max DD pts | LD flips aligned/against | 14-17 | test 2018 | train 19-21 | test 22-23 | test 24-26 (pts/yr)
+    BASE                           +920 |  0.90 |    -1217 |   0 (+nan) /   0 (+nan) | +85 | +1273 | +1569 | +2194 | +256
+    G1 al x1.5                     +981 |  0.94 |    -1243 |  56 (+27.0) /   0 (+nan) | +92 | +1266 | +1564 | +2404 | +365
+    G2 al x2                      +1041 |  0.97 |    -1328 |  56 (+27.0) /   0 (+nan) | +100 | +1259 | +1560 | +2614 | +474
+    G3 al x1.5 / ag x.5           +1024 |  0.99 |    -1217 |  56 (+27.0) /  33 (-32.9) | +92 | +1323 | +1578 | +2456 | +480
+    G4 al x2 / ag x0              +1128 |  1.05 |    -1257 |  56 (+27.0) /  33 (-32.9) | +98 | +1372 | +1586 | +2718 | +704
+    G5 G3 big |REL| only           +972 |  0.94 |    -1217 |  21 (+38.1) /   5 (-98.6) | +93 | +1288 | +1574 | +2279 | +394
+    G6 G3, am leg not at QE       +1028 |  0.99 |    -1217 |  50 (+33.6) /  28 (-36.2) | +93 | +1323 | +1594 | +2452 | +480
+
+(B) PROP ===== NY AM vector leg, ALGO exits, base 5 MNQ (LD trades in the leg: 32 days)
+  BASE                     EVAL  train 19-21: pass 4%/17%/27% bust 20% running 53% | test 2018: pass 0%/0%/0% bust 34% running 66% | test 22-25: pass 4%/12%/20% bust 57% running 23% | 2026: pass 0%/0%/0% bust 10% running 90%
+                           FUND  train 19-21: alive 97%/80%/66% paid 77% $180d 1,287 | test 2018: alive 100%/84%/57% paid 19% $180d 131 | test 22-25: alive 85%/52%/28% paid 52% $180d 775 | 2026: alive 90%/90%/90% paid 0% $180d 0
+  G1 al x1.5               EVAL  train 19-21: pass 4%/17%/27% bust 21% running 52% | test 2018: pass 0%/0%/0% bust 34% running 66% | test 22-25: pass 4%/10%/15% bust 71% running 15% | 2026: pass 0%/0%/0% bust 10% running 90%
+                           FUND  train 19-21: alive 97%/79%/66% paid 66% $180d 1,192 | test 2018: alive 100%/84%/57% paid 19% $180d 131 | test 22-25: alive 77%/42%/21% paid 41% $180d 630 | 2026: alive 90%/90%/90% paid 0% $180d 0
+  G2 al x2                 EVAL  train 19-21: pass 4%/17%/27% bust 21% running 52% | test 2018: pass 0%/0%/0% bust 34% running 66% | test 22-25: pass 5%/12%/18% bust 68% running 14% | 2026: pass 0%/0%/0% bust 10% running 90%
+                           FUND  train 19-21: alive 96%/77%/66% paid 65% $180d 1,185 | test 2018: alive 100%/84%/57% paid 19% $180d 131 | test 22-25: alive 79%/44%/23% paid 45% $180d 727 | 2026: alive 90%/90%/90% paid 0% $180d 0
+  G3 al x1.5 / ag x.5      EVAL  train 19-21: pass 4%/15%/25% bust 19% running 55% | test 2018: pass 0%/0%/0% bust 34% running 66% | test 22-25: pass 4%/11%/19% bust 62% running 19% | 2026: pass 0%/0%/0% bust 10% running 90%
+                           FUND  train 19-21: alive 98%/81%/68% paid 66% $180d 1,129 | test 2018: alive 100%/84%/57% paid 19% $180d 131 | test 22-25: alive 81%/47%/27% paid 50% $180d 735 | 2026: alive 90%/90%/90% paid 0% $180d 0
+  G4 al x2 / ag x0         EVAL  train 19-21: pass 4%/15%/25% bust 19% running 56% | test 2018: pass 0%/0%/0% bust 33% running 67% | test 22-25: pass 5%/11%/19% bust 63% running 18% | 2026: pass 0%/0%/0% bust 10% running 90%
+                           FUND  train 19-21: alive 96%/80%/67% paid 65% $180d 1,059 | test 2018: alive 100%/84%/58% paid 19% $180d 132 | test 22-25: alive 81%/47%/26% paid 49% $180d 764 | 2026: alive 90%/90%/90% paid 0% $180d 0
+  G6 G3, am leg not at QE  EVAL  train 19-21: pass 4%/17%/27% bust 19% running 54% | test 2018: pass 0%/0%/0% bust 34% running 66% | test 22-25: pass 4%/12%/20% bust 59% running 22% | 2026: pass 0%/0%/0% bust 10% running 90%
+                           FUND  train 19-21: alive 98%/82%/68% paid 66% $180d 1,169 | test 2018: alive 100%/84%/57% paid 19% $180d 131 | test 22-25: alive 83%/49%/28% paid 52% $180d 749 | 2026: alive 90%/90%/90% paid 0% $180d 0
+
+(B) PROP ===== NY AM vector leg, VECTOR exits, base 5 MNQ (LD trades in the leg: 32 days)
+  BASE                     EVAL  train 19-21: pass 5%/22%/30% bust 55% running 14% | test 2018: pass 2%/12%/19% bust 48% running 33% | test 22-25: pass 11%/17%/19% bust 81% running 0% | 2026: pass 0%/0%/0% bust 70% running 30%
+                           FUND  train 19-21: alive 78%/49%/37% paid 46% $180d 2,111 | test 2018: alive 86%/68%/44% paid 42% $180d 532 | test 22-25: alive 36%/15%/8% paid 14% $180d 427 | 2026: alive 30%/30%/30% paid 0% $180d 0
+  G1 al x1.5               EVAL  train 19-21: pass 5%/25%/31% bust 55% running 14% | test 2018: pass 2%/12%/19% bust 48% running 33% | test 22-25: pass 10%/16%/18% bust 82% running 0% | 2026: pass 0%/0%/0% bust 70% running 30%
+                           FUND  train 19-21: alive 77%/49%/37% paid 46% $180d 2,112 | test 2018: alive 86%/68%/44% paid 42% $180d 533 | test 22-25: alive 35%/15%/8% paid 14% $180d 434 | 2026: alive 30%/30%/30% paid 0% $180d 0
+  G2 al x2                 EVAL  train 19-21: pass 5%/25%/31% bust 55% running 13% | test 2018: pass 2%/12%/19% bust 48% running 33% | test 22-25: pass 10%/16%/17% bust 82% running 1% | 2026: pass 0%/0%/0% bust 70% running 30%
+                           FUND  train 19-21: alive 77%/47%/35% paid 46% $180d 2,021 | test 2018: alive 86%/68%/44% paid 42% $180d 533 | test 22-25: alive 35%/15%/8% paid 14% $180d 435 | 2026: alive 30%/30%/30% paid 0% $180d 0
+  G3 al x1.5 / ag x.5      EVAL  train 19-21: pass 5%/23%/31% bust 55% running 13% | test 2018: pass 2%/12%/19% bust 48% running 33% | test 22-25: pass 10%/17%/19% bust 81% running 0% | 2026: pass 0%/0%/0% bust 70% running 30%
+                           FUND  train 19-21: alive 78%/48%/37% paid 46% $180d 2,134 | test 2018: alive 86%/68%/44% paid 42% $180d 533 | test 22-25: alive 37%/15%/9% paid 15% $180d 467 | 2026: alive 30%/30%/30% paid 0% $180d 0
+  G4 al x2 / ag x0         EVAL  train 19-21: pass 5%/23%/31% bust 55% running 13% | test 2018: pass 2%/12%/19% bust 48% running 33% | test 22-25: pass 10%/16%/17% bust 81% running 1% | 2026: pass 0%/0%/0% bust 70% running 30%
+                           FUND  train 19-21: alive 78%/50%/38% paid 46% $180d 2,117 | test 2018: alive 86%/68%/44% paid 43% $180d 538 | test 22-25: alive 39%/15%/9% paid 14% $180d 455 | 2026: alive 30%/30%/30% paid 0% $180d 0
+  G6 G3, am leg not at QE  EVAL  train 19-21: pass 5%/25%/31% bust 55% running 13% | test 2018: pass 2%/12%/19% bust 48% running 33% | test 22-25: pass 10%/16%/18% bust 82% running 0% | 2026: pass 0%/0%/0% bust 70% running 30%
+                           FUND  train 19-21: alive 78%/49%/37% paid 46% $180d 2,154 | test 2018: alive 86%/68%/44% paid 42% $180d 533 | test 22-25: alive 36%/15%/8% paid 14% $180d 418 | 2026: alive 30%/30%/30% paid 0% $180d 0
+
+real	0m5.865s
+user	0m5.320s
+sys	0m0.275s

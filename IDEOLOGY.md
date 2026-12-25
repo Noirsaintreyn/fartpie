@@ -5343,3 +5343,20 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  LEAD: benchmark / index rebalancing at the close, sized by the USD weight drift of the US vs the world, concentrated in quarter-ends and MSCI review months, bigger since 2022.
  Next declared tests: (1) NQ prop: big-|REL| month-end afternoons as a gate / size boost for aligned vector flips (LucidFlex sim); (2) the index-event calendar on NQ with the vector
  (S&P quarterly rebalance Fridays, Russell reconstitution, Nasdaq-100 annual reconstitution / special rebalances, MSCI review closes).
+
+884 (Dec 25 2026, Rey: "for any signal overlay vector try 15m vector and test it as a gate for size"). The month-end flow (883) as a SIZE GATE on NQ 15m vector flips. Flow direction per
+ flip on LD: before the fix = fade SPY MTD (883 morning leg), after the fix = fade REL in USD (afternoon leg); ALIGNED = the flip's side agrees, AGAINST = it opposes; other days size 1.
+ Gates: G1 aligned x1.5 | G2 aligned x2 | G3 aligned x1.5, against x0.5 | G4 aligned x2, against x0 | G5 = G3 on big-|REL| month-ends only (trailing top third) | G6 = G3 outside quarter-ends
+ for the morning leg (883c: the morning fade fails at quarter-ends).
+ (A) NQ 15m vector book, every RTH flip both ways, flat 16:00 (865b / 883b), fill at the flip bar's close, exit at the close of the bar that flips back, 0.75 pt: points per contract a year,
+     daily Sharpe, max DD in points, by era; train 2019-21 / test 2018 + 2022+.
+ (B) PROP: the NY AM vector leg (signal bar closing 09:45 -> 11:30, max 2 a day; ALGO exits 75 / 50 flat 12:00, and VECTOR exits) through the 794 / 866 LucidFlex 50K sim at 5 MNQ;
+     only the morning gate applies (the leg is flat by 12:00). Eval: pass / bust / still running at 30 / 60 / 90 days; funded: alive at 30 / 60 / 90, paid, $ per 180 days; eval and
+     funded reported separately. Better = higher pass (eval) or alive + $ (funded) in train AND test without more busts.
+884 RESULTS (xs/report_884.log).
+ (A) NQ 15m vector book, all RTH flips, flat 16:00 (1,579 flips 2014 .. Jan 2026; 89 on month-ends: 56 aligned at +27.0 pts, 33 against at -32.9):
+   BASE +920 pts/yr per contract, Sharpe 0.90, max DD -1,217 | G3 aligned x1.5 / against x0.5 +1,024, Sh 0.99, DD -1,217, better in EVERY era (14-17 +92 vs +85, 2018 +1,323 vs +1,273,
+   train +1,578 vs +1,569, 22-23 +2,456 vs +2,194, 24-26 +480 vs +256) | G4 aligned x2 / against skipped +1,128, Sh 1.05, DD -1,257, every era better | G1 +981 / G2 +1,041 (DD -1,243 / -1,328)
+   | G5 big-|REL| only +972 | G6 +1,028. -> G3 PASSES (more points and Sharpe, same DD, all eras); G4 best Sharpe at a slightly deeper DD.
+ (B) PROP NY AM leg (flat 12:00, only 32 month-end days; only the morning gate applies): no gate helps. ALGO exits: test 22-25 bust 57% -> 59-71%, funded $180d 775 -> 630-764;
+   VECTOR exits: unchanged within 1-2 pts. The flow pays mostly AFTER the fix, when the prop leg is already flat.
