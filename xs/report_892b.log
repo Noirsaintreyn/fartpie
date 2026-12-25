@@ -1,0 +1,181 @@
+  NZ engine: 2956 trades; pts/day (1 contract) 2014-21 +2.12 | 2022-26 +5.02
+    long: 1464 trades, avg +4.24 pts | 2014-21 +2.39 | 2022-26 +7.93
+    short: 1492 trades, avg +2.27 pts | 2014-21 +2.12 | 2022-26 +2.53
+  S1 up-lever days (low vanna or room>0.5ATR) in regime-ON trades: 0 of 221 | IFVG near-wall trades: 0 of 0
+  S1 regime-ON trades: below/at ON VWAP 58 above 163 no data 0
+  V15a LVR train 2/3 cut 0.254 high-LVR trades 343 of 1058
+  ACCD cut nan IFVG high-acceptance trades 0 of 0 | LON_R cut 0.347 S1 regime-ON high-London trades 71 of 221
+  V15a stop (0.15 ADR) median 21.3 pts; contracts at $100: (array([ 1.,  2.,  3.,  4.,  5.,  6.,  7.,  8.,  9., 10., 11., 12., 13.]), array([474, 102,  78,  58,  82,  55,  94,  32,  23,  25,  16,  14,   5]))
+harness built in 191s
+RA rebuild check: old leg vs ra_full2 matched 100%, pts difference median +0.50 (expected +0.50 cost credit), max |dev| 0.50
+ADR ref (2019-21 median) 157 pts -> RA bracket today = +75 / -50 at ADR 157; e.g. 2019 ADR 85 -> +40 / -27, 2025 ADR 289 -> +138 / -92
+
+[OLD] (1) PER MODEL, 1 contract after costs, 2018-02 .. 2026-01, trades the deployed algo takes (size > 0). ATR = prior-day RTH ATR(14); ref (2019-21 median) 154 pts
+  RA     n  220 (  28/yr) win 55% mean  +12.3 median   +9.9 t  3.5 CI [ +5.5, +19.3] PF 1.70 top10% 60% maxDD -382 pts | +0.069 ATR | 2018-19 +3.4(+0.049) 2020-21 +17.2(+0.107) 2022 +15.2(+0.061) 2023 +26.0(+0.154) 2024-26 +6.9(+0.011) | train +12.0 test +12.5
+  V15a   n  274 (  34/yr) win 35% mean  +28.8 median  -16.0 t  4.6 CI [+17.0, +41.4] PF 2.50 top10% 95% maxDD -447 pts | +0.135 ATR | 2018-19 -0.4(-0.007) 2020-21 +34.2(+0.187) 2022 +68.9(+0.270) 2023 +20.9(+0.114) 2024-26 +33.1(+0.154) | train +26.4 test +29.8
+  M1     n  833 ( 104/yr) win 35% mean   +9.3 median  -12.9 t  4.0 CI [ +4.8, +13.9] PF 1.53 top10% 185% maxDD -436 pts | +0.048 ATR | 2018-19 +9.9(+0.087) 2020-21 +7.9(+0.035) 2022 +14.2(+0.045) 2023 +9.9(+0.043) 2024-26 +3.9(+0.013) | train +6.8 test +10.6
+  RULES  n  938 ( 117/yr) win 74% mean   +3.1 median  +11.2 t  4.7 CI [ +1.8,  +4.4] PF 1.42 top10% 82% maxDD -266 pts | +0.016 ATR | 2018-19 +3.3(+0.029) 2020-21 +1.4(+0.007) 2022 +4.2(+0.016) 2023 +4.0(+0.023) 2024-26 +3.2(+0.011) | train +1.8 test +3.7
+  ON+    n  739 (  92/yr) win 52% mean   +4.8 median   +2.2 t  2.5 CI [ +1.1,  +8.8] PF 1.29 top10% 227% maxDD -672 pts | +0.026 ATR | 2018-19 +2.0(+0.026) 2020-21 +5.7(+0.032) 2022 -8.4(-0.036) 2023 -1.7(-0.005) 2024-26 +9.0(+0.037) | train +4.0 test +5.4
+  S1     n  221 (  28/yr) win 57% mean  +25.2 median  +21.2 t  2.8 CI [ +8.1, +44.3] PF 1.75 top10% 120% maxDD -854 pts | +0.082 ATR | 2018-19 +0.8(+0.006) 2020-21 +6.5(-0.009) 2022 +65.0(+0.205) 2023 +0.4(+0.026) 2024-26 +68.3(+0.240) | train +1.8 test +42.9
+  R1     n  139 (  17/yr) win 55% mean   +6.7 median   +5.9 t  1.7 CI [ -1.1, +14.1] PF 1.47 top10% 133% maxDD -307 pts | +0.032 ATR | 2018-19 -3.8(-0.051) 2020-21 +9.8(+0.070) 2022 +14.2(+0.054) 2023 +6.4(+0.038) 2024-26 +9.2(+0.041) | train +4.0 test +8.7
+  ON-    n 1314 ( 164/yr) win 44% mean   +2.5 median  -12.6 t  1.3 CI [ -1.3,  +6.3] PF 1.10 top10% 611% maxDD -1,617 pts | +0.009 ATR | 2018-19 +0.4(-0.004) 2020-21 +4.4(+0.019) 2022 -4.0(-0.016) 2023 +0.8(+0.005) 2024-26 +9.8(+0.038) | train +3.4 test +1.9
+  daily correlation between models: mean +0.04, max +0.31 (('RA', 'V15a'))
+  stack by year (1 contract each: pts/day | in ATR units | deployed $/day | winning days | worst day $ | median ATR):
+    2018:  11.1 pts | +0.084 ATR | $   60 | 52% | $-1,665 | ATR 95
+    2019:   2.9 pts | +0.034 ATR | $   31 | 52% | $-589 | ATR 82
+    2020:  14.7 pts | +0.078 ATR | $   57 | 54% | $-1,119 | ATR 189
+    2021:  15.5 pts | +0.069 ATR | $  126 | 48% | $-1,482 | ATR 173
+    2022:  24.5 pts | +0.084 ATR | $  138 | 48% | $-1,274 | ATR 285
+    2023:  11.1 pts | +0.064 ATR | $  140 | 57% | $-2,785 | ATR 200
+    2024:  20.1 pts | +0.087 ATR | $  111 | 54% | $-1,015 | ATR 222
+    2025:  32.4 pts | +0.115 ATR | $  205 | 53% | $-2,005 | ATR 285
+    2026:  13.9 pts | +0.054 ATR | $  -39 | 48% | $-1,257 | ATR 269
+  deployed $ stream (no prop rules): max drawdown $-4,427
+
+[CORRECT] (1) PER MODEL, 1 contract after costs, 2018-02 .. 2026-01, trades the deployed algo takes (size > 0). ATR = prior-day RTH ATR(14); ref (2019-21 median) 154 pts
+  RA     n  220 (  28/yr) win 55% mean  +13.1 median   +9.9 t  2.9 CI [ +4.1, +22.1] PF 1.62 top10% 96% maxDD -397 pts | +0.068 ATR | 2018-19 -1.9(-0.008) 2020-21 +24.5(+0.130) 2022 +18.4(+0.085) 2023 +25.4(+0.150) 2024-26 +6.8(+0.026) | train +14.7 test +12.2
+  V15a   n  274 (  34/yr) win 35% mean  +28.8 median  -16.0 t  4.6 CI [+17.0, +41.4] PF 2.50 top10% 95% maxDD -447 pts | +0.135 ATR | 2018-19 -0.4(-0.007) 2020-21 +34.2(+0.187) 2022 +68.9(+0.270) 2023 +20.9(+0.114) 2024-26 +33.1(+0.154) | train +26.4 test +29.8
+  M1     n  833 ( 104/yr) win 35% mean   +9.3 median  -12.9 t  4.0 CI [ +4.8, +13.9] PF 1.53 top10% 185% maxDD -436 pts | +0.048 ATR | 2018-19 +9.9(+0.087) 2020-21 +7.9(+0.035) 2022 +14.2(+0.045) 2023 +9.9(+0.043) 2024-26 +3.9(+0.013) | train +6.8 test +10.6
+  RULES  n  938 ( 117/yr) win 74% mean   +3.1 median  +11.2 t  4.7 CI [ +1.8,  +4.4] PF 1.42 top10% 82% maxDD -266 pts | +0.016 ATR | 2018-19 +3.3(+0.029) 2020-21 +1.4(+0.007) 2022 +4.2(+0.016) 2023 +4.0(+0.023) 2024-26 +3.2(+0.011) | train +1.8 test +3.7
+  ON+    n  739 (  92/yr) win 52% mean   +4.8 median   +2.2 t  2.5 CI [ +1.1,  +8.8] PF 1.29 top10% 227% maxDD -672 pts | +0.026 ATR | 2018-19 +2.0(+0.026) 2020-21 +5.7(+0.032) 2022 -8.4(-0.036) 2023 -1.7(-0.005) 2024-26 +9.0(+0.037) | train +4.0 test +5.4
+  S1     n  221 (  28/yr) win 57% mean  +25.2 median  +21.2 t  2.8 CI [ +8.1, +44.3] PF 1.75 top10% 120% maxDD -854 pts | +0.082 ATR | 2018-19 +0.8(+0.006) 2020-21 +6.5(-0.009) 2022 +65.0(+0.205) 2023 +0.4(+0.026) 2024-26 +68.3(+0.240) | train +1.8 test +42.9
+  R1     n  139 (  17/yr) win 55% mean   +6.7 median   +5.9 t  1.7 CI [ -1.1, +14.1] PF 1.47 top10% 133% maxDD -307 pts | +0.032 ATR | 2018-19 -3.8(-0.051) 2020-21 +9.8(+0.070) 2022 +14.2(+0.054) 2023 +6.4(+0.038) 2024-26 +9.2(+0.041) | train +4.0 test +8.7
+  ON-    n 1314 ( 164/yr) win 44% mean   +2.5 median  -12.6 t  1.3 CI [ -1.3,  +6.3] PF 1.10 top10% 611% maxDD -1,617 pts | +0.009 ATR | 2018-19 +0.4(-0.004) 2020-21 +4.4(+0.019) 2022 -4.0(-0.016) 2023 +0.8(+0.005) 2024-26 +9.8(+0.038) | train +3.4 test +1.9
+  daily correlation between models: mean +0.04, max +0.37 (('RA', 'V15a'))
+  stack by year (1 contract each: pts/day | in ATR units | deployed $/day | winning days | worst day $ | median ATR):
+    2018:  10.6 pts | +0.080 ATR | $   56 | 52% | $-716 | ATR 95
+    2019:   2.3 pts | +0.027 ATR | $   21 | 51% | $-1,549 | ATR 82
+    2020:  15.8 pts | +0.082 ATR | $   58 | 55% | $-1,289 | ATR 189
+    2021:  15.9 pts | +0.070 ATR | $  137 | 49% | $-1,482 | ATR 173
+    2022:  24.8 pts | +0.086 ATR | $  155 | 47% | $-1,188 | ATR 285
+    2023:  11.0 pts | +0.064 ATR | $  126 | 57% | $-3,356 | ATR 200
+    2024:  20.8 pts | +0.090 ATR | $  126 | 54% | $-1,060 | ATR 222
+    2025:  31.2 pts | +0.114 ATR | $  188 | 53% | $-3,602 | ATR 285
+    2026:  18.6 pts | +0.068 ATR | $  -31 | 48% | $-807 | ATR 269
+  deployed $ stream (no prop rules): max drawdown $-6,942
+leverage-matched ATR ref 159 (declared ref 154); multiplier 2019 1.99, 2025 0.55
+
+OLD: 1992 eval paths simulated in 1s
+
+RA_ATR: 1992 eval paths simulated in 1s
+
+CORRECT: 1992 eval paths simulated in 1s
+
+CORRECT_LM: 1992 eval paths simulated in 1s
+
+(2) OLD: one eval bought on every trading day 2018-02-01 .. 2025-10-31 (1933 starts): passed / failed / still running
+  all      (n 1933) 30d pass  17% fail   3% run  79% | 60d pass  41% fail   8% run  51% | 90d pass  60% fail  11% run  30% | ever 89%
+  train    (n  751) 30d pass   8% fail   0% run  92% | 60d pass  27% fail   0% run  73% | 90d pass  44% fail   0% run  56% | ever 100%
+  test     (n 1182) 30d pass  23% fail   5% run  71% | 60d pass  51% fail  12% run  37% | 90d pass  70% fail  17% run  13% | ever 82%
+  2018-19  (n  476) 30d pass   1% fail   3% run  96% | 60d pass  22% fail   7% run  71% | 90d pass  43% fail  11% run  46% | ever 89%
+  2020-21  (n  502) 30d pass  13% fail   0% run  87% | 60d pass  35% fail   0% run  65% | 90d pass  57% fail   1% run  42% | ever 99%
+  2022     (n  250) 30d pass  21% fail   0% run  79% | 60d pass  43% fail   7% run  50% | 90d pass  71% fail   9% run  20% | ever 91%
+  2023     (n  248) 30d pass  32% fail  15% run  54% | 60d pass  50% fail  27% run  23% | 90d pass  61% fail  34% run   5% | ever 66%
+  2024-26  (n  457) 30d pass  30% fail   3% run  67% | 60d pass  63% fail   5% run  32% | 90d pass  72% fail  10% run  18% | ever 87%
+(3) OLD: funded accounts (every passed eval): 1687 with 90 days of data, 1509 with 12+ months
+  30d after funding: paid  55% blown unpaid  18% running unpaid  27% | 60d after funding: paid  65% blown unpaid  27% running unpaid   8% | 90d after funding: paid  71% blown unpaid  27% running unpaid   2%
+  first 12 months funded: payouts P10 0 / median 1 / P90 5 | $ P10 0 / median 1,195 / P90 8,086 | $ per funded month P10 0 / median 737 / P90 2,393 | no payout 27% | graduated (5 payouts) 23%
+  net per eval bought (lifetime payouts - $90, starts to Jun 2024, n 1600): P10 -90 / median 662 / P90 7,996 | mean $2,302 | positive 65%
+    train    n  751 mean $ 2,041 positive  69% pass-ever 100%
+    test     n  849 mean $ 2,532 positive  62% pass-ever  82%
+    2018-19  n  476 mean $ 1,531 positive  80% pass-ever  89%
+    2020-21  n  502 mean $ 2,319 positive  59% pass-ever  99%
+    2022     n  250 mean $ 3,852 positive  69% pass-ever  91%
+    2023     n  248 mean $ 2,042 positive  58% pass-ever  66%
+    2024-26  n  124 mean $ 2,585 positive  40% pass-ever 100%
+(4) OLD: one account at a time, re-run from each of 227 start days in 2018 (fees $90/eval + $100/month), 2019-25:
+  net per year P10 7,559 / median 9,017 / P90 9,029 | losing years (of 7) P10 0 / median 0 / P90 1 | longest gap without a payout (days) P10 316 / median 318 / P90 347 | payouts P10 45 / median 54 / P90 55
+  net by year, median across start days (P10 .. P90): 2019 $450 (-260..3,567) 2020 $5,251 (-61..5,251) 2021 $10,459 (2,044..10,459) 2022 $14,588 (13,461..14,588) 2023 $2,957 (2,957..4,619) 2024 $14,050 (13,542..14,050) 2025 $15,365 (15,365..15,365)
+  the old chart's path (start 2018-02-01): net/yr $9,017, losing years 0, longest gap 316 d, percentile of net/yr 47%
+
+(2) RA_ATR: one eval bought on every trading day 2018-02-01 .. 2025-10-31 (1933 starts): passed / failed / still running
+  all      (n 1933) 30d pass  16% fail   5% run  78% | 60d pass  38% fail   9% run  52% | 90d pass  53% fail  12% run  35% | ever 86%
+  train    (n  751) 30d pass  10% fail   0% run  90% | 60d pass  27% fail   0% run  73% | 90d pass  43% fail   0% run  57% | ever 99%
+  test     (n 1182) 30d pass  20% fail   8% run  71% | 60d pass  45% fail  15% run  39% | 90d pass  60% fail  19% run  21% | ever 78%
+  2018-19  (n  476) 30d pass   0% fail   0% run 100% | 60d pass  17% fail   0% run  83% | 90d pass  26% fail   0% run  74% | ever 100%
+  2020-21  (n  502) 30d pass  15% fail   0% run  85% | 60d pass  38% fail   0% run  62% | 90d pass  61% fail   1% run  39% | ever 99%
+  2022     (n  250) 30d pass  17% fail   0% run  83% | 60d pass  46% fail   8% run  46% | 90d pass  74% fail  11% run  15% | ever 89%
+  2023     (n  248) 30d pass  28% fail  19% run  53% | 60d pass  45% fail  33% run  23% | 90d pass  54% fail  40% run   6% | ever 60%
+  2024-26  (n  457) 30d pass  28% fail  12% run  60% | 60d pass  53% fail  18% run  29% | 90d pass  60% fail  23% run  17% | ever 71%
+(3) RA_ATR: funded accounts (every passed eval): 1639 with 90 days of data, 1521 with 12+ months
+  30d after funding: paid  56% blown unpaid  15% running unpaid  30% | 60d after funding: paid  66% blown unpaid  25% running unpaid   9% | 90d after funding: paid  74% blown unpaid  26% running unpaid   0%
+  first 12 months funded: payouts P10 0 / median 1 / P90 5 | $ P10 0 / median 1,162 / P90 8,196 | $ per funded month P10 0 / median 715 / P90 2,289 | no payout 26% | graduated (5 payouts) 23%
+  net per eval bought (lifetime payouts - $90, starts to Jun 2024, n 1600): P10 -90 / median 559 / P90 8,094 | mean $2,274 | positive 67%
+    train    n  751 mean $ 2,136 positive  68% pass-ever  99%
+    test     n  849 mean $ 2,396 positive  66% pass-ever  85%
+    2018-19  n  476 mean $ 1,654 positive  94% pass-ever 100%
+    2020-21  n  502 mean $ 2,487 positive  52% pass-ever  99%
+    2022     n  250 mean $ 3,456 positive  67% pass-ever  89%
+    2023     n  248 mean $ 1,631 positive  55% pass-ever  60%
+    2024-26  n  124 mean $ 2,691 positive  49% pass-ever 100%
+(4) RA_ATR: one account at a time, re-run from each of 227 start days in 2018 (fees $90/eval + $100/month), 2019-25:
+  net per year P10 7,183 / median 7,299 / P90 7,843 | losing years (of 7) P10 0 / median 1 / P90 1 | longest gap without a payout (days) P10 336 / median 345 / P90 392 | payouts P10 42 / median 43 / P90 48
+  net by year, median across start days (P10 .. P90): 2019 $435 (-753..2,022) 2020 $671 (-422..3,487) 2021 $8,616 (8,616..8,616) 2022 $14,041 (14,041..14,041) 2023 $594 (594..594) 2024 $12,479 (12,479..12,479) 2025 $14,118 (14,118..14,118)
+  the old chart's path (start 2018-02-01): net/yr $7,243, losing years 0, longest gap 336 d, percentile of net/yr 10%
+
+(2) CORRECT: one eval bought on every trading day 2018-02-01 .. 2025-10-31 (1933 starts): passed / failed / still running
+  all      (n 1933) 30d pass  17% fail   3% run  80% | 60d pass  39% fail   6% run  55% | 90d pass  58% fail   9% run  33% | ever 87%
+  train    (n  751) 30d pass  13% fail   0% run  87% | 60d pass  32% fail   0% run  68% | 90d pass  53% fail   0% run  47% | ever 95%
+  test     (n 1182) 30d pass  19% fail   5% run  76% | 60d pass  44% fail   9% run  47% | 90d pass  62% fail  14% run  24% | ever 82%
+  2018-19  (n  476) 30d pass   9% fail   0% run  91% | 60d pass  25% fail   0% run  75% | 90d pass  37% fail   0% run  63% | ever 88%
+  2020-21  (n  502) 30d pass  15% fail   0% run  85% | 60d pass  40% fail   0% run  60% | 90d pass  67% fail   1% run  32% | ever 99%
+  2022     (n  250) 30d pass  15% fail   0% run  85% | 60d pass  44% fail   8% run  48% | 90d pass  77% fail  11% run  12% | ever 88%
+  2023     (n  248) 30d pass  28% fail  20% run  52% | 60d pass  42% fail  33% run  25% | 90d pass  52% fail  40% run   7% | ever 59%
+  2024-26  (n  457) 30d pass  21% fail   2% run  76% | 60d pass  48% fail   2% run  49% | 90d pass  63% fail   9% run  28% | ever 86%
+(3) CORRECT: funded accounts (every passed eval): 1651 with 90 days of data, 1464 with 12+ months
+  30d after funding: paid  65% blown unpaid   9% running unpaid  26% | 60d after funding: paid  86% blown unpaid  11% running unpaid   3% | 90d after funding: paid  88% blown unpaid  12% running unpaid   0%
+  first 12 months funded: payouts P10 0 / median 1 / P90 5 | $ P10 0 / median 1,127 / P90 7,220 | $ per funded month P10 0 / median 874 / P90 1,744 | no payout 12% | graduated (5 payouts) 15%
+  net per eval bought (lifetime payouts - $90, starts to Jun 2024, n 1600): P10 -90 / median 792 / P90 6,465 | mean $1,798 | positive 77%
+    train    n  751 mean $ 1,647 positive  88% pass-ever  95%
+    test     n  849 mean $ 1,932 positive  67% pass-ever  82%
+    2018-19  n  476 mean $   995 positive  76% pass-ever  88%
+    2020-21  n  502 mean $ 1,962 positive  92% pass-ever  99%
+    2022     n  250 mean $ 2,849 positive  71% pass-ever  88%
+    2023     n  248 mean $ 1,276 positive  55% pass-ever  59%
+    2024-26  n  124 mean $ 3,143 positive  80% pass-ever 100%
+(4) CORRECT: one account at a time, re-run from each of 227 start days in 2018 (fees $90/eval + $100/month), 2019-25:
+  net per year P10 5,061 / median 5,345 / P90 5,505 | losing years (of 7) P10 0 / median 1 / P90 1 | longest gap without a payout (days) P10 279 / median 330 / P90 359 | payouts P10 41 / median 43 / P90 46
+  net by year, median across start days (P10 .. P90): 2019 $-171 (-795..636) 2020 $1,261 (1,261..5,893) 2021 $7,210 (2,297..7,210) 2022 $10,915 (8,922..10,915) 2023 $1,046 (1,046..4,892) 2024 $12,735 (8,764..12,735) 2025 $5,046 (5,046..5,136)
+  the old chart's path (start 2018-02-01): net/yr $5,081, losing years 1, longest gap 359 d, percentile of net/yr 26%
+
+(2) CORRECT_LM: one eval bought on every trading day 2018-02-01 .. 2025-10-31 (1933 starts): passed / failed / still running
+  all      (n 1933) 30d pass  16% fail   3% run  80% | 60d pass  39% fail   6% run  55% | 90d pass  57% fail   9% run  34% | ever 86%
+  train    (n  751) 30d pass  13% fail   0% run  87% | 60d pass  32% fail   0% run  68% | 90d pass  51% fail   0% run  48% | ever 91%
+  test     (n 1182) 30d pass  18% fail   5% run  76% | 60d pass  44% fail  10% run  47% | 90d pass  61% fail  14% run  24% | ever 82%
+  2018-19  (n  476) 30d pass   9% fail   0% run  91% | 60d pass  26% fail   0% run  74% | 90d pass  38% fail   0% run  62% | ever 83%
+  2020-21  (n  502) 30d pass  15% fail   0% run  85% | 60d pass  39% fail   0% run  61% | 90d pass  64% fail   1% run  35% | ever 99%
+  2022     (n  250) 30d pass  12% fail   0% run  88% | 60d pass  43% fail   8% run  49% | 90d pass  76% fail  11% run  13% | ever 88%
+  2023     (n  248) 30d pass  27% fail  21% run  52% | 60d pass  43% fail  32% run  25% | 90d pass  52% fail  40% run   8% | ever 59%
+  2024-26  (n  457) 30d pass  22% fail   2% run  76% | 60d pass  49% fail   3% run  48% | 90d pass  63% fail   9% run  27% | ever 87%
+(3) CORRECT_LM: funded accounts (every passed eval): 1631 with 90 days of data, 1438 with 12+ months
+  30d after funding: paid  63% blown unpaid  14% running unpaid  23% | 60d after funding: paid  81% blown unpaid  16% running unpaid   3% | 90d after funding: paid  82% blown unpaid  18% running unpaid   0%
+  first 12 months funded: payouts P10 0 / median 1 / P90 5 | $ P10 0 / median 1,218 / P90 7,139 | $ per funded month P10 0 / median 827 / P90 1,823 | no payout 16% | graduated (5 payouts) 16%
+  net per eval bought (lifetime payouts - $90, starts to Jun 2024, n 1600): P10 -90 / median 934 / P90 6,498 | mean $1,848 | positive 72%
+    train    n  751 mean $ 1,657 positive  78% pass-ever  91%
+    test     n  849 mean $ 2,017 positive  67% pass-ever  82%
+    2018-19  n  476 mean $ 1,003 positive  71% pass-ever  83%
+    2020-21  n  502 mean $ 1,972 positive  82% pass-ever  99%
+    2022     n  250 mean $ 3,026 positive  70% pass-ever  88%
+    2023     n  248 mean $ 1,261 positive  54% pass-ever  59%
+    2024-26  n  124 mean $ 3,391 positive  81% pass-ever 100%
+(4) CORRECT_LM: one account at a time, re-run from each of 227 start days in 2018 (fees $90/eval + $100/month), 2019-25:
+  net per year P10 6,311 / median 6,436 / P90 6,683 | losing years (of 7) P10 0 / median 0 / P90 1 | longest gap without a payout (days) P10 226 / median 265 / P90 330 | payouts P10 43 / median 45 / P90 46
+  net by year, median across start days (P10 .. P90): 2019 $20 (-852..461) 2020 $1,214 (1,214..1,214) 2021 $8,468 (8,468..8,468) 2022 $11,180 (11,180..11,180) 2023 $977 (977..977) 2024 $13,024 (13,024..13,024) 2025 $10,167 (10,167..10,167)
+  the old chart's path (start 2018-02-01): net/yr $6,436, losing years 0, longest gap 294 d, percentile of net/yr 44%
+
+(6) 890 engine, eval only, deployed sizes (no E2 de-risk), one eval on every trading day to Oct 2025: pass / fail / running at 30 / 60 / 90 days
+  OLD   LucidFlex Flex (890 reference)             30d  17%/ 22%/ 61% | 60d  39%/ 32%/ 29% | 90d  49%/ 35%/ 16% | 90d pass train 46% test 51%
+  OLD   Topstep Combine 1-step, TopstepX (no DLL)  30d  21%/ 16%/ 63% | 60d  47%/ 20%/ 33% | 90d  63%/ 22%/ 15% | 90d pass train 54% test 69%
+  OLD   MFFU Rapid                                 30d  21%/ 16%/ 63% | 60d  47%/ 20%/ 33% | 90d  63%/ 22%/ 15% | 90d pass train 54% test 69%
+  RA_ATR LucidFlex Flex (890 reference)             30d  17%/ 25%/ 58% | 60d  37%/ 33%/ 30% | 90d  48%/ 35%/ 17% | 90d pass train 47% test 49%
+  RA_ATR Topstep Combine 1-step, TopstepX (no DLL)  30d  19%/ 19%/ 62% | 60d  41%/ 23%/ 37% | 90d  56%/ 24%/ 20% | 90d pass train 50% test 61%
+  RA_ATR MFFU Rapid                                 30d  19%/ 19%/ 62% | 60d  41%/ 23%/ 37% | 90d  56%/ 24%/ 20% | 90d pass train 50% test 61%
+  CORRECT LucidFlex Flex (890 reference)             30d  14%/ 19%/ 67% | 60d  39%/ 33%/ 28% | 90d  53%/ 39%/  9% | 90d pass train 49% test 55%
+  CORRECT Topstep Combine 1-step, TopstepX (no DLL)  30d  17%/ 16%/ 68% | 60d  44%/ 25%/ 31% | 90d  62%/ 27%/ 11% | 90d pass train 55% test 66%
+  CORRECT MFFU Rapid                                 30d  17%/ 16%/ 68% | 60d  44%/ 25%/ 31% | 90d  62%/ 27%/ 11% | 90d pass train 55% test 66%
+  CORRECT_LM LucidFlex Flex (890 reference)             30d  14%/ 21%/ 65% | 60d  38%/ 36%/ 25% | 90d  51%/ 41%/  8% | 90d pass train 49% test 52%
+  CORRECT_LM Topstep Combine 1-step, TopstepX (no DLL)  30d  17%/ 17%/ 66% | 60d  45%/ 26%/ 29% | 90d  62%/ 27%/ 11% | 90d pass train 56% test 66%
+  CORRECT_LM MFFU Rapid                                 30d  17%/ 17%/ 66% | 60d  45%/ 26%/ 29% | 90d  62%/ 27%/ 11% | 90d pass train 56% test 66%
+
+saved /home/claude/data833/r892b.pkl | total 209s
+exit 0

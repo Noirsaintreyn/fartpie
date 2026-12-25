@@ -5513,3 +5513,43 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  VECTOR LEG (here): its yearly variation is edge, not volatility (spread of yearly means raw 1.14 vs ATR units 1.21). Adaptive size (5 MNQ x 171 / prior-day ATR, 1-20 MNQ):
  one-eval pass within 90 days Lucid 23% -> 33% (train 30% -> 30%, test 18% -> 34%), Topstep 1-step / MFFU Rapid 26% -> 33% (train 34% -> 30%, test 22% -> 34%); by year 2022 37-49% -> 65-73%,
  2025 7% -> 14-26%, 2019 8% both. Declared evenness test FAILS (year spread .16-.18 -> .18-.20 - the leg's weak years are weak edge), but overall pass +7 to +10 pts and the train / test gap closes.
+
+892 (Dec 25 2026, Rey: "remake this with proper stats", "rebuild, drop FIG-V", "I think FIG-V ruined the stats bc we tested it wrong"). DECLARED BEFORE RESULTS.
+ REBUILD: xs/dump_legs892.py = the leg dump behind the old 8-model chart (dump_legs280 / report_250 harness) with FIG-V (IFVG), UNI and the GEX walls removed. Missing inputs were
+ regenerated from their own scripts (rules datasets, NQ days, S1 trades; NQ 5m from nq5_real; VIX / TNX / DXY daily from yfinance). CHECK: pts / day by year at 1 contract must match the
+ old chart (10.1 / 3.0 / 15.1 / 15.6 / 24.3 / 11.8 / 19.5 / 33.4) within ~1 pt; if it does, the old chart's 8 models are these 8 legs (RA, M1, R1, ON+, ON-, RULES, V15a, S1).
+ PROPER STATS (xs/report_892_prop_stats.py), deployed sizes, Lucid 50K rules exactly as the old chart (same EV / FU code: E2 de-risk in the eval, payouts 90% split, 5 qualifying days,
+ 50% / $2,000 cap, graduation after 5 payouts):
+  (1) per model, 1 contract after costs, 2018-02 .. 2026-01: trades, win, mean / median pts, t, bootstrap 95% CI of the mean, profit factor, share of points from the top 10% of trades,
+      max drawdown in points, mean pts per prior-day ATR, by era (2018-19 | 2020-21 | 2022 | 2023 | 2024-26) and train 2019-21 / test 2018 + 2022+; daily correlation between models.
+  (2) one eval bought on EVERY trading day 2018-02 .. 2025-10: share passed / failed / still running at 30, 60, 90 days (no medians), by train / test and era.
+  (3) each funded account: share blown before a first payout / paid at least once / still running unpaid at 30, 60, 90 days after funding; payouts per account and $ per funded month
+      as P10 / median / P90; net per eval bought (payouts - $90 fee) P10 / median / P90 and share positive.
+  (4) one account at a time re-run from EVERY start day in 2018 (the old chart = one of these paths): net per year (fees $90 / eval + $100 / month), losing years 2019-25, longest gap
+      without a payout, as P10 / median / P90 across start days.
+  (5) VOL-ADAPTIVE size variant: every leg's size x clip(ATR_ref / prior-day ATR, .25, 4), ATR_ref = 2019-21 median (same idea as 891), same rules; (2)-(4) side by side with FIXED.
+  (6) Topstep (TopstepX 1-step) and MFFU Rapid through the 890 engine, deployed sizes, eval only, 30 / 60 / 90 days, fixed vs adaptive (no E2 de-risk there; LucidFlex 890 reference alongside).
+ Nothing is tuned here; the adaptive variant is the only alternative and it is declared above.
+892b (Dec 25 2026, Rey: "7.5 point is harder today than in the past, points don't adapt like returns, which is why we need the correct rules"). DECLARED BEFORE RESULTS.
+ AUDIT of every point-denominated rule in the 8 legs: M1 stop .15 ADR, V15a stop .15 ADR, R1 stop VA edge +- .08 ADR, S1 stop .5 ATR / .25 ATR lock, ON+ / ON- stop .35 x 20-night
+ overnight range, RULES = rules C (+(.06 ADR + 1) before -.12 ADR, micros = ceil($150 / (2 x net target)) - the fix made on Nov 9 after rules A's fixed +7.5 / -20 bracket failed
+ across eras) -> already in volatility units. FIXED IN POINTS: RA's bracket (+75 target / -50 stop, flat 12:00) and the CONTRACT COUNT of every leg except RULES.
+ CORRECT RULES = (a) RA bracket x ADR / ADR_ref (ADR = 20-day RTH range known at the open, ADR_ref = its 2019-21 median, so the bracket equals today's 75 / 50 at the reference -
+ nothing re-tuned); RA trades re-walked on the same entries; its cold-streak size (ce / cf) recomputed from the new points; and (b) equal dollar risk: every leg except RULES sized
+ x clip(ATR_ref / prior-day ATR, .25, 4) (RULES already sizes to its $150 target; the 892 ADAPT run also scaled RULES - corrected here).
+ Report (xs/report_892b_correct_rules.py): the 892 tables (1)-(4) and (6) for OLD (fixed) vs CORRECT; RA per trade raw and in ATR units by era, old vs new bracket.
+ PASS (correct rules kept for the chart) if, vs OLD: the stack's yearly pts per ATR are at least as even, one-eval 90-day pass is not lower in train or test, and funded blown-unpaid
+ at 90 days is not higher. Either way the chart shows both.
+892b RESULTS (xs/report_892b.log). RA rebuild matches the old leg exactly (+0.50 cost credit). ADR ref 157 -> RA bracket +40 / -27 in 2019, +138 / -92 in 2025.
+ RA per trade OLD vs ATR bracket: mean +12.3 -> +13.1 pts, t 3.5 -> 2.9; ATR units 2018-19 +.049 -> -.008, 2020-21 +.107 -> +.130, 2022 +.061 -> +.085, 2023 flat, 2024-26 +.011 -> +.026.
+ Stack pts per ATR by year: no more even (2019 .034 -> .027, rest within .005).
+ Lucid, one eval on every day, 90 days pass / fail: OLD 60% / 11% (train 44%, test 70%); RA_ATR only 53% / 12% (test 60%); CORRECT (RA_ATR + equal $ risk) 58% / 9% (train 53%, test 62%).
+ Funded blown before a first payout by 90 days: OLD 27% | RA_ATR 26% | CORRECT 12%; no payout in the first 12 months 27% | 26% | 12%; evals net positive 65% | 67% | 77%,
+ mean net per eval $2,302 | $2,274 | $1,798; one account at a time (227 starts in 2018) net / yr median $9,017 | $7,299 | $5,345.
+ DECLARED TEST: evenness not better, test-period 90-day pass lower (70% -> 62%) -> FAILS; funded blow-ups halve (27% -> 12%).
+ POST-HOC CHECK (labelled): is CORRECT just smaller? CORRECT_LM = ATR_ref set so the average size multiplier over 2018-02 .. 2026-01 days = 1 (leverage-matched to OLD).
+ CORRECT_LM: ref 159 vs 154 -> CORRECT was already leverage-matched (multiplier ~2.0x in 2019, ~0.55x in 2025). Results = CORRECT within noise: 90-day pass 57% (train 51%, test 61%),
+ funded blown unpaid 18%, no payout in 12 months 16%, evals positive 72%, mean net per eval $1,848, one account net / yr $6,436 (longest gap median 265 d vs 318 d OLD).
+ READ: equal-$-risk sizing moves risk from the high-volatility years (2022-25) to the quiet ones (2018-19). The stack's edge per unit of ATR was weakest in 2019 (.03) and strongest in 2025 (.11),
+ so OLD's fixed contracts happened to lever up into the best per-ATR years: more dollars and more blow-ups. The volatility-scaled rules give steadier accounts (funded blow-ups
+ 27% -> 12-18%, evals positive 65% -> 72-77%) and fewer dollars (mean per eval -$450 to -$500). Topstep / MFFU 90-day pass: OLD 63%, CORRECT 62% (train 54% -> 55%, test 69% -> 66%).
