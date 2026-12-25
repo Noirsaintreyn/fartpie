@@ -5292,3 +5292,31 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  R10w +30.4% 1.59; R12w +28.8% 1.59 (-23.5%, was -51.6%). All fail the whole-book rule.
  PATTERN: every options order beats the live order in 2019-21 (+51.6 to +57.4% vs +49.9%) and loses in 2024-26 (+7.0 to +20.5% vs +30.2%); R6 is flat in 24-26 (+30.15%) because skew covers
  only 23 names (33-52% of 2024-26 candidates). The 873-875 alternative-order drawdowns near -50% were inflated by the same 4 bad prints; their CAGR / era conclusions stand.
+
+883 (Dec 25 2026, Rey: "let's focus on individual research paired with vector" + probably-profitable's month-end hypothesis). MECHANISM: foreign holders hedge the USD value of their US
+ equities and rebalance at the WM/R London 4pm fix on the last trading day (LD) of the month (16:00 London = 11:00 ET most months, 12:00 ET in the March / October DST gaps - computed per date).
+ When US stocks outperformed their home markets over the month, their USD exposure grew -> they sell USD and trim US equity into the fix; the reverse after US underperformance.
+ SIGNAL (known before LD's open): REL = SPY month-to-date return through LD-1's close minus ACWX (all-world ex-US, USD) over the same days; also SPY MTD alone. FX and local-currency
+ indexes are not reachable from here (Yahoo refused), so the FX leg is untested; this tests the equity footprint, which is what touches the vector system.
+ (P1) flow check: NQ points per contract from LD's 09:30 open to the fix, SPY % same window; sign rule = short if REL > 0, long if REL < 0; plus REL terciles (trailing 36-month cuts).
+      Also LD fix -> close (does the pressure end / reverse) and LD-1. Passes if the sign rule is positive in train (2019-21) AND test (2018 + 2022+) and in >= 2/3 eras.
+ (P2) paired with the vector - NQ: 15m vector flips on LD with the signal bar closing 09:45 -> fix, fill at the flip bar's close, exit at the close of the bar that flips back (flat 16:00),
+      0.75 pt cost (865b). ALIGNED = flip side agrees with the predicted flow (bear flip when REL > 0, bull flip when REL < 0) vs AGAINST vs the same window on all other days.
+ (P3) paired with the vector - stocks: lc 15m / 1h vector flips (flips837, vector exit) entering on LD before the fix: bull flips by REL sign vs other days; bear flips by REL sign (shorts).
+ P2 / P3 pass if aligned beats both against and the baseline window in train AND test. If something works in one era only, find the regime reason before rejecting.
+883 RESULTS (xs/report_883.log; 109 month-ends 2017-07 .. 2026-11, NQ windows on 99).
+ (P1) LD 09:30 -> fix: REL rule +12.3 pts (t 1.38; train -1.9, test +20.1; eras +0.8 / -8.3 / +25.2 / +35.4) = fail (works since 2022 only); SPY-MTD rule +19.9 pts (t 2.26; train +7.6,
+   test +26.6; eras -0.1 / +11.6 / +12.8 / +60.8) = PASS. LD FIX -> CLOSE: REL rule +31.7 pts (t 2.60, win 64%; train +17.6, test +39.4; ALL 4 eras +15.5 / +17.2 / +78.7 / +20.2) = PASS;
+   raw NQ fix -> close by REL tercile: US lagged the world +47.4 / middle -20.4 / US led -29.3 pts. SPY-MTD in the afternoon -5.2 (fail). LD-1: nothing.
+   READ: absolute SPY gains are faded into the fix (rebalancing of the equity weight), and US-vs-world relative performance is faded from the fix into the close.
+   The FX trade in probably-profitable's chart broke after 2022; the equity footprint here is strongest after 2022 (morning) and holds in every era (afternoon).
+ (P2) NQ flips 09:45 -> fix on LD: aligned n 16 +5.7 pts, against n 17 -32.9 (train -12.6, test -39.1), other days +12.5 -> fail (too few; against-flow flips bad).
+ (P3) stocks before the fix: 15m bull flips on LD when REL > 0 -0.21% vs +0.03% other days (train -0.28, test -0.18); 1h bull the opposite (+0.75%); every bear flip on LD is worse
+   (-0.5 to -1.9% vs -0.2 / -0.4%: month-end is bullish for stocks) -> fail as a pairing; shorts at month end are the worst.
+
+883b (declared after 883, which found the fix -> close leg): NQ 15m vector flips on LD with the signal bar closing after the fix and before 15:45, aligned with the REL flow
+ (bull flip when REL < 0, bear flip when REL > 0) vs against vs the same window (11:00 -> 15:45) on other days; and morning flips aligned with the SPY-MTD flow. Points per contract to the
+ vector exit (flat 16:00). Pass = aligned beats against AND other days in train AND test.
+883b RESULTS (xs/report_883b.log). After the fix -> 15:45, REL flow: ALIGNED n 17 +78.8 pts (median +27.3, win 76%; train +25.3 n 7, test +116.2 n 10) vs AGAINST n 10 -39.1 vs other days
+ n 496 +7.7 = PASS by the declared rule, but tiny (about 2 flips a year; 2022's 3 flips are +894 of +1,340 total; without 2022 +32 pts over 14). Morning flips aligned with the SPY-MTD
+ flow: +9.2 (train -27.7) = fail; morning flips AGAINST either flow are bad (-46 / -33 pts, n 14 / 17).

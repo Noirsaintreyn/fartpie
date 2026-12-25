@@ -1,0 +1,12 @@
+
+NQ 15m vector flips, signal bar closing after the fix -> 15:45, REL flow: points per contract to the vector exit (flat 16:00)
+  LD ALIGNED with flow   n    17 +78.75 pts | median +27.25 | win 76% | train +25.32 (n 7) test +116.15 | longs +135.15 shorts +55.25
+  LD AGAINST flow        n    10 -39.08 pts | median -35.12 | win 20% | train -20.50 (n 2) test -43.72 | longs -49.00 shorts -15.92
+  other days             n   496  +7.71 pts | median +0.25 | win 50% | train +11.40 (n 152) test +6.08 | longs +5.60 shorts +9.93
+  aligned by year: 2018 -20 (4) 2019 +58 (4) 2020 +120 (3) 2022 +894 (3) 2023 +23 (1) 2024 +11 (1) 2025 +254 (1)
+
+NQ 15m vector flips, signal bar closing 09:45 -> fix, SPY-MTD flow: points per contract to the vector exit (flat 16:00)
+  LD ALIGNED with flow   n    19  +9.20 pts | median +2.00 | win 53% | train -27.71 (n 6) test +26.23 | longs +34.67 shorts +4.42
+  LD AGAINST flow        n    14 -45.93 pts | median -34.75 | win 21% | train +8.67 (n 3) test -60.82 | longs -16.00 shorts -120.75
+  other days             n   557 +12.50 pts | median -7.00 | win 47% | train +14.89 (n 200) test +11.17 | longs +19.15 shorts +5.97
+  aligned by year: 2017 +22 (1) 2018 +6 (1) 2019 -42 (3) 2020 -136 (1) 2021 +12 (2) 2022 -95 (2) 2023 +18 (2) 2024 +232 (4) 2025 +157 (3)
