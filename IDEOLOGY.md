@@ -5756,3 +5756,27 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  +RUSF $5,160 / $6,983 | $2,565 / $2,986 | 9% | 11%; +OPEXPM $6,096 / $7,237 | $2,557 / $2,968 | 12% | 10%; +CRASHPM $4,480 / $6,102 | $1,985 / $2,233 | 15% | 12%; +all three $4,750 / $7,435 | $1,830 / $2,745 | 16% | 16%.
  DECLARED TEST: all FAIL. Closest: OPEXPM (post hoc) - renewal up in both halves (+$854 / +$456 per slot-year) but net per eval lower in train (-$111) and 90-day fail 12% > 11%. RUSF is 8 trades.
  CRASHPM's 388-pt adverse moves cost more evals than its rebound pays.
+
+902 (Dec 26 2026, Rey: "test all then, and for signals just add it to the score card or grade"). STOCK FORCED-FLOW SCAN. DECLARED BEFORE RESULTS.
+ Books: lc = the 55 large caps (bull flips from flips837: 15m and 1h, vector exit, 2018-26); sc = the 329 small caps (bull flips 1h and 4h, Feb 2024 - Dec 2026). 2 bp cost per flip.
+ Raw tests use Yahoo daily bars (sc: current names, so survivorship-biased - noted) or the LSE 15m tape (lc).
+ T1 RUSSELL ADDS: FTSE Russell's final preliminary add lists (Russell 3000 + Microcap PDFs), June recons 2018-26 + Dec 2026. Raw: adds vs IWM from the first list date to the recon close (run-up),
+    and recon close -> +5 / +20 sessions (giveback). Flags: RUSH = flip on an add between the first list and the recon day (+); RUSA = flip on an add in the 20 sessions after the recon (avoid).
+ T2 TAX-LOSS / JANUARY: prior-year bottom-fifth YTD return (to Dec 15) within each book. Raw: Dec 15 -> Dec 31 and the first 10 sessions of January vs the rest. Flag JANL = bull flip in the
+    first 10 sessions of January on a prior-year loser (+).
+ T3 SINGLE-STOCK LEVERAGED ETFs (lc): levered-heavy names TSLA NVDA AMD COIN PLTR AAPL AMZN META MSFT GOOGL SMCI MU AVGO NFLX HOOD vs the rest; big-move days (|09:30 -> 15:30| top tenth per name);
+    15:30 -> 16:00 continuation in bps, before Aug 2022 (first US single-stock levered ETFs) vs after, difference-in-differences. Flag LEVC = 15m / 1h bull flip whose signal bar closes 15:00 - 15:45 on an
+    up big-move day in a levered-heavy name, Aug 2022+ (+).
+ T4 S&P 500 DELETIONS: Wikipedia's changes table (removed ticker + date); still-listed names on Yahoo. Raw vs SPY: E-5 -> E-1 (forced selling), E -> E+5, E+5 -> E+20 (rebound). Flag DELR = bull flip
+    on a deleted name in E -> E+20 (+), if any exist in the books.
+ T5 BUYBACK WINDOWS (lc): Yahoo earnings dates; buyback yield = repurchases / market cap (Yahoo cash flow, latest years), top half vs bottom half. Raw: stock minus SPY per session in the open window
+    (E+2 .. E+25) vs the blackout (E-20 .. E-2). Flag BBW = bull flip in the open window on a top-half buyback name (+).
+ T6 SHORT SQUEEZE (sc): FINRA consolidated short interest (twice a month, public API): days to cover. Raw: the next 10 sessions after each report, top fifth vs the rest. Flag SQZ = bull flip on a name in
+    the top fifth of days to cover at the latest report already published (+).
+ GRADE RULE (what gets added to the live flip grade): a flag is added only if (a) its raw test points the way the mechanism says and (b) flagged bull flips beat unflagged ones in BOTH halves
+ (lc: train 2019-21 / test 2018 + 2022+; sc: 2024-25 / 2026) with at least 30 flagged flips. Passing flags become +1 grade parts (the grade's top rises by one each).
+ 902 amendments, written before any result: (1) data: FTSE Russell's site only has the add lists for 2023 (final), 2024, 2025, June 2026 and Dec 2026, so T1 is sc-only (none of the 55 large caps was ever an add) over those 5 recons;
+   Wikipedia dropped its S&P 500 changes table, so removals come from the public fja05680/sp500 ticker-interval file (removals include mergers; the raw test keeps only names still trading 20 sessions after).
+   (2) T3/LEVC cannot have train-half flags (the first single-stock levered ETFs listed Aug 2022), so it is judged by a placebo instead: the same rule before Aug 2022 must NOT show the edge, and both halves
+   of the post period (Aug 2022-2024 / 2025-26) must. (3) big-move days = top tenth of |open -> 15:30| per name per calendar year (so 2020/2022 do not take every slot).
+   (4) the LSE 15m tape is UTC; converted to New York time.
