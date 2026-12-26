@@ -5577,3 +5577,30 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
 892d RESULTS (xs/report_892d.log). Eval 90-day pass / fail: VOL x1 58% / 9% | x1.25 59% / 13% | x1.5 59% / 18% | x2 54% / 24% (bigger size buys speed in the first 30 days, 17% -> 21%, and pays it back
  in fails). Chained mean net per eval: x1 $1,798 (train $1,647 / test $1,932) | x1.25 $1,794 ($1,671 / $1,902) | x1.5 $1,420 | x2 $1,391; positive 77% / 76% / 59% / 56%.
  DECLARED TEST: no m beats x1 in both train and test (x1.25 wins train by $24, loses test by $30; x1.5 fails 18% > 11%) -> FAILS. The eval stays at VOL x1 = VOL/VOL.
+
+892e (Dec 25 2026, Rey: "maybe a minor Kelly criterion" + "and does the IV skew and PCV add to it"). DECLARED BEFORE RESULTS.
+ Scale check (description, from the 892b trades): full Kelly per model on the $2,000 max-loss cushion at ATR 285 = RA .24 NQ, M1 .16, V15a .20, S1 .10, R1 .22, ON+ .13, ON- .04, RULES .80;
+ deployed medians .27 / .22 / .27 / .10 / .49 / .44 / .08 / .52 -> the stack already sits near full Kelly overall, over it on ON+ / R1 / ON-, under it on RULES.
+ KELLY SIZE per trade (NQ) = c x cushion x $2,000 x mu / (sigma^2 x prior-day ATR x $20), mu and sigma^2 = mean / variance of the model's pts per ATR over its previous 60 trades (strictly earlier
+ days; rolling recent trades, no old-year training); fewer than 20 prior trades -> the deployed VOL size; mu <= 0 -> no trade. Cushion = (balance - floor) / $2,000, applied daily inside the
+ sim (replaces the E2 / F0 de-risk policy: Kelly bets a fraction of what is left). Same trade selection, ATR bracket and Lucid rules as 892c; cap 1.75 NQ per trade; minimum 1 micro.
+ Variants: K quarter (c .25), K HALF (c .5, the declared "minor Kelly"), K full (c 1); K ALLOC = full-Kelly weights scaled so 2019-21 average $ risk equals VOL/VOL's, keeping E2 / F0 (allocation
+ only, same leverage). OPTIONS (QQQ daily, known the day before: put skew = skew_25d in the top third of its trailing year; put / call volume = 5-day put / call volume ratio in the top third of its
+ trailing year): K half with mu conditioned on the options state x trade direction = mean pts / ATR of the model's previous 120 trades in the same bucket, shrunk to the 60-trade mean with
+ weight 20 trades: K half + SKEW, + PCV, + SKEW & PCV. Diagnostic first: pooled pts per ATR by flag x direction, full / train / test.
+ Report: eval 30 / 60 / 90 pass / fail / running (train / test), chained net per eval (P10 / median / P90, mean, positive, train / test), funded blown unpaid, one account net / yr, average size by year.
+ PASS: K half replaces VOL/VOL if mean net per eval is higher in BOTH train and test, funded blown unpaid <= 15% and eval 90-day fail <= 11%. An options variant is kept over K half if its mean net
+ per eval is higher in both train and test AND the diagnostic's split has the same sign in train and test.
+892e RESULTS (xs/report_892e.log). Direction is only stored for RA / V15a / S1; M1, R1, ON+, ON-, RULES are bucketed by options state only (disclosed).
+ Kelly sizes (NQ per trade at full cushion): K half 2018 1.11 -> 2020-25 .10-.25 vs VOL .17-.36 (half Kelly is ~half today's size; 2018 big because the first 20-60 trades of each model
+ gave high mu / sigma^2). mu <= 0 skips 20% of trades.
+ Lucid, eval 90-day pass / fail: VOL/VOL 58% / 9% | K quarter 33% / 1% | K HALF 42% / 3% (train 11%, test 62%) | K full 42% / 21% | K alloc 42% / 5%.
+ Mean net per eval (payouts - $90): VOL/VOL $1,798 (train $1,647 / test $1,932, 77% positive, funded blown unpaid 12%) | K half $2,362 ($1,757 / $2,897, 98% positive, 0% blown) |
+ K quarter $2,304 | K full $1,372 | K alloc $1,547 (20% blown). One account at a time, net / yr: VOL/VOL $5,345 | K half $2,546 | K quarter $1,790 | K full $2,577 | K alloc $3,143.
+ DECLARED TEST: K half passes the written rule (net per eval higher in both halves, 0% blown, 3% fail). BUT the rule's metric ignores time: net per eval counts no monthly fees and no
+ waiting, and K half's evals take far longer (90-day pass 42% vs 58%; train starts 11%). On the time-aware measure (one account at a time, $100 / month, every 2018 start) K half makes
+ $2,546 / yr vs $5,345. Read: half Kelly = slow and nearly unbreakable (98% of evals end positive) - better per account when many accounts run in parallel, worse per account slot per year.
+ K alloc (Kelly weights at today's leverage) loses on both measures -> rolling 60-trade edge estimates add noise, not information; the gain is all from betting smaller.
+ OPTIONS: diagnostic put skew flips sign between train and test for longs (+.020 / -.001) and shorts (-.140 / +.017) -> fails. Put / call volume put-heavy: same sign both halves but tiny
+ (longs +.006 / +.012, shorts +.019 / +.004 ATR per trade); by model ON+ long +.065 vs +.018, RA short +.209 vs +.037 (n 29), but V15a (the 15m vector) worse when put-heavy (.116 vs .144 long,
+ .117 vs .168 short) and S1 worse. Kelly + SKEW: net per eval train $1,923 vs $1,757 but test $2,729 vs $2,897 -> fails; + PCV $1,707 / $2,547 -> fails; + BOTH lower. Options add nothing to Kelly.
