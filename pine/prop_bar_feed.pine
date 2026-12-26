@@ -1,0 +1,11 @@
+//@version=6
+// Prop bar feed for the site's live NQ engine (prop_live.py). Put it on NQ1! or MNQ1!, 15-minute chart (ETH or RTH, both fine).
+// Create ONE alert: Condition = this indicator, "Any alert() function call", Webhook URL = https://fartpie.onrender.com/api/prop/bar
+// Paste your PROP_FEED_TOKEN (the same value you set on Render) into the Token input below. Webhooks need a paid TradingView plan.
+indicator("Prop bar feed (site engine)", overlay = true)
+token = input.string("", "Token (PROP_FEED_TOKEN)")
+f(x) => str.tostring(x, "#.##########")
+if barstate.isconfirmed and timeframe.period == "15" and token != ""
+    msg = '{"token":"' + token + '","symbol":"' + syminfo.ticker + '","time":' + str.tostring(time) + ',"open":' + f(open) + ',"high":' + f(high) + ',"low":' + f(low) + ',"close":' + f(close) + ',"volume":' + f(volume) + '}'
+    alert(msg, alert.freq_once_per_bar_close)
+plotchar(barstate.isconfirmed and token != "", "sent", "•", location.bottom, color.new(color.gray, 60), size = size.tiny)

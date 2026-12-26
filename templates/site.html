@@ -87,6 +87,8 @@ body,button,input,select,table,th,td{font-style:italic}
 .dateline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid var(--gold);border-bottom:1px solid var(--line);padding:10px 0;font-size:15px;color:var(--gold-2);letter-spacing:.04em}
 .essay p{font-size:19px;line-height:1.72;color:#ddd9d0;text-align:justify;hyphens:auto}
 .essay p+p{margin-top:14px}
+#propWrap input,#propWrap select{background:#0b0f17;color:#ddd9d0;border:1px solid #3a3a3a;font:inherit;font-size:12px;padding:1px 5px}
+.pbtn{background:none;border:1px solid var(--gold);color:var(--gold);padding:2px 9px;cursor:pointer;font:inherit;font-size:12px;letter-spacing:.04em}.pbtn:disabled{opacity:.4}
 .essay h3{font-weight:400;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
 .essay .lead{font-variant:small-caps;letter-spacing:.06em;color:var(--gold);font-size:19px;margin-right:6px}
 .dropcap::first-letter{float:left;font-size:64px;line-height:.82;padding:6px 10px 0 0;color:var(--gold)}
@@ -265,6 +267,7 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
 
 <!-- FUTURES -->
 <section id="tab-futures" hidden>
+<div class="note-wrap tnr" id="propWrap"></div>
 <div class="note-wrap tnr" id="fuWrap"><div class="empty">Loading…</div></div>
 </section>
 
@@ -410,6 +413,7 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
     $('title').textContent = TITLES[t][0]; $('subtitle').textContent = TITLES[t][1];
     if (t === 'mid' || t === 'backtest') drawStatic();
     if (t === 'history') drawHist();
+    if (t === 'futures') loadProp();
     if (t === 'charts') { if (!CH.data) loadChart(); else draw(); }
   }
   document.querySelectorAll('#nav button').forEach(function (b) { b.addEventListener('click', function () { setTab(b.dataset.tab); }); });
@@ -787,6 +791,7 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
     el.innerHTML = h;
   }
   function renderFuturesTab() {
+    loadProp();
     var el = $('fuWrap'); if (!RD) { el.innerHTML = '<div class="empty">Loading…</div>'; return; }
     var F = RD.futures || {}, n = F.nq || {}, pf = (RD.profile || {}).NQ || {}, a = pf.prior_profile, c = pf.composite5, hist = (SNAPX && SNAPX.reads) || [], h = '';
     h += '<div class="dateline"><span>' + esc(RD.date) + ' · NQ plan</span><span>the model runs in MotiveWave; this page is the plan and the levels</span></div>';
@@ -799,6 +804,33 @@ tbody tr:hover td{background:rgba(201,162,39,.07)}
     if (hist.length) h += '<div class="essay brief"><h3>Daily log</h3>' + tbl(['Date', 'NQ gap', '|Gap| rank', 'Size rule', 'QQQ range vs normal', 'High-impact'], hist.map(function (r) { var f = r.futures || {}, q = (r.indices || {}).QQQ || {}, nn = f.nq || {}, hi = (r.events || []).filter(function (e) { return e.date === r.date && e.impact === 'High'; }).map(function (e) { return e.title; }).join(', '); return { c: [esc(r.date), nn.gap_pts == null ? '–' : (nn.gap_pts > 0 ? '+' : '') + f1(nn.gap_pts, 1), pc0(nn.gap_rank), f.gap_rule && f.gap_rule.mult < 1 ? '×0.5' : 'full', q.size ? q.size.toFixed(2) + '×' : '–', esc(hi || '–')] }; })) + '</div>';
     el.innerHTML = h;
   }
+  var PROP = null;
+  function propPost(u, body) { return fetch(u, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'lap' }, body: JSON.stringify(body || {}) }).then(function (r) { return r.json(); }); }
+  function loadProp() {
+    fetch('/api/prop/state', { credentials: 'same-origin' }).then(function (r) { return (r.status === 401 || r.status === 403) ? null : r.json(); })
+      .then(function (d) { if (!d || !d.success) { $('propWrap').innerHTML = ''; return; } PROP = d; renderProp(); }).catch(function () {});
+  }
+  function renderProp() {
+    var d = PROP, el = $('propWrap'); if (!d) return;
+    if (el.contains(document.activeElement) && document.activeElement.tagName !== 'BUTTON') return;      // don't wipe a field being typed in
+    var st = d.settings || {}, sig = d.signals || [], pend = sig.filter(function (s) { return s.status === 'pending'; }), recent = sig.slice(-8).reverse(), p = d.position, h = '';
+    var side = function (v) { return v > 0 ? '<b class="up">LONG</b>' : '<b class="dn">SHORT</b>'; };
+    h += '<div class="essay brief"><h3>Live signals · one-click orders</h3>';
+    h += '<p class="sub">' + (d.live ? '<b class="up">LIVE</b>: a confirm sends the order to TradersPost, which routes it to your Tradovate accounts' : '<b>DRY RUN</b>: confirms are logged, nothing is sent (go live by setting PROP_LIVE=1 and TRADERSPOST_WEBHOOK_URL on Render)') +
+      ' · contract ' + esc(d.contract_now || '') + ' · last bar ' + esc(d.last_bar || 'none yet') + ' · ' + (d.n_bars || 0) + ' bars' + (d.feed_token_set ? '' : ' · <b class="dn">PROP_FEED_TOKEN not set: no live bars</b>') + '</p>';
+    if (pend.length) h += tbl(['Signal', 'Model', 'Side', 'MNQ', 'Ref', 'Stop', 'Why', ''], pend.map(function (s) { return { c: [esc(s.kind), esc(s.model), side(s.side), s.qty, f1(s.ref, 2), s.stop ? f1(s.stop, 2) : '—', esc(s.why),
+      '<button class="pbtn" data-id="' + s.id + '" data-a="confirm">' + (s.kind === 'exit' ? 'Exit now' : 'Confirm') + '</button> <button class="pbtn" data-id="' + s.id + '" data-a="skip">Skip</button>'] }; }));
+    else h += '<p class="sub">No pending signals. Live models: month-end after the London fix, month-end before the fix, turn of the month (first 3 sessions, longs), all on NQ 15m vector flips. Entries expire after 20 minutes.</p>';
+    h += '<p class="sub">Position: ' + (p ? esc(p.model) + ' ' + (p.side > 0 ? 'long ' : 'short ') + p.qty + ' MNQ from ' + f1(p.ref, 2) + (p.stop ? ', stop ' + f1(p.stop, 2) : '') : 'flat') + ' &nbsp; <button class="pbtn" id="propFlat">Flatten all</button></p>';
+    h += '<p class="sub">Account <select id="propPhase"><option value="eval">eval</option><option value="funded">funded</option></select> &nbsp;P&amp;L <input id="propBal" size="7" value="' + (st.balance || 0) + '"> &nbsp;floor <input id="propFloor" size="7" value="' + (st.floor != null ? st.floor : -2000) +
+      '"> &nbsp;contract <input id="propCt" size="9" placeholder="auto" value="' + esc(st.contract || '') + '"> &nbsp;<label><input type="checkbox" id="propAF"' + (st.auto_flat !== false ? ' checked' : '') + '> 15:55 auto-flat</label> &nbsp;<button class="pbtn" id="propSave">Save</button> <span id="propMsg"></span></p>';
+    if (recent.length) h += tbl(['Time', 'Signal', 'Model', 'Side', 'MNQ', 'Status'], recent.map(function (s) { return { c: [esc((s.created || '').slice(5, 16).replace('T', ' ')), esc(s.kind), esc(s.model || ''), s.side > 0 ? 'long' : (s.side < 0 ? 'short' : ''), s.qty || '', esc(s.status) + (s.status === 'failed' && s.msg ? '<br><span class="dn">' + esc(String(s.msg).slice(0, 70)) + '</span>' : '')] }; }));
+    h += '</div>'; el.innerHTML = h; $('propPhase').value = st.phase || 'eval';
+    el.querySelectorAll('.pbtn[data-id]').forEach(function (b) { b.onclick = function () { b.disabled = true; propPost('/api/prop/act', { id: b.dataset.id, action: b.dataset.a }).then(function (r) { loadProp(); setTimeout(function () { if ($('propMsg')) $('propMsg').textContent = r.message || r.error || ''; }, 300); }); }; });
+    $('propFlat').onclick = function () { if (!window.confirm('Send a flatten (exit everything) order now?')) return; propPost('/api/prop/flatten').then(function (r) { loadProp(); setTimeout(function () { if ($('propMsg')) $('propMsg').textContent = r.message || r.error || ''; }, 300); }); };
+    $('propSave').onclick = function () { propPost('/api/prop/settings', { phase: $('propPhase').value, balance: $('propBal').value, floor: $('propFloor').value, contract: $('propCt').value, auto_flat: $('propAF').checked }).then(function (r) { document.activeElement.blur(); loadProp(); setTimeout(function () { if ($('propMsg')) $('propMsg').textContent = r.success ? 'saved' : (r.error || 'failed'); }, 300); }); };
+  }
+  setInterval(function () { if (tab === 'futures') loadProp(); }, 10000);
   function renderAllRead() { renderAnalysisRead(); renderFuturesTab(); }
   function loadRead() { getJSON('/api/site/read').then(function (j) { if (j.success) { RD = j.read; renderAllRead(); } else if (!RD) $('anWrap').innerHTML = '<div class="empty">' + esc(j.error || 'The read is not available yet.') + '</div>'; }).catch(function () {}); }
   window.__tab = function (t) { setTab(t); return false; };

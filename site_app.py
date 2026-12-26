@@ -479,3 +479,108 @@ def _live_run(tk, f):
     except BaseException as ex:
         if 'VERIFY_FAILURE' in str(ex) or 'HTTP Status: 417' in str(ex): _LIVE_BLOCK[0] = time.time() + 6 * 3600
         _LIVE_ERR[tk] = (time.time(), f'Webull chain unavailable for {tk} at {step}: ' + (str(ex) or repr(ex))[:170]); print('live chain failed', tk, step, (str(ex) or repr(ex))[:300], flush=True)
+
+
+# ---------------------------------------------------------------- NQ prop engine: signals, one-click orders (Dec 26 2026, prop_live.py)
+# Bars come from a TradingView alert (pine/prop_bar_feed.pine) -> /api/prop/bar (token in the body: TradingView webhooks cannot set headers).
+# Everything else is admin-only: friends with site logins can never see or place orders. Orders are dry runs unless PROP_LIVE=1 and
+# TRADERSPOST_WEBHOOK_URL are set in Render (Rey sets both).
+import prop_live as PL
+
+
+def _admin():
+    """(ok, error response). Admin = users.is_admin for the logged-in user; also requires the X-Requested-With header on POSTs (blocks cross-site form posts)."""
+    err = _need_login()
+    if err: return False, err
+    try:
+        import backend as BK, sqlite3
+        con = sqlite3.connect(BK.DB_PATH); r = con.execute('SELECT is_admin FROM users WHERE id = ?', (session['user_id'],)).fetchone(); con.close()
+        if not r or not r[0]: return False, (jsonify({'success': False, 'error': 'admin only'}), 403)
+    except Exception as ex:
+        return False, (jsonify({'success': False, 'error': f'admin check failed: {ex}'[:120]}), 500)
+    if request.method == 'POST' and request.headers.get('X-Requested-With') != 'lap':
+        return False, (jsonify({'success': False, 'error': 'bad request'}), 400)
+    return True, None
+
+
+@app.route('/api/prop/bar', methods=['POST'])
+def prop_bar():
+    tok = os.getenv('PROP_FEED_TOKEN', '')
+    try: d = json.loads(request.get_data(as_text=True) or '{}')
+    except Exception: return jsonify({'success': False, 'error': 'bad json'}), 400
+    if not tok or str(d.get('token', '')) != tok: return jsonify({'success': False, 'error': 'forbidden'}), 403
+    try:
+        t = pd.Timestamp(int(d['time']), unit='ms', tz='UTC') if str(d.get('time', '')).isdigit() else pd.Timestamp(d['time'])
+        t = (t if t.tzinfo else t.tz_localize('UTC')).tz_convert('America/New_York').tz_localize(None)
+        n = PL.add_bars([dict(t=t, open=d['open'], high=d['high'], low=d['low'], close=d['close'], volume=d.get('volume', 0))])
+    except Exception as ex:
+        return jsonify({'success': False, 'error': f'bad bar: {ex}'[:160]}), 400
+    if n: threading.Thread(target=_prop_step, daemon=True).start()
+    return jsonify({'success': True, 'added': n})
+
+
+def _prop_step():
+    try: PL.on_bar()
+    except Exception as ex: print('prop on_bar failed', repr(ex)[:300], flush=True)
+
+
+@app.route('/api/prop/state')
+def prop_state():
+    ok, err = _admin()
+    if not ok: return err
+    return jsonify({'success': True, **PL.status()})
+
+
+@app.route('/api/prop/act', methods=['POST'])
+def prop_act():
+    ok, err = _admin()
+    if not ok: return err
+    d = request.get_json(silent=True) or {}
+    if d.get('action') not in ('confirm', 'skip'): return jsonify({'success': False, 'error': 'action must be confirm or skip'}), 400
+    good, msg = PL.act(str(d.get('id', '')), d['action'], session.get('username', '?'))
+    return jsonify({'success': good, 'message': msg})
+
+
+@app.route('/api/prop/flatten', methods=['POST'])
+def prop_flatten():
+    ok, err = _admin()
+    if not ok: return err
+    good, msg = PL.flatten(session.get('username', '?'), 'kill switch')
+    return jsonify({'success': good, 'message': msg})
+
+
+@app.route('/api/prop/settings', methods=['POST'])
+def prop_settings():
+    ok, err = _admin()
+    if not ok: return err
+    d = request.get_json(silent=True) or {}
+    with PL.LOCK:
+        S = PL.load_state(); st = S['settings']
+        if d.get('phase') in ('eval', 'funded'): st['phase'] = d['phase']
+        for k in ('balance', 'floor'):
+            if k in d:
+                try: st[k] = float(d[k])
+                except Exception: return jsonify({'success': False, 'error': f'{k} must be a number'}), 400
+        if 'auto_flat' in d: st['auto_flat'] = bool(d['auto_flat'])
+        if 'contract' in d:
+            c = str(d['contract']).strip().upper()
+            if c and not (c.startswith('MNQ') and len(c) == 8 and c[3] in 'HMUZ' and c[4:].isdigit()): return jsonify({'success': False, 'error': 'contract like MNQH2027, or blank for automatic'}), 400
+            st['contract'] = c
+        PL.save_state(S); PL.audit('settings', user=session.get('username', '?'), settings=st)
+    return jsonify({'success': True, 'settings': st})
+
+
+def _prop_house():
+    """every 30 s: expire stale entries, 15:55 auto-flat; seed 60 days of NQ 15m history from Yahoo if the bar file is short (once an hour at most)."""
+    last_seed = 0.0
+    while True:
+        try:
+            PL.auto_flat_check()
+            if len(PL.load_bars()) < 260 and time.time() - last_seed > 3600:
+                last_seed = time.time(); print('prop seed bars:', PL.seed_bars(), flush=True)
+        except Exception as ex: print('prop housekeeping failed', repr(ex)[:300], flush=True)
+        time.sleep(30)
+
+
+if not os.getenv('PROP_HOUSE_OFF'):
+    threading.Thread(target=_prop_house, daemon=True).start()
