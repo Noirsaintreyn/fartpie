@@ -13,7 +13,7 @@ Only admin logins see the panel. Until you finish step 4 every confirm is a dry 
 4. Go live: add `PROP_LIVE=1`. Remove it (or set 0) to go back to dry runs.
 5. Futures tab: set eval/funded, the account P&L and floor (eval sizing de-risks like the backtest), contract (blank = automatic quarterly roll).
 
-Orders: entries are market orders with a protective stop at 1.0 x the 20-day RTH range (a disaster stop; the models exit on the vector flip).
+Orders: entries are market orders with a protective stop at the 15m vector level minus 1 x 15m ATR (the models exit on the vector flip-back close).
 Exits show as "Exit now" signals. The 15:55 ET auto-flat (on by default, a setting) is the only order sent without a click.
 One position at a time; an unconfirmed entry expires after 20 minutes.
 Log: every signal, confirm, skip and order is printed to the Render log with the prefix PROP (state lives in /tmp on the web service and resets on deploy).

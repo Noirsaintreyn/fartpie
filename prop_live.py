@@ -10,8 +10,8 @@ Size: 0.5 NQ x clip(ATR_REF / prior-day RTH ATR, .25, 4) = MNQ count (min 1), AT
 eval phase de-risk x clip(cushion^2, .3, 1) like the backtest (E2), funded x1.
 
 Safety: nothing is sent unless PROP_LIVE=1 AND TRADERSPOST_WEBHOOK_URL is set (both set by Rey on Render); otherwise every confirm is a dry run that
-logs the exact JSON it would send. Every entry carries a protective stop at 1.0 x the 20-day RTH range (the research trades had no stop - their worst
-adverse move was -318 pts on TOM-V15 - so this is a disaster stop, not part of the model). Entries and exits wait for a click; the 15:55 auto-flat is the
+logs the exact JSON it would send. Every entry carries a protective broker stop at the 15m vector level minus 1 x 15m ATR (the model itself exits on the
+flip-back close; on the 2018-26 trades this stop cut the worst trade from -276 to -167 pts and left the total about unchanged). Entries and exits wait for a click; the 15:55 auto-flat is the
 only order sent without one (prop accounts must be flat; it can be turned off in settings).
 Bars arrive from a TradingView alert (pine/prop_bar_feed.pine) on NQ1! or MNQ1! 15m, one webhook per bar close; ETH bars are ignored.
 """
@@ -169,7 +169,7 @@ def on_bar(now=None):
     with LOCK:
         S = load_state(); B = load_bars()
         if len(B) < 260: return []
-        q = B.tail(WINDOW).reset_index(drop=True); reg, lv, _, _ = run_state_machine(q[['open', 'high', 'low', 'close']].assign(datetime=np.arange(len(q)))); reg = np.asarray(reg)
+        q = B.tail(WINDOW).reset_index(drop=True); reg, lv, atr15, _ = run_state_machine(q[['open', 'high', 'low', 'close']].assign(datetime=np.arange(len(q)))); reg = np.asarray(reg); lv = np.asarray(lv, float); atr15 = np.asarray(atr15, float)
         i = len(q) - 1; tb = pd.Timestamp(q.t.iat[i]); d = tb.date(); new = []
         S['last_bar'] = str(tb); S['state_now'] = int(reg[i]); S['vector_level'] = float(lv[i]) if lv[i] == lv[i] else None
         if S.get('day_info', {}).get('day') != str(d): S['day_info'] = day_info(d, B)
@@ -192,7 +192,10 @@ def on_bar(now=None):
             busy = bool(S.get('model_pos'))
             for x in got:
                 qty = size_mnq(inf, S['settings']); adr = inf.get('adr20') or inf.get('atr') or 0
-                stop = round((x['entry'] - x['side'] * 1.0 * adr) * 4) / 4 if adr else None      # disaster stop 1.0 x 20-day RTH range, on the 0.25 tick
+                # protective broker stop = the 15m vector level at entry minus 1 x 15m ATR (research check Dec 26: on the 105 flow trades 2018-26 it stops 13 early,
+                # total +3,571 vs +3,368 pts, worst trade -167 vs -276); falls back to 1.0 x the 20-day range if the level is missing
+                if np.isfinite(lv[i]) and np.isfinite(atr15[i]): stop = round((lv[i] - x['side'] * 1.0 * atr15[i]) * 4) / 4
+                else: stop = round((x['entry'] - x['side'] * 1.0 * adr) * 4) / 4 if adr else None
                 sig = dict(id=uuid.uuid4().hex[:10], kind='entry', model=x['model'], side=x['side'], qty=qty, ref=x['entry'], stop=stop,
                            why=f"{x['model']} {'long' if x['side'] > 0 else 'short'} on the 15m flip", created=dt.datetime.now(ET).isoformat(timespec='seconds'),
                            bar=str(tb), status='pending' if not busy else 'blocked (one position at a time)')
