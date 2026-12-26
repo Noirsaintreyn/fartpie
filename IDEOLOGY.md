@@ -5731,3 +5731,14 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  the models still exit on the flip-back close): a broker stop at the 15m vector level at entry minus b x 15m ATR stops early 42 / 35 / 27 / 13 trades for b = 0 / .25 / .5 / 1 and gives +1,974 /
  +3,025 / +3,360 / +3,571 pts vs the model's +3,368; worst trade -144 / -153 / -162 / -167 vs -276. Live engine now uses b = 1 (chosen after seeing this; it replaces the 1.0 x 20-day-range stop, ~270 pts).
  Next, if Rey wants it: re-exit the other 8 models (RA, M1, R1, ON+, ON-, RULES, S1, V15a) on vector stops, declared first.
+
+900 (Dec 26 2026, Rey: "try 5m flips on them" - Russell reconstitution and after a QQQ -3% day, which had only 3 / 6 NQ 15m flips in 887b). DECLARED BEFORE RESULTS.
+ NQ 5m vector (RTH 5m bars, state machine continuous across days, as 886): fill at the flip bar's close, exit at the close of the bar that flips back, flat 16:00, 0.75 pt. Events as 887b:
+ RUS = the session after the Russell reconstitution (last Friday of June), flips whose signal bar closes by 10:30, ALIGNED = against the recon day's 15:30 -> 16:00 move;
+ CRASH = the session after a QQQ close-to-close <= -3% (POST HOC event from 887), flips after 10:30, ALIGNED = bull. Report aligned / against / same window on other days (RUS: other days'
+ "fade the prior last half hour" side; CRASH: other days' bull flips after 10:30): n, mean, median, t, win, train 2019-21 / test 2018 + 2022+, eras; then each as a size gate (aligned x1.5,
+ against x0.5) on the NQ 5m all-day book (886 base): pts / yr, daily Sharpe, max DD. PASS for an event: aligned beats against AND the other-day baseline in train AND test.
+900 RESULTS (xs/report_900.log; 4,987 NQ 5m flips 2014 - Jan 2026). RUS: 11 events give only 5 flips by 10:30 (aligned 3 at +2.5, against 2 at -19.0; other days' fade side +0.5, n 907) - still too few.
+ CRASH (53 sessions): aligned bull flips after 10:30 -27.4 pts (n 52, t -1.9, win 40%; train -14.2, test -36.3; worse every era since 2020) vs bear flips -4.6 vs other days' bull flips +2.5.
+ DECLARED RULE: both FAIL. Gates on the 5m book: RUS Sharpe .739 -> .741 (nothing), CRASH .739 -> .697 (hurts). The raw post-crash rebound (+38.1 pts 10:30 -> close, 887) does not survive
+ vector entries: 5m bull flips on those afternoons come late into chop and get flipped back out.

@@ -1,0 +1,18 @@
+NQ 5m flips 2014 - Jan 2026: 4987; RUS events 11, CRASH sessions 53
+
+RUSSELL RECON, next morning flips by 10:30 (aligned = against the recon day last half hour):
+    aligned (fade)                     n     3 mean   +2.50 median -18.25 t  0.07 win 33% | train  +71.00 (n 1) test  -31.75 (n 2) | 14-17 -18.2(1) 20-21 +71.0(1) 24-26 -45.2(1)
+    against                            n     2 mean  -19.00 median -19.00 t -2.71 win 0% | train    +nan (n 0) test  -19.00 (n 2) | 14-17 -12.0(1) 24-26 -26.0(1)
+    other days, same fade side         n   907 mean   +0.47 median -12.75 t  0.17 win 33% | train   -5.71 (n 247) test   +2.79 (n 660) | 14-17 +1.6(294) 18-19 +1.5(140) 20-21 -7.6(168) 22-23 +4.7(134) 24-26 +2.3(171)
+
+AFTER A QQQ -3% DAY (post hoc event), flips after 10:30 (aligned = bull):
+    aligned (bull)                     n    52 mean  -27.38 median -32.12 t -1.91 win 40% | train  -14.17 (n 21) test  -36.33 (n 31) | 14-17 -2.9(5) 18-19 +4.8(9) 20-21 -15.8(17) 22-23 -50.8(16) 24-26 -74.0(5)
+    against (bear)                     n    37 mean   -4.63 median -14.00 t -0.39 win 49% | train  -20.79 (n 18) test  +10.68 (n 19) | 14-17 +48.1(4) 18-19 -6.6(5) 20-21 -21.2(14) 22-23 -19.7(10) 24-26 +40.8(4)
+    other days, bull after 10:30       n  1548 mean   +2.54 median  -5.50 t  1.50 win 41% | train   +3.92 (n 361) test   +2.12 (n 1187) | 14-17 -0.6(549) 18-19 +3.2(229) 20-21 +5.8(244) 22-23 +2.9(261) 24-26 +5.1(265)
+
+DECLARED RULE: RUS FAIL | CRASH FAIL
+
+SIZE GATES on the NQ 5m all-day book (aligned x1.5, against x0.5):
+    base        +1102.8 pts/yr, Sharpe 0.739, max DD -1,900 pts | eras 14-17 -782 18-19 +1,969 20-21 +4,097 22-23 +3,986 24-26 +4,037
+    RUS gate    +1104.7 pts/yr, Sharpe 0.741, max DD -1,909 pts | eras 14-17 -785 18-19 +1,969 20-21 +4,132 22-23 +3,986 24-26 +4,027
+    CRASH gate  +1050.9 pts/yr, Sharpe 0.697, max DD -1,900 pts | eras 14-17 -885 18-19 +2,007 20-21 +4,111 22-23 +3,678 24-26 +3,770
