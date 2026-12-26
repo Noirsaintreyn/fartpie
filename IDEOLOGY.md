@@ -5604,3 +5604,34 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  OPTIONS: diagnostic put skew flips sign between train and test for longs (+.020 / -.001) and shorts (-.140 / +.017) -> fails. Put / call volume put-heavy: same sign both halves but tiny
  (longs +.006 / +.012, shorts +.019 / +.004 ATR per trade); by model ON+ long +.065 vs +.018, RA short +.209 vs +.037 (n 29), but V15a (the 15m vector) worse when put-heavy (.116 vs .144 long,
  .117 vs .168 short) and S1 worse. Kelly + SKEW: net per eval train $1,923 vs $1,757 but test $2,729 vs $2,897 -> fails; + PCV $1,707 / $2,547 -> fails; + BOTH lower. Options add nothing to Kelly.
+
+893 (Dec 25 2026, Rey: "leveraging those or that forced buying stuff we found" - the month-end fix flow and other forced flows, inside the prop stack). DECLARED BEFORE RESULTS.
+ Base = 892b CORRECT (VOL/VOL: ATR bracket, equal-$-risk sizing, Lucid 50K, same harness). New NQ legs from the 5m RTH tape (5m bar opens / closes, 1.0 pt cost, mae from 5m highs / lows):
+  MEPM  last trading day, London fix (11:00 ET, 12:00 in the DST gaps) -> 16:00, against REL (SPY MTD - ACWX MTD through LD-1)   [883: +31.7 pts, t 2.6]
+  MEAM  last trading day, 09:30 -> fix, against SPY MTD through LD-1                                                       [883: +19.9 pts, t 2.3]
+  TOM   first 3 trading days of the month, long 09:30 -> 16:00                                                              [887: +9.7 pts / day]
+  (Russell recon fade n 12 and OPEX are left out: too few / post hoc.)
+ Size like the stack: NQ = base x clip(ATR_ref / prior-day ATR, .25, 4); base 1.0 NQ for MEPM and MEAM (= RA, the stack's largest leg) and .5 for TOM. LEVERAGE variants: the three legs x .5 and x 2.
+ GATES on the stack's directional legs (RA, V15a, S1): on the last trading day, trades in the flow direction x2 and against it x0 (after the fix: against REL; before: against SPY MTD);
+ on TOM days longs x1.5, shorts x.5.
+ Variants: V0 base | V1 + MEPM | V2 + MEPM + MEAM | V3 + MEPM + MEAM + TOM (PRIMARY) | V3 x.5 | V3 x2 | V0 + gates | V3 + gates.
+ Report: each leg alone (1 contract: n, mean, t, win, eras, train / test); then per variant the 892e table (eval 30 / 60 / 90, net per eval train / test, funded blown unpaid, one account
+ net / yr - the time-aware measure, primary since 892e).
+ PASS: V3 replaces V0 if one-account median net / yr is higher, mean net per eval is higher in both train and test, funded blown unpaid <= 15% and eval 90-day fail <= 11%.
+ x2 replaces x1 under the same rule against V3; gates are kept under the same rule against their base.
+893 RESULTS (xs/report_893.log). Legs alone (1 NQ): MEPM n 92 +33.4 pts t 2.6 (train +16.6 / test +43.7; 2022 +151.7, other eras +10 to +21); MEAM +19.5 t 2.1 (2018-19 -4.7, 2024-26 +59.8);
+ TOM +12.9 t 1.4 (train -0.6, 2023+ +27 to +37 - recent-regime only). Gates touched 33 last-day trades and 137 TOM trades.
+ Lucid: V0 fail90 9%, net/eval $1,798 (train $1,647 / test $1,932), blown 12%, one account $5,345/yr | V1 +MEPM fail90 21%, $1,546 ($1,144 / $1,901), blown 21%, one account $10,106 |
+ V2 +MEAM fail 27%, $1,773, one account $6,228 | V3 +TOM fail 53%, $663, blown 48%, $4,060 | V3 x.5 fail 19%, $2,100 ($2,669 / $1,597), $7,973 | V3 x2 fail 70%, $300 | V0+gates $1,757, $4,604 | V3+gates $664, $5,792.
+ DECLARED TEST: V3 one account $4,060 < $5,345 -> FAILS; x2 fails; gates fail. TOM's full-day long holds at .38 NQ breach the $2,000 floor (fail 27% -> 53%).
+ PROBLEM WITH THE PRIMARY MEASURE: one account at a time is effectively ONE path (all 227 2018 start days converge; P10 ~ median), so it swings with luck (892b: CORRECT vs CORRECT_LM $5,345 vs
+ $6,436 for near-identical rules). Net per eval averages 1,600 starts but ignores time. POST-HOC (893b, labelled): renewal measure = long-run $ per account slot per year
+ = sum over all starts of (payouts - $90 - $100 x months the cycle lasts) / sum of cycle months x 12, cycle = eval start -> eval fail, or -> funded loss / graduation (data end if still alive);
+ starts to Jun 2024, split train / test. Run on all 893 variants plus V1 x.5 and V2 x.5.
+893b RESULTS (post-hoc measure + post-hoc half sizes; xs/report_893b.log). Renewal $ per account slot per year (train / test):
+ V0 3,446 (2,629 / 4,337) | V1 +MEPM 4,810 (2,914 / 6,763) | V2 +MEPM+MEAM 5,763 (5,430 / 6,168) | V3 +TOM 3,891 (3,604 / 4,154) | V3 x.5 5,975 (6,646 / 5,171) | V3 x2 2,415 |
+ V1 x.5 5,285 (3,566 / 6,919) | V2 x.5 5,088 (4,311 / 5,808) | V0+gates 3,300 | V3+gates 3,833.
+ V1 x.5 (MEPM only, .5 NQ at ATR_ref): eval 90-day pass 63% (train 60% / test 65%) vs 58% (53% / 62%), fail90 10%, net per eval $1,796 / $2,848 vs $1,647 / $1,932, one account $7,332,
+ funded blown unpaid 17% vs 12% -> beats the base on every measure in both halves except the declared blow-up bar (17% > 15%). V2 x.5: same picture, blown 24%.
+ Read: the month-end fix flow adds money per account slot when sized at about half of RA; full size (1 NQ at ref) or adding TOM's full-day holds overloads the $2,000 max loss. The half size
+ and the renewal measure were chosen after seeing 893 -> V1 x.5 is a LEAD, not a confirmed change. The flow gates on existing legs add nothing (33 last-day trades).

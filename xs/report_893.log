@@ -1,0 +1,39 @@
+  NZ engine: 2956 trades; pts/day (1 contract) 2014-21 +2.12 | 2022-26 +5.02
+    long: 1464 trades, avg +4.24 pts | 2014-21 +2.39 | 2022-26 +7.93
+    short: 1492 trades, avg +2.27 pts | 2014-21 +2.12 | 2022-26 +2.53
+  S1 up-lever days (low vanna or room>0.5ATR) in regime-ON trades: 0 of 221 | IFVG near-wall trades: 0 of 0
+  S1 regime-ON trades: below/at ON VWAP 58 above 163 no data 0
+  V15a LVR train 2/3 cut 0.254 high-LVR trades 343 of 1058
+  ACCD cut nan IFVG high-acceptance trades 0 of 0 | LON_R cut 0.347 S1 regime-ON high-London trades 71 of 221
+  V15a stop (0.15 ADR) median 21.3 pts; contracts at $100: (array([ 1.,  2.,  3.,  4.,  5.,  6.,  7.,  8.,  9., 10., 11., 12., 13.]), array([474, 102,  78,  58,  82,  55,  94,  32,  23,  25,  16,  14,   5]))
+harness built in 219s
+RA rebuild check: old leg vs ra_full2 matched 100%, pts difference median +0.50 (expected +0.50 cost credit), max |dev| 0.50
+ADR ref (2019-21 median) 157 pts -> RA bracket today = +75 / -50 at ADR 157; e.g. 2019 ADR 85 -> +40 / -27, 2025 ADR 289 -> +138 / -92
+
+NEW LEGS ALONE (1 NQ contract, 1.0 pt cost), Feb 2018 .. Jan 2026
+  MEPM  n  92 mean  +33.4 median  +23.2 t  2.6 win 63% | per ATR +0.157 | train +16.6 (n 35) test +43.7 | 2018-19 +20.6 2020-21 +16.2 2022 +151.7 2023 +9.9 2024-26 +19.2 | size NQ median 0.77
+  MEAM  n  92 mean  +19.5 median   +6.6 t  2.1 win 55% | per ATR +0.090 | train +6.6 (n 35) test +27.4 | 2018-19 -4.7 2020-21 +10.6 2022 +21.8 2023 +2.5 2024-26 +59.8 | size NQ median 0.77
+  TOM   n 288 mean  +12.9 median  +19.8 t  1.4 win 59% | per ATR +0.055 | train -0.6 (n 108) test +21.0 | 2018-19 -1.8 2020-21 +0.5 2022 +1.9 2023 +27.4 2024-26 +36.7 | size NQ median 0.38
+
+gates touched: last-day trades sized x2 20, skipped 13; TOM longs x1.5 51, shorts x.5 86 (2018-26, all taken trades of RA / V15a / S1)
+
+RESULTS (Lucid 50K; eval from every day 2018-02 .. 2025-10; net per eval = lifetime payouts - $90, starts to Jun 2024; one account at a time from each 2018 start day, $90 / eval + $100 / month)
+  V0 base         eval 30/60/90 pass 17%/39%/58% fail90 9% (90d pass train 53% test 62%) | net/eval mean $1,798 (train $1,647 / test $1,932) positive 77% | funded blown unpaid 12% | ONE ACCT net/yr $5,345 (P10 $5,061), losing yrs 1
+      one account by year: 2019 $-171 2020 $1,261 2021 $7,210 2022 $10,915 2023 $1,046 2024 $12,735 2025 $5,046
+  V1 +MEPM        eval 30/60/90 pass 22%/48%/62% fail90 21% (90d pass train 61% test 63%) | net/eval mean $1,546 (train $1,144 / test $1,901) positive 57% | funded blown unpaid 21% | ONE ACCT net/yr $10,106 (P10 $9,794), losing yrs 0
+      one account by year: 2019 $2,453 2020 $11,357 2021 $7,458 2022 $15,392 2023 $8,540 2024 $12,016 2025 $13,527
+  V2 +MEPM+MEAM   eval 30/60/90 pass 21%/43%/57% fail90 27% (90d pass train 52% test 60%) | net/eval mean $1,773 (train $1,974 / test $1,596) positive 50% | funded blown unpaid 28% | ONE ACCT net/yr $6,228 (P10 $6,058), losing yrs 1
+      one account by year: 2019 $310 2020 $6,974 2021 $-509 2022 $10,245 2023 $9,198 2024 $7,793 2025 $9,588
+  V3 +all three   eval 30/60/90 pass 22%/37%/42% fail90 53% (90d pass train 33% test 48%) | net/eval mean $663 (train $636 / test $686) positive 22% | funded blown unpaid 48% | ONE ACCT net/yr $4,060 (P10 $4,060), losing yrs 2
+      one account by year: 2019 $-1,470 2020 $9,011 2021 $-1,830 2022 $7,131 2023 $1,484 2024 $5,077 2025 $9,021
+  V3 x0.5         eval 30/60/90 pass 22%/47%/58% fail90 19% (90d pass train 43% test 67%) | net/eval mean $2,100 (train $2,669 / test $1,597) positive 52% | funded blown unpaid 27% | ONE ACCT net/yr $7,973 (P10 $7,962), losing yrs 2
+      one account by year: 2019 $-1,380 2020 $12,099 2021 $-1,560 2022 $5,508 2023 $12,450 2024 $13,605 2025 $15,013
+  V3 x2           eval 30/60/90 pass 18%/25%/27% fail90 70% (90d pass train 25% test 29%) | net/eval mean $300 (train $246 / test $348) positive 9% | funded blown unpaid 65% | ONE ACCT net/yr $5,756 (P10 $5,756), losing yrs 2
+      one account by year: 2019 $-1,374 2020 $14,913 2021 $-2,730 2022 $6,900 2023 $6,540 2024 $6,990 2025 $9,056
+  V0 + gates      eval 30/60/90 pass 16%/40%/56% fail90 9% (90d pass train 47% test 63%) | net/eval mean $1,757 (train $1,435 / test $2,041) positive 76% | funded blown unpaid 13% | ONE ACCT net/yr $4,604 (P10 $4,304), losing yrs 1
+      one account by year: 2019 $-269 2020 $989 2021 $3,151 2022 $10,119 2023 $2,431 2024 $5,077 2025 $8,674
+  V3 + gates      eval 30/60/90 pass 23%/37%/43% fail90 53% (90d pass train 33% test 49%) | net/eval mean $664 (train $560 / test $756) positive 22% | funded blown unpaid 47% | ONE ACCT net/yr $5,792 (P10 $5,792), losing yrs 2
+      one account by year: 2019 $-1,920 2020 $9,741 2021 $-1,920 2022 $7,131 2023 $4,756 2024 $3,480 2025 $19,276
+
+saved /home/claude/data833/r893.pkl | total 229s
+exit 0
