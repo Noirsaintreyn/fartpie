@@ -1,0 +1,37 @@
+FINRA short interest: 332 sc names, 215 reports 2018-01-12..2026-12-15
+T6 raw: next 10 sessions after publication, minus IWM (%), top fifth days-to-cover vs rest (sc names are today's names: survivorship before 2024)
+     count       <lambda_0>       <lambda_1>      
+top  False True       False True       False True 
+yr                                                
+2018  2505   653       0.60  0.07      -0.42  0.17
+2019  2809   718      -0.30 -0.64      -0.69 -0.93
+2020  3153   826       1.79  1.94      -0.92  0.07
+2021  4287  1108      -0.82 -1.76      -1.41 -2.00
+2022  5170  1328      -0.15 -0.70      -1.05 -1.79
+2023  5512  1407      -0.40  0.15      -1.32 -1.30
+2024  5733  1456      -0.03 -0.06      -1.47 -1.93
+2025  5978  1510       0.51  0.92      -1.29 -0.85
+2026  5531  1397      -0.51 -1.13      -2.02 -1.73
+2018-23 top -0.25 rest -0.01 t(top-rest) -1.33
+2024-25 top 0.44 rest 0.25 t(top-rest) 1.26
+2026 top -1.13 rest -0.51 t(top-rest) -2.72
+
+SQZ (bull flip on a name in the top fifth of days to cover, latest published report):
+  SQZ sc 1h by year (bp/flip): 2024:382|+312v+238 2025:540|+253v+245 2026:653|-130v-37
+  SQZ sc 4h by year (bp/flip): 2024:108|+798v+517 2025:160|+1481v+1208 2026:173|-365v-192
+flag book tf half  n_on   on_bp  off_bp  diff_bp  t_on  win_on  win_off
+ SQZ   sc 1h  ALL  1575  108.38  138.01   -29.63  1.96    0.24     0.26
+ SQZ   sc 1h   h1   922  277.20  241.92    35.28  3.16    0.26     0.28
+ SQZ   sc 1h   h2   653 -129.99  -36.56   -93.43 -2.76    0.22     0.22
+ SQZ   sc 4h  ALL   441  589.56  509.26    80.30  2.44    0.23     0.25
+ SQZ   sc 4h   h1   268 1205.96  904.53   301.42  3.20    0.28     0.30
+ SQZ   sc 4h   h2   173 -365.32 -191.50  -173.82 -2.11    0.14     0.17
+
+context: bottom fifth days to cover (least shorted):
+ flag book tf half  n_on   on_bp  off_bp  diff_bp  t_on  win_on  win_off
+SQLOW   sc 1h  ALL  1111  100.95  137.05   -36.10  1.60    0.24     0.26
+SQLOW   sc 1h   h1   690  225.36  254.38   -29.02  2.43    0.25     0.28
+SQLOW   sc 1h   h2   421 -102.95  -51.63   -51.32 -1.58    0.21     0.22
+SQLOW   sc 4h  ALL   265  351.86  559.24  -207.38  1.56    0.23     0.25
+SQLOW   sc 4h   h1   165  757.65 1012.02  -254.38  2.28    0.28     0.30
+SQLOW   sc 4h   h2   100 -317.69 -222.34   -95.35 -1.44    0.16     0.16

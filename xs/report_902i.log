@@ -1,0 +1,10 @@
+coverage (non-missing share): {'PCVP': 0.94, 'SKWP': 0.41, 'CHMP': 0.41, 'dSKW5': 0.43} | names with skew 23 with pc_vol 54
+book candidates with options rows: 96% (pc_vol), 53% (skew)
+book candidates 17,028; QWIN 243  (winners = top fifth QTD of the book names at 6 sessions before quarter-end)
+test  15m QWIN n  139 -0.27% (win 35%, median -0.64%) vs rest +0.23% (win 31%, median -0.62%)
+test  1h  QWIN n   59 -0.15% (win 44%, median -0.57%) vs rest +0.30% (win 36%, median -0.95%)
+train 15m QWIN n   31 +1.78% (win 48%, median -0.05%) vs rest +0.46% (win 33%, median -0.51%)
+train 1h  QWIN n   14 +2.20% (win 50%, median +0.15%) vs rest +0.88% (win 38%, median -0.70%)
+by year QWIN vs rest: 2019:-0.04%(2)v+0.51% 2020:+4.31%(13)v+0.76% 2021:+1.00%(30)v+0.48% 2022:-0.55%(17)v-0.14% 2023:+1.02%(28)v+0.47% 2024:+1.18%(45)v+0.31% 2025:-1.38%(77)v+0.32% 2026:-0.40%(31)v+0.17%
+by quarter-of-year: {1: {'count': 56, 'mean': 0.005}, 4: {'count': 70, 'mean': -0.0075}, 7: {'count': 57, 'mean': 0.009}, 10: {'count': 60, 'mean': 0.0021}}
+inside the first 5 sessions only: QWIN +0.16% other flips those days +0.38% n 1504

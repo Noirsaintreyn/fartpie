@@ -5780,3 +5780,33 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
    (2) T3/LEVC cannot have train-half flags (the first single-stock levered ETFs listed Aug 2022), so it is judged by a placebo instead: the same rule before Aug 2022 must NOT show the edge, and both halves
    of the post period (Aug 2022-2024 / 2025-26) must. (3) big-move days = top tenth of |open -> 15:30| per name per calendar year (so 2020/2022 do not take every slot).
    (4) the LSE 15m tape is UTC; converted to New York time.
+ 902 extra angles, declared before running them (Rey: keep testing): T7 RUSSELL DELETIONS (sc): FTSE's ru3000/rmicro deletion lists for the same 5 recons. Raw vs IWM: first list -> recon close
+   (forced selling) and recon close -> +5 / +20 sessions (rebound). Flag RUSD = bull flip on a deleted name in the 20 sessions after the recon (+).
+   T8 S&P 400 / 600 CHANGES (sc + lc): Wikipedia's S&P 400 and S&P 600 change tables (effective dates). Raw vs IWM: adds E-5 -> E-1 (index buying into the close before), E-1 -> E+5, E+5 -> E+20;
+   deletions the same (selling, then rebound). Flags SPAD = bull flip on an add in E-5..E-1 (+); SPDR = bull flip on a deletion in E..E+20 (+). Same grade rule as 902.
+ 902 more angles, declared before running (written after T1-T8 results, so these are second looks): T9 SQZ x SMALL-CAP REGIME: T6 showed SQZ flips did better in 2024-25 and worse in 2026, the same
+   sign as the whole sc book in those years (short-heavy names amplify the book's regime). Hypothesis: SQZ is only fuel when small caps are in an uptrend. Gate = IWM daily vector bull at the prior close
+   (vector_pine state machine on Yahoo daily). Pass = SQZ beats the rest inside IWM-bull days in both halves (2024-25 / 2026) with n >= 30, and does not inside IWM-bear days.
+   T10 QUARTER-END WINDOW DRESSING (lc): funds buy the quarter's winners into the quarter-end and the bid leaves after. Winners = top fifth quarter-to-date return of the 55 names at 6 sessions before the
+   quarter-end. Raw: winners minus the rest in the last 5 sessions of the quarter, and in the first 5 sessions of the next. Flags QEW = bull flip on a winner in the last 5 sessions (+);
+   QER = bull flip on last quarter's winner in the first 5 sessions of the new quarter (avoid). Same grade rule.
+ 902 POST-HOC (written after seeing T10): QER was declared an avoid flag but flagged flips did BETTER in both halves on lc 15m and 1h (last quarter's winners flipping up in the new quarter's first
+   5 sessions; mechanism candidate: new-quarter inflows chase last quarter's winners). Because the direction was found in the data, it only counts if it holds on the live book's own trades (report_875 C,
+   different exits and the population the live flip grade is fitted on), in both halves, n >= 30, and is not one year carrying it. Renamed QWIN (+).
+ 902 RESULTS (Dec 26 2026). Grade rule = raw effect in the mechanism's direction AND flagged bull flips beat the rest in both halves with n >= 30. NOTHING PASSES -> nothing added to the live flip grade.
+   T1 Russell adds (sc): adds minus IWM from first list to recon close: 2023 +2.0%, 2024 -8.0% (t -5.4), 2025 -3.7%, Jun 2026 -3.7%, Dec 2026 +0.5% -> the run-up is gone/inverted (rank day -> first list
+      also mixed: +1.8/-3.8/+4.2/+0.2/-5.8). RUSH sc 1h +33 bp (h1) / -223 bp (h2); RUSA not worse. FAIL.
+   T7 Russell deletions: recon close -> +5 sessions +2.5% vs IWM (t 4.8, median +0.9%, n 1,118; 4 of 5 recons up; deletions that later delisted are missing = upward bias). RUSD only 35 flagged flips. FAIL as a flip flag;
+      raw bounce is real.
+   T2 tax-loss / January: prior-year losers minus rest, first 10 Jan sessions: lc +1.4% avg (4 of 8 years up), sc +3.1% avg (mixed). JANL passes on lc 1h flips (train +215 bp, test +122 bp, n 37/67) but on
+      the live book's own trades it is WORSE in both halves (train -0.87% vs +0.61%, test -0.10% vs +0.25%; 902b2) -> not added.
+   T3 levered ETFs: 15:30->16:00 continuation on big days, levered-heavy names after Aug 2022 +1.9 bp (t 1.0) vs before -1.2; TSLA+NVDA alone +13.2 bp (t 2.7, n 201) vs +6.2 before. LEVC 9/15 flips. FAIL.
+   T4 S&P 500 deletions: 5 sessions before -1.6% vs SPY (t -1.75), next 5 +0.9% (t 0.7), next 20 +0.2%. DELR 26 flips, worse. FAIL.
+   T5 buybacks: top-half buyback names, open window minus blackout -1.3 bp/day (t -0.6). BBW worse both halves. FAIL.
+   T6 short interest: top-fifth days-to-cover next 10 sessions vs IWM: 2024-25 +0.44% vs +0.25%, 2026 -1.13% vs -0.51% (t -2.7). SQZ sc 1h +35 bp (h1) / -93 bp (h2) = amplifies the book's year. FAIL.
+   T9 SQZ inside IWM daily-vector bull days: no better (h1 -1 bp, h2 -77 bp). Hypothesis rejected.
+   T8 S&P 400/600: 600 adds E-5..E-1 +4.0% vs IWM (t 8.9) but it holds the announcement pop and decays 11.7% (2021) -> 1.1% (2026); 600 deletions next 5 sessions +2.3% (t 3.0, 2020 carries it, median +1.0%);
+      400 changes ~0. SPAD 19 flips, SPDR 84 (lc worse, sc mixed). FAIL.
+   T10 quarter-end window dressing: winners minus rest, last 5 sessions -0.35% (t -1.1) = no dressing; QEW fails test half. QER came out better (post hoc, as QWIN) but on the live book's trades it is worse in the
+      test half (15m -0.27% vs +0.23%, 1h -0.15% vs +0.30%; 2025 -1.38%, n 77) -> FAIL.
+   Raw effects that stand on their own (event trades, not flip-grade parts): Russell deletion bounce (+2.5%/5 sessions), S&P 600 deletion bounce (+2.3%/5), TSLA/NVDA close continuation (+13 bp).

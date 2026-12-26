@@ -1,0 +1,4 @@
+TSLA+NVDA {False: (246, np.float64(6.19), np.float64(0.81)), True: (201, np.float64(13.24), np.float64(2.69))}
+COIN+PLTR+SMCI+HOOD {False: (199, np.float64(7.08), np.float64(0.74)), True: (417, np.float64(3.41), np.float64(0.67))}
+lev post continuation by |move| quintile (bp): {0: 0.7, 1: 0.13, 2: -0.03, 3: -1.96, 4: 1.28}
+lev pre  continuation by |move| quintile (bp): {0: -0.69, 1: 0.85, 2: 0.74, 3: 3.67, 4: 1.37}

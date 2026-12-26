@@ -1,0 +1,51 @@
+T1 raw: Russell adds minus IWM (%, mean / median / t), by recon
+run 
+          n  mean   med     t
+recon                       
+2023   280  2.04  0.31  1.19
+2024   275 -8.00 -7.98 -5.42
+2025   303 -3.74 -7.82 -2.66
+2026   370 -3.69 -6.66 -1.64
+2026D  184  0.52 -3.97  0.25
+g5 
+          n  mean   med     t
+recon                       
+2023   280 -2.73 -2.19 -3.54
+2024   275  0.72 -0.16  1.14
+2025   303  1.61  0.25  2.52
+2026   370  0.32 -0.31  0.54
+2026D  184  3.61  3.61  3.04
+g20 
+          n  mean   med     t
+recon                       
+2023   280 -7.89 -6.11 -6.82
+2024   275  2.42 -1.66  0.70
+2025   303  6.32  2.42  4.16
+2026   370 -6.37 -6.18 -6.37
+2026D    0   NaN   NaN   NaN
+by index (r3000 vs micro): {'micro': {'run': -0.71, 'g5': 0.79, 'g20': -0.93}, 'r3000': {'run': -4.98, 'g5': 0.21, 'g20': -2.26}}
+
+RUSH (bull flip on an add between first list and recon day):
+  RUSH sc 1h by year (bp/flip): 2024:19|-61v+257 2025:17|+665v+244 2026:46|-279v-56
+  RUSH sc 4h by year (bp/flip): 2024:3|+2544v+567 2025:8|+7368v+1199 2026:10|-828v-228
+flag book tf half  n_on   on_bp  off_bp  diff_bp  t_on  win_on  win_off
+RUSH   sc 1h  ALL    82  -32.77  133.17  -165.94 -0.21    0.28     0.26
+RUSH   sc 1h   h1    36  282.02  249.36    32.66  0.91    0.33     0.28
+RUSH   sc 1h   h2    46 -279.13  -55.97  -223.16 -2.26    0.24     0.22
+RUSH   sc 4h  ALL    21 2776.00  502.44  2273.56  1.19    0.14     0.25
+RUSH   sc 4h   h1    11 6052.68  925.89  5126.80  1.41    0.27     0.29
+RUSH   sc 4h   h2    10 -828.36 -227.63  -600.72 -5.10    0.00     0.16
+
+RUSA (bull flip on an add in the 20 sessions after recon) - an avoid flag, so it passes if diff < 0 in both halves:
+  RUSA sc 1h by year (bp/flip): 2024:31|+400v+251 2025:9|+387v+246 2026:31|-31v-60
+  RUSA sc 4h by year (bp/flip): 2024:13|+789v+573 2025:5|+3600v+1257 2026:6|-1345v-227
+flag book tf half  n_on    on_bp  off_bp  diff_bp  t_on  win_on  win_off
+RUSA   sc 1h  ALL    71   210.30  130.35    79.95  0.99    0.31     0.26
+RUSA   sc 1h   h1    40   397.03  248.22   148.81  1.79    0.40     0.28
+RUSA   sc 1h   h2    31   -30.65  -60.24    29.59 -0.08    0.19     0.22
+RUSA   sc 4h  ALL    24   841.16  524.64   316.51  0.85    0.25     0.24
+RUSA   sc 4h   h1    18  1569.91  965.75   604.16  1.23    0.33     0.29
+RUSA   sc 4h   h2     6 -1345.10 -226.58 -1118.52 -5.47    0.00     0.16
+
+verdict RUSH {('sc', '1h'): np.False_, ('sc', '4h'): np.False_}
+verdict RUSA (as avoid) {('sc', '1h'): np.False_, ('sc', '4h'): np.False_}

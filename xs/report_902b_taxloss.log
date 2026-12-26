@@ -1,0 +1,68 @@
+T2 raw (%, equal weight): Dec 15->Dec 31 and first 10 Jan sessions, prior-year YTD losers (bottom fifth) vs rest
+book   yr   n  dec_los  dec_rest  jan_los  jan_rest  dec_diff  jan_diff
+  lc 2018  46    -7.39     -2.79    11.00      6.57     -4.60      4.43
+  lc 2019  46     3.69      2.52     6.13      3.54      1.18      2.59
+  lc 2020  48     0.24      2.32     3.99      1.82     -2.08      2.18
+  lc 2021  50     4.90     -0.09    -4.62     -4.00      4.99     -0.61
+  lc 2022  53    -3.86     -2.59    18.43      6.52     -1.27     11.92
+  lc 2023  53     1.41      1.29    -4.13     -0.51      0.12     -3.62
+  lc 2024  53    -0.87     -4.95    -1.36      2.70      4.08     -4.06
+  lc 2025  54     1.01     -0.28     1.82      3.18      1.29     -1.37
+  sc 2018 155    -7.22     -5.90    20.75     11.72     -1.31      9.03
+  sc 2019 171    11.48      3.52     6.69      3.41      7.96      3.27
+  sc 2020 186    -1.24      7.00    17.53     15.65     -8.24      1.88
+  sc 2021 231    -2.44     -0.11   -13.29     -3.27     -2.32    -10.02
+  sc 2022 288     0.02     -1.85    27.13     13.57      1.87     13.56
+  sc 2023 310     7.28      4.13    -7.40     -5.88      3.15     -1.52
+  sc 2024 319     8.46      0.69     0.21      0.20      7.77      0.01
+  sc 2025 319    -5.92     -2.42    17.25      8.36     -3.50      8.89
+note: sc names are today's names, so pre-2024 sc years are survivorship-biased (losers that died are missing)
+
+JANL (bull flip in the first 10 Jan sessions on a prior-year loser):
+  JANL lc 15m by year (bp/flip): 2019:41|+170v+8 2020:48|+23v+17 2021:49|+76v-3 2022:48|-72v-24 2023:57|+88v+17 2024:69|-61v+11 2025:61|-37v+5 2026:49|-21v-9
+  JANL lc 1h by year (bp/flip): 2019:9|+816v+68 2020:15|+105v+115 2021:13|+119v+25 2022:11|-198v-60 2023:17|+811v+90 2024:16|-48v+68 2025:14|-112v+31 2026:9|+34v-11
+  JANL sc 1h by year (bp/flip): 2025:25|-455v+254 2026:33|+132v-62
+  JANL sc 4h by year (bp/flip): 2025:3|-887v+1285 2026:6|+2270v-259
+flag book  tf  half  n_on   on_bp  off_bp  diff_bp  t_on  win_on  win_off
+JANL   lc 15m   ALL   422   13.77    1.56    12.20  0.68    0.26     0.26
+JANL   lc 15m  test   284  -21.13   -1.11   -20.02 -0.83    0.21     0.26
+JANL   lc 15m train   138   85.60    6.96    78.64  2.60    0.36     0.26
+JANL   lc  1h   ALL   104  192.76   36.46   156.29  1.81    0.28     0.29
+JANL   lc  1h  test    67  142.79   21.09   121.69  0.96    0.25     0.28
+JANL   lc  1h train    37  283.24   68.18   215.06  2.13    0.32     0.31
+JANL   sc  1h   ALL    58 -121.02  133.34  -254.36 -0.71    0.31     0.26
+JANL   sc  1h    h1    25 -454.57  253.83  -708.40 -2.38    0.24     0.28
+JANL   sc  1h    h2    33  131.67  -62.34   194.01  0.51    0.36     0.22
+JANL   sc  4h   ALL     9 1217.77  525.40   692.38  0.75    0.22     0.25
+JANL   sc  4h    h1     3 -887.15  980.18 -1867.33 -2.53    0.00     0.29
+JANL   sc  4h    h2     6 2270.23 -259.44  2529.68  0.96    0.33     0.16
+
+context: inside January only (JANL vs other Jan flips):
+    flag book  tf  half  n_on   on_bp  off_bp  diff_bp  t_on  win_on  win_off
+JANL|jan   lc 15m   ALL   422   13.77   17.76    -3.99  0.68    0.26     0.28
+JANL|jan   lc 15m  test   284  -21.13   17.15   -38.29 -0.83    0.21     0.28
+JANL|jan   lc 15m train   138   85.60   18.99    66.61  2.60    0.36     0.26
+JANL|jan   lc  1h   ALL   104  192.76  121.68    71.07  1.81    0.28     0.34
+JANL|jan   lc  1h  test    67  142.79   84.32    58.47  0.96    0.25     0.31
+JANL|jan   lc  1h train    37  283.24  206.17    77.07  2.13    0.32     0.43
+JANL|jan   sc  1h   ALL    58 -121.02   51.79  -172.81 -0.71    0.31     0.27
+JANL|jan   sc  1h    h1    25 -454.57  -44.99  -409.58 -2.38    0.24     0.21
+JANL|jan   sc  1h    h2    33  131.67  115.52    16.15  0.51    0.36     0.32
+JANL|jan   sc  4h   ALL     9 1217.77  918.45   299.32  0.75    0.22     0.33
+JANL|jan   sc  4h    h1     3 -887.15 3035.52 -3922.68 -2.53    0.00     0.53
+JANL|jan   sc  4h    h2     6 2270.23   40.65  2229.59  0.96    0.33     0.24
+
+context (not declared): bull flips Dec 16-31 on current-year losers (still being sold):
+flag book  tf  half  n_on   on_bp  off_bp  diff_bp  t_on  win_on  win_off
+DECL   lc 15m   ALL   403   -2.28    1.69    -3.98 -0.20    0.26     0.26
+DECL   lc 15m  test   266  -13.24   -1.18   -12.05 -1.03    0.27     0.26
+DECL   lc 15m train   137   18.98    7.50    11.49  0.82    0.23     0.26
+DECL   lc  1h   ALL   105   -8.93   37.97   -46.90 -0.22    0.26     0.29
+DECL   lc  1h  test    62   -9.86   22.16   -32.02 -0.19    0.26     0.28
+DECL   lc  1h train    43   -7.60   70.64   -78.25 -0.12    0.26     0.31
+DECL   sc  1h   ALL    39 1658.35  122.41  1535.94  1.83    0.33     0.26
+DECL   sc  1h    h1    39 1658.35  236.49  1421.87  1.83    0.33     0.28
+DECL   sc  1h    h2     0     NaN  -59.89      NaN   NaN     NaN     0.22
+DECL   sc  4h   ALL    11  804.89  527.15   277.73  1.02    0.55     0.24
+DECL   sc  4h    h1    11  804.89  976.93  -172.04  1.02    0.55     0.29
+DECL   sc  4h    h2     0     NaN -236.65      NaN   NaN     NaN     0.16

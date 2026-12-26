@@ -1,0 +1,16 @@
+T4 raw: 90 S&P 500 deletions since mid-2017 still trading 20 sessions later (stock minus SPY, %):
+  pre: mean -1.64  median -0.76  t -1.75  win 0.42
+  post5: mean +0.89  median -0.29  t 0.74  win 0.44
+  post20: mean +0.21  median -0.78  t 0.16  win 0.47
+  by year (pre / post5 / post20 %): 2017:+1.4/+1.4/-0.6(6) 2018:-4.5/+1.0/+2.2(5) 2019:-5.5/+7.9/+1.8(11) 2020:-2.1/+1.3/+6.6(8) 2021:-2.5/-2.9/+4.7(9) 2022:-1.4/-5.7/+1.3(7) 2023:+1.8/-0.1/-9.6(9) 2024:-2.5/+2.0/-0.7(11) 2025:-1.1/+1.2/-0.6(12) 2026:+0.1/-0.1/-0.9(12)
+
+deleted names in the flip books: ['AIV', 'COTY', 'ENPH', 'FMC', 'GT', 'LUMN', 'NWL', 'PENN', 'UA', 'UAA'] flagged flips 26
+  DELR lc 15m by year (bp/flip): 2022:11|-46v-24 2025:10|-65v+5
+  DELR lc 1h by year (bp/flip): 2022:2|-63v-61 2025:3|-349v+31
+flag book  tf  half  n_on   on_bp  off_bp  diff_bp  t_on  win_on  win_off
+DELR   lc 15m   ALL    21  -55.30    1.69   -56.99 -0.87    0.24     0.26
+DELR   lc 15m  test    21  -55.30   -1.24   -54.06 -0.87    0.24     0.26
+DELR   lc 15m train     0     NaN    7.59      NaN   NaN     NaN     0.26
+DELR   lc  1h   ALL     5 -234.82   37.72  -272.53 -1.41    0.20     0.29
+DELR   lc  1h  test     5 -234.82   22.09  -256.91 -1.41    0.20     0.28
+DELR   lc  1h train     0     NaN   69.91      NaN   NaN     NaN     0.31

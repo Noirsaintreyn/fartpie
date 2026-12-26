@@ -1,0 +1,49 @@
+T9: share of sc bull flips on IWM-bull days 0.63 | sc book bp/flip IWM-bull vs bear: 221.2 202.6
+
+SQZ inside IWM bull days:
+  SQZ|IWM bull sc 1h by year (bp/flip): 2024:286|+229v+212 2025:304|+231v+251 2026:394|-39v+38
+  SQZ|IWM bull sc 4h by year (bp/flip): 2024:82|+457v+497 2025:92|+785v+1330 2026:121|-401v-10
+        flag book tf half  n_on   on_bp  off_bp  diff_bp  t_on  win_on  win_off
+SQZ|IWM bull   sc 1h  ALL   984  122.35  161.52   -39.17  1.87    0.24     0.26
+SQZ|IWM bull   sc 1h   h1   590  230.00  231.27    -1.27  2.29    0.23     0.26
+SQZ|IWM bull   sc 1h   h2   394  -38.85   38.09   -76.94 -0.61    0.24     0.27
+SQZ|IWM bull   sc 4h  ALL   295  207.13  546.84  -339.72  0.99    0.21     0.24
+SQZ|IWM bull   sc 4h   h1   174  630.14  904.11  -273.96  1.97    0.26     0.27
+SQZ|IWM bull   sc 4h   h2   121 -401.18  -10.13  -391.05 -1.99    0.13     0.20
+
+SQZ inside IWM bear days:
+  SQZ|IWM bear sc 1h by year (bp/flip): 2024:96|+558v+309 2025:236|+281v+238 2026:259|-269v-149
+  SQZ|IWM bear sc 4h by year (bp/flip): 2024:26|+1875v+573 2025:68|+2424v+1057 2026:52|-282v-663
+        flag book tf half  n_on   on_bp  off_bp  diff_bp  t_on  win_on  win_off
+SQZ|IWM bear   sc 1h  ALL   591   85.11   99.40   -14.29  0.86    0.26     0.25
+SQZ|IWM bear   sc 1h   h1   332  361.08  260.33   100.75  2.18    0.31     0.32
+SQZ|IWM bear   sc 1h   h2   259 -268.65 -149.20  -119.44 -3.91    0.19     0.16
+SQZ|IWM bear   sc 4h  ALL   146 1362.28  434.16   928.12  2.30    0.26     0.27
+SQZ|IWM bear   sc 4h   h1    94 2271.83  905.28  1366.55  2.55    0.31     0.35
+SQZ|IWM bear   sc 4h   h2    52 -281.89 -662.81   380.92 -0.84    0.17     0.09
+
+T10 raw (lc, %): winners (top fifth QTD) minus rest, last 5 sessions of the quarter and first 5 of the next
+  last5 diff mean -0.35 t -1.07 pos 35% | first5 diff mean 0.29 t 0.58 pos 62% | quarters 37
+  by year last5/first5: 2017:+0.56/-1.02 2018:-1.36/-0.69 2019:-1.14/+1.65 2020:-1.47/+3.50 2021:-0.55/-0.51 2022:+1.03/+0.02 2023:+0.65/-0.89 2024:-1.21/+0.86 2025:+0.31/+0.67 2026:+0.36/-1.93
+
+QEW (bull flip on a QTD winner in the last 5 sessions):
+  QEW lc 15m by year (bp/flip): 2018:82|-53v-11 2019:98|-18v+10 2020:87|+58v+16 2021:89|-8v-2 2022:134|-26v-24 2023:115|+11v+18 2024:101|-48v+11 2025:91|+46v+4 2026:65|-12v-10
+  QEW lc 1h by year (bp/flip): 2018:25|-180v+1 2019:20|+240v+71 2020:21|+627v+108 2021:18|+51v+25 2022:34|-61v-61 2023:37|+39v+99 2024:21|+139v+66 2025:15|+269v+28 2026:20|+96v-12
+flag book  tf  half  n_on  on_bp  off_bp  diff_bp  t_on  win_on  win_off
+ QEW   lc 15m   ALL   862  -6.27    1.80    -8.07 -0.62    0.25     0.26
+ QEW   lc 15m  test   588 -13.48   -1.06   -12.42 -1.16    0.25     0.26
+ QEW   lc 15m train   274   9.19    7.56     1.62  0.48    0.24     0.26
+ QEW   lc  1h   ALL   211 107.10   36.56    70.54  2.03    0.30     0.29
+ QEW   lc  1h  test   152  24.46   21.91     2.55  0.48    0.25     0.28
+ QEW   lc  1h train    59 320.01   66.66   253.35  2.42    0.44     0.31
+
+QER (bull flip on last quarter's winner in the first 5 sessions; avoid flag):
+  QER lc 15m by year (bp/flip): 2018:68|+24v-12 2019:93|+28v+9 2020:92|+131v+15 2021:109|+3v-2 2022:112|-67v-23 2023:111|+46v+17 2024:82|+45v+10 2025:115|-35v+5 2026:85|+68v-11
+  QER lc 1h by year (bp/flip): 2018:15|+63v-3 2019:19|+312v+70 2020:31|+425v+108 2021:37|+117v+23 2022:25|+71v-63 2023:32|+346v+92 2024:39|+70v+67 2025:33|-139v+33 2026:26|+439v-21
+flag book  tf  half  n_on  on_bp  off_bp  diff_bp  t_on  win_on  win_off
+ QER   lc 15m   ALL   867  22.90    1.30    21.60  1.88    0.30     0.26
+ QER   lc 15m  test   573   8.39   -1.44     9.83  0.64    0.29     0.26
+ QER   lc 15m train   294  51.18    6.83    44.35  2.03    0.32     0.26
+ QER   lc  1h   ALL   257 182.09   34.93   147.16  2.93    0.36     0.29
+ QER   lc  1h  test   170 137.39   19.84   117.55  1.66    0.32     0.28
+ QER   lc  1h train    87 269.42   66.06   203.36  3.14    0.44     0.31
