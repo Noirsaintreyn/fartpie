@@ -5665,3 +5665,23 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
 895 numbers (chart): per account slot per year OLD $4,530 (train $2,896 / test $6,807) | VOL $3,446 | NOW $6,013 ($5,242 / $6,781); eval 90-day pass OLD 60% / VOL 58% / NOW 62%; blown unpaid 27% / 12% / 12%;
  Topstep 90-day pass 63% / 62% / 59%. Per start year 90-day pass OLD vs NOW: 2018 71/59, 2019 17/23, 2020 38/59, 2021 76/78, 2022 71/90, 2023 61/61, 2024 62/48, 2025 84/79.
  Note: VOL alone earned less per slot-year than OLD ($3,446 vs $4,530); the flow models put NOW ahead overall and in 2019-21, level with OLD on other starts.
+
+896 (Dec 25 2026, Rey: "test fixed points instead of volatility scaled, because if we have the rules from the past we don't need vol scaled"). DECLARED BEFORE RESULTS.
+ Variants (all include the three 15m-vector flow models; their exits are vector exits either way):
+  NOW-VOL  = 895 NOW (ATR RA bracket, equal-$-risk contracts, flow models .5 NQ x ATR scale)
+  NOW-FIX  = fixed points: RA +75 / -50 bracket, deployed fixed contracts (u x sz x ce x yz), flow models a fixed .5 NQ   (PRIMARY)
+  FIX-C    = ATR RA bracket with fixed contracts, flow models fixed .5 NQ (reference)
+ Measured two ways: (1) Lucid 50K harness (today's rules, E2 de-risk) - the 895 set: eval 30 / 60 / 90 and by single start year, blown, net per eval, renewal $/slot-yr train / test;
+ (2) THE RULES IN FORCE AT THE TIME (890 rulebook, eval only, 890 engine, deployed sizes, no E2): Topstep Combine version on each start day (2-step with hard DLL to Sep 2021 ... TopstepX),
+ MFFU Starter -> Rapid (starts from Sep 15 2023); one eval, no resets; 90-day pass / fail / running by start year and train / test. Caveats: no FOMC flattening for the old Topstep FOMC rule
+ (no intraday paths for the 8 legs), contract caps not enforced (stack peaks ~3 NQ, under Topstep's 5).
+ PASS: NOW-FIX replaces NOW-VOL if Lucid renewal $/slot-yr is higher in both train and test, funded blown unpaid <= 15%, eval 90-day fail <= 11%, AND the Topstep rules-of-the-time
+ 90-day pass is not lower in train or test.
+896 RESULTS (xs/report_896.log). LUCID: NOW-VOL renewal $6,013/slot-yr (train $5,242 / test $6,781), fail90 9%, blown 10% | NOW-FIX $4,705 ($2,477 / $7,440), fail90 12%, blown 23% |
+ FIX-C $4,452 ($2,951 / $6,015), fail90 15%, blown 21%. 90-day pass by start year VOL vs FIX: 2018 59/76, 2019 23/24, 2020 59/45, 2021 78/73, 2022 90/66, 2023 61/70, 2024 48/55, 2025 79/89;
+ FIX fails 21-22% of 2018, 2020 and 2022 starts (VOL 0 / 13 / 0%).
+ RULES IN FORCE AT THE TIME: Topstep VOL 32% pass (train 10% / test 46%) vs FIX 27% (12% / 36%) vs FIX-C 24%; by version TopstepX VOL 85% vs FIX 65%, 1-step soft DLL 63% vs 61%, 2-step eras 9-37% vs 9-14%.
+ MFFU Starter -> Rapid VOL 69% vs FIX 59% (Rapid 89% vs 73%).
+ DECLARED TEST: FIX loses train renewal ($2,477 vs $5,242), blown 23% > 15%, fail 12% > 11%, Topstep-of-the-time test pass lower (36% vs 46%) -> FAILS. VOL stays.
+ Read: the historical rules are dollar limits too (Topstep's old $1,000 hard DLL, every firm's $2,000 max loss), so knowing them does not remove the need to size by volatility - fixed
+ contracts risk ~3x more dollars per trade at ATR 285 than at 95 under every rulebook. Fixed points only win test-year Lucid starts on money (+$659/slot-yr) at more than double the blow-ups.
