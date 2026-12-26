@@ -5699,3 +5699,12 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  Prop evals at 90 days (Lucid / TopstepX / MFFU Rapid, nearly identical): B2 5m 6% pass / 36% fail; B2 15m 9% / 21%; ORB 0% / 3% (97% still running - 2 MNQ at -$1.29 a trade cannot reach $3,000).
  Read: both are fixed-point / fixed-dollar rules on a market whose ATR went from ~40-60 (2014-17) to ~285 (2025); a 25-pt stop was half an ATR then and a tenth now, which fits both turning
  positive only in 2023-26. Faithful to the scripts (incl. the Pine quirk that exits placed inside `if position_size != 0` leave the bar after entry without an intrabar stop).
+897b (Dec 25 2026, Rey: "try higher time frame and since 2020 what are stats"). DECLARED BEFORE RESULTS. Same replication as 897, no parameter changes. Timeframes: 15m (baseline), 30m (bars on :00 / :30),
+ 1h with bars starting on the half hour (09:30, 10:30 ...; on :00 hourly bars neither script ever builds its opening range). Report each full 2014-26 and SINCE 2020 (trades, win, pts / contract,
+ t, $ net, PF, max DD, by year) and prop evals (Lucid / TopstepX / MFFU Rapid) for eval starts 2020-01 .. 2025-10 at 30 / 60 / 90 days.
+897b RESULTS (xs/report_897b.log). FULL 2014-26 (pts / contract, t, $, PF, max DD): B2 15m +2.93 t 2.1 +$12,007 1.04 -$17,171 | B2 30m +1.77 t 1.1 -$76 1.00 | B2 1h +1.53 t .9 +$1,250 1.01 |
+ ORB 15m -0.32 -$1,862 .98 | ORB 30m +0.28 +$1,126 1.02 | ORB 1h +3.25 t 1.8 +$8,708 1.22 -$2,762 (2014-17 flat, 2018 +$2,234, 2019-21 negative, 2022-26 positive every year).
+ SINCE 2020: B2 15m +6.20 t 2.3 +$22,474 ($3,698/yr) PF 1.13 DD -$5,620 (2020 -$2,884, every year since positive) | B2 30m +4.35 t 1.5 +$14,126 1.10 DD -$5,986 | B2 1h +3.35 t 1.1 +$7,984 1.08 |
+ ORB 15m +0.88 t .5 +$2,586 1.05 | ORB 30m +2.08 t .9 +$4,348 1.11 | ORB 1h +4.68 t 1.4 +$6,343 ($1,047/yr) 1.23 DD -$2,490.
+ Prop evals, starts 2020-01 .. 2025-10, 90-day pass / fail (Lucid): B2 15m 11% / 19% (2024 21%, 2025 42%) | B2 30m 14% / 28% | B2 1h 5% / 35% | ORB 0-1% at every timeframe (2 MNQ, 96-100% still running).
+ Read: a higher timeframe helps the ORB (1h is its only version with PF > 1.2 over the full sample) and not Bucket 2 (15m stays best). Since 2020 all six are positive, only B2 15m has t > 2.
