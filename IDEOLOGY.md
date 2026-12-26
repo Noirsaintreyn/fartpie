@@ -5708,3 +5708,17 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  ORB 15m +0.88 t .5 +$2,586 1.05 | ORB 30m +2.08 t .9 +$4,348 1.11 | ORB 1h +4.68 t 1.4 +$6,343 ($1,047/yr) 1.23 DD -$2,490.
  Prop evals, starts 2020-01 .. 2025-10, 90-day pass / fail (Lucid): B2 15m 11% / 19% (2024 21%, 2025 42%) | B2 30m 14% / 28% | B2 1h 5% / 35% | ORB 0-1% at every timeframe (2 MNQ, 96-100% still running).
  Read: a higher timeframe helps the ORB (1h is its only version with PF > 1.2 over the full sample) and not Bucket 2 (15m stays best). Since 2020 all six are positive, only B2 15m has t > 2.
+
+898 (Dec 25 2026, Rey: "any of these worth adding to the prop algo"). DECLARED BEFORE RESULTS.
+ Base = NOW (895: VOL/VOL + 15m-vector flow models). Candidates, trades from the 897 replication (2018-02 .. 2026-01 window of the harness):
+  B2      Bucket 2 on 15m as written (structural OR stop + 4/4 pivot trail, its own $200-risk sizing 1-6 MNQ = .1-.6 NQ)
+  ORB     15m ORB + VWAP logic on 1h half-hour bars as written (2 MNQ, 25 / 75 pt brackets, -$200 / +$400 daily locks) - fixed points, kept only as the as-written reference
+  ORB-A   same on 1h with the brackets x ADR / ADR_ref (ADR_ref 157, so 25 pts at the reference) and size .2 NQ x clip(ATR_ref / ATR, .25, 4) - the stack's rules (ATR exits, equal $ risk)
+ Variants: N0 | N + B2 | N + ORB | N + ORB-A | N + B2 + ORB-A. Each new leg enters the harness as one position (per-contract points = trade $ / (contracts x $2), mae likewise, E2 de-risk and
+ the $1,000 day stop apply). Also: daily $ correlation of each candidate with the NOW stack.
+ PASS (same bar as 894): renewal $/slot-yr AND mean net per eval higher than N0 in both train (2019-21 starts) and test, funded blown unpaid <= 15%, eval 90-day fail <= 11%.
+898 RESULTS (xs/report_898.log). Candidates in the harness window: B2 330/yr +4.95 pts / contract (train +1.51 / test +6.93), +.022 ATR per trade, trades 97% of days, daily $ correlation with NOW +.23;
+ ORB 55/yr +4.62 (train -1.39), +.028 ATR, corr +.08; ORB-A +4.97 (train -2.23), +.022 ATR, corr +.11. (Stack models: RA +.068, V15a +.135, MEPM-V15 +.365 ATR per trade.)
+ Renewal $/slot-yr (train / test), fail90, blown: N0 $6,013 ($5,242 / $6,781), 9%, 10% | +B2 $4,280 ($1,975 / $5,908), 31%, 20% | +ORB $4,790 ($3,991 / $5,567), 13%, 20% |
+ +ORB-A $5,271 ($4,408 / $6,130), 13%, 15% | +B2+ORB-A $3,584, 36%, 35%. Net per eval lower in both halves for every candidate.
+ DECLARED TEST: none passes. Their edge per unit of ATR is a third to a sixth of the stack's models and B2 trades almost every day, so they spend the $2,000 max loss without adding enough.
