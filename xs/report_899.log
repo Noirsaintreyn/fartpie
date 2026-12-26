@@ -1,0 +1,10 @@
+PARITY with research 894 (1 NQ, 1 pt cost):
+  MEPM-V15  live  16 trades  +83.33 pts | research  16  +83.33 | same entries 16 | only live 0 | only research 0
+  MEAM-V15  live  18 trades   +8.21 pts | research  18   +8.21 | same entries 18 | only live 0 | only research 0
+  TOM-V15   live  71 trades  +26.58 pts | research  71  +26.58 | same entries 71 | only live 0 | only research 0
+  exact match: True
+
+WINDOW convergence (live uses the last 1,500 15m bars): state at the window end vs the full-history state
+  300 random bars: 0 mismatches (0.0%)
+
+CALENDAR checks: 2026-12-31 [datetime.date(2027, 1, 4), datetime.date(2027, 1, 5), datetime.date(2027, 1, 6)] 660 660 MNQH2027 MNQM2027 MNQM2027

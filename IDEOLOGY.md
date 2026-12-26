@@ -5722,3 +5722,8 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  Renewal $/slot-yr (train / test), fail90, blown: N0 $6,013 ($5,242 / $6,781), 9%, 10% | +B2 $4,280 ($1,975 / $5,908), 31%, 20% | +ORB $4,790 ($3,991 / $5,567), 13%, 20% |
  +ORB-A $5,271 ($4,408 / $6,130), 13%, 15% | +B2+ORB-A $3,584, 36%, 35%. Net per eval lower in both halves for every candidate.
  DECLARED TEST: none passes. Their edge per unit of ATR is a third to a sixth of the stack's models and B2 trades almost every day, so they spend the $2,000 max loss without adding enough.
+
+899 (Dec 26 2026, Rey: host the algo on the site with a broker link; chose Lucid / MFFU via Tradovate, signals + one-click confirm). Live engine wt_main/prop_live.py, v1 = the three
+ calendar-flow models (MEPM-V15, MEAM-V15, TOM-V15). PARITY (xs/report_899_live_parity.py): replaying 2018-26 through the live model code gives exactly research 894's trades
+ (16 / 18 / 71, same entries, same points); the live 1,500-bar vector window matches the full-history state at 300 / 300 random bars; bar-by-bar replay of Dec 2025 - Jan 2026 emits the
+ one research trade (TOM-V15 Jan 6 2026, +60.5 gross) and nothing else. Not live yet: RA, M1, R1, ON+, ON-, RULES, S1, V15a (options-gamma inputs; V15a is off in top-third gamma).
