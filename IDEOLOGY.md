@@ -5727,3 +5727,7 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  calendar-flow models (MEPM-V15, MEAM-V15, TOM-V15). PARITY (xs/report_899_live_parity.py): replaying 2018-26 through the live model code gives exactly research 894's trades
  (16 / 18 / 71, same entries, same points); the live 1,500-bar vector window matches the full-history state at 300 / 300 random bars; bar-by-bar replay of Dec 2025 - Jan 2026 emits the
  one research trade (TOM-V15 Jan 6 2026, +60.5 gross) and nothing else. Not live yet: RA, M1, R1, ON+, ON-, RULES, S1, V15a (options-gamma inputs; V15a is off in top-third gamma).
+899b (Dec 26 2026, Rey: "a lot of these have crazy stops, shouldn't we remodel all to vector stops"). Measurement for the live broker stop on the 105 flow-vector trades 2018-26 (not a model change -
+ the models still exit on the flip-back close): a broker stop at the 15m vector level at entry minus b x 15m ATR stops early 42 / 35 / 27 / 13 trades for b = 0 / .25 / .5 / 1 and gives +1,974 /
+ +3,025 / +3,360 / +3,571 pts vs the model's +3,368; worst trade -144 / -153 / -162 / -167 vs -276. Live engine now uses b = 1 (chosen after seeing this; it replaces the 1.0 x 20-day-range stop, ~270 pts).
+ Next, if Rey wants it: re-exit the other 8 models (RA, M1, R1, ON+, ON-, RULES, S1, V15a) on vector stops, declared first.

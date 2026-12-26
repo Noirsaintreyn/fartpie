@@ -1,0 +1,10 @@
+105 flow trades 2018-26, model total +3368 pts, mean +32.08, worst -276
+distance from entry to the vector level at entry (pts): median 51, P90 118 | 1.0 x ADR disaster stop was ~270
+  broker stop at vector level fixed at entry  - 0.00 x 15m ATR: stopped early  42/105 | total  +1974 pts (model +3368) | mean +18.80 | worst -144
+  broker stop at vector level fixed at entry  - 0.25 x 15m ATR: stopped early  35/105 | total  +3025 pts (model +3368) | mean +28.80 | worst -153
+  broker stop at vector level fixed at entry  - 0.50 x 15m ATR: stopped early  27/105 | total  +3360 pts (model +3368) | mean +32.00 | worst -162
+  broker stop at vector level fixed at entry  - 1.00 x 15m ATR: stopped early  13/105 | total  +3571 pts (model +3368) | mean +34.01 | worst -167
+  broker stop at vector level trailing        - 0.00 x 15m ATR: stopped early  42/105 | total  +1974 pts (model +3368) | mean +18.80 | worst -144
+  broker stop at vector level trailing        - 0.25 x 15m ATR: stopped early  35/105 | total  +3025 pts (model +3368) | mean +28.80 | worst -153
+  broker stop at vector level trailing        - 0.50 x 15m ATR: stopped early  27/105 | total  +3360 pts (model +3368) | mean +32.00 | worst -162
+  broker stop at vector level trailing        - 1.00 x 15m ATR: stopped early  13/105 | total  +3571 pts (model +3368) | mean +34.01 | worst -167
