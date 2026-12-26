@@ -1,0 +1,8 @@
+QQQ 92 trades (posted models): stop distance median 0.70%
+  base       mean +0.308%  train +0.317%  test +0.304%  worst -2.43%  changed 0
+  close_stop mean +0.308%  train +0.317%  test +0.304%  worst -2.43%  changed 0
+  touch_stop mean +0.330%  train +0.332%  test +0.329%  worst -1.46%  changed 11
+SPY 112 trades (posted models): stop distance median 0.49%
+  base       mean +0.176%  train +0.093%  test +0.229%  worst -1.64%  changed 0
+  close_stop mean +0.176%  train +0.093%  test +0.229%  worst -1.64%  changed 0
+  touch_stop mean +0.139%  train +0.014%  test +0.220%  worst -1.57%  changed 21

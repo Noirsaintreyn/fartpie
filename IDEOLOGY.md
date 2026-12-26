@@ -5821,3 +5821,5 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
    By model (train / test): QQQ MEPM +0.21% / +0.89%, TOM +0.34% / +0.17%, MEAM +0.12% / -0.003% -> MEAM left out on QQQ. SPY MEPM +0.07% / +0.82%, MEAM -0.01% / +0.37%, TOM +0.13% / +0.08% -> all kept.
    Shorts: QQQ MEPM short +0.18% / +0.75%; SPY MEPM short -0.18% / +0.94%, MEAM short -0.01% / +0.31% -> kept (not negative in both halves). QQQ lines up with NQ (894): TOM 62 of 69 same day+side,
    MEPM 12/16, MEAM 15/18. PASS -> posted in #large-cap as index-only alerts: QQQ MEPM + TOM, SPY MEPM + MEAM + TOM.
+ 903b (check, after 903): the prop engine's protective stop on the posted ETF models. A stop on a 15m CLOSE beyond level -/+ 1 ATR (Rey's close rule) never fires before the vector flips back (0 trades changed).
+   A touch stop: QQQ +0.31% -> +0.33%/trade, worst -2.43% -> -1.46%; SPY +0.18% -> +0.14%, 2019-21 +0.09% -> +0.01%. Mixed -> the alerts keep the tested exits (flip back / 16:00), no extra stop.
