@@ -1,0 +1,56 @@
+  NZ engine: 2956 trades; pts/day (1 contract) 2014-21 +2.12 | 2022-26 +5.02
+    long: 1464 trades, avg +4.24 pts | 2014-21 +2.39 | 2022-26 +7.93
+    short: 1492 trades, avg +2.27 pts | 2014-21 +2.12 | 2022-26 +2.53
+  S1 up-lever days (low vanna or room>0.5ATR) in regime-ON trades: 0 of 221 | IFVG near-wall trades: 0 of 0
+  S1 regime-ON trades: below/at ON VWAP 58 above 163 no data 0
+  V15a LVR train 2/3 cut 0.254 high-LVR trades 343 of 1058
+  ACCD cut nan IFVG high-acceptance trades 0 of 0 | LON_R cut 0.347 S1 regime-ON high-London trades 71 of 221
+  V15a stop (0.15 ADR) median 21.3 pts; contracts at $100: (array([ 1.,  2.,  3.,  4.,  5.,  6.,  7.,  8.,  9., 10., 11., 12., 13.]), array([474, 102,  78,  58,  82,  55,  94,  32,  23,  25,  16,  14,   5]))
+harness built in 214s
+RA rebuild check: old leg vs ra_full2 matched 100%, pts difference median +0.50 (expected +0.50 cost credit), max |dev| 0.50
+ADR ref (2019-21 median) 157 pts -> RA bracket today = +75 / -50 at ADR 157; e.g. 2019 ADR 85 -> +40 / -27, 2025 ADR 289 -> +138 / -92
+
+DIAGNOSTIC: pooled mean pts per ATR per trade by QQQ options flag (known the day before) x trade direction
+  SKEW long : all on +0.031 (n 1573) off +0.026 (n 2578) diff +0.006 | train on +0.042 (n 485) off +0.022 (n 976) diff +0.020 | test on +0.027 (n 1088) off +0.028 (n 1602) diff -0.001
+  SKEW short: all on +0.081 (n 163) off +0.107 (n 282) diff -0.026 | train on -0.071 (n 53) off +0.069 (n 128) diff -0.140 | test on +0.154 (n 110) off +0.138 (n 154) diff +0.017
+      SKEW RA     long on +0.061 off +0.060 (n 41/57) short on +0.055 off +0.094 (n 38/76)
+      SKEW M1     long on +0.058 off +0.041 (n 390/435) short on +nan off +nan (n 0/0)
+      SKEW R1     long on +0.015 off +0.033 (n 24/113) short on +nan off +nan (n 0/0)
+      SKEW ON+    long on +0.012 off +0.033 (n 150/577) short on +nan off +nan (n 0/0)
+      SKEW ON-    long on +0.016 off -0.000 (n 586/713) short on +nan off +nan (n 0/0)
+      SKEW RULES  long on +0.017 off +0.015 (n 333/586) short on +nan off +nan (n 0/0)
+      SKEW V15a   long on +0.135 off +0.138 (n 49/97) short on +0.150 off +0.157 (n 47/69)
+      SKEW S1     long on +nan off +nan (n 0/0) short on +0.052 off +0.088 (n 78/137)
+  PCV  long : all on +0.035 (n 936) off +0.026 (n 3215) diff +0.009 | train on +0.033 (n 413) off +0.027 (n 1048) diff +0.006 | test on +0.037 (n 523) off +0.025 (n 2167) diff +0.012
+  PCV  short: all on +0.090 (n 129) off +0.100 (n 316) diff -0.010 | train on +0.040 (n 69) off +0.021 (n 112) diff +0.019 | test on +0.148 (n 60) off +0.144 (n 204) diff +0.004
+      PCV RA     long on +0.075 off +0.057 (n 20/78) short on +0.209 off +0.037 (n 29/85)
+      PCV M1     long on +0.063 off +0.045 (n 193/632) short on +nan off +nan (n 0/0)
+      PCV R1     long on -0.027 off +0.047 (n 32/105) short on +nan off +nan (n 0/0)
+      PCV ON+    long on +0.065 off +0.018 (n 168/559) short on +nan off +nan (n 0/0)
+      PCV ON-    long on +0.004 off +0.008 (n 294/1005) short on +nan off +nan (n 0/0)
+      PCV RULES  long on +0.019 off +0.015 (n 192/727) short on +nan off +nan (n 0/0)
+      PCV V15a   long on +0.116 off +0.144 (n 37/109) short on +0.117 off +0.168 (n 32/84)
+      PCV S1     long on +nan off +nan (n 0/0) short on +0.027 off +0.098 (n 68/147)
+
+K alloc leverage factor (2019-21 $ risk matched to VOL/VOL): 0.75 x full Kelly
+average NQ per taken trade at full cushion, by year (VOL = deployed volatility-scaled):
+  VOL         2018 0.38 2019 0.64 2020 0.23 2021 0.31 2022 0.17 2023 0.36 2024 0.27 2025 0.22
+  K quarter   2018 0.59 2019 0.23 2020 0.09 2021 0.05 2022 0.08 2023 0.13 2024 0.13 2025 0.08 | skipped (mu <= 0) 20%
+  K half      2018 1.11 2019 0.46 2020 0.19 2021 0.10 2022 0.15 2023 0.25 2024 0.25 2025 0.15 | skipped (mu <= 0) 20%
+  K full      2018 2.15 2019 0.93 2020 0.38 2021 0.20 2022 0.31 2023 0.51 2024 0.50 2025 0.30 | skipped (mu <= 0) 20%
+  K alloc     2018 1.63 2019 0.70 2020 0.28 2021 0.15 2022 0.23 2023 0.38 2024 0.38 2025 0.23 | skipped (mu <= 0) 20%
+
+RESULTS (Lucid 50K; eval from every day 2018-02 .. 2025-10; net per eval = lifetime payouts - $90, starts to Jun 2024; one account at a time from each 2018 start day)
+  VOL/VOL            eval 30/60/90 pass 17%/39%/58% fail90 9% (90d pass train 53% test 62%) | net/eval mean $1,798 (train $1,647 / test $1,932) positive 77% | funded blown unpaid 12% | RENEWAL $/slot-yr 3,446 (train 2,629 / test 4,337, cycle 4.6 mo) | one acct net/yr $5,345, losing yrs 1
+      one account by year: 2019 $-171 2020 $1,261 2021 $7,210 2022 $10,915 2023 $1,046 2024 $12,735 2025 $5,046
+  K quarter          eval 30/60/90 pass 5%/19%/33% fail90 1% (90d pass train 7% test 49%) | net/eval mean $2,304 (train $2,202 / test $2,394) positive 100% | funded blown unpaid 0% | RENEWAL $/slot-yr 1,228 (train 925 / test 1,548, cycle 11.4 mo) | one acct net/yr $1,790, losing yrs 1
+      one account by year: 2019 $-155 2020 $1,296 2021 $210 2022 $5,294 2023 $1,666 2024 $3,609 2025 $383
+  K half             eval 30/60/90 pass 12%/28%/42% fail90 3% (90d pass train 11% test 62%) | net/eval mean $2,362 (train $1,757 / test $2,897) positive 98% | funded blown unpaid 0% | RENEWAL $/slot-yr 1,790 (train 691 / test 3,145, cycle 9.5 mo) | one acct net/yr $2,546, losing yrs 0
+      one account by year: 2019 $603 2020 $2,063 2021 $91 2022 $3,712 2023 $4,340 2024 $4,648 2025 $1,597
+  K full             eval 30/60/90 pass 18%/33%/42% fail90 21% (90d pass train 21% test 55%) | net/eval mean $1,372 (train $300 / test $2,321) positive 56% | funded blown unpaid 20% | RENEWAL $/slot-yr 1,495 (train -658 / test 3,738, cycle 6.1 mo) | one acct net/yr $2,577, losing yrs 2
+      one account by year: 2019 $772 2020 $-376 2021 $-767 2022 $5,635 2023 $3,524 2024 $7,021 2025 $2,207
+  K alloc            eval 30/60/90 pass 15%/31%/42% fail90 5% (90d pass train 17% test 58%) | net/eval mean $1,547 (train $901 / test $2,118) positive 77% | funded blown unpaid 20% | RENEWAL $/slot-yr 1,706 (train 49 / test 4,599, cycle 6.4 mo) | one acct net/yr $3,143, losing yrs 3
+      one account by year: 2019 $-908 2020 $-146 2021 $-760 2022 $4,243 2023 $7,060 2024 $10,965 2025 $1,545
+
+saved /home/claude/data833/r892f.pkl | total 225s
+exit 0

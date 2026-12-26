@@ -5635,3 +5635,5 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  funded blown unpaid 17% vs 12% -> beats the base on every measure in both halves except the declared blow-up bar (17% > 15%). V2 x.5: same picture, blown 24%.
  Read: the month-end fix flow adds money per account slot when sized at about half of RA; full size (1 NQ at ref) or adding TOM's full-day holds overloads the $2,000 max loss. The half size
  and the renewal measure were chosen after seeing 893 -> V1 x.5 is a LEAD, not a confirmed change. The flow gates on existing legs add nothing (33 last-day trades).
+892f (post-hoc re-measure of 892e with the renewal $ per slot-year): VOL/VOL 3,446 (train 2,629 / test 4,337) | K quarter 1,228 | K half 1,790 (691 / 3,145; cycle 9.5 months vs 4.6) |
+ K full 1,495 | K alloc 1,706. The 892e verdict holds on the robust measure: half Kelly earns about half per account slot per year; it only wins per eval when time is free.
