@@ -5660,3 +5660,8 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  DECLARED TEST: P15 base .5 beats V0 on renewal and net per eval in both halves, blown 10% (below the base's 12%), fail90 9% -> PASSES. Versus RAW: renewal higher in train (5,242 vs 3,566),
  $138 lower in test, blown 10% vs 17% -> the "preferred over RAW" rule fails on test by a hair, but P15 carries far less blow-up risk. 5m pairing fails (train). Most of P15's gain is TOM-V15;
  MEAM-V15 is noise and stays in only because it was declared.
+895 (Dec 25 2026, Rey: "ok add this, recreate the chart, top left show per year"). No new test: P15 base .5 (894, passed) is added to the prop algo; xs/report_895_chart_stats.py measures OLD / VOL-VOL /
+ NOW (= VOL/VOL + MEPM-V15 + MEAM-V15 + TOM-V15 at .5 NQ x ATR scale) with the 892b proper-stats set, eval pass by single start year, plus Topstep via the 890 engine, for the chart.
+895 numbers (chart): per account slot per year OLD $4,530 (train $2,896 / test $6,807) | VOL $3,446 | NOW $6,013 ($5,242 / $6,781); eval 90-day pass OLD 60% / VOL 58% / NOW 62%; blown unpaid 27% / 12% / 12%;
+ Topstep 90-day pass 63% / 62% / 59%. Per start year 90-day pass OLD vs NOW: 2018 71/59, 2019 17/23, 2020 38/59, 2021 76/78, 2022 71/90, 2023 61/61, 2024 62/48, 2025 84/79.
+ Note: VOL alone earned less per slot-year than OLD ($3,446 vs $4,530); the flow models put NOW ahead overall and in 2019-21, level with OLD on other starts.
