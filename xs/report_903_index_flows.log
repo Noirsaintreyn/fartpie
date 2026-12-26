@@ -1,0 +1,38 @@
+
+=== QQQ: 56,831 15m RTH bars, 112 flow trades 2018-01-31..2026-10-08
+  MEAM-V15  test  n  16  mean -0.003%  sum -0.06%  win 31%  t -0.02
+  MEAM-V15  train n   4  mean +0.115%  sum +0.46%  win 25%  t 0.38
+  MEPM-V15  test  n  11  mean +0.886%  sum +9.74%  win 82%  t 2.59
+  MEPM-V15  train n   5  mean +0.211%  sum +1.06%  win 80%  t 1.40
+  TOM-V15   test  n  48  mean +0.171%  sum +8.19%  win 62%  t 1.29
+  TOM-V15   train n  28  mean +0.335%  sum +9.39%  win 64%  t 1.75
+  MEAM-V15  short n  16  mean +0.035%  train +0.115% (4)  test +0.009% (12)
+  MEAM-V15  long n   4  mean -0.040%  train +nan% (0)  test -0.040% (4)
+  MEPM-V15  short n  10  mean +0.579%  train +0.181% (3)  test +0.749% (7)
+  MEPM-V15  long n   6  mean +0.835%  train +0.256% (2)  test +1.124% (4)
+  TOM-V15   long n  76  mean +0.231%  train +0.335% (28)  test +0.171% (48)
+  ALL by half: {'test': (75, '+0.238%', '+17.87%'), 'train': (37, '+0.295%', '+10.90%')}
+  ALL by year (sum % / n): 2018:+1.09%/7 2019:+1.46%/15 2020:+8.47%/14 2021:+0.97%/8 2022:+9.51%/18 2023:+0.63%/12 2024:+2.40%/15 2025:+4.18%/13 2026:+0.05%/10
+  worst trade -2.43% best +4.30% | exits: {'flat 16:00': 90, 'vector flip': 22}
+
+=== SPY: 55,848 15m RTH bars, 112 flow trades 2018-02-28..2026-07-02
+  MEAM-V15  test  n   9  mean +0.372%  sum +3.35%  win 78%  t 2.26
+  MEAM-V15  train n   7  mean -0.006%  sum -0.04%  win 29%  t -0.03
+  MEPM-V15  test  n  10  mean +0.824%  sum +8.24%  win 90%  t 3.07
+  MEPM-V15  train n   9  mean +0.073%  sum +0.66%  win 44%  t 0.46
+  TOM-V15   test  n  49  mean +0.082%  sum +4.00%  win 55%  t 1.00
+  TOM-V15   train n  28  mean +0.125%  sum +3.49%  win 54%  t 0.99
+  MEAM-V15  short n  13  mean +0.138%  train -0.006% (7)  test +0.306% (6)
+  MEAM-V15  long n   3  mean +0.505%  train +nan% (0)  test +0.505% (3)
+  MEPM-V15  short n  11  mean +0.328%  train -0.180% (6)  test +0.938% (5)
+  MEPM-V15  long n   8  mean +0.661%  train +0.580% (3)  test +0.709% (5)
+  TOM-V15   long n  77  mean +0.097%  train +0.125% (28)  test +0.082% (49)
+  ALL by half: {'test': (68, '+0.229%', '+15.59%'), 'train': (44, '+0.093%', '+4.11%')}
+  ALL by year (sum % / n): 2018:+2.49%/15 2019:+0.65%/18 2020:+3.72%/14 2021:-0.25%/12 2022:+6.72%/13 2023:-0.97%/11 2024:+3.92%/11 2025:+1.58%/11 2026:+1.85%/7
+  worst trade -1.64% best +2.34% | exits: {'flat 16:00': 88, 'vector flip': 24}
+MEPM-V15 QQQ: 16 trades, NQ 16 (same span), same day+side 12
+MEPM-V15 SPY: 19 trades, NQ 16 (same span), same day+side 9
+MEAM-V15 QQQ: 20 trades, NQ 18 (same span), same day+side 15
+MEAM-V15 SPY: 16 trades, NQ 18 (same span), same day+side 9
+TOM-V15 QQQ: 75 trades, NQ 69 (same span), same day+side 62
+TOM-V15 SPY: 70 trades, NQ 69 (same span), same day+side 32

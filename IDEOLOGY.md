@@ -5810,3 +5810,14 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
    T10 quarter-end window dressing: winners minus rest, last 5 sessions -0.35% (t -1.1) = no dressing; QEW fails test half. QER came out better (post hoc, as QWIN) but on the live book's trades it is worse in the
       test half (15m -0.27% vs +0.23%, 1h -0.15% vs +0.30%; 2025 -1.38%, n 77) -> FAIL.
    Raw effects that stand on their own (event trades, not flip-grade parts): Russell deletion bounce (+2.5%/5 sessions), S&P 600 deletion bounce (+2.3%/5), TSLA/NVDA close continuation (+13 bp).
+
+903 (Dec 26 2026, Rey: "add the forced buying to the large cap screener, only signal the indexes for that trade"). DECLARED BEFORE RESULTS.
+ The three calendar-flow models exactly as 894 / prop_live.model_trades (MEPM-V15, MEAM-V15, TOM-V15: last-session fix flows and turn of month on the 15m vector, entry at the flip close,
+ exit at the close of the flip-back bar or 16:00), run on the index ETFs' own 15m RTH vectors: QQQ (LSE 5m tape -> 15m, 2018-01..2026-10) and SPY (LSE 15m, 2018-01..2026-08).
+ REL / SPY month-to-date from Yahoo daily (SPY, ACWX). Measured in % per trade (2 bp cost), by model, side, year, and train 2019-21 / test 2018 + 2022+.
+ Pass (to be posted in #large-cap as index-only alerts): each ETF's combined flow trades positive in both halves; a model that is negative in the test half is left out; a side (short) that is
+ negative in both halves is left out. Check: QQQ trades should line up with the NQ trades of 894 (same index).
+ 903 RESULTS: QQQ 112 flow trades: train +0.30%/trade (37), test +0.24% (75), every year positive (2018 +1.1% .. 2022 +9.5%, 2026 +0.05%). SPY 112: train +0.09% (44), test +0.23% (68); 2021 -0.25%, 2023 -0.97%.
+   By model (train / test): QQQ MEPM +0.21% / +0.89%, TOM +0.34% / +0.17%, MEAM +0.12% / -0.003% -> MEAM left out on QQQ. SPY MEPM +0.07% / +0.82%, MEAM -0.01% / +0.37%, TOM +0.13% / +0.08% -> all kept.
+   Shorts: QQQ MEPM short +0.18% / +0.75%; SPY MEPM short -0.18% / +0.94%, MEAM short -0.01% / +0.31% -> kept (not negative in both halves). QQQ lines up with NQ (894): TOM 62 of 69 same day+side,
+   MEPM 12/16, MEAM 15/18. PASS -> posted in #large-cap as index-only alerts: QQQ MEPM + TOM, SPY MEPM + MEAM + TOM.
