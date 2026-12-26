@@ -313,11 +313,22 @@ def run_fast_watch():
     threading.Thread(target=loop, daemon=True).start()
 
 
+def run_index_flow():
+    """Dec 26 2026 (Rey: "add the forced buying to the large cap screener, only signal the indexes"): month-end / turn-of-month flow trades on QQQ and SPY's 15m vectors,
+    posted in #large-cap (index_flow.py, research 903). Alerts only. INDEXFLOW_OFF=1 disables it."""
+    import threading
+    def loop():
+        try:
+            import index_flow; index_flow.run_loop()
+        except Exception as e: log('index flow stopped', str(e)[:120]); notify(f'\u26a0\ufe0f index flow stopped: {str(e)[:300]}')
+    threading.Thread(target=loop, daemon=True).start()
+
+
 def main():
     setup(); webull_env(); log('screener worker up; args', ARGS)
     run_midsmall()
     if os.environ.get('RUN_BOT') == '1': run_bot()
-    run_site_push(); run_note_refresh(); run_gamma_job(); run_daily_small(); run_highprob(); run_cross_watch(); run_fast_watch(); run_expmove()
+    run_site_push(); run_note_refresh(); run_gamma_job(); run_daily_small(); run_highprob(); run_cross_watch(); run_fast_watch(); run_expmove(); run_index_flow()
     done, warned = None, None
     while True:
         now = dt.datetime.now(ET)
