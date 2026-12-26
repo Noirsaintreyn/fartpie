@@ -1,0 +1,34 @@
+  NZ engine: 2956 trades; pts/day (1 contract) 2014-21 +2.12 | 2022-26 +5.02
+    long: 1464 trades, avg +4.24 pts | 2014-21 +2.39 | 2022-26 +7.93
+    short: 1492 trades, avg +2.27 pts | 2014-21 +2.12 | 2022-26 +2.53
+  S1 up-lever days (low vanna or room>0.5ATR) in regime-ON trades: 0 of 221 | IFVG near-wall trades: 0 of 0
+  S1 regime-ON trades: below/at ON VWAP 58 above 163 no data 0
+  V15a LVR train 2/3 cut 0.254 high-LVR trades 343 of 1058
+  ACCD cut nan IFVG high-acceptance trades 0 of 0 | LON_R cut 0.347 S1 regime-ON high-London trades 71 of 221
+  V15a stop (0.15 ADR) median 21.3 pts; contracts at $100: (array([ 1.,  2.,  3.,  4.,  5.,  6.,  7.,  8.,  9., 10., 11., 12., 13.]), array([474, 102,  78,  58,  82,  55,  94,  32,  23,  25,  16,  14,   5]))
+harness built in 185s
+RA rebuild check: old leg vs ra_full2 matched 100%, pts difference median +0.50 (expected +0.50 cost credit), max |dev| 0.50
+ADR ref (2019-21 median) 157 pts -> RA bracket today = +75 / -50 at ADR 157; e.g. 2019 ADR 85 -> +40 / -27, 2025 ADR 289 -> +138 / -92
+
+LEGS ALONE (1 NQ contract, 1.0 pt cost), Feb 2018 .. Jan 2026; for paired legs: same-window flips on other days alongside
+  MEPM      n  92 mean  +33.4 median  +23.2 t  2.6 win 63% | per ATR +0.157 | train +16.6 (n 35) test +43.7 | 2018-19 +20.6 2020-21 +16.2 2022 +151.7 2023 +9.9 2024-26 +19.2 | worst mae -402
+  MEAM      n  92 mean  +19.5 median   +6.6 t  2.1 win 55% | per ATR +0.090 | train +6.6 (n 35) test +27.4 | 2018-19 -4.7 2020-21 +10.6 2022 +21.8 2023 +2.5 2024-26 +59.8 | worst mae -267
+  TOM       n 288 mean  +12.9 median  +19.8 t  1.4 win 59% | per ATR +0.055 | train -0.6 (n 108) test +21.0 | 2018-19 -1.8 2020-21 +0.5 2022 +1.9 2023 +27.4 2024-26 +36.7 | worst mae -740
+  MEPM-V15  n  16 mean  +83.3 median  +29.4 t  2.6 win 75% | per ATR +0.365 | train +25.1 (n 7) test +128.6 | 2018-19 +4.9 2020-21 +39.6 2022 +297.8 2023 +23.0 2024-26 +132.1 | worst mae -74 | other days n 469 +8.2
+  MEAM-V15  n  18 mean   +8.2 median   -1.4 t  0.3 win 50% | per ATR -0.010 | train -28.0 (n 6) test +26.3 | 2018-19 -9.2 2020-21 -41.7 2022 -47.9 2023 +9.0 2024-26 +55.3 | worst mae -138 | other days n 502 +13.0
+  TOM-V15   n  71 mean  +26.6 median  +14.0 t  2.1 win 63% | per ATR +0.129 | train +21.5 (n 31) test +30.6 | 2018-19 +9.7 2020-21 +35.9 2022 +29.0 2023 +6.5 2024-26 +43.4 | worst mae -318 | other days n 441 +10.8
+  MEPM-V5   n  50 mean  +13.9 median   -1.8 t  1.4 win 50% | per ATR +0.075 | train -0.8 (n 19) test +22.8 | 2018-19 +19.0 2020-21 -12.6 2022 +28.2 2023 -4.1 2024-26 +22.9 | worst mae -92 | other days n 1701 +2.6
+  MEAM-V5   n  24 mean  +15.6 median  -29.0 t  0.7 win 33% | per ATR -0.007 | train -0.5 (n 8) test +23.6 | 2018-19 -22.2 2020-21 +12.0 2022 -63.5 2023 -44.0 2024-26 +61.8 | worst mae -108 | other days n 727 +8.2
+  TOM-V5    n 148 mean  +16.6 median   +5.9 t  2.6 win 52% | per ATR +0.078 | train +6.4 (n 57) test +23.0 | 2018-19 +9.7 2020-21 +6.8 2022 +54.2 2023 +12.7 2024-26 +14.4 | worst mae -169 | other days n 1119 +1.1
+  RUSF     n   8 mean  +37.1 pts (t 1.86, win 75%) | train +35.3 (n 3) test +38.2 | worst mae -161 | size NQ median 0.38
+  OPEXPM   n  96 mean  +25.6 pts (t 2.92, win 55%) | train +21.7 (n 36) test +27.9 | worst mae -235 | size NQ median 0.39
+  CRASHPM  n  61 mean  +37.9 pts (t 2.11, win 66%) | train +68.1 (n 24) test +18.4 | worst mae -388 | size NQ median 0.27
+
+LUCID 50K, eval on every day 2018-02 .. 2025-10; renewal = long-run $ per account slot per year (starts to Jun 2024)
+  N0 NOW         eval pass 30/60/90 19%/43%/62% fail90 9% | funded blown unpaid 10% | net/eval train $2,668 / test $2,932 | RENEWAL $6,013/slot-yr (train $5,242 / test $6,781)
+  N + RUSF       eval pass 30/60/90 19%/44%/62% fail90 9% | funded blown unpaid 11% | net/eval train $2,565 / test $2,986 | RENEWAL $6,081/slot-yr (train $5,160 / test $6,983)
+  N + OPEXPM     eval pass 30/60/90 22%/46%/64% fail90 12% | funded blown unpaid 10% | net/eval train $2,557 / test $2,968 | RENEWAL $6,703/slot-yr (train $6,096 / test $7,237)
+  N + CRASHPM    eval pass 30/60/90 20%/45%/60% fail90 15% | funded blown unpaid 12% | net/eval train $1,985 / test $2,233 | RENEWAL $5,287/slot-yr (train $4,480 / test $6,102)
+  N + all three  eval pass 30/60/90 22%/47%/62% fail90 16% | funded blown unpaid 16% | net/eval train $1,830 / test $2,745 | RENEWAL $6,197/slot-yr (train $4,750 / test $7,435)
+saved | total 193s
+exit 0

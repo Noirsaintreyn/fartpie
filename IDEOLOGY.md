@@ -5742,3 +5742,17 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  CRASH (53 sessions): aligned bull flips after 10:30 -27.4 pts (n 52, t -1.9, win 40%; train -14.2, test -36.3; worse every era since 2020) vs bear flips -4.6 vs other days' bull flips +2.5.
  DECLARED RULE: both FAIL. Gates on the 5m book: RUS Sharpe .739 -> .741 (nothing), CRASH .739 -> .697 (hurts). The raw post-crash rebound (+38.1 pts 10:30 -> close, 887) does not survive
  vector entries: 5m bull flips on those afternoons come late into chop and get flipped back out.
+
+901 (Dec 26 2026, Rey: "yea test" - the forced-flow signals not yet tested inside the prop algo). DECLARED BEFORE RESULTS.
+ Base = NOW (895). New raw time-window legs from 887 (5m RTH tape, open of the first bar to the close of the last, 1.0 pt cost, mae from 5m highs / lows), size 0.5 NQ x clip(ATR_ref / ATR, .25, 4):
+  RUSF    the session after the Russell reconstitution (last trading day <= last Friday of June): 09:30 -> 10:30 against the recon day's 15:30 -> 16:00 move   [887: +37.7 pts, n 12]
+  OPEXPM  OPEX Friday (3rd Friday, prior session if a holiday): 12:00 -> 16:00 in the direction of 09:30 -> 12:00 - POST HOC (887 tested the fade)          [887: +19.4 pts]
+  CRASHPM the session after a QQQ close-to-close <= -3%: long 10:30 -> 16:00 - POST HOC (887 tested continuation)                                          [887: +38.1 pts]
+ Variants: N0 | N + RUSF | N + OPEXPM | N + CRASHPM | N + all three. Measures as 898 (renewal $/slot-yr train / test, net per eval train / test, eval 30 / 60 / 90, fail90, funded blown).
+ PASS per leg (894 bar): renewal AND net per eval higher than N0 in both train and test, funded blown unpaid <= 15%, eval 90-day fail <= 11%. A post-hoc leg that passes is a lead only.
+901 RESULTS (xs/report_901.log; harness window 2018-02 .. 2026-01). Legs alone (1 NQ): RUSF n 8 +37.1 pts (t 1.9, win 75%) | OPEXPM n 96 +25.6 (t 2.9, win 55%; train +21.7, test +27.9; worst mae -235)
+ | CRASHPM n 61 +37.9 (t 2.1; train +68.1, test +18.4; worst mae -388).
+ Lucid (renewal $/slot-yr train / test | net per eval train / test | fail90 | blown): N0 $5,242 / $6,781 | $2,668 / $2,932 | 9% | 10%;
+ +RUSF $5,160 / $6,983 | $2,565 / $2,986 | 9% | 11%; +OPEXPM $6,096 / $7,237 | $2,557 / $2,968 | 12% | 10%; +CRASHPM $4,480 / $6,102 | $1,985 / $2,233 | 15% | 12%; +all three $4,750 / $7,435 | $1,830 / $2,745 | 16% | 16%.
+ DECLARED TEST: all FAIL. Closest: OPEXPM (post hoc) - renewal up in both halves (+$854 / +$456 per slot-year) but net per eval lower in train (-$111) and 90-day fail 12% > 11%. RUSF is 8 trades.
+ CRASHPM's 388-pt adverse moves cost more evals than its rebound pays.
