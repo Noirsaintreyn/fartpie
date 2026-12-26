@@ -5637,3 +5637,26 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  and the renewal measure were chosen after seeing 893 -> V1 x.5 is a LEAD, not a confirmed change. The flow gates on existing legs add nothing (33 last-day trades).
 892f (post-hoc re-measure of 892e with the renewal $ per slot-year): VOL/VOL 3,446 (train 2,629 / test 4,337) | K quarter 1,228 | K half 1,790 (691 / 3,145; cycle 9.5 months vs 4.6) |
  K full 1,495 | K alloc 1,706. The 892e verdict holds on the robust measure: half Kelly earns about half per account slot per year; it only wins per eval when time is free.
+
+894 (Dec 25 2026, Rey: "and just adding these or pairing them with low time frame vector"). DECLARED BEFORE RESULTS.
+ Same base (VOL/VOL) and Lucid harness; measure = renewal $ per account slot per year (893b) + the 892e table. Forced-flow days and directions as 893.
+ PAIRED legs = NQ vector flips on 5m or 15m RTH bars (state machine as 883b, continuous across days), enter at the flip bar's close, exit at the close of the bar that flips back, flat at 16:00;
+ 1.0 pt cost; mae from the bars in between:
+  MEPM-V  last trading day, signal bar closing after the fix and by 15:45, flip side = against REL
+  MEAM-V  last trading day, signal bar closing 09:45 .. fix, flip side = against SPY MTD
+  TOM-V   first 3 trading days, bull flips closing 09:45 .. 15:45
+ Size NQ = base x clip(ATR_ref / prior-day ATR, .25, 4), base .5 (the 893b lead's size) and 1.0 (vector stops cap the loss).
+ Variants: V0 | RAW = MEPM window x.5 (893b lead) | RAW2 = MEPM + MEAM window x.5 | P15 = MEPM-V + MEAM-V + TOM-V on 15m, base .5 (PRIMARY, standing rule: try the 15m vector)
+ | P15 base 1.0 | P15-PM = MEPM-V only | P5, P5 base 1.0, P5-PM on 5m.
+ First: each paired leg alone (1 NQ: n, mean, t, win, train / test, eras) next to same-window flips on other days.
+ PASS: P15 replaces V0 if renewal $/slot-yr AND mean net per eval are higher in both train and test, funded blown unpaid <= 15%, eval 90-day fail <= 11%. P15 is preferred over RAW if its
+ renewal is higher in both halves and its funded blown unpaid is not higher.
+894 RESULTS (xs/report_894.log). Paired legs alone (1 NQ, 1 pt cost) vs same-window flips on other days:
+ MEPM-V15 n 16 +83.3 pts t 2.6 win 75% (train +25.1 / test +128.6; worst mae -74) vs other days +8.2 | MEAM-V15 n 18 +8.2 t 0.3 (noise) vs +13.0 | TOM-V15 n 71 +26.6 t 2.1 (train +21.5 / test +30.6,
+ every era positive) vs +10.8 | 5m: MEPM-V5 +13.9 t 1.4, MEAM-V5 +15.6 t .7, TOM-V5 +16.6 t 2.6 vs +1.1. Raw TOM failed train (-0.6); paired with the 15m vector it holds in train.
+ Lucid (renewal $/slot-yr train / test | net per eval train / test | blown | fail90): V0 2,629 / 4,337 | $1,647 / $1,932 | 12% | 9%;
+ RAW 3,566 / 6,919 | $1,796 / $2,848 | 17% | 10%; P15 base .5 5,242 / 6,781 | $2,668 / $2,932 | 10% | 9% (eval 90-day pass 62%, train 54% / test 67%); P15 base 1.0 5,415 / 6,496 | $1,841 / $2,452 | 15% | 23%;
+ P15-PM 2,501 / 5,217; P5 base .5 1,466 / 6,229 | 24% blown; P5 1.0 1,089 / 6,484 | 36%; P5-PM 2,060 / 4,152.
+ DECLARED TEST: P15 base .5 beats V0 on renewal and net per eval in both halves, blown 10% (below the base's 12%), fail90 9% -> PASSES. Versus RAW: renewal higher in train (5,242 vs 3,566),
+ $138 lower in test, blown 10% vs 17% -> the "preferred over RAW" rule fails on test by a hair, but P15 carries far less blow-up risk. 5m pairing fails (train). Most of P15's gain is TOM-V15;
+ MEAM-V15 is noise and stays in only because it was declared.

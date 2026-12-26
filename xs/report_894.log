@@ -1,0 +1,45 @@
+  NZ engine: 2956 trades; pts/day (1 contract) 2014-21 +2.12 | 2022-26 +5.02
+    long: 1464 trades, avg +4.24 pts | 2014-21 +2.39 | 2022-26 +7.93
+    short: 1492 trades, avg +2.27 pts | 2014-21 +2.12 | 2022-26 +2.53
+  S1 up-lever days (low vanna or room>0.5ATR) in regime-ON trades: 0 of 221 | IFVG near-wall trades: 0 of 0
+  S1 regime-ON trades: below/at ON VWAP 58 above 163 no data 0
+  V15a LVR train 2/3 cut 0.254 high-LVR trades 343 of 1058
+  ACCD cut nan IFVG high-acceptance trades 0 of 0 | LON_R cut 0.347 S1 regime-ON high-London trades 71 of 221
+  V15a stop (0.15 ADR) median 21.3 pts; contracts at $100: (array([ 1.,  2.,  3.,  4.,  5.,  6.,  7.,  8.,  9., 10., 11., 12., 13.]), array([474, 102,  78,  58,  82,  55,  94,  32,  23,  25,  16,  14,   5]))
+harness built in 212s
+RA rebuild check: old leg vs ra_full2 matched 100%, pts difference median +0.50 (expected +0.50 cost credit), max |dev| 0.50
+ADR ref (2019-21 median) 157 pts -> RA bracket today = +75 / -50 at ADR 157; e.g. 2019 ADR 85 -> +40 / -27, 2025 ADR 289 -> +138 / -92
+
+LEGS ALONE (1 NQ contract, 1.0 pt cost), Feb 2018 .. Jan 2026; for paired legs: same-window flips on other days alongside
+  MEPM      n  92 mean  +33.4 median  +23.2 t  2.6 win 63% | per ATR +0.157 | train +16.6 (n 35) test +43.7 | 2018-19 +20.6 2020-21 +16.2 2022 +151.7 2023 +9.9 2024-26 +19.2 | worst mae -402
+  MEAM      n  92 mean  +19.5 median   +6.6 t  2.1 win 55% | per ATR +0.090 | train +6.6 (n 35) test +27.4 | 2018-19 -4.7 2020-21 +10.6 2022 +21.8 2023 +2.5 2024-26 +59.8 | worst mae -267
+  TOM       n 288 mean  +12.9 median  +19.8 t  1.4 win 59% | per ATR +0.055 | train -0.6 (n 108) test +21.0 | 2018-19 -1.8 2020-21 +0.5 2022 +1.9 2023 +27.4 2024-26 +36.7 | worst mae -740
+  MEPM-V15  n  16 mean  +83.3 median  +29.4 t  2.6 win 75% | per ATR +0.365 | train +25.1 (n 7) test +128.6 | 2018-19 +4.9 2020-21 +39.6 2022 +297.8 2023 +23.0 2024-26 +132.1 | worst mae -74 | other days n 469 +8.2
+  MEAM-V15  n  18 mean   +8.2 median   -1.4 t  0.3 win 50% | per ATR -0.010 | train -28.0 (n 6) test +26.3 | 2018-19 -9.2 2020-21 -41.7 2022 -47.9 2023 +9.0 2024-26 +55.3 | worst mae -138 | other days n 502 +13.0
+  TOM-V15   n  71 mean  +26.6 median  +14.0 t  2.1 win 63% | per ATR +0.129 | train +21.5 (n 31) test +30.6 | 2018-19 +9.7 2020-21 +35.9 2022 +29.0 2023 +6.5 2024-26 +43.4 | worst mae -318 | other days n 441 +10.8
+  MEPM-V5   n  50 mean  +13.9 median   -1.8 t  1.4 win 50% | per ATR +0.075 | train -0.8 (n 19) test +22.8 | 2018-19 +19.0 2020-21 -12.6 2022 +28.2 2023 -4.1 2024-26 +22.9 | worst mae -92 | other days n 1701 +2.6
+  MEAM-V5   n  24 mean  +15.6 median  -29.0 t  0.7 win 33% | per ATR -0.007 | train -0.5 (n 8) test +23.6 | 2018-19 -22.2 2020-21 +12.0 2022 -63.5 2023 -44.0 2024-26 +61.8 | worst mae -108 | other days n 727 +8.2
+  TOM-V5    n 148 mean  +16.6 median   +5.9 t  2.6 win 52% | per ATR +0.078 | train +6.4 (n 57) test +23.0 | 2018-19 +9.7 2020-21 +6.8 2022 +54.2 2023 +12.7 2024-26 +14.4 | worst mae -169 | other days n 1119 +1.1
+
+RESULTS (Lucid 50K; eval from every day 2018-02 .. 2025-10; net per eval = lifetime payouts - $90, starts to Jun 2024; one account at a time from each 2018 start day, $90 / eval + $100 / month)
+  V0 base         eval 30/60/90 pass 17%/39%/58% fail90 9% (90d pass train 53% test 62%) | net/eval mean $1,798 (train $1,647 / test $1,932) positive 77% | funded blown unpaid 12% | RENEWAL $/slot-yr 3,446 (train 2,629 / test 4,337, cycle 4.6 mo) | ONE ACCT net/yr $5,345 (P10 $5,061), losing yrs 1
+      one account by year: 2019 $-171 2020 $1,261 2021 $7,210 2022 $10,915 2023 $1,046 2024 $12,735 2025 $5,046
+  RAW (MEPM x.5)  eval 30/60/90 pass 20%/46%/63% fail90 10% (90d pass train 60% test 65%) | net/eval mean $2,354 (train $1,796 / test $2,848) positive 72% | funded blown unpaid 17% | RENEWAL $/slot-yr 5,285 (train 3,566 / test 6,919, cycle 4.4 mo) | ONE ACCT net/yr $7,332 (P10 $6,547), losing yrs 0
+      one account by year: 2019 $3,959 2020 $9,805 2021 $1,506 2022 $13,440 2023 $3,636 2024 $12,635 2025 $6,342
+  RAW2 (+MEAM x.5) eval 30/60/90 pass 20%/47%/62% fail90 10% (90d pass train 57% test 66%) | net/eval mean $2,388 (train $2,145 / test $2,602) positive 70% | funded blown unpaid 24% | RENEWAL $/slot-yr 5,088 (train 4,311 / test 5,808, cycle 4.6 mo) | ONE ACCT net/yr $6,741 (P10 $6,493), losing yrs 1
+      one account by year: 2019 $-50 2020 $11,105 2021 $-133 2022 $11,958 2023 $4,248 2024 $10,690 2025 $9,370
+  P15 base .5     eval 30/60/90 pass 19%/43%/62% fail90 9% (90d pass train 54% test 67%) | net/eval mean $2,808 (train $2,668 / test $2,932) positive 78% | funded blown unpaid 10% | RENEWAL $/slot-yr 6,013 (train 5,242 / test 6,781, cycle 4.7 mo) | ONE ACCT net/yr $6,679 (P10 $6,522), losing yrs 0
+      one account by year: 2019 $1,533 2020 $7,031 2021 $1,236 2022 $7,020 2023 $7,645 2024 $11,951 2025 $10,338
+  P15 base 1.0    eval 30/60/90 pass 18%/43%/58% fail90 23% (90d pass train 50% test 63%) | net/eval mean $2,165 (train $1,841 / test $2,452) positive 60% | funded blown unpaid 15% | RENEWAL $/slot-yr 6,025 (train 5,415 / test 6,496, cycle 3.6 mo) | ONE ACCT net/yr $7,932 (P10 $7,443), losing yrs 0
+      one account by year: 2019 $2,040 2020 $13,445 2021 $7,620 2022 $8,619 2023 $6,828 2024 $8,537 2025 $8,435
+  P15-PM base .5  eval 30/60/90 pass 18%/40%/60% fail90 9% (90d pass train 54% test 63%) | net/eval mean $2,041 (train $1,660 / test $2,377) positive 81% | funded blown unpaid 12% | RENEWAL $/slot-yr 3,812 (train 2,501 / test 5,217, cycle 4.9 mo) | ONE ACCT net/yr $5,661 (P10 $5,538), losing yrs 1
+      one account by year: 2019 $-336 2020 $7,226 2021 $2,297 2022 $9,863 2023 $2,756 2024 $12,774 2025 $5,046
+  P5 base .5      eval 30/60/90 pass 21%/44%/58% fail90 12% (90d pass train 49% test 64%) | net/eval mean $1,842 (train $1,135 / test $2,467) positive 64% | funded blown unpaid 24% | RENEWAL $/slot-yr 3,698 (train 1,466 / test 6,229, cycle 4.5 mo) | ONE ACCT net/yr $6,311 (P10 $6,078), losing yrs 0
+      one account by year: 2019 $1,032 2020 $858 2021 $6,286 2022 $13,439 2023 $3,154 2024 $5,678 2025 $13,728
+  P5 base 1.0     eval 30/60/90 pass 25%/46%/57% fail90 20% (90d pass train 44% test 65%) | net/eval mean $1,369 (train $697 / test $1,963) positive 45% | funded blown unpaid 36% | RENEWAL $/slot-yr 3,715 (train 1,089 / test 6,484, cycle 3.3 mo) | ONE ACCT net/yr $7,835 (P10 $7,418), losing yrs 0
+      one account by year: 2019 $3,505 2020 $7,574 2021 $2,353 2022 $9,859 2023 $6,290 2024 $9,068 2025 $16,196
+  P5-PM base .5   eval 30/60/90 pass 18%/41%/58% fail90 10% (90d pass train 53% test 62%) | net/eval mean $1,596 (train $1,445 / test $1,730) positive 74% | funded blown unpaid 18% | RENEWAL $/slot-yr 3,006 (train 2,060 / test 4,152, cycle 4.6 mo) | ONE ACCT net/yr $6,272 (P10 $6,212), losing yrs 0
+      one account by year: 2019 $367 2020 $1,266 2021 $5,921 2022 $8,458 2023 $2,666 2024 $12,481 2025 $12,582
+
+saved /home/claude/data833/r894.pkl | total 226s
+exit 0
