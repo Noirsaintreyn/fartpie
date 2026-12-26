@@ -1,0 +1,94 @@
+//@version=6
+// Stored for report 897 (as pasted by Rey, Dec 25 2026)
+strategy("MNQ/MES 15m ORB + VWAP (Final Locked Prop Strategy)", overlay = true, initial_capital = 50000, default_qty_type = strategy.fixed, default_qty_value = 2, margin_long = 0, margin_short = 0, commission_type = strategy.commission.cash_per_contract, commission_value = 0.625, slippage = 1, process_orders_on_close = true, calc_on_every_tick = false)
+
+isMNQ       = input.bool(true, "True = MNQ (25 pt stop) | False = MES (10 pt stop)")
+orderQty    = input.int(2, "Fixed Micro Contracts (Even Number for Split)", minval = 2, maxval = 10, step = 2)
+emaLen      = input.int(20, "Daily EMA Length", minval = 5, maxval = 100)
+dailyLoss   = input.float(-200.0, "Soft Daily Loss Lock ($)")
+dailyProfit = input.float(400.0, "Soft Daily Profit Lock ($)")
+maxTrades   = input.int(1, "Max Trades Per Session", minval = 1, maxval = 3)
+
+stopPts  = isMNQ ? 25.0 : 10.0
+halfQty  = int(orderQty / 2)
+beOffset = syminfo.mintick
+
+tz       = "America/New_York"
+nyDay    = year(time, tz) * 10000 + month(time, tz) * 100 + dayofmonth(time, tz)
+isNewDay = bar_index == 0 or nyDay != nz(nyDay[1], nyDay)
+nyMin    = hour(time, tz) * 60 + minute(time, tz)
+
+inOR      = nyMin >= 570 and nyMin < 585   // 09:30 - 09:44 ET
+inEntry   = nyMin >= 585 and nyMin < 660   // 09:45 - 10:59 ET
+forceFlat = nyMin >= 955 and nyMin < 1080  // 15:55 - 17:59 ET
+
+[prevDayClose, prevDayEma] = request.security(syminfo.tickerid, "D", [close[1], ta.ema(close, emaLen)[1]], gaps = barmerge.gaps_off, lookahead = barmerge.lookahead_off)
+
+allowLong  = na(prevDayEma) or prevDayClose > prevDayEma
+allowShort = na(prevDayEma) or prevDayClose < prevDayEma
+
+var float orHigh     = na
+var float orLow      = na
+var float cumPV      = 0.0
+var float cumVol     = 0.0
+var int   tradesDay  = 0
+var float dayStartEq = 50000.0
+var bool  tp1Filled  = false
+
+if isNewDay
+    orHigh     := na
+    orLow      := na
+    cumPV      := 0.0
+    cumVol     := 0.0
+    tradesDay  := 0
+    dayStartEq := strategy.equity
+    tp1Filled  := false
+
+barVol = math.max(nz(volume, 1.0), 1.0)
+cumPV  += hlc3 * barVol
+cumVol += barVol
+sessVwap = cumPV / cumVol
+
+if inOR
+    orHigh := na(orHigh) ? high : math.max(orHigh, high)
+    orLow  := na(orLow)  ? low  : math.min(orLow, low)
+
+if strategy.position_size == 0
+    tp1Filled := false
+else if math.abs(strategy.position_size) <= orderQty - halfQty
+    tp1Filled := true
+
+dayPnL = strategy.equity - dayStartEq
+locked = dayPnL <= dailyLoss or dayPnL >= dailyProfit or tradesDay >= maxTrades
+
+longBreak  = not na(orHigh) and close > orHigh and close > sessVwap and allowLong
+shortBreak = not na(orLow)  and close < orLow  and close < sessVwap and allowShort
+
+if not inOR and inEntry and strategy.position_size == 0 and not locked
+    if longBreak
+        strategy.entry("Long", strategy.long, qty = orderQty)
+        tradesDay += 1
+    else if shortBreak
+        strategy.entry("Short", strategy.short, qty = orderQty)
+        tradesDay += 1
+
+if strategy.position_size > 0
+    ep = strategy.position_avg_price
+    runnerStop = tp1Filled ? ep + beOffset : ep - stopPts
+    if not tp1Filled
+        strategy.exit("Long TP1", "Long", qty = halfQty, stop = ep - stopPts, limit = ep + stopPts)
+    strategy.exit("Long Runner", "Long", qty = orderQty - halfQty, stop = runnerStop, limit = ep + 3.0 * stopPts)
+
+if strategy.position_size < 0
+    ep = strategy.position_avg_price
+    runnerStop = tp1Filled ? ep - beOffset : ep + stopPts
+    if not tp1Filled
+        strategy.exit("Short TP1", "Short", qty = halfQty, stop = ep + stopPts, limit = ep - stopPts)
+    strategy.exit("Short Runner", "Short", qty = orderQty - halfQty, stop = runnerStop, limit = ep - 3.0 * stopPts)
+
+if strategy.position_size != 0 and (forceFlat or dayPnL <= dailyLoss or dayPnL >= dailyProfit)
+    strategy.close_all(comment = "Session/Daily Lock")
+
+plot(orHigh, "OR High", color = color.new(color.teal, 20), style = plot.style_linebr)
+plot(orLow, "OR Low", color = color.new(color.maroon, 20), style = plot.style_linebr)
+plot(sessVwap, "Session VWAP", color = color.new(color.orange, 10))

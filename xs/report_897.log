@@ -1,0 +1,33 @@
+
+BUCKET 2 on 5m bars: 4843 trades (401/yr) 2014-01 .. 2026-01 | win 39% | per contract mean +0.55 pts, median -6.85, t 0.52 | net $-11,236 ($-931/yr) | PF 0.97 | max DD $-29,736
+  train 2019-21 +0.15 pts/contract (n 1175, $-1,897) | test 2018 + 2022+ +2.19 (n 2051, $9,299)
+  by era (pts/contract, $): 2014-17 -1.25 $-18,638 | 2018-19 -0.40 $-994 | 2020-21 +0.21 $-1,560 | 2022 -3.16 $-2,409 | 2023 +0.58 $-44 | 2024-26 +7.09 $12,409
+  by year $: 2014 -4,834 2015 -5,446 2016 -2,963 2017 -5,395 2018 -657 2019 -337 2020 -1,730 2021 +169 2022 -2,409 2023 -44 2024 +3,409 2025 +6,799 2026 +2,202
+  exits: stop 83%, flat 15:45 17%, stop@close 0% | contracts: median 2, 6-lot 16%, 1-lot 48%
+
+BUCKET 2 on 15m bars: 3984 trades (330/yr) 2014-01 .. 2026-01 | win 44% | per contract mean +2.93 pts, median -6.85, t 2.06 | net $12,007 ($994/yr) | PF 1.04 | max DD $-17,171
+  train 2019-21 +1.51 pts/contract (n 964, $72) | test 2018 + 2022+ +6.90 (n 1699, $23,100)
+  by era (pts/contract, $): 2014-17 -1.14 $-11,165 | 2018-19 +1.09 $698 | 2020-21 +1.88 $1,142 | 2022 +9.66 $6,285 | 2023 +1.56 $944 | 2024-26 +10.84 $14,103
+  by year $: 2014 -81 2015 -3,713 2016 -4,245 2017 -3,126 2018 +1,767 2019 -1,069 2020 -2,884 2021 +4,026 2022 +6,285 2023 +944 2024 +3,855 2025 +9,033 2026 +1,215
+  exits: flat 15:45 52%, stop 47%, stop@close 1% | contracts: median 1, 6-lot 14%, 1-lot 50%
+
+ORB + VWAP on 15m bars: 1443 trades (120/yr) 2014-01 .. 2026-01 | win 50% | per contract mean -0.32 pts, median +0.38, t -0.35 | net $-1,862 ($-154/yr) | PF 0.98 | max DD $-6,380
+  train 2019-21 -0.92 pts/contract (n 364, $-1,332) | test 2018 + 2022+ +1.19 (n 615, $2,929)
+  by era (pts/contract, $): 2014-17 -1.86 $-3,458 | 2018-19 -1.02 $-989 | 2020-21 -0.74 $-734 | 2022 -1.30 $-643 | 2023 +0.85 $392 | 2024-26 +3.57 $3,570
+  by year $: 2014 -620 2015 -2,260 2016 -252 2017 -326 2018 -391 2019 -598 2020 +354 2021 -1,088 2022 -643 2023 +392 2024 +756 2025 +2,211 2026 +604
+  exit legs: Runner:stop 33%, TP1:limit 23%, TP1:stop 23%, lock/flat:market 12%, Runner:limit 8%
+
+backtests done in 10s
+
+PROP EVALS (890 engine, rules as of now, one eval on every trading day 2018-02 .. 2025-10): passed / failed / still running
+  B2 5m    LucidFlex Flex 50K (890 reference)       30d   1%/  8%/ 91% | 60d   3%/ 22%/ 74% | 90d   6%/ 36%/ 58% | 90d pass train 1% test 10% | by year 2018 0% 2019 0% 2020 2% 2021 0% 2022 8% 2023 0% 2024 7% 2025 36%
+  B2 5m    Topstep Combine 1-step, TopstepX (no DLL) 30d   1%/  7%/ 92% | 60d   3%/ 22%/ 75% | 90d   6%/ 35%/ 59% | 90d pass train 1% test 10% | by year 2018 0% 2019 0% 2020 2% 2021 0% 2022 8% 2023 0% 2024 7% 2025 36%
+  B2 5m    MFFU Rapid                               30d   1%/  7%/ 92% | 60d   3%/ 22%/ 75% | 90d   6%/ 35%/ 59% | 90d pass train 1% test 10% | by year 2018 0% 2019 0% 2020 2% 2021 0% 2022 8% 2023 0% 2024 7% 2025 36%
+  B2 15m   LucidFlex Flex 50K (890 reference)       30d   2%/  6%/ 92% | 60d   6%/ 15%/ 79% | 90d   9%/ 22%/ 69% | 90d pass train 1% test 14% | by year 2018 1% 2019 0% 2020 0% 2021 2% 2022 9% 2023 0% 2024 21% 2025 42%
+  B2 15m   Topstep Combine 1-step, TopstepX (no DLL) 30d   2%/  6%/ 92% | 60d   6%/ 14%/ 80% | 90d   9%/ 21%/ 70% | 90d pass train 1% test 14% | by year 2018 1% 2019 0% 2020 0% 2021 4% 2022 9% 2023 0% 2024 21% 2025 42%
+  B2 15m   MFFU Rapid                               30d   2%/  6%/ 92% | 60d   6%/ 14%/ 80% | 90d   9%/ 21%/ 70% | 90d pass train 1% test 14% | by year 2018 1% 2019 0% 2020 0% 2021 4% 2022 9% 2023 0% 2024 21% 2025 42%
+  ORB 15m  LucidFlex Flex 50K (890 reference)       30d   0%/  1%/ 99% | 60d   0%/  2%/ 98% | 90d   0%/  3%/ 97% | 90d pass train 0% test 0% | by year 2018 0% 2019 0% 2020 0% 2021 0% 2022 0% 2023 0% 2024 0% 2025 0%
+  ORB 15m  Topstep Combine 1-step, TopstepX (no DLL) 30d   0%/  1%/ 99% | 60d   0%/  2%/ 98% | 90d   0%/  3%/ 97% | 90d pass train 0% test 0% | by year 2018 0% 2019 0% 2020 0% 2021 0% 2022 0% 2023 0% 2024 0% 2025 0%
+  ORB 15m  MFFU Rapid                               30d   0%/  1%/ 99% | 60d   0%/  2%/ 98% | 90d   0%/  3%/ 97% | 90d pass train 0% test 0% | by year 2018 0% 2019 0% 2020 0% 2021 0% 2022 0% 2023 0% 2024 0% 2025 0%
+saved | total 41s
+exit 0

@@ -1,0 +1,164 @@
+//@version=6
+strategy(
+     title                   = "Bucket 2 - Micro Futures Flow (Backtest Enabled)",
+     shorttitle              = "B2 Micro BT",
+     overlay                 = true,
+     initial_capital         = 2500,
+     currency                = currency.USD,
+     default_qty_type        = strategy.fixed,
+     default_qty_value       = 1,
+     pyramiding              = 0,
+     calc_on_every_tick      = false,
+     process_orders_on_close = true,
+     margin_long             = 0,
+     margin_short            = 0,
+     commission_type         = strategy.commission.cash_per_contract,
+     commission_value        = 0.85,
+     slippage                = 1
+ )
+
+// ── Inputs: Bucket Risk & Guardrails ──────────────────────────────────────────
+grpRisk         = "Bucket 2 Risk & Lockout"
+riskPerTradeUsd = input.float(200.0, "1R Risk Per Trade (USD)", minval=25.0, maxval=2500.0, step=25.0, group=grpRisk)
+minOneContract  = input.bool(true, "Force Min 1 Contract When Stop Exceeds 1R", group=grpRisk)
+maxConsecStops  = input.int(2, "Max Consecutive Losses / Day", minval=1, maxval=5, group=grpRisk)
+maxContracts    = input.int(6, "Hard Max Contracts", minval=1, maxval=20, group=grpRisk)
+
+grpSess         = "US Eastern Clock Windows (HHMM)"
+tz              = "America/New_York"
+orStartHHMM     = input.int(930,  "OR Start (ET HHMM)", minval=0, maxval=2359, group=grpSess)
+orEndHHMM       = input.int(945,  "OR End (ET HHMM)", minval=0, maxval=2359, group=grpSess)
+entryEndHHMM    = input.int(1500, "Last Entry (ET HHMM)", minval=0, maxval=2359, group=grpSess)
+flattenHHMM     = input.int(1545, "Auto-Flatten (ET HHMM)", minval=0, maxval=2359, group=grpSess)
+
+grpSig          = "Breakout & Trailing Pivot Exit"
+atrLen          = input.int(14, "ATR Length", minval=5, group=grpSig)
+minOrAtrMult    = input.float(0.2, "Min OR Range (x ATR)", minval=0.0, step=0.1, group=grpSig)
+maxOrAtrMult    = input.float(8.0, "Max OR Range (x ATR)", minval=1.0, step=0.5, group=grpSig)
+stopBufferTicks = input.int(2, "Structural Stop Buffer (Ticks)", minval=0, maxval=20, group=grpSig)
+pivotLen        = input.int(4, "Trailing Swing Pivot Bars", minval=2, maxval=15, group=grpSig)
+
+// ── Clock & Day-Reset State (Works on Both RTH and ETH Charts) ────────────────
+barHHMM    = hour(time, tz) * 100 + minute(time, tz)
+barDayKey  = year(time, tz) * 10000 + month(time, tz) * 100 + dayofmonth(time, tz)
+isNewDay   = nz(barDayKey[1], -1) != barDayKey
+
+inOr       = barHHMM >= orStartHHMM and barHHMM < orEndHHMM
+inEntry    = barHHMM >= orEndHHMM and barHHMM < entryEndHHMM
+pastCutoff = barHHMM >= flattenHHMM
+
+var float orHigh       = na
+var float orLow        = na
+var bool  orReady      = false
+var int   consecLosses = 0
+var int   prevClosed   = 0
+var int   orDaysCount  = 0
+var int   signalsCount = 0
+
+if isNewDay
+    orHigh       := na
+    orLow        := na
+    orReady      := false
+    consecLosses := 0
+
+// Track consecutive losing closed trades inside the current session
+if strategy.closedtrades > prevClosed
+    for i = prevClosed to strategy.closedtrades - 1
+        tradePnl = strategy.closedtrades.profit(i)
+        if tradePnl < 0
+            consecLosses += 1
+        else if tradePnl > 0
+            consecLosses := 0
+    prevClosed := strategy.closedtrades
+
+// Build Opening Range (09:30–09:45 ET)
+if inOr
+    orHigh := na(orHigh) ? high : math.max(orHigh, high)
+    orLow  := na(orLow)  ? low  : math.min(orLow, low)
+else if not orReady and not na(orHigh) and not na(orLow)
+    orReady     := true
+    orDaysCount += 1
+
+// ── Range Filter & Dynamic 1R Contract Sizing ─────────────────────────────────
+atrVal     = ta.atr(atrLen)
+orWidth    = orReady ? (orHigh - orLow) : na
+rangeValid = orReady and not na(atrVal) and atrVal > 0 and orWidth >= (atrVal * minOrAtrMult) and orWidth <= (atrVal * maxOrAtrMult)
+lockedOut  = consecLosses >= maxConsecStops
+
+pointVal   = syminfo.pointvalue > 0 ? syminfo.pointvalue : 1.0
+bufferPts  = stopBufferTicks * syminfo.mintick
+
+calcContracts(float stopDistancePts) =>
+    dollarRiskPerContract = math.max(stopDistancePts * pointVal, syminfo.mintick * pointVal)
+    rawQty = math.floor(riskPerTradeUsd / dollarRiskPerContract)
+    floored = minOneContract ? math.max(1, rawQty) : rawQty
+    math.min(floored, maxContracts)
+
+// ── Entries (Confirmed Breakout Above/Below Opening Range) ──────────────────
+crossUp    = ta.crossover(close, orHigh)
+crossDown  = ta.crossunder(close, orLow)
+longBreak  = rangeValid and inEntry and not pastCutoff and not lockedOut and strategy.position_size == 0 and crossUp
+shortBreak = rangeValid and inEntry and not pastCutoff and not lockedOut and strategy.position_size == 0 and crossDown
+
+var float activeStop = na
+
+if longBreak
+    initStop = orLow - bufferPts
+    stopDist = math.max(close - initStop, syminfo.mintick)
+    qty      = calcContracts(stopDist)
+    if qty >= 1
+        activeStop   := initStop
+        signalsCount += 1
+        strategy.entry("Long", strategy.long, qty = qty, comment = "L x" + str.tostring(qty))
+
+if shortBreak
+    initStop = orHigh + bufferPts
+    stopDist = math.max(initStop - close, syminfo.mintick)
+    qty      = calcContracts(stopDist)
+    if qty >= 1
+        activeStop   := initStop
+        signalsCount += 1
+        strategy.entry("Short", strategy.short, qty = qty, comment = "S x" + str.tostring(qty))
+
+// ── Uncapped Trailing Swing-Pivot Stop Management ─────────────────────────────
+pivLow  = ta.pivotlow(low, pivotLen, pivotLen)
+pivHigh = ta.pivothigh(high, pivotLen, pivotLen)
+
+if strategy.position_size > 0
+    if not na(pivLow)
+        activeStop := math.max(activeStop, pivLow - bufferPts)
+    strategy.exit("Exit L", from_entry = "Long", stop = activeStop)
+
+if strategy.position_size < 0
+    if not na(pivHigh)
+        activeStop := math.min(activeStop, pivHigh + bufferPts)
+    strategy.exit("Exit S", from_entry = "Short", stop = activeStop)
+
+if strategy.position_size == 0 and not longBreak and not shortBreak
+    activeStop := na
+
+// ── Mandatory Flatten Before Afternoon Margin Reset ───────────────────────────
+if pastCutoff and strategy.position_size != 0
+    strategy.close_all(comment = "15:45 ET Flat")
+
+// ── Chart Plots & Visual Trade Markers ────────────────────────────────────────
+plot(orReady ? orHigh : na, "OR High", color = color.new(color.teal, 15), style = plot.style_linebr, linewidth = 2)
+plot(orReady ? orLow  : na, "OR Low",  color = color.new(color.maroon, 15), style = plot.style_linebr, linewidth = 2)
+plot(strategy.position_size != 0 ? activeStop : na, "Active Trailing Stop", color = color.orange, style = plot.style_linebr, linewidth = 2)
+plotshape(longBreak,  title = "Long Signal",  style = shape.triangleup,   location = location.belowbar, color = color.teal,   size = size.small, text = "BUY")
+plotshape(shortBreak, title = "Short Signal", style = shape.triangledown, location = location.abovebar, color = color.maroon, size = size.small, text = "SELL")
+bgcolor(lockedOut ? color.new(color.red, 90) : na, title = "2-Stop Daily Lockout")
+
+// ── On-Chart Backtest Summary Table ───────────────────────────────────────────
+var table dbg = table.new(position.top_right, 2, 5, bgcolor = color.new(color.black, 20), border_width = 1)
+if barstate.islast
+    table.cell(dbg, 0, 0, "OR Days Built",   text_color = color.silver, text_size = size.small)
+    table.cell(dbg, 1, 0, str.tostring(orDaysCount), text_color = color.white, text_size = size.small)
+    table.cell(dbg, 0, 1, "Signals Fired",   text_color = color.silver, text_size = size.small)
+    table.cell(dbg, 1, 1, str.tostring(signalsCount), text_color = color.white, text_size = size.small)
+    table.cell(dbg, 0, 2, "Closed Trades",   text_color = color.silver, text_size = size.small)
+    table.cell(dbg, 1, 2, str.tostring(strategy.closedtrades), text_color = color.white, text_size = size.small)
+    table.cell(dbg, 0, 3, "Net Profit ($)",  text_color = color.silver, text_size = size.small)
+    table.cell(dbg, 1, 3, str.tostring(strategy.netprofit, "#.##"), text_color = strategy.netprofit >= 0 ? color.lime : color.red, text_size = size.small)
+    table.cell(dbg, 0, 4, "Point Value ($)", text_color = color.silver, text_size = size.small)
+    table.cell(dbg, 1, 4, str.tostring(pointVal), text_color = color.white, text_size = size.small)

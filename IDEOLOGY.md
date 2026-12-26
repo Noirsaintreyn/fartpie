@@ -5685,3 +5685,17 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  DECLARED TEST: FIX loses train renewal ($2,477 vs $5,242), blown 23% > 15%, fail 12% > 11%, Topstep-of-the-time test pass lower (36% vs 46%) -> FAILS. VOL stays.
  Read: the historical rules are dollar limits too (Topstep's old $1,000 hard DLL, every firm's $2,000 max loss), so knowing them does not remove the need to size by volatility - fixed
  contracts risk ~3x more dollars per trade at ATR 285 than at 95 under every rulebook. Fixed points only win test-year Lucid starts on money (+$659/slot-yr) at more than double the blow-ups.
+
+897 (Dec 25 2026, Rey: "can u backtest these" - two user-supplied Pine strategies, "Bucket 2 - Micro Futures Flow" and "MNQ/MES 15m ORB + VWAP (Final Locked Prop Strategy)"). DECLARED BEFORE RESULTS.
+ Replicate each script as written on MNQ (NQ 5m tape, full session, Jan 2014 - Jan 2026; days with a contract roll not traded), TradingView semantics: process_orders_on_close (entries and
+ close_all fill at the bar close; exits placed inside `if position_size != 0` go live the bar after the entry, with a fill attempt at that bar's close), stop / limit fills intrabar with the
+ broker-emulator path (open -> nearer extreme -> other extreme -> close), stops at the gap open if gapped, 1 tick slippage on market / stop fills, commissions as coded ($0.85 / $0.625 per contract
+ per fill), $2 per point. Bucket 2 on 5m bars (chart timeframe not stated; 15m shown too); ORB+VWAP on 15m bars (its title), session VWAP reset at midnight, daily EMA20 from 17:00 closes.
+ No parameter changes, no tuning. Report: trades, win, mean / median NQ points per contract net, $ net, profit factor, max drawdown $, by year, train 2019-21 / test 2018 + 2022+, eras;
+ then prop evals through the 890 engine (LucidFlex 50K, TopstepX 50K, MFFU Rapid 50K): one eval on every trading day 2018-02 .. 2025-10, pass / fail / running at 30 / 60 / 90 days.
+897 RESULTS (xs/report_897.log). Bucket 2, 5m: 4,843 trades (401/yr), win 39%, +0.55 pts / contract (t 0.5), net -$11,236, PF 0.97, max DD -$29,736 (on a $2,500 account); 2014-23 negative every era,
+ 2024-26 +7.1 pts / +$12,409. 15m: 3,984 trades, win 44%, +2.93 pts (t 2.1), +$12,007, PF 1.04, max DD -$17,171; 2014-17 -$11,165, 2018-26 +$23,172 (2019, 2020 negative); half the stop exceeds $200
+ at 1 lot (1-lot trades 48-50%). ORB + VWAP, 15m: 1,443 trades (120/yr), win 50%, -0.32 pts / contract, -$1,862, PF 0.98, max DD -$6,380; negative every era to 2022, 2023-26 +$3,962.
+ Prop evals at 90 days (Lucid / TopstepX / MFFU Rapid, nearly identical): B2 5m 6% pass / 36% fail; B2 15m 9% / 21%; ORB 0% / 3% (97% still running - 2 MNQ at -$1.29 a trade cannot reach $3,000).
+ Read: both are fixed-point / fixed-dollar rules on a market whose ATR went from ~40-60 (2014-17) to ~285 (2025); a 25-pt stop was half an ATR then and a tenth now, which fits both turning
+ positive only in 2023-26. Faithful to the scripts (incl. the Pine quirk that exits placed inside `if position_size != 0` leave the bar after entry without an intrabar stop).
