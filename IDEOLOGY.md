@@ -5838,3 +5838,26 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  (lifecycles started to Jun 2024), train 2019-21 / test 2018 + 2022+ and eras.
  Verdict: the option / overlay with the highest $ per slot-year in BOTH train and test that does not raise funded blown-unpaid above NOW's level + 3 points is the one to buy; "faster" = more starts
  funded by 30 days at no lower $ per slot-year. Bracket p on real bars must land within 3 points of the PDF's fair p, otherwise the hybrid numbers are not trusted.
+904b (declared after 904's first table, before these runs). (1) Bracket fill sensitivity: when a 5m bar holds both TP and SL, 904 took the stop (pessimistic). Re-run the hybrids with the TradingView
+ broker-emulator path (open -> nearer extreme -> other) and with target-first (optimistic bound); the 1m file used in 189 is gone. (2) The x2 eval size + day lock at the consistency cap on the 50%
+ options (OFF-50, ON-50; lock $1,500), and x1.5 on OFF-40 / OFF-50 / ON-50. Same lifecycle measures and the 904 verdict rule.
+904c (declared after 904b's bracket tables, before running). Why bracket-funded accounts blow up more (20-24% vs NOW's 9-11%): NOW's own eval only passes when the algo is in form, so its funded
+ accounts start in good stretches; a coin-flip eval funds at random times. Test: start (and reset) a bracket eval only on days when NOW's trailing 20-session P&L at funded size (1x, no account state)
+ is above zero; the slot idles otherwise (idle time counts). Coin direction, OFF-40 and ON-40, pessimistic and TV fills. PASS if funded blown-unpaid falls to <= NOW's level + 3 points
+ (<= 14%) while $/slot-yr stays above the best NOW option in both halves.
+904 / 904b / 904c RESULTS (xs/report_904_lucid_options.log, report_904b_tv.log, report_904b_target.log, report_904b_nowx.log, report_904c_gate_stop.log, report_904c_gate_tv.log).
+ Lifecycles from every start day 2018-02 .. 2025-10 (resets until funded, then NOW funded); $/slot-yr with no monthly fee (starts to Jun 2024), train / test; funded blown unpaid; funded by 30 days.
+ THE FOUR OPTIONS (NOW as is): OFF-40 $6,116 ($4,623 / $7,584), blown 11%, 12% | OFF-50 $6,979 ($6,549 / $7,451), 9%, 19% | ON-40 $6,020 ($4,281 / $7,704), 11%, 11% | ON-50 $7,306 ($6,578 / $8,105), 9%, 18%.
+   -> 50% consistency beats 40% in train by ~$2,000 / slot-yr (our days are lumpy; 40% makes the eval wait for more profit); DLL on vs off changes little for NOW.
+ NOW + day lock at the consistency cap + bigger eval size: lock x1 = no change; OFF-40 x2 $8,295 ($7,991 / $8,649) blown 14%; ON-40 x2 $6,008 blown 19% (the DLL cuts the bigger days);
+   OFF-50 x2 $8,626 ($8,340 / $8,988) 10%; ON-50 x2 $7,326; OFF-40 x1.5 $8,492 ($8,443 / $8,542) 14%; OFF-50 x1.5 $9,361 ($9,220 / $9,510) blown 10%, funded by 30 d 25%; ON-50 x1.5 $8,672 ($7,833 / $9,499) 10%.
+   -> BEST NOW VARIANT BY THE RULE: OFF-50, eval size x1.5, stop for the day at +$1,500. Every era $7,685 - $13,855. (Old 892d said bigger eval size fails: that measure charged $100 a month and ignored resets.)
+ PDF CHECK (bracket from the 09:30 open, real NQ 5m): the true p is bracketed by the fill rule for the 11-25% of days whose first hits share a 5m bar: OFF-40 day 1 52.7% (stop first) .. 66.8% (target first),
+   fair 62.1%; ON-40 36.6% .. 61.9%, fair 49.4% -> fair p sits inside every bound; the declared 3-point trust test is not decidable on 5m bars (1m file gone). Vector side = coin flip (no edge on the bracket).
+ HYBRID (bracket eval, NOW funded), stop-first (worst) / TV path / target-first: coin OFF-40 $11,678 / $13,177 / $13,225 per slot-yr (train $8,691 / $10,525 / $10,554, test $13,851 / $15,144 / $15,190),
+   funded by 30 days 90-100%, fees until funded $300-657, funded blown unpaid 20-21%; ON-40 $10,703 / $11,087 / $13,125 (blown 19-22%); every era above every NOW variant except ON-40 2024-26 under stop-first.
+   -> highest $/slot-yr in both halves under every fill rule, BUT funded blown unpaid 20-24% vs NOW 9-11%: FAILS the declared blow-up bar (<= +3 points).
+ 904c gate (start / reset bracket evals only when NOW's trailing 20-session P&L > 0, 80% of days): blown 23% / 18% (stop fills), 20% / 22% (TV) - not lower; $/slot-yr lower. Hypothesis rejected:
+   the extra blow-ups are not explained by NOW's recent form.
+ READ: the eval is dead time for us (eval profit is never paid); with a one-time fee, buying speed is worth more than the fee. Adopt now: OFF-50 + eval x1.5 + day lock at $1,500 (passes the rule).
+ The bracket hybrid earns the most per slot but blows ~2x more funded accounts; it is a deliberate choice (more slots turned over, more resets), not a rule pass.

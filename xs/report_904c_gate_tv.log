@@ -1,0 +1,39 @@
+  NZ engine: 2956 trades; pts/day (1 contract) 2014-21 +2.12 | 2022-26 +5.02
+    long: 1464 trades, avg +4.24 pts | 2014-21 +2.39 | 2022-26 +7.93
+    short: 1492 trades, avg +2.27 pts | 2014-21 +2.12 | 2022-26 +2.53
+  S1 up-lever days (low vanna or room>0.5ATR) in regime-ON trades: 0 of 221 | IFVG near-wall trades: 0 of 0
+  S1 regime-ON trades: below/at ON VWAP 58 above 163 no data 0
+  V15a LVR train 2/3 cut 0.254 high-LVR trades 343 of 1058
+  ACCD cut nan IFVG high-acceptance trades 0 of 0 | LON_R cut 0.347 S1 regime-ON high-London trades 71 of 221
+  V15a stop (0.15 ADR) median 21.3 pts; contracts at $100: (array([ 1.,  2.,  3.,  4.,  5.,  6.,  7.,  8.,  9., 10., 11., 12., 13.]), array([474, 102,  78,  58,  82,  55,  94,  32,  23,  25,  16,  14,   5]))
+harness built in 185s
+RA rebuild check: old leg vs ra_full2 matched 100%, pts difference median +0.50 (expected +0.50 cost credit), max |dev| 0.50
+ADR ref (2019-21 median) 157 pts -> RA bracket today = +75 / -50 at ADR 157; e.g. 2019 ADR 85 -> +40 / -27, 2025 ADR 289 -> +138 / -92
+
+LEGS ALONE (1 NQ contract, 1.0 pt cost), Feb 2018 .. Jan 2026; for paired legs: same-window flips on other days alongside
+  MEPM      n  92 mean  +33.4 median  +23.2 t  2.6 win 63% | per ATR +0.157 | train +16.6 (n 35) test +43.7 | 2018-19 +20.6 2020-21 +16.2 2022 +151.7 2023 +9.9 2024-26 +19.2 | worst mae -402
+  MEAM      n  92 mean  +19.5 median   +6.6 t  2.1 win 55% | per ATR +0.090 | train +6.6 (n 35) test +27.4 | 2018-19 -4.7 2020-21 +10.6 2022 +21.8 2023 +2.5 2024-26 +59.8 | worst mae -267
+  TOM       n 288 mean  +12.9 median  +19.8 t  1.4 win 59% | per ATR +0.055 | train -0.6 (n 108) test +21.0 | 2018-19 -1.8 2020-21 +0.5 2022 +1.9 2023 +27.4 2024-26 +36.7 | worst mae -740
+  MEPM-V15  n  16 mean  +83.3 median  +29.4 t  2.6 win 75% | per ATR +0.365 | train +25.1 (n 7) test +128.6 | 2018-19 +4.9 2020-21 +39.6 2022 +297.8 2023 +23.0 2024-26 +132.1 | worst mae -74 | other days n 469 +8.2
+  MEAM-V15  n  18 mean   +8.2 median   -1.4 t  0.3 win 50% | per ATR -0.010 | train -28.0 (n 6) test +26.3 | 2018-19 -9.2 2020-21 -41.7 2022 -47.9 2023 +9.0 2024-26 +55.3 | worst mae -138 | other days n 502 +13.0
+  TOM-V15   n  71 mean  +26.6 median  +14.0 t  2.1 win 63% | per ATR +0.129 | train +21.5 (n 31) test +30.6 | 2018-19 +9.7 2020-21 +35.9 2022 +29.0 2023 +6.5 2024-26 +43.4 | worst mae -318 | other days n 441 +10.8
+  MEPM-V5   n  50 mean  +13.9 median   -1.8 t  1.4 win 50% | per ATR +0.075 | train -0.8 (n 19) test +22.8 | 2018-19 +19.0 2020-21 -12.6 2022 +28.2 2023 -4.1 2024-26 +22.9 | worst mae -92 | other days n 1701 +2.6
+  MEAM-V5   n  24 mean  +15.6 median  -29.0 t  0.7 win 33% | per ATR -0.007 | train -0.5 (n 8) test +23.6 | 2018-19 -22.2 2020-21 +12.0 2022 -63.5 2023 -44.0 2024-26 +61.8 | worst mae -108 | other days n 727 +8.2
+  TOM-V5    n 148 mean  +16.6 median   +5.9 t  2.6 win 52% | per ATR +0.078 | train +6.4 (n 57) test +23.0 | 2018-19 +9.7 2020-21 +6.8 2022 +54.2 2023 +12.7 2024-26 +14.4 | worst mae -169 | other days n 1119 +1.1
+50K: target 3000, MLL 2000, scale 1.0, qualifying day 150, payout cap 2000
+
+PDF CHECK - bracket p on real NQ 5m RTH bars 2018-02 .. 2026-01 (entry 09:30 open, both directions averaged; stop first when both hit in one 5m bar):
+  OFF-40 day 1: TP 61 / SL 99 ticks PDF fair p 62.1% | real: TP first 66.7% (long 67.9% / short 65.6%), stop 33.0%, unresolved at 16:00 0.3%, both in one bar 14.1% | prior-close 15m vector side 66.6% | by year (vector side): 2018 57% 2019 64% 2020 64% 2021 57% 2022 76% 2023 66% 2024 68% 2025 78% 2026 85%
+  OFF-50: TP 76 / SL 99            PDF fair p 56.7% | real: TP first 60.9% (long 61.6% / short 60.2%), stop 38.6%, unresolved at 16:00 0.5%, both in one bar 11.2% | prior-close 15m vector side 60.3% | by year (vector side): 2018 51% 2019 59% 2020 57% 2021 52% 2022 68% 2023 59% 2024 61% 2025 73% 2026 80%
+  ON-40: TP 61 / SL 59             PDF fair p 49.4% | real: TP first 36.7% (long 37.8% / short 35.5%), stop 63.3%, unresolved at 16:00 0.0%, both in one bar 25.3% | prior-close 15m vector side 36.2% | by year (vector side): 2018 46% 2019 50% 2020 33% 2021 25% 2022 29% 2023 41% 2024 37% 2025 33% 2026 10%
+  ON-50: TP 76 / SL 59             PDF fair p 43.9% | real: TP first 34.7% (long 36.2% / short 33.3%), stop 65.2%, unresolved at 16:00 0.1%, both in one bar 20.1% | prior-close 15m vector side 34.5% | by year (vector side): 2018 40% 2019 47% 2020 32% 2021 23% 2022 29% 2023 40% 2024 35% 2025 33% 2026 10%
+  OFF-40 day 3: TP 31 / SL 114     PDF fair p 78.8% | real: TP first 82.1% (long 82.9% / short 81.3%), stop 17.9%, unresolved at 16:00 0.0%, both in one bar 19.0% | prior-close 15m vector side 82.3% | by year (vector side): 2018 78% 2019 78% 2020 83% 2021 79% 2022 88% 2023 82% 2024 83% 2025 87% 2026 90%
+fill rule for bracket bars holding both levels: tv | variants: 21
+gate on 80% of start days
+
+LIFECYCLES: buy on every start day 2018-02 .. 2025-10, reset at the option price after each failed eval (up to 365 days), funded = NOW with the option's DLL; NO monthly fee
+  BRACKET-coin OFF-40 GATED $115 | funded by 14/30/60/90 d 82%/95%/99%/100% | tries 2.6, fees until funded $304 | funded blown unpaid 20% | payouts 2.25 $2,941 | net/start $2,626 | first payout median 32 d | $/SLOT-YR $12,615 (train $10,114 / test $14,626) [old $100/mo measure $11,415]
+      $/slot-yr by era: 2018-19 $7,335 2020-21 $11,613 2022 $20,018 2023 $15,998 2024-26 $10,711 | funded by 30 d by start year: 2018 94% 2019 85% 2020 98% 2021 100% 2022 100% 2023 99% 2024 92% 2025 95%
+  BRACKET-coin ON-40 GATED $ 80 | funded by 14/30/60/90 d 36%/65%/88%/95% | tries 6.0, fees until funded $470 | funded blown unpaid 22% | payouts 2.39 $3,286 | net/start $2,887 | first payout median 49 d | $/SLOT-YR $10,730 (train $8,883 / test $12,242) [old $100/mo measure $9,530]
+      $/slot-yr by era: 2018-19 $6,852 2020-21 $9,746 2022 $14,939 2023 $15,325 2024-26 $7,303 | funded by 30 d by start year: 2018 79% 2019 69% 2020 56% 2021 72% 2022 58% 2023 83% 2024 56% 2025 40%
+saved /home/claude/data833/r904.pkl | 1s
