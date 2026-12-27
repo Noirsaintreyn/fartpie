@@ -5883,3 +5883,18 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  (3) SIZE GATE on the book (Rey Dec 25: overlay signals are tried as a size gate, on the 15m track first): taken trades in unfavourable cells at 0.5x (rest of the slot in cash), 15m track only and both
  tracks; judged on the whole book (Rey Dec 10): CAGR, Sharpe, max DD, by era, vs the live book.
  Pass for the grade: a read whose favourable side (set on 2019-21) beats the other side in both 22-23 and 24-26 on taken trades. Pass for a size gate: Sharpe up and max DD no worse in both later eras.
+ 905 data fix before reading results: a third of the candidates enter at 09:30 (the 09:15 premarket bar is the flip bar); the first run used regular-hours bars only, so they had no RVT / RVC (67% coverage).
+   Re-run with 04:00 .. 15:45 bars: every slot (premarket included) is compared with the same slot over the prior 20 sessions; RVC is cumulative from 04:00.
+905 RESULTS (xs/report_905_tod_volume.log, 99.5% coverage after the premarket fix; probe xs/report_905b_probe.log). NOTHING PASSES.
+ Reads (taken trades, high-minus-low tercile, 19-21 / 22-23 / 24-26): current RVOL15 +0.43 / +0.15 / -0.29; RVT (same slot, prior 20 sessions) -0.24 / -0.17 / +0.01; RVC (cumulative to this time) -0.04 / -0.31 / +0.04.
+   RVT and RVC are nearly the same read (log corr +0.78) and barely related to RVOL15 (+0.17) or ATRP15 (+0.13).
+ Inside volatility groups: no read keeps its 2019-21 side in both later eras on taken trades. High-ATRP15 flips with high RVT: candidates +0.25 / +0.03 / -0.59, taken +0.13 / -0.17 / -0.41;
+   with high RVC: candidates -0.22 / -0.29 / -0.53 (all eras) but taken +0.40 / -0.58 / -0.01.
+ Grids (ATRP15 or DATRP x RVT / RVC / RVOL15): 2019-21 favourable cells minus rest in 22-23 / 24-26: -0.12 / +0.16 (ATRP15 x RVT), -0.11 / +0.12 (x RVC), +0.02 / +0.08 (x RVOL15); taken -0.26 / +0.09, -0.58 / +0.05.
+ Size gates (unfavourable cells 0.5x): RVT grid 15m Sharpe 1.51 vs live 1.56 (fail); RVC grid 15m Sharpe 1.58, max DD -19.6% vs -23.0%, CAGR +29.0% vs +33.7%, but 24-26 Sharpe 1.46 vs 1.56 -> fail
+   (it is mostly a size cut: DD and return both fall); both tracks DD -17.4%, 24-26 Sharpe 1.37 -> fail. Low-tercile 0.5x gates: all worse.
+ PROBE (after results): the 2024-26 turn against high volume sits in INTRADAY flips (candidates, high-low RVOL15 +0.44 / +0.15 / -0.33, RVT +0.13 / +0.11 / -0.44, RVC -0.17 / +0.03 / -0.28);
+   opening flips (09:30 entry, premarket flip bar, a third of flips) with high RVT are mildly better in every era on candidates (+0.09 / +0.35 / +0.17) but not on taken trades (-0.61 / -0.10 / +0.26).
+ READ: same-time volume adds nothing the book can use; the one change worth knowing is that heavy intraday volume on a flip has been a NEGATIVE since 2024 (exhaustion, not confirmation), which also
+   means the live grade's RVOL15 part (high = favourable, set on 2019-21) has scored the wrong way in 2024-26 on taken trades (-0.29). Candidate mechanism to test next: 0DTE / dealer-hedging volume
+   spikes since 2023-24 (needs options volume by day).
