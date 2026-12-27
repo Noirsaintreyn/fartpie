@@ -5823,3 +5823,18 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
    MEPM 12/16, MEAM 15/18. PASS -> posted in #large-cap as index-only alerts: QQQ MEPM + TOM, SPY MEPM + MEAM + TOM.
  903b (check, after 903): the prop engine's protective stop on the posted ETF models. A stop on a 15m CLOSE beyond level -/+ 1 ATR (Rey's close rule) never fires before the vector flips back (0 trades changed).
    A touch stop: QQQ +0.31% -> +0.33%/trade, worst -2.43% -> -1.46%; SPY +0.18% -> +0.14%, 2019-21 +0.09% -> +0.01%. Mixed -> the alerts keep the tested exits (flip back / 16:00), no extra stop.
+
+904 (Dec 27 2026, Rey sent "LucidFlex New Prices: The Math" (S. Reaboi, Lucid dashboard Oct 20 2026) - "this maybe useful for passing props faster"). DECLARED BEFORE RESULTS.
+ Facts checked first: LucidFlex is a ONE-TIME fee, no monthly rebill (the harness's $100 / month held is wrong for Flex; dropped here, old measure shown for reference); the daily loss limit (DLL) is a
+ purchase option since Aug 2026 (ON = cheaper; $1,200 on the 50K, Lucid flattens at the limit, account survives); consistency 40% (default) or 50% (add-on), eval only. 50K reset prices (PDF):
+ OFF-40 $115, OFF-50 $130, ON-40 $80, ON-50 $90. The PDF's math is a no-edge coin flip: pass 29.9-32.2% in 2-3 days, $268-404 per funded account (DLL ON-40 cheapest).
+ A. THE FOUR OPTIONS on NOW (895 NOW-VOL, Lucid 50K harness, E2 eval de-risk, F0 funded): eval pass rule best day <= 40% / 50% of profit; DLL ON = a day's P&L including the open trade's
+    adverse excursion stops at -$1,200 (if the floor is closer, the floor wins and the account is gone), eval and funded; DLL OFF = as now (own $1,000 stop on closed P&L).
+ B. FAST-PASS OVERLAYS on NOW (the PDF's idea, with our edge): eval day lock at the consistency cap (stop for the day at +$1,200 / +$1,500), at eval size x1 and x2 (4-mini cap).
+ C. HYBRID: the PDF's bracket eval (4 minis, TP = min(cap, what is left), SL = floor or the DLL; one trade a day at the 09:30 RTH open, flat 16:40) on REAL NQ 5m bars - direction a) coin flip
+    (checks the PDF's fair-market p) b) the NQ 15m vector state at the prior close (internal only) - then NOW on the funded account.
+ Lifecycle per start day 2018-02 .. 2025-10: buy, reset at the option's price after every failed eval until a pass (cap 365 days), then NOW funded until lost / graduated (5 payouts) / data end.
+ Report: share funded (passed) by 14 / 30 / 60 / 90 days with resets, fees paid until funded, funded blown unpaid, payouts, net $ per start, $ per account slot per year with NO monthly fee
+ (lifecycles started to Jun 2024), train 2019-21 / test 2018 + 2022+ and eras.
+ Verdict: the option / overlay with the highest $ per slot-year in BOTH train and test that does not raise funded blown-unpaid above NOW's level + 3 points is the one to buy; "faster" = more starts
+ funded by 30 days at no lower $ per slot-year. Bracket p on real bars must land within 3 points of the PDF's fair p, otherwise the hybrid numbers are not trusted.
