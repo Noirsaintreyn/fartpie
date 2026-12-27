@@ -2,32 +2,44 @@
 Compared with the algo passing the evaluation itself. No vector wording (Rey, Dec 26)."""
 import pickle, numpy as np, pandas as pd, matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt, matplotlib.ticker; from matplotlib.patches import FancyBboxPatch
-R0 = pickle.load(open('/home/claude/data833/r904.pkl', 'rb'))['NOW OFF-40']
-R1 = pickle.load(open('/home/claude/data833/r904_stop_nowx.pkl', 'rb'))['NOW OFF-50 lock x1.5']
-R2 = pickle.load(open('/home/claude/data833/r904_stop_bracket.pkl', 'rb'))['BRACKET-coin OFF-40']
-RTV = pickle.load(open('/home/claude/data833/r904_tv_bracket.pkl', 'rb'))['BRACKET-coin OFF-40']
+CH = pickle.load(open('/home/claude/data833/r904_stop_chart.pkl', 'rb')); CT = pickle.load(open('/home/claude/data833/r904_tv_chart.pkl', 'rb'))
+R0, R1, R2, RTV = CH['NOW OFF-40'], CH['NOW OFF-50 lock x1.5'], CH['BRACKET-coin OFF-40'], CT['BRACKET-coin OFF-40']
+PRICE = {id(R0): 115, id(R1): 130, id(R2): 115, id(RTV): 115}
 Z = pickle.load(open('/home/claude/data833/r892b.pkl', 'rb')); S5 = pickle.load(open('/home/claude/data833/r895.pkl', 'rb'))
 BLUE, GRAY, INK, MUT, LINE, CARD = '#257de0', '#a3a3a3', '#191919', '#666666', '#e3e3e3', '#f6f7f9'
 plt.rcParams.update({'text.parse_math': False, 'font.family': 'DejaVu Sans', 'text.color': INK, 'axes.edgecolor': LINE, 'axes.labelcolor': MUT, 'xtick.color': MUT, 'ytick.color': MUT})
 pc = lambda x: f'{x * 100:.0f}%'
 def usd(x): return f'-${-x:,.0f}' if x < 0 else f'${x:,.0f}'
-YRS = list(range(2018, 2026))
-def stats(R):
-    Q = R[R.start <= '2024-06-30']; tr = Q.yr.between(2019, 2021); rate = lambda q: q.net.sum() / q.mo.sum() * 12
-    return dict(R=R, Q=Q, n=len(R), f14=(R.dtf <= 14).mean(), f30=(R.dtf <= 30).mean(), f60=(R.dtf <= 60).mean(), f90=(R.dtf <= 90).mean(), tries=R.tries.mean(), fees=R[R.funded].fees.mean(),
-                blown=Q.blown.mean(), npay=Q.npay.mean(), paid=Q.paid.mean(), net=Q.net, pos=(Q.net > 0).mean(), fp=R.first_pay.median(), fp60=(R.first_pay <= 60).mean(),
-                rate=rate(Q), rtr=rate(Q[tr]), rte=rate(Q[~tr]), ryr={y: rate(R[R.yr == y]) for y in YRS}, f30yr={y: (R[R.yr == y].dtf <= 30).mean() for y in YRS},
-                blyr={y: R[(R.yr == y) & R.funded].blown.mean() for y in YRS}, era={e: rate(Q[Q.yr.map(lambda y: '2018-19' if y <= 2019 else '2020-21' if y <= 2021 else str(y) if y <= 2023 else '2024-26') == e])
-                                                                                for e in ('2018-19', '2020-21', '2022', '2023', '2024-26')})
-S0, S1, S2, STV = stats(R0), stats(R1), stats(R2), stats(RTV)
+YRS = list(range(2018, 2026)); DEND = pd.Timestamp('2026-01-30')
+def cal(R, price):
+    # calendar accounting over the full history: every fee and payout on its own date, slot time counted in the year it passes
+    cash, tim = {}, {}
+    for r in R.itertuples():
+        for d in r.tdays: cash[d.year] = cash.get(d.year, 0.0) - price
+        for d, x in r.pays: cash[d.year] = cash.get(d.year, 0.0) + x
+        s0, e0 = r.start, max(r.end, r.start + pd.Timedelta(days=1))
+        for y in range(s0.year, e0.year + 1):
+            a_, b_ = max(s0, pd.Timestamp(f'{y}-01-01')), min(e0, pd.Timestamp(f'{y + 1}-01-01'))
+            if b_ > a_: tim[y] = tim.get(y, 0.0) + (b_ - a_).days
+    rate = lambda ys: sum(cash.get(y, 0) for y in ys) / max(sum(tim.get(y, 0) for y in ys), 1) * 365.25
+    allys = sorted(tim)
+    return dict(all=rate(allys), tr=rate([2019, 2020, 2021]), te=rate([y for y in allys if not 2019 <= y <= 2021]), yr={y: rate([y]) for y in allys})
+def stats(R, price):
+    C = cal(R, price); E = R[R.start <= '2025-10-31']; Q = R[R.start <= '2024-06-30']; F = R[R.funded & ((R.npay > 0) | (R.fr == 'lost'))]
+    E30 = R[R.start <= '2025-12-31']
+    return dict(R=R, n=len(R), f14=(E.dtf <= 14).mean(), f30=(E.dtf <= 30).mean(), f60=(E.dtf <= 60).mean(), f90=(E.dtf <= 90).mean(), tries=E.tries.mean(), fees=E[E.funded].fees.mean(),
+                blown=(F.npay == 0).mean(), npay=Q.npay.mean(), paid=Q.paid.mean(), net=Q.net, pos=(Q.net > 0).mean(), fp=E.first_pay.median(), fp60=(E.first_pay <= 60).mean(),
+                rate=C['all'], rtr=C['tr'], rte=C['te'], ryr={y: C['yr'].get(y, np.nan) for y in YRS}, f30yr={y: (E30[E30.yr == y].dtf <= 30).mean() for y in YRS},
+                blyr={y: (F[F.kp.dt.year == y].npay == 0).mean() for y in YRS}, era={y: C['yr'][y] for y in range(2019, 2026)})
+S0, S1, S2, STV = stats(R0, 115), stats(R1, 130), stats(R2, 115), stats(RTV, 115)
 fig = plt.figure(figsize=(12, 19.4), dpi=200, facecolor='white')
 fig.text(.05, .972, 'Prop algo backtest: fast-pass eval + 11-model funded algo', fontsize=22, fontweight='bold', ha='left')
-fig.text(.05, .958, f"NQ futures, LucidFlex 50K (no daily loss limit, 40% consistency), Feb 2018 - Jan 2026. An account bought on every trading day ({S2['n']:,} starts),", fontsize=10.4, color=MUT, ha='left')
+fig.text(.05, .958, f"NQ futures, LucidFlex 50K (no daily loss limit, 40% consistency), full history Feb 2018 - Jan 30 2026. An account bought on every trading day ({S2['n']:,} starts),", fontsize=10.4, color=MUT, ha='left')
 fig.text(.05, .947, 'reset after every failed evaluation until funded, then the 11-model algo trades the funded account.', fontsize=10.4, color=MUT, ha='left')
 fig.text(.05, .936, 'WORST FILLS: whenever a 5-minute bar touches both the target and the stop, the stop is counted.', fontsize=10.4, color=INK, fontweight='bold', ha='left')
 tiles = [('Funded within 14 days', pc(S2['f14']), 'of accounts bought, resets included'), ('Funded within 30 days', pc(S2['f30']), f"vs {pc(S0['f30'])} when the algo passes the eval"),
          ('Evaluations until funded', f"{S2['tries']:.1f}", f"average; fees until funded {usd(S2['fees'])}"), ('First payout', f"{S2['fp']:.0f} days", f"median, from purchase (algo eval: {S0['fp']:.0f})"),
-         ('Blown before any payout', pc(S2['blown']), f"of funded accounts (algo eval: {pc(S0['blown'])})"), ('Payouts per account', f"{S2['npay']:.2f}", f"average {usd(S2['paid'])} paid out"),
+         ('Blown before any payout', pc(S2['blown']), f"of funded accounts (algo eval: {pc(S0['blown'])})"), ('Payouts per account', f"{S2['npay']:.2f}", f"average {usd(S2['paid'])} paid out (bought to Jun 2024)"),
          ('Net per account bought', usd(float(np.median(S2['net']))), f"median; P10 {usd(np.percentile(S2['net'], 10))}, P90 {usd(np.percentile(S2['net'], 90))}"),
          ('Per account slot, per year', usd(S2['rate']), f"vs {usd(S0['rate'])} with the algo passing the eval")]
 fig.text(.05, .922, 'GETTING FUNDED', fontsize=9.5, color=MUT, fontweight='bold'); fig.text(.05, .851, 'FUNDED ACCOUNT', fontsize=9.5, color=MUT, fontweight='bold')
@@ -43,8 +55,8 @@ for j, (S, col, lab) in enumerate(((S0, GRAY, 'Algo passes the eval'), (S2, BLUE
 ax.set_xticks(xx); ax.set_xticklabels([str(y) for y in YRS], fontsize=8.6); ax.set_ylim(0, max(max(S2['ryr'].values()), max(S0['ryr'].values())) * 1.28)
 ax.yaxis.set_major_locator(matplotlib.ticker.MultipleLocator(4000)); ax.yaxis.set_major_formatter(lambda v, p: f'${v / 1000:.0f}k'); ax.tick_params(labelsize=8.4, length=0)
 ax.spines[['top', 'right', 'left']].set_visible(False); ax.grid(axis='y', color=LINE, lw=.6); ax.set_axisbelow(True)
-ax.set_title('Per account slot per year, by start year', loc='left', fontsize=12.5, fontweight='bold', pad=10); ax.legend(frameon=False, fontsize=8.6, loc='upper left', ncol=2)
-fig.text(.075, .567, '2025 starts: cut at the Jan 2026 data end (late-2025 accounts had little time to pay).', fontsize=7.8, color=MUT)
+ax.set_title('Per account slot per year, by calendar year', loc='left', fontsize=12.5, fontweight='bold', pad=10); ax.legend(frameon=False, fontsize=8.6, loc='upper left', ncol=2)
+fig.text(.075, .567, 'Fees and payouts counted on their own dates. 2018 includes the warm-up (first accounts bought Feb 2018).', fontsize=7.6, color=MUT)
 # ---- right: funded within 30 days, and blown before any payout, by start year
 def small(axpos, key, title, fmt):
     a = fig.add_axes(axpos); w2 = .4
@@ -54,7 +66,7 @@ def small(axpos, key, title, fmt):
     a.set_xticks(xx); a.set_xticklabels([str(y)[2:] for y in YRS], fontsize=7.8); a.set_ylim(0, 1.25); a.set_yticks([]); a.spines[['top', 'right', 'left']].set_visible(False); a.tick_params(length=0)
     a.set_title(title, loc='left', fontsize=11, fontweight='bold')
 small([.6, .682, .355, .053], 'f30yr', 'Funded within 30 days, by start year', lambda v: f'{v * 100:.0f}')
-small([.6, .585, .355, .053], 'blyr', 'Funded accounts blown before any payout', lambda v: f'{v * 100:.0f}')
+small([.6, .585, .355, .053], 'blyr', 'Blown before any payout, by year funded', lambda v: f'{v * 100:.0f}')
 fig.text(.6, .567, 'Gray = the algo passes the eval; blue = fast-pass eval. Percent.', fontsize=7.8, color=MUT)
 # ---- how the evaluation is passed
 axr = fig.add_axes([.05, .468, .9, .072]); axr.axis('off'); axr.add_patch(FancyBboxPatch((0, 0), 1, 1, boxstyle='round,pad=0,rounding_size=.03', fc=CARD, ec=LINE, transform=axr.transAxes))
@@ -81,7 +93,7 @@ def col(S):
             usd(S['rate']), f"{usd(S['rtr'])} / {usd(S['rte'])}", f"{usd(min(e.values()))} / {usd(max(e.values()))}"]
 lab = ['Funded within 14 / 30 / 60 / 90 days', 'Evaluations bought until funded', 'Fees until funded', 'First payout (median, from purchase)', 'First payout within 60 days',
        'Funded: blown before any payout', 'Payouts per account bought (count / $)', 'Net per account bought (P10 / median / P90)', 'Accounts that end in profit',
-       'Per account slot per year (long run)', '   2019-21 starts / other starts', '   Worst era / best era']
+       'Per account slot per year (long run)', '   2019-21 / other years', '   Worst year / best year (2019-2025)']
 c0, c1, c2 = col(S0), col(S1), col(S2); rows = [[a_, b_, c_, d_] for a_, b_, c_, d_ in zip(lab, c0, c1, c2)]
 table(.05, .235, .9, .2, 'Three ways to get funded, same funded algo', ['', 'Algo passes the eval', 'Algo eval, 1.5x size + day stop', 'Fast-pass eval (worst fills)'], rows,
       [2.9, 1.6, 1.75, 1.75], ['l', 'r', 'r', 'r'], fs=8.7, sub='middle column: 50% consistency account, stop for the day at +$1,500')
@@ -98,8 +110,8 @@ for mname, g in ALL.groupby('model'):
 mr = sorted(mr, key=lambda z: -z['usd']); mrows = [[f'Model {i + 1}'] + z['r'] for i, z in enumerate(mr)]
 table(.05, .052, .9, .152, 'Funded algo, per model (1 contract, NQ points after costs)', ['Model', 'Trades/yr', 'Win', 'Mean', 'Median', 't', '95% CI of mean', 'PF', 'Top 10% share', 'Max DD', 'Per ATR', 'Train / test'],
       mrows, [1.05, .85, .65, .7, .75, .5, 1.3, .55, 1.05, .8, .8, 1.15], ['l'] + ['r'] * 11, fs=7.9)
-fig.text(.05, .041, "Per account slot per year = payouts minus every evaluation and reset fee, over the time from purchase to the account's end, all starts to Jun 2024 (LucidFlex is a one-time fee).", fontsize=7.6, color=MUT)
-fig.text(.05, .032, f"With normal fills (TradingView bar path) the fast-pass eval gives {usd(STV['rate'])} per slot-year and {pc(STV['f30'])} funded within 30 days. Train = 2019-21 starts.", fontsize=7.6, color=MUT)
+fig.text(.05, .041, "Per account slot per year = all payouts minus every evaluation and reset fee, over all account time, Feb 2018 - Jan 30 2026 (LucidFlex is a one-time fee). Per-account rows: bought to Jun 2024 (all finished).", fontsize=7.6, color=MUT)
+fig.text(.05, .032, f"With normal fills (TradingView bar path) the fast-pass eval gives {usd(STV['rate'])} per slot-year and {pc(STV['f30'])} funded within 30 days. Train = calendar 2019-21. Blown: accounts with an outcome.", fontsize=7.6, color=MUT)
 fig.text(.05, .023, 'Funded: 5 qualifying days of $150, payout 50% of profit up to $2,000, 90% split, live after 5 payouts.', fontsize=7.6, color=MUT)
 fig.text(.05, .014, 'Simulation of a rule-based algorithm on historical data; past results do not guarantee future results. Not financial advice.', fontsize=7.6, color=MUT)
 fig.savefig('/home/claude/fartpie/xs/algo_stats_shareable_904.png', dpi=200, facecolor='white'); print('saved')

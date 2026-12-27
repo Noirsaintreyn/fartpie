@@ -121,9 +121,10 @@ VARS += [(f'BRACKET-{dn} {o}', o, dn, 1.0, 0) for dn in ('coin', 'vec') for o in
 VARS += [(f'NOW {o} lock x2', o, 'now', 2.0, int(OPT[o][0] * TGT)) for o in ('OFF-50', 'ON-50')] + [(f'NOW {o} lock x1.5', o, 'now', 1.5, int(OPT[o][0] * TGT)) for o in ('OFF-40', 'OFF-50', 'ON-50')]
 VARS += [(f'BRACKET-{dn} OFF-50', 'OFF-50', dn, 1.0, 0) for dn in ('coin', 'vec')]
 if ONLY == 'bracket': VARS = [v for v in VARS if v[2] != 'now']
+if ONLY == 'chart': VARS = [v for v in VARS if v[0] in ('NOW OFF-40', 'NOW OFF-50 lock x1.5', 'BRACKET-coin OFF-40')]
 if ONLY == 'nowx': VARS = [v for v in VARS if v[2] == 'now' and ('x2' in v[0] or 'x1.5' in v[0]) and v[0] not in ('NOW OFF-40 lock x2', 'NOW ON-40 lock x2')]
 print('fill rule for bracket bars holding both levels:', FILL[0], '| variants:', len(VARS), flush=True)
-starts = [k for k in range(NS) if t0 <= D_[k] <= pd.Timestamp('2025-10-31')]
+starts = [k for k in range(NS) if t0 <= D_[k] <= (D_[NS - 1] if ONLY == 'chart' else pd.Timestamp('2025-10-31'))]
 DPNL = np.array([sum(net * 2.0 * max(1, int(round(10 * th[0] * SCALE))) for th, net, mae, p in LfN[k]) for k in range(NS)])
 TR20 = pd.Series(DPNL).rolling(20, min_periods=20).sum().shift(1).values; GATE = {k: bool(TR20[k] > 0) for k in range(NS)}
 GN = int(os.environ.get('GATE', '0'))
@@ -141,11 +142,11 @@ for vn, o, kind, xm, lock in VARS:
         return FUM[k]
     R = []
     for k in starts:
-        kk, tries, funded, kp = k, 0, False, None
+        kk, tries, funded, kp = k, 0, False, None; tdays = []
         while kk < NS and (D_[kk] - D_[k]).days <= 365:
             if GN and kind != 'now':
                 while kk < NS - 1 and not GATE[kk]: kk += 1
-            tries += 1; r, k2 = ev(kk)
+            tries += 1; tdays.append(kk); r, k2 = ev(kk)
             if r == 'pass': funded, kp = True, k2; break
             if r == 'open': break
             kk = k2 + 1
@@ -155,7 +156,8 @@ for vn, o, kind, xm, lock in VARS:
         else: fr, pays, endk = None, [], min(kk, NS - 1)
         mo = max((D_[min(endk, NS - 1)] - D_[k]).days, 1) / 30.44; paid = sum(x for _, x in pays)
         R.append(dict(start=D_[k], yr=D_[k].year, funded=funded, dtf=(D_[kp] - D_[k]).days if funded else np.nan, tries=tries, fees=tries * price, fr=fr, npay=len(pays), paid=paid,
-                      blown=(fr == 'lost' and not pays) if funded else np.nan, net=paid - tries * price, mo=mo, first_pay=(D_[pays[0][0]] - D_[k]).days if pays else np.nan))
+                      blown=(fr == 'lost' and not pays) if funded else np.nan, net=paid - tries * price, mo=mo, first_pay=(D_[pays[0][0]] - D_[k]).days if pays else np.nan, tdays=[D_[x] for x in tdays], pays=[(D_[a], b) for a, b in pays], end=D_[min(endk, NS - 1)], 
+                      kp=D_[kp] if funded else pd.NaT, fend=D_[min(k3, NS - 1)] if funded and fr in ('lost', 'graduated') else pd.NaT))
     R = pd.DataFrame(R); OUT[vn] = R
     Q = R[R.start <= '2024-06-30']; tr = Q.yr.between(2019, 2021); rate = lambda q: q.net.sum() / q.mo.sum() * 12; rate_old = lambda q: (q.net - 100 * q.mo).sum() / q.mo.sum() * 12
     fb = lambda d: (R.dtf <= d).mean()

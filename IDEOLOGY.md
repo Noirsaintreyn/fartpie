@@ -5861,3 +5861,12 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
    the extra blow-ups are not explained by NOW's recent form.
  READ: the eval is dead time for us (eval profit is never paid); with a one-time fee, buying speed is worth more than the fee. Adopt now: OFF-50 + eval x1.5 + day lock at $1,500 (passes the rule).
  The bracket hybrid earns the most per slot but blows ~2x more funded accounts; it is a deliberate choice (more slots turned over, more resets), not a rule pass.
+904d (Rey: "pull the full history to give correct stats up to January 2026"). Data check: every NQ intraday file here (nq5_real, nq5_drive_et, Downloads/NQ_5Min.csv) ends Jan 30 2026; Drive holds no NQ 1m file
+ (the 189 1m file is gone), so fills stay worst-case. Re-run of the chart variants with EVERY start Feb 2018 .. Jan 30 2026 and dated fees / payouts; CALENDAR accounting (each fee and payout on its date,
+ slot time in the year it passes) replaces "starts to Jun 2024 by start year" (that cut 2025). $/slot-yr full history (calendar 2019-21 / other years):
+ algo eval OFF-40 $6,861 ($4,721 / $8,468) | 1.5x eval + day stop OFF-50 $9,697 ($9,566 / $9,809), blown 10% | fast-pass WORST fills $10,377 ($9,425 / $10,830), blown 23% | fast-pass TV fills $12,979.
+ By calendar year, fast-pass worst vs 1.5x: 2018 7.1k / 1.5k (warm-up) 2019 7.5k / 3.1k 2020 9.0k / 16.3k 2021 11.4k / 9.6k 2022 13.4k / 11.1k 2023 16.7k / 9.6k 2024 12.4k / 13.1k 2025 2.8k / 11.9k.
+ 2025 worst fills: 8.9 evals per funded account (fees $4,601 / slot-yr), payouts $7,402, funded blown unpaid 44%; TV fills 2025: 2.2 evals, $12,306 net. The bracket (15-pt target, 25-pt stop) is smaller
+ than a 5m bar in 2025 (ATR ~340), so the fill assumption decides the most recent year.
+ READ: on the full history with worst fills the fast-pass beats the 1.5x eval by ~$700 / slot-yr, loses in calendar 2019-21 and 2025, and blows ~2x more funded accounts. Until 1m data settles the
+ fills, the 1.5x eval + $1,500 day stop (OFF-50) is the pick; the fast-pass is only clearly ahead under normal fills.
