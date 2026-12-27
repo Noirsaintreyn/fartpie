@@ -5870,3 +5870,16 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  than a 5m bar in 2025 (ATR ~340), so the fill assumption decides the most recent year.
  READ: on the full history with worst fills the fast-pass beats the 1.5x eval by ~$700 / slot-yr, loses in calendar 2019-21 and 2025, and blows ~2x more funded accounts. Until 1m data settles the
  fills, the 1.5x eval + $1,500 day stop (OFF-50) is the pick; the fast-pass is only clearly ahead under normal fills.
+
+905 (Dec 27 2026, Rey: "we were analyzing volume per flip but relative to the day; analyze volume at the same time on different days, and volatility to group them"). DECLARED BEFORE RESULTS.
+ Flips = the live-gated large-cap candidates (t713A from 2019-08-13, 15m and 1h tracks; same set as 778/779) and the book's taken trades (6 slots, ratio order). Volumes from the LSE 15m tape, RTH bars.
+ New volume reads (all known at the flip close):
+   RVT  = flip-bar volume (the 15m bar closing at entry) / median volume of the SAME 15m slot over the prior 20 sessions (time-of-day relative volume).
+   RVC  = the day's cumulative volume up to the flip close / median cumulative volume to the same time over the prior 20 sessions (the scanner-style "relative volume at this time").
+   vs the current RVOL15 = flip-bar volume / median of the prior 20 bars (relative to the day).
+ Volatility groups: ATRP15 terciles (15m ATR / close at the flip, the grade's part) - main; DATRP terciles (daily ATR %, prior close) - check. Tercile cuts frozen on 2019-21 candidates.
+ Tests: (1) each volume read's high-minus-low tercile mean by era (19-21 train / 22-23 / 24-26) on candidates and taken trades, overall and inside each volatility tercile;
+ (2) the volatility x volume 3x3 grid: cell means by era; favourable cells = 2019-21 cell mean above the 2019-21 candidate mean; persistence = do those cells beat the rest in 22-23 AND 24-26;
+ (3) SIZE GATE on the book (Rey Dec 25: overlay signals are tried as a size gate, on the 15m track first): taken trades in unfavourable cells at 0.5x (rest of the slot in cash), 15m track only and both
+ tracks; judged on the whole book (Rey Dec 10): CAGR, Sharpe, max DD, by era, vs the live book.
+ Pass for the grade: a read whose favourable side (set on 2019-21) beats the other side in both 22-23 and 24-26 on taken trades. Pass for a size gate: Sharpe up and max DD no worse in both later eras.
