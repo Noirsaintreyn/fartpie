@@ -5898,3 +5898,6 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  READ: same-time volume adds nothing the book can use; the one change worth knowing is that heavy intraday volume on a flip has been a NEGATIVE since 2024 (exhaustion, not confirmation), which also
    means the live grade's RVOL15 part (high = favourable, set on 2019-21) has scored the wrong way in 2024-26 on taken trades (-0.29). Candidate mechanism to test next: 0DTE / dealer-hedging volume
    spikes since 2023-24 (needs options volume by day).
+ 905 follow-up (Dec 27 2026, Rey: "ok drop that flip grade thing then, all of it"): the flip grade (779 + 812 Gann) is removed from the live large-cap signal notes, the signal feed (old entries
+   scrubbed on read), the day cache (Gann) and degencap.uk; live_data/flipgrade_stats.json deleted. Notes keep the flip reads (A+, sector), the stock's own flips and the whole book's record
+   (live_data/book_stats.json: 3,751 taken trades 2019-08 .. 2026-10, +0.37% a trade, 33% won; 2024-26 +0.34%). Display only: the book's buying is unchanged.
