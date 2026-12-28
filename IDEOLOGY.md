@@ -6043,3 +6043,5 @@ PASS: H1 / H2 / H4: |t| >= 2 in the declared direction and the same sign in trai
   eras; it needs more decision-point days (only 5.5% of candidates) to clear the bar.
  TODAY (Dec 28 close): NQ daily bull since Dec 24 at +0.35 ATR above its vector (a decision point), weekly bear; ES daily bear -1.8 ATR; 10y yield daily bull and stretched (+3.98 ATR,
   past its usual wave); crude and gold daily bear -> tailwind R = 1; macro regime Nov REFLATION / Dec STAGFLATION; SMH and IGV daily bear; MU daily bear (-4.2 ATR), PLTR daily and weekly bull.
+ CORRECTION to the 907d D2 line: near-vector beats extended in both halves, but the tightest band (<= 0.5 ATR) leads only in the test years; in 2019-21 the 0.5-2 ATR band was best
+  (15m +0.94% vs +0.87%, 1h +1.87% vs +1.05%). Write-up: Claude Doc "The market tree: what sets how far a flip runs" (Dec 28 2026).
