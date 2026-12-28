@@ -6003,3 +6003,24 @@ TESTS
 PASS: H1 / H2 / H4: |t| >= 2 in the declared direction and the same sign in train 2019-21 and test 2018 + 2022+. H5: Brier skill > 0 in train and test for the 2-ATR rung. H3 is
   descriptive (regime map) plus the H1-inside-regime check. Every result also by era 18-19 / 20-21 / 22 / 23-24 / 25-26. If H1 or H2 passes: the tree score as a 15m position-size gate on
   the live book (905 harness, verdict rule), per Rey's overlay rule.
+907 RESULTS (xs/report_907_tree.py build; 907b_tests / 907c_intraday_gate logs). Book flips matched 17,415 / 17,447 (own exit/entry return vs ret corr 0.984). HOW FAR, base:
+  15m flips median MFE 0.42 daily ATR (reach 1 / 2 / 3 ATR before the vector exit 28% / 13% / 7%); 1h 0.79 (44 / 24 / 12%); daily flips 2.30 (66 / 53 / 44%, mean 7.2: the runners).
+ H1 alignment: 15m Spearman 0.000 (t -0.03) FAIL; 1h +0.047 t 2.17 (train +0.007, test +0.053; A=4 minus A<=1 +0.38 ATR t 3.29) PASS by the rule but eras mixed (18-19 -0.13, 22 -0.07);
+   daily +0.032 t 0.86 FAIL.
+ H2 passed-down room: index room FAIL on all three; sector room PASS on 1h only (+0.009 t 2.6, train +0.015, test +0.006), FAIL 15m / daily. PR = min(rooms): no relation anywhere.
+ H3 regimes. 15m: small effects (SLOPE steepening +0.02 / +0.03 gap both halves; TNX down slightly better). 1h: STAGFLATION worse in both halves (-0.13 / -0.17), steepening better (+0.03 /
+   +0.08). DAILY flips, the clearest: CL bear vs bull mean MFE 8.31 vs 5.94 ATR, return +12.5% vs +2.3% (gaps +1.63 / +0.93 and -1.66 / -1.00, KW p 0.03); TNX down vs up 8.18 vs 6.29,
+   +10.9% vs +4.7% (consistent gaps); STAGFLATION worst (-2.47 / -1.87); GOLDILOCKS best (11.35, +18.6%) but train-heavy. The H1 slope inside regimes stays near zero everywhere.
+ H4 flip-grade parts: flip-bar relative volume on 15m Spearman +0.091 t 9.0, positive in every era (0.069 .. 0.121) PASS; daily +0.058 t 2.01 PASS; 1h none. YZ20 negative on all three
+   (-0.030 t -2.6, -0.090 t -5.4, -0.069 t -2.0) PASS (calmer names run further in their own ATRs). ATRP: nothing.
+ H5 ladder: Brier skill vs the rolling base rate negative for the 2-ATR rung on all three (15m -0.005 / -0.052, 1h -0.009 / -0.035, daily -0.014 / -0.023) FAIL; 1h 3-ATR rung AUC 0.59 in test.
+ H6 intraday parents 2024-26 (NQ / ES 1h and 4h states): nothing (|Spearman| <= 0.04, t <= 1.8).
+ Size gate (declared, tree A <= 1 at 0.5x): 15m track CAGR +30.1% Sharpe 1.54 vs LIVE +33.7% / 1.56, eras 0/3 FAIL; both tracks Sharpe 1.53 FAIL.
+ READ: the market tree built from vector alignment and wave room does not tell how far a flip runs; the stock's own flip-bar volume does (15m), its calm does, and the TOP of the tree
+   matters as a regime, not as alignment: daily flips run much further when crude and yields are falling (lower input costs and discount rates).
+
+## Report 907d (Dec 28 2026): follow-ups from 907 - DECLARED BEFORE RESULTS (leads found in 907, so fresh tests)
+ D1 macro tailwind R = [CL daily bear] + [TNX daily bear] (prior close): MFE_ATR and return rise with R on all three flip sets; Spearman month-clustered, same sign train / test, eras.
+ D2 Rey's decision point: NQ prior-close distance to its daily vector |e| <= 0.5 ATR vs 0.5-2 vs > 2 (either state): MFE by bucket, Kruskal-Wallis, halves (descriptive, two-sided).
+ D3 practical how-far table: reach 1 / 2 / 3 ATR by flip-bar relative volume quintile (cuts fixed on 2019-21 flips), train vs test, per timeframe.
+ D4 size gates on the live book (905 harness, verdict rule): R = 0 (crude and yields both rising) at 0.5x, 15m track and both tracks; flip-bar RVOL bottom fifth (2019-21 cut) at 0.5x, 15m track.

@@ -1,0 +1,22 @@
+H6 intraday parents (NQ / ES 1h and 4h vector states at the flip, last closed bar), flips 2024-02 .. 2026-10
+  15m: n 6388 | AI: 0: n 2665 med 0.47 mean 0.95 reach2 12% | 1: n 663 med 0.40 mean 0.93 reach2 13% | 2: n 843 med 0.40 mean 0.96 reach2 14% | 3: n 816 med 0.38 mean 0.96 reach2 12% | 4: n 1401 med 0.41 mean 0.92 reach2 13%
+     AI    Spearman -0.022 t -1.07 | halves -0.033 / -0.007
+     NQ1h  Spearman -0.011 t -0.43 | halves -0.017 / -0.007
+     NQ4h  Spearman -0.027 t -1.42 | halves -0.057 / -0.003
+     ES1h  Spearman -0.011 t -0.56 | halves -0.008 / -0.013
+     ES4h  Spearman -0.037 t -1.79 | halves -0.078 / -0.005
+     A     Spearman -0.018 t -1.13 | halves -0.017 / -0.021
+  1h: n 2592 | AI: 0: n 913 med 0.74 mean 1.43 reach2 22% | 1: n 210 med 0.69 mean 1.29 reach2 19% | 2: n 420 med 0.78 mean 1.41 reach2 25% | 3: n 364 med 0.73 mean 1.44 reach2 23% | 4: n 685 med 0.78 mean 1.37 reach2 24%
+     AI    Spearman +0.002 t  0.06 | halves -0.028 / +0.037
+     NQ1h  Spearman +0.008 t  0.25 | halves +0.015 / +0.004
+     NQ4h  Spearman +0.035 t  0.95 | halves -0.018 / +0.077
+     ES1h  Spearman +0.010 t  0.36 | halves +0.035 / -0.009
+     ES4h  Spearman +0.001 t  0.02 | halves -0.045 / +0.035
+     A     Spearman +0.048 t  1.52 | halves +0.057 / +0.036
+book rows 17032
+
+SIZE GATE on the live book (6 slots, ratio order; gated trades at 0.5x, rest of the slot in cash)
+  LIVE                                     trades 3751 | CAGR +33.7% Sharpe 1.56 maxDD -23.0% | 19-21 +48.1% 22-23 +20.7% 24-26 +31.7% || 19-21 Sh 1.92 DD -22.5% | 22-23 Sh 1.07 DD -18.6% | 24-26 Sh 1.56 DD -13.8%
+  tree A <= 1 at 0.5x, 15m track (declared) trades 3751 | CAGR +30.1% Sharpe 1.54 maxDD -22.3% | 19-21 +47.9% 22-23 +15.5% 24-26 +26.9% | eras 0/3 P 42% -> fail || 19-21 Sh 2.04 DD -13.1% | 22-23 Sh 0.96 DD -17.8% | 24-26 Sh 1.45 DD -10.9%
+  tree A <= 1 at 0.5x, both tracks (declared) trades 3751 | CAGR +29.2% Sharpe 1.53 maxDD -18.8% | 19-21 +45.4% 22-23 +16.1% 24-26 +26.0% | eras 0/3 P 40% -> fail || 19-21 Sh 1.98 DD -12.7% | 22-23 Sh 1.02 DD -15.3% | 24-26 Sh 1.43 DD -9.8%
+  tree A <= 2 at 0.5x, 15m track (extra)   trades 3751 | CAGR +27.3% Sharpe 1.53 maxDD -20.6% | 19-21 +44.9% 22-23 +14.8% 24-26 +22.7% | eras 0/3 P 37% -> fail || 19-21 Sh 1.99 DD -12.8% | 22-23 Sh 0.98 DD -16.4% | 24-26 Sh 1.44 DD -9.7%

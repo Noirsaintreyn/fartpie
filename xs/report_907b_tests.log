@@ -1,0 +1,103 @@
+
+################ 15m flips: n 12337  2019-01 .. 2026-10  median MFE 0.42 ATR, mean 0.97; reach 1/2/3 ATR 28% / 13% / 7%
+ H1 tree alignment A (NQ, ES, sector, stock bull count) vs MFE_ATR
+   A:      0: n 1583 med 0.45 mean 0.88 ret +0.19% | 1: n 891 med 0.43 mean 0.97 ret +0.60% | 2: n 1711 med 0.42 mean 0.99 ret +0.29% | 3: n 3165 med 0.41 mean 0.91 ret +0.12% | 4: n 4987 med 0.43 mean 1.03 ret +0.30%
+   Spearman -0.000 t -0.03 | train -0.009 (t -0.37) test -0.002 (t -0.11) | A=4 minus A<=1: +0.12 ATR (t 1.83) -> fail
+   by era (Spearman): 18-19 -0.003 20-21 -0.011 22 -0.018 23-24 +0.010 25-26 -0.029
+ H2 passed-down room: log(1+MFE_ATR) ~ own room + log ATRP + log flip-bar RVOL + log YZ20 + index room + sector room (month-clustered)
+   all   n 10388 R2 0.013 | oroom -0.001(t -0.6) lATRP +0.112(t 5.2) lRV +0.046(t 7.4) lYZ -0.139(t -6.8) idx_pass +0.002(t 0.5) sec_pass +0.002(t 0.8)
+   train n  2465 R2 0.019 | oroom -0.001(t -0.5) lATRP +0.151(t 3.3) lRV +0.053(t 4.9) lYZ -0.182(t -3.6) idx_pass +0.011(t 1.6) sec_pass -0.001(t -0.2)
+   test  n  7923 R2 0.011 | oroom -0.001(t -0.6) lATRP +0.095(t 3.6) lRV +0.045(t 6.0) lYZ -0.118(t -5.2) idx_pass -0.001(t -0.2) sec_pass +0.001(t 0.5)
+   idx_pass: fail
+   sec_pass: fail
+   PR = min(own, sector, index room): Spearman -0.014 t -1.50 n 10388 | by era 18-19 -0.013 20-21 -0.019 22 -0.010 23-24 +0.011 25-26 -0.064
+   PR quintile -> median MFE / reach 2 ATR: Q1 0.44 / 12% | Q2 0.41 / 14% | Q3 0.43 / 13% | Q4 0.43 / 14% | Q5 0.39 / 13%
+ H3 top nodes and macro regime as partitions: mean MFE_ATR (median) | return | n ; Kruskal-Wallis p ; H1 slope inside each group
+   TNX_st  KW p 0.014 | -1: 1.00 (0.44) +0.36% n5284 gap tr/te +0.01/+0.02 A-slope +0.01 || 1: 0.95 (0.41) +0.18% n7053 gap tr/te -0.01/-0.01 A-slope -0.01
+   CL_st   KW p 0.262 | -1: 0.97 (0.42) +0.30% n5993 gap tr/te -0.01/+0.01 A-slope -0.01 || 1: 0.97 (0.42) +0.22% n6344 gap tr/te +0.01/-0.01 A-slope +0.01
+   GC_st   KW p 0.246 | -1: 0.91 (0.41) +0.14% n3224 gap tr/te -0.04/-0.09 A-slope -0.02 || 1: 0.99 (0.43) +0.30% n9113 gap tr/te +0.02/+0.03 A-slope +0.00
+   QUAD    KW p 0.054 | GOLDILOCKS: 1.16 (0.47) +0.58% n1851 gap tr/te -0.08/+0.24 A-slope +0.02 || REFLATION: 0.91 (0.41) +0.23% n3052 gap tr/te +0.07/-0.10 A-slope -0.03 || SLOWDOWN: 0.98 (0.42) +0.21% n3776 gap tr/te +0.10/-0.01 A-slope +0.01 || STAGFLATION: 0.89 (0.41) +0.08% n3518 gap tr/te -0.10/-0.09 A-slope -0.00
+   FED     KW p 0.547 | CUTTING: 1.01 (0.44) +0.30% n3936 gap tr/te +0.06/+0.04 A-slope -0.00 || HIKING: 0.95 (0.41) +0.31% n2614 gap tr/te -0.03/-0.00 A-slope +0.01 || HOLD: 0.95 (0.42) +0.21% n5787 gap tr/te -0.02/-0.03 A-slope -0.00
+   CURVE   KW p 0.891 | INVERTED: 0.99 (0.42) +0.28% n3735 gap tr/te +nan/+0.05 A-slope +0.02 || NORMAL: 0.96 (0.43) +0.25% n8602 gap tr/te +0.00/-0.03 A-slope -0.01
+   SLOPE   KW p 0.006 | FLATTENING: 0.93 (0.40) +0.11% n5217 gap tr/te -0.05/-0.04 A-slope -0.01 || STEEPENING: 1.00 (0.44) +0.37% n7120 gap tr/te +0.02/+0.03 A-slope -0.00
+   CREDIT  KW p 0.329 | TIGHTENING: 0.95 (0.42) +0.19% n7821 gap tr/te -0.01/-0.03 A-slope -0.01 || WIDENING: 1.00 (0.44) +0.38% n4516 gap tr/te +0.04/+0.04 A-slope +0.02
+ H4 flip-grade parts vs MFE_ATR (Spearman, month-clustered t):
+   ATRP           +0.018 t  1.39 | train +0.033 test +0.015 | eras 18-19 +0.086 20-21 +0.020 22 -0.016 23-24 +0.028 25-26 +0.025
+   flip-bar RVOL  +0.091 t  9.00 | train +0.075 test +0.096 | eras 18-19 +0.073 20-21 +0.077 22 +0.097 23-24 +0.069 25-26 +0.121
+   YZ20           -0.030 t -2.58 | train -0.034 test -0.029 | eras 18-19 -0.005 20-21 -0.042 22 -0.037 23-24 -0.031 25-26 -0.018
+ H5 probability ladder (logistic refit monthly on the most recent flips with known outcomes; Brier skill vs rolling base rate, AUC)
+   reach 1 ATR: n 11283 base 28% | Brier skill all -0.049 train -0.013 test -0.056 | AUC all 0.516 train 0.542 test 0.512 | eras BSS 18-19 +nan 20-21 -0.013 22 -0.022 23-24 -0.094 25-26 -0.029
+      calibration (predicted -> realised): (0.0, 0.1]: 25% n448 (0.1, 0.2]: 27% n2950 (0.2, 0.3]: 27% n4470 (0.3, 0.4]: 29% n2092 (0.4, 0.5]: 28% n832 (0.5, 0.6]: 30% n376 (0.6, 0.8]: 32% n115
+   reach 2 ATR: n 11283 base 13% | Brier skill all -0.044 train -0.005 test -0.052 | AUC all 0.501 train 0.551 test 0.493 | eras BSS 18-19 +nan 20-21 -0.005 22 -0.021 23-24 -0.076 25-26 -0.035
+      calibration (predicted -> realised): (0.0, 0.1]: 13% n5448 (0.1, 0.2]: 13% n4589 (0.2, 0.3]: 14% n973 (0.3, 0.4]: 14% n189 (0.4, 0.5]: 8% n49
+   reach 3 ATR: n 11283 base 7% | Brier skill all -0.034 train -0.005 test -0.040 | AUC all 0.504 train 0.534 test 0.495 | eras BSS 18-19 +nan 20-21 -0.005 22 +0.003 23-24 -0.048 25-26 -0.041
+      calibration (predicted -> realised): (0.0, 0.1]: 7% n9277 (0.1, 0.2]: 8% n1760 (0.2, 0.3]: 6% n203 (0.3, 0.4]: 6% n35
+
+################ 1h flips: n 5078  2019-01 .. 2026-10  median MFE 0.79 ATR, mean 1.46; reach 1/2/3 ATR 44% / 24% / 12%
+ H1 tree alignment A (NQ, ES, sector, stock bull count) vs MFE_ATR
+   A:      0: n 658 med 0.68 mean 1.18 ret +0.35% | 1: n 358 med 0.68 mean 1.25 ret +0.43% | 2: n 659 med 0.84 mean 1.43 ret +0.42% | 3: n 1246 med 0.82 mean 1.46 ret +0.37% | 4: n 2157 med 0.84 mean 1.58 ret +0.52%
+   Spearman +0.047 t 2.17 | train +0.007 (t 0.16) test +0.053 (t 2.19) | A=4 minus A<=1: +0.38 ATR (t 3.29) -> PASS
+   by era (Spearman): 18-19 -0.131 20-21 +0.054 22 -0.068 23-24 -0.002 25-26 +0.062
+ H2 passed-down room: log(1+MFE_ATR) ~ own room + log ATRP + log flip-bar RVOL + log YZ20 + index room + sector room (month-clustered)
+   all   n  4283 R2 0.019 | oroom -0.007(t -2.3) lATRP +0.105(t 2.8) lRV +0.008(t 0.7) lYZ -0.218(t -6.2) idx_pass +0.005(t 0.8) sec_pass +0.009(t 2.6)
+   train n  1057 R2 0.022 | oroom -0.012(t -2.1) lATRP +0.123(t 1.6) lRV +0.013(t 0.5) lYZ -0.238(t -3.0) idx_pass -0.004(t -0.4) sec_pass +0.015(t 1.7)
+   test  n  3226 R2 0.016 | oroom -0.005(t -1.5) lATRP +0.100(t 2.3) lRV +0.007(t 0.6) lYZ -0.204(t -5.2) idx_pass +0.007(t 1.0) sec_pass +0.006(t 1.7)
+   idx_pass: fail
+   sec_pass: PASS
+   PR = min(own, sector, index room): Spearman -0.012 t -0.69 n 4283 | by era 18-19 -0.026 20-21 -0.049 22 +0.013 23-24 +0.011 25-26 -0.057
+   PR quintile -> median MFE / reach 2 ATR: Q1 0.77 / 22% | Q2 0.79 / 22% | Q3 0.84 / 26% | Q4 0.76 / 24% | Q5 0.76 / 23%
+ H3 top nodes and macro regime as partitions: mean MFE_ATR (median) | return | n ; Kruskal-Wallis p ; H1 slope inside each group
+   TNX_st  KW p 0.447 | -1: 1.48 (0.79) +0.57% n2240 gap tr/te -0.06/+0.03 A-slope +0.04 || 1: 1.44 (0.79) +0.34% n2838 gap tr/te +0.09/-0.02 A-slope +0.05
+   CL_st   KW p 0.640 | -1: 1.44 (0.79) +0.54% n2535 gap tr/te -0.07/+0.02 A-slope +0.03 || 1: 1.47 (0.81) +0.35% n2543 gap tr/te +0.05/-0.02 A-slope +0.06
+   GC_st   KW p 0.502 | -1: 1.40 (0.83) +0.37% n1275 gap tr/te -0.03/-0.14 A-slope +0.03 || 1: 1.47 (0.78) +0.47% n3803 gap tr/te +0.02/+0.03 A-slope +0.06
+   QUAD    KW p 0.000 | GOLDILOCKS: 1.79 (1.04) +1.19% n785 gap tr/te -0.03/+0.42 A-slope -0.01 || REFLATION: 1.29 (0.70) +0.36% n1256 gap tr/te +0.06/-0.24 A-slope +0.06 || SLOWDOWN: 1.52 (0.78) +0.35% n1564 gap tr/te +0.13/+0.05 A-slope +0.01 || STAGFLATION: 1.32 (0.77) +0.12% n1404 gap tr/te -0.13/-0.17 A-slope +0.08
+   FED     KW p 0.624 | CUTTING: 1.46 (0.78) +0.56% n1591 gap tr/te -0.04/+0.01 A-slope +0.12 || HIKING: 1.43 (0.83) +0.46% n1072 gap tr/te +0.31/-0.01 A-slope +0.03 || HOLD: 1.47 (0.78) +0.36% n2415 gap tr/te -0.01/-0.01 A-slope +0.00
+   CURVE   KW p 0.184 | INVERTED: 1.51 (0.82) +0.46% n1574 gap tr/te +nan/+0.11 A-slope +0.01 || NORMAL: 1.43 (0.78) +0.43% n3504 gap tr/te +0.00/-0.08 A-slope +0.06
+   SLOPE   KW p 0.024 | FLATTENING: 1.35 (0.76) +0.23% n2095 gap tr/te -0.06/-0.10 A-slope +0.03 || STEEPENING: 1.53 (0.83) +0.59% n2983 gap tr/te +0.03/+0.08 A-slope +0.05
+   CREDIT  KW p 0.285 | TIGHTENING: 1.43 (0.78) +0.31% n3195 gap tr/te -0.01/-0.04 A-slope +0.04 || WIDENING: 1.49 (0.83) +0.66% n1883 gap tr/te +0.04/+0.06 A-slope +0.06
+ H4 flip-grade parts vs MFE_ATR (Spearman, month-clustered t):
+   ATRP           -0.015 t -0.77 | train +0.003 test -0.016 | eras 18-19 +0.100 20-21 -0.010 22 -0.019 23-24 +0.036 25-26 -0.010
+   flip-bar RVOL  +0.003 t  0.17 | train -0.021 test +0.009 | eras 18-19 -0.111 20-21 +0.001 22 +0.047 23-24 -0.017 25-26 +0.017
+   YZ20           -0.090 t -5.37 | train -0.087 test -0.085 | eras 18-19 -0.035 20-21 -0.091 22 -0.030 23-24 -0.067 25-26 -0.075
+ H5 probability ladder (logistic refit monthly on the most recent flips with known outcomes; Brier skill vs rolling base rate, AUC)
+   reach 1 ATR: n 4056 base 43% | Brier skill all -0.027 train +0.023 test -0.029 | AUC all 0.546 train 0.577 test 0.544 | eras BSS 18-19 +nan 20-21 +0.023 22 +0.029 23-24 -0.009 25-26 -0.069
+      calibration (predicted -> realised): (0.1, 0.2]: 29% n34 (0.2, 0.3]: 40% n417 (0.3, 0.4]: 39% n1149 (0.4, 0.5]: 41% n1192 (0.5, 0.6]: 48% n876 (0.6, 0.8]: 51% n348 (0.8, 1.0]: 40% n40
+   reach 2 ATR: n 4056 base 23% | Brier skill all -0.034 train -0.009 test -0.035 | AUC all 0.570 train 0.567 test 0.570 | eras BSS 18-19 +nan 20-21 -0.009 22 +0.084 23-24 -0.002 25-26 -0.106
+      calibration (predicted -> realised): (0.0, 0.1]: 18% n268 (0.1, 0.2]: 20% n1445 (0.2, 0.3]: 21% n1230 (0.3, 0.4]: 30% n733 (0.4, 0.5]: 28% n291 (0.5, 0.6]: 49% n45 (0.8, 1.0]: 22% n40
+   reach 3 ATR: n 4056 base 11% | Brier skill all +0.001 train -0.018 test +0.002 | AUC all 0.592 train 0.498 test 0.592 | eras BSS 18-19 +nan 20-21 -0.018 22 +0.134 23-24 -0.003 25-26 -0.019
+      calibration (predicted -> realised): (0.0, 0.1]: 9% n1935 (0.1, 0.2]: 11% n1436 (0.2, 0.3]: 16% n494 (0.3, 0.4]: 21% n145 (0.4, 0.5]: 31% n42
+
+################ daily flips: n 1337  2018-01 .. 2026-12  median MFE 2.30 ATR, mean 7.16; reach 1/2/3 ATR 66% / 53% / 44%
+ H1 tree alignment A (NQ, ES, sector, stock weekly bull count) vs MFE_ATR
+   A:      0: n 130 med 1.87 mean 6.13 ret +7.55% | 1: n 199 med 2.08 mean 6.39 ret +11.11% | 2: n 189 med 2.81 mean 7.08 ret +5.68% | 3: n 443 med 2.40 mean 7.44 ret +6.59% | 4: n 376 med 2.19 mean 7.63 ret +7.65%
+   Spearman +0.032 t 0.86 | train -0.007 (t -0.10) test +0.040 (t 0.96) | A=4 minus A<=1: +1.34 ATR (t 1.00) -> fail
+   by era (Spearman): 18-19 -0.009 20-21 +0.059 22 -0.123 23-24 -0.060 25-26 -0.009
+ H2 passed-down room: log(1+MFE_ATR) ~ own room + log ATRP + log flip-bar RVOL + log YZ20 + index room + sector room (month-clustered)
+   all   n   573 R2 0.022 | oroom -0.019(t -0.8) lATRP +0.111(t 0.3) lRV +0.190(t 1.8) lYZ -0.333(t -0.9) idx_pass -0.009(t -0.4) sec_pass +0.025(t 1.2)
+   train n   126 R2 0.077 | oroom +0.107(t 2.1) lATRP +1.069(t 1.2) lRV +0.096(t 0.4) lYZ -1.103(t -1.5) idx_pass +0.039(t 0.9) sec_pass +0.065(t 1.6)
+   test  n   447 R2 0.027 | oroom -0.032(t -1.2) lATRP -0.090(t -0.2) lRV +0.221(t 1.9) lYZ -0.149(t -0.4) idx_pass -0.022(t -0.9) sec_pass +0.021(t 0.9)
+   no-own-room spec (all daily flips) n 1134 | lATRP +0.183(t 0.7) lRV +0.078(t 1.1) lYZ -0.242(t -1.0) idx_pass +0.001(t 0.1) sec_pass +0.013(t 0.9)
+   idx_pass: fail
+   sec_pass: fail
+   PR = min(own, sector, index room): Spearman -0.031 t -0.63 n 573 | by era 18-19 +0.058 20-21 -0.031 22 -0.122 23-24 -0.064 25-26 -0.026
+   PR quintile -> median MFE / reach 2 ATR: Q1 2.54 / 54% | Q2 2.18 / 51% | Q3 2.49 / 56% | Q4 1.92 / 49% | Q5 2.13 / 51%
+ H3 top nodes and macro regime as partitions: mean MFE_ATR (median) | return | n ; Kruskal-Wallis p ; H1 slope inside each group
+   TNX_st  KW p 0.261 | -1: 8.18 (2.40) +10.91% n613 gap tr/te +0.30/+1.40 A-slope +0.04 || 1: 6.29 (2.26) +4.66% n724 gap tr/te -0.82/-0.67 A-slope +0.02
+   CL_st   KW p 0.030 | -1: 8.31 (2.58) +12.45% n687 gap tr/te +1.63/+0.93 A-slope +0.04 || 1: 5.94 (2.13) +2.32% n650 gap tr/te -1.66/-1.00 A-slope +0.03
+   GC_st   KW p 0.482 | -1: 6.96 (2.26) +7.03% n469 gap tr/te +3.18/-1.88 A-slope +0.02 || 1: 7.26 (2.38) +7.79% n868 gap tr/te -1.73/+1.01 A-slope +0.04
+   QUAD    KW p 0.000 | GOLDILOCKS: 11.35 (3.36) +18.55% n253 gap tr/te +11.19/+2.36 A-slope +0.07 || REFLATION: 6.62 (2.68) +7.84% n317 gap tr/te -0.32/-0.73 A-slope +0.07 || SLOWDOWN: 6.94 (2.40) +6.56% n326 gap tr/te -1.85/+0.74 A-slope +0.01 || STAGFLATION: 5.09 (1.67) +1.29% n419 gap tr/te -2.47/-1.87 A-slope +0.03
+   FED     KW p 0.284 | CUTTING: 8.19 (2.59) +11.54% n357 gap tr/te +2.88/-0.62 A-slope +0.08 || HIKING: 7.31 (2.42) +8.49% n471 gap tr/te +0.58/+0.35 A-slope +0.05 || HOLD: 6.29 (2.06) +3.82% n509 gap tr/te -2.11/-0.08 A-slope +0.03
+   CURVE   KW p 0.000 | INVERTED: 10.11 (2.97) +15.37% n330 gap tr/te +nan/+3.30 A-slope +0.01 || NORMAL: 6.19 (2.16) +4.96% n1007 gap tr/te +0.00/-1.93 A-slope +0.04
+   SLOPE   KW p 0.076 | FLATTENING: 7.19 (2.18) +7.54% n684 gap tr/te +2.23/-0.52 A-slope -0.01 || STEEPENING: 7.12 (2.54) +7.51% n653 gap tr/te -1.28/+0.73 A-slope +0.05
+   CREDIT  KW p 0.772 | TIGHTENING: 7.54 (2.29) +8.09% n798 gap tr/te +0.44/+0.30 A-slope +0.04 || WIDENING: 6.59 (2.36) +6.70% n539 gap tr/te -0.80/-0.41 A-slope +0.02
+ H4 flip-grade parts vs MFE_ATR (Spearman, month-clustered t):
+   ATRP           -0.050 t -1.44 | train -0.032 test -0.052 | eras 18-19 +0.002 20-21 -0.042 22 -0.062 23-24 -0.034 25-26 +0.017
+   flip-bar RVOL  +0.058 t  2.01 | train +0.030 test +0.076 | eras 18-19 +0.085 20-21 +0.036 22 +0.122 23-24 +0.042 25-26 -0.001
+   YZ20           -0.069 t -1.99 | train -0.053 test -0.068 | eras 18-19 -0.033 20-21 -0.063 22 -0.104 23-24 -0.051 25-26 +0.015
+ H5 probability ladder (logistic refit monthly on the most recent flips with known outcomes; Brier skill vs rolling base rate, AUC)
+   reach 1 ATR: n 1024 base 66% | Brier skill all -0.006 train -0.039 test +0.005 | AUC all 0.569 train 0.580 test 0.565 | eras BSS 18-19 +nan 20-21 -0.039 22 +0.034 23-24 +0.005 25-26 -0.015
+      calibration (predicted -> realised): (0.4, 0.5]: 53% n124 (0.5, 0.6]: 63% n267 (0.6, 0.8]: 71% n561 (0.8, 1.0]: 75% n40
+   reach 2 ATR: n 1024 base 53% | Brier skill all -0.021 train -0.014 test -0.023 | AUC all 0.530 train 0.582 test 0.517 | eras BSS 18-19 +nan 20-21 -0.014 22 +0.004 23-24 -0.045 25-26 -0.019
+      calibration (predicted -> realised): (0.3, 0.4]: 50% n146 (0.4, 0.5]: 53% n304 (0.5, 0.6]: 54% n361 (0.6, 0.8]: 56% n181
+   reach 3 ATR: n 1024 base 43% | Brier skill all -0.028 train -0.065 test -0.015 | AUC all 0.529 train 0.526 test 0.535 | eras BSS 18-19 +nan 20-21 -0.065 22 +0.022 23-24 -0.019 25-26 -0.033
+      calibration (predicted -> realised): (0.2, 0.3]: 35% n149 (0.3, 0.4]: 44% n325 (0.4, 0.5]: 48% n304 (0.5, 0.6]: 41% n157 (0.6, 0.8]: 40% n70
