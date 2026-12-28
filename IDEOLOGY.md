@@ -5958,3 +5958,14 @@ lock $1,500 (current pick) and NOW OFF-40 x1. Variants: V0 current (ON+ 0.4 on a
 book is short gamma by OI known that evening, 0.1 otherwise; nights without a 0DTE read keep V0); V2 ON-SWAP-ALL (same swap on the all-expiry sign, control); V3 ON-FLAT 0.25 every night
 (size control); V4 S1N (S1 x1.5 on 0DTE-negative sessions, from the T2 pass). The vol-scaled per-night size is kept (new size = old size / old units x new units, capped 1.75).
 ADOPT a variant only if $/slot-yr beats V0 in BOTH train (2019-21 starts) and test (other starts to 2024-06) AND funded-blown-unpaid is not more than 2 points higher. Also shown by era.
+906c RESULTS (xs/report_906c_on_lifecycle.py, log alongside; 904 measure, starts to 2024-06): current pick OFF-50 x1.5 lock: V0 $9,361 (train $9,220 / test $9,510), blown unpaid 9.6%;
+  V1 ON-SWAP-0DTE $8,463 ($7,915 / $8,993), blown 14.2%; V2 ON-SWAP-ALL $7,143, blown 15.2%; V3 ON-FLAT $8,652, blown 9.8%; V4 S1N $9,230 ($9,022 / $9,445), blown 8.1%. OFF-40 x1: V0 $6,116
+  ($4,623 / $7,584), blown 11.0%; V1 $6,334 ($4,845 / $7,625) but blown 14.9% (+3.9 pts, fails the 2-point cap); V2 $5,422 (blown 29.8%); V3 $5,850; V4 S1N $6,503 ($5,198 / $7,767), blown 10.7%
+  (passes on this setup only; fails on the current pick in both halves). NOTHING ADOPTED for the current setup.
+  Why the per-night edge does not survive the account: short-gamma nights are also the wide nights (per-night sd 80 vs 60 pts; mean/sd +0.09 vs +0.01, MAE about the same) and they cluster
+  in the stressed stretches (2020, 2022), so moving 4x size onto them lands the losses together and blows more funded accounts (9.6% -> 14.2%) even though the average night is better.
+
+## Report 906d (Dec 27 2026): QQQ 0DTE short gamma as a POSITION-SIZE gate on the live large-cap book - DECLARED BEFORE RESULTS
+Rey's standing rule (overlays on the vector: try them on the 15m vector as a size gate). From 906 T5 (QQQ 0DTE gex0 < 0 beat >= 0 on the 23 names' 15m flips, t 2.81; 1h t 2.03).
+Book = 905 harness (t713A candidates 2019-08-13+, 55 large caps, 6 slots, ratio order). Gates: trades on sessions whose QQQ 0DTE book is LONG gamma at 0.5x (rest of the slot in cash), sessions without
+a 0DTE read at 1x: G1 15m track, G2 both tracks; comparator G3 / G4 = the same gate on the QQQ all-expiry prior-close gamma sign. PASS = verdict() from report 740 (same rule as 905).
