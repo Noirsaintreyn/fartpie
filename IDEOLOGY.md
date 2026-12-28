@@ -5974,3 +5974,32 @@ a 0DTE read at 1x: G1 15m track, G2 both tracks; comparator G3 / G4 = the same g
   DD -22.8% (era Sharpe 1.84 / 1.17 / 1.79, 24-26 DD -10.6%), verdict eras 1/3 P 82% -> FAIL; G2 both tracks Sharpe 1.60, 1/3 -> FAIL. All-expiry gates G3 / G4: Sharpe 1.49 / 1.43, 0/3 -> FAIL.
   Reading: by the declared rule it fails (a half-size cut gives up return in 2 of 3 eras). By return / risk it is better in the two eras where QQQ has a 0DTE read every day (22-23 Sharpe 1.17 vs 1.07;
   24-26 1.79 vs 1.56 with DD -10.6% vs -13.8%) and worse only in 19-21, when the read existed on Fridays (and M/W/F in 2021). The full-chain gate is worse everywhere. Live book unchanged (needs Rey's OK).
+
+## Report 907 (Dec 28 2026): the market tree - how far a flip runs, from the story above it - DECLARED BEFORE RESULTS
+Rey: the market moves as one story (today NQ sat at its daily vector, a decision point, and that gave semis, PLTR and MU trades). We have direction (vector state) and the jump; what is
+missing is HOW FAR. Put NQ and ES at the top with yields, CL and GC, test across timeframes, and use the macro regime and everything from the flip grade for the bigger story.
+TREE. Top: NQ=F, ES=F, ^TNX (10y yield), CL=F, GC=F. Middle: sector ETFs (SMH semis, IGV software, XLK, XLC, XLY, XLP, XLF, XLE, XLV, XLI). Bottom: the 55 large caps (fixed map in
+  report_907_tree.py). Links = rolling 60-session daily betas (stock -> sector -> NQ for SMH / IGV / XLK / XLC / XLY, ES for the rest), known at the prior close. Data: Yahoo daily
+  2017-2026-12-28 (adjusted) for every node, Yahoo 1h 2024-01 -> 2026-12-28, LSE 15m for stocks 2018 -> 2026-10, FRED 2y / 10y, the monthly macro regime table (867: QUAD, FED,
+  CURVE, SLOPE, CREDIT).
+FLIPS (long-only, bull flips, vector exit only, entry at the flip bar close): (1) the live book candidates t713A (15m and 1h tracks, 54 names, 2019-08 -> 2026-10);
+  (2) daily bull flips on the 55 names from daily bars (2018 -> 2026-12), exit at the bear flip.
+HOW FAR (the dependent variable): MFE_ATR = (highest high between entry and exit - entry) / the stock's daily ATR(14) at the prior close; also realised return, and first-passage hits
+  MFE_ATR >= 1 / 2 / 3 before the exit.
+WAVE ROOM (Rey: the vector is a median and price moves around it in waves sized by volatility): for any node and timeframe, e = (close - vector level) / ATR; Emax = the largest e inside
+  a completed bull phase; ROOM = median Emax of that node's last 20 completed bull phases - current e (prior close). Own room = the stock's daily room (weekly room for daily flips).
+  Passed-down room = parent room x parent ATRP x beta(child to parent) / child ATRP (in the child's ATR units), for the sector and the index; PR = min(own, sector, index).
+TESTS
+ H1 alignment: A = [NQ daily bull] + [ES daily bull] + [sector daily bull] + [stock daily bull] (weekly instead of daily for the stock on daily flips). Higher A -> larger MFE_ATR:
+    Spearman with month-clustered t, and A = 4 minus A <= 1.
+ H2 passed-down room: MFE_ATR rises with the index and sector rooms beyond the stock's own room and the flip-grade parts: regression of log(1 + MFE_ATR) on own room, ATRP, flip-bar
+    relative volume, 20d Yang-Zhang vol, index room, sector room (month-clustered SEs); the index / sector room terms > 0.
+ H3 the top nodes as regimes (partitions, not filters): MFE_ATR and return by TNX (yields up / down), CL and GC daily vector states and by the monthly macro regime; Kruskal-Wallis across
+    groups, sign consistency of each group's gap; and whether the H1 alignment slope holds inside each regime.
+ H4 flip-grade parts vs how far: Spearman of ATRP, flip-bar relative volume, Yang-Zhang vol with MFE_ATR.
+ H5 probability ladder: P(MFE_ATR >= 1 / 2 / 3) from a logistic on the declared inputs (A, rooms, flip-grade parts, regime dummies), refit monthly on the most recent 1,500 flips (Rey's
+    rolling-lookback rule); out-of-sample Brier skill vs the rolling base rate and AUC, by era.
+ H6 intraday parents, 2024-26 only (Yahoo 1h): NQ / ES 1h and 4h vector states at the flip time vs MFE_ATR (exploratory, halves of the window).
+PASS: H1 / H2 / H4: |t| >= 2 in the declared direction and the same sign in train 2019-21 and test 2018 + 2022+. H5: Brier skill > 0 in train and test for the 2-ATR rung. H3 is
+  descriptive (regime map) plus the H1-inside-regime check. Every result also by era 18-19 / 20-21 / 22 / 23-24 / 25-26. If H1 or H2 passes: the tree score as a 15m position-size gate on
+  the live book (905 harness, verdict rule), per Rey's overlay rule.
