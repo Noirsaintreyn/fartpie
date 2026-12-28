@@ -6024,3 +6024,22 @@ PASS: H1 / H2 / H4: |t| >= 2 in the declared direction and the same sign in trai
  D2 Rey's decision point: NQ prior-close distance to its daily vector |e| <= 0.5 ATR vs 0.5-2 vs > 2 (either state): MFE by bucket, Kruskal-Wallis, halves (descriptive, two-sided).
  D3 practical how-far table: reach 1 / 2 / 3 ATR by flip-bar relative volume quintile (cuts fixed on 2019-21 flips), train vs test, per timeframe.
  D4 size gates on the live book (905 harness, verdict rule): R = 0 (crude and yields both rising) at 0.5x, 15m track and both tracks; flip-bar RVOL bottom fifth (2019-21 cut) at 0.5x, 15m track.
+907d RESULTS (xs/report_907d_followups.py, log alongside).
+ D1 macro tailwind R: DAILY flips return Spearman +0.103 t 2.40 (train +0.047, test +0.104) PASS; R=2 vs R=0 mean return +14.0% vs +0.3%, mean MFE 8.76 vs 5.21 ATR, reach 2 ATR 54% vs 49%;
+   R2 - R0 return by era +11.4 / +14.2 / -2.2 (2022) / +10.0 / +12.0 pts. MFE alone fails (t 1.43, train -0.03): the tailwind shows more in how much of the run is KEPT than in the peak.
+   15m (+0.037 t 1.67) and 1h (+0.044 t 1.63) same sign, below the bar.
+ D2 NQ at its daily vector (|e| <= 0.5 ATR) vs 0.5-2 vs extended > 2: 15m test reach 2 ATR 17% vs 11% vs 13% (KW p 0.008), train no (14 / 18 / 15%, p 0.16). Returns at exit are higher at
+   the decision point in BOTH halves: 15m train +0.87% vs +0.94% / +0.32%, test +1.07% vs +0.25% / +0.13%; 1h train +1.05% vs +1.87% / +0.77%, test +1.27% vs +0.38% / +0.19%. Daily flips: no.
+   2019-21 had few decision-point days (161 of 2,758 train 15m flips), most of the edge is 2022+.
+ D3 flip-bar relative volume -> how far: 15m reach 2 ATR by quintile train 13 -> 18%, test 11 -> 14%, Q5 > Q1 in every era; daily test 42 -> 59%, Q5 > Q1 in every era (42/63, 51/62,
+   45/63, 43/62, 44/51); 1h flat.
+ D4 size gates (verdict): R = 0 at 0.5x 15m CAGR +29.1% Sharpe 1.54 eras 0/3 FAIL; both tracks Sharpe 1.53 (22-23 Sharpe 1.39 vs 1.07) 1/3 FAIL; RVOL bottom fifth 0.5x 15m Sharpe 1.55 0/3 FAIL.
+
+## Report 907e (Dec 28 2026): NQ decision point as a size gate - DECLARED BEFORE RESULTS (lead from 907d D2)
+ Live book (905 harness, verdict): E1 trades whose NQ prior close sits within 0.5 ATR of its daily vector at 1.5x (rest 1x), 15m track and both tracks; E2 NQ extended (> 2 ATR) at 0.5x, 15m track.
+907e RESULTS (xs/report_907e_dp_gate.py, log alongside; decision-point share of candidates 5.5%). LIVE CAGR +33.7% Sharpe 1.56 maxDD -23.0%. E1 1.5x at the NQ decision point, 15m track:
+  CAGR +35.5% Sharpe 1.58 maxDD -24.7%, era returns 49.1 / 22.5 / 34.3% vs 48.1 / 20.7 / 31.7%, verdict eras 3/3 P 76% -> FAIL (better in every era, below the P bar); both tracks +36.3%
+  Sharpe 1.59 maxDD -25.0%, 3/3 P 81% FAIL. E2 extended > 2 ATR at 0.5x: CAGR +28.7% Sharpe 1.60 maxDD -21.0%, 0/3 FAIL. Lead kept: the NQ decision point adds return in all three
+  eras; it needs more decision-point days (only 5.5% of candidates) to clear the bar.
+ TODAY (Dec 28 close): NQ daily bull since Dec 24 at +0.35 ATR above its vector (a decision point), weekly bear; ES daily bear -1.8 ATR; 10y yield daily bull and stretched (+3.98 ATR,
+  past its usual wave); crude and gold daily bear -> tailwind R = 1; macro regime Nov REFLATION / Dec STAGFLATION; SMH and IGV daily bear; MU daily bear (-4.2 ATR), PLTR daily and weekly bull.
