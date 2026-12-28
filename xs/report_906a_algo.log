@@ -1,0 +1,59 @@
+ungated M1 1993 | on all-expiry neg days 1369 (legs892 M1 1106 ) | R1 404 on pos days 141 (legs892 R1 2018+ 141 )
+0DTE gex0 sessions 1405 2018-01-05 2026-10-13 | neg share 0.469
+agreement of 0DTE sign with all-expiry sign on common sessions: 0.7
+
+=== T1 GAMMA SWITCH: each leg in the state it is built for vs the other state (pts per trade, NQ points) ===
+  M1 noise momentum [all-expiry]     neg>pos   n  797/ 402   +7.11 vs  -0.24  diff  +4.53 t  0.67 | train +8.44 test +3.09 | daily-0DTE era -0.38 t -0.04 (halves +8.43 / -9.18)
+                                     eras own/other: 18-19 +9.0/-1.2 20-21 -0.8/+2.0 22 +8.8/-36.0 23-24 +6.2/+2.7 25-26 +11.1/-5.6
+  M1 noise momentum [0DTE]           neg>pos   n  656/ 543   +5.32 vs  +3.83  diff  +8.05 t  1.20 | train -5.38 test +13.11 | daily-0DTE era +12.37 t 1.36 (halves +10.64 / +14.18)
+                                     eras own/other: 18-19 +8.1/+2.6 20-21 -3.2/+7.0 22 +7.2/+6.9 23-24 +6.7/+2.8 25-26 +6.3/+3.9
+  R1 80% rule [all-expiry]           pos>neg   n  100/ 142   +5.46 vs  -3.54  diff  +8.51 t  0.80 | train +3.58 test +10.28 | daily-0DTE era +10.28 t 0.75 (halves +10.02 / +10.49)
+                                     eras own/other: 18-19 -14.7/-9.0 20-21 +2.5/-6.6 22 +nan/-3.4 23-24 +10.5/+3.3 25-26 +4.2/-10.0
+  R1 80% rule [0DTE]                 pos>neg   n  131/ 111   -1.37 vs  +2.01  diff -11.46 t -0.89 | train -20.22 test -8.86 | daily-0DTE era +0.62 t 0.04 (halves -21.93 / +29.93)
+                                     eras own/other: 18-19 -12.3/-9.3 20-21 +6.2/-7.7 22 -41.7/+13.8 23-24 +7.3/+6.4 25-26 -3.9/+1.9
+  ON overnight (every night) [all-expiry] neg>pos   n  741/ 482   +2.76 vs  +5.07  diff  +4.41 t  0.86 | train -6.56 test +10.89 | daily-0DTE era +10.91 t 1.52 (halves +5.50 / +16.93)
+                                     eras own/other: 18-19 +4.9/+4.0 20-21 -3.6/-1.4 22 -1.7/-19.7 23-24 +6.8/+2.5 25-26 +5.3/+14.5
+  ON overnight (every night) [0DTE]  neg>pos   n  578/ 645   +4.89 vs  +2.58  diff  +6.08 t  1.21 | train +5.88 test +6.18 | daily-0DTE era +10.05 t 1.53 (halves +3.95 / +16.47)
+                                     eras own/other: 18-19 +5.7/+3.3 20-21 +0.1/-8.5 22 -3.1/-1.4 23-24 +7.5/+2.5 25-26 +16.1/+7.3
+
+  routed totals on sessions where both reads exist (pts summed over routed trades, per routed trade):
+    M1 routed by all-expiry n  797 total  +5666.4 pts  mean +7.11  | daily-0DTE era total  +3472.5 (n 464)
+    M1 routed by 0DTE       n  656 total  +3491.4 pts  mean +5.32  | daily-0DTE era total  +2175.2 (n 365)
+    R1 routed by all-expiry n  100 total   +545.9 pts  mean +5.46  | daily-0DTE era total   +625.9 (n 77)
+    R1 routed by 0DTE       n  131 total   -179.9 pts  mean -1.37  | daily-0DTE era total   +211.3 (n 97)
+    ON nights split by all-expiry: neg nights n 741 mean +2.76 | pos nights n 482 mean +5.07
+    ON nights split by 0DTE      : neg nights n 578 mean +4.89 | pos nights n 645 mean +2.58
+
+=== T2 OTHER LEGS: QQQ 0DTE gex0 < 0 vs >= 0 (declared neg better), beside all-expiry on the same trades ===
+  RA [all-expiry]                    neg>pos   n   93/  46  +12.23 vs  +9.46  diff  -3.60 t -0.27 | train +10.00 test -6.32 | daily-0DTE era -6.32 t -0.41 (halves +24.24 / -33.06)
+                                     eras own/other: 18-19 +6.9/+6.2 20-21 +14.7/-2.0 22 +2.2/+nan 23-24 +15.7/+9.1 25-26 +13.3/+14.3
+  RA [0DTE]                          neg>pos   n   59/  80  +10.19 vs +12.14  diff  +2.86 t  0.23 | train +29.94 test -2.56 | daily-0DTE era -8.98 t -0.61 (halves +8.75 / -38.53)
+                                     eras own/other: 18-19 +0.8/+14.1 20-21 +21.7/-3.2 22 +3.9/+0.4 23-24 +16.2/+11.7 25-26 -8.0/+23.8
+  RULES [all-expiry]                 neg>pos   n  415/ 210   +3.87 vs  +2.92  diff  +0.47 t  0.12 | train +0.50 test +0.47 | daily-0DTE era -0.06 t -0.01 (halves -4.10 / +3.53)
+                                     eras own/other: 18-19 +6.3/+2.5 20-21 +1.0/+1.2 22 +5.3/-8.4 23-24 +2.1/+3.5 25-26 +6.9/+2.9
+  RULES [0DTE]                       neg>pos   n  298/ 327   +3.94 vs  +3.19  diff  +1.54 t  0.74 | train +5.18 test +0.71 | daily-0DTE era +1.91 t 0.82 (halves +1.46 / +2.37)
+                                     eras own/other: 18-19 +6.3/+4.9 20-21 +2.1/-1.6 22 +4.9/+4.5 23-24 +3.2/+2.3 25-26 +5.3/+4.9
+  V15a [all-expiry]                  neg>pos   n  134/  37  +28.02 vs +30.46  diff -53.64 t -1.89 | train +nan test -53.64 | daily-0DTE era -53.64 t -1.89 (halves -83.92 / -44.98)
+                                     eras own/other: 18-19 +8.7/+nan 20-21 +20.1/+18.4 22 +43.4/+nan 23-24 +33.0/+73.7 25-26 +13.5/+6.0
+  V15a [0DTE]                        neg>pos   n   88/  83  +20.73 vs +36.84  diff -48.62 t -1.23 | train -123.46 test -36.15 | daily-0DTE era -36.21 t -0.70 (halves +2.13 / -64.97)
+                                     eras own/other: 18-19 +9.6/+6.5 20-21 +2.9/+52.0 22 +43.4/+43.3 23-24 +37.1/+44.2 25-26 -12.3/+23.1
+  NZ [all-expiry]                    neg>pos   n  803/ 402   +6.16 vs  -0.28  diff  +8.22 t  1.71 | train +4.85 test +9.46 | daily-0DTE era +7.68 t 1.50 (halves +14.45 / +0.91)
+                                     eras own/other: 18-19 +10.6/+0.2 20-21 +3.4/+3.0 22 +7.3/-25.5 23-24 +8.2/+2.4 25-26 +1.3/-5.3
+  NZ [0DTE]                          neg>pos   n  645/ 560   +4.60 vs  +3.34  diff  +2.00 t  0.39 | train -8.26 test +6.06 | daily-0DTE era +6.76 t 1.42 (halves +11.51 / +1.77)
+                                     eras own/other: 18-19 +9.5/+4.5 20-21 +1.1/+8.4 22 +5.7/+7.4 23-24 +7.5/+3.9 25-26 -2.9/-0.4
+  S1 [all-expiry]                    neg>pos   n   61/  63  +59.70 vs +32.16  diff -38.42 t -1.36 | train +9.63 test -69.00 | daily-0DTE era -69.00 t -1.64 (halves -18.35 / -111.21)
+                                     eras own/other: 18-19 +5.7/-17.8 20-21 +53.9/+10.2 22 +205.2/+nan 23-24 -22.1/+15.3 25-26 +110.6/+69.5
+  S1 [0DTE]                          neg>pos   n   44/  80  +86.59 vs +23.23  diff +124.17 t  2.01 | train +36.34 test +168.09 | daily-0DTE era +168.09 t 1.87 (halves -7.81 / +343.98)  PASS
+                                     eras own/other: 18-19 -4.3/-1.3 20-21 +50.0/+11.9 22 +255.8/+53.5 23-24 +5.4/+2.2 25-26 +288.5/+45.4
+  POOLED (RA RULES V15a NZ S1, same trades):
+  POOLED [all-expiry]                neg>pos   n 1506/ 758  +10.02 vs  +5.40  diff  +5.52 t  1.58 | train +3.61 test +6.35 | daily-0DTE era +4.13 t 0.96 (halves +9.51 / -1.84)
+                                     eras own/other: 18-19 +8.8/-1.8 20-21 +8.2/+3.6 22 +11.5/-19.3 23-24 +8.9/+6.1 25-26 +12.2/+6.9
+  POOLED [0DTE]                      neg>pos   n 1134/1130   +9.15 vs  +7.79  diff  +3.99 t  1.05 | train +2.58 test +4.63 | daily-0DTE era +5.64 t 1.39 (halves +8.06 / +3.09)
+                                     eras own/other: 18-19 +7.6/+4.2 20-21 +6.2/+9.3 22 +10.8/+10.0 23-24 +9.3/+6.5 25-26 +10.9/+9.2
+
+=== T3 S1 premium fade x vanna (low third better) ===
+  S1 regime-ON trades 221, with both vanna reads 110 (2019-03-15 .. )
+  S1 [all-expiry net vanna rank]     low>rest  n   56/  54  +14.95 vs +74.73  diff +74.15 t  1.75 | train +123.31 test +67.13 | daily-0DTE era +67.13 t 1.39 (halves +145.24 / -37.01)
+                                     eras own/other: 18-19 -14.1/-20.4 20-21 -5.4/+106.6 22 +nan/+205.2 23-24 +17.0/-22.2 25-26 +44.9/+114.7
+  S1 [0DTE vanna0 rank]              low>rest  n   27/  83  +109.44 vs +23.10  diff +24.24 t  0.53 | train -10.21 test +43.93 | daily-0DTE era +43.93 t 0.63 (halves -10.03 / +65.51)
+                                     eras own/other: 18-19 -39.3/-12.0 20-21 +113.4/+19.4 22 +301.0/+109.4 23-24 -13.2/+6.4 25-26 +158.2/+53.3

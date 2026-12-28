@@ -5930,3 +5930,31 @@ PASS (every test): |t| >= 2 in the declared direction (month-paired) AND the sam
   of that era (2022-11..2024-06 vs 2024-07+), same sign and pooled t >= 2.
 NOT RERUN: 235/236 VWAP reversion in negative gamma (dead in 236), walls / room-to-wall (174: no gate passed), 424-429 negative-gamma episodes (need a daily own-gamma read; single-stock 0DTE
   exists one session a week).
+906 RESULTS (xs/report_906a_algo.py / 906a2_on / 906b_flips, logs alongside; 0DTE book on 1,405 QQQ sessions, sign agrees with all-expiry 70% of the time)
+ T1 gamma switch. M1 (neg > pos): all-expiry split +4.5 pts t 0.67, 0DTE +8.1 t 1.20 (train -5.4, test +13.1; daily-0DTE era +12.4 t 1.36, halves +10.6 / +14.2). Routed totals on shared sessions:
+   all-expiry +5,666 pts (797 trades, +7.11) vs 0DTE +3,491 (656, +5.32); daily-0DTE era +3,473 vs +2,175. R1 (pos > neg): all-expiry +8.5 t 0.80, 0DTE -11.5 t -0.89; routed +546 vs -180.
+   FAIL: 0DTE routing loses points on both legs.
+   ON (corrected before reading: the algo sizes POSITIVE nights 4x, so declared pos > neg, and a night needs OI known at 18:00 = gex0p): all-expiry pos - neg -4.4 t -0.86; 0DTE evening read
+   -9.8 t -2.23 (train -8.9, test -10.4; daily-0DTE era -13.5 t -3.18, halves -7.4 / -19.9). FAIL in the declared direction, but the OPPOSITE holds in every era: the overnight long earns
+   +7.30 pts a night when the next session's 0DTE book is short gamma vs +0.42 when long gamma (eras neg/pos 7.0/2.1, 1.6/-7.9, -0.1/-8.6, 8.8/1.7, 17.7/5.0). New lead -> 906c.
+ T2 other legs, 0DTE gex0 < 0 vs >= 0 (same trades): RA +2.9 t 0.23, RULES +1.5 t 0.74, V15a -48.6 t -1.23, NZ (not traded) +2.0 t 0.39, S1 +124.2 t 2.01 PASS (train +36, test +168) but its
+   daily-0DTE-era halves are -7.8 / +344 (2025-26 carries it, n 44); pooled +4.0 t 1.05 (all-expiry pooled +5.5 t 1.58) -> no P.5 sizing.
+ T3 S1 x vanna low third: 0DTE vanna0 +24 t 0.53 (train -10, test +44); all-expiry net vanna rank +74 t 1.75. FAIL.
+ T4 own 0DTE book, Friday flips (23 names): 15m NEG0 +57.7bp t 2.21 PASS (train +26, test +77; eras all positive but 20-21 -6) vs all-expiry gamma on the same flips +43.4 t 1.91; 15m SKW0 -41 t -1.15
+   (all-expiry +59 t 1.62); 15m CHM0 +35 t 1.51 (daily-0DTE era +58 t 2.10, halves +60 / +57: PASS-0DTE-era; all-expiry -10); 15m PCV0 (Monday flips) +38 t 1.74 vs all-expiry +74 t 2.55 PASS.
+   1h: nothing passes on 0DTE (NEG0 +63 t 1.22, SKW0 +56 t 0.91, CHM0 +65 t 1.08, PCV0 +34 t 0.44).
+ T5 QQQ 0DTE state on the 23 names' flips: 15m NEG +49.9bp t 2.81 PASS (train +44, test +52; 0DTE era +48 t 2.64, halves +60 / +39) but QQQ ALL-EXPIRY on the same flips is stronger, +87.0 t 4.32
+   (0DTE era +65 t 4.00); 1h NEG 0DTE +65 t 2.03 PASS (train +1, test +84; 0DTE-era halves +78 / +78) vs all-expiry +42.5 t 1.44. PCV / SKW / CHM on QQQ 0DTE: none pass (t -0.2 .. 1.7).
+   Extra (not declared), all 54 gated names: 15m NEG 0DTE +48 t 3.09 vs all-expiry +74 t 4.07; 1h NEG 0DTE +44 t 1.35 (0DTE era t 2.23) vs all-expiry +57 t 1.83.
+ T6 entry below the 0DTE zero-gamma level: QQQ 15m -10bp t -0.71, SPY -2 t -0.24, 23 names on Fridays +26 t 0.85: FAIL (all-expiry gamma sign on the same QQQ flips +31 t 2.90).
+ READ: 0DTE-only data is NOT a better input than the full chain for the algo's gamma switch (M1 / R1), for vanna, skew, put/call volume or the zero-gamma level. Where it adds: (1) the
+   overnight long is clearly better when tomorrow's 0DTE book is short gamma, the opposite of today's 4x-on-positive sizing (mechanism: short-gamma 0DTE books are put-heavy hedges, and the
+   overnight risk premium is paid to whoever holds through that hedging); (2) Friday stock flips: own 0DTE negative gamma is a little sharper than the full chain (t 2.2 vs 1.9); (3) 1h stock
+   flips: QQQ 0DTE negative beats QQQ all-expiry (t 2.0 vs 1.4). For 15m stock flips the QQQ full-chain gamma sign (t 4.3) is the strongest options read in this report.
+
+## Report 906c (Dec 27 2026): overnight sizing by the 0DTE gamma read, in the Lucid lifecycle - DECLARED BEFORE RESULTS
+Lead from 906 T1 (found after the declared test failed in the opposite direction, so this is a fresh test, not a confirmation). Harness = 904 (NOW-VOL lists), setups NOW OFF-50 eval x1.5 day
+lock $1,500 (current pick) and NOW OFF-40 x1. Variants: V0 current (ON+ 0.4 on all-expiry positive nights, ON- 0.1 on negative); V1 ON-SWAP-0DTE (0.4 on nights whose next-session 0DTE
+book is short gamma by OI known that evening, 0.1 otherwise; nights without a 0DTE read keep V0); V2 ON-SWAP-ALL (same swap on the all-expiry sign, control); V3 ON-FLAT 0.25 every night
+(size control); V4 S1N (S1 x1.5 on 0DTE-negative sessions, from the T2 pass). The vol-scaled per-night size is kept (new size = old size / old units x new units, capped 1.75).
+ADOPT a variant only if $/slot-yr beats V0 in BOTH train (2019-21 starts) and test (other starts to 2024-06) AND funded-blown-unpaid is not more than 2 points higher. Also shown by era.

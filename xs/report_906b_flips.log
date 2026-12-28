@@ -1,0 +1,137 @@
+names 23 ['AAPL', 'ADBE', 'AMD', 'AMZN', 'CAT', 'COST', 'CRM', 'DIS', 'GOOGL', 'HD', 'IBM', 'JPM', 'MCD', 'META', 'MSFT', 'NVDA', 'ORCL', 'SBUX', 'TGT', 'TSLA', 'UNH', 'UPS', 'WMT'] | flips 9868 15m 6977 1h 2891
+
+=== T4 OWN 0DTE BOOK (Friday sessions; PCV0 on the session after a Friday) vs all-expiry on the SAME flips ===
+
+ -- 15m: flips with own 0DTE book 1328, with PCV0 1428 (of 6977); base mean +31.4bp
+  15m NEG [0DTE]                           n   526/  802   +57.3 vs  +12.9bp  diff  +57.7 t  2.21 | train  +26.4 test  +77.2 | 0DTE-era  +65.3 t 1.67 halves +54/+72  PASS
+                                           eras A/B: 18-19 +23/-43 20-21 +19/+25 22 +114/-35 23-24 +49/+23 25-26 +72/+15
+  15m NEG [all-expiry]                     n   530/  798   +45.5 vs  +20.5bp  diff  +43.4 t  1.91 | train  +24.3 test  +55.0 | 0DTE-era  +52.2 t 1.62 halves +53/+52
+                                           eras A/B: 18-19 +21/-45 20-21 +6/+30 22 +62/+11 23-24 +41/+27 25-26 +66/+17
+  15m SKW [0DTE]                           n   528/  409   +11.1 vs  +36.1bp  diff  -41.1 t -1.15 | train   +9.5 test  -62.0 | 0DTE-era  -42.7 t -1.05 halves -161/+36
+                                           eras A/B: 18-19 -51/-77 20-21 +5/+26 22 +3/+66 23-24 -22/+101 25-26 +63/-2
+  15m SKW [all-expiry]                     n   469/  472   +28.9 vs  +50.5bp  diff  +58.6 t  1.62 | train  +52.3 test  +62.2 | 0DTE-era  +61.1 t 1.16 halves -57/+120
+                                           eras A/B: 18-19 -9/-26 20-21 -9/+32 22 +31/+156 23-24 +34/+72 25-26 +55/+20
+  15m CHM [0DTE]                           n   321/  593   +32.4 vs  +30.0bp  diff  +34.6 t  1.51 | train   +3.0 test  +48.5 | 0DTE-era  +58.0 t 2.10 halves +60/+57  PASS-0DTE-era
+                                           eras A/B: 18-19 -64/-11 20-21 +44/+25 22 +18/+91 23-24 +35/+9 25-26 +49/+59
+  15m CHM [all-expiry]                     n   141/  972   +22.0 vs  +33.6bp  diff  -10.3 t -0.38 | train  -32.1 test   -4.2 | 0DTE-era   +3.5 t 0.10 halves -93/+59
+                                           eras A/B: 18-19 -234/-8 20-21 -30/+32 22 -8/+114 23-24 +53/+27 25-26 +66/+30
+  15m PCV [0DTE]                           n   678/  286   +34.3 vs  +26.9bp  diff  +38.0 t  1.74 | train  +60.9 test  +24.0 | 0DTE-era  +20.3 t 0.83 halves +79/-18
+                                           eras A/B: 18-19 +66/+80 20-21 +105/+41 22 +55/-117 23-24 +27/+17 25-26 -21/+33
+  15m PCV [all-expiry]                     n   681/  272   +41.5 vs  +23.9bp  diff  +73.9 t  2.55 | train +106.2 test  +59.5 | 0DTE-era  +44.7 t 1.68 halves +132/-9  PASS
+                                           eras A/B: 18-19 +103/+75 20-21 +111/-4 22 +48/-82 23-24 +51/+43 25-26 -30/+20
+
+ -- 1h: flips with own 0DTE book 561, with PCV0 640 (of 2891); base mean +49.1bp
+  1h NEG [0DTE]                            n   138/  423   +65.8 vs  +38.0bp  diff  +62.5 t  1.22 | train  +41.0 test  +74.2 | 0DTE-era  +62.9 t 0.98 halves -84/+148
+                                           eras A/B: 18-19 +63/+185 20-21 +43/+20 22 +84/-28 23-24 +80/+14 25-26 +64/+81
+  1h NEG [all-expiry]                      n   147/  414   +60.8 vs  +39.2bp  diff  +78.5 t  1.98 | train  -10.4 test +114.1 | 0DTE-era +105.8 t 2.42 halves +41/+138  PASS-0DTE-era
+                                           eras A/B: 18-19 +63/+216 20-21 +19/+28 22 +35/-43 23-24 +13/+32 25-26 +134/+56
+  1h SKW [0DTE]                            n   232/  155    +9.3 vs  +25.2bp  diff  +56.4 t  0.91 | train +120.3 test  +28.3 | 0DTE-era  +32.5 t 0.59 halves +79/-1
+                                           eras A/B: 18-19 -3/+308 20-21 +8/+31 22 -31/+313 23-24 -9/+24 25-26 +64/-13
+  1h SKW [all-expiry]                      n   207/  196   +29.8 vs  +49.2bp  diff  +83.1 t  1.29 | train +173.8 test  +37.8 | 0DTE-era  +45.5 t 0.74 halves +31/+52
+                                           eras A/B: 18-19 +56/+128 20-21 +15/+22 22 +47/-2 23-24 +33/+7 25-26 +24/+135
+  1h CHM [0DTE]                            n   140/  254   +74.5 vs  +18.2bp  diff  +64.9 t  1.08 | train +176.6 test  +30.8 | 0DTE-era  +88.8 t 1.57 halves -42/+157
+                                           eras A/B: 18-19 +402/+98 20-21 +174/-31 22 -43/+216 23-24 +32/-32 25-26 +79/+96
+  1h CHM [all-expiry]                      n    39/  430  +100.5 vs  +43.9bp  diff +144.0 t  1.52 | train +230.6 test +118.6 | 0DTE-era +142.8 t 1.77 halves +122/+145
+                                           eras A/B: 18-19 +387/+102 20-21 +172/+7 22 -7/-15 23-24 -47/+44 25-26 +158/+80
+  1h PCV [0DTE]                            n   224/  181   +36.4 vs  +59.2bp  diff  +33.9 t  0.44 | train +243.9 test  -39.3 | 0DTE-era   -9.9 t -0.11 halves +195/-138
+                                           eras A/B: 18-19 +310/+190 20-21 +178/+9 22 -23/+151 23-24 +48/+62 25-26 -64/+61
+  1h PCV [all-expiry]                      n   266/  159   +60.5 vs  +66.1bp  diff  +62.3 t  0.98 | train +132.1 test  +39.1 | 0DTE-era  +80.0 t 0.96 halves +289/-24
+                                           eras A/B: 18-19 +386/+208 20-21 +156/-21 22 -128/+95 23-24 +128/+62 25-26 -10/+85
+
+=== T5 QQQ 0DTE STATE on every flip of the 23 names vs QQQ all-expiry ===
+
+ -- 23 names 15m: flips with QQQ gex0 5546 of 6977
+  15m NEG [QQQ 0DTE]                       n  2832/ 2714   +44.7 vs  +16.0bp  diff  +49.9 t  2.81 | train  +44.4 test  +52.4 | 0DTE-era  +47.9 t 2.64 halves +60/+39  PASS  PASS-0DTE-era
+                                           eras A/B: 18-19 +13/+14 20-21 +53/+42 22 +17/-30 23-24 +65/+20 25-26 +33/+14
+  15m NEG [QQQ all-expiry]                 n  3792/ 1754   +32.2 vs  +27.2bp  diff  +87.0 t  4.32 | train +150.1 test  +57.6 | 0DTE-era  +64.7 t 4.00 halves +96/+40  PASS  PASS-0DTE-era
+                                           eras A/B: 18-19 +12/+15 20-21 +58/+17 22 +7/+50 23-24 +57/+14 25-26 +10/+42
+  15m PCV [QQQ 0DTE]                       n  1524/ 2102   +53.6 vs  +18.1bp  diff  +39.0 t  1.67 | train   +3.9 test  +47.9 | 0DTE-era  +32.5 t 1.29 halves -14/+68
+                                           eras A/B: 18-19 +98/+84 20-21 +32/+49 22 +65/-1 23-24 +60/+19 25-26 +46/+7
+  15m PCV [QQQ all-expiry]                 n  1807/ 2085   +59.9 vs  +11.9bp  diff  +44.7 t  1.82 | train  +56.7 test  +40.4 | 0DTE-era  +47.6 t 1.40 halves +55/+42
+                                           eras A/B: 18-19 +58/-36 20-21 +85/+57 22 +38/-25 23-24 +58/+22 25-26 +58/+2
+  15m SKW [QQQ 0DTE]                       n  1898/ 1343   +22.9 vs  +29.2bp  diff   +9.4 t  0.52 | train  -36.6 test  +21.1 | 0DTE-era  +23.6 t 1.09 halves +14/+38
+                                           eras A/B: 18-19 -51/-7 20-21 -8/+66 22 -0/-13 23-24 +42/+32 25-26 +10/+35
+  15m SKW [QQQ all-expiry]                 n  1585/ 1970   +31.4 vs  +29.3bp  diff   +0.1 t  0.00 | train  -54.7 test  +19.7 | 0DTE-era  +50.7 t 2.48 halves +37/+62  PASS-0DTE-era
+                                           eras A/B: 18-19 -50/-45 20-21 +4/+39 22 -47/+64 23-24 +62/+32 25-26 +22/-5
+  15m CHM [QQQ 0DTE]                       n  1505/ 2465   +31.7 vs  +27.3bp  diff  +18.3 t  0.89 | train  +67.5 test   +4.5 | 0DTE-era   +0.5 t 0.03 halves -2/+2
+                                           eras A/B: 18-19 +79/-2 20-21 +61/+42 22 +16/+19 23-24 +51/+24 25-26 +8/+28
+  15m CHM [QQQ all-expiry] no all-expiry charm series on this machine
+
+ -- 23 names 1h: flips with QQQ gex0 2281 of 2891
+  1h NEG [QQQ 0DTE]                        n  1040/ 1241   +71.5 vs  +22.5bp  diff  +65.0 t  2.03 | train   +1.3 test  +84.3 | 0DTE-era  +78.4 t 2.10 halves +78/+78  PASS  PASS-0DTE-era
+                                           eras A/B: 18-19 +265/+76 20-21 +84/+64 22 +20/-102 23-24 +69/+49 25-26 +85/+11
+  1h NEG [QQQ all-expiry]                  n  1487/  794   +41.7 vs  +50.7bp  diff  +42.5 t  1.44 | train  +48.0 test  +40.6 | 0DTE-era  +40.2 t 1.36 halves +68/+19
+                                           eras A/B: 18-19 +209/+240 20-21 +88/+42 22 -21/-25 23-24 +68/+43 25-26 +20/+59
+  1h PCV [QQQ 0DTE]                        n   690/  844   +69.4 vs  +23.2bp  diff  +61.7 t  1.47 | train +137.7 test  +49.2 | 0DTE-era  +47.2 t 1.27 halves -34/+109
+                                           eras A/B: 18-19 +541/+159 20-21 +115/+134 22 -35/-59 23-24 +66/+32 25-26 +92/-23
+  1h PCV [QQQ all-expiry]                  n   698/  847   +91.8 vs   +2.1bp  diff  +71.5 t  1.69 | train  +89.9 test  +65.4 | 0DTE-era  +49.0 t 0.87 halves +9/+80
+                                           eras A/B: 18-19 +85/+34 20-21 +85/+54 22 +115/-87 23-24 +68/+41 25-26 +113/-26
+  1h SKW [QQQ 0DTE]                        n   801/  556   +45.0 vs  +58.5bp  diff   -9.6 t -0.21 | train  +65.2 test  -25.3 | 0DTE-era  -39.3 t -0.96 halves -1/-91
+                                           eras A/B: 18-19 +125/-78 20-21 +48/+115 22 -47/-49 23-24 +70/+67 25-26 +27/+83
+  1h SKW [QQQ all-expiry]                  n   668/  849   +17.6 vs  +44.5bp  diff  -21.5 t -0.66 | train -137.1 test   +4.5 | 0DTE-era  -21.2 t -0.50 halves -41/-2
+                                           eras A/B: 18-19 +167/-2 20-21 -42/+39 22 -39/+19 23-24 +43/+52 25-26 +13/+44
+  1h CHM [QQQ 0DTE]                        n   645/  996   +72.3 vs  +30.4bp  diff  +45.5 t  1.35 | train  +94.2 test  +35.9 | 0DTE-era  +52.4 t 1.43 halves +64/+44
+                                           eras A/B: 18-19 +543/-6 20-21 +119/+71 22 +34/-36 23-24 +76/+36 25-26 +56/+29
+  1h CHM [QQQ all-expiry] no all-expiry charm series on this machine
+
+ (extra, NOT declared: the same QQQ reads on all 54 gated names)
+
+ -- 54 names 15m: flips with QQQ gex0 10060 of 12366
+  15m NEG [QQQ 0DTE]                       n  4890/ 5163   +39.2 vs   +9.8bp  diff  +48.3 t  3.09 | train  +33.3 test  +55.9 | 0DTE-era  +56.0 t 3.24 halves +66/+49  PASS  PASS-0DTE-era
+                                           eras A/B: 18-19 +33/+76 20-21 +28/+50 22 +11/-21 23-24 +61/+7 25-26 +33/+10
+  15m NEG [QQQ all-expiry]                 n  6655/ 3398   +26.7 vs  +19.2bp  diff  +73.7 t  4.07 | train +116.5 test  +51.4 | 0DTE-era  +56.4 t 3.83 halves +63/+52  PASS  PASS-0DTE-era
+                                           eras A/B: 18-19 +60/+52 20-21 +37/+19 22 +2/+92 23-24 +46/+9 25-26 +14/+28
+  15m PCV [QQQ 0DTE]                       n  2764/ 3823   +46.3 vs  +11.3bp  diff   +2.7 t  0.11 | train -157.7 test  +48.5 | 0DTE-era  +38.8 t 1.93 halves +15/+56
+                                           eras A/B: 18-19 +56/+63 20-21 -4/+57 22 +38/-2 23-24 +58/+1 25-26 +41/+8
+  15m PCV [QQQ all-expiry]                 n  3190/ 3817   +57.9 vs   +5.4bp  diff  +30.0 t  1.39 | train  +47.1 test  +22.9 | 0DTE-era  +30.8 t 1.15 halves +62/+7
+                                           eras A/B: 18-19 +54/+25 20-21 +77/+62 22 +28/-30 23-24 +53/+7 25-26 +63/+2
+  15m SKW [QQQ 0DTE]                       n  3445/ 2257   +28.6 vs  +25.9bp  diff   -0.2 t -0.01 | train  -45.1 test  +11.3 | 0DTE-era  +11.3 t 0.59 halves +3/+23
+                                           eras A/B: 18-19 +8/-18 20-21 +3/+39 22 -5/-16 23-24 +43/+30 25-26 +19/+51
+  15m SKW [QQQ all-expiry]                 n  2873/ 3448   +35.8 vs  +25.2bp  diff  +18.2 t  0.96 | train  +37.0 test  +10.6 | 0DTE-era  +34.1 t 1.61 halves +0/+66
+                                           eras A/B: 18-19 +122/+15 20-21 +39/+19 22 -42/+57 23-24 +51/+25 25-26 +30/+11
+  15m CHM [QQQ 0DTE]                       n  2756/ 4495   +16.2 vs  +21.5bp  diff   -2.3 t -0.13 | train  +31.4 test  -13.3 | 0DTE-era  -16.2 t -1.03 halves -7/-22
+                                           eras A/B: 18-19 +107/-1 20-21 +0/+45 22 +9/+12 23-24 +33/+18 25-26 +2/+22
+  15m CHM [QQQ all-expiry] no all-expiry charm series on this machine
+
+ -- 54 names 1h: flips with QQQ gex0 4081 of 5081
+  1h NEG [QQQ 0DTE]                        n  1752/ 2328   +61.4 vs  +26.6bp  diff  +43.8 t  1.35 | train   -8.1 test  +62.0 | 0DTE-era  +60.7 t 2.23 halves +83/+45  PASS-0DTE-era
+                                           eras A/B: 18-19 +336/+249 20-21 +86/+153 22 -11/-71 23-24 +79/+32 25-26 +51/+17
+  1h NEG [QQQ all-expiry]                  n  2554/ 1526   +37.5 vs  +48.2bp  diff  +57.2 t  1.83 | train  +91.5 test  +43.0 | 0DTE-era  +43.7 t 2.09 halves +48/+40  PASS-0DTE-era
+                                           eras A/B: 18-19 +337/+176 20-21 +109/+98 22 -32/+59 23-24 +61/+39 25-26 +13/+51
+  1h PCV [QQQ 0DTE]                        n  1261/ 1478   +60.5 vs  +11.1bp  diff  +44.3 t  1.27 | train  +34.9 test  +46.2 | 0DTE-era  +47.7 t 1.63 halves -17/+98
+                                           eras A/B: 18-19 +453/+204 20-21 +54/+88 22 -57/-67 23-24 +74/+8 25-26 +68/-5
+  1h PCV [QQQ all-expiry]                  n  1280/ 1526   +71.4 vs   +8.4bp  diff  +58.3 t  1.89 | train  +68.4 test  +54.8 | 0DTE-era  +20.5 t 0.52 halves -22/+54
+                                           eras A/B: 18-19 +71/+263 20-21 +67/+64 22 +104/-85 23-24 +44/+38 25-26 +90/-18
+  1h SKW [QQQ 0DTE]                        n  1441/  938   +49.5 vs  +54.4bp  diff   -3.8 t -0.13 | train  -77.6 test  +11.0 | 0DTE-era   +6.2 t 0.22 halves +6/+7
+                                           eras A/B: 18-19 +221/+185 20-21 +33/+126 22 -62/-43 23-24 +70/+60 25-26 +33/+55
+  1h SKW [QQQ all-expiry]                  n  1206/ 1460   +29.1 vs  +46.4bp  diff  +17.5 t  0.43 | train +129.9 test  -13.9 | 0DTE-era  -17.9 t -0.56 halves -58/+20
+                                           eras A/B: 18-19 +409/+100 20-21 +22/+76 22 -68/+32 23-24 +55/+41 25-26 +9/+52
+  1h CHM [QQQ 0DTE]                        n  1129/ 1788   +63.3 vs  +30.8bp  diff  +54.2 t  0.80 | train +278.2 test   +3.1 | 0DTE-era  +15.1 t 0.56 halves +39/-2
+                                           eras A/B: 18-19 +529/+42 20-21 +193/+67 22 +0/-25 23-24 +54/+27 25-26 +43/+38
+  1h CHM [QQQ all-expiry] no all-expiry charm series on this machine
+
+=== T6 ENTRY BELOW THE 0DTE ZERO-GAMMA LEVEL vs ABOVE (15m long flips, same-session exit, 4bp) ===
+
+ -- QQQ 15m long flips with a 0DTE zero-gamma level: 288 (all flips 440)
+  QQQ below 0DTE ZG vs above [0DTE]        n    83/  205    +6.5 vs   +8.4bp  diff  -10.1 t -0.71 | train  +22.0 test  -14.9 | 0DTE-era  -17.3 t -1.19 halves -29/-7
+                                           eras A/B: 18-19 +47/-10 20-21 +10/+8 22 -19/+55 23-24 +17/+3 25-26 -8/+1
+  QQQ all-expiry net gamma<0 vs >=0 (same flips) n   213/   75   +12.9 vs   -6.7bp  diff  +31.2 t  2.90 | train  -25.6 test  +35.2 | 0DTE-era  +35.9 t 3.11 halves +45/+28  PASS-0DTE-era
+                                           eras A/B: 18-19 +39/-24 20-21 +8/+21 22 +33/-56 23-24 +11/-4 25-26 +3/-8
+
+ -- SPY 15m long flips with a 0DTE zero-gamma level: 309 (all flips 453)
+  SPY below 0DTE ZG vs above [0DTE]        n    88/  221    +5.3 vs   +0.3bp  diff   -2.0 t -0.24 | train   +2.9 test   -4.5 | 0DTE-era   -5.5 t -0.63 halves -16/+7
+                                           eras A/B: 18-19 +5/-4 20-21 +26/+16 22 -10/+14 23-24 +2/-5 25-26 -1/-12
+
+ -- both 15m long flips with a 0DTE zero-gamma level: 597 (all flips 893)
+  both below 0DTE ZG vs above [0DTE]       n   171/  426    +5.8 vs   +4.2bp  diff   -3.7 t -0.52 | train   +5.4 test   -7.9 | 0DTE-era   -9.2 t -1.07 halves -20/-0
+                                           eras A/B: 18-19 +12/-5 20-21 +18/+14 22 -14/+34 23-24 +9/-1 25-26 -6/-3
+  both all-expiry net gamma<0 vs >=0 (same flips) n   213/   75   +12.9 vs   -6.7bp  diff  +31.2 t  2.90 | train  -25.6 test  +35.2 | 0DTE-era  +35.9 t 3.11 halves +45/+28  PASS-0DTE-era
+                                           eras A/B: 18-19 +39/-24 20-21 +8/+21 22 +33/-56 23-24 +11/-4 25-26 +3/-8
+
+ -- 23 names, Friday 15m flips with a 0DTE zero-gamma level: 1288
+  23 names below 0DTE ZG vs above [0DTE]   n   279/ 1009   +53.8 vs  +26.5bp  diff  +25.6 t  0.85 | train  -11.5 test  +44.9 | 0DTE-era  +38.3 t 0.76 halves +92/+3
+                                           eras A/B: 18-19 -62/-18 20-21 +23/+27 22 +193/-26 23-24 +37/+30 25-26 +32/+44
+  23 names all-expiry gex<0 vs >=0 (same flips) n   507/  781   +46.4 vs  +23.3bp  diff  +38.2 t  1.65 | train  +17.2 test  +51.1 | 0DTE-era  +48.0 t 1.49 halves +53/+45
+                                           eras A/B: 18-19 +21/-45 20-21 +16/+30 22 +57/+10 23-24 +38/+27 25-26 +69/+25
+
+PASS: ['15m NEG [0DTE]', '15m PCV [all-expiry]', '15m NEG [QQQ 0DTE]', '15m NEG [QQQ all-expiry]', '1h NEG [QQQ 0DTE]', '15m NEG [QQQ 0DTE]', '15m NEG [QQQ all-expiry]'] | PASS-0DTE-era: ['15m CHM [0DTE]', '1h NEG [all-expiry]', '15m NEG [QQQ 0DTE]', '15m NEG [QQQ all-expiry]', '15m SKW [QQQ all-expiry]', '1h NEG [QQQ 0DTE]', '15m NEG [QQQ 0DTE]', '15m NEG [QQQ all-expiry]', '1h NEG [QQQ 0DTE]', '1h NEG [QQQ all-expiry]', 'QQQ all-expiry net gamma<0 vs >=0 (same flips)', 'both all-expiry net gamma<0 vs >=0 (same flips)']

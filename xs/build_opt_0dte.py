@@ -4,6 +4,7 @@ Row date d = the session BEFORE the trade session nd (same 'prior close' convent
   next-session (0DTE) book = contracts expiring on nd, priced at d's close (IV from OTM mid, bisection, r 4%), OI from the report published the morning of nd (before nd's open):
      gex0 (net dollar gamma per 1%, calls +, puts -), vanna0, charm0, pc_oi0, oi0, zg0 (zero-gamma level: spot shifted -6%..+6%, IV / OI fixed, crossing nearest spot) and zg0_rel = zg0 / S - 1,
      skew0 = median put IV at 0.97-0.99 x S minus call IV at 1.01-1.03 x S, iv0 = median IV within 1% of spot.
+  gex0p = the same book with OI from the report published the morning of d (known the evening of d: for overnight trades into nd).
   d's own 0DTE flow = volume on d of contracts expiring on d: pv0, cv0, pc_vol0 = pv0 / cv0, vol0, share0 = vol0 / all volume on d.
 Usage: python3 -I xs/build_opt_0dte.py <theta dir> <out dir> TK ..."""
 import sys, glob, os, numpy as np, pandas as pd, warnings; warnings.filterwarnings('ignore')
@@ -26,7 +27,7 @@ for tk in sys.argv[3:]:
         try: x = pd.read_parquet(f, columns=['expiration', 'strike', 'right', 'open_interest', 'report_date', 'kind', 'created', 'bid', 'ask', 'volume'])
         except Exception as ex: print(tk, f, 'ERR', str(ex)[:80]); continue
         x['exp'] = pd.to_datetime(x.expiration.astype(str), errors='coerce')
-        oi = x[x.kind == 'oi'].copy(); oi['d'] = pd.to_datetime(oi.report_date); oi = oi[(oi.exp - oi.d).dt.days.between(0, 1)][['d', 'exp', 'strike', 'right', 'open_interest']]   # report-day OI of contracts expiring that day
+        oi = x[x.kind == 'oi'].copy(); oi['d'] = pd.to_datetime(oi.report_date); oi = oi[(oi.exp - oi.d).dt.days.between(0, 4)][['d', 'exp', 'strike', 'right', 'open_interest']]   # report-day OI of contracts expiring that day
         ed = x[x.kind == 'eod'].copy(); ed['d'] = pd.to_datetime(ed.created.astype(str).str[:10], errors='coerce'); ed = ed.dropna(subset=['d'])
         if not len(ed): continue
         ed['mid'] = np.where((ed.bid > 0) & (ed.ask > 0), (ed.bid + ed.ask) / 2, np.nan); ed['call'] = ed.right.astype(str).str.upper().str[0] == 'C'; ed['dte'] = (ed.exp - ed.d).dt.days
@@ -60,6 +61,10 @@ for tk in sys.argv[3:]:
                         sc = np.where(np.sign(net[:-1]) != np.sign(net[1:]))[0]
                         if len(sc):
                             j = sc[np.argmin(np.abs(grid[sc] - S))]; zg = grid[j] - net[j] * (grid[j + 1] - grid[j]) / (net[j + 1] - net[j]); r.update(zg0=zg, zg0_rel=zg / S - 1)
+                op = O[(O.d == d) & (O.exp == nd)]                           # OI known the evening of d (report of d's morning) for the night into nd
+                if len(e) >= 6 and len(op):
+                    op = op.merge(e[['strike', 'iv']].drop_duplicates('strike'), on='strike'); sgp = np.where(op.right.astype(str).str.upper().str[0] == 'C', 1, -1); wp = op.open_interest.values.astype(float)
+                    if len(op) >= 6 and wp.sum() > 0: r.update(gex0p=(sgp * wp * greeks(S, op.strike.values, T, op.iv.values)[0] * 100 * S * S * .01).sum(), n0p=len(op))
                 pu = e[(~e.call) & e.m.between(.97, .99)].iv.median(); ca = e[e.call & e.m.between(1.01, 1.03)].iv.median(); r['skew0'] = pu - ca
                 r['iv0'] = e[(e.m - 1).abs() < .01].iv.median(); r['nd'] = nd
         rows.append(r)
