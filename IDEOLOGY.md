@@ -5969,3 +5969,8 @@ ADOPT a variant only if $/slot-yr beats V0 in BOTH train (2019-21 starts) and te
 Rey's standing rule (overlays on the vector: try them on the 15m vector as a size gate). From 906 T5 (QQQ 0DTE gex0 < 0 beat >= 0 on the 23 names' 15m flips, t 2.81; 1h t 2.03).
 Book = 905 harness (t713A candidates 2019-08-13+, 55 large caps, 6 slots, ratio order). Gates: trades on sessions whose QQQ 0DTE book is LONG gamma at 0.5x (rest of the slot in cash), sessions without
 a 0DTE read at 1x: G1 15m track, G2 both tracks; comparator G3 / G4 = the same gate on the QQQ all-expiry prior-close gamma sign. PASS = verdict() from report 740 (same rule as 905).
+906d RESULTS (xs/report_906d_book_gate.py, log alongside). Taken trades, QQQ 0DTE short vs long gamma: 15m +0.36% (n 1,298) vs +0.13% (n 903); 1h +0.60% vs +0.29%. All-expiry: 15m +0.36% vs
+  +0.29%, 1h +0.43% vs +0.63%. Book (6 slots): LIVE CAGR +33.7% Sharpe 1.56 maxDD -23.0% (era Sharpe 1.92 / 1.07 / 1.56, 24-26 DD -13.8%). G1 QQQ 0DTE gate 15m track: CAGR +32.3% Sharpe 1.62
+  DD -22.8% (era Sharpe 1.84 / 1.17 / 1.79, 24-26 DD -10.6%), verdict eras 1/3 P 82% -> FAIL; G2 both tracks Sharpe 1.60, 1/3 -> FAIL. All-expiry gates G3 / G4: Sharpe 1.49 / 1.43, 0/3 -> FAIL.
+  Reading: by the declared rule it fails (a half-size cut gives up return in 2 of 3 eras). By return / risk it is better in the two eras where QQQ has a 0DTE read every day (22-23 Sharpe 1.17 vs 1.07;
+  24-26 1.79 vs 1.56 with DD -10.6% vs -13.8%) and worse only in 19-21, when the read existed on Fridays (and M/W/F in 2021). The full-chain gate is worse everywhere. Live book unchanged (needs Rey's OK).
