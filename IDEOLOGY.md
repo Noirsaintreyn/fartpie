@@ -5901,3 +5901,32 @@ SIGN AUDIT (Dec 17, Rey: "I think the data maybe reverse"). Confirmed: build_mnq
  905 follow-up (Dec 27 2026, Rey: "ok drop that flip grade thing then, all of it"): the flip grade (779 + 812 Gann) is removed from the live large-cap signal notes, the signal feed (old entries
    scrubbed on read), the day cache (Gann) and degencap.uk; live_data/flipgrade_stats.json deleted. Notes keep the flip reads (A+, sector), the stock's own flips and the whole book's record
    (live_data/book_stats.json: 3,751 taken trades 2019-08 .. 2026-10, +0.37% a trade, 33% won; 2024-26 +0.34%). Display only: the book's buying is unchanged.
+
+## Report 906 (Dec 27 2026): 0DTE-only options data on every options test that showed edge - DECLARED BEFORE RESULTS
+Rey: "For everything we tested with edge options let's try only 0dte data".
+DATA xs/build_opt_0dte.py on the raw ThetaData chains (theta_backup.zip: EOD rows + the morning OI report). For trade session S: the 0DTE BOOK = contracts expiring on S, OI from the report
+  published the morning of S (= prior-close OI), IV from the prior close's OTM mids (r 4%) -> gex0 (net dealer dollar gamma per 1%, calls +, puts -), vanna0, charm0, skew0 (put IV at
+  0.97-0.99 x spot minus call IV at 1.01-1.03), zg0 (zero-gamma level: spot shifted -6%..+6% with IV / OI fixed, crossing nearest spot), pc_oi0. 0DTE FLOW = put/call volume of the contracts
+  that expired on the prior session, traded that session (pc_vol0). Everything is known before S's open. Coverage: QQQ Fridays 2018-20, M/W/F 2021-22, daily from Nov 2022; SPY M/W/F 2018+,
+  daily Nov 2022+; IWM daily 2024+; single stocks Friday sessions only (pc_vol0 only for Monday sessions).
+COMPARATOR = the original all-expiry feature on the SAME trades (head-to-head on the same days), so 0DTE is never judged on a different sample.
+TESTS (direction = the original test's):
+ T1 prop algo gamma switch: M1 (neg gamma) / R1 (pos gamma) / ON- / ON+ are routed today by prior-close QQQ all-expiry net GEX. Rebuild ungated M1 and R1 trades (dte_prop m1_trades /
+    r1_trades; ON+ and ON- together already cover every night) and route by gex0 sign. Per leg, month-paired t of own-state minus other-state mean pts (M1 neg - pos > 0, R1 pos - neg > 0,
+    ON- leg on neg nights / ON+ on pos nights). PASS for the switch: on days where both reads exist, 0DTE routing beats all-expiry routing on total routed pts AND its split is t >= 2 in the
+    declared direction, same sign train / test. Only if it passes: 904 lifecycle (1.5x OFF-50 setup) with 0DTE routing.
+ T2 the rest of the prop algo per trade (RA, RULES, V15a, NZ, S1, MEPM-V15, MEAM-V15, TOM-V15 where present): gex0 < 0 vs >= 0 [neg better, report 447]. P.5 sizing (half size on gex0 >= 0)
+    goes into the 904 lifecycle only if the pooled per-trade split passes.
+ T3 S1 premium fade x vanna: vanna0 trailing rank <= 1/3 vs rest [low better, report 172], beside all-expiry net vanna rank on the same trades.
+ T4 stock vector flips, the 23 names with raw chains (wide_T: S&P member, options ratio >= 1.5; 15m and 1h), the name's OWN 0DTE book on Friday flips: NEG0 gex0 < 0 vs >= 0; SKW0 rank top vs
+    bottom third; CHM0 top vs bottom; PCV0 (Friday 0DTE put/call volume -> Monday flips) top vs bottom (reports 457 / 458 and the live NEG / PCV / SKW / CHM flags). Ranks over the name's
+    own prior 52 observations. Comparator: all-expiry gex / skew / charm / pc_vol (live_data/opt_feat_seed, prior close, trailing 252d rank) on the same flips.
+ T5 the same stock flips with the INDEX 0DTE state (QQQ, every session it exists): gex0 < 0; pc_vol0, skew0, charm0 top vs bottom third (trailing 252 observations). Comparator: QQQ all-expiry
+    (options_greeks_daily_QQQ call_gex - put_gex, skew_25d, put/call volume) on the same flips.
+ T6 zero-gamma level (report 454 HA): flip entry price below the prior-close zg0 vs above [below better]; QQQ and SPY 15m flips daily (rebuilt from cached bars) plus the 23 names on Fridays.
+    Comparator: all-expiry net gamma sign on the same flips (all-expiry zero-gamma files are not on this machine).
+PASS (every test): |t| >= 2 in the declared direction (month-paired) AND the same sign in train 2019-21 and test 2018 + 2022+. Also shown: eras 18-19 / 20-21 / 22 / 23-24 / 25-26 and the daily
+  0DTE era (2022-11+) alone. Per Rey's rule, a read that only works in the daily-0DTE era is not rejected for failing train (0DTE barely existed then): it is judged instead on the two halves
+  of that era (2022-11..2024-06 vs 2024-07+), same sign and pooled t >= 2.
+NOT RERUN: 235/236 VWAP reversion in negative gamma (dead in 236), walls / room-to-wall (174: no gate passed), 424-429 negative-gamma episodes (need a daily own-gamma read; single-stock 0DTE
+  exists one session a week).
