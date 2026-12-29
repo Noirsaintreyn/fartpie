@@ -6125,3 +6125,10 @@ T1 stock side: TOP-fifth 15m flips (909d), +1.5 ATR target before the -0.5 ATR s
 T2 options: D-ATM VT1.5, D-ATM VT1.0, W-ATM VT1.5 on LOW-entropy TOP flips, alone and with the 909e EM/IV filter. PASS = conservative mean > 0 in train AND test, >= 4 of 5 eras positive,
  above the unfiltered set.
 T3 Rey's overlay rule: HIGH PE15 at 0.5x on the live book's 15m track (905 harness, verdict).
+909f RESULTS (xs/report_909f_entropy.py, log alongside; PE15 median 0.950, PED 0.941, corr -0.02). ALL FAIL.
+ T1 stock side (TOP flips, +1.5 ATR vs -0.5 ATR): PE15 LOW vs HIGH +0.50% vs +0.16% (hit 33% vs 32%), t 0.81, train +0.96% / test -0.06% (works 2018-21 only, gone since 2022). PED LOW vs
+  HIGH -0.33% (t -1.23; train -0.30%, test -0.33%): ORDERED daily paths are WORSE for bull flips, opposite to the hypothesis.
+ T2 options: no pass; best LOW PE15 D-ATM VT1.5 -2.9% (neutral +6.8%), LOW PE15 + EM/IV -2.3% (neutral +9.9%, train -0.5%, test -4.5%). HIGH PE15 is about as good (-4.6%) -> not monotonic.
+ T3 HIGH PE15 at 0.5x on the book: CAGR +31.3% Sharpe 1.58 vs +33.7% / 1.56, eras 1/3 FAIL.
+ Exploratory (not declared), daily entropy x prior 40-day direction: low daily entropy is weak in both directions (after an ordered rise +0.14%, after an ordered fall -0.05%); choppy daily
+  paths do best both ways (+0.35% / +0.39%, positive in both halves). Bull flips out of chop beat flips late in an ordered trend: a breakout-from-range read, not a trend read.
