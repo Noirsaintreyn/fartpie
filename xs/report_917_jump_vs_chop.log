@@ -1,0 +1,39 @@
+flips 32529: WIN 29.4% CHOP 16.0% JUMP 24.4%; corr with DIST: VWAPd -0.02 E20d +0.28 E50d +0.17 OI1 +0.66 lFVOL +0.56 FRNG +0.86
+
+EACH READ, best-minus-worst third at EQUAL stop distance (DIST-fifth fixed effects): WIN pts | PEAK | RETURN | CHOP pts | JUMP pts  [t]  (train / test for WIN)
+  order flow, flip bar         WIN  +1.1 [+1.48] (+1.6/+0.8) | PEAK +0.19% [+2.53] | RET +0.02% [+0.31] | CHOP  -4.5 [-8.67] | JUMP  +4.0 [+5.91] PASS | WIN eras -2.0 +2.5 -1.3 +2.1 +2.9
+  order flow, 4 bars           WIN  +0.9 [+1.25] (-0.5/+1.5) | PEAK +0.30% [+4.01] | RET +0.08% [+1.39] | CHOP  +1.7 [+2.78] | JUMP  +2.6 [+3.76]  | WIN eras +0.3 -0.9 +3.7 +2.4 +0.1
+  entropy 20 (low better)      WIN  +0.8 [+1.02] (-0.5/+1.3) | PEAK +0.18% [+2.66] | RET +0.00% [+0.01] | CHOP  -6.1 [-11.53] | JUMP  +1.9 [+2.80] PASS | WIN eras -1.3 +0.7 -1.6 +0.8 +3.9
+  entropy 40 (low better)      WIN  +0.4 [+0.48] (-0.7/+0.9) | PEAK +0.21% [+2.76] | RET -0.01% [-0.20] | CHOP  -2.1 [-3.78] | JUMP  +1.3 [+1.74] PASS | WIN eras -1.4 -0.7 -2.3 +1.7 +3.1
+  flip-bar relative volume     WIN  +2.0 [+2.59] (+3.3/+1.5) | PEAK -0.17% [-2.33] | RET +0.10% [+1.75] | CHOP  -0.1 [-0.09] | JUMP  -1.1 [-1.57] PASS | WIN eras +0.7 +5.2 +6.2 -1.0 +1.2
+  flip-bar range               WIN  +1.7 [+2.50] (+1.6/+1.9) | PEAK +0.16% [+2.38] | RET +0.01% [+0.27] | CHOP  +0.2 [+0.45] | JUMP  +1.1 [+1.70] PASS | WIN eras +1.8 +1.5 +2.2 +2.7 +0.8
+  bear-phase length            WIN  +1.8 [+2.26] (+2.0/+1.9) | PEAK +0.31% [+3.65] | RET +0.16% [+2.49] | CHOP  +1.8 [+3.04] | JUMP  +1.0 [+1.31] PASS | WIN eras +0.0 +2.5 +0.3 +2.3 +3.6
+  bear drawdown (deeper)       WIN  -2.2 [-2.53] (-1.8/-2.5) | PEAK -2.09% [-20.36] | RET -0.18% [-2.26] | CHOP  +1.6 [+2.50] | JUMP  -2.9 [-3.52]  | WIN eras +1.0 -3.7 -0.6 -3.5 -5.1
+  bars since prior flip        WIN  -0.2 [-0.23] (+0.3/-0.3) | PEAK +0.10% [+1.38] | RET +0.05% [+0.85] | CHOP  +0.6 [+1.07] | JUMP  -0.9 [-1.44]  | WIN eras -3.0 +2.0 -3.2 -0.6 +2.9
+  close vs session VWAP        WIN  +0.9 [+1.01] (-1.4/+1.9) | PEAK +0.15% [+1.77] | RET -0.14% [-2.16] | CHOP  -3.2 [-4.85] | JUMP  +4.0 [+5.21] PASS | WIN eras -1.1 -1.3 -1.0 +4.4 +2.3
+  close vs EMA20               WIN  +0.6 [+0.71] (-0.2/+0.9) | PEAK +0.20% [+2.59] | RET -0.06% [-0.97] | CHOP  -2.6 [-4.10] | JUMP  +3.8 [+5.00] PASS | WIN eras -2.5 +0.6 -2.9 +3.6 +2.2
+  close vs EMA50               WIN  -0.3 [-0.42] (-2.1/+0.4) | PEAK -0.09% [-1.14] | RET -0.15% [-2.47] | CHOP  -2.0 [-3.55] | JUMP  +2.9 [+4.02] PASS | WIN eras -1.5 -0.8 -4.3 +2.0 +0.8
+  EMA20 slope                  WIN  -0.3 [-0.36] (-1.7/+0.4) | PEAK +0.08% [+1.01] | RET -0.04% [-0.61] | CHOP  -0.3 [-0.55] | JUMP  +1.7 [+2.31]  | WIN eras -0.0 -1.9 -2.3 +1.5 +0.5
+
+TIME OF DAY (flip close), inside DIST fifths (mean over fifths):
+  9:45-10:30   n 13907 WIN 30.4% PEAK +2.53% RET +0.15% CHOP 15.6% JUMP 25.1%
+  10:45-11:30  n  4526 WIN 29.8% PEAK +2.62% RET +0.13% CHOP 8.8% JUMP 24.7%
+  11:45-14:00  n  7326 WIN 28.3% PEAK +2.50% RET +0.08% CHOP 7.1% JUMP 24.8%
+  14:15-16:00  n  6770 WIN 27.6% PEAK +2.30% RET -0.06% CHOP 33.6% JUMP 24.0%
+
+VWAP / EMA50 side, inside DIST fifths:
+  above session VWAP = 0: n  1967 WIN 27.2% PEAK +2.29% RET -0.00% CHOP 20.5%
+  above session VWAP = 1: n 30562 WIN 29.5% PEAK +2.48% RET +0.12% CHOP 15.7%
+  above EMA50 = 0: n  4972 WIN 30.8% PEAK +2.65% RET +0.18% CHOP 15.2%
+  above EMA50 = 1: n 27557 WIN 29.1% PEAK +2.43% RET +0.10% CHOP 16.2%
+
+COMBINED (rolling 12m HGB, out of sample): AUC model | DIST alone | R12
+  CHOP 2018    n  1610 base 16.8% | model 0.725 | DIST 0.676 | R12 0.570
+  CHOP 2019-21 n 10097 base 15.0% | model 0.771 | DIST 0.666 | R12 0.560
+  CHOP 2022+   n 18850 base 16.6% | model 0.766 | DIST 0.677 | R12 0.561
+  JUMP 2018    n  1610 base 23.9% | model 0.561 | DIST 0.575 | R12 0.496
+  JUMP 2019-21 n 10097 base 25.7% | model 0.559 | DIST 0.582 | R12 0.533
+  JUMP 2022+   n 18850 base 23.8% | model 0.559 | DIST 0.566 | R12 0.518
+  jump-minus-chop score fifths (low -> high): WIN 23% PEAK +1.97% RET +0.02% CHOP 33% JUMP 19% DIST 0.85 | WIN 27% PEAK +2.17% RET +0.07% CHOP 21% JUMP 21% DIST 1.16 | WIN 29% PEAK +2.43% RET +0.12% CHOP 14% JUMP 23% DIST 1.44 | WIN 32% PEAK +2.72% RET +0.17% CHOP 9% JUMP 27% DIST 1.86 | WIN 36% PEAK +3.12% RET +0.17% CHOP 4% JUMP 31% DIST 3.24
+
+PASS reads: ['order flow, flip bar', 'entropy 20 (low better)', 'entropy 40 (low better)', 'flip-bar relative volume', 'flip-bar range', 'bear-phase length', 'close vs session VWAP', 'close vs EMA20', 'close vs EMA50']

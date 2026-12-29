@@ -6384,3 +6384,18 @@ TEST per read: best-minus-worst tercile (DIST-fifth fixed effects, day-clustered
  PASS per read: t >= 2 on WIN (or CHOP lower) at equal DIST, same sign in both halves.
 COMBINED: rolling 12-month HGB (monthly refit, point in time) on CHOP and on JUMP with every read + DIST; AUC out of sample 2019-21 / 2022+ vs DIST alone and vs R12. Useful if AUC
  beats DIST alone by >= .03 in both periods.
+917 RESULTS (xs/report_917_jump_vs_chop.py, log alongside; 32,529 flips: WIN 29.4%, CHOP 16.0%, JUMP 24.4%).
+ At EQUAL stop distance (DIST-fifth effects), per read, best-minus-worst third:
+  WIN passes: flip-bar relative volume +2.0 pts (t 2.59; train +3.3 / test +1.5), flip-bar range +1.7 (t 2.50), bear-phase length +1.8 (t 2.26; also RETURN +0.16%, t 2.49, the only
+   read with return at equal DIST). Bear drawdown deeper: WIN -2.2, PEAK -2.09%, RETURN -0.18% (worse on everything).
+  CHOP passes (lower): entropy 20 -6.1 pts (t -11.5), order flow flip bar -4.5 (t -8.7), close vs VWAP -3.2, EMA20 -2.6, entropy 40 -2.1, EMA50 -2.0. JUMP: order flow flip bar +4.0
+   (t 5.9), VWAP +4.0 (t 5.2), EMA20 +3.8 (t 5.0). None of these moves WIN or RETURN at equal DIST.
+  Time of day: 14:15-16:00 flips CHOP 33.6% vs 7-9% midday, WIN 27.6% vs 30.4% first hour, RETURN -0.06% vs +0.15%. Part mechanical: 41% of late flips exit in the next premarket
+   (outside RTH bars, counted as chop at bar 1).
+ COMBINED rolling HGB: CHOP AUC 0.771 / 0.766 (2019-21 / 2022+) vs DIST 0.666 / 0.677 -> passes the declared +.03 bar, BUT post-run check: DIST + time of day + ATRP alone 0.776 / 0.766
+  (RTH-exit only 0.709 / 0.686 vs full 0.696 / 0.689): the advanced reads add NOTHING to chop prediction beyond stop distance and time of day. JUMP AUC 0.559 / 0.559 vs DIST 0.582 /
+  0.566 -> FAIL (worse than DIST alone).
+ MSTU case (Yahoo 15m, vector rebuilt): Dec 22 10:00 flip chopped in 4 bars (-6.0%) and Dec 22 15:30 flip ran +20% peak; at the flip close they were nearly identical (DIST 2.8 vs 2.1,
+  order flow flip bar 1.00 vs 0.91, 4-bar 0.66 vs 0.67, entropy-20 0.74 vs 0.83, above VWAP 2.4 vs 2.3 ATR, above EMA20 2.9 vs 2.8, bear phase 21 vs 18 bars).
+ READ: the reads tilt chop vs jump by a few points one at a time, but together they say nothing that stop distance and time of day don't already say. A long bear phase before the flip
+  is the one read that adds win rate AND return at equal stop distance.
