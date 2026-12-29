@@ -6312,3 +6312,20 @@ PASS: verdict vs LIVE, and Rey's whole-book rule (880): Sharpe up, CAGR not lowe
  READ: the options ratio is the same-bar selector and nothing here (order flow, entropy, volatility, skew, rolling ML) chooses better among same-bar flips. The new models' skill is
   ACROSS flips (which ones run): use for the expected-move / big-move signal and discretionary entries, not for the book's order. Volatility helps the book as SIZING (equal risk 914c,
   vol-managed 913 C5), both just short of the 740 bar.
+
+## Report 915 (Dec 29 2026): which 15m flips are worth taking at the close, with time left to enter - DECLARED BEFORE RESULTS
+Rey: "we don't need to size trades, we need higher-probability discretionary trades. By the 15m close you don't know if the flip will fail; when you catch a good one it's great.
+ If the big-moves bot finds the vector flips with a higher chance of moving, there is still time to enter." So: a take / skip read at the 15m close, judged on whether the flip MOVES
+ from where Rey can actually get in.
+FLIPS: every RTH 15m bull flip on the large caps with the live big-move forecast (r839_lc_15m, R12 rolling out of sample; 55 names, 2018 -> 2026-10), 4 bad prints dropped (877).
+ENTRIES: E0 = flip close; E1 = open of the next 15m bar (saw the alert, got in); E2 = close of the next bar (waited one bar to confirm; flips already exited by then are counted).
+OUTCOME at each entry, until the vector exit: WORKS = reaches entry + 1 daily ATR before entry - 0.5 daily ATR (stop first if both in one bar); also the +0.5 ATR rung, and NEVER
+ (never reaches +0.5 ATR). "Room left" = (E1 open - flip close) / daily ATR.
+SCORES, all known at the flip close:
+ R12 = the live big-move forecast (and R12 / ATRP, the forecast in ATRs).
+ TAKE = rolling logistic on WORKS from E1 (refit monthly on flips that exited before the month, entered in the prior 12 months; Rey's recent-lookback rule), inputs: R12, R12 / ATRP,
+  OI4 (order imbalance, 4 bars), H (entropy), ATRP, flip-bar volume (FVOL), NEAR (52-week), SPY first half-hour (0 before 10:00, + known flag), skew level, skew change, put/call
+  volume, charm (own-history percentiles, neutral 0.5 + flag), hour.
+ CHECK = no-fit checklist count (0-5): R12 top fifth, OI4 top third, entropy < 0.8, NEAR top third, SPY first half-hour top third (trailing-12-month cuts).
+TESTS: AUC for WORKS (E1) in 2019-21 and 2022+; WORKS / NEVER by score fifth; top fifth vs base by era; WORKS at E0 vs E1 vs E2 for the top fifth; room used up by E1.
+PASS: TAKE AUC >= 0.55 in both periods AND above R12's in both; TAKE top fifth WORKS (E1) at least 5 pts above the base rate in >= 4 of 5 eras. CHECK reported alongside (monotone?).
