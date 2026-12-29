@@ -6443,3 +6443,19 @@ PASS as 918 (WIN t >= 2, same sign train 2019-21 / test 2018 + 2022+). CATEGORY 
  4h: YTD / month VWAP at the vector, plus 919 passes), scored by count. LIST: today's (Dec 29 close) names on current Yahoo bars that rejected today or sit within 1 ATR above a bull
  vector, with their category count (IV rich cannot be read live here: threshold shown). PER-STOCK: each listed stock's own rejections (daily and 4h) overall and split by QQQ regime,
  VIX relief and its own IV rich / cheap; small samples flagged (n < 10).
+919 RESULTS (xs/report_919_rejection_reads.py, 919b list, 919c per stock; logs alongside).
+ DAILY rejections (3,190; base WIN 21.1%), PASS: close location top third WIN 26.0% (+7.7, t 3.90; every era +), bar volume top third 25.3% (+5.5, t 2.80), order flow top third 23.6%
+  (+5.7, t 2.95; every era +), big run before the pullback top third 25.8% (+7.0, t 3.57). Fail: lower wick +1.8; undercut / spring -2.5 (worse); entropy +1.3; weekly vector bull +1.2;
+  young trend -3.8; VIX relief -3.2. QQQ DAILY VECTOR BULL: WIN -14.9 pts (t -6.15; train -22.6, test -12.1, every era -15 to -28) = the REVERSE of the declared direction:
+  daily rejections while QQQ's daily vector is BEAR win 32.8% (+14.0% return) vs 18.0% (+6.3%) in QQQ bull. Not a pass (wrong sign); a strong reverse lead, consistent with IV rich.
+ 4h rejections (5,663; base 20.3%), PASS: close location top third 23.9% (+6.6, t 4.93; every era +), young trend top third 23.6% (+5.8, t 3.46; RETURN +2.26%, t 3.66).
+  Fail: wick +3.5 (train -0.2), volume +2.3, order flow +2.0, entropy -1.1, daily bull +1.4, run before pullback -3.6, QQQ bull -4.5 (same reverse sign), VIX relief +1.1.
+ STACKING (descriptive): daily count of (close location, volume, order flow, run before pullback, pivot low): 0 -> WIN 10.5% (n 229) | 3 -> 25.4% | 4 -> 30.5% | 5 -> 36.2% (n 58);
+  with QQQ bear: 3 -> 38.0% / +18.9% | 4 -> 44.4% / +27.8% (n 81) | 5 -> 47.8% (n 23). IV rich + QQQ bear n 48 WIN 47.9% RET +37.5%. 4h count of (close location, young trend, YTD VWAP,
+  month VWAP): 0 -> 16.2% | 2 -> 23.1% | 3 -> 31.1% (n 473).
+ LIST (Dec 29 close, 170 names of the options-ratio universe, QQQ daily bear): daily rejections today CEG (pivot, close near high), UAL (pivot, close near high, order flow +0.139),
+  HD (run before pullback, pivot), AAPL (pivot; order flow -0.343), AFRM (pivot), RIVN (pivot, order flow +0.057), F; 4h rejections AAPL, LULU, LCID (month VWAP); near the daily vector
+  TSLA, WMT, SNAP (pivot). IV not readable here: thresholds in the list file.
+ PER STOCK (Yahoo 10y daily rejections; small n): the pooled QQQ-bear lift does NOT show stock by stock: QQQ bear WIN HD 6% (n 17), UAL 0% (20), AAPL 16% (19), TSLA 8% (13), CEG 20% (15),
+  RIVN 5% (21); positive only AFRM 21% / +18.9% (14), SNAP 33% (9), WMT 20% / +5.5% (25). Own IV rich: WMT 35% / +11.7% (n 17) vs cheap 0% (9); TSLA 35% / +157% (17) vs cheap 0% (24).
+  Weak names on their own history: RIVN 2% (49), UAL 13% (92), SNAP 10% (59), HD 24% / -0.2% (87). Strong: CEG 32% / +13.0% (41; pivot at the vector 46% / +21.4%, n 28).
