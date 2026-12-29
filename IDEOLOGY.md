@@ -6342,3 +6342,8 @@ For a discretionary entry, Rey can watch one more 15m bar. Same flips and labels
  CONF = (that bar's close - flip close) / daily ATR, terciles (trailing 12 months); UNDER = that bar traded below the flip bar's low; HOLD = closed above the flip close without UNDER.
  Outcome WORKS from E2 (+1 ATR before -0.5 ATR, to the vector exit), NEVER from E2, pnl from E2 to the vector exit. Flips that exited on that bar count as not taken.
 PASS: a confirmation read with WORKS (E2) >= 5 pts above the E2 base AND NEVER lower, in both 2019-21 and 2022+. Also within the TAKE top fifth and CHECK >= 3.
+915b RESULTS (xs/report_915b_confirm_bar.py, log alongside; 30,179 flips still open after the bar following the flip; E2 base WORKS 21.9%, NEVER 59.6%).
+ No read reaches +5 pts WORKS in both periods -> FAIL as a TAKE rule. Best: CHECK >= 3 + HOLD 30.1% / 24.9% WORKS (+7.3 / +3.5), NEVER 44.6% / 52.1%, pnl +1.14% / +0.58%.
+ The strong, consistent read is the SKIP side: UNDER (the next bar trades below the flip bar's low, 11% of flips): WORKS 14.0% / 14.4% (-8.8 / -7.0 pts), NEVER 71.3% / 75.1%
+  (+13.5 / +14.5) in 2019-21 / 2022+. CONF top third: NEVER -8.3 / -7.4, WORKS +3.4 / +3.7. HOLD (closed up, no undercut, 49%): NEVER -5.5 / -5.0.
+ READ for discretionary use: wait for the bar after the flip (costs ~0-1 pt); skip a flip whose next bar takes out its low; the flip bar's low is where the dead flips show themselves.

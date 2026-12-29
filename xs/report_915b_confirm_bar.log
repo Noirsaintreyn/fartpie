@@ -1,0 +1,23 @@
+flips still open after the confirmation bar: 30179; E2 base WORKS 21.9% NEVER 59.6%; HOLD share 49%, UNDER share 11%
+
+2019-21: base WORKS 22.8% NEVER 57.7% pnl +0.59% (n 9951)
+  CONF top third                   n  3357 WORKS 26.2% (+3.4%) NEVER 49.4% (-8.3%) pnl +0.70%
+  CONF bottom third                n  3338 WORKS 19.6% (-3.2%) NEVER 64.0% (+6.3%) pnl +0.43%
+  HOLD (closed up, no undercut)    n  4928 WORKS 25.2% (+2.4%) NEVER 52.3% (-5.5%) pnl +0.71%
+  UNDER (took the flip low)        n  1061 WORKS 14.0% (-8.8%) NEVER 71.3% (+13.5%) pnl +0.25%
+  TAKE top fifth                   n  2014 WORKS 24.5% (+1.7%) NEVER 52.4% (-5.3%) pnl +0.75%
+  TAKE top fifth + HOLD            n   997 WORKS 27.6% (+4.8%) NEVER 46.9% (-10.8%) pnl +1.06%
+  CHECK>=3                         n  2325 WORKS 25.5% (+2.7%) NEVER 52.0% (-5.8%) pnl +0.82%
+  CHECK>=3 + HOLD                  n  1151 WORKS 30.1% (+7.3%) NEVER 44.6% (-13.1%) pnl +1.14%
+
+2022+: base WORKS 21.4% NEVER 60.6% pnl +0.47% (n 18146)
+  CONF top third                   n  6035 WORKS 25.1% (+3.7%) NEVER 53.2% (-7.4%) pnl +0.49%
+  CONF bottom third                n  6024 WORKS 18.3% (-3.1%) NEVER 66.2% (+5.6%) pnl +0.36%
+  HOLD (closed up, no undercut)    n  8963 WORKS 23.8% (+2.4%) NEVER 55.6% (-5.0%) pnl +0.51%
+  UNDER (took the flip low)        n  1942 WORKS 14.4% (-7.0%) NEVER 75.1% (+14.5%) pnl +0.21%
+  TAKE top fifth                   n  3664 WORKS 23.6% (+2.2%) NEVER 54.6% (-6.0%) pnl +0.52%
+  TAKE top fifth + HOLD            n  1784 WORKS 24.5% (+3.1%) NEVER 51.7% (-8.9%) pnl +0.44%
+  CHECK>=3                         n  4213 WORKS 22.9% (+1.5%) NEVER 57.2% (-3.5%) pnl +0.61%
+  CHECK>=3 + HOLD                  n  2080 WORKS 24.9% (+3.5%) NEVER 52.1% (-8.5%) pnl +0.58%
+
+PASS (both periods): 
