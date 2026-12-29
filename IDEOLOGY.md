@@ -6430,3 +6430,16 @@ PASS per read: WIN difference t >= 2 in the declared direction with the same sig
  4h rejections: YTD VWAP at the vector WIN +8.1 (t 4.23; train +10.1, test +7.0; 27.0% vs 18.9%) PASS; month VWAP +3.6 (t 2.30; RET +1.19%) PASS. IV reads do NOT help on 4h
   (IV rich -4.3, IV rank -0.9); put-skewed +5.0 (t 2.01, test -1.6) fail; prior vector level -3.3 (t -2.43, worse).
  Multiple reads tested (~30); the IV-rich daily result (t 3.9, every era positive, absent on flips) and the 4h YTD-VWAP result (t 4.2) are the ones to forward-check live.
+
+## Report 919 (Dec 29 2026): more reads for better vector rejections, today's list, and each listed stock's own history by market condition - DECLARED BEFORE RESULTS
+Rey: "look for a few more things to find better vector rejections, then give me a list of stocks that reach that category, then backtest the market conditions on the stock alone."
+EVENTS: 918's daily and 4h rejections (same definition, bars, exits). OUTCOMES in Rey's order: WIN, PEAK, RETURN.
+NEW READS on the rejection bar (declared direction):
+ R1 close location (close - low) / range, top third better; R2 lower wick / ATR, top third better; R3 UNDERCUT: low below the vector and close back above (a spring), better than a tag
+ from above; R4 bar volume / 20-bar average, top third better; R5 bulk-volume order imbalance over the bar's 15m bars, top third better; R6 15m entropy at the bar's close, low third better;
+ R7 higher timeframe agrees (daily rejection with the weekly vector bull; 4h rejection with the daily vector bull) better; R8 trend age (bars since the bull flip), young third better;
+ R9 run before the pullback ((highest high since the flip - vector) / ATR), top third better; R10 QQQ daily vector bull better; R11 VIX relief (VIX close <= its 20-day mean) better.
+PASS as 918 (WIN t >= 2, same sign train 2019-21 / test 2018 + 2022+). CATEGORY = the 918 + 919 passes for that timeframe (daily: IV rich, pivot low at the vector, plus 919 passes;
+ 4h: YTD / month VWAP at the vector, plus 919 passes), scored by count. LIST: today's (Dec 29 close) names on current Yahoo bars that rejected today or sit within 1 ATR above a bull
+ vector, with their category count (IV rich cannot be read live here: threshold shown). PER-STOCK: each listed stock's own rejections (daily and 4h) overall and split by QQQ regime,
+ VIX relief and its own IV rich / cheap; small samples flagged (n < 10).
