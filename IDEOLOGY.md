@@ -6073,3 +6073,6 @@ MEASURES: option return per trade, win rate, avg win / loss, by forecast fifth; 
 PROP SIM (generic until Rey names the firm): $25K account, 2% of the starting balance of premium per trade (max loss = premium), max 3 open, stop new entries after -4% on the day, fail at -10%
   from the start, pass at +10%; a new account each month start; share passed / failed / still running at 30 / 60 / 90 days.
 PASS (worth running): TOP option return per trade > 0 after costs under CONSERVATIVE pricing in BOTH train and test, and above the bottom four fifths.
+ 909 AMENDMENT (Dec 29 00:36, before any results were seen): Rey: "this isn't for props ... just an options strategy finding big fast moves". The prop sim is dropped. Added: D-ATM = nearest
+  expiry >= 1 calendar day, first strike >= entry (short-dated, for fast moves), same pricing and pass rule; speed read = hours from entry to the vector exit and option return for same-day vs
+  multi-day exits.
