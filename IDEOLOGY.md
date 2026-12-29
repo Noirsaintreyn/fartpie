@@ -6474,3 +6474,13 @@ Rey: "test a few more things." Same events, exits and outcomes as 918 / 919 (WIN
  A11 put-heavy options volume (opt_feat pc_vol own-history pct, prior close), top third better.
  A12 gap-down tag: the bar opened below the prior close and tagged the vector, better (flush).
 PASS as 918 / 919. ~24 tests: one or two chance passes expected; t >= 3 or every era positive is the bar for trusting one.
+920 RESULTS (xs/report_920_rejection_reads2.py, log alongside). Side effect noted: importing report_907_tree re-ran its module code and rewrote /home/claude/data907/out/flips907.pkl
+ (same code and bars to Dec 28; 17,415 book flips) - earlier results that read it are already logged.
+ DAILY rejections (2,968 with all inputs; base 21.3%), PASS: WASHED-OUT BREADTH (share of the 53 names with a bull daily vector, bottom third) WIN 26.1% vs 17.3% (+8.8, t 3.94; train
+  +14.2, test +7.9; every era +3 to +24), PEAK +13.4%, RETURN +7.3% (t 3.29); PUT-HEAVY options volume top third +5.0 (t 2.51; every era +), PEAK +8.9%, RET +5.9%; SLOW PULLBACK +5.3
+  (t 2.67; train only +0.8). REVERSE of declared (strong): sector ETF daily vector bull -5.5 (t -3.03); 50-day SMA at the vector -7.0 (t -3.96), PEAK -11.7%, RET -8.9% (t -5.74);
+  volume dry-up on the pullback -4.8 (t -2.43). Fail: relative strength +1.0, early test -1.5, sharp drop +1.3, above 200-day +2.9, month-end +3.5 (t 1.61), gap-down tag +2.0.
+  Relative strength does NOT explain 919's QQQ-bear effect: QQQ bear WIN 30.5% (weak RS) / 33.1% (strong RS); QQQ bull 20.0% / 15.6%.
+ 4h rejections: nothing passes (above 200-day +5.2, t 3.28, train -4.1; slow pullback -4.6 worse).
+ READ: daily vector rejections are a buy-the-fear setup. Every market-fear read points the same way: QQQ daily bear (919), sector bear, washed-out breadth, IV rich (918),
+  put-heavy volume, put-skewed. Washed out + IV rich n 62 WIN 41.9% RET +27.1%. Dec 29: breadth 44.4% of the 53 names bull (cut 55.3%) = washed out.

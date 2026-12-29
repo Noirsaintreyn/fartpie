@@ -1,0 +1,36 @@
+daily nodes 69 missing: []
+tree rows 127200 2017-01-03 2026-12-28
+book flips 17415 of 17447 | corr(ret, own exit/entry) 0.984 | median MFE_ATR 0.51
+daily flips 1363 open 26 | median MFE_ATR (closed) 2.3
+saved /home/claude/data907/out/flips907.pkl | F1 cols 54
+READS on REJECTIONS (yes minus no): WIN pts [t] (train / test) | PEAK | RETURN | n yes / no | yes WIN
+  -- D rejections n 2968, base WIN 21.3%
+  relative strength vs QQQ (thirds)      WIN  +1.0 [+0.53] (+6.6 / -1.4) | PEAK +6.52% [+1.54] | RET +4.78% [+1.52] | n 989/990 | yes 21.9%  | eras 18-19 -8 20-21 +13 22 +16 23-24 -3 25-26 +1
+  sector ETF daily vector bull           WIN  -5.5 [-3.03] (-13.4 / -2.7) | PEAK -3.04% [-0.92] | RET -1.15% [-0.49] | n 2038/930 | yes 19.6%  | eras 18-19 -18 20-21 -11 22 +1 23-24 -15 25-26 -1
+  1st or 2nd test of the vector          WIN  -1.5 [-1.00] (+3.0 / -4.1) | PEAK -0.71% [-0.23] | RET -1.05% [-0.46] | n 1424/1544 | yes 20.5%  | eras 18-19 +3 20-21 +3 22 -2 23-24 -5 25-26 -2
+  volume dry-up on the pullback (thirds) WIN  -4.8 [-2.43] (-3.9 / -5.3) | PEAK -3.99% [-1.09] | RET -3.28% [-1.25] | n 916/915 | yes 18.0%  | eras 18-19 -10 20-21 -0 22 +1 23-24 -13 25-26 -2
+  slow pullback (thirds)                 WIN  +5.3 [+2.67] (+0.8 / +8.0) | PEAK -3.09% [-0.70] | RET -2.49% [-0.76] | n 989/990 | yes 26.6% PASS | eras 18-19 +8 20-21 -2 22 +5 23-24 +10 25-26 +2
+  sharp drop into the level (thirds)     WIN  +1.3 [+0.61] (+5.2 / -0.5) | PEAK +4.49% [+1.29] | RET +1.65% [+0.68] | n 990/989 | yes 22.7%  | eras 18-19 -5 20-21 +9 22 -2 23-24 +1 25-26 -0
+  above the 200-day SMA                  WIN  +2.9 [+1.70] (-3.6 / +5.4) | PEAK +2.88% [+0.83] | RET +3.04% [+1.18] | n 2131/837 | yes 22.1%  | eras 18-19 +7 20-21 -12 22 +3 23-24 -3 25-26 +8
+  50-day SMA at the vector               WIN  -7.0 [-3.96] (-6.8 / -7.4) | PEAK -11.70% [-5.42] | RET -8.93% [-5.74] | n 540/2428 | yes 15.6%  | eras 18-19 +1 20-21 -11 22 +5 23-24 -8 25-26 -14
+  month-end flow window                  WIN  +3.5 [+1.61] (+4.2 / +2.8) | PEAK +0.21% [+0.07] | RET -1.19% [-0.53] | n 733/2199 | yes 24.1%  | eras 18-19 +9 20-21 +1 22 +2 23-24 +9 25-26 -2
+  washed-out breadth (thirds)            WIN  +8.8 [+3.94] (+14.2 / +7.9) | PEAK +13.38% [+4.18] | RET +7.28% [+3.29] | n 990/989 | yes 26.1% PASS | eras 18-19 +16 20-21 +14 22 +18 23-24 +24 25-26 +3
+  put-heavy options volume (thirds)      WIN  +5.0 [+2.51] (+5.7 / +4.6) | PEAK +8.91% [+2.21] | RET +5.94% [+2.02] | n 982/982 | yes 25.1% PASS | eras 18-19 +11 20-21 +3 22 +10 23-24 +2 25-26 +11
+  gapped down into the level             WIN  +2.0 [+1.19] (+2.8 / +1.8) | PEAK +2.28% [+0.70] | RET +0.95% [+0.40] | n 1741/1227 | yes 22.1%  | eras 18-19 -2 20-21 +5 22 +0 23-24 +2 25-26 +3
+  -- 4h rejections n 5410, base WIN 20.2%
+  relative strength vs QQQ (thirds)      WIN  +1.5 [+0.87] (+2.1 / +1.6) | PEAK +0.50% [+0.56] | RET -0.26% [-0.45] | n 1803/1804 | yes 21.5%  | eras 18-19 -3 20-21 +4 22 +4 23-24 +5 25-26 +6
+  sector ETF daily vector bull           WIN  -1.3 [-0.73] (-11.5 / +2.5) | PEAK -0.13% [-0.15] | RET +0.11% [+0.19] | n 3935/1475 | yes 19.9%  | eras 18-19 -12 20-21 -11 22 -7 23-24 -2 25-26 +3
+  1st or 2nd test of the vector          WIN  +2.2 [+1.78] (-1.0 / +4.1) | PEAK +1.34% [+1.99] | RET +1.02% [+2.24] | n 2628/2782 | yes 21.4%  | eras 18-19 -3 20-21 +0 22 +5 23-24 +6 25-26 +3
+  volume dry-up on the pullback (thirds) WIN  +1.3 [+0.79] (+2.1 / +0.9) | PEAK +1.58% [+1.80] | RET +0.73% [+1.27] | n 1710/1709 | yes 20.7%  | eras 18-19 +12 20-21 -2 22 +4 23-24 -2 25-26 +4
+  slow pullback (thirds)                 WIN  -4.6 [-2.74] (-2.8 / -5.7) | PEAK -2.33% [-2.49] | RET -1.89% [-2.99] | n 1803/1804 | yes 18.6%  | eras 18-19 +8 20-21 -8 22 -5 23-24 -13 25-26 -2
+  sharp drop into the level (thirds)     WIN  -1.5 [-0.96] (+3.0 / -3.9) | PEAK +1.33% [+1.48] | RET -0.07% [-0.12] | n 1804/1803 | yes 19.6%  | eras 18-19 +3 20-21 +3 22 -3 23-24 -1 25-26 -5
+  above the 200-day SMA                  WIN  +5.2 [+3.28] (-4.1 / +9.0) | PEAK +0.62% [+0.79] | RET +1.34% [+2.50] | n 3841/1569 | yes 21.7%  | eras 18-19 +8 20-21 -11 22 +6 23-24 +1 25-26 +12
+  50-day SMA at the vector               WIN  +1.0 [+0.70] (+6.5 / -2.0) | PEAK -0.22% [-0.31] | RET +0.10% [+0.20] | n 1648/3762 | yes 20.9%  | eras 18-19 +9 20-21 +5 22 +5 23-24 -3 25-26 -4
+  month-end flow window                  WIN  +0.6 [+0.36] (+0.3 / +0.7) | PEAK -0.42% [-0.48] | RET -0.26% [-0.42] | n 1301/4068 | yes 20.8%  | eras 18-19 +6 20-21 -3 22 +3 23-24 +2 25-26 -2
+  washed-out breadth (thirds)            WIN  +3.4 [+1.76] (+10.6 / +3.2) | PEAK +0.92% [+0.87] | RET -0.44% [-0.62] | n 1804/1803 | yes 22.0%  | eras 18-19 +7 20-21 +12 22 +9 23-24 +15 25-26 +1
+  put-heavy options volume (thirds)      WIN  +1.6 [+0.98] (+0.8 / +2.1) | PEAK +0.40% [+0.47] | RET +0.37% [+0.66] | n 1781/1782 | yes 21.4%  | eras 18-19 -1 20-21 +2 22 +9 23-24 +9 25-26 -2
+  gapped down into the level             WIN  +1.3 [+1.07] (+1.6 / +1.1) | PEAK +0.03% [+0.05] | RET +0.02% [+0.05] | n 2792/2618 | yes 20.8%  | eras 18-19 +2 20-21 +2 22 +2 23-24 +2 25-26 +2
+
+PASS: {'D': ['PBARS', 'BREADTH', 'PCVP'], '4h': []}
+
+RS20 vs the QQQ-bear effect (daily): QQQ bear RS bottom: WIN 30.5% n 82 | QQQ bear RS top: WIN 33.1% n 359 | QQQ bull RS bottom: WIN 20.0% n 908 | QQQ bull RS top: WIN 15.6% n 630
