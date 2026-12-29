@@ -6132,3 +6132,14 @@ T3 Rey's overlay rule: HIGH PE15 at 0.5x on the live book's 15m track (905 harne
  T3 HIGH PE15 at 0.5x on the book: CAGR +31.3% Sharpe 1.58 vs +33.7% / 1.56, eras 1/3 FAIL.
  Exploratory (not declared), daily entropy x prior 40-day direction: low daily entropy is weak in both directions (after an ordered rise +0.14%, after an ordered fall -0.05%); choppy daily
   paths do best both ways (+0.35% / +0.39%, positive in both halves). Bull flips out of chop beat flips late in an ordered trend: a breakout-from-range read, not a trend read.
+
+## Report 910 (Dec 29 2026): HexTrade "Entropy Breakout" (Shannon entropy + channel + chandelier) on NQ 5m - DECLARED BEFORE RESULTS
+Rey saw a post: entropy H = -sum p log p / log(bins), eLen 40, maxEntropy 0.8, chLen 40, stopAtr 2, tuned Jun 28 - Oct 28 2026, out of sample Oct 28 - Dec 27 2026 on NQ 5m RTH: 61 trades,
+win 37.7%, PF 1.34, +$27,805 on $50K, max DD $19,555 ("out-of-sample idea number 14 we checked today"). Every year we hold (NQ 5m 2014 -> 2026-01) is outside their tuning window.
+RULES AS PUBLISHED (unknowns fixed now): RTH 5m bars, indicators per contract (reset at rolls). H = Shannon entropy of the last 40 log returns in 10 equal-width bins / log(10). Channel = highest
+ high / lowest low of the prior 40 bars. LONG when close > channel high and H < 0.8; SHORT when close < channel low and H < 0.8; entry at the bar close; one position at a time. Exit = chandelier:
+ long stop = highest high since entry - 2 x ATR(14), short mirror, filled at the stop (or the open if gapped). A: flat at the 16:00 close; B: carried on RTH bars (gap risk at the open).
+ Costs 0.75 NQ points a round turn (1 tick slippage each side + commission). Results in NQ points per contract.
+THE QUESTION (Rey: "real or false breaks"): does the entropy filter pick the real breaks? Same channel + chandelier with no filter, H < 0.8, and H >= 0.8. Bins 5 / 20 shown for sensitivity.
+PASS: H < 0.8 minus H >= 0.8 in points per trade > 0 with month-clustered t >= 2, same sign train 2019-21 and test 2018 + 2022+; and the filtered system net positive in both halves. Eras 14-17 /
+ 18-19 / 20-21 / 22 / 23-24 / 25-26.
