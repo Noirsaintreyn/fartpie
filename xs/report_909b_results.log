@@ -1,0 +1,37 @@
+option trades 52960 over 24 names; expired before the vector exit: 4.5%; median DTE W 9 / M 29
+
+######## D-ATM  (median premium $182/contract, median IV 27%, median half-spread 4.0%)
+  TOP10 (90th pct) CONS n   873 mean  -11.1% med  -53.3% win  22% avgW +171.1% avgL -62.4% | NEUTRAL mean +0.5% | stock ret +0.16% win 36%
+  TOP fifth        CONS n  1928 mean  -11.1% med  -53.0% win  23% avgW +165.1% avgL -62.6% | NEUTRAL mean +0.3% | stock ret +0.20% win 35%
+  rest             CONS n 11350 mean   -7.3% med  -52.9% win  20% avgW +214.7% avgL -62.2% | NEUTRAL mean +6.8% | stock ret +0.07% win 29%
+  by forecast fifth (CONS mean / win): Q1 -8.4% / 18% (n 2622) | Q2 -4.2% / 20% (n 3270) | Q3 -11.1% / 20% (n 3133) | Q4 -5.2% / 21% (n 2325) | Q5 -11.1% / 23% (n 1928)
+  TOP   CONS train -19.1% (n 755) test -5.9% (n 1173) -> fail | eras 18-19 -10.0%/20% n410 20-21 -21.4%/23% n533 22 -4.2%/22% n302 23-24 -1.6%/25% n303 25-26 -10.8%/23% n380
+  TOP10 CONS train -21.0% (n 368) test -3.8% (n 505) -> fail | eras 18-19 -3.0%/22% n181 20-21 -28.7%/20% n276 22 -9.8%/19% n129 23-24 +16.4%/29% n113 25-26 -10.2%/24% n174
+  SPEED (TOP): median hold 24.8 h, same-day exits 24% | same-day CONS n   459 mean  -57.2% med  -56.5% win   0% avgW   +1.9% avgL -57.3% | multi-day CONS n  1469 mean   +3.3% med  -48.2% win  30% avgW +165.5% avgL -64.9%
+
+######## W-ATM  (median premium $324/contract, median IV 26%, median half-spread 2.9%)
+  TOP10 (90th pct) CONS n   873 mean  -11.1% med  -32.6% win  22% avgW +100.7% avgL -42.2% | NEUTRAL mean -4.3% | stock ret +0.16% win 36%
+  TOP fifth        CONS n  1928 mean  -10.5% med  -32.8% win  22% avgW  +98.9% avgL -42.1% | NEUTRAL mean -3.7% | stock ret +0.20% win 35%
+  rest             CONS n 11347 mean  -13.0% med  -32.0% win  19% avgW +103.8% avgL -39.8% | NEUTRAL mean -5.1% | stock ret +0.07% win 29%
+  by forecast fifth (CONS mean / win): Q1 -12.8% / 17% (n 2628) | Q2 -12.5% / 19% (n 3265) | Q3 -13.3% / 19% (n 3130) | Q4 -13.3% / 20% (n 2324) | Q5 -10.5% / 22% (n 1928)
+  TOP   CONS train -12.2% (n 755) test -9.4% (n 1173) -> fail | eras 18-19 -8.0%/20% n410 20-21 -14.4%/21% n533 22 -11.8%/23% n302 23-24 -2.0%/28% n303 25-26 -13.3%/22% n380
+  TOP10 CONS train -15.1% (n 368) test -8.1% (n 505) -> fail | eras 18-19 -4.2%/22% n181 20-21 -20.7%/18% n276 22 -19.1%/19% n129 23-24 +6.0%/31% n113 25-26 -8.1%/24% n174
+  SPEED (TOP): median hold 24.8 h, same-day exits 24% | same-day CONS n   459 mean  -39.4% med  -37.2% win   0% avgW   +1.9% avgL -39.5% | multi-day CONS n  1469 mean   -1.4% med  -28.4% win  29% avgW  +99.1% avgL -43.3%
+
+######## W-OTM  (median premium $116/contract, median IV 26%, median half-spread 6.2%)
+  TOP10 (90th pct) CONS n   873 mean  -14.9% med  -41.4% win  19% avgW +139.6% avgL -50.1% | NEUTRAL mean -5.1% | stock ret +0.16% win 36%
+  TOP fifth        CONS n  1926 mean  -15.7% med  -42.8% win  19% avgW +142.3% avgL -51.6% | NEUTRAL mean -5.3% | stock ret +0.19% win 35%
+  rest             CONS n 11249 mean  -30.5% med  -54.5% win  12% avgW +196.7% avgL -60.3% | NEUTRAL mean -14.7% | stock ret +0.07% win 29%
+  by forecast fifth (CONS mean / win): Q1 -40.0% / 8% (n 2552) | Q2 -29.8% / 11% (n 3249) | Q3 -27.9% / 13% (n 3124) | Q4 -24.8% / 15% (n 2324) | Q5 -15.7% / 19% (n 1926)
+  TOP   CONS train -18.5% (n 754) test -13.8% (n 1172) -> fail | eras 18-19 -14.7%/17% n408 20-21 -20.5%/18% n533 22 -14.8%/19% n302 23-24 -4.3%/23% n303 25-26 -19.6%/17% n380
+  TOP10 CONS train -21.8% (n 368) test -9.9% (n 505) -> fail | eras 18-19 -8.7%/17% n181 20-21 -27.8%/17% n276 22 -25.2%/16% n129 23-24 +15.0%/26% n113 25-26 -12.7%/21% n174
+  SPEED (TOP): median hold 24.8 h, same-day exits 24% | same-day CONS n   459 mean  -46.9% med  -44.8% win   0% avgW   +nan% avgL -46.9% | multi-day CONS n  1467 mean   -5.9% med  -41.1% win  24% avgW +142.3% avgL -53.5%
+
+######## M-ATM  (median premium $608/contract, median IV 26%, median half-spread 3.0%)
+  TOP10 (90th pct) CONS n   873 mean  -10.6% med  -20.2% win  23% avgW  +46.8% avgL -28.0% | NEUTRAL mean -6.3% | stock ret +0.16% win 36%
+  TOP fifth        CONS n  1927 mean   -9.7% med  -19.6% win  24% avgW  +47.6% avgL -27.5% | NEUTRAL mean -5.7% | stock ret +0.20% win 35%
+  rest             CONS n 11305 mean  -11.4% med  -19.2% win  19% avgW  +45.1% avgL -24.8% | NEUTRAL mean -6.9% | stock ret +0.07% win 29%
+  by forecast fifth (CONS mean / win): Q1 -10.8% / 18% (n 2618) | Q2 -10.9% / 20% (n 3255) | Q3 -11.6% / 19% (n 3119) | Q4 -12.3% / 21% (n 2313) | Q5 -9.7% / 24% (n 1927)
+  TOP   CONS train -12.6% (n 754) test -7.9% (n 1173) -> fail | eras 18-19 -7.0%/21% n410 20-21 -14.8%/22% n532 22 -9.9%/24% n303 23-24 -2.2%/30% n303 25-26 -11.4%/23% n379
+  TOP10 CONS train -15.2% (n 368) test -7.2% (n 505) -> fail | eras 18-19 -5.1%/23% n181 20-21 -19.5%/20% n276 22 -13.5%/19% n129 23-24 +2.8%/35% n113 25-26 -8.6%/25% n174
+  SPEED (TOP): median hold 24.8 h, same-day exits 24% | same-day CONS n   459 mean  -26.7% med  -24.2% win   0% avgW   +0.3% avgL -26.8% | multi-day CONS n  1468 mean   -4.4% med  -16.6% win  31% avgW  +47.7% avgL -27.8%

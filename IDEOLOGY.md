@@ -6076,3 +6076,11 @@ PASS (worth running): TOP option return per trade > 0 after costs under CONSERVA
  909 AMENDMENT (Dec 29 00:36, before any results were seen): Rey: "this isn't for props ... just an options strategy finding big fast moves". The prop sim is dropped. Added: D-ATM = nearest
   expiry >= 1 calendar day, first strike >= entry (short-dated, for fast moves), same pricing and pass rule; speed read = hours from entry to the vector exit and option return for same-day vs
   multi-day exits.
+909 RESULTS (xs/report_909_options_em.py build, 909b_results.log, 909c_peak.log; 14,306 RTH 15m flips on 23 names + SPY, 2018-03 -> 2026-10; TOP 1,928 trades priced, TOP10 873).
+ Calls held to the VECTOR EXIT lose in every variant, train and test: TOP D-ATM (short-dated) CONSERVATIVE mean -11.1% (median -53%, win 23%), NEUTRAL +0.3%; W-ATM (median 9 DTE) -10.5%
+  (NEUTRAL -3.7%, win 22%); W-OTM -15.7%; M-ATM (29 DTE) -9.7% (NEUTRAL -5.7%). Train / test TOP W-ATM -12.2% / -9.4%. FAIL. Only 2023-24 TOP10 is positive (+6% .. +16%).
+ The forecast still ranks: stock win 35% TOP vs 29% rest; OTM calls by fifth Q1 -40% -> Q5 -16%. It does not cover option costs at the vector exit.
+ WHERE THE VALUE IS (diagnostic, not tradable): TOP flips peak a median +1.74% before the exit (47% reach +2%, 27% +4%); a short-dated ATM call at the peak = median +36% (mean +126%, entry
+  IV), at the vector exit median -53%. Big moves are not fast: peaks >= 4% take a median 53 hours, 2-4% about 24 hours; same-day peaks are mostly under 2%. Same-day vector exits are stock
+  losers in 99.8% of cases. READ: options need an exit that keeps the run; the vector exit gives it back. Candidates: a faster vector exit (5m inside the 15m flip; history only for SPY /
+  QQQ here) or the expected-move forecast as the profit-take (conflicts with Rey's vector-exit-only rule, needs his OK).

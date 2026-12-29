@@ -1,0 +1,12 @@
+D-ATM TOP flips n 1928 | stock peak before the exit: median +1.74%, >= +2% 47%, >= +4% 27% | hours to the peak: median 4.2, peak same day 55%
+   option at the PEAK (upper bound, entry IV): mean +126% median +36% | at the VECTOR EXIT (conservative): mean -11% median -53%
+   peak 0%-1%: n 676 hours to peak 0.2, option at peak +3%, at exit -65%
+   peak 1%-2%: n 341 hours to peak 3.0, option at peak +29%, at exit -64%
+   peak 2%-4%: n 381 hours to peak 23.8, option at peak +72%, at exit -48%
+   peak 4%-100%: n 521 hours to peak 53.5, option at peak +257%, at exit +55%
+W-ATM TOP flips n 1928 | stock peak before the exit: median +1.74%, >= +2% 47%, >= +4% 27% | hours to the peak: median 4.2, peak same day 55%
+   option at the PEAK (upper bound, entry IV): mean +58% median +20% | at the VECTOR EXIT (conservative): mean -10% median -33%
+   peak 0%-1%: n 676 hours to peak 0.2, option at peak +1%, at exit -43%
+   peak 1%-2%: n 341 hours to peak 3.0, option at peak +17%, at exit -38%
+   peak 2%-4%: n 381 hours to peak 23.8, option at peak +41%, at exit -29%
+   peak 4%-100%: n 521 hours to peak 53.5, option at peak +128%, at exit +29%
