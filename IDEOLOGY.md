@@ -6459,3 +6459,18 @@ PASS as 918 (WIN t >= 2, same sign train 2019-21 / test 2018 + 2022+). CATEGORY 
  PER STOCK (Yahoo 10y daily rejections; small n): the pooled QQQ-bear lift does NOT show stock by stock: QQQ bear WIN HD 6% (n 17), UAL 0% (20), AAPL 16% (19), TSLA 8% (13), CEG 20% (15),
   RIVN 5% (21); positive only AFRM 21% / +18.9% (14), SNAP 33% (9), WMT 20% / +5.5% (25). Own IV rich: WMT 35% / +11.7% (n 17) vs cheap 0% (9); TSLA 35% / +157% (17) vs cheap 0% (24).
   Weak names on their own history: RIVN 2% (49), UAL 13% (92), SNAP 10% (59), HD 24% / -0.2% (87). Strong: CEG 32% / +13.0% (41; pivot at the vector 46% / +21.4%, n 28).
+
+## Report 920 (Dec 29 2026): a further batch of reads on daily / 4h vector rejections - DECLARED BEFORE RESULTS
+Rey: "test a few more things." Same events, exits and outcomes as 918 / 919 (WIN, then PEAK, then RETURN). Reads at the rejection, each with its mechanism and declared direction:
+ A1 relative strength: stock 20-day return minus QQQ 20-day return, top third better (leaders hold support; may explain 919's QQQ-bear reverse).
+ A2 sector ETF daily vector bull better (907 sector map; names outside it skipped).
+ A3 which test of the vector in this bull phase: 1st or 2nd test better than 3rd+ (support wears out).
+ A4 volume dry-up: mean volume on the pullback (post-flip high -> bar before the rejection) / mean volume on the run (flip -> high), low third better (sellers absent).
+ A5 pullback length in bars, top third (slow, orderly) better.
+ A6 sharp drop into the level: 3-bar return before the rejection bar, low third better (snap-back).
+ A7 daily close above its 200-day SMA better; A8 the 50-day SMA within 0.5 daily ATR of the vector better (Rey's ribbon at the level).
+ A9 month-end flow window (last 3 / first 2 trading days of a month) better.
+ A10 breadth: share of the 53 names with a bull daily vector, bottom third (washed out) better.
+ A11 put-heavy options volume (opt_feat pc_vol own-history pct, prior close), top third better.
+ A12 gap-down tag: the bar opened below the prior close and tagged the vector, better (flush).
+PASS as 918 / 919. ~24 tests: one or two chance passes expected; t >= 3 or every era positive is the bar for trusting one.
