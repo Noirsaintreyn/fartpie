@@ -6095,3 +6095,9 @@ and pricing (neutral / conservative IV, half-spread + $0.65 each side) as 909. N
  VT1.0+VWAP: take profit at +1 ATR or a close below VWAP, whichever first.
  Any position still open at the option's expiry day close is settled at intrinsic.
 PASS: conservative mean option return per trade > 0 in BOTH train 2019-21 and test 2018 + 2022+ (18 combinations tested: a pass must also hold in at least 4 of 5 eras).
+909d RESULTS (xs/report_909d_exits.py, 909d_results.log; 1,928 TOP fifth 15m flips x 3 contracts x 6 exits). ALL 18 FAIL: conservative mean return per trade -7.6% .. -20.4%, negative in
+ train and test and in almost every era. Best: D-ATM VT1.5 -7.6% (neutral +3.3%, win 28%, avg win +172%, avg loss -77%), D-ATM VT1.0 -10.5% (neutral +1.2%), W-ATM VT1.5 -10.7% (neutral
+ -3.5%). VWAP exits come fast (median 2.5 h) and win 17-18%; Hawkes 3.5 h, win 25-29%; VT0.5 wins 42-44% but avg loss -50 to -71% of premium.
+ Stock side for scale: VT1.0 hits the +1 ATR target 37% of the time vs a -0.5 ATR stop (break-even 33%), +0.13% a trade. READ: the stock edge on these flips (+0.1 to +0.2% a trade) is far
+ below what a bought option costs (half-spreads 3-6% of premium each side, a day of theta on short-dated contracts, IV). Next candidates: a debit call spread capped at the volatility
+ target (cuts premium, theta and vega), or credit put spreads under the vector level (win rate over size).
