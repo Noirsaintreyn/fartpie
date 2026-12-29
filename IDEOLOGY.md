@@ -6347,3 +6347,14 @@ PASS: a confirmation read with WORKS (E2) >= 5 pts above the E2 base AND NEVER l
  The strong, consistent read is the SKIP side: UNDER (the next bar trades below the flip bar's low, 11% of flips): WORKS 14.0% / 14.4% (-8.8 / -7.0 pts), NEVER 71.3% / 75.1%
   (+13.5 / +14.5) in 2019-21 / 2022+. CONF top third: NEVER -8.3 / -7.4, WORKS +3.4 / +3.7. HOLD (closed up, no undercut, 49%): NEVER -5.5 / -5.0.
  READ for discretionary use: wait for the bar after the flip (costs ~0-1 pt); skip a flip whose next bar takes out its low; the flip bar's low is where the dead flips show themselves.
+
+## Report 916 (Dec 29 2026): entropy alone and order-flow imbalance alone on 15m flips - win rate, then peak, then return - DECLARED BEFORE RESULTS
+Rey: "test individual entropy or order-flow imbalance; we're looking at win rate, then peak, then return, in order of importance."
+FLIPS: the 915 set (r839 lc 15m RTH bull flips, 4 bad prints dropped), Rey's fills: buy the flip close, sell at the vector exit. Two sets: ALL flips, and the big-move bot's picks
+ (R12 forecast in its trailing-12-month top fifth).
+OUTCOMES in Rey's order: (1) WIN = return at the vector exit > 0; (2) PEAK = highest gain before the vector exit (run, % and daily ATRs); (3) RETURN at the vector exit.
+VARIABLES, each on its own, at the flip bar close: ENTROPY = the stock's own Shannon entropy of the last 40 15m returns (10 bins); ORDER FLOW = bulk-volume order imbalance over the
+ flip bar and 3 before (OI4). Quintiles on trailing-12-month cuts (prior months only); entropy also at the fixed 0.8 cut. Sensitivity only (no pass): entropy over 20 / 80 bars,
+ order flow over 1 / 8 bars.
+PASS per variable and set: top-vs-bottom quintile WIN difference in the declared direction (LOW entropy better; HIGH order flow better) with day-clustered t >= 2, and the same sign
+ in train (2019-21) and test (2018 + 2022+). Peak and return reported in that order; eras alongside.
