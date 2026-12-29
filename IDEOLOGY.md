@@ -6282,3 +6282,19 @@ Follows 914: the models ranked by volatility (% moves scale with ATR). Fix the u
  EQUAL RISK sizing (ER): each trade's weight = median DATRP of the training window / its DATRP, clipped 0.5-2.
  Variants: LIVE + ER; for each of the 4 models RANK, BLEND (as 914), RANK + ER. Per flip: Spearman of the score vs its target out of sample, 2020-21 and 2022+, vs RATIO.
  PASS: verdict vs LIVE; 13 variants, so a keeper also needs per-flip Spearman above RATIO's in both periods and the pass in 2 of 3 eras with P >= 80%.
+914b RESULTS (xs/report_914b_volneutral_books.py, log alongside). Per flip: BMATR_LIN Spearman +0.209 / +0.163 (RATIO -0.035 / +0.006), BMATR_HGB +0.121 / +0.124; RM (R-multiple)
+ LIN -0.049 / -0.032, HGB -0.078 / -0.010 (no skill). Books all FAIL: LIVE + equal-risk sizing +34.4% Sharpe 1.61 maxDD -22.5% (eras 2/3, P 69%); model books +24.4% to +30.3%.
+ CONTROL (post-run): random order among same-bar flips, 30 seeds: CAGR median +25.2% (5-95% +20.9 to +29.6, max +33.6); inverse RATIO +17.6%. Within-bar Spearman with return:
+  RATIO -0.008 but top third +0.42% vs bottom +0.30%; HP_LIN -0.099, BM_LIN -0.143, DATRP -0.112. The new scores rank about like random inside a bar.
+ DATA ISSUE FOUND AFTER THE RUN: the 4 bad-print candidates from 877 (CMG 2024-06-03 -67.6%, CRWD 2026-05-04 -74.7%, 05-15, 05-29 -75.0%) are in this candidate set. LIVE never takes
+  them, but other orders (and the random control) can: 914 / 914b book numbers and the control are CONTAMINATED and are re-run in 914c. 910b / 912 / 913 gates keep the live order
+  (same trades as LIVE), so their book numbers stand; per-flip means there include 4 outliers out of 17,032.
+
+## Report 914c (Dec 29 2026): 914 / 914b re-run clean, plus volatility skew (Rey mid-run: "add volatility skew; put skew and call skew in the same direction was better") - DECLARED BEFORE RESULTS
+Skew history: 879 (put skew level up -> more 15m jumps 7/7 yrs; call skew level up -> FEWER, 6/7), 875 / 880 / 881b: same-bar order R6 = rank(RATIO) + rank(put-skewed level) is the one
+ ordering BETTER OVERALL (+35.7% Sh 1.82 vs +34.2% / 1.73). Read of Rey's line: puts bid with calls flat (the tilt), as 879-881.
+(1) CLEAN: drop the 4 bad-print candidates (clean877.flag_candidates) from every book; re-run the 914 / 914b models and books and the random control.
+(2) SKEW + OPTIONS READS added to every model's inputs (opt_feat_seed, prior close, own trailing-252-row percentile, neutral 0.5 + known flag where missing): SKWP (put - call IV,
+ high = put-skewed), DSKWP (5-day skew change, low = toward calls), PCVP (put-heavy volume), CHMP (charm).
+(3) BOOKS: R6 (reference); for HP_LIN, HP_HGB, BM_LIN, BMATR_LIN: RANK, BLEND (score rank + RATIO rank) and R6+ (rank RATIO + rank SKWP + score rank, equal weights).
+PASS: verdict vs LIVE, and Rey's whole-book rule (880): Sharpe up, CAGR not lower, max DD not worse; an era containing 2022 may be worse. Many variants: one narrow pass is chance-level.
