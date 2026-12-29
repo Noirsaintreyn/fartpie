@@ -6329,3 +6329,16 @@ SCORES, all known at the flip close:
  CHECK = no-fit checklist count (0-5): R12 top fifth, OI4 top third, entropy < 0.8, NEAR top third, SPY first half-hour top third (trailing-12-month cuts).
 TESTS: AUC for WORKS (E1) in 2019-21 and 2022+; WORKS / NEVER by score fifth; top fifth vs base by era; WORKS at E0 vs E1 vs E2 for the top fifth; room used up by E1.
 PASS: TAKE AUC >= 0.55 in both periods AND above R12's in both; TAKE top fifth WORKS (E1) at least 5 pts above the base rate in >= 4 of 5 eras. CHECK reported alongside (monotone?).
+915 RESULTS (xs/report_915_take_skip.py, log alongside). RTH flips only (37% of r839 lc 15m flips are premarket / after-hours and are not scored); 31,104 scored from 2018-05.
+ Base: +1 ATR before -0.5 ATR from the flip close 22.3%, next-bar open 22.1%, one bar later 21.0%; +0.5 rung 38.7%; NEVER (+0.5 not reached) 59.7%.
+ ROOM: entering at the next bar's open costs nothing on average (median 0.000 daily ATR vs the flip close). Waiting a full bar costs ~1 pt of WORKS.
+ AUC for WORKS (E1): TAKE 0.537 (2019-21) / 0.521 (2022+), R12 0.532 / 0.512, R12/ATR 0.545 / 0.528, CHECK 0.518 / 0.524, OI4 0.506 / 0.521. FAIL (< 0.55; TAKE below R12/ATR).
+ TAKE top fifth vs base by era, WORKS +1.3 to +3.5 pts (0 of 5 eras reach +5) -> FAIL; NEVER drops more: 51-56% vs 58-62% every era. +0.5 rung top vs bottom fifth 45% vs 34% (2019-21),
+  43% vs 35% (2022+). CHECK count: 0 -> WORKS 20%, NEVER 64% (n 2,768) | 3 -> 24%, 56% | 4 -> 27%, 53%, pnl +0.34% (n 1,104) | 5 -> 32%, 38%, +0.87% (n 34).
+ READ: at the close nothing tells you much about whether a flip reaches +1 ATR (tilts of 2-4 pts); the reads cut the dead flips (NEVER) by 6-8 pts. Entering late is free.
+
+## Report 915b (Dec 29 2026): the confirmation bar - what the bar after the flip says - DECLARED BEFORE RESULTS
+For a discretionary entry, Rey can watch one more 15m bar. Same flips and labels as 915. At the close of the bar after the flip (entry E2):
+ CONF = (that bar's close - flip close) / daily ATR, terciles (trailing 12 months); UNDER = that bar traded below the flip bar's low; HOLD = closed above the flip close without UNDER.
+ Outcome WORKS from E2 (+1 ATR before -0.5 ATR, to the vector exit), NEVER from E2, pnl from E2 to the vector exit. Flips that exited on that bar count as not taken.
+PASS: a confirmation read with WORKS (E2) >= 5 pts above the E2 base AND NEVER lower, in both 2019-21 and 2022+. Also within the TAKE top fifth and CHECK >= 3.
