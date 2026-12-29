@@ -6101,3 +6101,12 @@ PASS: conservative mean option return per trade > 0 in BOTH train 2019-21 and te
  Stock side for scale: VT1.0 hits the +1 ATR target 37% of the time vs a -0.5 ATR stop (break-even 33%), +0.13% a trade. READ: the stock edge on these flips (+0.1 to +0.2% a trade) is far
  below what a bought option costs (half-spreads 3-6% of premium each side, a day of theta on short-dated contracts, IV). Next candidates: a debit call spread capped at the volatility
  target (cuts premium, theta and vega), or credit put spreads under the vector level (win rate over size).
+
+## Report 909e (Dec 29 2026): a volatility model per flip - buy the option only when it is cheap against the coming move - DECLARED BEFORE RESULTS
+Rey: "maybe a volatility model to analyze per flip". Mechanism: a bought option pays when the stock moves more than the option prices in; 909 / 909d lost because premium > realised move.
+Per TOP fifth 15m flip (909d trades, same contracts, exits VT1.0 and VT1.5, same pricing):
+ S1 HAR-VRP = HAR forecast of the next 5 days' close-to-close vol (daily squared returns on day / week / month lags, pooled over the 24 names, refit monthly on the trailing 12 months,
+    annualised) / the contract's implied vol at the prior close.
+ S2 EM-RATIO = the expected-move forecast (run to exit, from R12) / the option's 1-day implied move (IV / sqrt(252)).
+Selection: the flip's signal in the top third of the signal's trailing-12-month distribution over earlier TOP flips. Compared with all TOP flips.
+PASS: conservative mean return > 0 in train 2019-21 AND test 2018 + 2022+, >= 4 of 5 eras positive, and above unfiltered TOP (12 combinations: 2 signals x 3 contracts x 2 exits).
