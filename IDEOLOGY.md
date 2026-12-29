@@ -6110,3 +6110,9 @@ Per TOP fifth 15m flip (909d trades, same contracts, exits VT1.0 and VT1.5, same
  S2 EM-RATIO = the expected-move forecast (run to exit, from R12) / the option's 1-day implied move (IV / sqrt(252)).
 Selection: the flip's signal in the top third of the signal's trailing-12-month distribution over earlier TOP flips. Compared with all TOP flips.
 PASS: conservative mean return > 0 in train 2019-21 AND test 2018 + 2022+, >= 4 of 5 eras positive, and above unfiltered TOP (12 combinations: 2 signals x 3 contracts x 2 exits).
+909e RESULTS (xs/report_909e_volmodel.py, log alongside; median HAR vol 43% vs IV 48%, corr(S1, S2) +0.56). All 12 FAIL the declared bar, but the filters move the short-dated contract:
+ D-ATM VT1.5: all TOP -6.5% (neutral +4.5%) -> S2 EM/IV top third +1.9% (neutral +14.5%), train +0.2% / test +3.8%, eras -10 / +5 / +20 / -5 / -0% (2 of 5 positive -> fail); S1 HAR-VRP -1.8%
+  (neutral +9.8%). D-ATM VT1.0: all -9.1% -> S2 -0.7% (neutral +13.5%, train -7.8%, test +6.6%), S1 -3.2% (neutral +10.0%). Weekly and monthly contracts stay negative under both pricings.
+ Stock side (descriptive fifths, W-ATM VT1.0 trades): S1 HAR-VRP Q1 -0.10% -> Q5 +0.38% a trade, monotonic; S2 Q1 -0.21% -> Q4 +0.42%.
+ READ: a per-flip volatility model does pick the flips whose short-dated calls pay (neutral +10 to +15% a trade on ~80 trades a year) but the result sits between about 0% and +15% depending
+ on the IV path assumed (end-of-day IV brackets the intraday truth). Deciding it needs intraday option prices, or a structure that cares less about IV (a debit call spread).
