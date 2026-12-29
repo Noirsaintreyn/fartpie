@@ -6059,3 +6059,17 @@ buckets) vs outcome. Size gate (Rey's overlay rule): sector bear at 0.5x on the 
  H4 sector distance to its vector: just above (0-1 ATR) is the best band, extended (> 2.5 ATR) and deep bear (> 2 under) the weakest. 15m holds in BOTH halves (0-1 above +1.08% / +0.59% vs
    > 2.5 above +0.22% / +0.15%); 1h train yes (+2.18% vs +0.57%), test the 1-2.5 band leads (+0.62%); daily test yes (+12.3% vs +5.4%), train mixed (n 23). Same shape as the NQ decision point (907d).
  Size gate sector bear at 0.5x: 15m CAGR +28.2% Sharpe 1.51, both tracks +27.1% / 1.50, eras 0/3 FAIL.
+
+## Report 909 (Dec 29 2026): options on low-timeframe vector flips with the highest expected move - DECLARED BEFORE RESULTS
+Rey: "I just want an options prop strategy, maybe low timeframe vector flips only, looking for flips with the highest expected move".
+FLIPS: large-cap 15m bull flips (data833 r839_lc_15m: every flip of the 57-name cache, entry at the flip bar close, vector exit) with the live expected-move forecast R12 (ridge, 12-month
+  rolling, out of sample); only the 23 names with option chains (theta backup, 2018 -> 2026-10; META 2021-08 -> 2025-12), entries 09:45-15:45 ET. TOP = forecast >= the 80th percentile of
+  the trailing 12 months' forecasts (the live channel rule); TOP10 = 90th.
+CONTRACTS (grid fixed now): W-ATM = nearest expiry >= 5 calendar days, first strike >= entry price; W-OTM = same expiry, first strike >= entry x 1.03; M-ATM = nearest expiry >= 25 days, ATM.
+PRICING: Black-Scholes with the contract's own implied vol from end-of-day mids (r 4%), spot unadjusted via put-call parity, intraday stock path from the 15m bars. NEUTRAL: entry IV = prior
+  close, exit IV = exit day close. CONSERVATIVE: entry IV = the higher of prior / same-day close, exit IV = the lower of prior / same-day close. Costs: half the end-of-day bid-ask each side +
+  $0.65 a contract. Exit = vector exit (outside RTH -> next 09:45 price; past expiry -> expiry close at intrinsic).
+MEASURES: option return per trade, win rate, avg win / loss, by forecast fifth; train 2019-21 vs test 2018 + 2022+, eras.
+PROP SIM (generic until Rey names the firm): $25K account, 2% of the starting balance of premium per trade (max loss = premium), max 3 open, stop new entries after -4% on the day, fail at -10%
+  from the start, pass at +10%; a new account each month start; share passed / failed / still running at 30 / 60 / 90 days.
+PASS (worth running): TOP option return per trade > 0 after costs under CONSERVATIVE pricing in BOTH train and test, and above the bottom four fifths.
