@@ -6251,3 +6251,18 @@ COMBO (Rey's pairing): conditions = stock LOW entropy (912 pass) plus every C1-C
   NEVER 57% | 1 -> +0.17%, 30%, 53% | 2 -> +0.41%, 33%, 47% | 3 -> +0.40%, 36%, 42% | 4 -> n 258, +0.57%, win 40%, NEVER 30%.
  Exploratory pairing (post913): OI top + stock LOW entropy n 3708 ret +0.46%, win 37%, NEVER 41% vs OI bottom + HIGH +0.18%, 30%, 51%.
  READ: for discretionary entries the order-flow read is the false-break filter; for the book, none of these raises return, and vol-managed sizing is the one to forward-check.
+
+## Report 914 (Dec 29 2026): remake the high-probability book and the big-move book from flip order flow, entropy and volatility - DECLARED BEFORE RESULTS
+Rey: "maybe remake the big move book or high prob book: vector flip, order-flow imbalance, entropy, single flips, volatility". 913 showed order imbalance, 52-week nearness and the SPY
+first half-hour cut false flips but halving size on weak scores lost return; the question here is SELECTION: when there are more flips than the 6 slots, which ones to take.
+FLIPS: the live book's candidates (t713A 15m + 1h flips on the 54 names, 2019-08-13 on, 913 table), the 905 harness (6 slots, flip-close entry, vector exit), LIVE = rank by RATIO.
+FEATURES (known at the flip close): OI4 (bulk-volume order imbalance, 4 bars), H (stock Shannon entropy, 40 x 15m), volatility (ATRP15, DATRP, yz20), RVOL15, STR15, NEAR (52-week),
+ FH (SPY prior close -> 10:00, 0 before 10:00) with a known flag, 1h-track flag.
+MODELS (Rey's rule: trained on a rolling lookback of recent trades, point in time): refit at each month start on flips that EXITED before it and entered in the prior 12 months; score
+ that month's flips. Before 12 months of history (to 2020-07) every book ranks by RATIO, same as LIVE.
+ HIGH-PROB: P(green trade, return > 0 at the vector exit). BIG-MOVE: the flip's peak gain before the vector exit (MFE % = MFE ATR x DATRP, winsorized 1/99 within the window).
+ Two learners each: LIN (logistic / ridge on standardized features) and HGB (histogram gradient boosting, 200 trees, depth 3, lr 0.05, min leaf 100; non-linear, Rey's wave point).
+BOOKS per model: (a) RANK = take the highest score first instead of RATIO; (b) BLEND = average of the score's rank and RATIO's rank within the window; (c) SKIP (high-prob only) = RANK
+ plus skip flips scored below the median of the prior 3 months' scores (fewer trades, cash otherwise).
+PASS: verdict vs LIVE (Sharpe higher, maxDD no worse, >= 2/3 eras, bootstrap P >= 80%). 10 variants against one baseline: one narrow pass is about what chance gives; a keeper needs
+ its model also to beat RATIO out of sample per flip (AUC for P(green); Spearman of predicted vs actual MFE for big-move) in both 2020-21 and 2022+.
