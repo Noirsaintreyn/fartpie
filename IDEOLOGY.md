@@ -6414,3 +6414,5 @@ READS at the prior close (options from Rey's data):
  Non-options confluence for comparison: anchored VWAP (quarter, month, last daily flip) within 0.5 daily ATR; a 5-bar daily pivot low within 0.5 ATR; a prior vector level within 0.5 ATR.
 TESTS: rejections vs flips per timeframe; each read yes vs no (IV rank / VRP: top vs bottom third), day-clustered t, train 2019-21 / test 2018 + 2022+, eras.
 PASS per read: WIN difference t >= 2 in the declared direction with the same sign in both halves; peak and return reported in that order.
+918 amendment before results (Rey mid-run: "and HTF VWAP"): the VWAP read also gets year-to-date and week-to-date anchors; each anchor reported on its own plus ANY VWAP.
+ Walls built (xs/build_918_walls.py): 26 chain names, 52,697 name-days, 2018-01 -> 2026-10.
