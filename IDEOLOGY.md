@@ -6370,3 +6370,17 @@ PASS per variable and set: top-vs-bottom quintile WIN difference in the declared
   PEAK survives the control: order flow 4 +0.30% avg (5/5 fifths positive), entropy 40 +0.21% (5/5), entropy 20 +0.18%, flip-bar order flow +0.19%. RETURN ~0 for all.
  READ: win rate on these flips is set by how far the flip closes above the vector (stop distance), with bigger losses to match. Entropy and order flow add a little PEAK
   (+0.2-0.3%), not win rate and not return.
+
+## Report 917 (Dec 29 2026): what separates a flip that jumps from one that chops out - advanced reads, compared at equal stop distance - DECLARED BEFORE RESULTS
+Rey (MSTU 15m, two flips: one jumped, one chopped out at once): "if we use more advanced data like order-flow imbalance, entropy, time of day, vector shape, or the vector paired
+ with VWAP or EMA, the signal is good enough for us to find the better ones." 916 showed win rate rises mechanically with stop distance (DIST), so every read is compared INSIDE DIST
+ fifths (DIST-fifth fixed effects) - only what a read adds at the same stop distance counts.
+FLIPS: 916 set (r839 lc 15m RTH bull flips, 31,791), buy the flip close, sell at the vector exit.
+OUTCOMES (Rey's order): WIN (return > 0), PEAK (run before the exit), RETURN; plus CHOP = exited within 4 bars of the flip, JUMP = peak >= 1 daily ATR.
+READS at the flip close: order flow (flip bar, 4 bars), entropy (20, 40 bars), time of day (first hour / midday / last 2 hours), flip-bar relative volume, flip-bar range (FRNG),
+ vector shape (bear-phase length BLEN, bear drawdown BDD, bars since the prior flip TSF), session VWAP (close vs VWAP in ATRs; above / below), EMA 20 and 50 on 15m (distance in ATRs,
+ above / below, EMA20 4-bar slope).
+TEST per read: best-minus-worst tercile (DIST-fifth fixed effects, day-clustered t) on WIN, PEAK, RETURN, CHOP, JUMP; train 2019-21 / test 2018 + 2022+; eras.
+ PASS per read: t >= 2 on WIN (or CHOP lower) at equal DIST, same sign in both halves.
+COMBINED: rolling 12-month HGB (monthly refit, point in time) on CHOP and on JUMP with every read + DIST; AUC out of sample 2019-21 / 2022+ vs DIST alone and vs R12. Useful if AUC
+ beats DIST alone by >= .03 in both periods.
