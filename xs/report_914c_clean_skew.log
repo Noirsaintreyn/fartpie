@@ -1,0 +1,66 @@
+candidates 17028 (4 bad prints dropped)
+coverage: SKWP 57% DSKWP 57% PCVP 100% CHMP 57%
+
+PER-FLIP OUT OF SAMPLE (base -> with skew/options): AUC for HP, Spearman vs own target for the rest; RATIO in brackets
+  2020-21: HP_LIN 0.539->0.551 [0.498] | HP_HGB 0.524->0.525 [0.498] | BM_LIN 0.280->0.264 [-0.036] | BMATR_LIN 0.209->0.202 [-0.035] | BMATR_HGB 0.121->0.128 [-0.035] | RM_LIN -0.049->-0.018 [-0.012]
+  2022+: HP_LIN 0.541->0.535 [0.506] | HP_HGB 0.526->0.530 [0.506] | BM_LIN 0.263->0.253 [0.049] | BMATR_LIN 0.163->0.152 [0.006] | BMATR_HGB 0.125->0.122 [0.006] | RM_LIN -0.032->-0.023 [0.008]
+
+SKEW / OPTIONS READS per flip (top vs bottom third of own-history percentile; skew-covered flips): ret | win | NEVER | MFE ATR
+  SKWP   n 9673: top +0.42% | 35% | 47% | +1.14  vs bottom +0.32% | 32% | 48% | +1.15
+  DSKWP  n 9673: top +0.22% | 33% | 49% | +1.11  vs bottom +0.62% | 35% | 46% | +1.25
+  PCVP   n 17028: top +0.41% | 34% | 49% | +1.13  vs bottom +0.26% | 31% | 49% | +1.13
+  CHMP   n 9673: top +0.39% | 34% | 47% | +1.08  vs bottom +0.31% | 32% | 48% | +1.17
+
+BOOKS (clean)
+  LIVE (RATIO)         n 3751 | CAGR +33.7% Sh 1.56 DD -23.0% | 19-21 +48.1% 22-23 +20.7% 24-26 +31.7%
+  RANDOM same-bar order, 30 seeds: CAGR median +26.1%, 5-95% +20.8% to +30.8%, max +32.2%
+  R6 ratio+put skew    n 3749 win 33% avgL -1.49% | CAGR +30.7% Sh 1.49 DD -22.4% | 19-21 +46.0% 22-23 +22.0% 24-26 +25.0% | 740 1/3 P 33% fail | whole-book no
+  LIVE + ER            n 3751 win 33% avgL -1.50% | CAGR +34.4% Sh 1.61 DD -22.5% | 19-21 +54.2% 22-23 +23.9% 24-26 +26.7% | 740 2/3 P 69% fail | whole-book BETTER
+  -- models base (914 / 914b re-run clean)
+  HP_LIN RANK          n 3716 win 32% avgL -1.62% | CAGR +24.0% Sh 1.16 DD -24.8% | 19-21 +39.0% 22-23 +17.0% 24-26 +17.3% | 740 0/3 P 1% fail | whole-book no
+  HP_LIN BLEND         n 3772 win 33% avgL -1.57% | CAGR +23.8% Sh 1.20 DD -26.4% | 19-21 +42.1% 22-23 +20.2% 24-26 +12.4% | 740 0/3 P 1% fail | whole-book no
+  HP_LIN SKIP          n 3180 win 35% avgL -1.94% | CAGR +19.4% Sh 0.97 DD -31.2% | 19-21 +33.6% 22-23 +15.2% 24-26 +11.2% | 740 0/3 P 1% fail | whole-book no
+  HP_HGB RANK          n 3793 win 33% avgL -1.56% | CAGR +24.1% Sh 1.22 DD -22.5% | 19-21 +40.0% 22-23 +25.2% 24-26 +11.3% | 740 1/3 P 4% fail | whole-book no
+  HP_HGB BLEND         n 3818 win 33% avgL -1.54% | CAGR +26.4% Sh 1.29 DD -22.5% | 19-21 +45.4% 22-23 +25.3% 24-26 +13.0% | 740 1/3 P 4% fail | whole-book no
+  HP_HGB SKIP          n 3310 win 34% avgL -1.74% | CAGR +26.5% Sh 1.35 DD -24.5% | 19-21 +37.5% 22-23 +12.1% 24-26 +28.3% | 740 0/3 P 22% fail | whole-book no
+  BM_LIN RANK          n 3764 win 33% avgL -1.64% | CAGR +23.6% Sh 1.16 DD -22.5% | 19-21 +42.9% 22-23 +20.2% 24-26 +11.3% | 740 0/3 P 1% fail | whole-book no
+  BM_LIN BLEND         n 3794 win 33% avgL -1.59% | CAGR +25.3% Sh 1.22 DD -24.1% | 19-21 +41.4% 22-23 +21.3% 24-26 +15.8% | 740 1/3 P 0% fail | whole-book no
+  BM_HGB RANK          n 3797 win 33% avgL -1.64% | CAGR +20.6% Sh 1.05 DD -26.7% | 19-21 +42.1% 22-23 +21.9% 24-26 +4.0% | 740 1/3 P 0% fail | whole-book no
+  BM_HGB BLEND         n 3801 win 32% avgL -1.59% | CAGR +23.9% Sh 1.19 DD -25.4% | 19-21 +45.0% 22-23 +16.7% 24-26 +13.2% | 740 0/3 P 1% fail | whole-book no
+  BMATR_LIN RANK       n 3548 win 33% avgL -1.55% | CAGR +24.1% Sh 1.26 DD -22.5% | 19-21 +36.6% 22-23 +24.1% 24-26 +14.3% | 740 1/3 P 5% fail | whole-book no
+  BMATR_LIN BLEND      n 3648 win 33% avgL -1.51% | CAGR +28.9% Sh 1.37 DD -22.5% | 19-21 +38.0% 22-23 +27.0% 24-26 +23.0% | 740 1/3 P 10% fail | whole-book no
+  BMATR_LIN RANK+ER    n 3548 win 33% avgL -1.55% | CAGR +25.9% Sh 1.32 DD -22.5% | 19-21 +45.8% 22-23 +25.8% 24-26 +11.3% | 740 1/3 P 12% fail | whole-book no
+  BMATR_HGB RANK       n 3543 win 33% avgL -1.55% | CAGR +27.5% Sh 1.40 DD -22.5% | 19-21 +42.2% 22-23 +26.3% 24-26 +16.9% | 740 1/3 P 18% fail | whole-book no
+  BMATR_HGB BLEND      n 3662 win 33% avgL -1.52% | CAGR +31.1% Sh 1.44 DD -23.5% | 19-21 +44.2% 22-23 +18.3% 24-26 +29.9% | 740 0/3 P 20% fail | whole-book no
+  BMATR_HGB RANK+ER    n 3543 win 33% avgL -1.55% | CAGR +30.6% Sh 1.51 DD -22.5% | 19-21 +51.2% 22-23 +31.5% 24-26 +14.6% | 740 2/3 P 39% fail | whole-book no
+  RM_LIN RANK          n 3673 win 33% avgL -1.51% | CAGR +28.1% Sh 1.43 DD -23.4% | 19-21 +39.3% 22-23 +16.7% 24-26 +27.5% | 740 0/3 P 25% fail | whole-book no
+  RM_LIN BLEND         n 3750 win 33% avgL -1.53% | CAGR +27.3% Sh 1.38 DD -25.0% | 19-21 +37.7% 22-23 +20.6% 24-26 +23.7% | 740 0/3 P 6% fail | whole-book no
+  RM_LIN RANK+ER       n 3673 win 33% avgL -1.51% | CAGR +31.2% Sh 1.53 DD -22.5% | 19-21 +45.9% 22-23 +21.9% 24-26 +26.2% | 740 1/3 P 45% fail | whole-book no
+  RM_HGB RANK          n 3683 win 33% avgL -1.54% | CAGR +26.8% Sh 1.33 DD -24.1% | 19-21 +41.1% 22-23 +20.7% 24-26 +19.8% | 740 1/3 P 13% fail | whole-book no
+  RM_HGB BLEND         n 3801 win 32% avgL -1.52% | CAGR +27.6% Sh 1.34 DD -24.5% | 19-21 +44.5% 22-23 +17.9% 24-26 +21.4% | 740 0/3 P 4% fail | whole-book no
+  RM_HGB RANK+ER       n 3683 win 33% avgL -1.54% | CAGR +30.6% Sh 1.47 DD -22.5% | 19-21 +48.8% 22-23 +28.0% 24-26 +18.5% | 740 2/3 P 35% fail | whole-book no
+  -- models with skew/options
+  HP_LIN_SK RANK       n 3694 win 32% avgL -1.60% | CAGR +24.5% Sh 1.17 DD -25.4% | 19-21 +47.8% 22-23 +19.5% 24-26 +10.7% | 740 0/3 P 1% fail | whole-book no
+  HP_LIN_SK BLEND      n 3760 win 33% avgL -1.56% | CAGR +25.6% Sh 1.26 DD -22.7% | 19-21 +41.8% 22-23 +21.7% 24-26 +15.7% | 740 1/3 P 2% fail | whole-book no
+  HP_LIN_SK R6+        n 3741 win 33% avgL -1.56% | CAGR +26.2% Sh 1.27 DD -24.4% | 19-21 +41.9% 22-23 +20.1% 24-26 +18.3% | 740 0/3 P 4% fail | whole-book no
+  HP_HGB_SK RANK       n 3794 win 32% avgL -1.55% | CAGR +21.0% Sh 1.09 DD -22.5% | 19-21 +37.5% 22-23 +27.0% 24-26 +4.7% | 740 1/3 P 1% fail | whole-book no
+  HP_HGB_SK BLEND      n 3879 win 32% avgL -1.53% | CAGR +22.4% Sh 1.15 DD -22.5% | 19-21 +39.0% 22-23 +20.5% 24-26 +11.0% | 740 0/3 P 0% fail | whole-book no
+  HP_HGB_SK R6+        n 3803 win 33% avgL -1.53% | CAGR +27.8% Sh 1.34 DD -22.5% | 19-21 +45.3% 22-23 +23.7% 24-26 +17.3% | 740 1/3 P 8% fail | whole-book no
+  BM_LIN_SK RANK       n 3779 win 33% avgL -1.63% | CAGR +23.2% Sh 1.15 DD -26.9% | 19-21 +39.2% 22-23 +20.6% 24-26 +12.8% | 740 0/3 P 1% fail | whole-book no
+  BM_LIN_SK BLEND      n 3809 win 33% avgL -1.58% | CAGR +23.6% Sh 1.16 DD -23.3% | 19-21 +41.4% 22-23 +18.2% 24-26 +13.7% | 740 0/3 P 0% fail | whole-book no
+  BM_LIN_SK R6+        n 3752 win 33% avgL -1.58% | CAGR +24.5% Sh 1.23 DD -23.4% | 19-21 +41.7% 22-23 +20.2% 24-26 +14.2% | 740 0/3 P 2% fail | whole-book no
+  BM_HGB_SK RANK       n 3825 win 32% avgL -1.62% | CAGR +21.3% Sh 1.05 DD -25.1% | 19-21 +40.1% 22-23 +21.1% 24-26 +7.4% | 740 1/3 P 0% fail | whole-book no
+  BM_HGB_SK BLEND      n 3829 win 32% avgL -1.58% | CAGR +22.5% Sh 1.13 DD -24.3% | 19-21 +43.1% 22-23 +18.6% 24-26 +9.8% | 740 0/3 P 0% fail | whole-book no
+  BM_HGB_SK R6+        n 3764 win 32% avgL -1.57% | CAGR +25.4% Sh 1.21 DD -24.9% | 19-21 +49.3% 22-23 +19.6% 24-26 +11.8% | 740 1/3 P 0% fail | whole-book no
+  BMATR_LIN_SK RANK    n 3562 win 32% avgL -1.55% | CAGR +23.2% Sh 1.17 DD -23.0% | 19-21 +37.2% 22-23 +24.0% 24-26 +11.8% | 740 1/3 P 2% fail | whole-book no
+  BMATR_LIN_SK BLEND   n 3665 win 32% avgL -1.52% | CAGR +28.0% Sh 1.34 DD -22.6% | 19-21 +39.6% 22-23 +24.3% 24-26 +21.4% | 740 1/3 P 7% fail | whole-book no
+  BMATR_LIN_SK R6+     n 3659 win 32% avgL -1.54% | CAGR +25.1% Sh 1.27 DD -25.5% | 19-21 +37.3% 22-23 +19.7% 24-26 +19.1% | 740 0/3 P 3% fail | whole-book no
+  BMATR_HGB_SK RANK    n 3609 win 32% avgL -1.54% | CAGR +25.3% Sh 1.30 DD -26.6% | 19-21 +40.2% 22-23 +28.5% 24-26 +11.9% | 740 1/3 P 7% fail | whole-book no
+  BMATR_HGB_SK BLEND   n 3704 win 33% avgL -1.52% | CAGR +30.1% Sh 1.40 DD -24.3% | 19-21 +46.8% 22-23 +19.8% 24-26 +24.6% | 740 0/3 P 9% fail | whole-book no
+  BMATR_HGB_SK R6+     n 3678 win 33% avgL -1.53% | CAGR +31.0% Sh 1.44 DD -25.1% | 19-21 +47.4% 22-23 +20.5% 24-26 +25.8% | 740 0/3 P 22% fail | whole-book no
+  RM_LIN_SK RANK       n 3700 win 33% avgL -1.51% | CAGR +26.0% Sh 1.36 DD -22.5% | 19-21 +44.8% 22-23 +16.4% 24-26 +18.4% | 740 0/3 P 13% fail | whole-book no
+  RM_LIN_SK BLEND      n 3770 win 33% avgL -1.51% | CAGR +28.7% Sh 1.38 DD -23.1% | 19-21 +35.4% 22-23 +21.1% 24-26 +28.6% | 740 1/3 P 9% fail | whole-book no
+  RM_LIN_SK R6+        n 3780 win 33% avgL -1.51% | CAGR +25.5% Sh 1.27 DD -28.0% | 19-21 +38.9% 22-23 +17.2% 24-26 +20.8% | 740 0/3 P 4% fail | whole-book no
+  RM_HGB_SK RANK       n 3731 win 32% avgL -1.53% | CAGR +23.9% Sh 1.18 DD -29.1% | 19-21 +34.4% 22-23 +18.4% 24-26 +19.4% | 740 0/3 P 2% fail | whole-book no
+  RM_HGB_SK BLEND      n 3774 win 32% avgL -1.51% | CAGR +28.7% Sh 1.35 DD -25.1% | 19-21 +45.2% 22-23 +20.7% 24-26 +21.5% | 740 0/3 P 6% fail | whole-book no
+  RM_HGB_SK R6+        n 3795 win 32% avgL -1.51% | CAGR +26.5% Sh 1.31 DD -27.9% | 19-21 +47.0% 22-23 +16.4% 24-26 +18.1% | 740 0/3 P 2% fail | whole-book no

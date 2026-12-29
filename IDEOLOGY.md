@@ -6298,3 +6298,17 @@ Skew history: 879 (put skew level up -> more 15m jumps 7/7 yrs; call skew level 
  high = put-skewed), DSKWP (5-day skew change, low = toward calls), PCVP (put-heavy volume), CHMP (charm).
 (3) BOOKS: R6 (reference); for HP_LIN, HP_HGB, BM_LIN, BMATR_LIN: RANK, BLEND (score rank + RATIO rank) and R6+ (rank RATIO + rank SKWP + score rank, equal weights).
 PASS: verdict vs LIVE, and Rey's whole-book rule (880): Sharpe up, CAGR not lower, max DD not worse; an era containing 2022 may be worse. Many variants: one narrow pass is chance-level.
+914c RESULTS (xs/report_914c_clean_skew.py, log alongside; 17,028 candidates after dropping the 4 bad prints).
+ CLEAN RE-RUN: the contamination barely mattered (HP_LIN RANK +24.0% vs +23.7%, BM_HGB RANK +20.6% vs +21.8%); every 914 / 914b book still FAILS. Random same-bar order (clean):
+  median +26.1%, 5-95% +20.8 to +30.8%, max +32.2% vs LIVE +33.7%: RATIO beats all 30 random orders; the model orders sit inside the random band (+19.4% to +31.2%).
+ SKEW / OPTIONS per flip (top vs bottom third, own-history pct): put-skewed level +0.42% vs +0.32%; skew change toward calls +0.62% vs +0.22% (confirms 872 / 875); put-heavy volume
+  +0.41% vs +0.26%; charm +0.39% vs +0.31%. None changes NEVER-WORKED by more than 3 pts.
+ Adding them to the models: per-flip skill unchanged (HP_LIN AUC 0.539 -> 0.551 / 0.541 -> 0.535; BM_LIN Spearman 0.280 -> 0.264 / 0.263 -> 0.253). Books with skew FAIL (+21.0% to
+  +31.0%; best BMATR_HGB_SK R6+ +31.0% Sh 1.44).
+ R6 (ratio + put-skewed, 881b's BETTER OVERALL) in THIS harness: +30.7% Sh 1.49 DD -22.4% vs LIVE +33.7% / 1.56 / -23.0% -> does not replicate here. 881b used the live harness (one
+  slot per name, 8% breaker, marked-daily DD); the 905 harness has neither, so this is a harness difference to reconcile before reading it as a reversal.
+ LIVE + equal-risk sizing: +34.4% Sh 1.61 DD -22.5% (exit-booked) -> BETTER by Rey's whole-book rule (Sharpe up, CAGR not lower, DD not worse), 740 FAIL (2/3 eras, P 69%);
+  24-26 +26.7% vs +31.7%.
+ READ: the options ratio is the same-bar selector and nothing here (order flow, entropy, volatility, skew, rolling ML) chooses better among same-bar flips. The new models' skill is
+  ACROSS flips (which ones run): use for the expected-move / big-move signal and discretionary entries, not for the book's order. Volatility helps the book as SIZING (equal risk 914c,
+  vol-managed 913 C5), both just short of the 740 bar.
