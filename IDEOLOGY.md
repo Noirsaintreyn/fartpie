@@ -6156,3 +6156,10 @@ H = Shannon entropy of the last 40 RTH 15m log returns in 10 bins / log(10), at 
  B2 Rey's overlay rule: HIGH at 0.5x on the 15m track and both tracks (905 harness, verdict).
  B3 options: TOP fifth 15m flips, 2-4 day calls with the +1.5 / +1.0 ATR targets (909d), LOW vs all; same pass rule as 909e.
 PASS B1: t >= 2 in the declared direction (LOW better), same sign in both halves.
+910b RESULTS (xs/report_910b_entropy_flips.py, log alongside; 67% of book candidates are LOW on 15m stock bars vs 40% of NQ 5m bars).
+ B1 how far PASSES, return does not: 15m MFE LOW +1.00 vs HIGH +0.90 ATR (t 2.50, train +0.07, test +0.12); 1h +1.55 vs +1.35 (t 2.87, train +0.34, test +0.16). Return at the vector exit:
+  15m +0.26% vs +0.22% (t 0.51), 1h +0.49% vs +0.17% (t 1.80, train +0.75%, test +0.22%), taken trades +0.34% vs +0.39%. FAIL on return.
+ B2 HIGH entropy at 0.5x: 15m CAGR +29.7% Sharpe 1.48, both tracks +29.5% / 1.50 vs LIVE +33.7% / 1.56, eras 1/3 FAIL.
+ B3 options: LOW alone does nothing (D-ATM VT1.5 -7.8% vs -7.6%). Extra print (combination, not the declared B3 test): LOW + EM/IV top third, D-ATM VT1.5: conservative +5.5%, neutral +19.2%,
+  win 33%, n 479, train +3.0%, test +7.9%, eras -8 / +10 / +23 / -2 / +6% (3 of 5 -> fails the 4-of-5 bar); VT1.0 +2.2% (train -7.4%). Best options read so far, a lead only: it is the
+  product of several filters tried in a row.
