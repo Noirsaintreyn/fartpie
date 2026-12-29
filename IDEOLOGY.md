@@ -6399,3 +6399,18 @@ COMBINED: rolling 12-month HGB (monthly refit, point in time) on CHOP and on JUM
   order flow flip bar 1.00 vs 0.91, 4-bar 0.66 vs 0.67, entropy-20 0.74 vs 0.83, above VWAP 2.4 vs 2.3 ATR, above EMA20 2.9 vs 2.8, bear phase 21 vs 18 bars).
  READ: the reads tilt chop vs jump by a few points one at a time, but together they say nothing that stop distance and time of day don't already say. A long bear phase before the flip
   is the one read that adds win rate AND return at equal stop distance.
+
+## Report 918 (Dec 29 2026): higher-timeframe vector REJECTIONS, and whether implied vol / gamma make them better - DECLARED BEFORE RESULTS
+Rey: "my best trades were rejections from the high-timeframe vector, not even the flip"; "you had my data to backtest if IV helps, then we can use the Webull API to pull live."
+BARS: daily and 4h (09:30-13:30, 13:30-16:00) built from the cached 15m RTH bars, 53 stocks, 2018 -> 2026-10; Rey's vector (vector_pine) on each.
+REJECTION (bull regime): bar i with the regime bull at i-1 and i, low <= vector level(i-1) + 0.25 ATR(i-1), close > vector level(i-1). Buy that close; sell at the close of the bar that
+ flips the regime (the vector exit). All rejections counted (day-clustered t) and the FIRST rejection of each bull phase reported separately. BASELINE: the bull flips, same bars.
+OUTCOMES (Rey's order): WIN (return > 0), PEAK (highest gain before the exit), RETURN.
+READS at the prior close (options from Rey's data):
+ IV ZONE: the vector level within 0.5 daily ATR of an implied 1-sigma low (weekly: last Friday close x (1 - ATM IV x sqrt(5/252)); monthly: last month-end close x (1 - IV x sqrt(21/252)));
+  ATM IV = 30-day ATM from the ThetaData chains (skew872, 38 names). IV RANK (own 252 days, high better), VRP = IV - 20d realized (rich better), skew RR25 (put-skewed better).
+ GAMMA: net GEX sign from opt_feat_seed (positive gamma better: dealers dampen moves, supports hold) and PUT WALL: the largest put open-interest strike (<= 45 DTE, within 15%) within
+  0.5 daily ATR of the vector level (ThetaData chains, 23 names; strikes converted to split-adjusted prices).
+ Non-options confluence for comparison: anchored VWAP (quarter, month, last daily flip) within 0.5 daily ATR; a 5-bar daily pivot low within 0.5 ATR; a prior vector level within 0.5 ATR.
+TESTS: rejections vs flips per timeframe; each read yes vs no (IV rank / VRP: top vs bottom third), day-clustered t, train 2019-21 / test 2018 + 2022+, eras.
+PASS per read: WIN difference t >= 2 in the declared direction with the same sign in both halves; peak and return reported in that order.
