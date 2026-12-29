@@ -6179,3 +6179,12 @@ MODEL: per rung, L2 logistic regression, refit monthly on the most recent 3,000 
 TARGET: k* = argmax_k [P_k x k - (1 - P_k) x 0.5] (expected ATRs); trade only when that value > 0.
 PASS: (1) state model Brier skill > 0 vs the base rate on the 1.0 and 1.5 rungs in train 2019-21 AND test 2018 + 2022+; (2) above the volatility-only model on those rungs; (3) options with the
  per-flip k* target and the -0.5 ATR stop (D-ATM, W-ATM; 909 pricing) on EV > 0 flips: conservative mean > 0 in train and test, >= 4 of 5 eras, above fixed VT1.5 on the same flips.
+911 RESULTS (xs/report_911_state_target.py build, 911b_ladder.log; 13,278 flips, 11,682 out of sample from 2019-03; HMM volatile state > 50% on 10.9% of QQQ bars).
+ Base hit rates before the -0.5 ATR stop by the 2-4 day expiry: +0.5 ATR 50%, +1 29%, +1.5 16%, +2 9%, +3 3%.
+ (1) FAIL: state model Brier skill vs base rate +1.0 rung -0.012 (train -0.010, test -0.013), +1.5 -0.006 (-0.003 / -0.007); AUC 0.50 / 0.53. (2) FAIL: no better than volatility-only
+  (-0.003 / -0.002). Only the far rungs carry skill: +2 ATR +0.002 (AUC 0.56), +3 ATR +0.014 (train +0.000, test +0.024, AUC 0.62; 25-26 -0.023). Last fit leans on volatility (ATRP +0.50,
+  YZ20 -0.41); HMM, Hurst, entropy, VWAP terms all |coef| <= 0.13.
+ Per-flip target k* (stock side, realised ATRs a trade): state k* +0.034 vs fixed +1.5 +0.062 on the same flips (k* is +0.5 ATR 87% of the time); TOP & EV > 0 +0.002 vs -0.016; vol-only and
+  base k* no better. (3) options at k* NOT RUN: the stock-side k* is already worse than the fixed target it would be judged against (declared test left undone, reason logged).
+ READ: whether a flip reaches +0.5 .. +1.5 ATR before a -0.5 ATR stop is not predictable from market state at the flip; the predictable part is the TAIL (+2 / +3 ATR runners), and that is
+  mostly volatility. A runner bet (P(+3 ATR) ranking -> cheap OTM calls) is the angle the data points to.

@@ -1,0 +1,27 @@
+flips 13278 (2018-03 .. 2026-09); coverage: H10 100%, PE64 100%, HURST 100%, VWAPD 100%, VWAPS 100%, lATRP 100%, lYZ 100%, lRVR 100%, lS1 79%, lS2 100%, f 100%, lFVOL 100%, Q_PVOL 96%, Q_PCALM 96%, Q_H10 100%, Q_HURST 100%, Q_VWAPD 100%
+base hit rates (target before the -0.5 ATR stop, by the 2-4 day expiry): +0.5 ATR 50% | +1.0 ATR 29% | +1.5 ATR 16% | +2.0 ATR 9% | +3.0 ATR 3%
+out-of-sample flips 11682 from 2019-03
+
+LADDER: Brier skill vs the rolling base rate (state | vol-only), AUC state; train / test / eras
+  +0.5 ATR: state -0.011 (train -0.008 test -0.013) | vol-only -0.004 (train -0.003 test -0.004) | AUC 0.495 | eras 18-19 -0.007 20-21 -0.008 22 -0.015 23-24 -0.012 25-26 -0.014
+  +1.0 ATR: state -0.012 (train -0.010 test -0.013) | vol-only -0.003 (train -0.002 test -0.004) | AUC 0.499 fail | eras 18-19 -0.007 20-21 -0.011 22 -0.004 23-24 -0.016 25-26 -0.014
+  +1.5 ATR: state -0.006 (train -0.003 test -0.007) | vol-only -0.002 (train -0.001 test -0.003) | AUC 0.529 fail | eras 18-19 +0.001 20-21 -0.005 22 +0.007 23-24 -0.006 25-26 -0.017
+  +2.0 ATR: state +0.002 (train +0.001 test +0.002) | vol-only -0.002 (train -0.001 test -0.002) | AUC 0.558 | eras 18-19 +0.002 20-21 +0.001 22 +0.014 23-24 +0.009 25-26 -0.015
+  +3.0 ATR: state +0.014 (train +0.000 test +0.024) | vol-only -0.002 (train -0.001 test -0.003) | AUC 0.622 | eras 18-19 +0.003 20-21 -0.001 22 +0.006 23-24 +0.050 25-26 -0.023
+
+last-fit coefficients, +1.5 rung (standardised): lATRP +0.50 lYZ -0.41 Q_HURST +0.13 lRVR +0.11 f -0.11 Q_VWAPD -0.09 Q_H10 -0.08 PE64 +0.07 H10 +0.07 lS1 -0.06 HURST -0.06 Q_PCALM -0.06 lS2 +0.04 Q_PVOL -0.04 VWAPD +0.02 lFVOL +0.01 VWAPS +0.01
+
+STOCK SIDE, per-flip target (realised ATRs a trade: target, -0.5 stop, or the expiry close):
+  all flips, fixed +1.5          +0.062 ATR | train +0.069 test +0.058
+  state k* all flips     n 11682 +0.034 ATR (fixed 1.5 on same +0.062) | train +0.031 test +0.036 | k* mix 0.5:87% 1.0:9% 1.5:2% 2.0:1% 3.0:1%
+  state k* EV > 0        n  6739 +0.031 ATR (fixed 1.5 on same +0.056) | train +0.038 test +0.028 | k* mix 0.5:82% 1.0:13% 1.5:3% 2.0:1% 3.0:2%
+  state k* TOP fifth     n  1696 +0.015 ATR (fixed 1.5 on same +0.027) | train +0.030 test +0.004 | k* mix 0.5:83% 1.0:13% 1.5:4% 2.0:0% 3.0:0%
+  state k* TOP & EV > 0  n   803 +0.002 ATR (fixed 1.5 on same -0.016) | train +0.068 test -0.040 | k* mix 0.5:73% 1.0:19% 1.5:7% 2.0:0% 3.0:0%
+  vol   k* all flips     n 11682 +0.030 ATR (fixed 1.5 on same +0.062) | train +0.029 test +0.031 | k* mix 0.5:98% 1.0:2% 1.5:0% 2.0:0% 3.0:0%
+  vol   k* EV > 0        n  6068 +0.025 ATR (fixed 1.5 on same +0.059) | train +0.036 test +0.020 | k* mix 0.5:98% 1.0:2% 1.5:0% 2.0:0% 3.0:0%
+  vol   k* TOP fifth     n  1696 +0.012 ATR (fixed 1.5 on same +0.027) | train +0.023 test +0.004 | k* mix 0.5:90% 1.0:10% 1.5:0% 2.0:0% 3.0:0%
+  vol   k* TOP & EV > 0  n   697 -0.003 ATR (fixed 1.5 on same -0.025) | train +0.047 test -0.027 | k* mix 0.5:87% 1.0:13% 1.5:0% 2.0:0% 3.0:0%
+  base  k* all flips     n 11682 +0.030 ATR (fixed 1.5 on same +0.062) | train +0.028 test +0.031 | k* mix 0.5:100% 1.0:0% 1.5:0% 2.0:0% 3.0:0%
+  base  k* EV > 0        n  5029 +0.019 ATR (fixed 1.5 on same +0.037) | train -0.009 test +0.025 | k* mix 0.5:100% 1.0:0% 1.5:0% 2.0:0% 3.0:0%
+  base  k* TOP fifth     n  1696 +0.007 ATR (fixed 1.5 on same +0.027) | train +0.023 test -0.004 | k* mix 0.5:100% 1.0:0% 1.5:0% 2.0:0% 3.0:0%
+  base  k* TOP & EV > 0  n   646 +0.007 ATR (fixed 1.5 on same +0.002) | train +0.071 test -0.012 | k* mix 0.5:100% 1.0:0% 1.5:0% 2.0:0% 3.0:0%
