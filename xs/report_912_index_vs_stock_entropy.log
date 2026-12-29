@@ -1,0 +1,61 @@
+QQQ 15m: 57106 bars, LOW share 63%, corr(H, max|r| / mean|r| in the window) -0.94
+SPY 15m: 56118 bars, LOW share 61%, corr(H, max|r| / mean|r| in the window) -0.94
+stocks 54
+
+T2 book candidates 17032: with QQQ H 67%, stock H 67%; QQQ LOW share 68%, stock LOW share 67%, corr(H_QQQ, H_stock) +0.31
+  T2 15m track, index QQQ (fixed 0.8 cut)
+    ret: LOWi coef -0.09% t -0.63 (raw diff train -0.62% test +0.08%) fail | eras 18-19 +0.03% 20-21 -0.64% 22 -0.28% 23-24 +0.27% 25-26 +0.04% || LOWs coef +0.07% t  0.73 (raw diff train -0.20% test +0.14%) fail | eras 18-19 -0.30% 20-21 -0.18% 22 -0.12% 23-24 +0.14% 25-26 +0.26%
+      2x2 (index, stock) -> idx HIGH stk HIGH +0.26% n 1209 | idx HIGH stk LOW +0.34% n 1464 | idx LOW stk HIGH +0.18% n 1543 | idx LOW stk LOW +0.24% n 4096
+    mfe_atr: LOWi coef -0.03 t -0.60 (raw diff train -0.19 test +0.04) fail | eras 18-19 -0.45 20-21 -0.17 22 -0.09 23-24 +0.15 25-26 -0.02 || LOWs coef +0.11 t  2.79 (raw diff train +0.07 test +0.12) PASS | eras 18-19 -0.20 20-21 +0.10 22 -0.03 23-24 +0.14 25-26 +0.17
+      2x2 (index, stock) -> idx HIGH stk HIGH +0.91 n 1209 | idx HIGH stk LOW +1.03 n 1464 | idx LOW stk HIGH +0.88 n 1543 | idx LOW stk LOW +0.99 n 4096
+    win: LOWi coef -0.4% t -0.22 (raw diff train -5.7% test +1.7%) fail | eras 18-19 -7.2% 20-21 -5.7% 22 -2.9% 23-24 +2.4% 25-26 +2.7% || LOWs coef +2.4% t  2.04 (raw diff train +1.0% test +2.8%) PASS | eras 18-19 -1.7% 20-21 +1.3% 22 -2.9% 23-24 +4.8% 25-26 +2.8%
+      2x2 (index, stock) -> idx HIGH stk HIGH +30.3% n 1209 | idx HIGH stk LOW +32.0% n 1464 | idx LOW stk HIGH +29.2% n 1543 | idx LOW stk LOW +32.0% n 4096
+  T2 15m track, index QQQ, secondary cut (own trailing-12m bottom third)
+    ret: L2_idx coef -0.01% t -0.05 (raw diff train -0.58% test +0.16%) fail | eras 18-19 +0.10% 20-21 -0.65% 22 +0.80% 23-24 +0.10% 25-26 +0.05% || L2_stk coef +0.02% t  0.20 (raw diff train -0.46% test +0.15%) fail | eras 18-19 -0.26% 20-21 -0.48% 22 +0.06% 23-24 +0.22% 25-26 +0.16%
+      2x2 (index, stock) -> idx HIGH stk HIGH +0.22% n 3604 | idx HIGH stk LOW +0.33% n 1460 | idx LOW stk HIGH +0.30% n 1602 | idx LOW stk LOW +0.20% n 1646
+    mfe_atr: L2_idx coef -0.01 t -0.23 (raw diff train -0.26 test +0.08) fail | eras 18-19 -0.12 20-21 -0.28 22 +0.23 23-24 +0.03 25-26 +0.08 || L2_stk coef +0.08 t  1.92 (raw diff train -0.06 test +0.12) fail | eras 18-19 -0.19 20-21 -0.04 22 +0.04 23-24 +0.21 25-26 +0.08
+      2x2 (index, stock) -> idx HIGH stk HIGH +0.93 n 3604 | idx HIGH stk LOW +1.05 n 1460 | idx LOW stk HIGH +0.95 n 1602 | idx LOW stk LOW +0.98 n 1646
+  T2 15m track, index SPY (fixed 0.8 cut)
+    ret: LOWi coef -0.11% t -0.74 (raw diff train -0.36% test -0.03%) fail | eras 18-19 +0.44% 20-21 -0.41% 22 +0.23% 23-24 -0.06% 25-26 -0.09% || LOWs coef +0.05% t  0.59 (raw diff train -0.20% test +0.12%) fail | eras 18-19 -0.30% 20-21 -0.18% 22 -0.12% 23-24 +0.14% 25-26 +0.23%
+      2x2 (index, stock) -> idx HIGH stk HIGH +0.19% n 1248 | idx HIGH stk LOW +0.41% n 1607 | idx LOW stk HIGH +0.26% n 1465 | idx LOW stk LOW +0.20% n 3870
+    mfe_atr: LOWi coef -0.03 t -0.56 (raw diff train -0.10 test +0.01) fail | eras 18-19 +0.05 20-21 -0.11 22 +0.08 23-24 -0.01 25-26 -0.00 || LOWs coef +0.11 t  2.67 (raw diff train +0.07 test +0.12) PASS | eras 18-19 -0.20 20-21 +0.10 22 -0.03 23-24 +0.14 25-26 +0.16
+      2x2 (index, stock) -> idx HIGH stk HIGH +0.88 n 1248 | idx HIGH stk LOW +1.05 n 1607 | idx LOW stk HIGH +0.92 n 1465 | idx LOW stk LOW +0.98 n 3870
+    win: LOWi coef +0.8% t  0.48 (raw diff train -1.1% test +1.6%) fail | eras 18-19 +2.9% 20-21 -1.4% 22 +5.6% 23-24 +0.4% 25-26 +1.2% || LOWs coef +2.0% t  1.66 (raw diff train +1.0% test +2.6%) fail | eras 18-19 -1.7% 20-21 +1.3% 22 -2.9% 23-24 +4.8% 25-26 +2.3%
+      2x2 (index, stock) -> idx HIGH stk HIGH +28.4% n 1248 | idx HIGH stk LOW +32.2% n 1607 | idx LOW stk HIGH +31.0% n 1465 | idx LOW stk LOW +31.8% n 3870
+  T2 1h track, index QQQ (fixed 0.8 cut)
+    ret: LOWi coef +0.39% t  1.62 (raw diff train +0.21% test +0.50%) fail | eras 18-19 -3.08% 20-21 +0.27% 22 -0.18% 23-24 +0.63% 25-26 +0.60% || LOWs coef +0.24% t  1.43 (raw diff train +0.75% test +0.20%) fail | eras 18-19 +0.58% 20-21 +0.74% 22 -0.56% 23-24 +0.19% 25-26 +0.44%
+      2x2 (index, stock) -> idx HIGH stk HIGH +0.10% n 430 | idx HIGH stk LOW +0.08% n 554 | idx LOW stk HIGH +0.22% n 555 | idx LOW stk LOW +0.62% n 1605
+    mfe_atr: LOWi coef +0.05 t  0.61 (raw diff train -0.06 test +0.13) fail | eras 18-19 -1.62 20-21 -0.06 22 -0.11 23-24 +0.27 25-26 +0.07 || LOWs coef +0.18 t  2.65 (raw diff train +0.34 test +0.16) PASS | eras 18-19 +0.12 20-21 +0.34 22 -0.15 23-24 +0.22 25-26 +0.19
+      2x2 (index, stock) -> idx HIGH stk HIGH +1.38 n 430 | idx HIGH stk LOW +1.46 n 554 | idx LOW stk HIGH +1.33 n 555 | idx LOW stk LOW +1.58 n 1605
+    win: LOWi coef +2.0% t  0.77 (raw diff train +2.0% test +3.0%) fail | eras 18-19 -29.1% 20-21 +1.6% 22 -7.5% 23-24 +4.8% 25-26 +3.9% || LOWs coef +4.1% t  2.28 (raw diff train +7.3% test +3.7%) PASS | eras 18-19 +4.2% 20-21 +6.9% 22 -6.4% 23-24 +4.0% 25-26 +6.3%
+      2x2 (index, stock) -> idx HIGH stk HIGH +34.7% n 430 | idx HIGH stk LOW +35.6% n 554 | idx LOW stk HIGH +33.5% n 555 | idx LOW stk LOW +39.4% n 1605
+  T2 1h track, index QQQ, secondary cut (own trailing-12m bottom third)
+    ret: L2_idx coef +0.17% t  0.72 (raw diff train +0.55% test +0.11%) fail | eras 18-19 -0.78% 20-21 +0.66% 22 +0.44% 23-24 +0.08% 25-26 +0.03% || L2_stk coef -0.03% t -0.17 (raw diff train +0.41% test -0.08%) fail | eras 18-19 +0.29% 20-21 +0.40% 22 -0.64% 23-24 -0.08% 25-26 +0.08%
+      2x2 (index, stock) -> idx HIGH stk HIGH +0.29% n 1302 | idx HIGH stk LOW +0.38% n 629 | idx LOW stk HIGH +0.60% n 577 | idx LOW stk LOW +0.39% n 636
+    mfe_atr: L2_idx coef -0.02 t -0.19 (raw diff train +0.13 test +0.00) fail | eras 18-19 -0.26 20-21 +0.13 22 +0.12 23-24 -0.04 25-26 +0.01 || L2_stk coef +0.14 t  1.76 (raw diff train +0.37 test +0.09) fail | eras 18-19 +0.27 20-21 +0.37 22 -0.12 23-24 +0.13 25-26 +0.14
+      2x2 (index, stock) -> idx HIGH stk HIGH +1.41 n 1302 | idx HIGH stk LOW +1.63 n 629 | idx LOW stk HIGH +1.47 n 577 | idx LOW stk LOW +1.51 n 636
+  T2 1h track, index SPY (fixed 0.8 cut)
+    ret: LOWi coef +0.25% t  0.94 (raw diff train +0.82% test +0.15%) fail | eras 18-19 -1.82% 20-21 +0.93% 22 +0.58% 23-24 -0.19% 25-26 +0.31% || LOWs coef +0.28% t  1.59 (raw diff train +0.75% test +0.22%) fail | eras 18-19 +0.58% 20-21 +0.74% 22 -0.56% 23-24 +0.19% 25-26 +0.49%
+      2x2 (index, stock) -> idx HIGH stk HIGH +0.04% n 452 | idx HIGH stk LOW +0.33% n 582 | idx LOW stk HIGH +0.30% n 522 | idx LOW stk LOW +0.57% n 1534
+    mfe_atr: LOWi coef +0.04 t  0.38 (raw diff train +0.23 test +0.02) fail | eras 18-19 -1.04 20-21 +0.26 22 +0.02 23-24 -0.07 25-26 +0.11 || LOWs coef +0.20 t  2.70 (raw diff train +0.34 test +0.17) PASS | eras 18-19 +0.12 20-21 +0.34 22 -0.15 23-24 +0.22 25-26 +0.21
+      2x2 (index, stock) -> idx HIGH stk HIGH +1.34 n 452 | idx HIGH stk LOW +1.53 n 582 | idx LOW stk HIGH +1.37 n 522 | idx LOW stk LOW +1.57 n 1534
+    win: LOWi coef +1.3% t  0.44 (raw diff train +5.1% test +1.1%) fail | eras 18-19 -20.5% 20-21 +5.3% 22 -0.6% 23-24 +2.7% 25-26 -1.3% || LOWs coef +4.4% t  2.37 (raw diff train +7.3% test +4.0%) PASS | eras 18-19 +4.2% 20-21 +6.9% 22 -6.4% 23-24 +4.0% 25-26 +6.9%
+      2x2 (index, stock) -> idx HIGH stk HIGH +33.0% n 452 | idx HIGH stk LOW +38.0% n 582 | idx LOW stk HIGH +34.9% n 522 | idx LOW stk LOW +38.9% n 1534
+T2 SIZE GATE
+  LIVE                                     trades 3751 | CAGR +33.7% Sharpe 1.56 maxDD -23.0% | 19-21 +48.1% 22-23 +20.7% 24-26 +31.7%
+  QQQ HIGH entropy 0.5x, 15m track         trades 3751 | CAGR +27.1% Sharpe 1.45 maxDD -24.4% | 19-21 +35.8% 22-23 +16.6% 24-26 +27.8% | eras 0/3 P 3% -> fail
+  QQQ HIGH and stock HIGH 0.5x, 15m track  trades 3751 | CAGR +31.5% Sharpe 1.50 maxDD -24.7% | 19-21 +43.1% 22-23 +17.6% 24-26 +32.4% | eras 1/3 P 5% -> fail
+
+T3 stock 15m channel breaks: 147826 fresh breaks, 100% resolved within 40 bars, held 49.3%
+  T3 LONG breaks (up): n 79594, held 49.4%
+    held: LOWi coef -0.2% t -0.27 (raw diff train -1.1% test +0.3%) fail | eras 18-19 +0.2% 20-21 -0.7% 22 -0.9% 23-24 +0.6% 25-26 +0.1% || LOWs coef +0.2% t  0.48 (raw diff train +1.9% test -0.7%) fail | eras 18-19 +0.2% 20-21 +2.4% 22 -0.7% 23-24 -0.5% 25-26 -0.5%
+      2x2 (index, stock) -> idx HIGH stk HIGH +49.6% n 12840 | idx HIGH stk LOW +49.4% n 14023 | idx LOW stk HIGH +49.0% n 15108 | idx LOW stk LOW +49.5% n 37623
+   secondary cut (own trailing-12m bottom third)
+    held: L2_idx coef -0.1% t -0.18 (raw diff train +0.1% test -0.0%) fail | eras 18-19 -1.5% 20-21 +0.4% 22 -1.7% 23-24 +0.7% 25-26 +1.1% || L2_stk coef +0.7% t  1.51 (raw diff train +2.5% test -0.3%) fail | eras 18-19 +0.6% 20-21 +3.0% 22 -1.3% 23-24 +0.1% 25-26 +0.0%
+      2x2 (index, stock) -> idx HIGH stk HIGH +49.1% n 32351 | idx HIGH stk LOW +49.7% n 14389 | idx LOW stk HIGH +48.9% n 14516 | idx LOW stk LOW +49.7% n 15294
+  T3 SHORT breaks (down): n 67975, held 49.3%
+    held: LOWi coef +0.6% t  0.76 (raw diff train +1.8% test +0.3%) fail | eras 18-19 +0.8% 20-21 +0.8% 22 +2.6% 23-24 +1.6% 25-26 -2.1% || LOWs coef +0.4% t  0.79 (raw diff train +0.7% test +0.5%) fail | eras 18-19 -0.2% 20-21 +0.2% 22 +3.2% 23-24 +0.5% 25-26 -0.1%
+      2x2 (index, stock) -> idx HIGH stk HIGH +49.0% n 12218 | idx HIGH stk LOW +48.7% n 11307 | idx LOW stk HIGH +48.9% n 13338 | idx LOW stk LOW +49.8% n 31112
+   secondary cut (own trailing-12m bottom third)
+    held: L2_idx coef +1.6% t  1.99 (raw diff train +2.3% test +1.5%) fail | eras 18-19 +2.5% 20-21 +1.2% 22 +5.3% 23-24 +2.1% 25-26 -2.1% || L2_stk coef +0.6% t  1.11 (raw diff train +1.4% test +0.8%) fail | eras 18-19 +1.6% 20-21 +1.1% 22 +2.8% 23-24 +0.4% 25-26 -0.5%
+      2x2 (index, stock) -> idx HIGH stk HIGH +48.4% n 29025 | idx HIGH stk LOW +49.0% n 11131 | idx LOW stk HIGH +50.0% n 12255 | idx LOW stk LOW +50.6% n 12958

@@ -6202,3 +6202,17 @@ H = Shannon entropy of the last 40 RTH 15m log returns in 10 bins / log(10) (as 
   of a run only. HELD = price reaches 1 x 15m ATR(14) in the break direction before 1 x ATR against (stop first if both in one bar) within 40 bars; unresolved dropped. 2x2 of index H x
   stock H; both dummies in one linear probability model, date-clustered t; halves and eras.
 PASS (T2, T3): the variable's t >= 2 in the declared direction (LOW better) with the same sign in both halves. The answer to Rey is which one passes, and whether both together beat either.
+912 RESULTS (xs/report_912_index_vs_stock_entropy.py and xs/report_912_t1_today.py, logs alongside).
+ What the measure reads: on QQQ / SPY 15m, H correlates -0.94 with max|r| / mean|r| in the 40-bar window. LOW entropy = one or a few bars dominate the recent moves (an impulse);
+  HIGH = moves spread evenly (grind / chop with no impulse). Stock and QQQ H at the flip correlate +0.31.
+ T1 (last 8 sessions, descriptive): Dec 29 QQQ 0% and SPY 0% LOW bars, SMH 6%; the 20-stock median was 45% (NVDA 86%, CRWD 57%, HOOD 53%; PLTR 0%, LRCX 0%, AMZN 4%, AMD 12%).
+  Stocks go quiet with the index (P(stock LOW | QQQ LOW) 45-97% vs 8-39% when QQQ is HIGH; daily quiet share corr +0.51 median). 571 resolved 5m stock channel breaks held 49%,
+  47-51% in every index x stock cell: no split in this small window.
+ T2 book candidates: the STOCK's own entropy carries the signal, the index's adds nothing. 15m track MFE stock LOW +0.11 ATR (t 2.79, train +0.07, test +0.12) PASS, win +2.4 pts
+  (t 2.04) PASS, return +0.07% (t 0.73) fail; index QQQ LOW: MFE -0.03 (t -0.60), return -0.09%, win -0.4% -> FAIL; SPY the same. 1h track: stock MFE +0.18 (t 2.65) PASS, win +4.1 pts
+  (t 2.28) PASS; QQQ return +0.39% (t 1.62, train +0.21%, test +0.50%) fail. Best 1h cell both LOW: return +0.62%, win 39.4%, n 1605 vs both HIGH +0.10%, 34.7%, n 430 (cells only;
+  the index term does not reach t 2). Secondary cut (own trailing-12m bottom third): nothing passes.
+  Size gate: QQQ HIGH 0.5x on the 15m track CAGR +27.1% Sharpe 1.45 vs LIVE +33.7% / 1.56, eras 0/3 FAIL; QQQ and stock both HIGH 0.5x +31.5% / 1.50, 1/3 FAIL.
+ T3 stock 15m channel breaks (147,826; 54 names): held 49.3% overall and 48.7-50.6% in every cell; no variable passes (best: QQQ bottom-third on SHORT breaks +1.6 pts, t 1.99,
+  train +2.3, test +1.5, 25-26 -2.1 -> fail). The NQ 5m entropy result (910) does not carry to raw stock channel breaks on 15m.
+ READ: for a stock trade, check the stock's own tape, not the index's. The index's entropy does not tell you whether a stock break is real.

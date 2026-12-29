@@ -1,0 +1,53 @@
+share of 5m RTH bars with entropy < 0.8 (index columns first)
+        QQQ  SPY  SMH  AAPL  AMD  AMZN  APP  AVGO  COIN  CRWD  GOOGL  HOOD  LRCX  META  MSFT  MU  NFLX  NVDA  ORCL  PLTR  SMCI  TSLA  UBER
+Thu 17   53   53   53    10   53    63   40    60    56    60     51    83    53    79    51  59    13    51    51    64    64    64    32
+Fri 18   49   51   51     9   19     9   69    45    54    71     54    23    53    51    51  59    15    51    24    28    15    65     0
+Mon 21   56   73   51    51    9    56    4    68     3    56     92    83    53    56    51  45    53    54    54    54    53    54    53
+Tue 22   53   72   51    51   51    51    3    53    10    67     58    64    64    40    73  62    63    81    69    21    74    51    40
+Wed 23   62   60   71    71   76    47   31    71    42    59     63    27    71    55    42  71    76    68    54    67    54    55     0
+Thu 24   93   98   58     0   47    93  100    84    81    95     93    40    95    98    93  12   100     5    98    98     0    14     7
+Mon 28   51   59   56    51   60    83   54    15    60    58     53    56    56    64    55  58    73    53    65    55    51    55    74
+Tue 29    0    0    6    40   12     4   52    21    12    57     34    53     0    52    52  53    52    86    25     0    49    22    52
+
+stock median per day: Thu 17 54% Fri 18 48% Mon 21 53% Tue 22 55% Wed 23 57% Thu 24 88% Mon 28 56% Tue 29 45%
+correlation across days, each stock's quiet share vs QQQ's: median +0.51
+
+bar-level: is the stock quiet when QQQ is quiet? (last 8 sessions)
+   tk  stock LOW share  stock LOW | QQQ LOW  stock LOW | QQQ HIGH  corr H
+ AAPL             0.38                 0.58                  0.17    0.43
+  AMD             0.41                 0.70                  0.12    0.88
+ AMZN             0.49                 0.78                  0.19    0.66
+  APP             0.41                 0.55                  0.27    0.11
+ AVGO             0.50                 0.82                  0.19    0.82
+ COIN             0.37                 0.61                  0.14    0.42
+ CRWD             0.64                 0.93                  0.35    0.63
+GOOGL             0.60                 0.97                  0.25    0.67
+ HOOD             0.55                 0.71                  0.39    0.58
+ LRCX             0.53                 0.96                  0.12    0.90
+ META             0.60                 0.91                  0.29    0.51
+ MSFT             0.57                 0.89                  0.25    0.74
+   MU             0.55                 0.81                  0.28    0.62
+ NFLX             0.53                 0.70                  0.36    0.38
+ NVDA             0.59                 0.83                  0.36    0.82
+ ORCL             0.52                 0.86                  0.19    0.86
+ PLTR             0.45                 0.83                  0.08    0.73
+ SMCI             0.48                 0.72                  0.24    0.76
+ TSLA             0.50                 0.83                  0.17    0.74
+ UBER             0.34                 0.45                  0.23    0.29
+
+stock channel breaks, last 8 sessions, 20 names: 571 resolved, held 49%
+               mean                count          
+S        stock HIGH stock LOW stock HIGH stock LOW
+I                                                 
+QQQ HIGH       0.51      0.48        211        73
+QQQ LOW        0.50      0.47         68       219
+
+by day: QQQ quiet share | stock breaks held
+  Thu Dec 17  QQQ  53% | 110 breaks held 63% (when stock LOW 65% n 68)
+  Fri Dec 18  QQQ  49% |  82 breaks held 50% (when stock LOW 44% n 34)
+  Mon Dec 21  QQQ  56% |  60 breaks held 40% (when stock LOW 30% n 27)
+  Tue Dec 22  QQQ  53% |  59 breaks held 34% (when stock LOW 24% n 33)
+  Wed Dec 23  QQQ  62% |  76 breaks held 46% (when stock LOW 43% n 35)
+  Thu Dec 24  QQQ  93% |  31 breaks held 39% (when stock LOW 35% n 20)
+  Mon Dec 28  QQQ  51% |  65 breaks held 58% (when stock LOW 61% n 28)
+  Tue Dec 29  QQQ   0% |  88 breaks held 45% (when stock LOW 51% n 47)
