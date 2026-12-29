@@ -6188,3 +6188,17 @@ PASS: (1) state model Brier skill > 0 vs the base rate on the 1.0 and 1.5 rungs 
   base k* no better. (3) options at k* NOT RUN: the stock-side k* is already worse than the fixed target it would be judged against (declared test left undone, reason logged).
  READ: whether a flip reaches +0.5 .. +1.5 ATR before a -0.5 ATR stop is not predictable from market state at the flip; the predictable part is the TAIL (+2 / +3 ATR runners), and that is
   mostly volatility. A runner bet (P(+3 ATR) ranking -> cheap OTM calls) is the angle the data points to.
+
+## Report 912 (Dec 29 2026): index entropy vs single-stock entropy - DECLARED BEFORE RESULTS
+Rey, after a day of false breaks: "check the index's entropy vs single stock entropy". Mechanism: a stock break needs buyers to keep lifting it; if the index tape is noisy (no
+ordered flow in the market), the stock's own ordered tape may not be enough, or the reverse (stock-specific flow carries the break whatever the index does). The test is which of the two
+reads separates real from false breaks, and whether they add.
+H = Shannon entropy of the last 40 RTH 15m log returns in 10 bins / log(10) (as 910b). INDEX = QQQ (15m bars built from the cached 5m, RTH, bar start = the stock's bar start); SPY 15m as the
+ second index. LOW = H < 0.8. Secondary cut (scales differ: index and stock bars do not sit at the same entropy level): each series' own trailing-12-month bottom third vs the rest.
+ T1 today / last 10 sessions (descriptive, no pass rule): Yahoo 5m for NQ, QQQ and ~20 large caps; daily share of LOW bars per name, and how far each name's quiet share follows the index's.
+ T2 live book candidates (t713A, same set as 910b): 2x2 of index LOW/HIGH x stock LOW/HIGH; return at the vector exit, MFE in daily ATRs, win rate. Both dummies in one OLS,
+  month-clustered t; train 2019-21 / test 2018 + 2022+; eras. Size gate (905 harness, verdict): index HIGH at 0.5x on the 15m track; both HIGH at 0.5x.
+ T3 stock channel breaks on 15m (the false-break question directly, the 910 setup on stocks): 54 names (SPY excluded), close beyond the prior 40-bar RTH high (long) / low (short), first bar
+  of a run only. HELD = price reaches 1 x 15m ATR(14) in the break direction before 1 x ATR against (stop first if both in one bar) within 40 bars; unresolved dropped. 2x2 of index H x
+  stock H; both dummies in one linear probability model, date-clustered t; halves and eras.
+PASS (T2, T3): the variable's t >= 2 in the declared direction (LOW better) with the same sign in both halves. The answer to Rey is which one passes, and whether both together beat either.
