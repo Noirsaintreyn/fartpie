@@ -6084,3 +6084,14 @@ PASS (worth running): TOP option return per trade > 0 after costs under CONSERVA
   IV), at the vector exit median -53%. Big moves are not fast: peaks >= 4% take a median 53 hours, 2-4% about 24 hours; same-day peaks are mostly under 2%. Same-day vector exits are stock
   losers in 99.8% of cases. READ: options need an exit that keeps the run; the vector exit gives it back. Candidates: a faster vector exit (5m inside the 15m flip; history only for SPY /
   QQQ here) or the expected-move forecast as the profit-take (conflicts with Rey's vector-exit-only rule, needs his OK).
+
+## Report 909d (Dec 29 2026): options on top expected-move 15m flips with volatility / VWAP / Hawkes exits - DECLARED BEFORE RESULTS
+Rey: "No vector exit, we'll do volatility targets unless VWAP or a Hawkes process". Same entries (TOP fifth 15m flips, RTH, 24 names), same contracts (D-ATM 2-4 DTE, W-ATM ~9 DTE, M-ATM ~29 DTE)
+and pricing (neutral / conservative IV, half-spread + $0.65 each side) as 909. No vector exit. Exits, each run on its own, checked on 15m RTH bars after the flip bar:
+ VT0.5 / VT1.0 / VT1.5: take profit at entry + k x daily ATR(14) (prior close), stop at entry - 0.5 x daily ATR (both in one bar = stop; gaps fill at the open).
+ VWAP: exit at the close of the first bar that closes below the session VWAP (RTH, resets daily).
+ HAWKES: 417's 15m up-intensity (event = bar return >= 1 sigma of the last 96 bars with volume >= its 96-bar mean, tau 8 bars), exit when intensity <= 0.25 x its peak since entry (peak >= 1),
+   with the -0.5 ATR volatility stop.
+ VT1.0+VWAP: take profit at +1 ATR or a close below VWAP, whichever first.
+ Any position still open at the option's expiry day close is settled at intrinsic.
+PASS: conservative mean option return per trade > 0 in BOTH train 2019-21 and test 2018 + 2022+ (18 combinations tested: a pass must also hold in at least 4 of 5 eras).
