@@ -6163,3 +6163,19 @@ PASS B1: t >= 2 in the declared direction (LOW better), same sign in both halves
  B3 options: LOW alone does nothing (D-ATM VT1.5 -7.8% vs -7.6%). Extra print (combination, not the declared B3 test): LOW + EM/IV top third, D-ATM VT1.5: conservative +5.5%, neutral +19.2%,
   win 33%, n 479, train +3.0%, test +7.9%, eras -8 / +10 / +23 / -2 / +6% (3 of 5 -> fails the 4-of-5 bar); VT1.0 +2.2% (train -7.4%). Best options read so far, a lead only: it is the
   product of several filters tried in a row.
+
+## Report 911 (Dec 29 2026): market-state model (entropy, HMM, Hurst, VWAP, volatility) for an advanced per-flip target - DECLARED BEFORE RESULTS
+Rey: "half of the levels edge was the ML screener, maybe we model market state - entropy, HMM, Hurst, VWAP, volatility - and find an advanced target". Mechanism: how far a break carries
+before it fails depends on the state it breaks into (ordered vs noisy, persistent vs mean-reverting, calm vs volatile regime, stretched from VWAP or not); a per-flip target set from that
+state should beat one fixed ATR multiple.
+FLIPS: all RTH 15m flips on the 24 optionable names with the expected-move forecast (909, 14,306), each with its 2-4 day expiry (909 D-ATM).
+LADDER: y_k = the stock reaches entry + k x daily ATR before entry - 0.5 ATR and before that expiry's close, k in {0.5, 1, 1.5, 2, 3}.
+STATE at the flip bar close. Stock: Shannon entropy (10 bins, 40 bars), permutation entropy (64), Hurst (aggregated-variance slope over the last 256 15m returns, scales 1-16), session VWAP
+ distance and 4-bar VWAP slope in daily ATRs, ATRP, YZ20, short / long realised vol (16 vs 160 bars), HAR/IV and EM/IV (909e), the expected-move forecast, flip-bar relative volume.
+ Market (QQQ 15m): 3-state Gaussian HMM on 15m returns, refit monthly on the trailing 12 months, FORWARD-FILTERED probability of the most volatile state and of the calmest state (no
+ smoothing, no look-ahead); QQQ Shannon entropy, Hurst and VWAP distance.
+MODEL: per rung, L2 logistic regression, refit monthly on the most recent 3,000 flips whose outcome was known before the month (Rey's rolling-lookback rule; >= 1,500 to start).
+ Controls: rolling base rate; a volatility-only model (ATRP, YZ20, vol ratio, forecast, flip-bar volume).
+TARGET: k* = argmax_k [P_k x k - (1 - P_k) x 0.5] (expected ATRs); trade only when that value > 0.
+PASS: (1) state model Brier skill > 0 vs the base rate on the 1.0 and 1.5 rungs in train 2019-21 AND test 2018 + 2022+; (2) above the volatility-only model on those rungs; (3) options with the
+ per-flip k* target and the -0.5 ATR stop (D-ATM, W-ATM; 909 pricing) on EV > 0 flips: conservative mean > 0 in train and test, >= 4 of 5 eras, above fixed VT1.5 on the same flips.
