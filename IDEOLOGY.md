@@ -6143,3 +6143,16 @@ RULES AS PUBLISHED (unknowns fixed now): RTH 5m bars, indicators per contract (r
 THE QUESTION (Rey: "real or false breaks"): does the entropy filter pick the real breaks? Same channel + chandelier with no filter, H < 0.8, and H >= 0.8. Bins 5 / 20 shown for sensitivity.
 PASS: H < 0.8 minus H >= 0.8 in points per trade > 0 with month-clustered t >= 2, same sign train 2019-21 and test 2018 + 2022+; and the filtered system net positive in both halves. Eras 14-17 /
  18-19 / 20-21 / 22 / 23-24 / 25-26.
+910 RESULTS (xs/report_910_entropy_breakout.py, log alongside; H10 median 0.832, 40% of bars < 0.8). The entropy filter PASSES on NQ 5m: A (flat at 16:00) H<0.8 minus H>=0.8 +2.22 pts a trade,
+ t 2.42, train +3.34 / test +2.78; B (carried) +2.48, t 2.13, train +3.42 / test +3.88; same with 5 or 20 bins. Published system A: 3,767 trades 2014 -> 2026-01, win 35.5%, PF 1.15, +1.83 pts a
+ trade (train +1.82, test +3.15), total +6,888 pts per contract, max DD -1,306 pts, avg hold 50 min; no filter +0.66 a trade (PF 1.06); H>=0.8 -0.39 (PF 0.96). Years: 2014-18 about flat, 2019 +827,
+ 2021 +722, 2022 +1,900, 2024 +2,997, 2025 +55, Jan 2026 -470 (2025-26 longs -4.8 a trade, shorts +3.0). Eras 14-17 +0.1, 18-19 +1.3, 20-21 +1.5, 22 +6.5, 23-24 +5.4, 25-26 -1.2.
+ READ: low Shannon entropy over 40 bars = most returns packed in one or two bins with a few large ones (quiet tape with an impulse), and breaks out of that hold better; it earns in the high-
+ volatility trend years and gave back in 2025 to Jan 2026.
+
+## Report 910b (Dec 29 2026): the same Shannon entropy on the vector flips - real or false breaks - DECLARED BEFORE RESULTS
+H = Shannon entropy of the last 40 RTH 15m log returns in 10 bins / log(10), at the flip bar. LOW = H < 0.8 (the published cut), HIGH = H >= 0.8.
+ B1 live book candidates (t713A, 15m and 1h tracks): return at the vector exit and MFE in daily ATRs, LOW minus HIGH, month-clustered t, train / test, eras.
+ B2 Rey's overlay rule: HIGH at 0.5x on the 15m track and both tracks (905 harness, verdict).
+ B3 options: TOP fifth 15m flips, 2-4 day calls with the +1.5 / +1.0 ATR targets (909d), LOW vs all; same pass rule as 909e.
+PASS B1: t >= 2 in the declared direction (LOW better), same sign in both halves.
