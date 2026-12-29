@@ -1,0 +1,80 @@
+
+ENTROPY (40 bars) - low is better | ALL flips (n 31791)
+  Q1: win 31.3% peak +2.75% (0.79A) ret +0.09% | Q2: win 30.4% peak +2.48% (0.74A) ret +0.10% | Q3: win 29.2% peak +2.40% (0.73A) ret +0.11% | Q4: win 28.4% peak +2.36% (0.69A) ret +0.11% | Q5: win 27.9% peak +2.32% (0.71A) ret +0.15%
+  best-minus-worst fifth win : +3.4 pts (t  3.33) train +0.9 pts test +4.6 pts | eras 18-19 +1.6 pts 20-21 +0.4 pts 22 +1.8 pts 23-24 +5.6 pts 25-26 +6.5 pts
+  best-minus-worst fifth run : +0.43% (t  4.52) train +0.25% test +0.52% | eras 18-19 +0.23% 20-21 +0.28% 22 +0.57% 23-24 +0.41% 25-26 +0.76%
+  best-minus-worst fifth pnl : -0.06% (t -0.68) train -0.20% test +0.02% | eras 18-19 -0.03% 20-21 -0.29% 22 -0.03% 23-24 +0.07% 25-26 +0.07%
+  -> PASS on win rate
+
+ENTROPY (40 bars) - low is better | big-move bot's top fifth (n 6766)
+  Q1: win 35.3% peak +4.43% (0.83A) ret +0.28% | Q2: win 33.8% peak +4.22% (0.78A) ret +0.16% | Q3: win 33.3% peak +4.22% (0.79A) ret +0.30% | Q4: win 31.4% peak +4.82% (0.76A) ret +0.63% | Q5: win 30.1% peak +4.65% (0.78A) ret +0.66%
+  best-minus-worst fifth win : +5.1 pts (t  2.35) train +0.5 pts test +7.5 pts | eras 18-19 +8.1 pts 20-21 -2.4 pts 22 +2.5 pts 23-24 +5.4 pts 25-26 +12.7 pts
+  best-minus-worst fifth run : -0.22% (t -0.64) train -0.41% test -0.15% | eras 18-19 -0.48% 20-21 -0.30% 22 +0.95% 23-24 -1.24% 25-26 +0.15%
+  best-minus-worst fifth pnl : -0.38% (t -1.32) train -0.88% test -0.15% | eras 18-19 -0.34% 20-21 -1.06% 22 +0.35% 23-24 -0.60% 25-26 -0.00%
+  -> PASS on win rate
+
+ORDER FLOW (4 bars) - high is better | ALL flips (n 31791)
+  Q1: win 30.6% peak +2.43% (0.74A) ret +0.06% | Q2: win 27.4% peak +2.20% (0.67A) ret +0.07% | Q3: win 28.0% peak +2.41% (0.70A) ret +0.15% | Q4: win 29.5% peak +2.49% (0.74A) ret +0.11% | Q5: win 32.0% peak +2.83% (0.81A) ret +0.18%
+  best-minus-worst fifth win : +1.4 pts (t  1.42) train -1.3 pts test +2.8 pts | eras 18-19 -0.0 pts 20-21 -1.7 pts 22 +3.5 pts 23-24 +4.4 pts 25-26 +1.4 pts
+  best-minus-worst fifth run : +0.40% (t  3.61) train +0.21% test +0.49% | eras 18-19 -0.09% 20-21 +0.38% 22 +0.48% 23-24 +0.62% 25-26 +0.51%
+  best-minus-worst fifth pnl : +0.11% (t  1.33) train -0.02% test +0.18% | eras 18-19 -0.21% 20-21 +0.06% 22 +0.08% 23-24 +0.28% 25-26 +0.26%
+  -> fail on win rate
+
+ORDER FLOW (4 bars) - high is better | big-move bot's top fifth (n 6766)
+  Q1: win 34.2% peak +4.25% (0.80A) ret +0.28% | Q2: win 30.1% peak +3.93% (0.74A) ret +0.18% | Q3: win 30.8% peak +4.36% (0.72A) ret +0.40% | Q4: win 34.6% peak +4.58% (0.82A) ret +0.46% | Q5: win 35.1% peak +4.91% (0.87A) ret +0.47%
+  best-minus-worst fifth win : +0.9 pts (t  0.43) train -2.6 pts test +2.5 pts | eras 18-19 -4.2 pts 20-21 -3.5 pts 22 -2.6 pts 23-24 +4.2 pts 25-26 +7.6 pts
+  best-minus-worst fifth run : +0.66% (t  1.95) train +0.04% test +0.96% | eras 18-19 -1.19% 20-21 +0.51% 22 +0.74% 23-24 +1.51% 25-26 +1.19%
+  best-minus-worst fifth pnl : +0.19% (t  0.70) train -0.14% test +0.34% | eras 18-19 -1.09% 20-21 +0.13% 22 +0.07% 23-24 +0.72% 25-26 +0.64%
+  -> fail on win rate
+
+ENTROPY fixed cut, ALL flips: < 0.8 n 19947 win 30.2% peak +2.55% ret +0.09% | >= 0.8 n 12582 win 28.0% peak +2.32% ret +0.13%
+
+ENTROPY fixed cut, big-move bot's top fifth: < 0.8 n 4708 win 34.2% peak +4.30% ret +0.24% | >= 0.8 n 2058 win 31.0% peak +4.76% ret +0.67%
+
+ENTROPY 20 bars | ALL flips (n 31791)  [sensitivity]
+  Q1: win 32.9% peak +2.79% (0.81A) ret +0.10% | Q2: win 30.5% peak +2.52% (0.76A) ret +0.14% | Q3: win 28.2% peak +2.41% (0.71A) ret +0.13% | Q4: win 28.0% peak +2.31% (0.69A) ret +0.08% | Q5: win 27.7% peak +2.30% (0.69A) ret +0.12%
+  best-minus-worst fifth win : +5.2 pts (t  5.17) train +4.9 pts test +5.3 pts | eras 18-19 +1.6 pts 20-21 +7.0 pts 22 +2.0 pts 23-24 +5.0 pts 25-26 +8.1 pts
+  best-minus-worst fifth run : +0.49% (t  5.43) train +0.30% test +0.58% | eras 18-19 +0.14% 20-21 +0.45% 22 +0.50% 23-24 +0.51% 25-26 +0.84%
+  best-minus-worst fifth pnl : -0.03% (t -0.38) train -0.10% test +0.01% | eras 18-19 -0.14% 20-21 -0.03% 22 -0.15% 23-24 +0.03% 25-26 +0.09%
+
+ENTROPY 20 bars | big-move bot's top fifth (n 6766)  [sensitivity]
+  Q1: win 35.8% peak +4.37% (0.85A) ret +0.19% | Q2: win 32.9% peak +4.27% (0.78A) ret +0.22% | Q3: win 32.1% peak +4.70% (0.79A) ret +0.64% | Q4: win 31.7% peak +4.48% (0.76A) ret +0.41% | Q5: win 31.7% peak +4.45% (0.77A) ret +0.53%
+  best-minus-worst fifth win : +4.1 pts (t  2.00) train +1.9 pts test +5.2 pts | eras 18-19 -2.5 pts 20-21 +3.5 pts 22 -0.9 pts 23-24 +7.3 pts 25-26 +9.3 pts
+  best-minus-worst fifth run : -0.07% (t -0.25) train -0.61% test +0.18% | eras 18-19 -0.83% 20-21 -0.42% 22 +0.09% 23-24 +0.44% 25-26 +0.25%
+  best-minus-worst fifth pnl : -0.34% (t -1.42) train -0.76% test -0.13% | eras 18-19 -0.80% 20-21 -0.62% 22 -0.47% 23-24 +0.07% 25-26 +0.00%
+
+ENTROPY 80 bars | ALL flips (n 31791)  [sensitivity]
+  Q1: win 30.1% peak +2.56% (0.74A) ret +0.00% | Q2: win 30.2% peak +2.50% (0.75A) ret +0.10% | Q3: win 29.7% peak +2.52% (0.73A) ret +0.18% | Q4: win 29.0% peak +2.42% (0.73A) ret +0.15% | Q5: win 28.2% peak +2.33% (0.71A) ret +0.14%
+  best-minus-worst fifth win : +1.9 pts (t  1.94) train +1.1 pts test +2.3 pts | eras 18-19 +0.2 pts 20-21 +0.2 pts 22 +2.8 pts 23-24 +5.0 pts 25-26 +0.9 pts
+  best-minus-worst fifth run : +0.23% (t  2.76) train -0.04% test +0.36% | eras 18-19 -0.02% 20-21 +0.04% 22 +0.21% 23-24 +0.44% 25-26 +0.51%
+  best-minus-worst fifth pnl : -0.14% (t -1.96) train -0.21% test -0.10% | eras 18-19 -0.09% 20-21 -0.29% 22 -0.16% 23-24 +0.16% 25-26 -0.26%
+
+ENTROPY 80 bars | big-move bot's top fifth (n 6766)  [sensitivity]
+  Q1: win 32.7% peak +4.24% (0.77A) ret +0.09% | Q2: win 32.6% peak +4.15% (0.77A) ret +0.16% | Q3: win 34.9% peak +4.61% (0.82A) ret +0.55% | Q4: win 32.9% peak +4.63% (0.82A) ret +0.57% | Q5: win 32.9% peak +4.80% (0.82A) ret +0.70%
+  best-minus-worst fifth win : -0.2 pts (t -0.09) train -2.8 pts test +1.1 pts | eras 18-19 +5.3 pts 20-21 -6.2 pts 22 -2.2 pts 23-24 +3.9 pts 25-26 +0.5 pts
+  best-minus-worst fifth run : -0.56% (t -1.79) train -0.95% test -0.38% | eras 18-19 -1.12% 20-21 -0.71% 22 -0.39% 23-24 -0.26% 25-26 -0.30%
+  best-minus-worst fifth pnl : -0.61% (t -2.36) train -1.09% test -0.35% | eras 18-19 -0.87% 20-21 -1.21% 22 -0.43% 23-24 +0.31% 25-26 -0.63%
+
+ORDER FLOW flip bar only | ALL flips (n 31791)  [sensitivity]
+  Q1: win 23.7% peak +2.00% (0.59A) ret +0.01% | Q2: win 27.2% peak +2.21% (0.67A) ret +0.09% | Q3: win 28.6% peak +2.41% (0.71A) ret +0.14% | Q4: win 31.5% peak +2.71% (0.79A) ret +0.18% | Q5: win 36.3% peak +3.01% (0.89A) ret +0.14%
+  best-minus-worst fifth win : +12.6 pts (t 13.12) train +13.4 pts test +12.2 pts | eras 18-19 +10.3 pts 20-21 +14.5 pts 22 +10.1 pts 23-24 +13.4 pts 25-26 +12.8 pts
+  best-minus-worst fifth run : +1.01% (t 10.34) train +0.94% test +1.05% | eras 18-19 +0.67% 20-21 +1.00% 22 +1.36% 23-24 +1.17% 25-26 +0.98%
+  best-minus-worst fifth pnl : +0.13% (t  1.57) train +0.20% test +0.09% | eras 18-19 +0.00% 20-21 +0.23% 22 -0.12% 23-24 +0.34% 25-26 -0.02%
+
+ORDER FLOW flip bar only | big-move bot's top fifth (n 6766)  [sensitivity]
+  Q1: win 24.7% peak +3.72% (0.64A) ret +0.10% | Q2: win 30.7% peak +4.05% (0.69A) ret +0.32% | Q3: win 31.2% peak +4.41% (0.73A) ret +0.38% | Q4: win 34.9% peak +5.08% (0.86A) ret +0.72% | Q5: win 38.2% peak +4.58% (0.91A) ret +0.30%
+  best-minus-worst fifth win : +13.5 pts (t  6.93) train +10.8 pts test +14.6 pts | eras 18-19 +7.2 pts 20-21 +11.9 pts 22 +9.0 pts 23-24 +18.6 pts 25-26 +17.0 pts
+  best-minus-worst fifth run : +0.87% (t  2.99) train +0.19% test +1.18% | eras 18-19 -0.05% 20-21 +0.30% 22 +0.67% 23-24 +1.93% 25-26 +1.10%
+  best-minus-worst fifth pnl : +0.20% (t  0.85) train +0.06% test +0.26% | eras 18-19 -0.69% 20-21 +0.28% 22 -0.16% 23-24 +0.91% 25-26 +0.23%
+
+ORDER FLOW 8 bars | ALL flips (n 31791)  [sensitivity]
+  Q1: win 30.6% peak +2.44% (0.75A) ret +0.16% | Q2: win 27.1% peak +2.19% (0.67A) ret -0.05% | Q3: win 28.1% peak +2.34% (0.71A) ret +0.13% | Q4: win 29.5% peak +2.56% (0.73A) ret +0.16% | Q5: win 32.1% peak +2.82% (0.81A) ret +0.16%
+  best-minus-worst fifth win : +1.5 pts (t  1.36) train -0.1 pts test +2.2 pts | eras 18-19 +2.1 pts 20-21 -1.7 pts 22 +1.3 pts 23-24 +4.5 pts 25-26 +0.7 pts
+  best-minus-worst fifth run : +0.38% (t  3.28) train +0.13% test +0.51% | eras 18-19 -0.07% 20-21 +0.22% 22 +0.55% 23-24 +0.74% 25-26 +0.43%
+  best-minus-worst fifth pnl : +0.00% (t  0.05) train -0.15% test +0.08% | eras 18-19 -0.18% 20-21 -0.15% 22 -0.02% 23-24 +0.28% 25-26 +0.02%
+
+ORDER FLOW 8 bars | big-move bot's top fifth (n 6766)  [sensitivity]
+  Q1: win 34.2% peak +4.41% (0.81A) ret +0.38% | Q2: win 29.9% peak +3.92% (0.70A) ret -0.01% | Q3: win 30.9% peak +3.98% (0.74A) ret +0.22% | Q4: win 34.1% peak +4.75% (0.80A) ret +0.65% | Q5: win 35.7% peak +4.89% (0.89A) ret +0.51%
+  best-minus-worst fifth win : +1.6 pts (t  0.72) train -2.5 pts test +3.6 pts | eras 18-19 -3.1 pts 20-21 -2.9 pts 22 -7.0 pts 23-24 +5.8 pts 25-26 +11.0 pts
+  best-minus-worst fifth run : +0.48% (t  1.31) train -0.36% test +0.90% | eras 18-19 -1.17% 20-21 -0.21% 22 +0.51% 23-24 +1.50% 25-26 +1.25%
+  best-minus-worst fifth pnl : +0.12% (t  0.43) train -0.45% test +0.41% | eras 18-19 -1.06% 20-21 -0.33% 22 -0.31% 23-24 +0.94% 25-26 +0.85%

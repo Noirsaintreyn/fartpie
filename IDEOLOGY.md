@@ -6358,3 +6358,15 @@ VARIABLES, each on its own, at the flip bar close: ENTROPY = the stock's own Sha
  order flow over 1 / 8 bars.
 PASS per variable and set: top-vs-bottom quintile WIN difference in the declared direction (LOW entropy better; HIGH order flow better) with day-clustered t >= 2, and the same sign
  in train (2019-21) and test (2018 + 2022+). Peak and return reported in that order; eras alongside.
+916 RESULTS (xs/report_916_entropy_orderflow.py, log alongside; 31,791 RTH flips, 6,766 in the big-move bot's top fifth).
+ ENTROPY 40 (declared): WIN low-minus-high fifth +3.4 pts (t 3.33; train +0.9, test +4.6; eras +1.6 / +0.4 / +1.8 / +5.6 / +6.5) PASS; PEAK +0.43% (t 4.52); RETURN -0.06% (t -0.68).
+  Big-move top fifth: WIN +5.1 pts (t 2.35; train +0.5, test +7.5; 20-21 -2.4) PASS; PEAK -0.22%; RETURN -0.38%.
+ ORDER FLOW 4 bars (declared): WIN +1.4 pts (t 1.42; train -1.3) FAIL; PEAK +0.40% (t 3.61); RETURN +0.11%. Big-move top fifth: WIN +0.9 (t 0.43) FAIL; PEAK +0.66% (t 1.95).
+ Sensitivity (not judged): entropy 20 bars WIN +5.2 pts (t 5.17, train +4.9, test +5.3); entropy 80 +1.9; order flow 8 bars +1.5; order flow on the FLIP BAR ALONE +12.6 pts
+  (t 13.1, 23.7% -> 36.3%, every era +10 to +14.5; top fifth +13.5, t 6.9), PEAK +1.01%, RETURN +0.13% (t 1.57).
+ CHECK (post-run, decisive): flip-bar order flow is the flip bar's own size (one bar: volume cancels), Spearman +0.66 with DIST = (flip close - vector level) / ATR, the distance to the
+  vector exit. WIN rises with DIST alone 21.0% -> 38.2% by fifth while the average loss grows -0.82% -> -1.76% and RETURN stays flat (-0.02% -> +0.17%): a wider stop. Inside each DIST
+  fifth the best-minus-worst third WIN is: entropy 40 +0.4 pts avg, entropy 20 +0.8, order flow 4 +0.9 -> the win-rate edges are the stop-distance effect, not new information.
+  PEAK survives the control: order flow 4 +0.30% avg (5/5 fifths positive), entropy 40 +0.21% (5/5), entropy 20 +0.18%, flip-bar order flow +0.19%. RETURN ~0 for all.
+ READ: win rate on these flips is set by how far the flip closes above the vector (stop distance), with bigger losses to match. Entropy and order flow add a little PEAK
+  (+0.2-0.3%), not win rate and not return.
