@@ -6266,3 +6266,19 @@ BOOKS per model: (a) RANK = take the highest score first instead of RATIO; (b) B
  plus skip flips scored below the median of the prior 3 months' scores (fewer trades, cash otherwise).
 PASS: verdict vs LIVE (Sharpe higher, maxDD no worse, >= 2/3 eras, bootstrap P >= 80%). 10 variants against one baseline: one narrow pass is about what chance gives; a keeper needs
  its model also to beat RATIO out of sample per flip (AUC for P(green); Spearman of predicted vs actual MFE for big-move) in both 2020-21 and 2022+.
+914 RESULTS (xs/report_914_remake_books.py, log alongside; 16,000 flips scored out of sample from 2020-08).
+ PER FLIP the new models beat RATIO: P(green) AUC LIN 0.539 / 0.540 (2020-21 / 2022+), HGB 0.524 / 0.526 vs RATIO 0.498 / 0.506; big-move Spearman LIN +0.280 / +0.262, HGB +0.208 /
+  +0.227 vs RATIO -0.036 / +0.049. BM_LIN top vs bottom quintile: MFE +5.2% vs +1.9% (2020-21), +5.4% vs +2.1% (2022+); win 40% / 39% vs 28% / 30%. Return at the vector exit in
+  2022+: top +0.28% vs bottom +0.22% (flat).
+ BOOKS all FAIL: best HP_HGB BLEND CAGR +26.6% Sharpe 1.29 vs LIVE +33.7% / 1.56; RANK versions +21.8% to +24.4%; SKIP +21.2% / +25.5%. 0-1 of 3 eras each.
+ WHY (post-run diagnostic, xs/report_914_remake_books.log is the declared output; this is extra): the models found VOLATILITY. Their top quintiles are the volatile names, with
+  bigger runs AND bigger losses (BM_LIN quintile avg loss -0.82% bottom -> -2.67% top; DATRP quintiles the same pattern). Net per-flip return is flat, so loading the book into them
+  only adds risk. RATIO is nearly uncorrelated with the scores (Spearman +0.07 / +0.11).
+
+## Report 914b (Dec 29 2026): the same books with the targets and sizing made volatility-neutral - DECLARED BEFORE RESULTS
+Follows 914: the models ranked by volatility (% moves scale with ATR). Fix the units, keep everything else (flips, features, rolling 12-month monthly refit, 905 harness, verdict).
+ BM_ATR: big-move target = MFE in daily ATRs (how far for its own volatility), winsorized 1/99, ridge (LIN) and HGB.
+ RM: target = return at the vector exit / DATRP (R-multiple in daily ATRs), winsorized 1/99, ridge (LIN) and HGB.
+ EQUAL RISK sizing (ER): each trade's weight = median DATRP of the training window / its DATRP, clipped 0.5-2.
+ Variants: LIVE + ER; for each of the 4 models RANK, BLEND (as 914), RANK + ER. Per flip: Spearman of the score vs its target out of sample, 2020-21 and 2022+, vs RATIO.
+ PASS: verdict vs LIVE; 13 variants, so a keeper also needs per-flip Spearman above RATIO's in both periods and the pass in 2 of 3 eras with P >= 80%.

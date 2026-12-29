@@ -1,0 +1,26 @@
+scored 16000 of 17032 flips from 2020-08
+
+PER-FLIP OUT OF SAMPLE
+  2020-21: P(green) AUC  LIN 0.539  HGB 0.524  vs RATIO 0.498 | big move Spearman  LIN +0.280  HGB +0.208  vs RATIO -0.036
+     HP_LIN quintiles (low->high): win 29% ret +0.43% MFE +2.3% NEVER 55% | win 29% ret +0.35% MFE +2.5% NEVER 54% | win 35% ret +0.91% MFE +3.7% NEVER 45% | win 35% ret +0.53% MFE +3.4% NEVER 43% | win 36% ret +0.67% MFE +4.4% NEVER 39%
+     HP_HGB quintiles (low->high): win 30% ret +0.68% MFE +2.9% NEVER 53% | win 34% ret +0.68% MFE +3.2% NEVER 47% | win 31% ret +0.20% MFE +2.7% NEVER 51% | win 36% ret +0.70% MFE +3.7% NEVER 43% | win 35% ret +0.62% MFE +3.8% NEVER 42%
+     BM_LIN quintiles (low->high): win 28% ret +0.17% MFE +1.9% NEVER 56% | win 32% ret +0.44% MFE +2.5% NEVER 53% | win 30% ret +0.38% MFE +2.8% NEVER 48% | win 35% ret +0.83% MFE +3.9% NEVER 43% | win 40% ret +1.06% MFE +5.2% NEVER 37%
+     BM_HGB quintiles (low->high): win 32% ret +0.47% MFE +2.3% NEVER 52% | win 31% ret +0.23% MFE +2.3% NEVER 49% | win 33% ret +0.70% MFE +3.3% NEVER 48% | win 32% ret +0.70% MFE +3.8% NEVER 48% | win 38% ret +0.79% MFE +4.6% NEVER 39%
+  2022+: P(green) AUC  LIN 0.540  HGB 0.526  vs RATIO 0.506 | big move Spearman  LIN +0.262  HGB +0.227  vs RATIO +0.049
+     HP_LIN quintiles (low->high): win 29% ret +0.24% MFE +2.6% NEVER 55% | win 29% ret +0.17% MFE +2.8% NEVER 53% | win 33% ret +0.35% MFE +3.4% NEVER 49% | win 33% ret +0.19% MFE +3.8% NEVER 46% | win 37% ret +0.18% MFE +4.4% NEVER 42%
+     HP_HGB quintiles (low->high): win 30% ret +0.32% MFE +3.1% NEVER 53% | win 30% ret +0.20% MFE +3.2% NEVER 51% | win 31% ret +0.17% MFE +3.2% NEVER 49% | win 33% ret +0.27% MFE +3.6% NEVER 47% | win 36% ret +0.18% MFE +4.1% NEVER 45%
+     BM_LIN quintiles (low->high): win 30% ret +0.22% MFE +2.1% NEVER 54% | win 29% ret +0.15% MFE +2.5% NEVER 52% | win 32% ret +0.36% MFE +3.3% NEVER 48% | win 32% ret +0.13% MFE +3.7% NEVER 46% | win 39% ret +0.28% MFE +5.4% NEVER 45%
+     BM_HGB quintiles (low->high): win 29% ret +0.27% MFE +2.3% NEVER 54% | win 30% ret +0.21% MFE +2.7% NEVER 50% | win 31% ret +0.20% MFE +3.1% NEVER 49% | win 33% ret +0.33% MFE +4.1% NEVER 48% | win 37% ret +0.13% MFE +4.8% NEVER 45%
+
+BOOKS (6 slots, vector exit; before 2020-08 every book = LIVE)
+  LIVE (RATIO)           n 3751 win 33% avgW +4.16% avgL -1.50% NEVER 49% | CAGR +33.7% Sharpe 1.56 maxDD -23.0% | 19-21 +48.1% 22-23 +20.7% 24-26 +31.7%
+  HP_LIN RANK            n 3718 win 32% avgW +4.26% avgL -1.62% NEVER 49% | CAGR +23.7% Sharpe 1.14 maxDD -24.8% | 19-21 +39.0% 22-23 +17.0% 24-26 +16.5% | eras 0/3 P 1% -> fail
+  HP_LIN BLEND           n 3770 win 33% avgW +4.04% avgL -1.57% NEVER 49% | CAGR +24.1% Sharpe 1.21 maxDD -26.4% | 19-21 +42.1% 22-23 +20.2% 24-26 +13.0% | eras 0/3 P 1% -> fail
+  HP_LIN SKIP            n 3166 win 35% avgW +4.47% avgL -1.93% NEVER 45% | CAGR +21.2% Sharpe 1.04 maxDD -31.2% | 19-21 +33.6% 22-23 +15.2% 24-26 +15.7% | eras 0/3 P 2% -> fail
+  HP_HGB RANK            n 3795 win 33% avgW +4.07% avgL -1.56% NEVER 48% | CAGR +24.4% Sharpe 1.23 maxDD -22.5% | 19-21 +40.0% 22-23 +25.2% 24-26 +12.0% | eras 1/3 P 5% -> fail
+  HP_HGB BLEND           n 3814 win 33% avgW +4.11% avgL -1.55% NEVER 49% | CAGR +26.6% Sharpe 1.29 maxDD -22.5% | 19-21 +45.4% 22-23 +25.3% 24-26 +13.4% | eras 1/3 P 3% -> fail
+  HP_HGB SKIP            n 3299 win 34% avgW +4.30% avgL -1.74% NEVER 47% | CAGR +25.5% Sharpe 1.30 maxDD -24.5% | 19-21 +37.5% 22-23 +12.1% 24-26 +25.8% | eras 0/3 P 16% -> fail
+  BM_LIN RANK            n 3764 win 33% avgW +4.19% avgL -1.64% NEVER 48% | CAGR +23.6% Sharpe 1.16 maxDD -22.5% | 19-21 +42.9% 22-23 +20.2% 24-26 +11.3% | eras 0/3 P 1% -> fail
+  BM_LIN BLEND           n 3784 win 33% avgW +4.11% avgL -1.59% NEVER 49% | CAGR +25.4% Sharpe 1.22 maxDD -24.1% | 19-21 +41.4% 22-23 +21.3% 24-26 +15.9% | eras 1/3 P 0% -> fail
+  BM_HGB RANK            n 3789 win 33% avgW +4.10% avgL -1.64% NEVER 48% | CAGR +21.8% Sharpe 1.11 maxDD -23.6% | 19-21 +42.1% 22-23 +21.9% 24-26 +6.8% | eras 1/3 P 1% -> fail
+  BM_HGB BLEND           n 3788 win 32% avgW +4.19% avgL -1.59% NEVER 49% | CAGR +24.2% Sharpe 1.20 maxDD -25.4% | 19-21 +45.0% 22-23 +16.7% 24-26 +13.8% | eras 0/3 P 1% -> fail
