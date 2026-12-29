@@ -6216,3 +6216,24 @@ PASS (T2, T3): the variable's t >= 2 in the declared direction (LOW better) with
  T3 stock 15m channel breaks (147,826; 54 names): held 49.3% overall and 48.7-50.6% in every cell; no variable passes (best: QQQ bottom-third on SHORT breaks +1.6 pts, t 1.99,
   train +2.3, test +1.5, 25-26 -2.1 -> fail). The NQ 5m entropy result (910) does not carry to raw stock channel breaks on 15m.
  READ: for a stock trade, check the stock's own tape, not the index's. The index's entropy does not tell you whether a stock break is real.
+
+## Report 913 (Dec 29 2026): published filters aimed at the system's biggest misses - DECLARED BEFORE RESULTS
+Rey: find things from real research that pair with volatility and entropy and tackle the system's biggest misses, for a cleaner trade.
+MISS BREAKDOWN (descriptive, run before this declaration; xs/report_913_filters.py reprints it): taken book trades win 33.1%, avg win +4.16% vs avg loss -1.50%. 73% of losing trades
+ (and 73% of loss $) NEVER WORKED (MFE < 0.5 daily ATR, median hold 3h); 8% gave back a 1+ ATR gain. Winners peak at a median +6.31% and exit at +2.75% (the vector exit; Rey's rule
+ keeps it). The worst 8 months hold 68% of all losing-month loss (2020-03, 2022). Midday entries (12-14) win 27% vs 36% at 9:45-10:30 (seen in the breakdown, so C6 below is NOT blind).
+ 911 already showed market-state transforms (entropy, HMM, Hurst, VWAP, vol) have no skill on whether a flip reaches +1 ATR, so the candidates below bring NEW information.
+CANDIDATES (each with its paper and declared direction), measured at the flip with data known by then:
+ C1 information discreteness / frog-in-the-pan (Da, Gurun, Warachka 2014): FIP = share of up days minus share of down days over the prior 60 sessions (a smooth, continuous climb).
+  Higher = better, with PRET60 as a control in the regression so it is the PATH, not the return.
+ C2 52-week-high nearness (George & Hwang 2004): prior close / highest high of the prior 252 sessions. Higher (closer to the high) = better.
+ C3 market intraday momentum (Gao, Han, Li, Zhou 2018): SPY return from the prior close to 10:00. Entries at 10:00 or later only. Positive = better.
+ C4 bulk-volume order imbalance (Easley, Lopez de Prado, O'Hara 2012): per 15m bar buy share = Phi(dP / sd(dP, prior 96 bars)); OI = sum((2 x buy share - 1) x volume) / sum(volume)
+  over the flip bar and 3 before it. Higher = better, with RVOL15 and STR15 as controls.
+ C5 volatility-managed book (Moreira & Muir 2017; Barroso & Santa-Clara 2015): each new trade's weight = clip(target / sd of the book's daily P&L over the prior 21 days, 0.5, 1.5),
+  target = trailing 252-day median of that sd. Aimed at the drawdown clusters.
+ C6 midday liquidity trough (Admati & Pfleiderer 1988 U-shape): entries 11:30-13:45 at 0.5x. Not blind (see above).
+TESTS (book candidates t713A from 2019-08-13, both tracks and per track): rolling 12-month terciles (prior months only). For C1-C4: OLS of return at the vector exit, MFE (ATR) and
+ NEVER-WORKED (MFE < 0.5 ATR and closed red) on top-minus-bottom tercile dummies (plus the declared controls), month-clustered t; halves (train 2019-21 / test 2022+); eras.
+ PASS: t >= 2 in the declared direction on return or NEVER-WORKED (lower), same sign in both halves. Size gates (905 harness, verdict): worst tercile at 0.5x for C1-C4; C5; C6.
+COMBO (Rey's pairing): conditions = stock LOW entropy (912 pass) plus every C1-C4 that passes; trades meeting none at 0.5x, trades meeting all at 1.25x; verdict vs LIVE.
