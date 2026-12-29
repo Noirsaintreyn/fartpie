@@ -6045,3 +6045,9 @@ PASS: H1 / H2 / H4: |t| >= 2 in the declared direction and the same sign in trai
   past its usual wave); crude and gold daily bear -> tailwind R = 1; macro regime Nov REFLATION / Dec STAGFLATION; SMH and IGV daily bear; MU daily bear (-4.2 ATR), PLTR daily and weekly bull.
  CORRECTION to the 907d D2 line: near-vector beats extended in both halves, but the tightest band (<= 0.5 ATR) leads only in the test years; in 2019-21 the 0.5-2 ATR band was best
   (15m +0.94% vs +0.87%, 1h +1.87% vs +1.05%). Write-up: Claude Doc "The market tree: what sets how far a flip runs" (Dec 28 2026).
+
+## Report 908 (Dec 28 2026): does a sector above its vector lift the stocks inside it? - DECLARED BEFORE RESULTS
+Rey: "if the sector or ETF is above vector do the stocks inside perform better". Same flips and sector map as 907 (15m, 1h book candidates; daily bull flips), sector ETF daily vector at the
+prior close. H1: flips with the sector on a bull vector (price above its vector) beat flips with the sector bear: mean return at the vector exit and how far (MFE in ATRs), month-clustered t,
+same sign train 2019-21 / test 2018 + 2022+, eras. H2: does it add beyond the index (2x2 NQ-or-ES state x sector state). H3: by sector. H4: distance above the sector vector (sector e
+buckets) vs outcome. Size gate (Rey's overlay rule): sector bear at 0.5x on the 15m track and both tracks, 905 harness verdict. PASS = H1 t >= 2 with the same sign in both halves.
