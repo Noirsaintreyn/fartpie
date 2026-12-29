@@ -1,0 +1,44 @@
+
+######## 15m flips n 12337 | sector bull 7916 (64%) / bear 4421
+  return at exit: bull +0.27% (median -0.55%, win 30%) vs bear +0.24% (median -0.69%, win 33%)
+  how far: bull median 0.42 ATR, reach 2 ATR 14% vs bear median 0.43, reach 2 ATR 12%
+  H1 return   bull - bear +0.03% t  0.23 | train -0.08% test +0.01% fail | eras 18-19 -0.54% 20-21 +0.03% 22 -0.45% 23-24 +0.02% 25-26 -0.06%
+  H1 MFE_ATR  bull - bear +0.05 t  1.15 | train +0.03 test +0.04 fail | eras 18-19 -0.05 20-21 +0.05 22 -0.14 23-24 +0.08 25-26 -0.06
+  H1 win rate bull - bear -2.29% t -1.85 | train -5.99% test -1.95% fail | eras 18-19 -6.31% 20-21 -6.00% 22 -7.04% 23-24 -0.96% 25-26 -3.09%
+  H2 index x sector (mean return, reach 2 ATR, n):
+     index bull: sector bull +0.26% / 14% / n 7474 | sector bear +0.11% / 13% / n 2138
+     index bear: sector bear +0.37% / 12% / n 2283 | sector bull +0.43% / 11% / n 442
+     return ~ sector bull + index bull: sector +0.14% (t 1.15), index -0.24% (t -1.09)
+  H3 by sector (return bull vs bear, n):  IGV +0.34% vs +0.21% (1010/640) | SMH +0.72% vs +0.45% (970/672) | XLC +0.24% vs +0.22% (1043/325) | XLE -0.20% vs +0.08% (21/74) | XLF +0.17% vs +0.04% (808/452) | XLI +0.11% vs +0.51% (1109/420) | XLK +0.24% vs -0.10% (583/225) | XLP +0.16% vs +0.29% (616/418) | XLV +0.25% vs +1.02% (153/101) | XLY +0.20% vs +0.11% (1603/1094)
+  H4 sector distance to its vector (mean return / reach 2 ATR / n): bear, >2 ATR under: +0.19% / 12% / 2851 | bear, near: +0.30% / 13% / 1591 | bull, 0-1 ATR above: +0.71% / 14% / 794 | bull, 1-2.5 above: +0.43% / 14% / 1705 | bull, >2.5 above: +0.17% / 13% / 5396
+
+######## 1h flips n 5078 | sector bull 3314 (65%) / bear 1764
+  return at exit: bull +0.52% (median -0.81%, win 36%) vs bear +0.29% (median -1.00%, win 37%)
+  how far: bull median 0.83 ATR, reach 2 ATR 26% vs bear median 0.74, reach 2 ATR 20%
+  H1 return   bull - bear +0.24% t  1.09 | train -0.23% test +0.25% fail | eras 18-19 -1.04% 20-21 +0.03% 22 -0.68% 23-24 +0.15% 25-26 +0.17%
+  H1 MFE_ATR  bull - bear +0.30 t  3.82 | train +0.29 test +0.26 PASS | eras 18-19 -0.05 20-21 +0.40 22 -0.14 23-24 +0.20 25-26 +0.17
+  H1 win rate bull - bear -1.16% t -0.60 | train -3.09% test -1.24% fail | eras 18-19 +1.07% 20-21 -4.03% 22 -11.03% 23-24 -1.82% 25-26 -1.44%
+  H2 index x sector (mean return, reach 2 ATR, n):
+     index bull: sector bull +0.52% / 26% / n 3116 | sector bear +0.06% / 22% / n 842
+     index bear: sector bear +0.49% / 18% / n 922 | sector bull +0.53% / 25% / n 198
+     return ~ sector bull + index bull: sector +0.38% (t 1.91), index -0.31% (t -0.99)
+  H3 by sector (return bull vs bear, n):  IGV +0.68% vs -0.07% (425/269) | SMH +1.29% vs +0.48% (392/260) | XLC +0.40% vs +0.28% (426/124) | XLF +0.47% vs -0.04% (352/188) | XLI +0.13% vs +0.39% (447/163) | XLK +0.82% vs -0.29% (229/83) | XLP +0.26% vs +0.39% (269/175) | XLV +0.70% vs +2.11% (61/34) | XLY +0.36% vs +0.42% (704/441)
+  H4 sector distance to its vector (mean return / reach 2 ATR / n): bear, >2 ATR under: +0.10% / 18% / 1079 | bear, near: +0.52% / 24% / 669 | bull, 0-1 ATR above: +0.82% / 24% / 316 | bull, 1-2.5 above: +0.83% / 27% / 721 | bull, >2.5 above: +0.40% / 26% / 2293
+
+######## daily flips n 1337 | sector bull 776 (58%) / bear 561
+  return at exit: bull +7.49% (median -3.78%, win 27%) vs bear +7.57% (median -3.92%, win 30%)
+  how far: bull median 2.48 ATR, reach 2 ATR 55% vs bear median 2.13, reach 2 ATR 52%
+  H1 return   bull - bear -0.08% t -0.02 | train -4.15% test +1.03% fail | eras 18-19 +8.83% 20-21 -12.26% 22 -7.59% 23-24 -2.73% 25-26 -0.15%
+  H1 MFE_ATR  bull - bear +1.29 t  1.16 | train +1.20 test +1.19 fail | eras 18-19 +3.27 20-21 -0.42 22 -1.76 23-24 -1.22 25-26 +1.40
+  H1 win rate bull - bear -3.01% t -0.89 | train -13.64% test +0.63% fail | eras 18-19 -13.81% 20-21 -9.88% 22 -3.55% 23-24 -2.02% 25-26 -2.86%
+  H2 index x sector (mean return, reach 2 ATR, n):
+     index bull: sector bear +5.89% / 55% / n 239 | sector bull +7.44% / 54% / n 695
+     index bear: sector bull +7.95% / 59% / n 81 | sector bear +8.82% / 49% / n 322
+     return ~ sector bull + index bull: sector +0.91% (t 0.27), index -2.10% (t -0.62)
+  H3 by sector (return bull vs bear, n):  IGV +4.21% vs +16.00% (114/73) | SMH +10.85% vs +18.53% (117/75) | XLC +5.73% vs +4.68% (62/42) | XLF +14.03% vs +2.04% (60/63) | XLI +3.32% vs -0.72% (114/52) | XLK +11.59% vs +10.56% (56/25) | XLP +1.40% vs +3.70% (49/57) | XLY +10.40% vs +4.36% (165/138)
+  H4 sector distance to its vector (mean return / reach 2 ATR / n): bear, >2 ATR under: +9.35% / 51% / 275 | bear, near: +4.08% / 52% / 261 | bull, 0-1 ATR above: +11.08% / 58% / 105 | bull, 1-2.5 above: +8.87% / 51% / 183 | bull, >2.5 above: +7.16% / 55% / 503
+
+SIZE GATE (sector bear at 0.5x)
+  LIVE                               trades 3751 | CAGR +33.7% Sharpe 1.56 maxDD -23.0% | 19-21 +48.1% 22-23 +20.7% 24-26 +31.7%
+  sector bear 0.5x, 15m track        trades 3751 | CAGR +28.2% Sharpe 1.51 maxDD -21.8% | 19-21 +47.0% 22-23 +13.0% 24-26 +24.7% | eras 0/3 P 30% -> fail
+  sector bear 0.5x, both tracks      trades 3751 | CAGR +27.1% Sharpe 1.50 maxDD -18.4% | 19-21 +45.8% 22-23 +14.3% 24-26 +22.0% | eras 0/3 P 32% -> fail

@@ -6051,3 +6051,11 @@ Rey: "if the sector or ETF is above vector do the stocks inside perform better".
 prior close. H1: flips with the sector on a bull vector (price above its vector) beat flips with the sector bear: mean return at the vector exit and how far (MFE in ATRs), month-clustered t,
 same sign train 2019-21 / test 2018 + 2022+, eras. H2: does it add beyond the index (2x2 NQ-or-ES state x sector state). H3: by sector. H4: distance above the sector vector (sector e
 buckets) vs outcome. Size gate (Rey's overlay rule): sector bear at 0.5x on the 15m track and both tracks, 905 harness verdict. PASS = H1 t >= 2 with the same sign in both halves.
+908 RESULTS (xs/report_908_sector_vector.py, log alongside).
+ H1 sector bull vs bear. 15m: return +0.27% vs +0.24% (+0.03% t 0.23), MFE +0.05 ATR t 1.15, win rate -2.3 pts: FAIL. 1h: return +0.52% vs +0.29% (+0.24% t 1.09, train -0.23%, test +0.25%)
+   FAIL; how far +0.30 ATR t 3.82 (train +0.29, test +0.26) PASS, reach 2 ATR 26% vs 20%. Daily: return -0.08% (train -4.2%, test +1.0%) FAIL, MFE +1.29 t 1.16 FAIL.
+ H2 1h: index bull + sector bull +0.52% vs index bull + sector bear +0.06%; return ~ sector + index: sector +0.38% t 1.91. 15m / daily: nothing.
+ H3 1h by sector: growth sectors carry it (SMH +1.29% vs +0.48%, IGV +0.68% vs -0.07%, XLK +0.82% vs -0.29%, XLF +0.47% vs -0.04%); XLI, XLP, XLV reverse.
+ H4 sector distance to its vector: just above (0-1 ATR) is the best band, extended (> 2.5 ATR) and deep bear (> 2 under) the weakest. 15m holds in BOTH halves (0-1 above +1.08% / +0.59% vs
+   > 2.5 above +0.22% / +0.15%); 1h train yes (+2.18% vs +0.57%), test the 1-2.5 band leads (+0.62%); daily test yes (+12.3% vs +5.4%), train mixed (n 23). Same shape as the NQ decision point (907d).
+ Size gate sector bear at 0.5x: 15m CAGR +28.2% Sharpe 1.51, both tracks +27.1% / 1.50, eras 0/3 FAIL.
