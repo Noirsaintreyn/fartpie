@@ -1,0 +1,16 @@
+latest 12-month tercile cutoffs (bottom / top):
+  OI4: +0.1670 / +0.4169
+  NEAR: +0.7123 / +0.8696
+  FH: -0.0008 / +0.0033
+pairing with stock entropy (exploratory): OI4 tercile x stock LOW entropy
+  OI bottom stock HIGH: n 2173 ret +0.18% win 30% NEVER 51% MFE +0.97
+  OI bottom stock LOW: n 3476 ret +0.24% win 32% NEVER 51% MFE +1.04
+  OI top stock HIGH: n 1905 ret +0.16% win 33% NEVER 48% MFE +1.11
+  OI top stock LOW: n 3708 ret +0.46% win 37% NEVER 41% MFE +1.29
+by volatility (ATRP15 tercile) x OI4 top/bottom:
+  low vol  OI bottom: n 2070 ret +0.10% NEVER 51% MFE +1.02
+  low vol  OI top: n 1642 ret +0.21% NEVER 46% MFE +1.26
+  mid vol  OI bottom: n 1758 ret +0.30% NEVER 53% MFE +1.07
+  mid vol  OI top: n 1960 ret +0.45% NEVER 41% MFE +1.31
+  high vol OI bottom: n 1821 ret +0.25% NEVER 49% MFE +0.95
+  high vol OI top: n 2011 ret +0.38% NEVER 44% MFE +1.13

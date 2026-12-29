@@ -6237,3 +6237,17 @@ TESTS (book candidates t713A from 2019-08-13, both tracks and per track): rollin
  NEVER-WORKED (MFE < 0.5 ATR and closed red) on top-minus-bottom tercile dummies (plus the declared controls), month-clustered t; halves (train 2019-21 / test 2022+); eras.
  PASS: t >= 2 in the declared direction on return or NEVER-WORKED (lower), same sign in both halves. Size gates (905 harness, verdict): worst tercile at 0.5x for C1-C4; C5; C6.
 COMBO (Rey's pairing): conditions = stock LOW entropy (912 pass) plus every C1-C4 that passes; trades meeting none at 0.5x, trades meeting all at 1.25x; verdict vs LIVE.
+913 RESULTS (xs/report_913_filters.py, log alongside).
+ C4 ORDER IMBALANCE (bulk volume) is the strongest false-flip read found so far: NEVER-WORKED top tercile 43.7% vs bottom 51.1% (t -6.49, controls RVOL15 + STR15; train -7.8, test
+  -7.3 pts, every era -4.7 to -9.1) PASS; MFE +0.25 ATR (t 6.76) PASS; return +0.18% (t 1.61, test +0.03%) fail. 1h track NEVER 33.7% vs 44.5% (t -6.48, every era); 15m track alone fails.
+ C3 SPY FIRST HALF-HOUR (entries >= 10:00): NEVER 44.6% vs 50.6% (t -2.94, train -15.5, test -3.8) PASS; return +0.23% (t 1.20) fail.
+ C2 52-WEEK-HIGH NEARNESS: MFE +0.21 ATR (t 3.72, both halves) PASS; NEVER -2.7 pts (t -2.37) PASS; return -0.02% fail.
+ C1 FROG-IN-THE-PAN: FAIL (return -0.12%, t -1.11, wrong direction).
+ SIZE GATES all FAIL on return: bottom tercile at 0.5x C1 +24.9% / C2 +24.6% / C3 +28.3% / C4 +25.9% CAGR vs LIVE +33.7% (0/3 eras each); C6 midday 0.5x +29.6% FAIL.
+  The filters remove false flips but the book's money is in the few long runners (top 5% of taken trades = 188% of net), which these reads do not pick out.
+ C5 VOLATILITY-MANAGED BOOK: CAGR +39.4% Sharpe 1.65 maxDD -23.2% vs +33.7% / 1.56 / -23.0%, eras 2/3, P 76% -> FAIL (maxDD and P just miss). Average weight 0.99 (not leverage);
+  vol-matched: +36.2% / 1.65 / -21.6%, eras 2/3, P 76% -> still FAIL on P (80% bar). Closest to passing; 22-23 +30.6% vs +20.7%.
+ COMBO (stock LOW entropy + C2 + C3 + C4, each in its top tercile): none 0.5x / all four 1.25x CAGR +32.6% FAIL. By conditions met (all candidates): 0 -> n 932, ret +0.09%, win 27%,
+  NEVER 57% | 1 -> +0.17%, 30%, 53% | 2 -> +0.41%, 33%, 47% | 3 -> +0.40%, 36%, 42% | 4 -> n 258, +0.57%, win 40%, NEVER 30%.
+ Exploratory pairing (post913): OI top + stock LOW entropy n 3708 ret +0.46%, win 37%, NEVER 41% vs OI bottom + HIGH +0.18%, 30%, 51%.
+ READ: for discretionary entries the order-flow read is the false-break filter; for the book, none of these raises return, and vol-managed sizing is the one to forward-check.
