@@ -6116,3 +6116,12 @@ PASS: conservative mean return > 0 in train 2019-21 AND test 2018 + 2022+, >= 4 
  Stock side (descriptive fifths, W-ATM VT1.0 trades): S1 HAR-VRP Q1 -0.10% -> Q5 +0.38% a trade, monotonic; S2 Q1 -0.21% -> Q4 +0.42%.
  READ: a per-flip volatility model does pick the flips whose short-dated calls pay (neutral +10 to +15% a trade on ~80 trades a year) but the result sits between about 0% and +15% depending
  on the IV path assumed (end-of-day IV brackets the intraday truth). Deciding it needs intraday option prices, or a structure that cares less about IV (a debit call spread).
+
+## Report 909f (Dec 29 2026): entropy to tell chop from trend at the flip - DECLARED BEFORE RESULTS
+Rey: "maybe entropy to decide chop or trend". Mechanism: a bought option needs a big fast move; ordered (low-entropy) price paths trend, disordered ones chop and bleed premium.
+ENTROPY (known at the flip bar close): PE15 = normalised permutation entropy (order 3, delay 1) of the last 64 RTH 15m closes ending at the flip bar; PED = the same on the last 40 daily closes
+ (prior close). LOW = the bottom third of the trailing 12 months' values over earlier flips in the same set; HIGH = the top third.
+T1 stock side: TOP-fifth 15m flips (909d), +1.5 ATR target before the -0.5 ATR stop: hit rate and mean stock return, LOW vs HIGH (month-clustered t), train / test, eras.
+T2 options: D-ATM VT1.5, D-ATM VT1.0, W-ATM VT1.5 on LOW-entropy TOP flips, alone and with the 909e EM/IV filter. PASS = conservative mean > 0 in train AND test, >= 4 of 5 eras positive,
+ above the unfiltered set.
+T3 Rey's overlay rule: HIGH PE15 at 0.5x on the live book's 15m track (905 harness, verdict).
