@@ -6416,3 +6416,17 @@ TESTS: rejections vs flips per timeframe; each read yes vs no (IV rank / VRP: to
 PASS per read: WIN difference t >= 2 in the declared direction with the same sign in both halves; peak and return reported in that order.
 918 amendment before results (Rey mid-run: "and HTF VWAP"): the VWAP read also gets year-to-date and week-to-date anchors; each anchor reported on its own plus ANY VWAP.
  Walls built (xs/build_918_walls.py): 26 chain names, 52,697 name-days, 2018-01 -> 2026-10.
+918 RESULTS (xs/report_918_htf_rejections.py, log alongside; events in /home/claude/data918/out/events918.pkl).
+ BASELINE: rejections win LESS often than flips but pay more per win: daily rejections 3,190, WIN 21.1% vs flips 27.9% (t -4.06), avg win +53.9% vs +44.3%, avg loss -4.3% vs -6.3%,
+  payoff 12.5 vs 7.0, expectancy +7.97% vs +7.79% (t 0.08). 4h rejections WIN 20.3% vs 31.8%, expectancy +1.05% vs +2.99% (t -3.47). Entry sits on the vector, so the stop is tight (916).
+ DAILY rejections, reads (PASS = WIN t >= 2, both halves):
+  IV RICH (30-day ATM IV minus 20-day realized, top vs bottom third): WIN +15.0 pts (t 3.92; train +11.0, test +15.6; eras +8 / +13 / +23 / +17 / +7), PEAK +27.5%, RET +20.2% -> PASS.
+   By third: cheap 16.2% / +2.1% | middle 21.2% / +8.8% | rich 31.7% win, +18.0% return (n 240 each; rich = IV at least ~7.4 vol pts over realized). Same read on daily FLIPS: 30.9% in
+   every third (control: the effect is specific to rejections). IV rich by year 29-43% except 2022 20% (n 10) and 2026 0% (n 10). 23 names have IV on daily rejections.
+  IV RANK top vs bottom third +8.0 (t 2.66; test +1.5) PASS; PUT-SKEWED +7.3 (t 2.49; 18-19 -28) PASS; DAILY PIVOT LOW at the vector +5.4 (t 3.02), PEAK +9.7%, RET +6.6% PASS.
+  Fail: implied 1-sigma low at the vector -4.1 (wrong sign); put wall +5.9 (t 1.87); positive gamma -0.3; quarter VWAP -5.0 (t -2.79, worse); VWAP from last daily flip +5.1 (t 2.46,
+   test -1.8); any HTF VWAP +0.7; prior vector level -1.7.
+  Combos (descriptive): IV rich + pivot low n 184 WIN 33.7% RET +21.5%; IV rich + put-skewed n 91 WIN 35.2% RET +34.3%.
+ 4h rejections: YTD VWAP at the vector WIN +8.1 (t 4.23; train +10.1, test +7.0; 27.0% vs 18.9%) PASS; month VWAP +3.6 (t 2.30; RET +1.19%) PASS. IV reads do NOT help on 4h
+  (IV rich -4.3, IV rank -0.9); put-skewed +5.0 (t 2.01, test -1.6) fail; prior vector level -3.3 (t -2.43, worse).
+ Multiple reads tested (~30); the IV-rich daily result (t 3.9, every era positive, absent on flips) and the 4h YTD-VWAP result (t 4.2) are the ones to forward-check live.

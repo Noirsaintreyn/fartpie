@@ -1,0 +1,51 @@
+AAPL 191
+MSFT 7719
+WMT 11867
+
+REJECTIONS vs FLIPS (buy the close, sell at the vector exit): n | WIN | PEAK mean / median | RETURN mean / median
+  D  flips                        n  1139 | WIN 27.9% | PEAK +25.35% / +6.49% | RET +7.79% / -3.81% | train WIN 31.5% test 25.8% | eras 18-19 31% 20-21 32% 22 15% 23-24 35% 25-26 23%
+  D  rejections (all)             n  3190 | WIN 21.1% | PEAK +22.07% / +3.63% | RET +7.97% / -2.75% | train WIN 23.1% test 20.0% | eras 18-19 24% 20-21 23% 22 14% 23-24 28% 25-26 14%
+  D  rejections (first in phase)  n   882 | WIN 20.4% | PEAK +21.15% / +3.79% | RET +7.09% / -2.93% | train WIN 23.7% test 18.5% | eras 18-19 25% 20-21 23% 22 14% 23-24 26% 25-26 14%
+     rejection minus flip win: -0.0679 (t -4.06)
+     rejection minus flip peak: -0.0329 (t -1.12)
+     rejection minus flip ret: +0.0018 (t 0.08)
+  4h flips                        n  2116 | WIN 31.8% | PEAK +14.65% / +5.03% | RET +2.99% / -2.62% | train WIN 33.8% test 30.6% | eras 18-19 34% 20-21 33% 22 22% 23-24 39% 25-26 27%
+  4h rejections (all)             n  5663 | WIN 20.3% | PEAK +9.78% / +2.69% | RET +1.05% / -1.94% | train WIN 21.6% test 19.5% | eras 18-19 22% 20-21 21% 22 9% 23-24 24% 25-26 20%
+  4h rejections (first in phase)  n  1573 | WIN 22.3% | PEAK +10.64% / +2.89% | RET +1.68% / -1.85% | train WIN 21.5% test 22.7% | eras 18-19 21% 20-21 22% 22 13% 23-24 28% 25-26 23%
+     rejection minus flip win: -0.1152 (t -8.59)
+     rejection minus flip peak: -0.0487 (t -5.94)
+     rejection minus flip ret: -0.0194 (t -3.47)
+
+READS on REJECTIONS (yes minus no): WIN pts [t] (train / test) | PEAK | RETURN   n yes / no
+  -- D rejections, n 3190
+  implied 1-sigma low at the vector        WIN  -4.1 [-1.28] (-7.2 / -2.2) | PEAK -6.85% [-2.02] | RET -5.46% [-2.09]  n 195/1170  | WIN eras 18-19 -7 20-21 -7 22 -9 23-24 +5 25-26 -10
+  bar tagged the implied 1-sigma low       WIN  +1.8 [+0.51] (+8.9 / -2.8) | PEAK -5.05% [-1.46] | RET -4.24% [-1.60]  n 175/1190  | WIN eras 18-19 +2 20-21 +12 22 -9 23-24 -3 25-26 -2
+  positive net gamma                       WIN  -0.3 [-0.12] (+6.7 / -4.7) | PEAK -15.27% [-1.97] | RET -11.72% [-1.93]  n 978/388  | WIN eras 18-19 +4 20-21 +8 22 +9 23-24 -1 25-26 -19
+  put wall at the vector                   WIN  +5.9 [+1.87] (+8.6 / +3.7) | PEAK -2.83% [-0.76] | RET -1.57% [-0.55]  n 244/1121  | WIN eras 18-19 +14 20-21 +5 22 +3 23-24 +2 25-26 -1
+  YTD VWAP at the vector                   WIN  -2.3 [-1.32] (+6.7 / -8.8) | PEAK +1.07% [+0.20] | RET +2.34% [+0.58]  n 608/2582  | WIN eras 18-19 +14 20-21 +2 22 -9 23-24 -12 25-26 -4
+  quarter VWAP at the vector               WIN  -5.0 [-2.79] (-1.1 / -7.9) | PEAK -9.57% [-3.23] | RET -6.70% [-3.13]  n 620/2570  | WIN eras 18-19 +9 20-21 -9 22 -2 23-24 -7 25-26 -8
+  month VWAP at the vector                 WIN  -2.1 [-1.21] (-10.3 / +2.8) | PEAK +2.54% [+0.74] | RET +1.68% [+0.67]  n 754/2436  | WIN eras 18-19 -17 20-21 -7 22 -1 23-24 +1 25-26 +10
+  week VWAP at the vector                  WIN  -1.4 [-0.80] (-3.2 / -0.4) | PEAK +1.67% [+0.42] | RET +1.85% [+0.62]  n 832/2358  | WIN eras 18-19 +0 20-21 -6 22 +1 23-24 -2 25-26 +3
+  VWAP from last daily flip at the vector  WIN  +5.1 [+2.46] (+16.0 / -1.8) | PEAK -1.98% [-0.67] | RET -1.61% [-0.78]  n 479/2711  | WIN eras 18-19 +6 20-21 +21 22 +4 23-24 -5 25-26 +0
+  any HTF VWAP at the vector               WIN  +0.7 [+0.43] (+3.6 / -1.3) | PEAK +5.09% [+1.78] | RET +4.48% [+2.16]  n 1769/1421  | WIN eras 18-19 +3 20-21 +4 22 +0 23-24 -3 25-26 +4
+  daily pivot low at the vector            WIN  +5.4 [+3.02] (+9.6 / +2.9) | PEAK +9.69% [+4.08] | RET +6.56% [+3.91]  n 2532/658 PASS | WIN eras 18-19 +9 20-21 +11 22 -2 23-24 +6 25-26 +1
+  prior vector level at the vector         WIN  -1.7 [-1.10] (-1.0 / -1.9) | PEAK +2.19% [+0.78] | RET +2.06% [+1.04]  n 1944/1246  | WIN eras 18-19 +2 20-21 -3 22 -5 23-24 -0 25-26 -2
+  IV rank top vs bottom third              WIN  +8.0 [+2.66] (+16.2 / +1.5) | PEAK +17.26% [+2.65] | RET +12.53% [+2.47]  n 416/439 PASS | WIN eras 18-19 +6 20-21 +22 22 -6 23-24 +7 25-26 -2
+  IV rich vs cheap (top vs bottom third)   WIN +15.0 [+3.92] (+11.0 / +15.6) | PEAK +27.52% [+2.65] | RET +20.18% [+2.48]  n 252/239 PASS | WIN eras 18-19 +8 20-21 +13 22 +23 23-24 +17 25-26 +7
+  put-skewed vs call-skewed third          WIN  +7.3 [+2.49] (+5.4 / +9.2) | PEAK +18.30% [+2.46] | RET +13.83% [+2.39]  n 429/460 PASS | WIN eras 18-19 -28 20-21 +22 22 +20 23-24 +13 25-26 +24
+  -- 4h rejections, n 5663
+  implied 1-sigma low at the vector        WIN  +2.9 [+0.95] (+1.5 / +4.1) | PEAK +2.93% [+1.99] | RET +0.73% [+0.72]  n 316/2191  | WIN eras 18-19 +5 20-21 -0 22 -5 23-24 +8 25-26 +3
+  bar tagged the implied 1-sigma low       WIN  -0.6 [-0.19] (-7.6 / +3.7) | PEAK +0.02% [+0.02] | RET -1.25% [-1.71]  n 231/2276  | WIN eras 18-19 -6 20-21 -10 22 -5 23-24 +3 25-26 +5
+  positive net gamma                       WIN  -3.5 [-1.30] (-8.2 / -0.7) | PEAK -1.10% [-0.99] | RET -0.92% [-1.03]  n 2070/438  | WIN eras 18-19 -9 20-21 -8 22 -1 23-24 +2 25-26 -7
+  put wall at the vector                   WIN  +4.8 [+1.66] (+10.7 / -3.1) | PEAK +2.74% [+1.81] | RET +1.78% [+1.70]  n 372/2135  | WIN eras 18-19 +14 20-21 +10 22 -7 23-24 -4 25-26 -0
+  YTD VWAP at the vector                   WIN  +8.1 [+4.23] (+10.1 / +7.0) | PEAK +0.04% [+0.05] | RET -0.09% [-0.18]  n 959/4704 PASS | WIN eras 18-19 +1 20-21 +14 22 -0 23-24 +16 25-26 +2
+  quarter VWAP at the vector               WIN  +2.3 [+1.57] (+0.4 / +3.5) | PEAK -0.79% [-1.24] | RET -0.56% [-1.31]  n 1580/4083  | WIN eras 18-19 -4 20-21 +2 22 +7 23-24 +9 25-26 -4
+  month VWAP at the vector                 WIN  +3.6 [+2.30] (+1.0 / +5.2) | PEAK +0.56% [+0.71] | RET +1.19% [+2.22]  n 1489/4174 PASS | WIN eras 18-19 -7 20-21 +4 22 +4 23-24 +11 25-26 +0
+  week VWAP at the vector                  WIN  +1.0 [+0.73] (-1.3 / +2.4) | PEAK -0.28% [-0.38] | RET +0.10% [+0.18]  n 1708/3955  | WIN eras 18-19 -9 20-21 +2 22 +3 23-24 +2 25-26 +5
+  VWAP from last daily flip at the vector  WIN  +2.1 [+1.19] (+7.5 / -2.5) | PEAK -0.01% [-0.01] | RET +0.57% [+0.96]  n 1036/4627  | WIN eras 18-19 -8 20-21 +14 22 +8 23-24 -8 25-26 -1
+  any HTF VWAP at the vector               WIN  +2.4 [+1.78] (+1.6 / +2.8) | PEAK -0.70% [-1.01] | RET +0.37% [+0.82]  n 3521/2142  | WIN eras 18-19 -7 20-21 +5 22 +4 23-24 +8 25-26 -3
+  daily pivot low at the vector            WIN  +1.4 [+1.03] (+6.2 / -1.6) | PEAK +1.76% [+2.66] | RET +0.68% [+1.55]  n 3779/1884  | WIN eras 18-19 +4 20-21 +7 22 -9 23-24 +3 25-26 -3
+  prior vector level at the vector         WIN  -3.3 [-2.43] (-0.1 / -5.0) | PEAK +0.34% [+0.45] | RET +0.28% [+0.53]  n 1783/3880  | WIN eras 18-19 -2 20-21 +1 22 -3 23-24 -1 25-26 -9
+  IV rank top vs bottom third              WIN  -0.9 [-0.33] (+1.5 / -1.3) | PEAK +2.54% [+2.27] | RET -0.35% [-0.41]  n 759/769  | WIN eras 18-19 +14 20-21 -4 22 +10 23-24 +4 25-26 -11
+  IV rich vs cheap (top vs bottom third)   WIN  -4.3 [-1.25] (-2.1 / -5.8) | PEAK +0.09% [+0.05] | RET -0.74% [-0.66]  n 461/431  | WIN eras 18-19 +11 20-21 -7 22 +9 23-24 -10 25-26 -11
+  put-skewed vs call-skewed third          WIN  +5.0 [+2.01] (+13.7 / -1.6) | PEAK +2.04% [+1.80] | RET +2.36% [+2.78]  n 798/853  | WIN eras 18-19 +10 20-21 +18 22 +12 23-24 +2 25-26 +4
