@@ -6523,3 +6523,11 @@ Rey: "does previous choppiness change win rate, or does a higher-timeframe entro
   (ordered / impulse-led, as 910 / 912). For 4h rejections the daily and weekly series are the higher timeframe; for daily rejections the weekly is.
  Not re-tested: 922's exploratory 6+ flips (same sample; it needs new data).
 PASS as 918-922 (thirds, WIN t >= 2 in the declared direction, same sign train 2019-21 / test 2018 + 2022+); also shown inside QQQ bear (921's dominant input).
+923 RESULTS (xs/report_923_htf_entropy.py, log alongside).
+ CHOP does not move WIN: daily rejections efficiency ratio 20d +3.0 (t 1.53), 60d +0.5, choppiness index low +2.9 (t 1.53); 4h the same (+1.8 / -1.8 / +2.9). But trending (low choppiness
+  index) daily rejections run further: PEAK +18.2% (t 4.23), RETURN +11.9% (t 3.72); efficiency ratio 20d PEAK +7.8%, RET +5.6% (t 2.33).
+ HTF ENTROPY: 4h rejections with LOW DAILY entropy WIN +6.6 pts (t 4.00) but train -2.2 / test +11.4 -> FAIL on the split; eras 18-19 -15, 20-21 +4, 22 +2, 23-24 +8, 25-26 +18;
+  2018-21 low 20.8% vs high 23.0%, 2022+ low 26.6% vs high 15.2%; RETURN +1.63% (t 2.99). A recent-regime effect (Rey's rule: explain before dismissing; forward-check).
+  Daily rejections with LOW WEEKLY entropy WIN -5.0 (t -2.68, both halves) = worse (reverse). Daily-return entropy on daily rejections +3.2 (t 1.65; test +7.0), PEAK +12.3%,
+  RET +9.9% (t 3.04). Permutation entropy: nothing.
+ Today: low daily entropy HD, TSLA, F, SNAP; choppiness index trending HD, TSLA (42.5 despite 7 vector flips in 60 sessions), CEG, AAPL, F, RIVN.

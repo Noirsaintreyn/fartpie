@@ -1,0 +1,15 @@
+READS on REJECTIONS (good third minus bad third): WIN pts [t] (train / test) | PEAK | RETURN | good-third WIN | inside QQQ bear good vs bad
+  -- D rejections n 2968, base WIN 21.3%
+  efficiency ratio 20d (trending better)           WIN  +3.0 [+1.53] (+2.0 / +3.2) | PEAK +7.82% [+2.37] | RET +5.60% [+2.33] | good 23.4% | QQQ bear 37% vs 30%  | eras 18-19 -1 20-21 +4 22 -3 23-24 +3 25-26 +7
+  efficiency ratio 60d (trending better)           WIN  +0.5 [+0.27] (-4.6 / +3.2) | PEAK +4.95% [+1.47] | RET +2.73% [+1.14] | good 21.6% | QQQ bear 31% vs 35%  | eras 18-19 +1 20-21 -8 22 -3 23-24 +2 25-26 +3
+  choppiness index low (trending better)           WIN  +2.9 [+1.53] (+2.7 / +3.1) | PEAK +18.18% [+4.23] | RET +11.92% [+3.72] | good 23.4% | QQQ bear 32% vs 38%  | eras 18-19 +5 20-21 +2 22 -7 23-24 +7 25-26 +7
+  daily-return entropy low (same timeframe)        WIN  +3.2 [+1.65] (-3.5 / +7.0) | PEAK +12.29% [+2.79] | RET +9.90% [+3.04] | good 22.7% | QQQ bear 33% vs 30%  | eras 18-19 -3 20-21 -4 22 +9 23-24 -8 25-26 +21
+  weekly-return entropy low                        WIN  -5.0 [-2.68] (-5.5 / -4.7) | PEAK +1.53% [+0.47] | RET +0.90% [+0.39] | good 18.0% | QQQ bear 32% vs 33%  | eras 18-19 -33 20-21 +10 22 +10 23-24 -11 25-26 -7
+  daily permutation entropy low (same timeframe)   WIN  +1.0 [+0.55] (+6.9 / -2.7) | PEAK -6.66% [-2.21] | RET -4.02% [-1.89] | good 21.4% | QQQ bear 37% vs 30%  | eras 18-19 +13 20-21 +4 22 -7 23-24 +3 25-26 -7
+  -- 4h rejections n 5410, base WIN 20.2%
+  efficiency ratio 20d (trending better)           WIN  +1.8 [+1.10] (-2.7 / +4.4) | PEAK -0.15% [-0.19] | RET +0.14% [+0.26] | good 21.5% | QQQ bear 23% vs 22%  | eras 18-19 +1 20-21 -5 22 -5 23-24 +10 25-26 +1
+  efficiency ratio 60d (trending better)           WIN  -1.8 [-1.03] (-7.5 / +1.7) | PEAK +1.15% [+1.36] | RET +0.43% [+0.77] | good 19.0% | QQQ bear 23% vs 27%  | eras 18-19 -5 20-21 -9 22 +6 23-24 -5 25-26 +3
+  choppiness index low (trending better)           WIN  +2.9 [+1.69] (+4.1 / +2.2) | PEAK +2.09% [+2.38] | RET +1.48% [+2.51] | good 22.3% | QQQ bear 27% vs 21%  | eras 18-19 +5 20-21 +4 22 +2 23-24 +4 25-26 +3
+  daily-return entropy low                         WIN  +6.6 [+4.00] (-2.2 / +11.4) | PEAK +1.35% [+1.70] | RET +1.63% [+2.99] | good 24.6% | QQQ bear 27% vs 18%  | eras 18-19 -15 20-21 +4 22 +2 23-24 +8 25-26 +18
+  weekly-return entropy low                        WIN  +1.4 [+0.87] (+1.4 / +1.5) | PEAK +1.65% [+1.77] | RET +0.95% [+1.52] | good 20.7% | QQQ bear 28% vs 20%  | eras 18-19 -13 20-21 +9 22 +3 23-24 -0 25-26 +1
+  daily permutation entropy low                    WIN  -1.1 [-0.70] (-1.1 / -1.2) | PEAK -2.05% [-2.32] | RET -0.89% [-1.52] | good 20.7% | QQQ bear 25% vs 23%  | eras 18-19 -2 20-21 -1 22 +2 23-24 +3 25-26 -5
