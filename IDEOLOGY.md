@@ -6705,3 +6705,9 @@ signal before its exit is skipped, freeing the slot; an entry bar before 09:30 f
  B1 E2p5 (5-bar confirmed HL after a HH) | B2 S5 (dry-up then volume thrust) | B3 S3 (engulfing) | B4 E4 (first close above the prior bar's high after the pullback).
 Judged like every book change here: CAGR / Sharpe / maxDD and era returns vs LIVE, with the harness verdict (740: better in eras and the paired bootstrap P); first a check that bar-rebuilt
 baseline returns match the candidates' own returns.
+935 RESULTS (xs/report_935_hl_book.py + log). Bar rebuild matches (corr 0.983, median abs diff 0.03%). Every REPLACEMENT variant makes the live book worse: LIVE CAGR +33.7% Sharpe 1.56 maxDD -23.0%;
+ E2p5 +28.0% / 1.43 / -19.4% (eras 0/3); E4 +26.0% / 1.24; S3 +19.1% / 1.04 / -35.1%; S5 +17.8% / 0.98: all FAIL. On the SAME candidates the flip entry earns +1.1-1.6% a trade vs +0.3-0.4% at the
+ HL entry: the flips that go on to make HH + HL are the ones that ran, and waiting for the HL gives up that first leg (673 again). 933's per-flip edge came from skipping flips that fail, which the
+ book's RATIO ranking already does.
+935b DECLARED (after 935's results, before running it): ADD instead of replace. LIVE unchanged, plus a second chance: a candidate the book skipped (slots full at its flip) may enter at its E2p5
+ (or E4) entry if a slot is free then, same exit. PASS = harness verdict vs LIVE.
