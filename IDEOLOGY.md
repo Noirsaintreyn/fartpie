@@ -6576,3 +6576,7 @@ Reads at the flip week, and the change over the 8 weeks before it:
  QQQ options (ThetaData 2018-01 to 2026-10-13, so 2020, 2022, 2026-03 only, NOT the Nov 2026 flip): ATM IV ~30 DTE, 25-delta put skew (RR25 = call IV - put IV), put/call volume 20-day,
  net dealer gamma (GEX sign), QQQ VRP = ATM IV - QQQ 20-day realized vol.
 Plus the 2022 path month by month (Nov 2021 top -> Oct 2022 low) on the same reads, and NOW (Dec 29 2026) on everything available.
+926 ADDENDUM (still before any results): no live QQQ chain is reachable (Webull logger never saved a chain; Cboe and Yahoo chains refused), so NOW on QQQ options = last ThetaData day 2026-10-13.
+Added longer-history reads so more flips count: Cboe SKEW index (1990+, all 10 labelled flips: flushes 2000 / 2008-09 / 2022 vs 7 fakes), VXN Nasdaq-100 vol index (2001+) and VXN - VIX,
+Cboe equity put/call ratio 20-day (2006-11 to 2019-10: 2008 and 2011 only). Also the AFTER-flip path at +25 trading days (= the time elapsed since the Nov 20 2026 flip) for VIX, VXN, SKEW,
+VIX/VIX3M and NDX vs its flip close, because that is the part NOW can already be compared on.
