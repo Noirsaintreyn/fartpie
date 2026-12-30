@@ -1,0 +1,14 @@
+tk,status,close,vector_4h,dist_atr,daily_vector,daily_entropy,met,n,hist_win_2022
+ABBV,"near, not yet",295.06,291.89,0.86,bull,0.762,"young trend, low daily entropy",2,0.26
+DKNG,"near, not yet",17.9,17.63,0.54,bear,0.599,"young trend, low daily entropy",2,0.26
+F,"near, not yet",12.52,12.42,0.42,bull,0.799,"young trend, low daily entropy",2,0.26
+AAPL,REJECTED last 4h bar,343.41,342.0,0.36,bull,0.832,"young trend, month VWAP at vector",2,0.24
+LCID,REJECTED last 4h bar,2.83,2.79,0.22,bear,0.89,"month VWAP at vector, closed near 4h high",2,0.24
+LULU,REJECTED last 4h bar,97.79,97.41,0.16,bear,0.901,"young trend, month VWAP at vector",2,0.24
+NET,"near, not yet",397.48,388.53,0.75,bull,0.932,young trend,1,0.19
+SCHW,"near, not yet",94.93,93.93,0.91,bear,0.877,young trend,1,0.19
+SENS,"near, not yet",10.23,9.87,0.73,bull,0.79,low daily entropy,1,0.19
+SMCI,"near, not yet",26.35,25.62,0.82,bear,0.934,young trend,1,0.19
+BHC,REJECTED last 4h bar,8.57,8.35,1.04,bull,0.855,closed near 4h high,1,0.16
+PINS,REJECTED last 4h bar,19.84,19.77,0.14,bull,0.876,,0,0.12
+RIVN,REJECTED last 4h bar,12.8,12.63,0.39,bull,0.904,,0,0.12

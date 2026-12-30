@@ -6531,3 +6531,6 @@ PASS as 918-922 (thirds, WIN t >= 2 in the declared direction, same sign train 2
   Daily rejections with LOW WEEKLY entropy WIN -5.0 (t -2.68, both halves) = worse (reverse). Daily-return entropy on daily rejections +3.2 (t 1.65; test +7.0), PEAK +12.3%,
   RET +9.9% (t 3.04). Permutation entropy: nothing.
  Today: low daily entropy HD, TSLA, F, SNAP; choppiness index trending HD, TSLA (42.5 despite 7 vector flips in 60 sessions), CEG, AAPL, F, RIVN.
+923 scan (xs/scan923_4h_rejections.py, csv alongside; descriptive): 4h rejection counts with low daily entropy added, 2022+ - pre-bar count (young trend, YTD VWAP, month VWAP,
+ low daily entropy) 0 -> WIN 13% (n 1,130) | 1 -> 19% | 2 -> 26% | 3+ -> 30% (n 323); full count with close near the 4h high 4+ -> 41% (n 137). Dec 29: no name at 3+;
+ ABBV, DKNG, F near with 2 (young trend + low daily entropy); AAPL, LULU, LCID rejected with 2. IV is not used for 4h (918: no help on 4h).
