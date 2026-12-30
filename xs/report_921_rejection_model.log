@@ -1,0 +1,13 @@
+daily rejections 2968; train 1073 (base 23.6%), test 1895 (base 20.0%)
+
+PRE (before the rejection bar): test AUC 0.596 | coefficients (standardized): PIVOT +0.13, EXTc +0.16, lPB +0.03, SMA50AT -0.07, QBEAR +0.40, BREADTH -0.04, SECBEAR +0.09, OWNWR -0.07
+  test by predicted fifth: pred 15% -> WIN 15% PEAK +21% RET +7% (n 379) | pred 19% -> WIN 19% PEAK +22% RET +7% (n 379) | pred 23% -> WIN 15% PEAK +12% RET +2% (n 379) | pred 30% -> WIN 20% PEAK +21% RET +6% (n 379) | pred 49% -> WIN 32% PEAK +35% RET +16% (n 379)
+   2022: AUC 0.696, top fifth WIN 24% vs base 14% (n 374)
+   2023+: AUC 0.597, top fifth WIN 40% vs base 21% (n 1521)
+
+POST (+ rejection-bar reads): test AUC 0.603 | coefficients (standardized): PIVOT +0.13, EXTc +0.16, lPB +0.02, SMA50AT -0.08, QBEAR +0.40, BREADTH -0.04, SECBEAR +0.08, OWNWR -0.07, CLV +0.01, lRV +0.04, OF +0.04
+  test by predicted fifth: pred 15% -> WIN 13% PEAK +18% RET +5% (n 379) | pred 19% -> WIN 20% PEAK +24% RET +9% (n 379) | pred 23% -> WIN 13% PEAK +12% RET +1% (n 379) | pred 29% -> WIN 22% PEAK +22% RET +6% (n 379) | pred 49% -> WIN 31% PEAK +35% RET +16% (n 379)
+   2022: AUC 0.712, top fifth WIN 24% vs base 14% (n 374)
+   2023+: AUC 0.603, top fifth WIN 39% vs base 21% (n 1521)
+
+own-record alone, test AUC 0.518; own record >= 30% (shrunk): WIN 16.4% n 298 vs < 20%: 19.4% n 988

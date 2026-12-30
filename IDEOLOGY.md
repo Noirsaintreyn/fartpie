@@ -6495,3 +6495,11 @@ MODEL: logistic (L2, standardized) on 918-920 daily rejections; target WIN (retu
 VALIDATION (Rey's split): fit 2019-21, score 2018 + 2022+: AUC, and WIN by predicted fifth (calibration). Useful if the test top fifth wins >= 8 pts above the test base.
 LIVE: final fit on all events; today's names = bull daily vector with the close within 1 daily ATR above the vector (not yet rejected) or a rejection on the Dec 29 bar;
  own record from Yahoo 10y daily; sector ETFs and QQQ from Yahoo daily. Ranked by probability.
+921 RESULTS (xs/report_921_rejection_model.py, 921b candidates, 921c scoring; logs / csv alongside).
+ Fit 2019-21 (1,073 rejections, base 23.6%), scored 2018 + 2022+ (1,895, base 20.0%): PRE AUC 0.596, POST 0.603. Test by predicted fifth WIN 15% / 19% / 15% / 20% / 32%; top fifth
+  +12 pts over base -> PASS (2022: 24% vs 14%; 2023+: 40% vs 21%). Overconfident at the top (predicted 49%, realized 32%). Standardized weights: QQQ daily bear +0.40 (dominant),
+  run before the pullback +0.16, pivot low +0.13, sector bear +0.09, 50-day SMA at the vector -0.07, own record -0.07, breadth -0.04 (absorbed by QQQ bear), bar reads +0.01 to +0.04.
+ OWN-STOCK RECORD DOES NOT PREDICT: alone AUC 0.518; own record >= 30% WIN 16.4% (n 298) vs < 20% 19.4% (n 988). Correction to the 919 per-stock read (skip UAL / HD / RIVN on
+  their history): that history is not evidence.
+ TODAY (Dec 29 close; QQQ daily bear; breadth 44%): 10 names qualify in 170. Ranked: HD 33% (rejected, top fifth), SNAP 32% (near), TSLA 31% (near), WMT 30% (near), CEG 29%
+  (rejected, top fifth), UAL 24%, AAPL 23%, F 21%, RIVN 21%, AFRM 17% (50-day SMA at its vector, close location 0.15).
