@@ -6514,3 +6514,12 @@ PASS as 918-920 (WIN t >= 2 in the declared direction - here high-chop third LOW
  choppy (2-10) 21.3% / +8.9%. Choppy minus calm WIN -2.3 pts (t -1.20; train +1.9, test -5.1) -> FAIL: vector chop does not make daily rejections fail.
  Exploratory (not declared, small n): 6+ flips in 60 sessions n 76 WIN 39.5% RET +39.5%; 4-5 flips n 305 21.6% / +16.1%. Not evidence until declared and tested.
  Today: TSLA 7 flips in 60 sessions (choppiest of the 10), HD / F / RIVN 1; the 921 ranking stands.
+
+## Report 923 (Dec 29 2026): other chop measures and higher-timeframe entropy on vector rejections - DECLARED BEFORE RESULTS
+Rey: "does previous choppiness change win rate, or does a higher-timeframe entropy help?" 922 answered flip-count chop (no). Here, on 918-920 daily AND 4h rejections, at the prior
+ daily close (declared directions):
+ CHOP: Kaufman efficiency ratio |close - close 20 / 60 days ago| / sum |daily changes| (high = trending, better); Choppiness Index 14 (high = chop, worse).
+ HTF ENTROPY: Shannon entropy (10 bins) of the last 40 daily returns and of the last 20 weekly returns; permutation entropy (order 3) of the last 40 daily returns. Low = better
+  (ordered / impulse-led, as 910 / 912). For 4h rejections the daily and weekly series are the higher timeframe; for daily rejections the weekly is.
+ Not re-tested: 922's exploratory 6+ flips (same sample; it needs new data).
+PASS as 918-922 (thirds, WIN t >= 2 in the declared direction, same sign train 2019-21 / test 2018 + 2022+); also shown inside QQQ bear (921's dominant input).
