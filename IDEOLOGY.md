@@ -6711,3 +6711,5 @@ baseline returns match the candidates' own returns.
  book's RATIO ranking already does.
 935b DECLARED (after 935's results, before running it): ADD instead of replace. LIVE unchanged, plus a second chance: a candidate the book skipped (slots full at its flip) may enter at its E2p5
  (or E4) entry if a slot is free then, same exit. PASS = harness verdict vs LIVE.
+935b RESULTS (xs/report_935b_second_chance.py + log). ADDING also hurts: LIVE + E2p5 second chance CAGR +20.6% Sharpe 1.05 maxDD -25.9% (835 second-chance trades crowd out fresh flips);
+ LIVE + E4 second chance +31.5% / 1.42 / -22.4% (eras 1/3, P 19%): both FAIL. Keep the live book's flip entry. The HH -> HL entry is for discretionary flips with no ranking, not for the book.
