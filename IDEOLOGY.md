@@ -6503,3 +6503,10 @@ LIVE: final fit on all events; today's names = bull daily vector with the close 
   their history): that history is not evidence.
  TODAY (Dec 29 close; QQQ daily bear; breadth 44%): 10 names qualify in 170. Ranked: HD 33% (rejected, top fifth), SNAP 32% (near), TSLA 31% (near), WMT 30% (near), CEG 29%
   (rejected, top fifth), UAL 24%, AAPL 23%, F 21%, RIVN 21%, AFRM 17% (50-day SMA at its vector, close location 0.15).
+
+## Report 922 (Dec 29 2026): does a choppy daily vector make rejections fail? - DECLARED BEFORE RESULTS
+Rey (TSLA daily chart): "TSLA is honestly just chop city." Mechanism: a vector that keeps flipping has no trend for a rejection to resume; the level is noise.
+EVENTS: the 921 daily rejections (918 definition, vector exit, WIN / PEAK / RETURN). READ: CHOP = number of daily vector flips (either direction) in the 60 sessions before the
+ rejection bar; high third worse (declared). Also the length of the bull phase the rejection sits in at that point is not used (that is trend age, 919).
+PASS as 918-920 (WIN t >= 2 in the declared direction - here high-chop third LOWER - same sign train 2019-21 / test 2018 + 2022+). If it passes it is added to the 921 ranking
+ as a separate column (chop third and its historical win rate); the 921 model itself is not refit here.
