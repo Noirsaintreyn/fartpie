@@ -6510,3 +6510,7 @@ EVENTS: the 921 daily rejections (918 definition, vector exit, WIN / PEAK / RETU
  rejection bar; high third worse (declared). Also the length of the bull phase the rejection sits in at that point is not used (that is trend age, 919).
 PASS as 918-920 (WIN t >= 2 in the declared direction - here high-chop third LOWER - same sign train 2019-21 / test 2018 + 2022+). If it passes it is added to the 921 ranking
  as a separate column (chop third and its historical win rate); the 921 model itself is not refit here.
+922 RESULTS (xs/report_922_vector_chop.py, log alongside). Flips in the prior 60 sessions: median 1. By third: calm (0-1) WIN 23.6% / RET +9.9% | middle (1-2) 18.9% / +5.3% |
+ choppy (2-10) 21.3% / +8.9%. Choppy minus calm WIN -2.3 pts (t -1.20; train +1.9, test -5.1) -> FAIL: vector chop does not make daily rejections fail.
+ Exploratory (not declared, small n): 6+ flips in 60 sessions n 76 WIN 39.5% RET +39.5%; 4-5 flips n 305 21.6% / +16.1%. Not evidence until declared and tested.
+ Today: TSLA 7 flips in 60 sessions (choppiest of the 10), HD / F / RIVN 1; the 921 ranking stands.

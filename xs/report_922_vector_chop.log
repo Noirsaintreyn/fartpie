@@ -1,0 +1,17 @@
+daily rejections 2968; flips in the prior 60 sessions: median 1, thirds cut [1.0, 2.0]
+by chop third: calm: WIN 23.6% PEAK +25.0% RET +9.9% n 990 (flips 0-1) | middle: WIN 18.9% PEAK +18.6% RET +5.3% n 989 (flips 1-2) | choppy: WIN 21.3% PEAK +22.9% RET +8.9% n 989 (flips 2-10)
+choppy minus calm third: WIN -2.3 pts [t -1.20] (train +1.9 / test -5.1) | PEAK -2.15% [-0.50] | RET -1.00% [-0.32] -> fail | eras 18-19 +0 20-21 +2 22 -14 23-24 +1 25-26 -8
+  inside QQQ bear: calm: WIN 42.8% n 208 | middle: WIN 22.7% n 207 | choppy: WIN 33.2% n 208
+  inside QQQ bull: calm: WIN 18.7% n 782 | middle: WIN 19.2% n 781 | choppy: WIN 16.8% n 782
+
+TODAY'S CANDIDATES (Yahoo 10y daily): flips in the last 60 sessions
+  HD    model 33% | flips in 60 sessions  1 -> calm third (historical WIN 24%)
+  SNAP  model 32% | flips in 60 sessions  4 -> choppy third (historical WIN 21%)
+  TSLA  model 31% | flips in 60 sessions  7 -> choppy third (historical WIN 21%)
+  WMT   model 30% | flips in 60 sessions  3 -> choppy third (historical WIN 21%)
+  CEG   model 29% | flips in 60 sessions  3 -> choppy third (historical WIN 21%)
+  UAL   model 24% | flips in 60 sessions  4 -> choppy third (historical WIN 21%)
+  AAPL  model 23% | flips in 60 sessions  2 -> middle third (historical WIN 19%)
+  F     model 21% | flips in 60 sessions  1 -> calm third (historical WIN 24%)
+  RIVN  model 21% | flips in 60 sessions  1 -> calm third (historical WIN 24%)
+  AFRM  model 17% | flips in 60 sessions  5 -> choppy third (historical WIN 21%)
