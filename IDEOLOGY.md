@@ -6691,3 +6691,8 @@ pullback; the pullback low must stay above the bottom B. Entry at the CLOSE of t
 Compared with E2p5 (5-bar confirmed HL), E2p3 and E4 (933d), and E0. 55 names (LSE 2018-2026, train/test halves) and the 110 other names (Yahoo), long, 1h / 4h / daily, regular hours.
 Shown: n, win rate, peak, return, clipped R (+/-10), median R, stop distance, ATR above the pullback low at entry. A signal BEATS E2p5 if win rate AND clipped R are higher on both name sets and,
 on the 55, in both halves.
+934 RESULTS (xs/report_934_candle_low.py + log; /home/claude/data928/candle934.pkl). One candle can't call the low: S1 hammer, S2 strong close, S4 absorption, S6 capitulation fill 0.5-1.2 ATR off the
+ low with 1.4-2.2 ATR stops but win rate falls back to flip level (4h 55: 31-34% vs E2p5 39.4%) and clipped R goes negative: the pullback usually isn't over. S3 engulfing ~= E2p5, ~0.6 ATR earlier
+ (1.4 vs 2.0 ATR off the low): BEATS E2p5 on 1h only (by a hair). S5 dry-up then volume thrust is the best quality read but not earlier (2.1-2.4 ATR off): daily BEATS E2p5 (55: 45.5% / clipped R
+ +0.72 vs 39.0% / +0.38, both halves; 110: 31.4% / +0.01 vs 27.9% / -0.24; n 165 / 204); 4h 55 43.4% / +0.56 / ret +7.4% vs 39.4% / +0.33 / +4.2% and 110 36.9% / +0.27 vs 35.4% / +0.12, but the 55's
+ train half is lower (38.3% vs 42.5%), so 4h fails the bar. Note: E4's "off-low" in this printout is mis-measured (taken after later lows); 933d's 1.24 ATR stands.

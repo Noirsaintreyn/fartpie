@@ -1,0 +1,95 @@
+
+== 55 names, 1h
+   E0    n  7857 win 29.1% peak  2.67% ret +0.90% clipR -0.05 medR -1.34 stop 1.30 ATR | train win 32.4% clipR +0.21 test win 27.5% clipR -0.18
+   E2p5  n  4672 win 33.6% peak  3.45% ret +0.99% clipR +0.03 medR -0.56 stop 3.39 ATR off-low 1.99 ATR | train win 37.9% clipR +0.19 test win 31.4% clipR -0.05
+   E2p3  n  5061 win 32.9% peak  3.39% ret +0.92% clipR -0.02 medR -0.68 stop 2.91 ATR off-low 1.62 ATR | train win 36.4% clipR +0.17 test win 31.1% clipR -0.12
+   E4    n  5142 win 33.7% peak  3.53% ret +0.97% clipR +0.07 medR -0.73 stop 2.94 ATR off-low 2.75 ATR | train win 37.5% clipR +0.27 test win 31.8% clipR -0.04
+   S1    n  2591 win 29.7% peak  2.82% ret +0.80% clipR -0.32 medR -1.14 stop 1.93 ATR off-low 0.60 ATR | train win 33.2% clipR -0.08 test win 27.9% clipR -0.45
+   S2    n  3721 win 30.8% peak  3.04% ret +0.90% clipR -0.13 medR -1.07 stop 2.21 ATR off-low 0.73 ATR | train win 34.7% clipR +0.15 test win 28.8% clipR -0.27
+   S3    n  4571 win 34.1% peak  3.63% ret +1.05% clipR +0.08 medR -0.59 stop 3.21 ATR off-low 1.39 ATR | train win 38.0% clipR +0.32 test win 32.2% clipR -0.04
+   S4    n  1944 win 29.1% peak  2.69% ret +1.03% clipR -0.21 medR -1.13 stop 2.08 ATR off-low 1.22 ATR | train win 32.7% clipR -0.10 test win 27.3% clipR -0.27
+   S5    n  2158 win 32.7% peak  3.39% ret +0.94% clipR +0.01 medR -0.70 stop 3.12 ATR off-low 1.49 ATR | train win 36.8% clipR +0.17 test win 30.7% clipR -0.07
+   S6    n  2296 win 28.7% peak  2.49% ret +1.00% clipR -0.35 medR -1.18 stop 1.69 ATR off-low 0.61 ATR | train win 29.9% clipR -0.34 test win 28.1% clipR -0.36
+
+== 55 names, 4h
+   E0    n  2343 win 31.3% peak  4.94% ret +3.06% clipR +0.13 medR -1.38 stop 1.18 ATR | train win 34.4% clipR +0.40 test win 29.6% clipR -0.02
+   E2p5  n  1252 win 39.4% peak  7.69% ret +4.19% clipR +0.33 medR -0.37 stop 3.59 ATR off-low 2.13 ATR | train win 42.5% clipR +0.42 test win 37.6% clipR +0.28
+   E2p3  n  1402 win 38.8% peak  7.39% ret +4.15% clipR +0.17 medR -0.45 stop 2.95 ATR off-low 1.52 ATR | train win 41.1% clipR +0.25 test win 37.5% clipR +0.13
+   E4    n  1444 win 38.6% peak  7.55% ret +4.14% clipR +0.37 medR -0.52 stop 2.74 ATR off-low 2.47 ATR | train win 40.3% clipR +0.51 test win 37.6% clipR +0.29
+   S1    n   656 win 30.9% peak  5.00% ret +2.46% clipR -0.24 medR -1.14 stop 1.94 ATR off-low 0.66 ATR | train win 31.0% clipR -0.22 test win 30.9% clipR -0.25
+   S2    n   994 win 34.0% peak  6.10% ret +3.39% clipR +0.08 medR -0.89 stop 2.01 ATR off-low 0.82 ATR | train win 37.0% clipR +0.26 test win 32.6% clipR -0.01
+   S3    n  1188 win 38.6% peak  7.27% ret +3.81% clipR +0.25 medR -0.42 stop 3.35 ATR off-low 1.67 ATR | train win 41.9% clipR +0.38 test win 36.8% clipR +0.17
+   S4    n   347 win 32.0% peak  5.38% ret +2.15% clipR -0.14 medR -0.89 stop 1.88 ATR off-low 1.05 ATR | train win 31.5% clipR -0.07 test win 32.4% clipR -0.19
+   S5    n   484 win 43.4% peak  8.44% ret +7.43% clipR +0.56 medR -0.29 stop 3.74 ATR off-low 2.06 ATR | train win 38.3% clipR +0.31 test win 46.7% clipR +0.73
+   S6    n   372 win 30.9% peak  5.21% ret +2.04% clipR -0.23 medR -1.11 stop 1.37 ATR off-low 0.55 ATR | train win 29.4% clipR -0.07 test win 31.8% clipR -0.32
+
+== 55 names, D
+   E0    n  1270 win 27.6% peak  6.16% ret +7.28% clipR +0.06 medR -1.49 stop 1.00 ATR | train win 31.7% clipR +0.33 test win 25.3% clipR -0.09
+   E2p5  n   628 win 39.0% peak 10.49% ret +10.16% clipR +0.38 medR -0.39 stop 3.30 ATR off-low 2.01 ATR | train win 43.2% clipR +0.42 test win 36.5% clipR +0.36
+   E2p3  n   672 win 37.8% peak 10.58% ret +11.46% clipR +0.50 medR -0.51 stop 2.87 ATR off-low 1.52 ATR | train win 43.0% clipR +0.63 test win 34.7% clipR +0.42
+   E4    n   704 win 37.8% peak 11.20% ret +11.43% clipR +0.55 medR -0.61 stop 2.47 ATR off-low 2.29 ATR | train win 43.3% clipR +0.73 test win 34.5% clipR +0.44
+   S1    n   308 win 29.9% peak  6.87% ret +7.77% clipR -0.12 medR -1.23 stop 1.51 ATR off-low 0.61 ATR | train win 35.2% clipR -0.08 test win 27.1% clipR -0.14
+   S2    n   512 win 34.4% peak  9.48% ret +9.61% clipR +0.23 medR -0.89 stop 1.73 ATR off-low 0.71 ATR | train win 41.7% clipR +0.52 test win 30.4% clipR +0.08
+   S3    n   540 win 41.3% peak 12.94% ret +11.54% clipR +0.46 medR -0.40 stop 3.46 ATR off-low 2.05 ATR | train win 45.6% clipR +0.60 test win 38.6% clipR +0.37
+   S4    n   120 win 32.5% peak  8.45% ret +6.61% clipR +0.13 medR -1.10 stop 1.39 ATR off-low 0.93 ATR | train win 43.9% clipR +1.07 test win 26.6% clipR -0.41
+   S5    n   165 win 45.5% peak 13.60% ret +16.68% clipR +0.72 medR -0.21 stop 3.71 ATR off-low 2.37 ATR | train win 47.0% clipR +0.60 test win 44.4% clipR +0.80
+   S6    n   134 win 31.3% peak  7.13% ret +4.27% clipR +0.14 medR -1.25 stop 1.03 ATR off-low 0.51 ATR | train win 28.6% clipR -0.13 test win 32.6% clipR +0.26
+
+== 110 names, 1h
+   E0    n  5545 win 25.5% peak  3.46% ret +0.65% clipR -0.25 medR -1.33 stop 1.38 ATR
+   E2p5  n  3124 win 30.2% peak  4.69% ret +0.90% clipR -0.08 medR -0.64 stop 3.19 ATR off-low 1.95 ATR
+   E2p3  n  3393 win 29.9% peak  4.69% ret +0.79% clipR -0.14 medR -0.77 stop 2.88 ATR off-low 1.63 ATR
+   E4    n  3477 win 30.9% peak  4.84% ret +0.75% clipR -0.05 medR -0.84 stop 2.89 ATR off-low 2.81 ATR
+   S1    n  1746 win 25.9% peak  3.63% ret +0.43% clipR -0.45 medR -1.18 stop 1.90 ATR off-low 0.59 ATR
+   S2    n  2536 win 28.4% peak  4.11% ret +1.07% clipR -0.23 medR -1.12 stop 2.19 ATR off-low 0.74 ATR
+   S3    n  3027 win 31.1% peak  4.81% ret +0.87% clipR -0.04 medR -0.71 stop 3.20 ATR off-low 1.43 ATR
+   S4    n  1233 win 30.1% peak  4.53% ret +1.47% clipR -0.24 medR -1.10 stop 2.15 ATR off-low 1.18 ATR
+   S5    n  1395 win 29.8% peak  4.31% ret +0.64% clipR -0.06 medR -0.79 stop 2.93 ATR off-low 1.50 ATR
+   S6    n  1441 win 27.7% peak  4.36% ret +1.53% clipR -0.37 medR -1.11 stop 1.90 ATR off-low 0.56 ATR
+
+== 110 names, 4h
+   E0    n  1563 win 25.7% peak  6.76% ret +2.55% clipR -0.25 medR -1.39 stop 1.25 ATR
+   E2p5  n   769 win 35.4% peak 10.67% ret +4.14% clipR +0.12 medR -0.50 stop 3.38 ATR off-low 2.04 ATR
+   E2p3  n   863 win 32.6% peak  9.99% ret +3.74% clipR +0.08 medR -0.68 stop 2.96 ATR off-low 1.46 ATR
+   E4    n   917 win 33.6% peak 10.33% ret +3.59% clipR +0.08 medR -0.82 stop 2.82 ATR off-low 2.67 ATR
+   S1    n   444 win 28.4% peak  8.12% ret +4.94% clipR -0.31 medR -1.21 stop 1.62 ATR off-low 0.66 ATR
+   S2    n   693 win 30.0% peak  8.23% ret +4.30% clipR -0.10 medR -1.14 stop 2.00 ATR off-low 0.84 ATR
+   S3    n   710 win 35.6% peak 11.13% ret +4.81% clipR +0.12 medR -0.58 stop 3.21 ATR off-low 1.70 ATR
+   S4    n   241 win 25.7% peak  7.55% ret +2.21% clipR -0.62 medR -1.19 stop 1.79 ATR off-low 1.19 ATR
+   S5    n   290 win 36.9% peak 11.98% ret +2.91% clipR +0.27 medR -0.51 stop 3.44 ATR off-low 2.20 ATR
+   S6    n   279 win 25.4% peak  6.99% ret +2.70% clipR -0.93 medR -1.25 stop 1.34 ATR off-low 0.55 ATR
+
+== 110 names, D
+   E0    n  1584 win 22.2% peak  8.18% ret +1.13% clipR -0.47 medR -1.48 stop 1.09 ATR
+   E2p5  n   718 win 27.9% peak 12.59% ret +1.02% clipR -0.24 medR -0.67 stop 3.07 ATR off-low 1.98 ATR
+   E2p3  n   814 win 28.5% peak 12.55% ret +1.44% clipR -0.29 medR -0.89 stop 2.63 ATR off-low 1.48 ATR
+   E4    n   868 win 30.0% peak 12.59% ret +1.43% clipR -0.19 medR -1.09 stop 2.56 ATR off-low 2.49 ATR
+   S1    n   446 win 22.9% peak  8.85% ret +0.29% clipR -0.70 medR -1.35 stop 1.27 ATR off-low 0.58 ATR
+   S2    n   683 win 26.4% peak  9.73% ret +3.20% clipR -0.45 medR -1.25 stop 1.66 ATR off-low 0.70 ATR
+   S3    n   622 win 27.8% peak 13.27% ret +1.33% clipR -0.20 medR -0.69 stop 3.05 ATR off-low 1.78 ATR
+   S4    n   163 win 25.8% peak  8.29% ret -0.42% clipR -0.38 medR -1.19 stop 1.54 ATR off-low 0.90 ATR
+   S5    n   204 win 31.4% peak 13.36% ret +1.71% clipR +0.01 medR -0.73 stop 3.16 ATR off-low 2.19 ATR
+   S6    n   218 win 24.3% peak 10.43% ret -1.66% clipR -0.93 medR -1.24 stop 1.36 ATR off-low 0.50 ATR
+
+VERDICT (beats E2p5: win AND clipped R higher on both sets, and both halves on the 55):
+   1h S1: no
+   1h S2: no
+   1h S3: BEATS E2p5
+   1h S4: no
+   1h S5: no
+   1h S6: no
+   1h E4: no
+   4h S1: no
+   4h S2: no
+   4h S3: no
+   4h S4: no
+   4h S5: no
+   4h S6: no
+   4h E4: no
+   D S1: no
+   D S2: no
+   D S3: no
+   D S4: no
+   D S5: BEATS E2p5
+   D S6: no
+   D E4: no
