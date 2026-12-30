@@ -6642,3 +6642,8 @@ and "23 hours" can't be tested; extended is the closest). Sessions: REG 09:30-16
 Trades (Rey's rule): long = buy the close of the bull flip bar, sell the close of the bar that flips bear; short = the mirror. Ranked win rate, then peak (median best excursion), then return
 (mean % per trade), plus return per name-year (sum of trade returns / years, so trade counts are fair) and the share of entries / exits that fall outside 09:30-16:00 (harder fills).
 A session BEATS REG on a timeframe if win rate and mean return per trade are both higher in BOTH train 2019-21 and test 2018 + 2022+. Eras shown.
+932 RESULTS (xs/report_932_sessions.py + log; trades /home/claude/data928/trades932.pkl). No session beats REG on any timeframe (long or short).
+ LONG ret/trade REG vs PRE vs EXT: 15m +0.24% / +0.03% / -0.05%; 1h +0.90% / +0.37% / +0.29%; 4h +3.03% / +2.40% / +1.78%. Median peak REG highest on every timeframe (1h 2.68% vs 2.00% / 1.88%).
+ Win rate: 15m REG 28.9% vs 26.1% / 24.9%; 1h and 4h about equal (29-32%). PRE/EXT make ~1.8-2.4x the trades (more whipsaw) and 25-49% of their entries and exits fall outside 09:30-16:00.
+ Return per name-year: 1h REG 14.9% vs 11.1% / 10.4%; 4h 15.2% / 16.6% / 15.2% (PRE fails the test half per trade). SHORT trades about zero everywhere; 2022 REG best (1h +2.4%, 4h +3.0% per trade).
+ 24h / 23h untestable (no overnight bars). Live large-cap 15m/1h (fast_watch, premarket + RTH) runs the weaker PRE setting: not changed, needs Rey's OK.
