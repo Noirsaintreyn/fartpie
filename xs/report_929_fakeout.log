@@ -1,0 +1,60 @@
+
+===== 4h: bull flips still bull at k=4 =====
+                  n  FAKE12  FAKE30  closed above post-flip high first  anticipate gain (ATR, med)  flip-back short win  short peak % (med)  short ret % (mean)  short ret ATR (mean)
+BASE         2021.0   0.296   0.476                              0.653                       2.079                0.216               3.861              -2.273                -0.687
+PUSH          787.0   0.249   0.414                              0.671                       2.170                0.233               3.804              -1.494                -0.428
+LITTLE        969.0   0.409   0.581                              0.588                       1.595                0.233               3.959              -2.217                -0.391
+SLIP          768.0   0.456   0.624                              0.496                       1.397                0.211               3.753              -1.642                -0.607
+LITTLE+SLIP   643.0   0.470   0.635                              0.501                       1.334                0.223               3.795              -1.294                -0.430
+SETUP         258.0   0.407   0.574                              0.554                       1.475                0.270               3.804              -0.364                 0.010
+                        n  FAKE12  FAKE30  closed above post-flip high first  anticipate gain (ATR, med)  flip-back short win  short peak % (med)  short ret % (mean)  short ret ATR (mean)
+BASE train 19-21    701.0   0.274   0.438                              0.660                       2.029                0.169               2.745              -1.598                -0.781
+BASE test 18+22+   1320.0   0.308   0.496                              0.648                       2.086                0.238               4.754              -2.590                -0.642
+SETUP train 19-21    73.0   0.521   0.644                              0.438                       1.194                0.255               2.207              -0.448                 0.023
+SETUP test 18+22+   185.0   0.362   0.546                              0.600                       1.584                0.277               4.550              -0.325                 0.004
+FAIL (SETUP FAKE12 >= BASE + 10 pts in both halves, n >= 30)
+                 n  FAKE12  FAKE30  flip-back short win  short ret % (mean)
+BASE 18-19   415.0   0.289   0.465                0.140              -2.026
+SETUP 18-19   50.0   0.480   0.600                0.200               0.020
+BASE 20-21   469.0   0.275   0.461                0.204              -1.169
+SETUP 20-21   50.0   0.540   0.680                0.265              -1.390
+BASE 22      253.0   0.379   0.581                0.306              -0.317
+SETUP 22      39.0   0.513   0.692                0.296              -1.569
+BASE 23-24   468.0   0.241   0.417                0.149              -2.976
+SETUP 23-24   62.0   0.226   0.371                0.217               0.637
+BASE 25-26   416.0   0.337   0.507                0.299              -4.341
+SETUP 25-26   57.0   0.351   0.596                0.353               0.603
+
+===== D: bull flips still bull at k=2 =====
+                  n  FAKE12  FAKE30  closed above post-flip high first  anticipate gain (ATR, med)  flip-back short win  short peak % (med)  short ret % (mean)  short ret ATR (mean)
+BASE         1190.0   0.388   0.536                              0.662                       1.673                0.207               5.222              -3.082                -0.611
+PUSH          730.0   0.362   0.511                              0.675                       1.669                0.217               4.890              -3.619                -0.598
+LITTLE        830.0   0.448   0.582                              0.634                       1.432                0.217               5.510              -3.117                -0.549
+SLIP          522.0   0.533   0.638                              0.529                       1.171                0.219               5.510              -3.108                -0.436
+LITTLE+SLIP   495.0   0.531   0.636                              0.533                       1.123                0.225               5.210              -3.172                -0.439
+SETUP         299.0   0.505   0.622                              0.545                       1.235                0.231               5.189              -4.021                -0.486
+                       n  FAKE12  FAKE30  closed above post-flip high first  anticipate gain (ATR, med)  flip-back short win  short peak % (med)  short ret % (mean)  short ret ATR (mean)
+BASE train 19-21   403.0   0.352   0.511                              0.677                       1.643                0.141               4.186              -2.729                -0.850
+BASE test 18+22+   787.0   0.407   0.549                              0.654                       1.721                0.238               5.869              -3.250                -0.498
+SETUP train 19-21   86.0   0.395   0.558                              0.640                       1.259                0.188               4.505              -2.889                -0.586
+SETUP test 18+22+  213.0   0.549   0.648                              0.507                       1.222                0.246               5.351              -4.414                -0.451
+FAIL (SETUP FAKE12 >= BASE + 10 pts in both halves, n >= 30)
+                 n  FAKE12  FAKE30  flip-back short win  short ret % (mean)
+BASE 18-19   247.0   0.356   0.498                0.146              -3.359
+SETUP 18-19   60.0   0.433   0.600                0.139              -4.156
+BASE 20-21   262.0   0.382   0.538                0.170              -2.043
+SETUP 20-21   54.0   0.463   0.611                0.212              -2.732
+BASE 22      169.0   0.497   0.639                0.306              -1.018
+SETUP 22      58.0   0.672   0.776                0.356               1.100
+BASE 23-24   262.0   0.324   0.466                0.164              -3.878
+SETUP 23-24   66.0   0.409   0.485                0.156              -2.525
+BASE 25-26   250.0   0.420   0.576                0.257              -4.735
+SETUP 25-26   61.0   0.557   0.656                0.250             -11.919
+
+(after results, exploratory, not the declared bar) SLIP and LITTLE+SLIP by half: FAKE12 / n
+  4h BASE         train: 0.274 (n 701)  test: 0.308 (n 1320)
+  4h SLIP         train: 0.474 (n 234)  test: 0.448 (n 534)
+  4h LITTLE+SLIP  train: 0.505 (n 190)  test: 0.455 (n 453)
+  D BASE         train: 0.352 (n 403)  test: 0.407 (n 787)
+  D SLIP         train: 0.500 (n 172)  test: 0.549 (n 350)
+  D LITTLE+SLIP  train: 0.497 (n 165)  test: 0.548 (n 330)

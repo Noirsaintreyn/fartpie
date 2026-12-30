@@ -6610,3 +6610,9 @@ only if still bull at k. Thresholds are round numbers that describe AAPL's shape
 Outcomes after k: FAKE12 = regime flips back to bear within 12 bars (FAKE30 within 30); the cost of anticipating = (close_k - close at the bear flip-back) / ATR and how often price first closes above the
 post-flip high; the vector short taken at the flip-back close and covered at the close of the next bull flip: win rate, then peak (best excursion), then return, in % and ATR.
 BASE = all bull flips still bull at k. PASS = SETUP FAKE12 >= BASE + 10 pts in both train 2019-21 and test 2018 + 2022+ (n >= 30 each); eras shown.
+929 RESULTS (xs/report_929_fakeout.py + log, events in /home/claude/data928/events929.pkl). SETUP FAILS both timeframes.
+ 4h (k=4): BASE flips back to bear within 12 bars 29.6% (n 2021); SETUP 40.7% (n 258): train 52.1% vs 27.4% but test 36.2% vs 30.8% (+5). PUSH alone LOWERS it (24.9%): the strong push in adds nothing.
+ Daily (k=2): BASE 38.8% (n 1190); SETUP 50.5%: test 54.9% vs 40.7% but train 39.5% vs 35.2% (+4).
+ After results, exploratory, not the declared bar: SLIP (close back under the flip close) alone holds in both halves: 4h 47.4% / 44.8% vs 27.4% / 30.8%; daily 50.0% / 54.9% vs 35.2% / 40.7%.
+ The short taken at the flip-back (cover at the next bull flip) is weak: win 21-27%, median peak ~3.8% (4h) / ~5.2% (daily), mean return 4h SETUP -0.4%, daily SETUP -4.0%; only 2022 positive.
+ Anticipating at k instead of waiting for the flip-back: when it does fail within 30 bars the median gain is 1.2-1.5 ATR, but in ~55% of SETUPs price first closed above the post-flip high.
