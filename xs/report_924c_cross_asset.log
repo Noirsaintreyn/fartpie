@@ -1,0 +1,23 @@
+      flip outcome   5y yield  10y yield       gold      crude     dollar    S&P 500 semis (SOX) credit (HYG/IEF)  3m bill 26w chg  5y 26w chg  curve 10y-3m   VIX
+1987-10-23    fake       BULL       BULL      n/a        n/a         bear bear (new)       n/a              n/a              -0.47        0.50          3.69   NaN
+1988-07-29    fake       BULL       BULL      n/a        n/a   BULL (new)       bear       n/a              n/a               1.31        0.99          2.17   NaN
+1990-08-24    fake BULL (new)       BULL      n/a        n/a         bear bear (new)       n/a              n/a              -0.19        0.28          1.56 33.93
+2000-11-10   FLUSH bear (new)       BULL       bear       bear       BULL       BULL  bear (new)            n/a               0.21       -1.00         -0.38 28.53
+2004-08-06    fake       BULL       BULL       BULL       BULL       bear       BULL  bear (new)            n/a               0.50        0.29          2.81 19.34
+2006-05-19    fake       BULL       BULL       BULL       BULL bear (new)       BULL        BULL            n/a               0.79        0.53          0.36 17.18
+2008-02-29   fake*       bear       bear       BULL       BULL       bear bear (new)        bear             bear            -2.21       -1.74          1.75 26.54
+2008-09-26   FLUSH       bear       bear bear (new)       BULL       bear       bear        bear             bear            -0.52        0.48          3.00 34.74
+2011-08-19    fake       bear bear (new)       BULL       BULL       bear bear (new)  bear (new)             bear            -0.08       -1.37          2.06 43.05
+2020-03-20    fake       bear       bear       BULL       bear       BULL bear (new)        BULL             bear            -1.88       -1.11          0.97 66.04
+2022-02-18   FLUSH       BULL       BULL       BULL       BULL       BULL       BULL        BULL             BULL             0.27        1.04          1.61 27.75
+2026-03-27    fake BULL (new)       BULL       BULL BULL (new)       bear bear (new)        BULL             BULL            -0.25        0.30          0.83 31.05
+2026-11-20     NOW       BULL       BULL bear (new)       BULL BULL (new)       BULL  bear (new)       bear (new)             0.54        0.45          0.79 35.89
+
+NOW (Dec 29 2026): {'5y yield': 'BULL', '10y yield': 'BULL', 'gold': 'bear', 'crude': 'BULL', 'dollar': 'BULL', 'S&P 500': 'BULL', 'semis (SOX)': 'bear (new)', 'credit (HYG/IEF)': 'bear (new)'}
+  5y yield: close 4.896 vector 3.544 last bull flip 2026-03-06 last bear flip 2026-02-27
+  10y yield: close 5.064 vector 3.857 last bull flip 2024-10-04 last bear flip 2024-09-13
+  gold: close 3574.300 vector 4129.755 last bull flip 2023-12-01 last bear flip 2026-10-30
+  crude: close 78.350 vector 68.381 last bull flip 2026-03-06 last bear flip 2025-06-27
+  dollar: close 106.762 vector 101.585 last bull flip 2026-10-09 last bear flip 2026-07-31
+  credit (HYG/IEF): close 0.843 vector 0.869 last bull flip 2025-05-09 last bear flip 2026-11-20
+  3m bill 4.32 (26w chg +0.59), 5y 4.90 (26w chg +0.71), curve 10y-3m +0.74, VIX 15.6

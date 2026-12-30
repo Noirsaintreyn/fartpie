@@ -6534,3 +6534,15 @@ PASS as 918-922 (thirds, WIN t >= 2 in the declared direction, same sign train 2
 923 scan (xs/scan923_4h_rejections.py, csv alongside; descriptive): 4h rejection counts with low daily entropy added, 2022+ - pre-bar count (young trend, YTD VWAP, month VWAP,
  low daily entropy) 0 -> WIN 13% (n 1,130) | 1 -> 19% | 2 -> 26% | 3+ -> 30% (n 323); full count with close near the 4h high 4+ -> 41% (n 137). Dec 29: no name at 3+;
  ABBV, DKNG, F near with 2 (young trend + low daily entropy); AAPL, LULU, LCID rejected with 2. IV is not used for 4h (918: no help on 4h).
+
+## Report 924 (Dec 30 2026): Nasdaq-100 weekly vector bear flips - fakes vs flushes, and what other markets were doing (DESCRIPTIVE, n = 12, not a test)
+Rey: short-tech thesis into 2027; "analyze the fakes, see if macro pointed with me or against, and look for other correlating signals like 5-year yields flipping bullish on the weekly".
+xs/report_924_qqq_weekly_flips.py, 924b (push after the flip), 924c (cross-asset at each flip; log alongside). Weekly vectors rebuilt from Yahoo daily (W-FRI).
+ Flips: 1987-10, 1988-07, 1990-08, 2000-11 FLUSH, 2004-08, 2006-05, 2008-02 (fake, re-flipped Sep), 2008-09 FLUSH, 2011-08, 2020-03, 2022-02 FLUSH, 2026-03, 2026-11 OPEN.
+ Push after the flip: flushes 4+ weeks (2022 4 wk -7.1%, 2008-09 8 wk -39%, 2000 100 wk); quick fakes <= 1 wk; 1990 / 2006 pushed 7-9 weeks and still reclaimed. Quick retests (<= 5 wk)
+  that then made a lower low: 1988 (-10%), 2022 (-29%); the others reclaimed. Now: rebuild flips the Nov 20 week (Rey's chart likely Nov 6: 656.10 close vs 656.71 vector).
+ Cross-asset at the flip: rising 5y yields (weekly bull) - 1 of 3 flushes (2022), 6 of 9 fakes: does NOT separate. Gold weekly bear - 2 of 3 flushes, 0 of 6 fakes (gold data from 2000).
+  Dollar weekly bull - 2 of 3 flushes, 2 of 9 fakes. S&P 500 weekly still bull (tech-led break) - 2 of 3 flushes, 2 of 9 fakes. 3m bill up over 26w (tightening) - 2 of 3 flushes, 3 of 9 fakes.
+  Credit (HYG/IEF) and crude: no separation. Count of (gold bear, dollar bull, S&P still bull, bills rising): flushes 2000 4/4, 2022 3/4, 2008-09 1/4; fakes 0-2.
+  NOW: gold bear (since Oct 30), dollar bull (since Oct 9), S&P weekly bull, bills +0.59 over 26w -> 4/4; credit bear (new), SOX bear (new), 5y / 10y bull.
+ CAVEAT: the four reads were picked AFTER seeing the table, on 12 events; this is a fitted story, not evidence. Forward-check only.
