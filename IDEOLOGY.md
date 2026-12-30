@@ -6567,3 +6567,12 @@ PASS: a signal's SPIKE and SPX DD hit rates each >= base + 15 pts in BOTH 1990-2
  Reading: a low VIX predicts that VIX goes back up (mean reversion), not that stocks fall. Of 19 VIX-35 spikes since 1990, the log z-score had fired in the prior 60 days before 12; but it fires
   ~1.5 times a year, mostly before nothing.
  Dec 29: VIX 15.55, z(log) -0.91, robust z -0.78, 1-year percentile 18% (2026 was a high-vol year), VIX/VIX3M pct 25%, VVIX/VIX pct 33%: no signal firing.
+
+## Report 926 (Dec 30 2026): what did options (IV, skew, term structure, put/call flow, dealer gamma) show around the Nasdaq weekly bear flips, flushes vs fakes? - DECLARED BEFORE RESULTS
+Rey: "analyze IV in 2022 or options flow, see if anything occurred." Descriptive, tiny n (flushes 2008-09 and 2022 vs fakes 2008-02, 2011, 2020, 2026-03, labels from 924c) so no pass bar: a read only
+"separates" if every flush sits on one side of every fake; with 2 vs 4 that happens by chance 1 time in 15 per read (all reads shown, not just the ones that separate).
+Reads at the flip week, and the change over the 8 weeks before it:
+ VIX family (2007+, all six flips + NOW): VIX, VIX 1-year percentile, VIX/VIX3M (above 1 = backwardation, panic), VVIX, VRP = VIX - S&P 20-day realized vol (annualised).
+ QQQ options (ThetaData 2018-01 to 2026-10-13, so 2020, 2022, 2026-03 only, NOT the Nov 2026 flip): ATM IV ~30 DTE, 25-delta put skew (RR25 = call IV - put IV), put/call volume 20-day,
+ net dealer gamma (GEX sign), QQQ VRP = ATM IV - QQQ 20-day realized vol.
+Plus the 2022 path month by month (Nov 2021 top -> Oct 2022 low) on the same reads, and NOW (Dec 29 2026) on everything available.
