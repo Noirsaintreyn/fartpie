@@ -6634,3 +6634,11 @@ and mean return not worse. Also shown: eras (incl. 2000-02, 2008, 2022) and ever
  NOW: NDX daily rejection Dec 29 (high 27943.5 vs level 27860.5, close 27755.8) with VIXLOW ON + HTF + CLV + VRPNEG; S&P daily rejections Dec 24 / Dec 28 with VIXLOW.
  After results, exploratory: VIXLOW+HTF 70% (n 10, 1985-2005) vs 7.7% (n 13, 2006-2026): unstable. Gold weekly (930b log): bear since Oct 30 2026, 3 weeks before the Nasdaq flip (2008: 6 weeks
  before); 2022 flushed with gold bull.
+
+## Report 932 (Dec 30 2026): which chart session gives the best vector: regular hours, premarket + regular, or extended (4am-8pm)? - DECLARED BEFORE RESULTS
+Rey's TradingView was on "24 hours"; my scans used regular hours. Data: the 55 LSE names, 15m bars 04:00-20:00 ET, 2018 to ~2026-09 (no overnight 20:00-04:00 data anywhere here, so "24 hours"
+and "23 hours" can't be tested; extended is the closest). Sessions: REG 09:30-16:00 (1h bars from 09:30, 4h 09:30 / 13:30) | PRE 04:00-16:00 (1h bars on :30 like the live large-cap bot; 4h from 04:00)
+| EXT 04:00-20:00, TradingView extended style (1h on the hour, 4h at 04:00 / 08:00 / 12:00 / 16:00). Timeframes 15m, 1h, 4h.
+Trades (Rey's rule): long = buy the close of the bull flip bar, sell the close of the bar that flips bear; short = the mirror. Ranked win rate, then peak (median best excursion), then return
+(mean % per trade), plus return per name-year (sum of trade returns / years, so trade counts are fair) and the share of entries / exits that fall outside 09:30-16:00 (harder fills).
+A session BEATS REG on a timeframe if win rate and mean return per trade are both higher in BOTH train 2019-21 and test 2018 + 2022+. Eras shown.
