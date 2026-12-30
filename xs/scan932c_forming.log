@@ -1,0 +1,32 @@
+as of 14:41 ET, regular hours, live price used as the close of the bar still forming
+
+FLIPPING ON THE FORMING BAR (confirms only if the bar closes like this):
+  tk tf closes  side     px   stop  risk_sh  dist_atr  sh_10  sh_20
+PTON 1h  15:30 SHORT   5.56   5.58     0.02      0.38    415    830
+SCHW 4h  16:00 SHORT  93.30  93.97     0.67      0.63     14     29
+ AMD  D  16:00 SHORT 470.45 492.49    22.04      0.71      0      0
+   W  D  16:00 SHORT  93.52  96.85     3.33      0.73      2      5
+ ARM  D  16:00 SHORT 173.71 183.13     9.42      0.79      1      2
+AAPL  D  16:00 SHORT 338.46 344.12     5.66      0.90      1      3
+  HD  D  16:00 SHORT 325.14 331.10     5.96      0.95      1      3
+ CEG  D  16:00 SHORT 267.95 282.04    14.09      1.40      0      1
+MRVL  D  16:00 SHORT 156.75 178.86    22.11      2.07      0      0
+
+CLOSE TO FLIPPING (within 0.5 ATR of the flip price on the forming bar):
+  tk tf closes would     px  trigger  away  away_atr
+MRVL 1h  15:30 SHORT 156.75   156.03 -0.72     -0.39
+ OXY 1h  15:30 SHORT  52.72    52.62 -0.10     -0.37
+   F 1h  15:30 SHORT  12.40    12.38 -0.02     -0.30
+ TSM 1h  15:30 SHORT 340.34   340.11 -0.23     -0.10
+  GM 1h  15:30 SHORT  90.11    90.09 -0.02     -0.05
+MRNA 1h  15:30  LONG 258.89   260.53  1.64      0.31
+ WMT 4h  16:00 SHORT 123.32   122.68 -0.64     -0.48
+ RKT 4h  16:00 SHORT  14.70    14.55 -0.15     -0.41
+   F 4h  16:00 SHORT  12.40    12.35 -0.05     -0.22
+RIVN 4h  16:00 SHORT  12.58    12.49 -0.09     -0.21
+ WMT  D  16:00 SHORT 123.32   122.23 -1.09     -0.50
+RIVN  D  16:00 SHORT  12.58    12.37 -0.21     -0.32
+AFRM  D  16:00 SHORT  65.64    65.24 -0.39     -0.13
+   F  D  16:00 SHORT  12.40    12.37 -0.03     -0.10
+DDOG  D  16:00  LONG 201.66   204.45  2.79      0.27
+ CMG  D  16:00  LONG  37.11    37.57  0.46      0.38
