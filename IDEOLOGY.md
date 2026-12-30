@@ -6681,3 +6681,13 @@ E4 BEATS E2 if win rate AND clipped mean R (+/-10) are both higher on both name 
  post-flip high; only 27-38% of E2 entries are below the HH close (P=3: 1.5 ATR off the low). E4 (first close above the prior bar's high after the pullback) gets in ~1.25 ATR off the low and
  0.4-0.7 ATR under the high, stop 2.5-2.9 ATR vs 3.1-3.6, win / peak / return about equal to E2 (4h 55: 38.6% / 7.6% / +4.1% vs 39.4% / 7.7% / +4.2%). E4 does NOT beat E2p5 (win rate lower on
  4h and daily, train half lower on 1h): FAIL. Clipped R about equal (4h +0.37 vs +0.33), median R worse (-0.52 vs -0.37). Fix noted: the first printout's "below HH close 0%" was a dtype bug.
+
+## Report 934 (Dec 30 2026): mark the higher low with candle shape or volume instead of waiting 5 bars - DECLARED BEFORE RESULTS
+Rey: "use candle volume or candle shape to establish the low instead of waiting 5 bars." Setup as 933d: bull flip, then HH (close above the last 5-bar pivot high), the first down close starts the
+pullback; the pullback low must stay above the bottom B. Entry at the CLOSE of the signal bar; stop = vector level; vector exit. A "new-low bar" = a bar whose low is the lowest of the pullback so far.
+ S1 HAMMER: new-low bar, lower wick >= 2x body and >= 50% of the range, close in the top 40% | S2 STRONG CLOSE: new-low bar closing in the top third of its range |
+ S3 ENGULF: bullish engulfing (prior bar down, this bar up, close >= prior open, open <= prior close) during the pullback | S4 ABSORB: new-low bar with volume >= 1.5x its 20-bar average, closing in
+ the upper half | S5 DRY-UP THRUST: pullback bars averaged < 0.8x volume, then the first up bar with volume >= 1.2x average | S6 CAPITULATION: new-low bar with volume >= 2x average (any shape).
+Compared with E2p5 (5-bar confirmed HL), E2p3 and E4 (933d), and E0. 55 names (LSE 2018-2026, train/test halves) and the 110 other names (Yahoo), long, 1h / 4h / daily, regular hours.
+Shown: n, win rate, peak, return, clipped R (+/-10), median R, stop distance, ATR above the pullback low at entry. A signal BEATS E2p5 if win rate AND clipped R are higher on both name sets and,
+on the 55, in both halves.
