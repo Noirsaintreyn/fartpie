@@ -6549,3 +6549,14 @@ xs/report_924_qqq_weekly_flips.py, 924b (push after the flip), 924c (cross-asset
 924d (xs/report_924d_permutation.py, log alongside): how unusual is the cross-asset alignment? 22 candidate reads (11 markets, both directions) on 12 completed flips. Reads on in >= 2/3 of
  flushes and <= 2/9 of fakes under the TRUE labels: 3 (dollar weekly bull, S&P weekly still bull, gold weekly not bull; bills rising misses at 3/9 fakes). Over all 220 ways to label 3 of
  the 12 as flushes: median 1 such read, >= 1 in 61%, >= 3 in 9.5%. So the alignment is better than chance at about the 1-in-10 level: suggestive, not conclusive.
+
+## Report 925 (Dec 30 2026): does a low VIX (z-score family) come before vol spikes and stock drawdowns? - DECLARED BEFORE RESULTS
+Rey: "VIX is low so this could be a build-up; run an advanced z-score on VIX that only signalled past bottoms, one that works." Not tuned to past bottoms (that is curve fitting);
+ fixed signals with a reason, judged on every firing. Data: Yahoo ^VIX 1990+, ^VIX3M 2006+, ^VVIX 2007+, S&P 500, Nasdaq-100 (daily closes).
+SIGNALS (each fires on a day; clusters = first firing after 20 trading days without one):
+ Z1 z of VIX vs its 252-day mean / sd <= -1.0 | Z2 z of log(VIX), 252 days, <= -1.0 | Z3 robust z of log(VIX): (x - 252d median) / (1.4826 x 252d MAD) <= -1.0 |
+ P10 VIX in the bottom 10% of its trailing 252 days | TURN: Z2 <= -1.0 within the last 10 days AND VIX closes above its 10-day mean (compression ending) |
+ TS: VIX / VIX3M in the bottom 10% of its trailing 252 days (steep contango = complacency) | VV: VVIX / VIX in the top 10% of its trailing 252 days (vol-of-vol rich vs VIX).
+OUTCOMES over the next 60 trading days per cluster: SPIKE = VIX reaches 1.5x its signal-day close; SPX DD = S&P 500 max drawdown <= -5%; NDX DD = Nasdaq-100 max drawdown <= -8%;
+ also the S&P 60-day return. BASE = the same outcomes on every 20th trading day.
+PASS: a signal's SPIKE and SPX DD hit rates each >= base + 15 pts in BOTH 1990-2007 and 2008-2026 (eras shown; VIX3M / VVIX signals 2007+ only, judged on 2007-16 / 2017-26).
