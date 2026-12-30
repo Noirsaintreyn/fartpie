@@ -6584,3 +6584,13 @@ VIX/VIX3M and NDX vs its flip close, because that is the part NOW can already be
  SK: Cboe SKEW in the top 20% of its trailing 252 days AND VIX in the bottom 30% of its trailing 252 days (tail hedges bid while headline vol is cheap).
  NV: VIX - S&P 20-day realized vol <= -3 AND VIX in the bottom 30% of its trailing 252 days (options cheap vs how much the market is moving).
  Same clusters (20-day refractory), outcomes (60 days: VIX 1.5x, S&P DD <= -5%, NDX DD <= -8%, S&P 60d return), base and PASS bar as 925 (+15 pts on SPIKE and S&P DD in both 1990-2007 and 2008-2026).
+926 RESULTS (xs/report_926_options_at_flips.py + log). AT THE FLIP no options read separates flushes from fakes: every weekly bear flip since 1990 came with VIX at the 89-100th pct of its year;
+ VIX, VIX/VIX3M, VVIX, VRP, VXN, VXN-VIX, SKEW, QQQ IV / skew / put-call / GEX all overlap (QQQ options cover only 1 flush vs 2 fakes).
+ 2022 fingerprint: QQQ dealer gamma already negative Nov 2021 with QQQ at highs, -$3.45bn (6th pct) at the Feb 18 flip and negative on 95% of 2022 days (2020 66%, 2026 58%); term structure in
+ contango at the flip (0.95) and backwardated only 15 days all year (2008: 118, 2020: 53); VIX max 36.5; SKEW 154 -> 112-120, VVIX -> 77-90: an orderly grind, no capitulation.
+ NOW flip (Nov 20 2026) was a panic flip (NDX -5.6% day, VIX 35.9, VIX/VIX3M 1.16, VVIX 138); +25 days VIX -20.5 (2022: -8.1), VIX/VIX3M 0.84. Only separating read is AFTER-flip price
+ (close to the flush definition): by +25 days every flush was 6.9-30% below the flip close; NOW never closed below it (low +2.8%, now +10.9%), like the fakes (2022 was also +7% at +25d, the retest).
+ No QQQ chain since Oct 13 2026 (Mac Webull logger saved nothing).
+926b RESULTS (xs/report_926b_skew_vrp.py + log). SK (SKEW top 20% & VIX bottom 30%) FAILS: 62 clusters, NDX DD 19% / 19% vs base 30% / 25%; the Dec 2021 SKEW-156 / VIX-17 parallel is not a signal.
+ NV (VIX - realized <= -3 & VIX bottom 30%) FAILS on n only (4 + 3 clusters, bar needs 5 per half): 1999-10, 2000-03*, 2000-06, 2002-05*, 2008-08*, 2016-07, 2022-11*; NDX -8% within 60d
+ after 4 of 7 vs base 25-30%, S&P 60d -2.7% / -7.4% vs +2%. FIRING NOW (VIX 15.55 vs S&P 20d realized 20.4), carried by Dec 10 (-2.9%) and Dec 17 (+3.2%) in the window.
