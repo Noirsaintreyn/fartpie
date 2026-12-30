@@ -6484,3 +6484,14 @@ PASS as 918 / 919. ~24 tests: one or two chance passes expected; t >= 3 or every
  4h rejections: nothing passes (above 200-day +5.2, t 3.28, train -4.1; slow pullback -4.6 worse).
  READ: daily vector rejections are a buy-the-fear setup. Every market-fear read points the same way: QQQ daily bear (919), sector bear, washed-out breadth, IV rich (918),
   put-heavy volume, put-skewed. Washed out + IV rich n 62 WIN 41.9% RET +27.1%. Dec 29: breadth 44.4% of the 53 names bull (cut 55.3%) = washed out.
+
+## Report 921 (Dec 29 2026): one probability for a daily vector rejection, and today's ranked list - DECLARED BEFORE RESULTS
+Rey: "with all this info, find stocks near their rejection point that didn't reject yet (or just rejected) and rank them by probability."
+MODEL: logistic (L2, standardized) on 918-920 daily rejections; target WIN (return > 0 at the vector exit). Inputs = the reads that tested real, known before the rejection bar:
+ pivot low at the vector, run before the pullback, pullback length, 50-day SMA at the vector (negative), QQQ daily bear, breadth, sector ETF bear (+ flag where no sector),
+ the stock's OWN prior rejection win rate (point in time: rejections that exited before the date; shrunk to 21% with weight 20). A second version adds the rejection-bar reads
+ (close location, bar volume, order flow) for names that rejected today. Options reads (IV rich, put volume, skew) are left out of the live score (not readable here) and shown
+ as thresholds instead.
+VALIDATION (Rey's split): fit 2019-21, score 2018 + 2022+: AUC, and WIN by predicted fifth (calibration). Useful if the test top fifth wins >= 8 pts above the test base.
+LIVE: final fit on all events; today's names = bull daily vector with the close within 1 daily ATR above the vector (not yet rejected) or a rejection on the Dec 29 bar;
+ own record from Yahoo 10y daily; sector ETFs and QQQ from Yahoo daily. Ranked by probability.
