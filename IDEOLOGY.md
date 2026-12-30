@@ -6671,3 +6671,9 @@ Metric fixed now: win rate and R clipped at +/-10 (mean) plus median R. CONFIRME
  Best E2 (buy the bar that confirms the first HL after a HH), P=5: 4h win 35.5% vs 25.7%, peak 10.8% vs 6.8%, ret +4.20% vs +2.55%, clipped R +0.12 vs -0.25, median R -0.50 vs -1.39;
  1h win 30.4% vs 25.5%, peak 4.7% vs 3.5%; daily win 28.1% vs 22.2%, peak 12.8% vs 8.2%, ret about equal (+1.0% vs +1.1%). X1 (vector that trails every HL) still worse on peak / return.
  Same pattern as 933 on the 55 names: the HH -> HL entry ranks first on win rate, then peak, then return on 4h; the vector's own exit stays.
+
+## Report 933d (Dec 30 2026): is the HL entry a pullback buy or a late buy, and does an earlier HL trigger do better? - DECLARED BEFORE RESULTS
+Rey: "is this a pullback entry or are we taking a late entry?" E2 buys the bar that confirms the pivot low, P bars after the low. Measure at each E2 entry (P = 3, 5): how far above the HL low
+(ATR), how far below the post-flip high (ATR), and whether it is below the HH close. New E4 (early HL): after the HH, the first down close starts a pullback; buy the first close above the prior
+bar's high, if the pullback low is above the bottom B. Stop = vector level, vector exit. Same location stats for E4. 55 names (LSE, 2018-2026) and the 110 other names (Yahoo), long, 1h / 4h / daily.
+E4 BEATS E2 if win rate AND clipped mean R (+/-10) are both higher on both name sets (and, on the 55, in both train 2019-21 and test 2018 + 2022+).
