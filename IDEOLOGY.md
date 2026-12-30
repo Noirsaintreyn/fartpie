@@ -6677,3 +6677,7 @@ Rey: "is this a pullback entry or are we taking a late entry?" E2 buys the bar t
 (ATR), how far below the post-flip high (ATR), and whether it is below the HH close. New E4 (early HL): after the HH, the first down close starts a pullback; buy the first close above the prior
 bar's high, if the pullback low is above the bottom B. Stop = vector level, vector exit. Same location stats for E4. 55 names (LSE, 2018-2026) and the 110 other names (Yahoo), long, 1h / 4h / daily.
 E4 BEATS E2 if win rate AND clipped mean R (+/-10) are both higher on both name sets (and, on the 55, in both train 2019-21 and test 2018 + 2022+).
+933d RESULTS (xs/report_933d_early_hl.py + log; /home/claude/data928/hl933d.pkl). The HL entry is a LATE pullback buy: at E2 (P=5) price is ~2.0 ATR above the HL low and 1.0-1.4 ATR under the
+ post-flip high; only 27-38% of E2 entries are below the HH close (P=3: 1.5 ATR off the low). E4 (first close above the prior bar's high after the pullback) gets in ~1.25 ATR off the low and
+ 0.4-0.7 ATR under the high, stop 2.5-2.9 ATR vs 3.1-3.6, win / peak / return about equal to E2 (4h 55: 38.6% / 7.6% / +4.1% vs 39.4% / 7.7% / +4.2%). E4 does NOT beat E2p5 (win rate lower on
+ 4h and daily, train half lower on 1h): FAIL. Clipped R about equal (4h +0.37 vs +0.33), median R worse (-0.52 vs -0.37). Fix noted: the first printout's "below HH close 0%" was a dtype bug.

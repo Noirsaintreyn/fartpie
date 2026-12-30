@@ -1,0 +1,44 @@
+
+== 55 names, 1h
+   E0    n  7857 win 29.1% peak  2.67% ret +0.90% clipR -0.05 medR -1.34 stop 1.30 ATR  | train: win 32.4% clipR +0.21 test: win 27.5% clipR -0.18
+   E2p3  n  5061 win 32.9% peak  3.39% ret +0.92% clipR -0.02 medR -0.68 stop 2.91 ATR | above HL low 1.62 ATR, below post-flip high 1.09 ATR, below HH close 0% | train: win 36.4% clipR +0.17 test: win 31.1% clipR -0.12
+   E2p5  n  4672 win 33.6% peak  3.45% ret +0.99% clipR +0.03 medR -0.56 stop 3.39 ATR | above HL low 1.99 ATR, below post-flip high 1.22 ATR, below HH close 0% | train: win 37.9% clipR +0.19 test: win 31.4% clipR -0.05
+   E4    n  5142 win 33.7% peak  3.53% ret +0.97% clipR +0.07 medR -0.73 stop 2.94 ATR | above HL low 1.24 ATR, below post-flip high 0.60 ATR, below HH close 0% | train: win 37.5% clipR +0.27 test: win 31.8% clipR -0.04
+
+== 55 names, 4h
+   E0    n  2343 win 31.3% peak  4.94% ret +3.06% clipR +0.13 medR -1.38 stop 1.18 ATR  | train: win 34.4% clipR +0.40 test: win 29.6% clipR -0.02
+   E2p3  n  1402 win 38.8% peak  7.39% ret +4.15% clipR +0.17 medR -0.45 stop 2.95 ATR | above HL low 1.52 ATR, below post-flip high 0.98 ATR, below HH close 0% | train: win 41.1% clipR +0.25 test: win 37.5% clipR +0.13
+   E2p5  n  1252 win 39.4% peak  7.69% ret +4.19% clipR +0.33 medR -0.37 stop 3.59 ATR | above HL low 2.13 ATR, below post-flip high 1.14 ATR, below HH close 0% | train: win 42.5% clipR +0.42 test: win 37.6% clipR +0.28
+   E4    n  1444 win 38.6% peak  7.55% ret +4.14% clipR +0.37 medR -0.52 stop 2.74 ATR | above HL low 1.28 ATR, below post-flip high 0.57 ATR, below HH close 0% | train: win 40.3% clipR +0.51 test: win 37.6% clipR +0.29
+
+== 55 names, D
+   E0    n  1270 win 27.6% peak  6.16% ret +7.28% clipR +0.06 medR -1.49 stop 1.00 ATR  | train: win 31.7% clipR +0.33 test: win 25.3% clipR -0.09
+   E2p3  n   672 win 37.8% peak 10.58% ret +11.46% clipR +0.50 medR -0.51 stop 2.87 ATR | above HL low 1.52 ATR, below post-flip high 0.91 ATR, below HH close 0% | train: win 43.0% clipR +0.63 test: win 34.7% clipR +0.42
+   E2p5  n   628 win 39.0% peak 10.49% ret +10.16% clipR +0.38 medR -0.39 stop 3.30 ATR | above HL low 2.01 ATR, below post-flip high 1.01 ATR, below HH close 0% | train: win 43.2% clipR +0.42 test: win 36.5% clipR +0.36
+   E4    n   704 win 37.8% peak 11.20% ret +11.43% clipR +0.55 medR -0.61 stop 2.47 ATR | above HL low 1.24 ATR, below post-flip high 0.44 ATR, below HH close 0% | train: win 43.3% clipR +0.73 test: win 34.5% clipR +0.44
+
+== 110 names, 1h
+   E0    n  5545 win 25.5% peak  3.46% ret +0.65% clipR -0.25 medR -1.33 stop 1.38 ATR 
+   E2p3  n  3393 win 29.9% peak  4.69% ret +0.79% clipR -0.14 medR -0.77 stop 2.88 ATR | above HL low 1.63 ATR, below post-flip high 1.20 ATR, below HH close 0%
+   E2p5  n  3124 win 30.2% peak  4.69% ret +0.90% clipR -0.08 medR -0.64 stop 3.19 ATR | above HL low 1.95 ATR, below post-flip high 1.44 ATR, below HH close 0%
+   E4    n  3477 win 30.9% peak  4.84% ret +0.75% clipR -0.05 medR -0.84 stop 2.89 ATR | above HL low 1.24 ATR, below post-flip high 0.73 ATR, below HH close 0%
+
+== 110 names, 4h
+   E0    n  1563 win 25.7% peak  6.76% ret +2.55% clipR -0.25 medR -1.39 stop 1.25 ATR 
+   E2p3  n   863 win 32.6% peak  9.99% ret +3.74% clipR +0.08 medR -0.68 stop 2.96 ATR | above HL low 1.46 ATR, below post-flip high 1.23 ATR, below HH close 0%
+   E2p5  n   769 win 35.4% peak 10.67% ret +4.14% clipR +0.12 medR -0.50 stop 3.38 ATR | above HL low 2.04 ATR, below post-flip high 1.39 ATR, below HH close 0%
+   E4    n   917 win 33.6% peak 10.33% ret +3.59% clipR +0.08 medR -0.82 stop 2.82 ATR | above HL low 1.34 ATR, below post-flip high 0.68 ATR, below HH close 0%
+
+== 110 names, D
+   E0    n  1584 win 22.2% peak  8.18% ret +1.13% clipR -0.47 medR -1.48 stop 1.09 ATR 
+   E2p3  n   814 win 28.5% peak 12.55% ret +1.44% clipR -0.29 medR -0.89 stop 2.63 ATR | above HL low 1.48 ATR, below post-flip high 1.12 ATR, below HH close 0%
+   E2p5  n   718 win 27.9% peak 12.59% ret +1.02% clipR -0.24 medR -0.67 stop 3.07 ATR | above HL low 1.98 ATR, below post-flip high 1.24 ATR, below HH close 0%
+   E4    n   868 win 30.0% peak 12.59% ret +1.43% clipR -0.19 medR -1.09 stop 2.56 ATR | above HL low 1.29 ATR, below post-flip high 0.62 ATR, below HH close 0%
+
+(fix: the "below HH close" share above printed 0% because the column was object dtype; correct shares:)
+  55 1h: E2p3: 38% | E2p5: 35% | E4: 28%
+  55 4h: E2p3: 35% | E2p5: 31% | E4: 28%
+  55 D: E2p3: 33% | E2p5: 27% | E4: 26%
+  110 1h: E2p3: 40% | E2p5: 38% | E4: 30%
+  110 4h: E2p3: 39% | E2p5: 34% | E4: 28%
+  110 D: E2p3: 37% | E2p5: 31% | E4: 30%
