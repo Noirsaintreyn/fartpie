@@ -6600,3 +6600,13 @@ VIX/VIX3M and NDX vs its flip close, because that is the part NOW can already be
 928 (Dec 30 2026, scan, no test): daily / 4h / weekly vector state for Rey's shorts (xs/scan928_short_vectors.py + log; Yahoo bars to Dec 29). QQQ 674.72 sits under daily 678.26, 4h 677.31, weekly 681.58.
  MSFT bear on all three (daily/weekly since Nov 20, 4h since Nov 5), daily vector 506.26. ORCL bear on all three (daily since Jun 23, weekly since Nov 2025), daily vector 147.92, +13.9% since Nov 20.
  AAPL daily and 4h flipped BULL Dec 24 (close 343.40 vs daily vector 341.61), weekly bull since Jan 2023; 60d beta to QQQ 0.25. ANT: 27 daily bars, too few for the vector.
+
+## Report 929 (Dec 30 2026): does a bull flip with a strong push in, a small push above the vector and a quick slip back fail more often (fake-out sell-off)? - DECLARED BEFORE RESULTS
+Rey on AAPL: "we are rejecting off a strong 4h push ... with the little push above vector I'm expecting a fake-out sell-off". AAPL now: 4h flipped bull Dec 24 (close 345.15) after a 5.5 ATR push off
+the Dec 16 low (323.20), high since 347.99 (0.7 ATR above the flip close), close 343.41 (below the flip close); daily flipped bull Dec 24 (345.67), push in 3.4 daily ATR, high since 0.35 ATR, close 343.40.
+Data: 55 names, LSE 15m RTH bars 2018 to ~2026-10 (SPY dropped), 4h = 09:30-13:30 / 13:30-16:00, and daily. Every bull flip at bar f, read at k bars after it (4h k=4, daily k=2, AAPL's count now),
+only if still bull at k. Thresholds are round numbers that describe AAPL's shape (fixed before results, not tuned on outcomes):
+ PUSH (close_f - lowest low of bars f-12..f) / ATR_f >= 4 on 4h, >= 3 on daily | LITTLE (highest high of bars f+1..k - close_f) / ATR_f <= 1.0 | SLIP close_k < close_f | SETUP = all three.
+Outcomes after k: FAKE12 = regime flips back to bear within 12 bars (FAKE30 within 30); the cost of anticipating = (close_k - close at the bear flip-back) / ATR and how often price first closes above the
+post-flip high; the vector short taken at the flip-back close and covered at the close of the next bull flip: win rate, then peak (best excursion), then return, in % and ATR.
+BASE = all bull flips still bull at k. PASS = SETUP FAKE12 >= BASE + 10 pts in both train 2019-21 and test 2018 + 2022+ (n >= 30 each); eras shown.
