@@ -1,0 +1,43 @@
+QQQ today -1.06% | VIX 17.05, 1-year percentile 42%
+
+Short-side signals today (bear on daily or 4h), sorted by beta:
+     px  today  beta    D   4h   1h  D_stop%  4h_stop%  1h_stop%  off_high_ATR                              signal
+ 158.03  -1.00  2.62 BEAR BEAR bull    13.18      4.89       NaN          0.32                          D_flipback
+ 472.40  -0.95  2.53 BEAR BEAR bull     4.25      2.25       NaN          0.51                   D_flipback 4h_rej
+ 174.55  -2.91  2.47 BEAR BEAR BEAR     4.91      7.80      4.17          0.58                          D_flipback
+ 176.37  -2.68  2.23 BEAR BEAR BEAR    14.73     14.23      6.11          0.49                       1h_flip_today
+  26.05  -1.10  1.91 BEAR bull BEAR     5.10       NaN      1.70          0.36                       1h_flip_today
+ 436.72  -1.65  1.89 BEAR BEAR BEAR     9.43      9.13      0.70          0.53                       1h_flip_today
+ 112.93  -2.02  1.58 BEAR BEAR BEAR    30.98     12.17      2.62          0.70                       1h_flip_today
+ 160.20  -1.77  1.44 BEAR bull BEAR    10.68       NaN      0.67          0.62                       1h_flip_today
+ 307.10   1.15  1.05 BEAR BEAR bull     1.93      1.53       NaN          0.82                        D_rej 4h_rej
+  80.81   0.70  0.68 BEAR BEAR bull    51.94      1.56       NaN          0.55                              4h_rej
+ 110.74  -0.84  0.58 BEAR BEAR BEAR     9.67      9.51      0.53          0.38                       1h_flip_today
+  79.79  -2.13  0.39 BEAR BEAR BEAR     8.48      2.42      2.52          0.75                              4h_rej
+ 338.42  -1.45  0.25 BEAR BEAR BEAR     1.68      1.57      2.22          0.75 D_flipback 4h_fakeout 4h_flip_today
+ 349.72  -1.17  0.11 BEAR BEAR BEAR     6.59      1.49      1.55          0.54                4h_rej 1h_flip_today
+ 325.86  -1.36  0.05 BEAR BEAR BEAR     1.61      2.37      2.68          0.68                          D_flipback
+1343.06  -0.54  0.05 BEAR bull BEAR     8.51       NaN      0.72          0.63                       1h_flip_today
+1050.34  -0.61 -0.11 BEAR BEAR BEAR     2.43      1.67      0.64          0.38                       1h_flip_today
+
+Still bull on both daily and 4h (no short signal): ABNB, AMZN, ANET, APP, AVGO, CRWD, CVNA, DIS, DLTR, IBM, LMT, MCD, META, NET, PANW, PLTR, SBUX, SHOP, TSLA, UPS, WMT, ZS
+  tk      px  today  beta    D   4h   1h  D_stop%  4h_stop%  1h_stop%  off_high_ATR                              signal
+MRVL  158.03  -1.00  2.62 BEAR BEAR bull    13.18      4.89       NaN          0.32                          D_flipback
+ AMD  472.40  -0.95  2.53 BEAR BEAR bull     4.25      2.25       NaN          0.51                   D_flipback 4h_rej
+ ARM  174.55  -2.91  2.47 BEAR BEAR BEAR     4.91      7.80      4.17          0.58                          D_flipback
+LRCX  176.37  -2.68  2.23 BEAR BEAR BEAR    14.73     14.23      6.11          0.49                       1h_flip_today
+SMCI   26.05  -1.10  1.91 BEAR bull BEAR     5.10       NaN      1.70          0.36                       1h_flip_today
+ SMH  436.72  -1.65  1.89 BEAR BEAR BEAR     9.43      9.13      0.70          0.53                       1h_flip_today
+ORCL  112.93  -2.02  1.58 BEAR BEAR BEAR    30.98     12.17      2.62          0.70                       1h_flip_today
+QCOM  160.20  -1.77  1.44 BEAR bull BEAR    10.68       NaN      0.67          0.62                       1h_flip_today
+SNOW  307.10   1.15  1.05 BEAR BEAR bull     1.93      1.53       NaN          0.82                        D_rej 4h_rej
+ NOW   80.81   0.70  0.68 BEAR BEAR bull    51.94      1.56       NaN          0.55                              4h_rej
+   C  110.74  -0.84  0.58 BEAR BEAR BEAR     9.67      9.51      0.53          0.38                       1h_flip_today
+WYNN   79.79  -2.13  0.39 BEAR BEAR BEAR     8.48      2.42      2.52          0.75                              4h_rej
+AAPL  338.42  -1.45  0.25 BEAR BEAR BEAR     1.68      1.57      2.22          0.75 D_flipback 4h_fakeout 4h_flip_today
+ UNH  349.72  -1.17  0.11 BEAR BEAR BEAR     6.59      1.49      1.55          0.54                4h_rej 1h_flip_today
+  HD  325.86  -1.36  0.05 BEAR BEAR BEAR     1.61      2.37      2.68          0.68                          D_flipback
+ LLY 1343.06  -0.54  0.05 BEAR bull BEAR     8.51       NaN      0.72          0.63                       1h_flip_today
+COST 1050.34  -0.61 -0.11 BEAR BEAR BEAR     2.43      1.67      0.64          0.38                       1h_flip_today
+
+all names bear on daily: AAPL, ADBE, AMAT, AMD, ARM, BA, BKNG, C, CAT, CMG, COIN, COST, CRM, DDOG, DELL, ENPH, GOOGL, GS, HD, HOOD, INTC, IWM, JPM, KLAC, LLY, LRCX, LULU, MRVL, MSFT, MSTR, MU, NFLX, NOW, NVDA, ORCL, OXY, PYPL, QCOM, SMCI, SMH, SNOW, SOXX, TSM, UBER, UNH, WYNN, XLK
