@@ -1,0 +1,46 @@
+as of 14:39 ET, regular-hours bars, the forming bar dropped. stop = vector level of the last completed bar (exit on a bar CLOSE through it).
+
+LONGS that flipped recently (1h: last 7 bars, 4h: last 4), risk per share <= $20, sorted: daily aligned first, then closest to the stop:
+  tk tf side     flipped  bars_ago     px   stop  risk_sh  dist_atr  sh_10  sh_20 daily  aligned
+ UAL 4h LONG 12-30 09:30         0 110.10 109.19     0.91      0.39     10     21  bull     True
+TWLO 1h LONG 12-30 09:30         4 176.23 175.51     0.72      0.36     13     27  BEAR    False
+BLNK 1h LONG 12-30 10:30         3   6.54   6.40     0.14      0.40     69    139  BEAR    False
+LULU 4h LONG 12-28 13:30         3  98.78  97.41     1.37      0.63      7     14  BEAR    False
+
+SHORTS that flipped recently (1h: last 7 bars, 4h: last 4), risk per share <= $20, sorted: daily aligned first, then closest to the stop:
+  tk tf  side     flipped  bars_ago      px    stop  risk_sh  dist_atr  sh_10  sh_20 daily  aligned
+FUBO 1h SHORT 12-30 11:30         2    5.57    5.72     0.15      1.01     66    133  BEAR     True
+SOXX 1h SHORT 12-30 13:30         0  136.86  138.25     1.39      1.10      7     14  BEAR     True
+ CCJ 1h SHORT 12-30 13:30         0   65.35   66.01     0.66      1.13     15     30  BEAR     True
+QCOM 1h SHORT 12-30 12:30         1  159.40  161.28     1.89      1.43      5     10  BEAR     True
+DKNG 4h SHORT 12-30 09:30         0   17.26   17.97     0.71      1.46     14     28  BEAR     True
+ SMH 1h SHORT 12-30 12:30         1  434.26  439.78     5.52      1.57      1      3  BEAR     True
+ QQQ 4h SHORT 12-30 09:30         0  665.70  679.12    13.43      1.67      0      1  BEAR     True
+ CVS 1h SHORT 12-30 10:30         3   79.62   80.27     0.65      1.68     15     30  BEAR     True
+ WDC 1h SHORT 12-29 15:30         5  348.12  355.40     7.27      1.73      1      2  BEAR     True
+ LLY 1h SHORT 12-30 10:30         3 1341.78 1352.75    10.96      1.74      0      1  BEAR     True
+PYPL 1h SHORT 12-30 13:30         0   55.42   55.90     0.49      1.84     20     40  BEAR     True
+ BAC 1h SHORT 12-30 10:30         3   46.67   46.97     0.30      1.95     33     66  BEAR     True
+COST 1h SHORT 12-30 09:30         4 1051.04 1057.10     6.07      1.95      1      3  BEAR     True
+SMCI 1h SHORT 12-30 10:30         3   25.86   26.49     0.63      1.98     15     31  BEAR     True
+ ALB 1h SHORT 12-30 10:30         3   79.85   81.19     1.34      2.11      7     14  BEAR     True
+   C 1h SHORT 12-30 10:30         3  110.48  111.32     0.85      2.16     11     23  BEAR     True
+  JD 4h SHORT 12-29 09:30         2   26.62   27.37     0.75      2.17     13     26  BEAR     True
+ BBT 1h SHORT 12-30 09:30         4   27.00   27.35     0.35      2.74     28     56  BEAR     True
+LYFT 1h SHORT 12-30 09:30         4   15.20   15.68     0.48      3.05     20     41  BEAR     True
+ORCL 1h SHORT 12-30 10:30         3  112.18  115.89     3.71      3.05      2      5  BEAR     True
+ UNH 1h SHORT 12-30 09:30         4  349.79  355.15     5.36      3.13      1      3  BEAR     True
+RIOT 1h SHORT 12-30 09:30         4   16.90   17.97     1.07      3.38      9     18  BEAR     True
+  DE 1h SHORT 12-30 09:30         4  626.68  638.56    11.87      3.86      0      1  BEAR     True
+SCHW 1h SHORT 12-30 09:30         4   93.34   94.90     1.56      4.21      6     12  BEAR     True
+LRCX 1h SHORT 12-30 09:30         4  175.18  187.14    11.96      5.86      0      1  BEAR     True
+SENS 1h SHORT 12-30 09:30         4   10.25   10.38     0.13      0.61     74    149  bull    False
+ CVX 1h SHORT 12-30 13:30         0  213.22  213.83     0.61      0.72     16     32  bull    False
+PINS 4h SHORT 12-30 09:30         0   19.48   19.99     0.52      0.97     19     38  bull    False
+ABNB 1h SHORT 12-30 13:30         0  180.20  181.22     1.02      1.01      9     19  bull    False
+CVNA 1h SHORT 12-30 12:30         1   77.57   78.43     0.85      1.35     11     23  bull    False
+AAPL 4h SHORT 12-30 09:30         0  338.46  343.74     5.29      1.41      1      3  bull    False
+AVGO 1h SHORT 12-30 13:30         0  390.82  395.98     5.16      1.61      1      3  bull    False
+AFRM 4h SHORT 12-29 09:30         2   65.63   69.21     3.58      2.22      2      5  bull    False
+ RKT 1h SHORT 12-30 09:30         4   14.70   15.28     0.58      4.11     17     34  bull    False
+ PDD 1h SHORT 12-30 09:30         4   86.09   88.21     2.12      4.37      4      9  bull    False
