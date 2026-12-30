@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QQQ fear surface</title>
+<meta name="claude:search" content="An interactive 3D implied-volatility surface for QQQ options, comparing the 2022 bear market with the 2020 crash and 2026. Rotate the surface to see option prices by strike and date, or by days to expiry, with key figures for each period. A volatility surface chart in the style of an options analytics terminal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;112,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6b6b6b,#9a9a9a);--rule:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--chip:light-dark(#f3f3f3,#1b1b1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:0 20px 48px}
+h1,h2{font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{border-top:8px solid var(--ink);padding:22px 0 14px}
+h1{font-size:clamp(30px,4.6vw,50px);max-width:20ch}
+.sub{color:var(--grey);margin:10px 0 0;max-width:68ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:2px solid var(--ink);margin-top:18px}
+.fig{padding:12px 14px 12px 0;border-bottom:1px solid var(--rule)}
+.fig b{display:block;font-stretch:112%;font-weight:800;font-size:clamp(28px,3.4vw,40px);line-height:1}
+.fig span{font-size:13px;color:var(--grey)}
+.fig.hot b{color:var(--red)}
+</style>
+<main>
+<header>
+  <h1>In 2022, QQQ's fear stayed high for a whole year instead of spiking</h1>
+  <p class="sub">QQQ options were priced for big moves for most of the year, but never at 2020-style panic levels. Drag to rotate. Each ridge is a sell-off, and the back wall is the downside puts.</p>
+  <div class="figs" id="figs"></div>
+</header>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:14px 0 6px}
+.seg{display:flex;flex-wrap:wrap;border:2px solid var(--ink)}
+.seg button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.lab{font-size:13px;color:var(--grey);margin-right:-12px}
+#surf{height:min(68vh,640px);min-height:420px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+#strip{height:170px}
+.load{display:grid;place-items:center;height:100%;color:var(--grey)}
+.hint{font-size:13px;color:var(--grey);margin:6px 0 0}
+</style>
+<section aria-label="Surface">
+  <div class="bar">
+    <span class="lab">Period</span>
+    <div class="seg" id="per">
+      <button data-k="2022" aria-pressed="true">2022 flush</button>
+      <button data-k="2020" aria-pressed="false">2020 crash (fake)</button>
+      <button data-k="2026" aria-pressed="false">2026 (March fake)</button>
+    </div>
+    <span class="lab">View</span>
+    <div class="seg" id="view">
+      <button data-v="smile" aria-pressed="true">By strike</button>
+      <button data-v="term" aria-pressed="false">By expiry</button>
+    </div>
+  </div>
+  <div id="surf"><div class="load" id="loadmsg">Loading the surfaces…</div></div>
+  <p class="hint" id="axhint"></p>
+  <div id="strip"></div>
+</section>
+
+<style>
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;border-top:2px solid var(--ink);margin-top:26px;padding-top:16px}
+.read h2{font-size:22px;margin-bottom:6px}
+.read p{margin:0;max-width:62ch}
+.read em{font-style:normal;color:var(--red);font-weight:600}
+.note{font-size:13px;color:var(--grey);border-top:1px solid var(--rule);margin-top:28px;padding-top:12px;max-width:90ch}
+</style>
+<section class="read">
+  <div><h2>The whole surface lifted</h2><p>After the February 18 flip, 30-day at-the-money IV was above 30% on <em>115 of 218 days</em>, peaked at 39% (May 10) and never fell below 22%. In the calm stretches of late 2021 it had been 15–20%.</p></div>
+  <div><h2>No panic spike</h2><p>In 2020, IV hit <em>71%</em> in one month and then collapsed, and that panic marked the low. In 2022 the high never came close to that. The fear was heavy and grinding, without the single blow-off that usually ends a sell-off.</p></div>
+  <div><h2>Puts weren't the crowded trade</h2><p>The 90%-strike puts cost a median <em>6.8 points</em> over the ATM option in 2022, less than in 2020 (9.3) or 2026 (8.3). Everything was priced up, so crash puts stood out less. In the by-expiry view, 1-week IV sat above 1-year IV on 167 of 315 days.</p></div>
+</section>
+<p class="note">Data: ThetaData end-of-day QQQ option chains, 2019-12 to 2026-10-13 (no chain after that date). Implied volatility is solved from bid/ask mid prices using out-of-the-money options and a Black-Scholes model with the 3-month T-bill rate. Each day is interpolated to a constant 30-day maturity (or the ATM strike for the by-expiry view) and smoothed with a 3-day median. The colour and height scales are the same for all three periods, so the years can be compared directly. The flip marker shows the Nasdaq-100 weekly bear flip.</p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-gl3d-dist-min@2.35.2/plotly-gl3d.min.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i);
+let D = null, per = '2022', view = 'smile';
+try { const s = window.claude?.hot?.data; if (s && s.per) { per = s.per; view = s.view || view; } } catch (e) {}
+window.claude?.hot?.snapshot?.(() => ({ per, view }));
+const probe = document.createElement('i'); probe.style.display = 'none'; document.body.append(probe);
+const css = n => { probe.style.color = `var(${n})`; return getComputedStyle(probe).color; };
+const dark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+const scale = () => dark()
+  ? [[0, '#262626'], [0.3, '#5c1220'], [0.6, '#e4002b'], [1, '#ffc7cf']]
+  : [[0, '#eeeeee'], [0.3, '#f4a6b0'], [0.6, '#e4002b'], [1, '#5e0013']];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmtD = s => new Date(s + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+function stats(P) {
+  const j = P.m.indexOf(100), j90 = P.m.indexOf(90);
+  const atm = P.smile.map(r => r[j]);
+  let pk = -1, pi = 0; atm.forEach((v, i) => { if (v != null && v > pk) { pk = v; pi = i; } });
+  const sk = P.smile.map(r => (r[j90] != null && r[j] != null) ? r[j90] - r[j] : null).filter(v => v != null).sort((a, b) => a - b);
+  const inv = P.term.filter(r => r[0] != null && r[6] != null && r[0] > r[6]).length;
+  const a30 = atm.filter(v => v != null && v > 30).length;
+  const fi = P.dates.findIndex(d => d >= P.flip);
+  return [
+    { v: pk.toFixed(1) + '%', l: 'peak 30-day IV, ' + fmtD(P.dates[pi]), hot: true },
+    { v: a30 + '', l: 'days with 30-day IV above 30% (of ' + P.dates.length + ')' },
+    { v: sk[Math.floor(sk.length / 2)].toFixed(1), l: 'median points 90% put IV is over ATM' },
+    { v: inv + '', l: 'days 1-week IV was above 1-year IV' },
+    { v: (atm[fi] ?? 0).toFixed(1) + '%', l: '30-day IV at the weekly flip, ' + fmtD(P.dates[fi]) }
+  ];
+}
+
+function draw() {
+  if (!D || !window.Plotly) return;
+  const P = D[per], ink = css('--ink'), grey = css('--grey'), rule = css('--rule'), bg = css('--bg');
+  $('figs').innerHTML = stats(P).map(f => `<div class="fig${f.hot ? ' hot' : ''}"><b>${esc(f.v)}</b><span>${esc(f.l)}</span></div>`).join('');
+  const smile = view === 'smile';
+  const y = smile ? P.m : P.ten;
+  const M = smile ? P.smile : P.term;
+  const z = y.map((_, k) => M.map(r => r[k]));
+  const fi = P.dates.findIndex(d => d >= P.flip);
+  const ax = (title, extra) => Object.assign({ title: { text: title, font: { size: 12, color: grey } }, color: ink, gridcolor: rule, zerolinecolor: rule, backgroundcolor: bg, showbackground: false, tickfont: { size: 11, color: grey } }, extra);
+  const surf = {
+    type: 'surface', x: P.dates, y, z, cmin: 10, cmax: 60, colorscale: scale(),
+    colorbar: { title: { text: 'IV %', font: { color: grey, size: 12 } }, tickfont: { color: grey, size: 11 }, thickness: 12, len: 0.6, outlinewidth: 0 },
+    contours: { z: { show: false } }, lighting: { ambient: 0.75, diffuse: 0.6, specular: 0.05, roughness: 0.9 },
+    hovertemplate: smile ? '%{x|%b %d %Y}<br>strike %{y}% of spot<br>IV %{z:.1f}%<extra></extra>' : '%{x|%b %d %Y}<br>%{y} days to expiry<br>ATM IV %{z:.1f}%<extra></extra>'
+  };
+  const flip = {
+    type: 'scatter3d', mode: 'lines+text', x: y.map(() => P.dates[fi]), y, z: y.map((_, k) => (M[fi][k] ?? null) == null ? null : M[fi][k] + 1.5),
+    line: { color: ink, width: 7 }, text: y.map((_, k) => k === 0 ? 'weekly flip' : ''), textfont: { color: ink, size: 13 }, textposition: 'top center', hoverinfo: 'skip', showlegend: false
+  };
+  const layout = {
+    paper_bgcolor: 'rgba(0,0,0,0)', font: { family: 'Archivo, sans-serif', color: ink }, margin: { l: 0, r: 0, t: 0, b: 0 },
+    scene: {
+      xaxis: ax('', { type: 'date', tickformat: '%b %Y', nticks: 7 }),
+      yaxis: ax(smile ? 'strike, % of spot' : 'days to expiry', smile ? { ticksuffix: '%', autorange: 'reversed' } : { type: 'log', tickvals: P.ten, autorange: 'reversed' }),
+      zaxis: ax('IV %', { range: [8, 76] }),
+      aspectmode: 'manual', aspectratio: { x: 2, y: 1, z: 0.75 },
+      camera: { eye: { x: -0.6, y: -1.75, z: 1.25 }, center: { x: 0, y: 0, z: -0.12 } }
+    }
+  };
+  $('loadmsg')?.remove();
+  Plotly.react('surf', [surf, flip], layout, { displaylogo: false, responsive: true, modeBarButtonsToRemove: ['toImage', 'resetCameraLastSave3d'] });
+  $('axhint').textContent = smile
+    ? 'By strike: the 30-day smile on each day. Strikes under 100% are the downside puts (the back wall), and the higher that wall rises, the more traders are paying for crash protection.'
+    : 'By expiry: at-the-money IV from 1 week to 1 year out. When the short end rises above the long end, traders are paying up for protection now.';
+  const strip = [{ type: 'scatter', mode: 'lines', x: P.dates, y: P.spot, line: { color: ink, width: 2 }, hovertemplate: '%{x|%b %d %Y}<br>QQQ %{y:.2f}<extra></extra>' }];
+  Plotly.react('strip', strip, {
+    paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', font: { family: 'Archivo, sans-serif', color: grey, size: 11 }, margin: { l: 44, r: 8, t: 22, b: 28 },
+    xaxis: { gridcolor: rule, linecolor: rule, tickformat: '%b %Y' }, yaxis: { gridcolor: rule, linecolor: rule, title: { text: 'QQQ', font: { size: 11 } } },
+    shapes: [{ type: 'line', x0: P.dates[fi], x1: P.dates[fi], yref: 'paper', y0: 0, y1: 1, line: { color: '#e4002b', width: 2 } }],
+    annotations: [{ x: P.dates[fi], yref: 'paper', y: 1.08, text: 'weekly flip', showarrow: false, font: { color: '#e4002b', size: 12 } }]
+  }, { displaylogo: false, responsive: true, displayModeBar: false });
+}
+
+function seg(id, key, set) {
+  $(id).addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    for (const x of $(id).querySelectorAll('button')) x.setAttribute('aria-pressed', x === b);
+    set(b.dataset[key]); draw();
+  });
+}
+seg('per', 'k', v => per = v); seg('view', 'v', v => view = v);
+for (const x of $('per').querySelectorAll('button')) x.setAttribute('aria-pressed', x.dataset.k === per);
+for (const x of $('view').querySelectorAll('button')) x.setAttribute('aria-pressed', x.dataset.v === view);
+const themeObs = new MutationObserver(draw); themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+fetch('surf.json').then(r => r.json()).then(j => { D = j; draw(); }).catch(() => { $('loadmsg').textContent = 'The surface data did not load. Reload the page to try again.'; });
+}
+</script>
+</body>
+</html>

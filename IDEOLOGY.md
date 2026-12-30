@@ -6594,3 +6594,6 @@ VIX/VIX3M and NDX vs its flip close, because that is the part NOW can already be
 926b RESULTS (xs/report_926b_skew_vrp.py + log). SK (SKEW top 20% & VIX bottom 30%) FAILS: 62 clusters, NDX DD 19% / 19% vs base 30% / 25%; the Dec 2021 SKEW-156 / VIX-17 parallel is not a signal.
  NV (VIX - realized <= -3 & VIX bottom 30%) FAILS on n only (4 + 3 clusters, bar needs 5 per half): 1999-10, 2000-03*, 2000-06, 2002-05*, 2008-08*, 2016-07, 2022-11*; NDX -8% within 60d
  after 4 of 7 vs base 25-30%, S&P 60d -2.7% / -7.4% vs +2%. FIRING NOW (VIX 15.55 vs S&P 20d realized 20.4), carried by Dec 10 (-2.9%) and Dec 17 (+3.2%) in the window.
+927 (Dec 30 2026, visual, no test): QQQ IV surfaces from the ThetaData EOD chains (xs/build_927_iv_surface.py; page xs/page_927_fear_surface.html) for Oct 2021-Dec 2022, Dec 2019-Jun 2020,
+ Nov 2025-Oct 2026. 2022: 30d ATM IV peak 39.1% (May 10), above 30% on 115 of 218 days after the Feb 18 flip, never below 22% after it; median 90%-strike put premium over ATM 6.8 pts
+ (2020 9.3, 2026 8.3); 1-week IV above 1-year IV on 167 of 315 days (2020: 75 of 146, 2026: 31 of 237). 2020 peak 70.6% (Mar 17); 2026 peak 29.6% (Mar 27).
