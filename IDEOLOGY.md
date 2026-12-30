@@ -6560,3 +6560,10 @@ SIGNALS (each fires on a day; clusters = first firing after 20 trading days with
 OUTCOMES over the next 60 trading days per cluster: SPIKE = VIX reaches 1.5x its signal-day close; SPX DD = S&P 500 max drawdown <= -5%; NDX DD = Nasdaq-100 max drawdown <= -8%;
  also the S&P 60-day return. BASE = the same outcomes on every 20th trading day.
 PASS: a signal's SPIKE and SPX DD hit rates each >= base + 15 pts in BOTH 1990-2007 and 2008-2026 (eras shown; VIX3M / VVIX signals 2007+ only, judged on 2007-16 / 2017-26).
+925 RESULTS (xs/report_925_vix_low.py, log alongside). Every signal FAILS the declared bar.
+ Base (every 20th day): 1990-2007 SPIKE 16%, SPX DD 31% | 2008-2026 SPIKE 36%, SPX DD 35%.
+ Z-family (Z1 / Z2 / Z3 / P10 / TURN): 1990-2007 SPIKE 15-29%, SPX DD 19-29% (no lift); 2008-2026 SPIKE 43-52% (+7 to +16), SPX DD 29-36% (none). SPX 60-day return after a low-VIX
+  cluster stays positive (+0.9% to +2.4%). TS (VIX/VIX3M bottom 10%) SPIKE 46% / 45%, SPX DD 42% / 25% (mixed). VV (VVIX/VIX top 10%) 2017-26 SPIKE 67% vs 38% (+29) but SPX DD 25% vs 32%.
+ Reading: a low VIX predicts that VIX goes back up (mean reversion), not that stocks fall. Of 19 VIX-35 spikes since 1990, the log z-score had fired in the prior 60 days before 12; but it fires
+  ~1.5 times a year, mostly before nothing.
+ Dec 29: VIX 15.55, z(log) -0.91, robust z -0.78, 1-year percentile 18% (2026 was a high-vol year), VIX/VIX3M pct 25%, VVIX/VIX pct 33%: no signal firing.
