@@ -6626,3 +6626,11 @@ Reads (fixed list, known at the event close): FIRST | YOUNG (<= 15 bars since th
  | IVRICH (stocks only: own ATM IV 1-year pct >= 67%).
 PASS per read and universe: WIN rate in the read minus the rest >= +5 pts in BOTH halves (indexes 1985-2005 / 2006-2026; stocks train 2019-21 / test 2018 + 2022+), n >= 20 in each half's read group,
 and mean return not worse. Also shown: eras (incl. 2000-02, 2008, 2022) and every NDX daily / weekly event in 2022, and the reads on QQQ / NDX now.
+930 RESULTS (xs/report_930_bear_rejections.py + log; events /home/claude/data928/idx930.pkl, stk930.pkl). Bear-side rejections are weak shorts: index daily win 6.4% / 10.2% (halves), mean -0.9% / -0.6%;
+ stocks daily 10.9% / 12.5%, 4h 10.8% / 13.6%, all mean negative. Only true bears pay: index daily 2000-02 win 21% (+1.9%), 2008-09 25% (+6.0%), 2022 22% (peak med 6.8%, mean -0.6%); weekly 2000-02 6/6 (+24%).
+ ONE PASS: VIXLOW (index daily): win 14.6% vs 2.4% and 22.0% vs 7.0%, mean +1.20% vs -2.33% and +1.15% vs -1.08% (n 89 / 50). Same sign on stocks but under the bar (daily +2.8 / +4.6 pts).
+ VIXHIGH, VRPNEG, PUSHIN, FIRST, LOWENT, HTF, CLV fail (VIXHIGH and VRPNEG worse). Weekly too few per read. 2022 NDX daily: Mar 21 failed, Apr 12-21 cluster won (+3.4 to +6.8%, peak ~20%),
+ late Jul/Aug failed, Oct 25-26 failed, Nov 30-Dec 13 peaked 10-11% then lost 1-3% at the vector exit.
+ NOW: NDX daily rejection Dec 29 (high 27943.5 vs level 27860.5, close 27755.8) with VIXLOW ON + HTF + CLV + VRPNEG; S&P daily rejections Dec 24 / Dec 28 with VIXLOW.
+ After results, exploratory: VIXLOW+HTF 70% (n 10, 1985-2005) vs 7.7% (n 13, 2006-2026): unstable. Gold weekly (930b log): bear since Oct 30 2026, 3 weeks before the Nasdaq flip (2008: 6 weeks
+ before); 2022 flushed with gold bull.

@@ -1,0 +1,122 @@
+
+===== INDEX DAILY (NDX + S&P 500): n 486 closed events =====
+  BASE 1985-2005          n  251 win  6.4% peak  0.98% ret -0.93%
+  BASE 2006-2026          n  235 win 10.2% peak  1.27% ret -0.61%
+    era 1985-99  n  163 win  3.7% peak  0.83% ret -1.56%
+    era 2000-02  n   47 win 21.3% peak  2.73% ret +1.91%
+    era 2003-07  n   67 win  0.0% peak  1.05% ret -1.92%
+    era 2008-09  n   28 win 25.0% peak  2.62% ret +6.02%
+    era 2010-17  n   90 win 10.0% peak  0.88% ret -1.33%
+    era 2018-19  n   18 win  5.6% peak  1.33% ret -1.25%
+    era 2020-21  n   14 win  0.0% peak  1.13% ret -2.16%
+    era 2022     n   27 win 22.2% peak  6.78% ret -0.62%
+    era 2023-24  n   20 win  0.0% peak  1.28% ret -1.82%
+    era 2025-26  n   12 win  8.3% peak  8.12% ret -2.19%
+  FIRST    fail | 1985-2005: win 5.7% vs 6.7% (-1.1%), peak 0.98% vs 1.05%, ret -0.48% vs -1.18% (n 88) | 2006-2026: win 7.6% vs 11.9% (-4.3%), peak 1.24% vs 1.31%, ret -0.83% vs -0.46% (n 92)
+  YOUNG    fail | 1985-2005: win 2.8% vs 11.1% (-8.3%), peak 1.10% vs 0.92%, ret -1.14% vs -0.66% (n 143) | 2006-2026: win 16.4% vs 2.0% (+14.4%), peak 2.23% vs 0.95%, ret -0.16% vs -1.20% (n 134)
+  PUSHIN   fail | 1985-2005: win 4.7% vs 6.7% (-2.1%), peak 1.62% vs 0.92%, ret -1.25% vs -0.86% (n 43) | 2006-2026: win 4.5% vs 11.5% (-7.0%), peak 1.05% vs 1.36%, ret -0.27% vs -0.68% (n 44)
+  CLV      fail | 1985-2005: win 9.3% vs 5.1% (+4.2%), peak 1.38% vs 0.98%, ret -0.24% vs -1.23% (n 75) | 2006-2026: win 11.1% vs 9.7% (+1.5%), peak 1.52% vs 1.07%, ret -0.93% vs -0.41% (n 90)
+  HTF      fail | 1985-2005: win 12.5% vs 4.3% (+8.2%), peak 1.27% vs 0.98%, ret -0.21% vs -1.18% (n 64) | 2006-2026: win 11.9% vs 9.5% (+2.4%), peak 1.02% vs 1.38%, ret -0.62% vs -0.60% (n 67)
+  LOWENT   fail | 1985-2005: win 2.5% vs 7.1% (-4.6%), peak 1.29% vs 0.92%, ret -2.22% vs -0.69% (n 40) | 2006-2026: win 7.4% vs 10.6% (-3.2%), peak 2.01% vs 1.19%, ret -1.41% vs -0.50% (n 27)
+  VIXLOW   PASS | 1985-2005: win 14.6% vs 2.4% (+12.2%), peak 1.10% vs 1.19%, ret +1.20% vs -2.33% (n 89) | 2006-2026: win 22.0% vs 7.0% (+15.0%), peak 1.66% vs 1.18%, ret +1.15% vs -1.08% (n 50)
+  VIXHIGH  fail | 1985-2005: win 0.0% vs 10.0% (-10.0%), peak 1.18% vs 1.15%, ret -2.85% vs -0.19% (n 53) | 2006-2026: win 8.6% vs 11.0% (-2.4%), peak 2.01% vs 1.19%, ret -1.97% vs +0.11% (n 81)
+  VRPNEG   fail | 1985-2005: win 0.0% vs 8.7% (-8.7%), peak 2.39% vs 1.06%, ret -3.54% vs -0.35% (n 35) | 2006-2026: win 8.3% vs 10.9% (-2.5%), peak 1.36% vs 1.25%, ret -0.11% vs -0.78% (n 60)
+
+===== INDEX WEEKLY (NDX + S&P 500): n 62 closed events =====
+  BASE 1985-2005          n   34 win 17.6% peak  5.11% ret +0.96%
+  BASE 2006-2026          n   28 win 17.9% peak  2.22% ret -2.89%
+    era 1985-99  n   23 win  0.0% peak  5.00% ret -4.14%
+    era 2000-02  n    6 win 100.0% peak 42.29% ret +24.23%
+    era 2003-07  n    7 win  0.0% peak  1.58% ret -3.51%
+    era 2008-09  n    9 win 44.4% peak  5.77% ret +2.50%
+    era 2010-17  n    6 win  0.0% peak  1.32% ret -4.29%
+    era 2018-19  n    1 win  0.0% peak  1.00% ret -2.87%
+    era 2020-21  n    6 win  0.0% peak  2.21% ret -7.51%
+    era 2022     n    3 win 33.3% peak  6.78% ret -6.41%
+    era 2023-24  n    1 win  0.0% peak  2.05% ret -3.59%
+  FIRST    fail | 1985-2005: n 10 too few | 2006-2026: n 12 too few
+  YOUNG    fail | 1985-2005: n 12 too few | 2006-2026: n 17 too few
+  PUSHIN   fail | 1985-2005: n 4 too few | 2006-2026: n 6 too few
+  CLV      fail | 1985-2005: n 14 too few | 2006-2026: n 11 too few
+  LOWENT   fail | 1985-2005: n 3 too few | 2006-2026: n 3 too few
+  VIXLOW   fail | 1985-2005: n 6 too few | 2006-2026: n 10 too few
+  VIXHIGH  fail | 1985-2005: n 4 too few | 2006-2026: n 12 too few
+  VRPNEG   fail | 1985-2005: n 2 too few | 2006-2026: n 11 too few
+
+===== STOCKS DAILY (55 names): n 3478 closed events =====
+  BASE train 19-21        n 1206 win 10.9% peak  2.41% ret -1.34%
+  BASE test 18+22+        n 2272 win 12.5% peak  3.37% ret -2.17%
+    era 2018-19  n  743 win  6.2% peak  1.88% ret -2.63%
+    era 2020-21  n  849 win 13.1% peak  2.78% ret -0.74%
+    era 2022     n  426 win 16.4% peak  3.77% ret -1.33%
+    era 2023-24  n  704 win 12.2% peak  3.43% ret -2.51%
+    era 2025-26  n  756 win 13.8% peak  3.77% ret -2.16%
+  FIRST    fail | train 19-21: win 9.1% vs 11.7% (-2.5%), peak 2.63% vs 2.32%, ret -1.94% vs -1.09% (n 350) | test 18+22+: win 12.0% vs 12.8% (-0.8%), peak 3.56% vs 3.29%, ret -2.67% vs -1.97% (n 661)
+  YOUNG    fail | train 19-21: win 11.3% vs 10.6% (+0.7%), peak 2.53% vs 2.26%, ret -1.40% vs -1.26% (n 647) | test 18+22+: win 10.6% vs 14.5% (-3.9%), peak 3.25% vs 3.51%, ret -2.76% vs -1.57% (n 1142)
+  PUSHIN   fail | train 19-21: win 8.4% vs 11.3% (-2.9%), peak 1.95% vs 2.52%, ret -0.99% vs -1.39% (n 154) | test 18+22+: win 10.7% vs 12.9% (-2.2%), peak 3.05% vs 3.41%, ret -2.25% vs -2.16% (n 373)
+  CLV      fail | train 19-21: win 12.7% vs 9.9% (+2.8%), peak 2.55% vs 2.32%, ret -1.31% vs -1.35% (n 440) | test 18+22+: win 14.8% vs 11.2% (+3.6%), peak 3.92% vs 3.12%, ret -2.52% vs -1.96% (n 846)
+  HTF      fail | train 19-21: win 7.2% vs 12.3% (-5.2%), peak 2.64% vs 2.34%, ret -3.08% vs -0.70% (n 321) | test 18+22+: win 13.6% vs 12.0% (+1.6%), peak 4.14% vs 2.92%, ret -1.83% vs -2.36% (n 810)
+  LOWENT   fail | train 19-21: win 7.6% vs 12.5% (-4.8%), peak 1.87% vs 2.91%, ret -1.00% vs -1.49% (n 380) | test 18+22+: win 11.4% vs 13.1% (-1.7%), peak 3.92% vs 3.11%, ret -2.33% vs -2.09% (n 770)
+  VIXLOW   fail | train 19-21: win 12.6% vs 9.9% (+2.8%), peak 2.15% vs 2.66%, ret +0.25% vs -2.34% (n 467) | test 18+22+: win 15.9% vs 11.4% (+4.6%), peak 3.43% vs 3.34%, ret -2.10% vs -2.20% (n 590)
+  VIXHIGH  fail | train 19-21: win 6.4% vs 12.4% (-6.0%), peak 2.89% vs 2.27%, ret -4.39% vs -0.34% (n 296) | test 18+22+: win 10.3% vs 13.8% (-3.5%), peak 3.27% vs 3.42%, ret -2.63% vs -1.92% (n 809)
+  VRPNEG   fail | train 19-21: win 4.6% vs 12.3% (-7.8%), peak 2.38% vs 2.41%, ret -3.90% vs -0.77% (n 218) | test 18+22+: win 11.3% vs 12.9% (-1.6%), peak 3.36% vs 3.38%, ret -2.31% vs -2.13% (n 503)
+  IVRICH   fail | train 19-21: n 15 too few | test 18+22+: win 0.0% vs 12.1% (-12.1%), peak 4.31% vs 3.37%, ret -5.55% vs -2.34% (n 31)
+
+===== STOCKS 4h (55 names): n 6364 closed events =====
+  BASE train 19-21        n 2028 win 10.8% peak  1.63% ret -1.12%
+  BASE test 18+22+        n 4336 win 13.6% peak  2.40% ret -1.69%
+    era 2018-19  n 1307 win 10.6% peak  1.57% ret -1.22%
+    era 2020-21  n 1332 win 12.5% peak  1.75% ret -0.89%
+    era 2022     n  848 win 17.0% peak  2.81% ret -0.34%
+    era 2023-24  n 1408 win 11.1% peak  2.23% ret -1.87%
+    era 2025-26  n 1469 win 13.9% peak  2.66% ret -2.65%
+  FIRST    fail | train 19-21: win 10.7% vs 10.9% (-0.1%), peak 1.80% vs 1.50%, ret -1.03% vs -1.16% (n 605) | test 18+22+: win 15.2% vs 13.0% (+2.3%), peak 2.74% vs 2.23%, ret -1.57% vs -1.73% (n 1189)
+  YOUNG    fail | train 19-21: win 11.6% vs 10.0% (+1.6%), peak 1.63% vs 1.60%, ret -0.88% vs -1.36% (n 1023) | test 18+22+: win 14.8% vs 12.6% (+2.2%), peak 2.65% vs 2.16%, ret -1.52% vs -1.82% (n 1918)
+  PUSHIN   fail | train 19-21: win 10.3% vs 11.0% (-0.7%), peak 1.77% vs 1.58%, ret -1.11% vs -1.12% (n 350) | test 18+22+: win 12.0% vs 14.1% (-2.1%), peak 2.41% vs 2.39%, ret -2.47% vs -1.45% (n 1004)
+  CLV      fail | train 19-21: win 12.6% vs 9.9% (+2.8%), peak 1.62% vs 1.63%, ret -1.19% vs -1.08% (n 729) | test 18+22+: win 16.9% vs 11.6% (+5.3%), peak 3.07% vs 2.08%, ret -1.79% vs -1.63% (n 1642)
+  HTF      fail | train 19-21: win 9.0% vs 13.1% (-4.1%), peak 1.61% vs 1.63%, ret -1.71% vs -0.43% (n 1094) | test 18+22+: win 13.2% vs 14.2% (-1.0%), peak 2.39% vs 2.42%, ret -1.59% vs -1.84% (n 2628)
+  LOWENT   fail | train 19-21: win 10.2% vs 11.2% (-1.0%), peak 1.47% vs 1.68%, ret -0.93% vs -1.21% (n 677) | test 18+22+: win 13.5% vs 14.0% (-0.5%), peak 2.17% vs 2.52%, ret -2.28% vs -1.37% (n 1408)
+  VIXLOW   fail | train 19-21: win 11.6% vs 10.4% (+1.2%), peak 1.36% vs 1.72%, ret -0.91% vs -1.24% (n 724) | test 18+22+: win 13.2% vs 13.7% (-0.6%), peak 2.11% vs 2.47%, ret -1.75% vs -1.67% (n 1117)
+  VIXHIGH  fail | train 19-21: win 7.2% vs 12.0% (-4.7%), peak 1.63% vs 1.62%, ret -2.37% vs -0.73% (n 483) | test 18+22+: win 12.6% vs 14.2% (-1.6%), peak 2.48% vs 2.35%, ret -1.72% vs -1.67% (n 1702)
+  VRPNEG   fail | train 19-21: win 3.9% vs 12.8% (-8.9%), peak 1.31% vs 1.69%, ret -3.06% vs -0.58% (n 441) | test 18+22+: win 11.5% vs 14.2% (-2.7%), peak 2.16% vs 2.44%, ret -1.43% vs -1.76% (n 992)
+  IVRICH   fail | train 19-21: win 3.7% vs 2.4% (+1.3%), peak 1.98% vs 1.34%, ret -3.96% vs -2.28% (n 27) | test 18+22+: win 12.1% vs 12.9% (-0.8%), peak 1.85% vs 2.09%, ret -1.94% vs -1.82% (n 66)
+
+===== every NDX daily and weekly bear rejection in 2022 (and 2000-02 / 2008 counts) =====
+  D 2022-03-21 close  14376.09 level  14403.17 | short ret -1.9% peak -0.1% bars 1 | FIRST HTF VIXHIGH VRPNEG
+  D 2022-04-12 close  13940.24 level  14237.36 | short ret +4.9% peak 20.8% bars 77 | FIRST YOUNG CLV HTF VIXHIGH
+  D 2022-04-13 close  14217.29 level  14237.36 | short ret +6.8% peak 22.4% bars 76 | YOUNG HTF VIXHIGH
+  D 2022-04-14 close  13893.21 level  14237.36 | short ret +4.6% peak 20.6% bars 75 | YOUNG CLV HTF VIXHIGH
+  D 2022-04-19 close  14210.26 level  14237.36 | short ret +6.7% peak 22.3% bars 73 | YOUNG HTF
+  D 2022-04-20 close  13998.53 level  14237.36 | short ret +5.3% peak 21.2% bars 72 | YOUNG CLV HTF
+  D 2022-04-21 close  13720.45 level  14237.36 | short ret +3.4% peak 19.6% bars 71 | YOUNG CLV HTF VIXHIGH
+  D 2022-07-29 close  12947.97 level  12958.57 | short ret -2.4% peak 1.1% bars 3 | PUSHIN HTF
+  D 2022-08-01 close  12940.78 level  12958.57 | short ret -2.4% peak 1.0% bars 2 | PUSHIN HTF
+  D 2022-08-02 close  12901.60 level  12958.57 | short ret -2.7% peak -0.6% bars 1 | HTF
+  D 2022-10-25 close  11669.99 level  11705.76 | short ret -1.7% peak 8.9% bars 15 | FIRST HTF VIXHIGH VRPNEG
+  D 2022-10-26 close  11405.90 level  11705.76 | short ret -4.1% peak 6.8% bars 14 | CLV HTF VRPNEG
+  D 2022-11-14 close  11700.94 level  11705.76 | short ret -1.5% peak -0.3% bars 1 | CLV HTF VRPNEG
+  D 2022-11-30 close  12030.06 level  12073.86 | short ret -1.1% peak 11.3% bars 39 | FIRST YOUNG HTF VIXLOW VRPNEG
+  D 2022-12-01 close  12041.89 level  12073.86 | short ret -1.0% peak 11.4% bars 38 | YOUNG HTF VIXLOW VRPNEG
+  D 2022-12-02 close  11994.26 level  12073.86 | short ret -1.4% peak 11.0% bars 37 | YOUNG HTF VIXLOW VRPNEG
+  D 2022-12-13 close  11834.21 level  12073.86 | short ret -2.8% peak 9.8% bars 30 | YOUNG CLV HTF LOWENT VIXLOW
+  W 2022-04-08 close  14327.26 level  14751.53 | short ret +0.2% peak 27.1% bars 59 | FIRST YOUNG CLV VIXHIGH
+  NDX D events: 2000-02 n   15 win 26.7% peak  3.92% ret +9.81% | 2008-09 n   15 win 33.3% peak  9.25% ret +8.62%
+  NDX W events: 2000-02 n 0 | 2008-09 n    5 win  0.0% peak  2.46% ret -4.65%
+
+===== NOW =====
+  NDX D: last bar 2026-12-29 H 27943.50 C 27755.77 | regime BEAR level(prev) 27860.50 ATR 623.19 -> touch zone >= 27704.70
+      event 2026-11-04 OPEN | YOUNG CLV
+      event 2026-12-18 OPEN | HTF VRPNEG
+      event 2026-12-29 OPEN | CLV HTF VIXLOW VRPNEG
+  NDX W: last bar 2027-01-01 H 27949.28 C 27755.77 | regime BEAR level(prev) 27958.04 ATR 1391.48 -> touch zone >= 27610.17
+      event 2026-12-04 OPEN | FIRST YOUNG CLV LOWENT VIXHIGH VRPNEG
+      event 2026-12-18 OPEN | YOUNG VRPNEG
+      event 2027-01-01 OPEN | YOUNG VIXLOW VRPNEG
+  SPX D: last bar 2026-12-29 H 7418.03 C 7393.40 | regime BEAR level(prev) 7447.50 ATR 113.44 -> touch zone >= 7419.14
+      event 2026-11-12 OPEN | YOUNG LOWENT VIXHIGH VRPNEG
+      event 2026-12-24 OPEN | PUSHIN VIXLOW VRPNEG
+      event 2026-12-28 OPEN | PUSHIN VIXLOW VRPNEG
+  SPX W: last bar 2027-01-01 H 7422.55 C 7393.40 | regime bull level(prev) 6758.76 ATR 243.79 -> touch zone >= 6697.81
+      event 2020-05-15 closed ret -6.3% | YOUNG PUSHIN VIXHIGH
+      event 2022-05-20 closed ret -9.7% | FIRST YOUNG VIXHIGH VRPNEG
+      event 2022-06-10 closed ret -9.7% | YOUNG CLV VIXHIGH VRPNEG
