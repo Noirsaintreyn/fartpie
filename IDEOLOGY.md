@@ -6647,3 +6647,13 @@ A session BEATS REG on a timeframe if win rate and mean return per trade are bot
  Win rate: 15m REG 28.9% vs 26.1% / 24.9%; 1h and 4h about equal (29-32%). PRE/EXT make ~1.8-2.4x the trades (more whipsaw) and 25-49% of their entries and exits fall outside 09:30-16:00.
  Return per name-year: 1h REG 14.9% vs 11.1% / 10.4%; 4h 15.2% / 16.6% / 15.2% (PRE fails the test half per trade). SHORT trades about zero everywhere; 2022 REG best (1h +2.4%, 4h +3.0% per trade).
  24h / 23h untestable (no overnight bars). Live large-cap 15m/1h (fast_watch, premarket + RTH) runs the weaker PRE setting: not changed, needs Rey's OK.
+
+## Report 933 (Dec 30 2026): higher high -> higher low -> next vector, on flips; does trading the structure beat the plain flip? - DECLARED BEFORE RESULTS
+Rey: "vector is pivots ... if we make a higher high from a bottom then we'll make a higher low; if we make a higher low that becomes the next vector. Analyze that on flips and different versions."
+Data: 55 LSE names 2018 to ~2026-09, REGULAR hours (report 932), 1h (:30 bars), 4h (09:30 / 13:30), daily. Vector unchanged (PIVOT_LEN 8, ratchet needs +0.8 ATR and 8 bars).
+Per bull flip f (short side mirrored with LL / LH), trade ends at the next opposite flip (vector exit). Structure with swing pivots of length P in {3, 5, 8} (pivot confirmed P bars later):
+ B = lowest low since the prior flip (the bottom); RH = the last confirmed pivot high at or before f; HH = first close above RH after f; HL = a confirmed pivot low after f above B.
+Questions: (1) P(HH before the exit); P(HL | HH) vs P(HL | no HH); P(the vector ratchets to that HL | HL). (2) Entries: E0 flip close (baseline) | E1 the HH close | E2 the bar that confirms the
+first HL after a HH | E3 the first HL with or without a HH. Stop = vector level at entry; results in win rate, then peak, then return, plus R = return / (entry - stop) because Rey sizes by fixed $ risk.
+(3) Exit version X1 ("the HL becomes the next vector"): from the flip, trail the stop to every confirmed HL (pivot P) minus 0.15 ATR, exit on the first close below it or the vector exit, whichever first.
+PASS: a version beats E0 + vector exit if win rate AND mean R are both higher in BOTH train 2019-21 and test 2018 + 2022+. Eras shown.
