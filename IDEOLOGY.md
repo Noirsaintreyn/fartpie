@@ -6546,3 +6546,6 @@ xs/report_924_qqq_weekly_flips.py, 924b (push after the flip), 924c (cross-asset
   Credit (HYG/IEF) and crude: no separation. Count of (gold bear, dollar bull, S&P still bull, bills rising): flushes 2000 4/4, 2022 3/4, 2008-09 1/4; fakes 0-2.
   NOW: gold bear (since Oct 30), dollar bull (since Oct 9), S&P weekly bull, bills +0.59 over 26w -> 4/4; credit bear (new), SOX bear (new), 5y / 10y bull.
  CAVEAT: the four reads were picked AFTER seeing the table, on 12 events; this is a fitted story, not evidence. Forward-check only.
+924d (xs/report_924d_permutation.py, log alongside): how unusual is the cross-asset alignment? 22 candidate reads (11 markets, both directions) on 12 completed flips. Reads on in >= 2/3 of
+ flushes and <= 2/9 of fakes under the TRUE labels: 3 (dollar weekly bull, S&P weekly still bull, gold weekly not bull; bills rising misses at 3/9 fakes). Over all 220 ways to label 3 of
+ the 12 as flushes: median 1 such read, >= 1 in 61%, >= 3 in 9.5%. So the alignment is better than chance at about the 1-in-10 level: suggestive, not conclusive.

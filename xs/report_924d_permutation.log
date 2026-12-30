@@ -1,0 +1,3 @@
+22 candidate reads (each market, both directions) x 12 completed flips, 3 flushes
+TRUE labels: 3 reads separate (on in >= 2/3 of flushes, <= 2/9 of fakes): ['dollar bull', 'S&P 500 bull', 'NOT gold bull']
+all 220 ways to pick 3 'flushes' out of 12 at random: median 1 separating reads, share with >= 1: 61%, >= 3: 9.5%
