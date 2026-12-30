@@ -6597,3 +6597,6 @@ VIX/VIX3M and NDX vs its flip close, because that is the part NOW can already be
 927 (Dec 30 2026, visual, no test): QQQ IV surfaces from the ThetaData EOD chains (xs/build_927_iv_surface.py; page xs/page_927_fear_surface.html) for Oct 2021-Dec 2022, Dec 2019-Jun 2020,
  Nov 2025-Oct 2026. 2022: 30d ATM IV peak 39.1% (May 10), above 30% on 115 of 218 days after the Feb 18 flip, never below 22% after it; median 90%-strike put premium over ATM 6.8 pts
  (2020 9.3, 2026 8.3); 1-week IV above 1-year IV on 167 of 315 days (2020: 75 of 146, 2026: 31 of 237). 2020 peak 70.6% (Mar 17); 2026 peak 29.6% (Mar 27).
+928 (Dec 30 2026, scan, no test): daily / 4h / weekly vector state for Rey's shorts (xs/scan928_short_vectors.py + log; Yahoo bars to Dec 29). QQQ 674.72 sits under daily 678.26, 4h 677.31, weekly 681.58.
+ MSFT bear on all three (daily/weekly since Nov 20, 4h since Nov 5), daily vector 506.26. ORCL bear on all three (daily since Jun 23, weekly since Nov 2025), daily vector 147.92, +13.9% since Nov 20.
+ AAPL daily and 4h flipped BULL Dec 24 (close 343.40 vs daily vector 341.61), weekly bull since Jan 2023; 60d beta to QQQ 0.25. ANT: 27 daily bars, too few for the vector.

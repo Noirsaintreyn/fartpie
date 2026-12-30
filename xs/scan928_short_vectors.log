@@ -1,0 +1,33 @@
+/home/claude/fartpie/xs/scan928_short_vectors.py:37: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  D = load(f'{RAW}/{r["tk"]}_1d.json', True).close; x = pd.concat([np.log(D).diff(), np.log(Q).diff()], axis=1).dropna().tail(60)
+tk                         ANT              MSFT              ORCL              AAPL               QQQ
+close                   150.34            461.84            115.26             343.4            674.72
+daily bars                  27              4273              4273              4273              4273
+4h bars                     52              1450              1450              1450              1450
+daily regime              bull              BEAR              BEAR              bull              BEAR
+daily level                NaN            506.26            147.92            341.61            678.26
+daily dist (ATR)           NaN             -3.55             -5.47              0.28             -0.24
+daily last flip              -        2026-11-20        2026-06-23        2026-12-24        2026-10-30
+daily bars since           NaN              25.0             131.0               2.0              40.0
+daily ATR                11.98              12.5              5.97              6.32             14.64
+daily low since flip       NaN            418.67             92.27            341.63            606.23
+daily high since flip      NaN            509.15            174.33            347.99            701.45
+4h regime                 bull              BEAR              BEAR              bull              BEAR
+4h level                   NaN            542.34            126.68             342.0            677.31
+4h dist (ATR)              NaN            -11.82             -3.43              0.38             -0.34
+4h last flip                 -  2026-11-05 13:30  2026-09-14 09:30  2026-12-24 09:30  2026-10-15 09:30
+4h bars since              NaN              70.0             147.0               4.0             101.0
+4h ATR                    7.29              6.81              3.33              3.68              7.72
+4h low since flip          NaN            418.67             92.27            341.63            606.23
+4h high since flip         NaN            548.28             153.6            347.99            729.43
+weekly regime             bull              BEAR              BEAR              bull              BEAR
+weekly level               NaN            532.57            173.81            241.78            681.58
+weekly dist (ATR)          NaN             -2.35             -3.37              6.43             -0.21
+weekly last flip             -        2026-11-20        2025-11-21        2023-01-20        2026-11-20
+weekly bars since          NaN               6.0              58.0             206.0               6.0
+weekly ATR                 NaN             30.06             17.38             15.81              32.1
+weekly low since flip      NaN            418.67             92.27            133.77            606.23
+weekly high since flip     NaN            527.95            250.25            360.83            683.49
+ret since Nov 20 %        69.1              -4.7              13.9               0.2              10.9
+20d realized vol %        83.7              38.0              62.4              20.4              27.9
+beta to QQQ 60d           1.21              0.52              1.57              0.25               1.0
