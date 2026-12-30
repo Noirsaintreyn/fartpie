@@ -6580,3 +6580,7 @@ Plus the 2022 path month by month (Nov 2021 top -> Oct 2022 low) on the same rea
 Added longer-history reads so more flips count: Cboe SKEW index (1990+, all 10 labelled flips: flushes 2000 / 2008-09 / 2022 vs 7 fakes), VXN Nasdaq-100 vol index (2001+) and VXN - VIX,
 Cboe equity put/call ratio 20-day (2006-11 to 2019-10: 2008 and 2011 only). Also the AFTER-flip path at +25 trading days (= the time elapsed since the Nov 20 2026 flip) for VIX, VXN, SKEW,
 VIX/VIX3M and NDX vs its flip close, because that is the part NOW can already be compared on.
+926b DECLARED (before results; prompted by 926 showing SKEW 150 with VIX 15.6 now, like Dec 2021 SKEW 154 / VIX 17, and implied vol below realized now):
+ SK: Cboe SKEW in the top 20% of its trailing 252 days AND VIX in the bottom 30% of its trailing 252 days (tail hedges bid while headline vol is cheap).
+ NV: VIX - S&P 20-day realized vol <= -3 AND VIX in the bottom 30% of its trailing 252 days (options cheap vs how much the market is moving).
+ Same clusters (20-day refractory), outcomes (60 days: VIX 1.5x, S&P DD <= -5%, NDX DD <= -8%, S&P 60d return), base and PASS bar as 925 (+15 pts on SPIKE and S&P DD in both 1990-2007 and 2008-2026).
