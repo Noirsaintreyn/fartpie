@@ -6667,3 +6667,7 @@ PASS: a version beats E0 + vector exit if win rate AND mean R are both higher in
 ## Report 933c (Dec 30 2026): confirm 933's structure entries on OTHER names - DECLARED BEFORE RESULTS
 Names in the live screener universe NOT in the 55 (about 120), Yahoo regular-hours bars: 1h and 4h for Jan 2025 - Dec 2026 (730 days of 60m), daily for 5 years. Same code as 933 (P = 5 and 8, long).
 Metric fixed now: win rate and R clipped at +/-10 (mean) plus median R. CONFIRMED if E1, E2 or E3 beats E0 on win rate AND clipped mean R on 4h and daily (the timeframes 933b flagged).
+933c RESULTS (xs/report_933c_confirm.py + log; 110 names outside the 55, Yahoo): CONFIRMED. E1, E2 and E3 beat E0 on win rate AND clipped R on 1h, 4h and daily, P=5 and P=8.
+ Best E2 (buy the bar that confirms the first HL after a HH), P=5: 4h win 35.5% vs 25.7%, peak 10.8% vs 6.8%, ret +4.20% vs +2.55%, clipped R +0.12 vs -0.25, median R -0.50 vs -1.39;
+ 1h win 30.4% vs 25.5%, peak 4.7% vs 3.5%; daily win 28.1% vs 22.2%, peak 12.8% vs 8.2%, ret about equal (+1.0% vs +1.1%). X1 (vector that trails every HL) still worse on peak / return.
+ Same pattern as 933 on the 55 names: the HH -> HL entry ranks first on win rate, then peak, then return on 4h; the vector's own exit stays.

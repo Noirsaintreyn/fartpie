@@ -1,0 +1,43 @@
+110 names outside the 55
+
+ 1h P=5: flips 5545 | HH 77.9% | HL given HH 74.6% vs no HH 26.3% | ratchet 19.8%
+   E0: n  5545 win 25.5% peak  3.46% ret +0.65% clipR -0.25 medR -1.33
+   E1: n  4237 win 28.4% peak  4.25% ret +0.80% clipR -0.16 medR -1.17 -> beats E0
+   E2: n  3094 win 30.4% peak  4.74% ret +0.79% clipR -0.08 medR -0.64 -> beats E0
+   E3: n  3467 win 29.6% peak  4.64% ret +0.80% clipR -0.12 medR -0.78 -> beats E0
+   X1: n  5545 win 26.8% peak  2.64% ret +0.31% clipR -0.11 medR -1.06 -> beats E0
+
+ 1h P=8: flips 5545 | HH 70.7% | HL given HH 66.9% vs no HH 13.5% | ratchet 50.7%
+   E0: n  5545 win 25.5% peak  3.46% ret +0.65% clipR -0.25 medR -1.33
+   E1: n  3880 win 29.2% peak  4.53% ret +0.83% clipR -0.14 medR -1.13 -> beats E0
+   E2: n  2446 win 28.9% peak  4.44% ret +0.93% clipR -0.06 medR -1.11 -> beats E0
+   E3: n  2781 win 28.7% peak  4.31% ret +0.91% clipR -0.08 medR -1.12 -> beats E0
+   X1: n  5545 win 23.6% peak  2.81% ret +0.43% clipR -0.19 medR -1.11 -> no
+
+ 4h P=5: flips 1563 | HH 76.0% | HL given HH 68.5% vs no HH 20.3% | ratchet 26.1%
+   E0: n  1563 win 25.7% peak  6.76% ret +2.55% clipR -0.25 medR -1.39
+   E1: n  1169 win 29.9% peak  8.56% ret +3.14% clipR -0.11 medR -1.21 -> beats E0
+   E2: n   760 win 35.5% peak 10.76% ret +4.20% clipR +0.12 medR -0.50 -> beats E0
+   E3: n   869 win 33.4% peak  9.19% ret +3.92% clipR +0.01 medR -0.68 -> beats E0
+   X1: n  1563 win 25.5% peak  4.93% ret +1.74% clipR -0.15 medR -1.10 -> no
+
+ 4h P=8: flips 1563 | HH 71.1% | HL given HH 62.9% vs no HH 14.0% | ratchet 48.6%
+   E0: n  1563 win 25.7% peak  6.76% ret +2.55% clipR -0.25 medR -1.39
+   E1: n  1099 win 30.6% peak  8.85% ret +3.23% clipR -0.07 medR -1.17 -> beats E0
+   E2: n   665 win 32.6% peak 10.52% ret +3.87% clipR +0.04 medR -0.99 -> beats E0
+   E3: n   741 win 31.6% peak  9.31% ret +3.49% clipR -0.02 medR -1.11 -> beats E0
+   X1: n  1563 win 23.5% peak  5.07% ret +2.33% clipR -0.17 medR -1.13 -> no
+
+ D P=5: flips 1584 | HH 72.8% | HL given HH 65.4% vs no HH 15.1% | ratchet 25.8%
+   E0: n  1584 win 22.2% peak  8.18% ret +1.13% clipR -0.47 medR -1.48
+   E1: n  1131 win 25.0% peak 10.87% ret +1.41% clipR -0.39 medR -1.26 -> beats E0
+   E2: n   713 win 28.1% peak 12.83% ret +1.04% clipR -0.24 medR -0.67 -> beats E0
+   E3: n   794 win 27.6% peak 12.83% ret +1.22% clipR -0.28 medR -0.79 -> beats E0
+   X1: n  1584 win 24.3% peak  6.67% ret +0.98% clipR -0.22 medR -1.14 -> beats E0
+
+ D P=8: flips 1584 | HH 66.2% | HL given HH 59.4% vs no HH 11.2% | ratchet 46.4%
+   E0: n  1584 win 22.2% peak  8.18% ret +1.13% clipR -0.47 medR -1.48
+   E1: n  1034 win 26.3% peak 11.59% ret +1.85% clipR -0.31 medR -1.22 -> beats E0
+   E2: n   602 win 26.7% peak 12.01% ret -0.07% clipR -0.24 medR -1.16 -> beats E0
+   E3: n   669 win 27.2% peak 11.58% ret -0.23% clipR -0.29 medR -1.17 -> beats E0
+   X1: n  1584 win 20.8% peak  6.80% ret +1.25% clipR -0.33 medR -1.17 -> no
