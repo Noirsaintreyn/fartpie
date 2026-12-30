@@ -1,0 +1,24 @@
+as of 14:20 ET (the current 1h bar is still forming; v = flipped bear, ^ = flipped bull, bar open times)
+
+1) 1h flipped today:
+  tk      px conf partial     flips_today   level  dist_atr    D   H4  beta
+LRCX  176.08 BEAR    BEAR          09:30v  187.14     -5.19 BEAR BEAR  2.23
+SMCI   26.04 BEAR    BEAR          10:30v   26.49     -1.39 BEAR bull  1.91
+ SMH  435.90 BEAR    BEAR          12:30v  439.78     -1.09 BEAR BEAR  1.89
+ORCL  112.62 BEAR    BEAR          10:30v  115.89     -2.69 BEAR BEAR  1.58
+QCOM  159.83 BEAR    BEAR          12:30v  161.28     -1.07 BEAR bull  1.44
+META  700.78 BEAR    BEAR          09:30v  722.11     -4.63 bull bull  0.78
+CVNA   77.74 BEAR    BEAR          12:30v   78.43     -1.08 bull bull  0.75
+   C  110.64 BEAR    BEAR          10:30v  111.32     -1.75 BEAR BEAR  0.58
+ABNB  180.45 bull    BEAR 13:30v(forming)  180.89     -0.44 bull bull  0.37
+ UNH  349.44 BEAR    BEAR          09:30v  355.15     -3.31 BEAR BEAR  0.11
+ LLY 1342.63 BEAR    BEAR          10:30v 1352.75     -1.56 BEAR bull  0.05
+COST 1050.82 BEAR    BEAR          09:30v 1057.10     -1.96 BEAR BEAR -0.11
+
+2) 1h still bull but within 0.5 ATR of the 1h vector, bear on daily or 4h (closest to flipping):
+  tk     px conf partial  level  dist_atr    D   H4  beta
+SOXX 137.43 bull    bull 137.75     -0.25 BEAR BEAR  2.03
+PYPL  55.56 bull    bull  55.58     -0.07 BEAR bull  0.44
+ TSM 340.89 bull    bull 340.88      0.00 BEAR BEAR  1.68
+ OXY  52.74 bull    bull  52.71      0.12 BEAR BEAR -0.01
+MRVL 157.53 bull    bull 156.66      0.46 BEAR BEAR  2.62
