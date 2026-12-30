@@ -6616,3 +6616,13 @@ BASE = all bull flips still bull at k. PASS = SETUP FAKE12 >= BASE + 10 pts in b
  After results, exploratory, not the declared bar: SLIP (close back under the flip close) alone holds in both halves: 4h 47.4% / 44.8% vs 27.4% / 30.8%; daily 50.0% / 54.9% vs 35.2% / 40.7%.
  The short taken at the flip-back (cover at the next bull flip) is weak: win 21-27%, median peak ~3.8% (4h) / ~5.2% (daily), mean return 4h SETUP -0.4%, daily SETUP -4.0%; only 2022 positive.
  Anticipating at k instead of waiting for the flip-back: when it does fail within 30 bars the median gain is 1.2-1.5 ATR, but in ~55% of SETUPs price first closed above the post-flip high.
+
+## Report 930 (Dec 30 2026): bear-side vector rejections (rally into the bear vector that fails), 2022 and other eras, which reads make them likelier, and is QQQ's likely now? - DECLARED BEFORE RESULTS
+Rey: "analyze 2022 and so on, you said it's easier to forecast rejection, see if the rejection seems likely." Mirror of 918: event at bar i if regime bear at i-1 and i, high_i >= level_{i-1} - 0.25 ATR_{i-1}
+and close_i < level_{i-1}. Short that close, cover at the close of the bar that flips bull. WIN = return > 0; then PEAK (best low before cover), then RETURN (ranked in that order). FIRST = first event of its bear phase.
+Universes: (A) NDX and S&P 500 daily and weekly 1985-2026 (Yahoo); (B) the 55 LSE names daily and 4h 2018 to ~2026-10 (SPY dropped).
+Reads (fixed list, known at the event close): FIRST | YOUNG (<= 15 bars since the bear flip) | PUSHIN ((high_i - lowest low of the prior 12 bars) / ATR >= 4) | CLV (close in the bottom 30% of the bar) |
+ HTF (weekly bear for daily events, daily bear for 4h events) | LOWENT (40-day entropy of the asset's daily returns <= 0.807) | VIXLOW (VIX 1-year pct <= 30%) | VIXHIGH (>= 70%) | VRPNEG (VIX - S&P 20d realized <= 0)
+ | IVRICH (stocks only: own ATM IV 1-year pct >= 67%).
+PASS per read and universe: WIN rate in the read minus the rest >= +5 pts in BOTH halves (indexes 1985-2005 / 2006-2026; stocks train 2019-21 / test 2018 + 2022+), n >= 20 in each half's read group,
+and mean return not worse. Also shown: eras (incl. 2000-02, 2008, 2022) and every NDX daily / weekly event in 2022, and the reads on QQQ / NDX now.
