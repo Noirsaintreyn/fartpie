@@ -6657,3 +6657,13 @@ Questions: (1) P(HH before the exit); P(HL | HH) vs P(HL | no HH); P(the vector 
 first HL after a HH | E3 the first HL with or without a HH. Stop = vector level at entry; results in win rate, then peak, then return, plus R = return / (entry - stop) because Rey sizes by fixed $ risk.
 (3) Exit version X1 ("the HL becomes the next vector"): from the flip, trail the stop to every confirmed HL (pivot P) minus 0.15 ATR, exit on the first close below it or the vector exit, whichever first.
 PASS: a version beats E0 + vector exit if win rate AND mean R are both higher in BOTH train 2019-21 and test 2018 + 2022+. Eras shown.
+933 RESULTS (xs/report_933_hh_hl.py + log; /home/claude/data928/hhhl933.pkl). Theory holds as structure: after a bull flip a HH comes before the exit 67-83% of the time; given a HH an HL follows
+ 66-83% vs 10-35% with no HH. But the vector itself ratchets to that HL only 11-13% (P=3), 20-26% (P=5), 47-55% (P=8, its own pivot length; the +0.8 ATR / 8-bar rule blocks the rest).
+ Declared verdict (mean R): only 1h E1 (P=3, 5) and 1h E3 (P=8) beat E0 longs; 4h/daily structure entries fail on mean R despite higher win rate (4h E2 37-39% vs 31%), peak and % return
+ (4h E2 +4.1% vs +3.1%, daily +10-11% vs +7.3%), because their stop sits 2.5-3.6 ATR away. X1 (trail to each HL) cuts longs' peak and return: fails. Shorts negative everywhere; X1 loses less.
+ After results (933b log): mean R is dominated by flips whose entry sits a hair above the level (R in the hundreds). With R clipped at +/-10, E1 / E2 / E3 beat E0 on 4h and daily in BOTH halves
+ (4h P=5 E2 clipped R +0.42 / +0.28 vs +0.40 / -0.02; daily +0.42 / +0.36 vs +0.33 / -0.09) and median R is far better (-0.3 to -0.6 vs -1.4). Not the declared metric: confirm out of sample (933c).
+
+## Report 933c (Dec 30 2026): confirm 933's structure entries on OTHER names - DECLARED BEFORE RESULTS
+Names in the live screener universe NOT in the 55 (about 120), Yahoo regular-hours bars: 1h and 4h for Jan 2025 - Dec 2026 (730 days of 60m), daily for 5 years. Same code as 933 (P = 5 and 8, long).
+Metric fixed now: win rate and R clipped at +/-10 (mean) plus median R. CONFIRMED if E1, E2 or E3 beats E0 on win rate AND clipped mean R on 4h and daily (the timeframes 933b flagged).

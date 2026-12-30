@@ -1,0 +1,31 @@
+(after results, robustness) LONG: R clipped at +/-10 (mean) and median R, by half; % return per trade alongside
+  1h P=5
+    E0: train clipR +0.21 medR -1.32 ret +1.43% | test clipR -0.18 medR -1.36 ret +0.63%
+    E1: train clipR +0.27 medR -0.99 ret +1.64% | test clipR -0.16 medR -1.17 ret +0.67%
+    E2: train clipR +0.19 medR -0.43 ret +1.54% | test clipR -0.05 medR -0.63 ret +0.71%
+    E3: train clipR +0.19 medR -0.53 ret +1.57% | test clipR -0.13 medR -0.77 ret +0.69%
+  1h P=8
+    E0: train clipR +0.21 medR -1.32 ret +1.43% | test clipR -0.18 medR -1.36 ret +0.63%
+    E1: train clipR +0.29 medR -0.76 ret +1.65% | test clipR -0.17 medR -1.13 ret +0.56%
+    E2: train clipR +0.32 medR -0.72 ret +1.51% | test clipR -0.08 medR -1.11 ret +0.65%
+    E3: train clipR +0.34 medR -0.75 ret +1.55% | test clipR -0.06 medR -1.13 ret +0.78%
+  4h P=5
+    E0: train clipR +0.40 medR -1.35 ret +4.07% | test clipR -0.02 medR -1.39 ret +2.49%
+    E1: train clipR +0.54 medR -0.80 ret +5.04% | test clipR +0.05 medR -1.20 ret +2.89%
+    E2: train clipR +0.42 medR -0.26 ret +5.07% | test clipR +0.28 medR -0.41 ret +3.76%
+    E3: train clipR +0.38 medR -0.33 ret +4.83% | test clipR +0.25 medR -0.52 ret +3.53%
+  4h P=8
+    E0: train clipR +0.40 medR -1.35 ret +4.07% | test clipR -0.02 medR -1.39 ret +2.49%
+    E1: train clipR +0.56 medR -0.61 ret +5.19% | test clipR +0.06 medR -1.16 ret +3.03%
+    E2: train clipR +0.44 medR -0.56 ret +4.34% | test clipR +0.42 medR -0.64 ret +4.00%
+    E3: train clipR +0.43 medR -0.77 ret +4.23% | test clipR +0.34 medR -0.68 ret +3.84%
+  D P=5
+    E0: train clipR +0.33 medR -1.48 ret +9.70% | test clipR -0.09 medR -1.50 ret +5.95%
+    E1: train clipR +0.59 medR -0.90 ret +13.03% | test clipR +0.00 medR -1.24 ret +7.98%
+    E2: train clipR +0.42 medR -0.28 ret +11.70% | test clipR +0.36 medR -0.52 ret +9.44%
+    E3: train clipR +0.40 medR -0.32 ret +12.45% | test clipR +0.26 medR -0.65 ret +8.60%
+  D P=8
+    E0: train clipR +0.33 medR -1.48 ret +9.70% | test clipR -0.09 medR -1.50 ret +5.95%
+    E1: train clipR +0.56 medR -0.61 ret +12.90% | test clipR +0.07 medR -1.19 ret +8.44%
+    E2: train clipR +0.49 medR -0.56 ret +11.95% | test clipR +0.41 medR -0.88 ret +9.82%
+    E3: train clipR +0.56 medR -0.54 ret +12.79% | test clipR +0.29 medR -1.11 ret +8.64%
