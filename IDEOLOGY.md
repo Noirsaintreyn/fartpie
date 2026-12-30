@@ -6696,3 +6696,12 @@ on the 55, in both halves.
  (1.4 vs 2.0 ATR off the low): BEATS E2p5 on 1h only (by a hair). S5 dry-up then volume thrust is the best quality read but not earlier (2.1-2.4 ATR off): daily BEATS E2p5 (55: 45.5% / clipped R
  +0.72 vs 39.0% / +0.38, both halves; 110: 31.4% / +0.01 vs 27.9% / -0.24; n 165 / 204); 4h 55 43.4% / +0.56 / ret +7.4% vs 39.4% / +0.33 / +4.2% and 110 36.9% / +0.27 vs 35.4% / +0.12, but the 55's
  train half is lower (38.3% vs 42.5%), so 4h fails the bar. Note: E4's "off-low" in this printout is mis-measured (taken after later lows); 933d's 1.24 ATR stands.
+
+## Report 935 (Dec 30 2026): does the HH -> HL entry improve the LIVE large-cap book? - DECLARED BEFORE RESULTS
+Rey: "how does the signal work vs the regular vector, and if we add it to the algorithms does it improve the system?" Book = the 905 / 779 live allocation on t713A candidates (2019-08 .. 2026-10,
+6 slots, RATIO order, vector exit, same exit times). Each candidate's bars: premarket + RTH 15m (15m track) or 09:30-anchored 1h (1h track), as live. Structure inside the trade window as 933/934
+(B = lowest low since the prior opposite flip on the same bars, else the prior 40 bars; RH = last 5-bar pivot high before the flip). Variants (entry moves later, exit unchanged; a candidate with no
+signal before its exit is skipped, freeing the slot; an entry bar before 09:30 fills at the 09:30 price):
+ B1 E2p5 (5-bar confirmed HL after a HH) | B2 S5 (dry-up then volume thrust) | B3 S3 (engulfing) | B4 E4 (first close above the prior bar's high after the pullback).
+Judged like every book change here: CAGR / Sharpe / maxDD and era returns vs LIVE, with the harness verdict (740: better in eras and the paired bootstrap P); first a check that bar-rebuilt
+baseline returns match the candidates' own returns.
