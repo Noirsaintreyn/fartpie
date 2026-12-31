@@ -6769,3 +6769,10 @@ PASS for a pair and side: AFTER beats ALIGNED on win rate AND clipped mean R in 
  X_HTF (hold to the HTF exit) is WORSE after a rejection on every pair (e.g. D->1h long win 34.8% vs 39.3%, peak 8.1% vs 10.8%): flips right after a test of the HTF vector sit next to the HTF stop,
  while aligned flips deep in an HTF trend run longer. 110 names (2025-26): D->1h long X_LTF after-rejection better (29.3% vs 25.7%, ret +2.34% vs +0.70%, R +0.25 vs -0.36), but the 55 names'
  25-26 era shows only 30% vs 28%: not a stable effect yet.
+
+## Report 940 (Dec 30 2026): 938's model with the STOCK's own volatility (HAR, IV, vol-of-the-flip) instead of VIX - DECLARED BEFORE RESULTS
+Rey: "for volatility I mean the stock's IV or HAR, not VIX; and analyze the flips' volatility." All VIX-based features are dropped. New volatility pillar, known at the event close (daily items at the
+prior close for 4h events): log RV day / week / month (HAR inputs, daily squared returns) and their ratios (week / month, day / month), Garman-Klass and 20-day Yang-Zhang vol, own ATR % and RV20
+1-year percentiles (kept), the vector run ON volatility (vec_on_vol: state on log Garman-Klass variance and on its 5-day mean; 1 = vol expanding), flip-bar range / daily ATR, event-timeframe RV of the
+last 20 bars vs its 100-bar median, and where options exist (38 ThetaData names + QQQ / SPY for index events, to 2026-10-13): ATM IV, IV 1-year percentile, IV - RV20, IV 5-day change,
+25-delta skew signed by direction. Same events, labels, M1 / M2 (censoring-fixed) / story and the same PASS bar as 938. Also a plain table: BIG / WIN by fifth of each volatility read, long and short.
