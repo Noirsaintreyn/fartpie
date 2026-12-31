@@ -7326,3 +7326,18 @@ Judged on LONGS (shorts reported), per instrument:
   - QQQ: 1h +0.99R over noise (t 5.0, n 433), 4h +1.30R (t 3.2), D +0.96R (t 1.9).
   - SPY: 1h +0.68R (t 2.6), D +1.90R (t 2.3).
   - SHORTING 1h rejections on the indexes is the worst arm: QQQ -1.11R (t -7.3), SPY -1.25R (t -9.7).
+
+## Report 956 (Dec 31 2026): 1h and 4h rejections with 5m entries - full exit set - DECLARED BEFORE RESULTS
+Rey: "test 4h and 1h rejections, 5m entry". REJ, E1 (confirmed) and E2 (early) are the 954 definitions; the lower timeframe is 5m.
+Exits (vector exits only; open trades marked to the last close):
+- L: the next 5m flip.
+- LAD-15m: the 5m flip-back until the 15m vector aligns, then the 15m vector flip.
+- LAD-1h (4h HTF only): the same ladder with the 1h vector.
+- H: the HTF vector.
+Baselines: B0 (every 5m flip on the HTF prior-close side) with each exit; B1 (enter at the rejection close, HTF exit).
+Data:
+- (i) QQQ 5m 2018-2026 and SPY 5m 2021-2026 (LSE), regular hours, 20-seed mirror noise twin (15m / 1h / 4h rebuilt from mirrored 5m).
+- (ii) Recent check: Yahoo 5m Oct 16 - Dec 30 2026 for the 165 universe2 stocks, 4-seed noise twin.
+PASS, LONGS (shorts reported), per HTF x entry x exit:
+- real-minus-noise R > 0 with t >= 2, positive in both halves (QQQ), in 2022+ (SPY), and in the recent stock window;
+- BEATS B1 if its real-minus-noise R and mean return per trade exceed B1's, in the same periods.
