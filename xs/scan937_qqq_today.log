@@ -1,0 +1,14 @@
+(daily bars for Dec 30 rebuilt from the 15m RTH bars; Yahoo had not posted the daily row yet)
+              open    high     low   close   DE20   DE40
+2026-12-23  668.00  677.74  666.39  677.26  0.823  0.829
+2026-12-24  679.05  683.49  678.54  680.84  0.834  0.829
+2026-12-28  676.19  679.38  672.19  678.67  0.793  0.823
+2026-12-29  676.47  679.33  673.30  674.72  0.803  0.811
+2026-12-30  676.36  677.92  665.42  669.55  0.790  0.801
+QQQ daily entropy(40) today 0.801 (threshold 0.807; 1-year percentile 15%)
+  12-29: regime BEAR level(prev) 678.26 H 679.33 C 674.72 -> bear rejection True
+  12-30: regime BEAR level(prev) 678.26 H 677.92 C 669.55 -> bear rejection True
+AAPL: Dec 30 close 339.81 (-1.05%), day high 343.18 | daily bull (yesterday bull), level 341.61
+MSFT: Dec 30 close 461.76 (-0.02%), day high 467.22 | daily BEAR (yesterday BEAR), level 506.26
+ORCL: Dec 30 close 113.39 (-1.62%), day high 117.10 | daily BEAR (yesterday BEAR), level 147.92
+ANT: Dec 30 close 153.48 (+2.09%), day high 154.88 | daily bull (yesterday bull), level nan
