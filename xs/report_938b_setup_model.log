@@ -1,0 +1,60 @@
+938: 32,632 closed events (1990-2026), base BIG 38.0% WIN 19.8%; by side: short BIG 35.4% WIN 17.4%, long BIG 40.6% WIN 22.2%
+
+--- M1 (train 2019-21) on the TEST years 2018 + 2022+: n 26,381, AUC(BIG) 0.565, AUC(WIN) 0.559
+   TOP fifth n  4,410 WIN 24.2% BIG 46.4% peak(med) 1.71 ATR ret(mean) +1.19%
+   rest      n 21,971 WIN 18.7% BIG 36.4% peak(med) 1.13 ATR ret(mean) -0.59%
+   by era: 2018 n303 WIN 25%/18% BIG 45%/36% ret +1.9%/-0.2% | 2022 n1027 WIN 15%/20% BIG 38%/38% ret -3.9%/-0.6% | 23-24 n1455 WIN 29%/19% BIG 53%/39% ret +4.8%/+0.3% | 25-26 n1625 WIN 25%/18% BIG 47%/35% ret +1.1%/-1.3%
+   long      top WIN 24.8% vs 18.9% | BIG 47.4% vs 36.4% | ret +1.94% vs +1.44% (n top 3790)
+   short     top WIN 20.3% vs 18.5% | BIG 39.8% vs 36.5% | ret -3.37% vs -2.13% (n top 620)
+   daily     top WIN 21.1% vs 17.5% | BIG 46.4% vs 38.8% | ret +0.80% vs -0.69% (n top 2707)
+   4h        top WIN 29.0% vs 19.4% | BIG 46.4% vs 34.8% | ret +1.83% vs -0.53% (n top 1703)
+   flip      top WIN 25.8% vs 23.3% | BIG 48.9% vs 43.3% | ret +1.39% vs -0.78% (n top 3428)
+   rejection top WIN 18.6% vs 15.9% | BIG 37.4% vs 32.3% | ret +0.52% vs -0.48% (n top 982)
+   index     top WIN 33.3% vs 16.8% | BIG 54.5% vs 39.6% | ret +1.77% vs -0.79% (n top 33)
+
+--- M2 rolling (3,000 latest exited, monthly refit), out of sample 2019+: n 29,852, AUC(BIG) 0.536, AUC(WIN) 0.537
+   TOP fifth n  5,900 WIN 22.6% BIG 41.7% peak(med) 1.40 ATR ret(mean) +0.17%
+   rest      n 23,952 WIN 19.0% BIG 37.0% peak(med) 1.13 ATR ret(mean) -0.03%
+   by era: 20-21 n783 WIN 28%/18% BIG 43%/35% ret +5.4%/+0.6% | 2019 n220 WIN 27%/18% BIG 45%/35% ret +0.1%/+2.1% | 2022 n615 WIN 25%/18% BIG 44%/37% ret -1.1%/-1.6% | 23-24 n1966 WIN 25%/20% BIG 44%/40% ret +1.8%/+0.8% | 25-26 n2316 WIN 18%/19% BIG 38%/36% ret -2.6%/-0.6%
+   long      top WIN 24.0% vs 20.9% | BIG 44.3% vs 38.9% | ret +2.29% vs +2.06% (n top 3317)
+   short     top WIN 20.8% vs 17.1% | BIG 38.3% vs 35.2% | ret -2.54% vs -2.04% (n top 2583)
+   daily     top WIN 22.3% vs 17.6% | BIG 44.2% vs 39.5% | ret +0.57% vs +0.09% (n top 2923)
+   4h        top WIN 22.8% vs 20.0% | BIG 39.1% vs 35.2% | ret -0.22% vs -0.11% (n top 2977)
+   flip      top WIN 25.2% vs 23.6% | BIG 45.6% vs 44.4% | ret +0.03% vs +0.29% (n top 3691)
+   rejection top WIN 18.2% vs 15.8% | BIG 35.0% vs 32.1% | ret +0.42% vs -0.24% (n top 2209)
+   index     top WIN 38.7% vs 16.1% | BIG 54.8% vs 38.7% | ret +3.79% vs -0.07% (n top 31)
+
+VERDICT M2: top fifth beats the rest on WIN and mean return in 3/5 eras -> FAIL
+   pillar chop : test AUC(BIG) 0.525
+   pillar vol  : test AUC(BIG) 0.528
+   pillar bias : test AUC(BIG) 0.543
+   STORY combined: test AUC(BIG) 0.536 (M1 full model 0.565); weights chop +0.30 vol +1.21 bias +0.59
+
+TODAY 2026-12-30: 26 events; top-fifth cut 0.507; base BIG rate (last 3,000 known) 37.2%; pillar base 36.9%
+name tf kind  side   close   level     P   TOP  p_chop  p_vol  p_bias  STORY
+MRVL  D flip SHORT 157.880 178.857 0.487 False   0.324  0.224   0.273  0.147
+PINS 4h flip SHORT  19.570  19.991 0.455 False   0.235  0.166   0.185  0.067
+SNOW 4h  rej SHORT 308.880 311.799 0.401 False   0.232  0.164   0.163  0.060
+ TGT 4h flip SHORT 158.380 159.888 0.395 False   0.369  0.187   0.200  0.098
+ UNH 4h  rej SHORT 350.630 354.919 0.375 False   0.263  0.157   0.158  0.058
+ ARM  D flip SHORT 175.290 183.130 0.361 False   0.345  0.224   0.273  0.151
+ TTD 4h  rej  LONG  14.255  14.032 0.347 False   0.415  0.464   0.465  0.548
+DKNG 4h flip SHORT  17.429  17.973 0.340 False   0.427  0.200   0.163  0.101
+SNOW  D  rej SHORT 306.850 313.017 0.338 False   0.355  0.188   0.185  0.093
+LCID 4h flip SHORT   2.701   2.856 0.336 False   0.391  0.144   0.135  0.055
+SENS 4h  rej  LONG  10.110   9.871 0.312 False   0.448  0.392   0.437  0.453
+ CEG  D flip SHORT 270.920 282.039 0.309 False   0.413  0.223   0.273  0.161
+ AMD  D  rej  LONG 472.250 466.281 0.309 False   0.437  0.510   0.484  0.620
+ DAL  D  rej SHORT  84.460  85.738 0.282 False   0.430  0.221   0.194  0.130
+RIVN 4h  rej  LONG  12.725  12.626 0.279 False   0.530  0.466   0.460  0.581
+ WMT 4h  rej  LONG 123.260 123.134 0.279 False   0.451  0.465   0.468  0.562
+ RKT 4h  rej  LONG  14.705  14.672 0.277 False   0.413  0.476   0.417  0.533
+LULU 4h  rej  LONG  97.860  97.412 0.275 False   0.455  0.466   0.448  0.552
+ TGT 4h  rej  LONG 159.380 159.361 0.231 False   0.517  0.448   0.437  0.542
+   F 4h  rej  LONG  12.430  12.423 0.214 False   0.493  0.376   0.471  0.465
+ UAL 4h flip  LONG 109.880 109.187 0.209 False   0.512  0.464   0.454  0.571
+ NOW 4h  rej SHORT  81.130  82.070 0.198 False   0.246  0.163   0.164  0.061
+SCHW 4h flip SHORT  93.465  93.985 0.171 False   0.272  0.183   0.171  0.076
+AAPL 4h flip SHORT 338.340 343.742 0.170 False   0.277  0.191   0.191  0.088
+SMCI 4h  rej  LONG  26.060  25.615 0.160 False   0.502  0.475   0.477  0.594
+GILD 4h  rej SHORT 165.460 165.753 0.096 False   0.334  0.209   0.164  0.097

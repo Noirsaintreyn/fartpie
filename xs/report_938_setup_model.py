@@ -88,12 +88,16 @@ def events(X, tf, F, Fshift, name, is_index, flips_tf=None):
         k = ctx.index.searchsorted(day, side='right') - 1   # daily: that day's close; 4h: Fshift row = the prior day's close
         if k < 0: continue
         row = ctx.iloc[k]; datr = row.datr_px
-        j = nxt[-d][i]; open_ = j < 0
+        j = nxt[-d][i]; open_ = j < 0; jj = j if not open_ else n - 1
+        mv = (h[i + 1:jj + 1] - c[i]) if d == 1 else (c[i] - l[i + 1:jj + 1])   # directional excursion bar by bar up to the exit (or the data end)
+        hit = np.where(mv >= 2 * datr)[0] if datr > 0 and len(mv) else np.array([], int)
+        t_big = idx[i + 1 + hit[0]] if len(hit) else pd.NaT
         if not open_:
-            ret = d * (c[j] / c[i] - 1); pk = (h[i + 1:j + 1].max() - c[i]) if d == 1 else (c[i] - l[i + 1:j + 1].min()); pk_atr = pk / datr if datr > 0 else np.nan
+            ret = d * (c[j] / c[i] - 1); pk_atr = mv.max() / datr if datr > 0 and len(mv) else 0.0
         else: ret = pk_atr = np.nan
+        big_known = 1.0 if len(hit) else (0.0 if not open_ else np.nan); t_known = t_big if len(hit) else (idx[j] if not open_ else pd.NaT)
         rngb = h[i] - l[i]
-        e = dict(name=name, tf=tf, t=idx[i], day=day, D=d, kind=kind, open=open_, ret=ret, peak_atr=pk_atr, BIG=float(pk_atr >= 2) if not open_ else np.nan, WIN=float(ret > 0) if not open_ else np.nan,
+        e = dict(name=name, tf=tf, t=idx[i], day=day, D=d, kind=kind, open=open_, ret=ret, peak_atr=pk_atr, BIG=float(pk_atr >= 2) if not open_ else np.nan, BIGK=big_known, t_known=t_known, WIN=float(ret > 0) if not open_ else np.nan,
                  exit_t=idx[j] if not open_ else pd.NaT, IS_FLIP=float(kind == 'flip'), IS_4H=float(tf == '4h'), IS_INDEX=float(is_index),
                  PUSH12=d * (c[i] - c[i - 12]) / at[i], CLV=((c[i] - l[i]) / rngb if d == 1 else (h[i] - c[i]) / rngb) if rngb > 0 else .5, RNG_ATR=rngb / at[i],
                  VOLR=v[i] / v[i - 20:i].mean() if v[i - 20:i].mean() > 0 else np.nan, TFFLIPS60=tff[i] if tf == '4h' else row.FLIPS60, close=c[i], level=lv[i])
@@ -154,7 +158,7 @@ def model():
     from sklearn.linear_model import LogisticRegression
     from sklearn.metrics import roc_auc_score
     E = pd.read_pickle(OUT + 'events938.pkl').sort_values('t').reset_index(drop=True); E['yr'] = E.day.dt.year
-    C = E[~E.open & E.BIG.notna()].copy(); C = C[C.yr >= 1990]
+    C = E[~E.open & E.BIG.notna()].copy(); C = C[C.yr >= 1990]; K = E[E.BIGK.notna() & (E.yr >= 1990)].copy()   # K: label known (closed, or open but already reached 2 ATR)
     era = lambda y: np.select([y <= 2017, y == 2018, y.between(2019, 2019), y.between(2020, 2021), y == 2022, y.between(2023, 2024), y >= 2025], ['<=2017', '2018', '2019', '20-21', '2022', '23-24', '25-26'], 'x')
     C['era'] = era(C.yr)
     hgb = lambda: HGB(max_depth=3, learning_rate=.05, max_iter=300, l2_regularization=1.0, min_samples_leaf=80, random_state=0)
@@ -181,10 +185,10 @@ def model():
     months = pd.period_range('2019-01', '2026-12', freq='M'); sc = pd.Series(np.nan, index=C.index); allsc = pd.Series(np.nan, index=E.index)
     for mo in months:
         st_, en_ = mo.start_time, mo.end_time
-        pool = C[C.exit_t < st_].sort_values('exit_t').tail(3000)
+        pool = K[K.t_known < st_].sort_values('t_known').tail(3000)
         tgt = E[(E.day >= st_) & (E.day <= en_)]
         if len(pool) < 1000 or not len(tgt): continue
-        m = hgb().fit(pool[FEATS], pool.BIG); p = m.predict_proba(tgt[FEATS])[:, 1]; allsc.loc[tgt.index] = p
+        m = hgb().fit(pool[FEATS], pool.BIGK); p = m.predict_proba(tgt[FEATS])[:, 1]; allsc.loc[tgt.index] = p
     C['M2'] = allsc.reindex(C.index); E['M2'] = allsc
     # rolling 12-month 80th percentile cut, point in time
     t_ = E.day.values; v_ = E.M2.values; cutE = np.full(len(E), np.nan)
@@ -195,7 +199,7 @@ def model():
     E['CUT'] = cutE; C['CUT'] = E.CUT.reindex(C.index)
     S2 = C[C.M2.notna() & C.CUT.notna()]
     S2r, rows = report(S2, S2.M2.values, S2.CUT.values, 'M2 rolling (3,000 latest exited, monthly refit), out of sample 2019+')
-    ok = sum(aw > bw and ar > br for _, _, aw, bw, _, _, ar, br in rows if _ in ('2019', '20-21', '2022', '23-24', '25-26'))
+    ok = sum(aw > bw and ar > br for ename, _n, aw, bw, _ab, _bb, ar, br in rows if ename in ('2019', '20-21', '2022', '23-24', '25-26'))
     print(f'\nVERDICT M2: top fifth beats the rest on WIN and mean return in {ok}/5 eras -> {"PASS" if ok >= 4 else "FAIL"}')
     # ---- STORY: one small model per pillar, then a logistic on the three pillar scores (fit on 2019-21, shown on the test years and used for today's calls)
     pill = {'chop': CHOP + ['D', 'IS_4H'], 'vol': VOL + ['D', 'IS_4H'], 'bias': BIAS + ['D', 'IS_4H']}
@@ -209,7 +213,7 @@ def model():
     print(f'   STORY combined: test AUC(BIG) {roc_auc_score(te.BIG, LG.predict_proba(Zte)[:, 1]):.3f} (M1 full model {roc_auc_score(te.BIG, m1.predict_proba(te[FEATS])[:, 1]):.3f}); weights chop {LG.coef_[0][0]:+.2f} vol {LG.coef_[0][1]:+.2f} bias {LG.coef_[0][2]:+.2f}')
     base_tr = tr.BIG.mean()
     # ---- today's events: M2 refit on the latest 3,000 exited events + the story
-    pool = C.sort_values('exit_t').tail(3000); mlast = hgb().fit(pool[FEATS], pool.BIG); cut_now = np.nanmax(E.CUT.values[-500:]) if np.isfinite(E.CUT.values[-500:]).any() else np.nan
+    pool = K.sort_values('t_known').tail(3000); mlast = hgb().fit(pool[FEATS], pool.BIGK); cut_now = np.nanmax(E.CUT.values[-500:]) if np.isfinite(E.CUT.values[-500:]).any() else np.nan
     T = E[E.day == TODAY].copy()
     if len(T):
         T['P'] = mlast.predict_proba(T[FEATS])[:, 1]
@@ -217,7 +221,7 @@ def model():
         T['STORY'] = LG.predict_proba(np.column_stack([lgt(T['p_' + k].values) for k in pill]))[:, 1]
         T['TOP'] = T.P >= E.CUT.dropna().iloc[-1]
         T = T.sort_values('P', ascending=False); pd.set_option('display.width', 250); pd.set_option('display.max_rows', 200)
-        print(f"\nTODAY {TODAY.date()}: {len(T)} events; top-fifth cut {E.CUT.dropna().iloc[-1]:.3f}; base BIG rate (last 3,000) {pool.BIG.mean():.1%}; pillar base {base_tr:.1%}")
+        print(f"\nTODAY {TODAY.date()}: {len(T)} events; top-fifth cut {E.CUT.dropna().iloc[-1]:.3f}; base BIG rate (last 3,000 known) {pool.BIGK.mean():.1%}; pillar base {base_tr:.1%}")
         T['side'] = np.where(T.D == 1, 'LONG', 'SHORT')
         print(T[['name', 'tf', 'kind', 'side', 'close', 'level', 'P', 'TOP', 'p_chop', 'p_vol', 'p_bias', 'STORY']].round(3).to_string(index=False))
         T.to_csv(OUT + 'today938.csv', index=False)

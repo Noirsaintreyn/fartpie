@@ -6749,3 +6749,8 @@ M1 must show the same direction on the test years. Then today's events (Dec 30) 
 938b DECLARED (fix, before seeing its results): an event's label is known at t_known = when its run first reaches 2 daily ATR (BIG = 1, even if the trade is still open) or else at its exit (BIG = 0).
  M2's pool = the 3,000 events with the latest t_known before each month (open events that already reached 2 ATR count; open ones that haven't are left out). Same model, same verdict
  (>= 4 of 5 eras, WIN and mean return on closed events), same story fit; today's events rescored.
+938b RESULTS (xs/report_938b_setup_model.log, 938c log). Censoring fix raised M2 AUC(BIG) 0.521 -> 0.536: top fifth WIN 22.6% vs 19.0%, BIG 41.7% vs 37.0%, peak 1.40 vs 1.13 ATR; WIN better in 4/5 eras
+ (not 25-26) but mean return better in 3/5 (worse in 2019 and 25-26) -> FAIL. M1 unchanged (3 of 4 test eras). Story pillars: bias strongest (0.543), vol 0.528, chop 0.525; pillars carry the
+ direction (shorts score low on vol / bias because 2019-21 shorts rarely ran). Index events top fifth WIN 38.7% vs 16.1% but n 31. Today (Dec 30) none of 26 events reach the top fifth (cut 0.507):
+ MRVL daily bear flip 0.49, PINS 4h 0.46, SNOW 4h rej 0.40, TGT 4h 0.40, UNH 4h rej 0.38; AAPL 4h short 0.17. QQQ's Dec 29 daily bear rejection 0.44 (Dec 30 repeat deduped) vs 0.37 base and
+ 0.24 for past index bear rejections (n 215, WIN 6.5%).
