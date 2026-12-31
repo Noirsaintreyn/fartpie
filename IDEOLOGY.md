@@ -6799,3 +6799,6 @@ worst fifth must cut the fallout rate AND raise win rate and mean return of the 
  and session VWAP don't matter; more "wave left" is slightly worse. Per unit of risk the trade-off is real: tight flips' best move is 2.5-2.9x their stop vs 1.1-1.5x for the widest fifth.
  Skip model (drop the predicted-worst fifth, mostly small DIST / flip bar): COUNTS on 15m long and short, 1h long, 4h long (kept fallout -1 to -3 pts, win +1.5 to +2 pts, return slightly up);
  not on 1h / 4h shorts.
+942 (Dec 30 2026, scan, no test): Dec 31 watchlist (xs/scan942_tomorrow.py + log): names within 0.6 ATR of a daily / 4h flip trigger or their own vector, scored by 940's latest model as if the setup fires
+ (candle shape at the trigger set to typical), stop from a simulated minimal flip. None reach the top-fifth cut (0.52). Highest: RKT 4h bear flip 0.49, DDOG daily bull flip 0.44, W / AFRM daily bear
+ flips 0.44, RIVN daily rej long / LULU 4h rej long 0.43, SNOW daily rej short 0.42, WDC daily bull flip 0.40. HH -> HL longs forming: RIVN D, CZR D, SMCI 4h, CHWY D, UAL D, GM 4h.
