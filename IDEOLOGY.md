@@ -6792,3 +6792,10 @@ EXT_EMA20 (close minus EMA20) | EXT_DVEC (close minus the DAILY vector, daily AT
 WAVE_LEFT (median best extension above the vector over the last 10 same-side phases minus the flip's extension now) | FLIPBAR (flip-bar range / ATR) | EXT_VWAP (close minus session VWAP).
 Shown: fallout %, then win rate, peak, return by fifth (cuts from 2019-21), long and short, both halves. Then a skip model (logistic on the eight reads, fit 2019-21, tested 2018 + 2022+): skipping its
 worst fifth must cut the fallout rate AND raise win rate and mean return of the flips kept, in both halves and on 4 of 5 eras, to count.
+941 RESULTS (xs/report_941_fallout.py + log; /home/claude/data938/fallout941.pkl). (1) 2025-26 the ~165-name universe gives ~24.6 daily + 4h events a day; 940's M1 top fifth 3.6 a day (3.2 long,
+ 0.4 short); daily top fifth 1.5 long + 0.25 short, 4h 1.2 long + 0.2 short. (2) FALLOUT (loses, never reached 0.5 ATR) = 20% of flips on every timeframe, 27% of losers. Rey's edge idea runs the
+ OTHER way: flips after a bigger push, farther from EMA20, nearer the range edge, with a bigger flip bar and a wider stop fall out LESS and win MORE (1h long DIST fifths fallout 26% -> 11%, win 21% ->
+ 35%; FLIPBAR 25% -> 12%, 23% -> 33%; consistent in both halves on 15m / 1h, mostly on 4h). The flips that fall out are small, tight flips sitting just past the vector. Distance from the DAILY vector
+ and session VWAP don't matter; more "wave left" is slightly worse. Per unit of risk the trade-off is real: tight flips' best move is 2.5-2.9x their stop vs 1.1-1.5x for the widest fifth.
+ Skip model (drop the predicted-worst fifth, mostly small DIST / flip bar): COUNTS on 15m long and short, 1h long, 4h long (kept fallout -1 to -3 pts, win +1.5 to +2 pts, return slightly up);
+ not on 1h / 4h shorts.
