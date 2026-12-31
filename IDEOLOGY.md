@@ -7254,3 +7254,49 @@ Out of sample in time (Oct-Dec 2026) and mostly in names (165 universe2 stocks, 
 - LONGS only: E2H on HTF 1h and 4h (5m lower timeframe), and on HTF 1h (1m).
 - PASS per HTF: real-minus-noise R > 0 with t >= 2, AND E2H's real-minus-noise R and mean return are above B1's (longs).
 - All arms and both sides are still reported.
+954c FIRST RUN INVALID (log kept as xs/report_954c_confirm_censored.log): trades still open at the end of the data were DROPPED.
+That is right-censoring: on 60 days of 5m or 2.5 weeks of 1m, only the losers had exited (4h E2H win 0%). It is a coding bug, not a result.
+Fix: open trades are marked to the last close, for real and noise alike, in (A) and (B). Everything is rebuilt with the fix and 954c rerun unchanged.
+### 954c RESULTS (rerun with open trades marked; log xs/report_954c_confirm.log): FAIL on all three
+- Recent window, Oct 16 - Dec 30 2026, a weak tape for longs (BEARSHARE rose to 54-67%). Long E2H real-minus-noise:
+  - 5m, HTF 1h: -0.39R (t -1.6)
+  - 5m, HTF 4h: -0.18R
+  - 1m, HTF 1h: +0.32R (t +1.4), below B1 (+0.83, t +4.3)
+- In this window, short E2H / B1 on HTF 4h beat noise (+0.39 / +0.41R).
+- (A) after the fix: long E2H is unchanged in substance.
+  - Real-minus-noise train / test: 1h +0.42 / +0.50; 4h +0.49 / +0.42; D +0.48 / +0.65; W +1.29 / +0.75.
+  - Test return per trade: D +9.6%, W +16.4%.
+
+## Report 954d (Dec 31 2026): D / W rejection -> earliest 15m entry -> exit on the 1h or 4h vector - DECLARED BEFORE RESULTS
+Rey: "if we reject a higher time frame like weekly or daily, that's a change of trend; enter as early as possible and exit maybe 1h or 4h; enter HTF plays early but exit after it fully moves."
+Ladder exit (vector exits only).
+- From the entry (a 15m flip), the protective exit is the next 15m flip until the MID timeframe (1h or 4h) has closed in the trade's direction.
+- After that, exit at the close of the first mid-timeframe bar whose regime turns against.
+- R uses the initial 15m stop distance. Open trades are marked to the last close.
+Data: (A) 54 names, 15m, regular hours, 2018-2026, mirror noise twin (4 seeds). D / W HTF cannot be built from 60 days of 5m, so 5m is not possible here.
+Arms, for HTF D and W:
+- E1 / E2 entries (954 definitions) x mid exit {1h, 4h}.
+- B0 (every 15m flip on the HTF prior-close side) with the same ladder exits.
+- Compared with the same entries' 15m exit (L) and HTF exit (H).
+PASS, LONGS (shorts reported; they lost to noise in every 954 arm), per HTF x entry x mid:
+- (1) real-minus-noise R > 0 with t >= 3, > 0 in both halves, and > 0 in >= 4 of 5 eras;
+- (2) above B0's same-exit arm in both halves (the rejection context adds);
+- (3) mean return per trade above the same entry's 15m-exit arm in both halves (holding to the mid vector captures more of the move).
+### 954d RESULTS (log xs/report_954d_ladder.log): PASS for two long arms; shorts lose to noise everywhere
+- PASS (longs) D E2 -> 4h ladder (daily zone tagged, the first 15m flip up while the daily line holds, exit on the 4h vector).
+  - Real-minus-noise R: +0.67 train / +0.68 test (t 3.8), 4/5 eras.
+  - Win 29% vs 24% noise; +2.91% / +1.82% per trade; about 4 days held.
+  - Beats B0-4h (+0.62 / +0.62) and the 15m exit.
+- PASS (longs) W E1 -> 1h ladder (weekly rejection confirmed, the first 15m flip up the next week, exit on the 1h vector).
+  - +1.33 / +0.54 (t 4.1), 5/5 eras; +1.49% / +1.31% per trade; about 2.6 days held.
+- The other long arms fail on t or on beating B0 (B0 ladder arms are strong by themselves: D B0-4h +0.62 / +0.62, t 10.6). Every short arm is below noise.
+### 954e (exploratory exit comparison, log xs/report_954e_exit_compare.log; real trades; the noise % returns are meaningless after years of mirroring, so R decides vs noise)
+- DAILY rejections: holding to the DAILY vector exit captures the most per trade AND per day held. E2, test half:
+  - 15m exit: +0.20% per trade
+  - 1h ladder: +0.80% (0.147% per day)
+  - 4h ladder: +1.82% (0.113% per day)
+  - daily vector exit: +9.64% over a median 9 days (0.258% per day)
+  - E1 shows the same ordering.
+- WEEKLY rejections: the weekly vector exit holds 1-3 months.
+  - In 2019-21 it made +65-71% per trade (0.32% per day).
+  - In the test years, +16-19% over 26-35 days (0.14-0.15% per day) vs the 1h ladder's 0.17-0.22% per day.

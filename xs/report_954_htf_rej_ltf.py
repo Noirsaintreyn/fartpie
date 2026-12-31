@@ -26,11 +26,11 @@ def arms(L, HT, tk, src, seed):
     rgL, lvL, atL, flL = vec(L); fi = np.array([i for i, _ in flL]); fs = np.array([s for _, s in flL]); out = []
     nxt = {fi[k]: fi[k + 1] for k in range(len(fi) - 1)}
     def ltf_trade(j, s):
-        if j not in nxt or not np.isfinite(atL[j]) or atL[j] <= 0: return None
-        j2 = nxt[j]; d = s * (c[j] - lvL[j]) + 0.35 * atL[j]
+        if not np.isfinite(atL[j]) or atL[j] <= 0 or j >= n - 1: return None
+        j2 = nxt.get(j, n - 1); d = s * (c[j] - lvL[j]) + 0.35 * atL[j]      # still open at the end of the data -> marked to the last close
         if d <= 0: return None
         pk = ((h[j + 1:j2 + 1].max() - c[j]) if s == 1 else (c[j] - l[j + 1:j2 + 1].min())) / d
-        return s * (c[j2] - c[j]) / d, pk, s * (c[j2] / c[j] - 1)
+        return s * (c[j2] - c[j]) / d, pk, s * (c[j2] / c[j] - 1), j2 - j
     for hn, H in HT.items():
         if len(H) < 40: continue
         rg, lv, at, _ = vec(H); hh, hl, hc = H.high.values, H.low.values, H.close.values; K = len(H)
@@ -48,11 +48,11 @@ def arms(L, HT, tk, src, seed):
             d = s * (c[j] - line)
             if d <= 0 or not np.isfinite(d): return None
             m2 = na[s][m]
-            if m2 >= K: return None
-            px = hc[m2]; e = last_l[m2]
+            if m2 >= K: px = c[n - 1]; e = n - 1                                   # HTF never flipped against before the data ended -> marked to the last close
+            else: px = hc[m2]; e = last_l[m2]
             if e <= j: e = j
             pk = ((h[j + 1:e + 1].max() - c[j]) if s == 1 else (c[j] - l[j + 1:e + 1].min())) / d if e > j else 0.0
-            return s * (px - c[j]) / d, pk, s * (px / c[j] - 1)
+            return s * (px - c[j]) / d, pk, s * (px / c[j] - 1), e - j
         seen_e2 = set(); rej_next = {}
         for k in range(1, K - 1):
             for s in (1, -1):
@@ -63,10 +63,12 @@ def arms(L, HT, tk, src, seed):
                         rej_next[(k + 1, s)] = True
                         # B1: enter at the rejection close, HTF line after it, HTF exit
                         line = lv[k] - s * .35 * at[k]; d = s * (hc[k] - line); m2 = na[s][k + 1] if k + 1 < K else K
-                        if d > 0 and m2 < K:
-                            e = last_l[m2]; jj = last_l[k]
+                        if d > 0:
+                            if m2 < K: e = last_l[m2]; px = hc[m2]
+                            else: e = n - 1; px = c[n - 1]                            # still open at the end -> marked to the last close
+                            jj = last_l[k]
                             pk = ((h[jj + 1:e + 1].max() - hc[k]) if s == 1 else (hc[k] - l[jj + 1:e + 1].min())) / d if e > jj else 0.0
-                            out.append((tk, src, seed, hn, 'B1', s, H.index[k], s * (hc[m2] - hc[k]) / d, pk, s * (hc[m2] / hc[k] - 1)))
+                            out.append((tk, src, seed, hn, 'B1', s, H.index[k], s * (px - hc[k]) / d, pk, s * (px / hc[k] - 1), e - jj))
         done_e1 = set()
         for j, s in zip(fi, fs):
             m = pos[j]
@@ -94,7 +96,7 @@ def arms(L, HT, tk, src, seed):
                 if r: out.append((tk, src, seed, hn, 'E2H', s, t) + r)
     return out
 
-COLS = ['tk', 'src', 'seed', 'htf', 'arm', 'side', 't', 'R', 'peak', 'ret']
+COLS = ['tk', 'src', 'seed', 'htf', 'arm', 'side', 't', 'R', 'peak', 'ret', 'bars']
 def run_one(L, tk, which, rng):
     L = L[(L[['open', 'high', 'low', 'close']] > 0).all(axis=1)]; rows = arms(L, htf_frames(L, which), tk, 'real', 0)
     for sd in range(1, SEEDS + 1):
