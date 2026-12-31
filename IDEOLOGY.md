@@ -6754,3 +6754,12 @@ M1 must show the same direction on the test years. Then today's events (Dec 30) 
  direction (shorts score low on vol / bias because 2019-21 shorts rarely ran). Index events top fifth WIN 38.7% vs 16.1% but n 31. Today (Dec 30) none of 26 events reach the top fifth (cut 0.507):
  MRVL daily bear flip 0.49, PINS 4h 0.46, SNOW 4h rej 0.40, TGT 4h 0.40, UNH 4h rej 0.38; AAPL 4h short 0.17. QQQ's Dec 29 daily bear rejection 0.44 (Dec 30 repeat deduped) vs 0.37 base and
  0.24 for past index bear rejections (n 215, WIN 6.5%).
+
+## Report 939 (Dec 30 2026): take the lower-timeframe flip AFTER a higher-timeframe rejection (same direction) - DECLARED BEFORE RESULTS
+Rey: "maybe take the flips after a higher time frame rejection." Not 710 (that was LTF flips AGAINST an HTF bear rejection). Here the LTF flip goes WITH the rejection: a daily or 4h bull rejection
+(dip to the bull vector that holds, 918) then a long LTF flip; a bear rejection (rally into the bear vector that fails, 930) then a short LTF flip. Pairs: daily rej -> 1h flips, daily rej -> 15m flips,
+4h rej -> 15m flips, 4h rej -> 1h flips. AFTER = the first LTF flip in the rejection's direction within the next 2 HTF bars, while the HTF regime still agrees. Entry = LTF flip close.
+Exits: X_LTF = the LTF vector exit (Rey's rule); X_HTF = hold to the HTF vector exit (his best trades were HTF rejections). Compared with ALIGNED = LTF flips in the same direction with the HTF regime
+agreeing but no HTF rejection in the prior 2 HTF bars. Metrics: win rate, then peak, then return, plus R (return / stop distance at entry, clipped +/-10; stop = the vector of the exit's timeframe).
+Data: 55 LSE names + QQQ (5m) + SPY (15m), regular hours, 2018 to ~2026-09; confirm on the 110 other names (Yahoo 1h / 4h / daily, 2025-26) for the pairs with 1h flips.
+PASS for a pair and side: AFTER beats ALIGNED on win rate AND clipped mean R in both train 2019-21 and test 2018 + 2022+, with the same direction on the 110 names. Eras shown.
