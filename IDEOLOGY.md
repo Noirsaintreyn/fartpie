@@ -6713,3 +6713,10 @@ baseline returns match the candidates' own returns.
  (or E4) entry if a slot is free then, same exit. PASS = harness verdict vs LIVE.
 935b RESULTS (xs/report_935b_second_chance.py + log). ADDING also hurts: LIVE + E2p5 second chance CAGR +20.6% Sharpe 1.05 maxDD -25.9% (835 second-chance trades crowd out fresh flips);
  LIVE + E4 second chance +31.5% / 1.42 / -22.4% (eras 1/3, P 19%): both FAIL. Keep the live book's flip entry. The HH -> HL entry is for discretionary flips with no ranking, not for the book.
+
+## Report 936 (Dec 30 2026): does the HH -> HL entry help Rey's other algos? - DECLARED BEFORE RESULTS
+Rey: "my other algos: big moves, high prob, volatility on the flips, IV direction, 300 lookback, everything else." Same entries as 935 (E2p5, E4, S5, S3; exit unchanged; no signal before the exit
+= skipped). (A) HIGH-PROB book: the online W_O300 learner (refit on the 300 latest exited daily S&P flips; top 20% point-in-time; VIX relief gate; 6 slots; report 705 / live highprob_online.py),
+entries moved on DAILY bars; judged by CAGR / Sharpe / maxDD and the four eras vs the flip-entry book. (B) BIG MOVES: the expected-move model's large-cap 15m flips in the top fifth of R12
+(rolling 12 months, point in time; reports 833 / 839), per flip: win rate, then run (peak) and share reaching +2%, then return, flip entry vs the HL entries, by half (train 2019-21 / test 2018+22+).
+An entry HELPS an algo if it beats the flip entry on win rate AND (A) CAGR and Sharpe / (B) mean return, in both halves for (B) and in 3 of 4 eras for (A).
