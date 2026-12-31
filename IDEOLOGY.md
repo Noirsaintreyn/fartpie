@@ -6763,3 +6763,9 @@ Exits: X_LTF = the LTF vector exit (Rey's rule); X_HTF = hold to the HTF vector 
 agreeing but no HTF rejection in the prior 2 HTF bars. Metrics: win rate, then peak, then return, plus R (return / stop distance at entry, clipped +/-10; stop = the vector of the exit's timeframe).
 Data: 55 LSE names + QQQ (5m) + SPY (15m), regular hours, 2018 to ~2026-09; confirm on the 110 other names (Yahoo 1h / 4h / daily, 2025-26) for the pairs with 1h flips.
 PASS for a pair and side: AFTER beats ALIGNED on win rate AND clipped mean R in both train 2019-21 and test 2018 + 2022+, with the same direction on the 110 names. Eras shown.
+939 RESULTS (xs/report_939_flip_after_rejection.py + log; /home/claude/data938/flipafter939.pkl). LTF flips WITH an HTF rejection are no better than LTF flips that just agree with the HTF regime.
+ X_LTF (55 names): D->1h long win 30.0% vs 29.9%, R -0.06 vs -0.01; D->15m long 28.4% vs 29.1%; 4h->15m long 30.2% vs 29.0% (train worse); 4h->1h long 32.5% vs 29.9% (train R worse); shorts ~equal.
+ ONE PASS: 4h->1h SHORT with the 1h exit (win 25.5% vs 23.3%, R -0.26 vs -0.66; both halves) but NOT confirmed on the 110 names (24.6% vs 24.1%, R -0.64 vs -0.60) and still negative.
+ X_HTF (hold to the HTF exit) is WORSE after a rejection on every pair (e.g. D->1h long win 34.8% vs 39.3%, peak 8.1% vs 10.8%): flips right after a test of the HTF vector sit next to the HTF stop,
+ while aligned flips deep in an HTF trend run longer. 110 names (2025-26): D->1h long X_LTF after-rejection better (29.3% vs 25.7%, ret +2.34% vs +0.70%, R +0.25 vs -0.36), but the 55 names'
+ 25-26 era shows only 30% vs 28%: not a stable effect yet.
