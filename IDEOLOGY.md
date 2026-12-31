@@ -6742,3 +6742,10 @@ Models: M1 gradient boosting trained on 2019-21, tested on 2018 + 2022+; M2 the 
 STORY = one small model per pillar, then a logistic on the three pillar scores, so each call says which pillar carried it.
 PASS (M2, the live candidate): its top fifth (rolling 12-month cut) beats the rest on WIN rate AND mean return in >= 4 of 5 eras (2019-21 split as 19, 20-21; 22; 23-24; 25-26), with BIG rate shown;
 M1 must show the same direction on the test years. Then today's events (Dec 30) are scored with the story.
+938 FIRST RUN (log kept): M1 test years AUC(BIG) 0.565, top fifth WIN 24.2% vs 18.7%, BIG 46.4% vs 36.4%, ret +1.19% vs -0.59% (better in 2018, 23-24, 25-26; worse in 2022). M2 AUC 0.521: top fifth
+ better on WIN and return in 3/5 eras (2019, 20-21, 23-24; the printed 0/5 was a variable-name bug) -> FAIL. Story pillars test AUC: bias 0.543, vol 0.528, chop 0.525; combined 0.536.
+ Today's 26 events all scored 0.03-0.11 (cut 0.636). Diagnosis before any retune: CENSORING. The rolling pool = the 3,000 most recently EXITED events, so for recent months it holds only the
+ fast exits (mostly failures); recent-only regimes (gold weekly bear, dollar weekly bull since Oct 2026) get learned as "no big moves".
+938b DECLARED (fix, before seeing its results): an event's label is known at t_known = when its run first reaches 2 daily ATR (BIG = 1, even if the trade is still open) or else at its exit (BIG = 0).
+ M2's pool = the 3,000 events with the latest t_known before each month (open events that already reached 2 ATR count; open ones that haven't are left out). Same model, same verdict
+ (>= 4 of 5 eras, WIN and mean return on closed events), same story fit; today's events rescored.
