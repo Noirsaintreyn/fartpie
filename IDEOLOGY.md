@@ -7300,3 +7300,16 @@ PASS, LONGS (shorts reported; they lost to noise in every 954 arm), per HTF x en
 - WEEKLY rejections: the weekly vector exit holds 1-3 months.
   - In 2019-21 it made +65-71% per trade (0.32% per day).
   - In the test years, +16-19% over 26-35 days (0.14-0.15% per day) vs the 1h ladder's 0.17-0.22% per day.
+
+## Report 955 (Dec 31 2026): the 954 setups on real 5m bars - QQQ and SPY (the only 5m in the LSE cache) - DECLARED BEFORE RESULTS
+Rey: "can't you test it on SPY?" Data from the LSE cache:
+- QQQ 5m 2018-01 to 2026-10 (full split: train 2019-21, test 2018 + 2022+).
+- SPY 5m 2021-01 to 2026-08 (train = 2021 only, so judged mainly on 2022+).
+- Regular hours 09:30-16:00 ET.
+Lower timeframe in {5m, 15m built from the same 5m bars}. HTF 1h / 4h / D / W are built from the same bars.
+Arms: the 954 arms (B0, E1L, E2L, B1, E1H, E2H) and the 954d ladders (B0 / E1 / E2 -> 1h or 4h vector exit) for D and W. Open trades are marked to the last close.
+Noise twin: 20 seeds of mirrored 5m bars, with 15m and every HTF rebuilt from them. One instrument needs more seeds for a tight null.
+Judged on LONGS (shorts reported), per instrument:
+- (1) the three 954 / 954d winners hold on 5m: D E2 -> 4h ladder, W E1 -> 1h ladder, and D E2H (daily vector exit).
+  Real-minus-noise R > 0 in both halves (QQQ) / in 2022+ (SPY), with t >= 2.
+- (2) 5m beats 15m: the same arm's real-minus-noise R and mean return per trade are higher with 5m entries than with 15m entries, in both halves (QQQ) / 2022+ (SPY).
