@@ -6776,3 +6776,9 @@ prior close for 4h events): log RV day / week / month (HAR inputs, daily squared
 1-year percentiles (kept), the vector run ON volatility (vec_on_vol: state on log Garman-Klass variance and on its 5-day mean; 1 = vol expanding), flip-bar range / daily ATR, event-timeframe RV of the
 last 20 bars vs its 100-bar median, and where options exist (38 ThetaData names + QQQ / SPY for index events, to 2026-10-13): ATM IV, IV 1-year percentile, IV - RV20, IV 5-day change,
 25-delta skew signed by direction. Same events, labels, M1 / M2 (censoring-fixed) / story and the same PASS bar as 938. Also a plain table: BIG / WIN by fifth of each volatility read, long and short.
+940 RESULTS (xs/report_940_stock_vol_model.py + log; /home/claude/data938/events940.pkl). Stock volatility beats VIX: vol pillar test AUC(BIG) 0.552 (VIX version 0.528), now the strongest pillar
+ (bias 0.543, chop 0.525); story combined 0.552 (was 0.536). M1 AUC 0.570: top fifth WIN 25.7% vs 18.3%, BIG 48.0% vs 36.1%, ret +1.85% vs -0.73%, better in all 4 test eras (2022 by a hair);
+ shorts top WIN 29.5% vs 18.0%, BIG 48.6% vs 36.0%. M2 rolling AUC 0.536: WIN better in 4/5 eras, mean return in 2/5 -> FAIL (same as 938b).
+ Plain fifths (2018+): flip-bar range / daily ATR is the strongest single read, BIG 32% -> 50% (long) and 28% -> 44% (short), WIN 18% -> 27% / 15% -> 22%; vol expanding vs its month (RV day / month)
+ BIG 38% -> 45% / 32% -> 39%; the event timeframe's own vol waking up WIN 20% -> 25% / 13% -> 19%. IV covers only 13% of events (38 names, to Oct 2026): noisy. Today's 26 events: all with vol
+ contracting vs the month, none in the top fifth (SNOW daily rej short 0.43, MRVL 0.42, PINS 0.40; AAPL 4h short 0.20).
