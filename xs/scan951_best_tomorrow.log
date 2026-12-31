@@ -1,0 +1,60 @@
+BREADTH: 58% of 53 names on a bear daily vector at the Dec 30 close (last 5: 12-23 58%, 12-24 53%, 12-28 53%, 12-29 55%, 12-30 58%)
+S&P 500: daily vector bear, weekly vector bull
+daily XR model: 2,554 flips (54 names, 2018-2026); top-fifth cut +0.62, median -0.06; typical flip bar 1.10 ATR
+
+SETUPS (trigger within 0.6 ATR of a daily / 4h flip or vector touch), ranked by checks then the 940 score:
+  tk tf setup  side  close  trigger  sim_close   stop  risk  sh10  sh20  P940  MOM12  mom_ok  htf_ok  XR_D       breadth  checks
+ WDC  D  flip  LONG 352.65   364.23     364.63 349.69 14.54     0     1  0.40   0.58    True    True  1.78 favours longs       4
+DDOG  D  flip  LONG 202.43   204.45     204.66 200.92  3.53     2     5  0.44   0.21    True    True  0.25 favours longs       3
+ WMT  D   rej  LONG 123.25   123.55        NaN 123.00  0.54    18    36  0.34   0.14    True    True   NaN favours longs       3
+ WMT 4h   rej  LONG 123.25   123.46        NaN 123.13  0.33    30    61  0.27   0.14    True    True   NaN favours longs       3
+RIVN  D  flip SHORT  12.73    12.37      12.36  12.82  0.45    22    44  0.38   0.52    True    True  0.55     shorts ok       2
+LULU 4h  flip SHORT  97.86    96.67        NaN  98.17  1.50     6    13  0.35   0.74    True    True   NaN     shorts ok       2
+RIVN 4h   rej  LONG  12.73    12.73        NaN  12.63  0.10    98   196  0.32  -0.52   False    True   NaN favours longs       2
+ CMG  D  flip  LONG  37.25    37.57      37.59  37.09  0.48    20    41  0.32   0.00    True   False  0.49 favours longs       2
+ TTD 4h   rej  LONG  14.26    14.14        NaN  14.03  0.11    89   179  0.30  -0.97   False    True   NaN favours longs       2
+ PDD 4h   rej  LONG  86.00    85.62        NaN  85.28  0.34    29    58  0.29  -0.26   False    True   NaN favours longs       2
+ UAL 4h   rej  LONG 109.92   109.76        NaN 109.19  0.57    17    35  0.25  -0.04   False    True   NaN favours longs       2
+   F 4h   rej  LONG  12.44    12.47        NaN  12.42  0.05   202   404  0.25  -0.08   False    True   NaN favours longs       2
+SCHW 4h   rej SHORT  93.46    93.73        NaN  93.99  0.26    38    77  0.16   0.08    True    True   NaN     shorts ok       2
+ RKT 4h  flip SHORT  14.61    14.55        NaN  14.66  0.11    90   180  0.49   0.28    True   False   NaN     shorts ok       1
+   W  D  flip SHORT  93.86    93.66      93.57  94.49  0.83    12    24  0.44   0.05    True   False  0.52     shorts ok       1
+AFRM  D  flip SHORT  66.08    65.25      65.20  66.48  1.23     8    16  0.44   0.18    True   False -0.26     shorts ok       1
+RIVN  D   rej  LONG  12.73    12.75        NaN  12.59  0.16    63   126  0.43  -0.52   False   False   NaN favours longs       1
+LULU 4h   rej  LONG  97.86    97.95        NaN  97.41  0.53    18    37  0.43  -0.74   False   False   NaN favours longs       1
+RIVN 4h  flip SHORT  12.73    12.48        NaN  12.78  0.30    33    66  0.34   0.52    True   False   NaN     shorts ok       1
+   F  D  flip SHORT  12.44    12.37      12.36  12.48  0.12    85   171  0.28   0.08    True   False -0.13     shorts ok       1
+   F 4h  flip SHORT  12.44    12.35        NaN  12.46  0.11    91   182  0.24   0.08    True   False   NaN     shorts ok       1
+SMCI 4h   rej  LONG  26.06    25.82        NaN  25.62  0.21    48    96  0.24  -0.24   False   False   NaN favours longs       1
+ HUM 4h   rej SHORT 442.23   443.65        NaN 445.75  2.10     4     9  0.13  -0.47   False    True   NaN     shorts ok       1
+GILD 4h   rej SHORT 164.52   165.22        NaN 165.75  0.53    18    37  0.07  -0.34   False    True   NaN     shorts ok       1
+SNOW  D   rej SHORT 306.85   309.68        NaN 313.02  3.34     2     5  0.42  -0.27   False   False   NaN     shorts ok       0
+ DAL  D   rej SHORT  84.46    85.14        NaN  85.74  0.60    16    33  0.30  -0.19   False   False   NaN     shorts ok       0
+ WMT  D  flip SHORT 123.25   122.25     122.20 123.56  1.31     7    15  0.25  -0.14   False   False -0.23     shorts ok       0
+ TGT 4h   rej SHORT 158.38   159.20        NaN 159.89  0.68    14    29  0.24  -0.56   False   False   NaN     shorts ok       0
+ WDC  D   rej SHORT 352.65   352.00        NaN 357.09  5.10     1     3  0.22  -0.58   False   False   NaN     shorts ok       0
+AAPL  D  flip SHORT 339.81   339.42     339.29 340.68  1.27     7    15  0.20  -0.26   False   False -0.05     shorts ok       0
+ HUM  D   rej SHORT 442.23   442.93        NaN 446.66  3.74     2     5  0.18  -0.47   False   False   NaN     shorts ok       0
+ WMT 4h  flip SHORT 123.25   122.68        NaN 123.44  0.76    13    26  0.18  -0.14   False   False   NaN     shorts ok       0
+
+HH -> HL LONGS FORMING (942) with momentum and HTF:
+  tk tf  close  vector  risk  MOM12  weekly  daily
+ ACB 4h   4.13    3.83  0.30  -0.02      -1      1
+AFRM  D  66.08   66.24 -0.16  -0.18       1      1
+AMZN 4h 271.70  244.83 26.87   0.11       1      1
+ CEG 4h 270.92  235.67 35.25  -0.40      -1     -1
+CHWY  D  25.67   24.21  1.46  -0.51       1      1
+CVNA  D  77.99   62.19 15.80  -0.20       1      1
+ CZR  D  29.73   29.47  0.26   0.20       1      1
+   F  D  12.44   12.48 -0.05  -0.08       1      1
+   F 4h  12.44   12.42  0.01  -0.08       1      1
+FSLY  D  21.65   18.78  2.87   0.55       1      1
+  GE 4h 351.26  339.00 12.26   0.06       1      1
+  GM 4h  90.62   86.07  4.55   0.02       1      1
+ISRG 4h 429.61  408.07 21.54  -0.29       1      1
+  MA 4h 676.11  629.99 46.12   0.14       1      1
+ NET 4h 417.02  388.53 28.49   0.50       1      1
+NFLX 4h  62.22   57.73  4.49  -0.42      -1     -1
+RIVN  D  12.73   12.59  0.13  -0.52      -1      1
+SMCI 4h  26.06   25.62  0.44  -0.24      -1     -1
+ UAL  D 109.92  106.19  3.73  -0.04       1      1

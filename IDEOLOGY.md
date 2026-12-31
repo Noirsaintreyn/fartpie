@@ -7137,3 +7137,8 @@ COUNTS: the favoured fifth beats all flips on XR and R in both halves and >= 4 o
 ### scan950 (xs/scan950_regime_now.log, Yahoo daily through the Dec 29 close)
 - BEARSHARE 56% (54-67% over the last 10 closes).
 - S&P 500 weekly vector: bull.
+### scan951 (xs/scan951_best_tomorrow.log): the 942 watchlist re-ranked with the 943-949 reads (not a test)
+- Breadth: 58% of names on a bear daily vector at the Dec 30 close. S&P 500 daily vector bear, weekly bull.
+- Checks per setup: with its 12-1 month trend, HTF agrees, breadth favours the side, daily XR model top fifth.
+  - Daily flip scores assume a typical flip candle (1.10 ATR) closing just past the trigger.
+- Top: WDC D long (4 checks, XR +1.78 vs cut +0.62); DDOG D long (3 checks, +0.25); WMT D/4h rejection long (3 checks); RIVN D short (2 checks, +0.55); LULU 4h short (2 checks).
