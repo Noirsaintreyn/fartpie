@@ -6894,3 +6894,39 @@ PASS:
 - REAL EDGE for a timeframe/side = real mean R above null with t >= 3 AND real WIN above null in both halves.
 - A PATTERN (tight-stop fallout, flip-bar size, time of day) is REAL only if its top-minus-bottom gap (WIN and R) in real flips exceeds the same gap in null flips, in both halves.
   Otherwise it is mechanical: the rules produce it on noise.
+### 943d RESULTS (log xs/report_943d_mc_null.log): most of what we measured on flips is what the rules do to noise
+- Pure directionless noise (each bar mirrored at random) gives the same picture as real data.
+  - Flips per 1,000 bars: 10.3 noise vs 10.1 real (15m); 11.5 vs 11.5 (D).
+  - Win: 26% noise vs 27% real. HIT2: 53% vs 54%. Fallout: 20% vs 20%. Median stop: 1.69 vs 1.66 ATR.
+- REAL EDGE (beats noise on R with t >= 3 and on WIN in both halves) on LONGS on all four timeframes.
+  - WIN: 28.9% vs 26.0% (15m), 29.1% vs 25.2% (1h), 31.3% vs 24.0% (4h), 27.5% vs 22.4% (D).
+  - R: +0.03 vs -0.15, +0.12 vs -0.15, +0.30 vs -0.11, +0.29 vs -0.13.
+  - Shorts are WORSE than noise on every timeframe. The null has no market drift, so drift helps longs and hurts shorts.
+- Drift-neutral edge (exploratory; mean of the long and short real-minus-null R): +0.058R (15m, t 4.4), +0.094R (1h, t 3.7), +0.121R (4h, t 2.7), +0.043R (D, t 0.7).
+  Similar in both halves on 15m and 1h. That is the trend-persistence premium of a flip: small but real intraday.
+- PATTERNS. Each is the same in noise:
+  - Tight-stop fallout: tightest fifth 27% real vs 27% noise on 15m; 28/28 on 1h; 26/28 on 4h; 30/32 on D.
+  - Flip-bar size: 22% -> 32% real vs 21% -> 32% noise on 15m.
+  - Time of day: 9:30 30% vs midday 24% real; 29% vs 22% noise.
+  - All MECHANICAL. The one exception is the 15m time of day, where the real decline exceeds noise by 3.2% WIN in train but only 0.6% in test.
+  - So 941's "small flips fall out" and 943b's time-of-day result are geometry and volatility seasonality, not chop.
+  - Filters built on them raise win rate by trading a smaller multiple, which is why such filters never improved the books.
+- Coding fix before reading: the pattern rule first counted any consistent sign. It now requires real minus null > 0 in the direction the real pattern runs, as declared.
+
+## Report 943e (Dec 30 2026): judge flips by EXCESS over their noise twin - DECLARED BEFORE RESULTS
+Remodel. The target should be what the flip earns beyond what these rules earn on noise with the same geometry. Otherwise every model learns geometry, which can lift win rate without lifting R.
+Noise twin.
+- Per timeframe, boosting models on the 943d NULL flips map geometry to outcome: P_null(WIN) and E_null(R) given stop distance (ATR), flip-bar size, ATR as % of price, side, and time of day (intraday).
+- Real flips get XW = WIN - P_null and XR = R - E_null.
+Reads tested on XR / XW:
+- the 943 / 943b reads;
+- HTF agreement: the name's daily regime at the prior close agrees with the flip side (intraday flips), or the weekly regime as of the prior week (daily flips);
+- MARKET agreement: SPY's daily regime at the prior close agrees with the flip side.
+Tests:
+- (a) Fifths / buckets of every read on XR and XW, checking the same direction in both halves.
+- (b) Model on XR (boosting regressor), two training schemes:
+  - M1: fit 2019-21.
+  - M2: monthly refit on the latest 3,000 known flips (daily: 1,000), per Rey's rolling-lookback rule.
+  Top fifth vs all flips on raw WIN, mean R, median peak (MFE in ATR), return and XR, in both halves and by era.
+PASS: the top fifth beats all on mean R AND XR in both halves and in >= 4 of 5 eras, on >= 3 of 4 timeframes (M1, and separately M2).
+WIN and peak are reported. Rey ranks win first, but 943d shows win can be bought with geometry, so it can't be the pass rule here.

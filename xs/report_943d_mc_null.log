@@ -1,0 +1,47 @@
+943d MONTE CARLO NULL: the exact vector rules on real bars vs the same bars randomly mirrored (4 seeds). 54 names, regular hours, 2018 to ~2026-09.
+Null keeps every bar's range, vol clustering, intraday seasonality, gaps and jumps; it removes drift and directional serial dependence.
+R = return at the vector exit / stop distance, clipped +-10.
+
+(1) REAL vs NULL by timeframe and side. cells: flips per 1,000 bars | WIN | HIT2 | FALLOUT | mean R  (real vs null; t for R and WIN)
+  15m long : flips/1k 10.1 vs 10.3 | WIN 28.9% vs 26.0% (t +10.1) | HIT2 55.1% vs 53.4% | FALLOUT 19.4% vs 19.7% | R +0.032 vs -0.145 (t +9.1) | stop 1.66 vs 1.69 ATR -> REAL EDGE
+  15m short: flips/1k 10.1 vs 10.3 | WIN 25.0% vs 26.0% (t -3.8) | HIT2 52.4% vs 52.7% | FALLOUT 20.4% vs 19.9% | R -0.253 vs -0.192 (t -3.4) | stop 1.71 vs 1.67 ATR -> no
+        DRIFT-NEUTRAL edge (exploratory: mean of long and short real-minus-null R, since market drift helps one side and hurts the other): +0.058R (t +4.4); train +0.052R, test +0.061R
+        real minus null by era (both sides): 18-19 WIN +0.4% R +0.05 ; 20-21 WIN +1.3% R +0.07 ; 22 WIN +1.6% R +0.10 ; 23-24 WIN +1.0% R +0.07 ; 25-26 WIN +0.7% R +0.01
+  1h  long : flips/1k 10.0 vs 10.3 | WIN 29.1% vs 25.2% (t +6.9) | HIT2 56.8% vs 54.1% | FALLOUT 18.5% vs 19.1% | R +0.115 vs -0.152 (t +6.9) | stop 1.65 vs 1.70 ATR -> REAL EDGE
+  1h  short: flips/1k 10.0 vs 10.3 | WIN 23.7% vs 24.7% (t -1.9) | HIT2 52.0% vs 51.3% | FALLOUT 20.6% vs 20.6% | R -0.329 vs -0.250 (t -2.5) | stop 1.69 vs 1.65 ATR -> no
+        DRIFT-NEUTRAL edge (exploratory: mean of long and short real-minus-null R, since market drift helps one side and hurts the other): +0.094R (t +3.7); train +0.096R, test +0.091R
+        real minus null by era (both sides): 18-19 WIN +1.5% R +0.11 ; 20-21 WIN +0.7% R +0.08 ; 22 WIN +3.6% R +0.10 ; 23-24 WIN +0.5% R +0.09 ; 25-26 WIN +2.0% R +0.09
+  4h  long : flips/1k 10.5 vs 11.1 | WIN 31.3% vs 24.0% (t +6.9) | HIT2 54.7% vs 51.5% | FALLOUT 18.8% vs 20.7% | R +0.299 vs -0.107 (t +5.5) | stop 1.53 vs 1.61 ATR -> REAL EDGE
+  4h  short: flips/1k 10.5 vs 11.1 | WIN 21.1% vs 23.7% (t -2.7) | HIT2 50.0% vs 49.4% | FALLOUT 20.7% vs 21.7% | R -0.443 vs -0.279 (t -3.1) | stop 1.64 vs 1.54 ATR -> no
+        DRIFT-NEUTRAL edge (exploratory: mean of long and short real-minus-null R, since market drift helps one side and hurts the other): +0.121R (t +2.7); train +0.161R, test +0.097R
+        real minus null by era (both sides): 18-19 WIN +0.5% R -0.00 ; 20-21 WIN +2.5% R +0.18 ; 22 WIN +3.7% R +0.03 ; 23-24 WIN +3.5% R +0.34 ; 25-26 WIN +1.8% R -0.02
+  D   long : flips/1k 11.5 vs 11.5 | WIN 27.5% vs 22.4% (t +3.7) | HIT2 52.0% vs 51.2% | FALLOUT 24.5% vs 22.0% | R +0.290 vs -0.127 (t +4.0) | stop 1.36 vs 1.45 ATR -> REAL EDGE
+  D   short: flips/1k 11.3 vs 11.5 | WIN 18.1% vs 23.3% (t -4.2) | HIT2 43.2% vs 45.1% | FALLOUT 23.8% vs 25.4% | R -0.595 vs -0.265 (t -5.1) | stop 1.47 vs 1.39 ATR -> no
+        DRIFT-NEUTRAL edge (exploratory: mean of long and short real-minus-null R, since market drift helps one side and hurts the other): +0.043R (t +0.7); train +0.093R, test +0.015R
+        real minus null by era (both sides): 18-19 WIN -0.5% R -0.14 ; 20-21 WIN -0.3% R +0.18 ; 22 WIN -2.7% R -0.27 ; 23-24 WIN +1.5% R +0.30 ; 25-26 WIN +1.2% R +0.03
+
+(2) STOP DISTANCE: real vs null by bucket (cuts from real 2019-21). cells: WIN real/null | FALLOUT real/null | R real/null. Gap = top bucket minus bottom.
+  15m 20%/19% 27%/27% -0.32/-0.41 | 24%/23% 23%/23% -0.12/-0.22 | 26%/25% 20%/20% -0.12/-0.13 | 29%/29% 18%/17% -0.02/-0.06 | 35%/34% 12%/12% +0.02/-0.01
+       real gap minus null gap (WIN, R): train -0.4%, -0.07 | test -0.5%, -0.05 -> mechanical (or not stable)
+  1h  19%/18% 28%/28% -0.39/-0.45 | 23%/22% 23%/24% -0.14/-0.27 | 26%/23% 20%/19% -0.04/-0.20 | 29%/27% 16%/17% +0.02/-0.10 | 33%/33% 12%/12% -0.01/-0.02
+       real gap minus null gap (WIN, R): train -2.5%, -0.12 | test -0.3%, -0.01 -> mechanical (or not stable)
+  4h  20%/18% 26%/28% -0.30/-0.42 | 24%/21% 22%/25% +0.07/-0.22 | 26%/23% 19%/21% -0.00/-0.20 | 26%/25% 19%/20% -0.14/-0.14 | 34%/31% 13%/13% -0.02/+0.00
+       real gap minus null gap (WIN, R): train +0.9%, +0.10 | test +1.2%, -0.28 -> mechanical (or not stable)
+  D   16%/17% 30%/32% -0.43/-0.41 | 21%/19% 29%/27% -0.02/-0.30 | 24%/23% 22%/23% +0.08/-0.11 | 23%/24% 23%/22% -0.24/-0.11 | 31%/29% 16%/16% -0.14/-0.06
+       real gap minus null gap (WIN, R): train +5.4%, -0.16 | test +1.1%, -0.01 -> mechanical (or not stable)
+
+(2) FLIP-BAR SIZE: real vs null by bucket (cuts from real 2019-21). cells: WIN real/null | FALLOUT real/null | R real/null. Gap = top bucket minus bottom.
+  15m 22%/21% 26%/26% -0.26/-0.37 | 24%/24% 22%/22% -0.19/-0.22 | 27%/26% 20%/20% -0.11/-0.12 | 29%/28% 17%/17% +0.03/-0.08 | 32%/32% 14%/14% -0.02/-0.04
+       real gap minus null gap (WIN, R): train -1.2%, -0.10 | test -0.4%, -0.07 -> mechanical (or not stable)
+  1h  21%/20% 25%/26% -0.35/-0.42 | 23%/22% 23%/22% -0.16/-0.25 | 28%/24% 19%/20% -0.00/-0.18 | 28%/27% 18%/17% -0.04/-0.11 | 32%/31% 13%/14% -0.00/-0.05
+       real gap minus null gap (WIN, R): train +0.2%, -0.02 | test -2.2%, -0.03 -> mechanical (or not stable)
+  4h  23%/20% 25%/26% -0.14/-0.31 | 25%/21% 21%/24% -0.00/-0.29 | 24%/23% 18%/22% -0.10/-0.19 | 28%/26% 19%/19% -0.04/-0.15 | 31%/29% 15%/15% -0.09/-0.01
+       real gap minus null gap (WIN, R): train -3.1%, -0.07 | test -0.4%, -0.34 -> mechanical (or not stable)
+  D   18%/20% 30%/29% -0.28/-0.34 | 21%/20% 26%/27% -0.12/-0.32 | 26%/22% 24%/23% +0.10/-0.23 | 23%/25% 23%/22% -0.20/-0.07 | 26%/27% 19%/18% -0.23/-0.05
+       real gap minus null gap (WIN, R): train -1.2%, -0.41 | test +2.7%, -0.15 -> mechanical (or not stable)
+
+(2) TIME OF DAY (9:30 / 10:30 / 12 / 14): real vs null by bucket (cuts from real 2019-21). cells: WIN real/null | FALLOUT real/null | R real/null. Gap = top bucket minus bottom.
+  15m 30%/29% 17%/17% -0.00/-0.08 | 25%/24% 22%/22% -0.10/-0.16 | 24%/22% 23%/23% -0.17/-0.26 | 25%/25% 22%/22% -0.30/-0.29
+       real gap minus null gap (WIN, R): train -3.2%, -0.24 | test -0.6%, -0.03 -> REAL pattern beyond the rules
+  1h  29%/27% 17%/18% -0.01/-0.12 | 26%/25% 20%/20% -0.11/-0.19 | 23%/22% 23%/23% -0.29/-0.31 | 22%/21% 26%/25% -0.26/-0.39
+       real gap minus null gap (WIN, R): train -1.9%, -0.12 | test +0.2%, +0.09 -> mechanical (or not stable)
