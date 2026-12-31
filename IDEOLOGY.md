@@ -7232,3 +7232,25 @@ PASS per HTF x {E1, E2} x {L, H}:
 - (B) RECENT 5m and 1m stock check: Yahoo 5m (last 60 days) and 1m (last ~28 days) for the universe2 stocks (ETFs dropped), through the Dec 30 close.
   HTF 1h / 4h come from Yahoo 60m and D / W from Yahoo daily. The noise twin mirrors the lower-timeframe bars only (4 seeds).
   - Too short for halves or eras, so it is judged on pooled real-minus-noise R (t >= 3) and on the same B0 / B1 comparisons.
+954 AMENDMENT 2 (before any result): in (B), the HTF bars are built from the 5m / 1m bars themselves (1h and 4h from 5m; 1h from 1m), and the noise twin mirrors those bars and rebuilds the HTF.
+A noise twin is only valid if the whole hierarchy comes from the mirrored bars; real Yahoo 60m / daily levels on top of mirrored 5m prices would be meaningless.
+60 days (28 for 1m) is too short for D / W vectors, so D / W HTF are tested only in (A).
+### 954 (A) RESULTS (logs xs/report_954A.log; exploratory long split xs/report_954A_longs.log): declared verdicts FAIL (both sides pooled)
+- No arm has real edge with both sides pooled: shorts are worse than noise on every HTF.
+- No L arm (15m exit) adds context vs B0: an HTF rejection does not make a quick 15m trade better.
+- "Earlier beats B1" passes only for 1h E1H.
+- EXPLORATORY, LONGS ONLY. E2H (enter on the first 15m flip up after price tags the HTF vector zone while the HTF line still holds; stop = the HTF line; exit = the HTF vector) is the standout.
+  - Real-minus-noise R (train / test):
+    - 1h: +0.42 / +0.50, 5 of 5 eras; test win 29% vs 22% noise, +1.24% per trade
+    - 4h: +0.49 / +0.48, 4/5 (2022 -0.89); +2.03% per trade
+    - D: +0.48 / +0.74, 4/5 (2022 -0.66); +9.66% per trade
+    - W: +1.21 / +0.43, but test return -1.49% per trade
+  - E2H beats the normal entry (B1, at the rejection close) on R and return in both halves on 1h, 4h and W, and in test only on D (D B1: +0.57 / +0.46, +7.25%).
+  - Shorts: E2H real-minus-noise -0.19 (1h) to -0.37 (D).
+
+## Report 954c (Dec 31 2026): confirm LONG E2H on the recent 5m / 1m stock data - DECLARED BEFORE VIEWING the (B) results
+(B5 is built but not yet reported; B1 is still building.)
+Out of sample in time (Oct-Dec 2026) and mostly in names (165 universe2 stocks, most not among the 54).
+- LONGS only: E2H on HTF 1h and 4h (5m lower timeframe), and on HTF 1h (1m).
+- PASS per HTF: real-minus-noise R > 0 with t >= 2, AND E2H's real-minus-noise R and mean return are above B1's (longs).
+- All arms and both sides are still reported.
