@@ -1,0 +1,21 @@
+943g: SPY weekly vector regime (last completed week) as the side selector. 80,052 flips with a regime. Weeks bull 70%.
+SPY weekly regime by year (share of weeks bull): 2018 0%, 2019 88%, 2020 79%, 2021 100%, 2022 31%, 2023 48%, 2024 100%, 2025 100%, 2026 91%
+
+cells: n / win / R / XR (XR = R minus the noise twin at the same geometry; the noise has no drift)
+  15m train: agree 9417/28%/-0.01/+0.15 vs against 9423/25%/-0.24/-0.06 || test: agree 16265/27%/-0.11/+0.04 vs against 16437/27%/-0.11/+0.06
+        eras 4: 18-19 29%/+0.02R vs 23%/-0.41R ; 20-21 28%/-0.02R vs 26%/-0.16R ; 22 27%/-0.12R vs 29%/+0.02R ; 23-24 27%/-0.07R vs 27%/-0.11R ; 25-26 27%/-0.16R vs 27%/-0.19R -> no
+        long : SPY weekly bull: 20284/28%/-0.00R/XR +0.15 | SPY weekly bear: 5483/32%/+0.19R/XR +0.34
+        short: SPY weekly bull: 20377/25%/-0.25R/XR -0.07 | SPY weekly bear: 5398/24%/-0.34R/XR -0.15
+  1h  train: agree 2517/28%/+0.08/+0.27 vs against 2598/23%/-0.25/-0.03 || test: agree 4264/27%/-0.13/+0.05 vs against 4503/27%/-0.11/+0.10
+        eras 3: 18-19 31%/+0.21R vs 21%/-0.41R ; 20-21 27%/+0.02R vs 24%/-0.18R ; 22 27%/-0.21R vs 29%/+0.07R ; 23-24 26%/-0.13R vs 26%/-0.09R ; 25-26 27%/-0.08R vs 27%/-0.24R -> no
+        long : SPY weekly bull: 5400/29%/+0.07R/XR +0.25 | SPY weekly bear: 1531/32%/+0.37R/XR +0.54
+        short: SPY weekly bull: 5570/24%/-0.31R/XR -0.08 | SPY weekly bear: 1381/21%/-0.54R/XR -0.32
+  4h  train: agree 758/30%/+0.21/+0.36 vs against 862/21%/-0.28/-0.06 || test: agree 1220/27%/-0.04/+0.11 vs against 1405/28%/-0.04/+0.17
+        eras 3: 18-19 33%/+0.37R vs 17%/-0.68R ; 20-21 29%/+0.13R vs 23%/-0.11R ; 22 24%/-0.29R vs 31%/-0.01R ; 23-24 28%/+0.11R vs 28%/+0.20R ; 25-26 27%/-0.04R vs 25%/-0.33R -> no
+        long : SPY weekly bull: 1558/30%/+0.21R/XR +0.33 | SPY weekly bear: 566/37%/+0.78R/XR +0.90
+        short: SPY weekly bull: 1701/21%/-0.43R/XR -0.19 | SPY weekly bear: 420/20%/-0.52R/XR -0.28
+  D   train: agree 402/26%/+0.12/+0.32 vs against 460/19%/-0.27/-0.04 || test: agree 658/22%/-0.19/+0.02 vs against 777/24%/-0.08/+0.14
+        eras 3: 18-19 29%/+0.16R vs 12%/-0.79R ; 20-21 24%/+0.10R vs 21%/-0.07R ; 22 17%/-0.75R vs 26%/+0.03R ; 23-24 23%/+0.05R vs 27%/+0.25R ; 25-26 24%/-0.02R vs 20%/-0.57R -> no
+        long : SPY weekly bull: 824/25%/+0.13R/XR +0.32 | SPY weekly bear: 328/34%/+0.93R/XR +1.11
+        short: SPY weekly bull: 909/18%/-0.54R/XR -0.30 | SPY weekly bear: 236/16%/-0.78R/XR -0.51
+  PASS: 0/4 (none) -> FAIL

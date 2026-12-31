@@ -6930,3 +6930,55 @@ Tests:
   Top fifth vs all flips on raw WIN, mean R, median peak (MFE in ATR), return and XR, in both halves and by era.
 PASS: the top fifth beats all on mean R AND XR in both halves and in >= 4 of 5 eras, on >= 3 of 4 timeframes (M1, and separately M2).
 WIN and peak are reported. Rey ranks win first, but 943d shows win can be bought with geometry, so it can't be the pass rule here.
+### 943e RESULTS (log xs/report_943e_excess.log): M1 PASS 4/4, M2 FAIL 0/4
+- XW / XR match 943d: longs positive, shorts about zero once geometry is netted out.
+- Reads with the same direction on XR in both halves:
+  - HTF agreement on 15m, 1h, 4h and D. Daily flips with the weekly regime agreeing: XR +0.42 vs -0.16 against (train +0.74, test +0.49 gap); win 26% vs 21%.
+  - Breadth BRE on 15m, 1h and 4h.
+  - Market (SPY) agreement on 15m (XR +0.11 vs 0.00). It flips on 4h and D.
+  - On 1h, once geometry is removed, the chop reads mean something: lower ENT40 (-0.17 / -0.22), higher VR4 (+0.24 / +0.08), higher AC1 (+0.25 / +0.07). So a trending, ordered pre-flip window earns more. Also HARR (+0.15 / +0.22), JZ (+0.09 / +0.14) and RVOL (+0.05 / +0.18).
+  - On 4h: PUSH12 and EXT_EMA20 (momentum into the flip) are positive.
+- (b) M1 (fit 2019-21), test top fifth vs all:
+  - 15m: R -0.04 vs -0.11, win 27.1% vs 27.0%
+  - 1h: R +0.09 vs -0.13, win 28.4% vs 26.5%
+  - 4h: R +0.24 vs -0.09, win 29.8% vs 26.6%
+  - D: R +0.12 vs -0.19, win 24.3% vs 22.9%
+  - 4 or 5 of 5 eras on each; 2022 is the era that fails. -> PASS 4/4.
+- M2 (monthly refit on the latest 3,000 / 1,000 flips): FAIL 0/4. 4h and daily windows span years and only score from 2021-23; 15m and 1h top fifths are no better than all.
+
+## Report 943f (Dec 30 2026): make excess usable - pooled rolling model and a no-model agreement stack - DECLARED BEFORE RESULTS
+- (1) POOLED XR model across all four timeframes. XR is in R units, so it is comparable; timeframe is a feature. Same features as 943e.
+  - M1: fit 2019-21.
+  - M2: monthly refit on every flip known in the trailing 24 months (all timeframes pooled). Pooling gives 4h and D enough data for a rolling window.
+  - PASS per timeframe as in 943e (top fifth beats all on R and XR in both halves and >= 4 of 5 eras); counts if >= 3 of 4.
+- (2) AGREEMENT STACK, no model. STACK = HTF_AGREE + MKT_AGREE + (BRE >= 4), from 0 to 3. Per timeframe: WIN, R, XR, peak by stack level, both halves and eras.
+  PASS: STACK 3 beats STACK 0-1 on R and XR in both halves and in >= 4 of 5 eras, on >= 3 of 4 timeframes.
+### 943f RESULTS (log xs/report_943f_pooled_stack.log; descriptive by-era log xs/report_943f_shorts_by_era.log)
+- (1) Pooled XR model.
+  - M1 PASS 4/4. Test top fifth vs all:
+    - 15m: win 27.3% vs 27.0%, R -0.04 vs -0.11
+    - 1h: 26.4% vs 26.5%, -0.01 vs -0.13
+    - 4h: 30.4% vs 26.6%, +0.26 vs -0.09
+    - D: 27.5% vs 22.9%, +0.28 vs -0.19
+  - M2 (rolling 24 months, pooled) FAIL 0/4. Rolling refits fail again, as in 938/940/943e: the excess signal is too weak for a short window.
+- (2) Agreement stack: PASS on 15m only (stack 3: win 30% / +0.05R vs 24% / -0.23R at stack 0; 4/5 eras). It fails on 1h / 4h / D (small n at stack 3). FAIL 1/4.
+- Descriptive. The edge over noise follows the market's direction.
+  - In 2022, shorts beat noise (1h +9.3 pts win / +0.46R, 4h +9.9 / +0.46) and longs lost.
+  - In every other era, longs beat noise (4h +6 to +14 pts) and shorts lost.
+  - SPY's DAILY vector (MKT_AGREE) is too fast to capture this.
+
+## Report 943g (Dec 30 2026): slow market regime as the side selector - DECLARED BEFORE RESULTS
+Mechanism. 943f says a flip's edge over noise is mostly riding the broad market's drift (longs in up-years, shorts in 2022), so the side should follow a SLOW market regime.
+This is a regime split, allowed under Rey's macro rule; it is not a macro signal.
+- MKT_W = SPY's WEEKLY vector regime as of the last completed week; AGREE_W = side x MKT_W.
+- Per timeframe: real-minus-noise WIN and R (noise from 943d), and XR, for agreeing vs disagreeing flips, by side, both halves and eras.
+PASS: agreeing flips beat disagreeing on R and XR in both halves and in >= 4 of 5 eras, on >= 3 of 4 timeframes.
+### 943g RESULTS (log xs/report_943g_weekly_market.log): FAIL 0/4
+- Agreeing with SPY's weekly regime helps in 2019-21 but not in the test years: agree vs against test R is -0.11 vs -0.11 (15m) and -0.04 vs -0.04 (4h).
+- 2022 favours the AGAINST side on every timeframe.
+- The real pattern is the opposite of "follow the tide". LONG flips do best while SPY's weekly vector is still BEAR:
+  - 15m: win 32% / +0.19R vs 28% / -0.00R in weekly bull
+  - 1h: 32% / +0.37R vs 29% / +0.07R
+  - 4h: 37% / +0.78R vs 30% / +0.21R
+  - D: 34% / +0.93R vs 25% / +0.13R
+- Shorts are worst in weekly bear. The weekly vector lags bottoms (2023 was 48% bull weeks), so long flips there are early-recovery flips. Lead for a declared test, not a result.
