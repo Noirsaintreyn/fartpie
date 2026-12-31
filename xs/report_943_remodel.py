@@ -108,6 +108,9 @@ def analyse(F, b15, tk):
         rg, lv, at, fl = run_state_machine(X[['open', 'high', 'low', 'close', 'volume']]); lv = np.asarray(lv, float); at = np.asarray(at, float)
         ema = pd.Series(c).ewm(span=20, adjust=False).mean().values; rraw = np.log(X.close).diff().values
         ra = adj_returns(X, tf); rav = ra.values
+        vol = X.volume.astype(float)
+        vmean = (vol.rolling(20, min_periods=10).mean().shift(1) if tf == 'D' else vol.groupby(X.index.hour * 60 + X.index.minute).transform(lambda q: q.rolling(20, min_periods=10).mean().shift(1)))
+        rvol = (vol / vmean.replace(0, np.nan)).values
         bvbar = (np.pi / 2) * (ra.abs() * ra.abs().shift(1)).rolling(W, min_periods=W // 2).mean()      # bipower variance per bar
         sig_prev = np.sqrt(bvbar.shift(1)).values; sig_now = np.sqrt(bvbar).values
         z = rav / sig_prev; xs = np.clip(z, -4, 4)
@@ -134,11 +137,11 @@ def analyse(F, b15, tk):
             th = 2 * d_sd / sp if sp > 0 and np.isfinite(d_sd) else np.nan             # theta = 2 mu / sigma^2 with mu = d * sigma
             hi40, lo40 = h[i - 40:i + 1].max(), l[i - 40:i + 1].min(); rp = (c[i] - lo40) / (hi40 - lo40) if hi40 > lo40 else .5; rp = rp if s == 1 else 1 - rp
             out.append(dict(tk=tk, tf=tf, side=s, t=X.index[i], yr=X.index[i].year, ret=ret, mfe=mfe, WIN=float(ret > 0), HIT2=float(mfe >= 2), FALLOUT=float(ret <= 0 and mfe < .5),
-                            bars=j - i, stop_atr=stopd / A,
+                            bars=j - i, stop_atr=stopd / A, atrp=A / ent,
                             ENT40=shan(rraw[i - 40:i + 1]), HARR=hr[i], DIST=abs(c[i] - lv[i]) / A, FLIPBAR=(h[i] - l[i]) / A, PUSH12=s * (c[i] - c[i - 12]) / A,
                             EXT_EMA20=s * (c[i] - ema[i]) / A, RANGE_POS=rp,
                             VR4=vr4, AC1=ac1, PERM=pe, JSHARE=jsh, SEMI=semi, JZ=jz, HAWK=hawk, HAWK_OPP=hawk_opp, CP10=cp10[i], DRIFT=d_sd,
-                            FPP=fpp(th, 2 * A, stopd) if stopd > 0 else np.nan))
+                            FPP=fpp(th, 2 * A, stopd) if stopd > 0 else np.nan, RVOL=rvol[i]))
     return out
 
 def run(f):

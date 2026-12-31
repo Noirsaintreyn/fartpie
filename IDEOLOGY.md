@@ -6844,3 +6844,53 @@ Redundancy checks: Spearman of FPP with stop distance and of JZ with FLIPBAR; te
 PASS: BREADTH or RVOL counts if (a) its fifths/buckets rise in HIT2 and WIN in both halves, AND (b) adding it to the old features raises test AUC (WIN or HIT2) by >= 0.01 on >= 3 of 4 timeframes,
 with the top fifth beating the old model's top fifth on WIN and return in both halves.
 TIME OF DAY counts if the 12:00-14:00 bucket has a lower WIN and higher fallout than 9:30-10:30 in both halves and in >= 4 of 5 eras, on 15m and 1h.
+### 943b RESULTS (log xs/report_943b_outside_info.log)
+- (1) Redundancy.
+  - FPP tracks stop distance (rho +0.74 to +0.82).
+  - The ZERO-drift version FPP0 = stop / (2 ATR + stop) predicts HIT2 BETTER than FPP with the BOCPD drift, by 0.020 to 0.029 test AUC on all four timeframes. So the drift estimate adds no information.
+  - JZ is weaker than FLIPBAR.
+- (2) Breadth and RVOL.
+  - BRE rises in both halves on 15m / 1h / 4h; on 1h, 8+ other names flipping gives win 31% vs 25%. RVOL rises on 15m / 1h / 4h. Daily: no.
+  - (3) But neither adds 0.01 of AUC to the old features with a better top fifth on 3 of 4 timeframes: FAIL for all combinations. Best: +BRE WIN 1h +0.010, but its top fifth has lower return.
+- (4) Time of day COUNTS on 15m and 1h.
+  - 12:00-14:00 flips: win 23% vs 30% (15m) and 23% vs 29% (1h) for 9:30-10:30; fallout 23% vs 17%. Holds in both halves and in 5 of 5 eras. 14:00-16:00 is as bad as midday.
+  - Whether this survives the stop geometry is checked in 943c.
+
+## Report 943c (Dec 30 2026): the gambler's-ruin null - DECLARED BEFORE RESULTS
+Mechanism. With no drift, P(+a before -b) = b / (a + b). That is gambler's ruin, and it needs no market at all. 943b shows this zero-drift number beats every model-based drift.
+So most of what "predicts" HIT2 and fallout is stop GEOMETRY, not edge.
+- A tight stop gets hit by noise more often, but pays a bigger multiple. Under the null, the expected R is exactly 0 at ANY stop distance.
+- So 941's "small tight flips fall out" can be pure geometry, not chop.
+- The quantity that measures real edge is EDGE = HIT2 - FPP0 (a = 2 ATR, b = actual stop distance). The real vector stop trails, so the null slightly overstates HIT2, which makes EDGE conservative.
+Tests:
+- (a) Mean EDGE by timeframe, side and era. Do flips beat a driftless walk at all?
+- (b) EDGE by stop-distance fifth. Is the fallout of tight flips geometry (EDGE flat across stop fifths) or chop (EDGE lower for tight flips)?
+- (c) EDGE fifths for every read (old, new, breadth, RVOL, time of day), checking the same direction in both halves.
+- (d) EDGE model: gradient-boosting regressor on all reads plus time of day, fit 2019-21.
+  - The top fifth by predicted EDGE is compared with all flips on EDGE, WIN, HIT2, mean R (return / stop distance, clipped to +-10) and return, in both halves and by era.
+PASS for (d): the top fifth has EDGE > 0 and above all flips, and mean R above all flips, in both halves and in >= 4 of 5 eras, on >= 3 of 4 timeframes.
+### 943c RESULTS (log xs/report_943c_gamblers_ruin.log): the analytic null looks beaten, but R at the exit is not; (d) FAIL 1/4
+- (a) HIT2 beats the driftless-walk null.
+  - EDGE: longs +0.08 to +0.11, shorts +0.05 (t up to +28); daily shorts 0. Positive in every era.
+  - But mean R at the vector exit is negative for shorts (-0.25R on 15m to -0.60R on D) and only slightly positive for longs (+0.03R on 15m to +0.30R on 4h).
+- (b) EDGE is highest for the TIGHTEST stops (15m +0.096 vs +0.010 for the widest fifth, both halves), yet tight stops have the worst R (-0.32R vs +0.02R).
+- (c) Time of day.
+  - Afternoon flips have the highest EDGE but the worst R (15m 14:00-16:00: EDGE +0.099, R -0.31; 9:30-10:30: +0.047, -0.00).
+  - EDGE and R disagree on exactly the flips where the bar sizes ahead differ from the ATR at entry: afternoon flips run into the overnight gap and the opening range.
+  - The analytic null also ignores that the target is touched on bar highs while the stop needs a close.
+  - So EDGE is likely inflated by intrabar / volatility-seasonality mechanics. The analytic null is not good enough.
+- (d) EDGE model: top fifth beats all on EDGE and R in both halves and 4/5 eras only on 1h -> FAIL (1 of 4).
+
+## Report 943d (Dec 30 2026): Monte Carlo null of the EXACT rules (sign-randomised bars) - DECLARED BEFORE RESULTS
+Mechanism. To know which flip patterns are edge and which are just what these rules do to noise, run the identical pipeline on noise that keeps everything except direction.
+Null construction.
+- Each bar is mirrored with probability 1/2: the gap and body change sign together, and the upper and lower wicks swap. Done per timeframe, per name, 4 seeds.
+- This keeps every bar's true range, the volatility clustering, the intraday seasonality, the gaps and the jumps. It removes drift and directional serial dependence (trend, mean reversion).
+- The same vector state machine, the same ATR, and the same outcome code (WIN, HIT2, FALLOUT, R at the vector exit, stop distance) run on real and null bars. 54 names, 15m / 1h / 4h / D, regular hours, 2018 to ~2026-09.
+Tests:
+- (1) Real vs null by timeframe and side: flips per 1,000 bars, WIN, HIT2, FALLOUT, mean R (Welch t).
+- (2) Real vs null by stop-distance fifth, by FLIPBAR fifth, by time of day (15m / 1h) and by era.
+PASS:
+- REAL EDGE for a timeframe/side = real mean R above null with t >= 3 AND real WIN above null in both halves.
+- A PATTERN (tight-stop fallout, flip-bar size, time of day) is REAL only if its top-minus-bottom gap (WIN and R) in real flips exceeds the same gap in null flips, in both halves.
+  Otherwise it is mechanical: the rules produce it on noise.
