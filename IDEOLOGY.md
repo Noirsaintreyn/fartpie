@@ -7313,3 +7313,16 @@ Judged on LONGS (shorts reported), per instrument:
 - (1) the three 954 / 954d winners hold on 5m: D E2 -> 4h ladder, W E1 -> 1h ladder, and D E2H (daily vector exit).
   Real-minus-noise R > 0 in both halves (QQQ) / in 2022+ (SPY), with t >= 2.
 - (2) 5m beats 15m: the same arm's real-minus-noise R and mean return per trade are higher with 5m entries than with 15m entries, in both halves (QQQ) / 2022+ (SPY).
+### 955 RESULTS (log xs/report_955_index_5m.log): single instruments, small n (20-60 daily setups, weekly too few)
+- (1) Long D E2H (5m early entry, daily vector exit):
+  - SPY +2.15R over noise (t 2.1, n 21; 2022+ +1.53R, +1.08% per trade): holds.
+  - QQQ +0.64R (t 1.0, n 44; train +1.60, test +0.32, test return -0.30%): not significant.
+  - D E2 -> 4h ladder (the stock pass in 954d): fails on both (QQQ -0.43R, SPY -0.03R).
+  - W: too few trades.
+- (2) 5m vs 15m entries: 5m finds about 2.5x more early entries (QQQ D E2 44 vs 17).
+  - SPY: 5m beats 15m (+2.15R vs +0.13R).
+  - QQQ: 5m beats 15m on R (+0.64 vs +0.35) but not on train return, so it fails the declared rule.
+- Strongest index result, not declared as a verdict: buying the HTF rejection CLOSE (B1, long, HTF exit).
+  - QQQ: 1h +0.99R over noise (t 5.0, n 433), 4h +1.30R (t 3.2), D +0.96R (t 1.9).
+  - SPY: 1h +0.68R (t 2.6), D +1.90R (t 2.3).
+  - SHORTING 1h rejections on the indexes is the worst arm: QQQ -1.11R (t -7.3), SPY -1.25R (t -9.7).
