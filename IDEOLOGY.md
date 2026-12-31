@@ -6982,3 +6982,68 @@ PASS: agreeing flips beat disagreeing on R and XR in both halves and in >= 4 of 
   - 4h: 37% / +0.78R vs 30% / +0.21R
   - D: 34% / +0.93R vs 25% / +0.13R
 - Shorts are worst in weekly bear. The weekly vector lags bottoms (2023 was 48% bull weeks), so long flips there are early-recovery flips. Lead for a declared test, not a result.
+
+## Report 944 (Dec 31 2026): edge-over-noise score inside the LIVE large-cap book - DECLARED BEFORE RESULTS
+Question: does ranking or gating the live book's candidates by predicted XR (excess over the noise twin, 943e) improve the whole book?
+Setup.
+- Book: t713A candidates from 2019-08-13, 6 slots, entry/exit/ret as the live book has them; baseline order is RATIO.
+- Everything is rebuilt on the live book's own bars (premarket + regular 15m and 1h, 04:00-16:00): flips, the 943 reads, breadth, HTF/SPY agreement, and the 943d mirror noise twin (4 seeds) -> XR.
+- Each candidate is matched to the vector flip at its entry bar (same matching as 935).
+XR model (features as 943e, both sides, side as a feature), two schemes:
+- EXP: monthly refit on every flip of that track known before the month (expanding, from 2018). Fully out-of-sample.
+- M1: fit 2019-21. Out-of-sample only in 22-23 and 24-26.
+Book variants:
+- GATE: skip candidates below the 20th percentile of the model's own training predictions for long flips on that track.
+- ORDER: fill slots by predicted XR instead of RATIO.
+- GATE+ORDER.
+- TOP: only the top fifth (shown for information).
+PASS = the 740 verdict (Sharpe above LIVE, maxDD no worse, >= 2 of 3 eras, monthly-block bootstrap P >= 0.8) for an EXP variant. M1 is judged on its out-of-sample eras.
+
+## Report 946 (Dec 31 2026): out-of-sample universe - names the 943 work never saw - DECLARED BEFORE RESULTS
+Data. Yahoo bars for the universe2 names NOT among the 54 LSE names (ETFs dropped): daily 2022-2026 (5y) and 60m regular hours 2024-02 to 2026-12.
+- Real flips and the 943d mirror noise twin (4 seeds) are built per name.
+- The noise twin is fit on this universe's own null flips, giving XR.
+- HTF = the daily regime at the prior close (1h flips) or the weekly regime of the last completed week (daily flips). Market = S&P 500 daily regime at the prior close.
+Tests:
+- (1) Longs vs noise and shorts vs noise (WIN, R, Welch t) on 1h and D.
+- (2) HTF agreement: XR and R, agree vs against.
+- (3) Transfer. The 943e-style XR model is fit on the 54 LSE names (2019-21, regular hours, same timeframe) with the reads computable here.
+  HARR and breadth are left out (they need 15m bars / the same universe). The model then scores the new names: top fifth (cut from its LSE training predictions) vs all.
+- (4) Tight-stop fallout real vs noise, to confirm it is mechanical here too.
+PASS:
+- (1) longs beat noise on R with t >= 2 on both timeframes.
+- (2) agree beats against on XR on D, and on 1h.
+- (3) the transferred top fifth beats all on R and XR on both timeframes and in at least 3 of 4 years 2023-2026 (daily: 4 of 5 years 2022-2026).
+
+## Report 947 (Dec 31 2026): trend PERSISTENCE as the read on excess - DECLARED BEFORE RESULTS
+Mechanism. A flip earns beyond noise only if the new direction persists. Persistence is a property of serial dependence at several horizons, which Shannon entropy cannot see.
+943e found that on 1h a trending, ordered pre-flip window (VR4 high, AC1 high, ENT40 low) earns more XR. So measure persistence properly.
+At each flip (943 regular-hours table, 54 names, 15m / 1h / 4h / D), on the 120 bars before the flip (seasonality-adjusted returns as in 943):
+- HURST: detrended-fluctuation (DFA-1) exponent, scales 8 to 30 bars. Above 0.5 = persistent.
+- VR2, VR8, VR16: Lo-MacKinlay variance ratios.
+- ER20: Kaufman efficiency ratio = |net 20-bar move| / sum of |bar moves|.
+- HTF_HURST and HTF_ER20: the same on the higher timeframe (15m and 1h -> daily, last 120 days; 4h -> daily; D -> weekly, last 120 weeks).
+- HTF_DIR_ER: signed HTF 20-bar efficiency x flip side (is the HTF trending WITH the flip).
+COUNTS: a measure's XR fifths have top-minus-bottom of the same sign in both halves, and the favoured end fifth beats all flips on XR in >= 4 of 5 eras, on >= 2 of 4 timeframes.
+PASS (model): adding the counting measures to the 943e M1 XR model makes the test-years top fifth beat the 943e top fifth on R and XR on >= 3 of 4 timeframes.
+
+## Report 948 (Dec 31 2026): (a) recovery flips, (b) entry-delay decay of the edge - DECLARED BEFORE RESULTS
+(a) Mechanism. 943g found LONG flips earn most while SPY's weekly vector is still bear. The vector lags bottoms, so early-recovery flips are caught while the regime still reads bear.
+This is a regime split (allowed). It is not a macro signal.
+- BEARSHARE = share of the 54 names whose daily vector is bear at the prior close (internal breadth). Buckets: < 30%, 30-50%, 50-70%, >= 70%.
+- Long and short flips by bucket and by SPY weekly regime: WIN, R, XR, both halves, by year.
+- PASS: long flips with BEARSHARE >= 50% beat long flips with BEARSHARE < 30% on R and XR in both halves and in >= 3 of the years with >= 30 such flips, on >= 3 of 4 timeframes.
+(b) Entry delay.
+- For every real flip, and for mirror-noise flips (2 new seeds), enter k = 0..4 bars after the flip bar (only if the trade is still open) and exit at the same vector exit.
+- R uses the distance from the late entry to the original vector stop (level - 0.35 ATR).
+- Real-minus-noise R and WIN at each k, per timeframe and side, plus the drift-neutral mean of long and short.
+- COUNTS as "late entry keeps the edge" at delay k if drift-neutral real-minus-noise R at k is >= 50% of its k = 0 value in both halves.
+### 944 RESULTS (log xs/report_944_book_excess.log): FAIL. The XR score does not improve the live book.
+- On the live book's own bars (premarket + regular), XR by track and side: 15m longs -0.03, 1h longs +0.15, shorts about -0.17.
+  So premarket+regular 15m longs carry no edge over noise, consistent with 932: regular hours is the better session.
+- 97% of candidates matched a long flip (median lag 0 min).
+- LIVE: CAGR +33.7%, Sharpe 1.56, maxDD -23.0%.
+  - EXP (walk-forward) variants all fail. GATE: Sharpe 1.42. ORDER: 1.12. GATE+ORDER: 1.23. TOP: 1.40 (maxDD -16%).
+  - The EXP gate drops candidates that returned MORE than the ones kept (+0.36% vs +0.30%).
+  - M1 GATE: Sharpe 1.62, maxDD -21.9%, 3/3 eras, but bootstrap P 75%, so it fails; and 19-21 is in-sample for M1.
+  - Ordering by XR instead of RATIO hurts every time: the live learner's RATIO already holds what XR knows about these candidates, and more.
