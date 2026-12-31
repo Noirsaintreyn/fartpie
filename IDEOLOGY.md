@@ -6726,3 +6726,19 @@ An entry HELPS an algo if it beats the flip entry on win rate AND (A) CAGR and S
  (B) BIG MOVES (R12 top fifth, 15m large caps; rebuild matches the table, corr 1.000): flip entry win 33.8%, peak 2.16%, +2% hit 52.0%, ret +0.42%; HL entries win 33.9-34.9%, peak 2.1-2.3%,
  ret +0.29-0.37%; same flips at the flip entry win 45-54%, ret +1.3-2.1%: all NO (test-half return lower for every variant). Pattern across the live book, high-prob and big moves: the HL entry
  only helps where nothing else filters the flips; any algo that picks flips at the flip loses the first leg by waiting. Not yet run: sub-$5 daily book, vol-vector and IV-vector overlays.
+
+## Report 938 (Dec 30 2026): one model for big vector setups, told as a story (chop + volatility + bias) - DECLARED BEFORE RESULTS
+Rey: "train an advanced model to find these big setups; we have chop, volatility and bias, we need an overall story." Events = decision points on the DAILY and 4h vectors, both directions:
+flips and rejections (918 / 930 definitions; a rejection needs no other event in the prior 3 bars). Trade = entry at the event close, exit at the close of the next opposite flip (vector exit).
+Target BIG = the best move in the trade's direction reaches 2 daily ATR before the exit. Also shown: WIN (exit return > 0), peak, return; ranked win rate, then peak, then return.
+Universe: NDX + S&P 500 daily 1990+ (index events), the 55 LSE names daily + 4h 2018 to ~2026-09, the 110 other names (Yahoo daily 5y, 4h from 60m 2y).
+Features at the event close, in three pillars plus the event itself:
+ CHOP: 20 / 40-day entropy of daily returns, 14-day choppiness index, 20-day efficiency ratio, daily vector flips in the last 60 days (and 4h flips in the last 60 bars for 4h events).
+ VOLATILITY: daily ATR % and its 1-year percentile, 20-day realized vol percentile, VIX, VIX 1-year pct, VIX 5-day change, VIX / VIX3M, VVIX / VIX, VIX - S&P 20d realized.
+ BIAS (signed by the trade's direction): weekly and daily vector agree, distance from the weekly vector (ATR), bars since the regime began, NDX daily and weekly vector agree, breadth (share of the
+ 55 names on a bull daily vector), gold / dollar / 10y-yield weekly vector states (price regimes only).
+ EVENT: flip or rejection, direction, timeframe, index or stock, 12-bar push into it (ATR), close location in the bar, bar range / ATR, volume vs 20-bar average.
+Models: M1 gradient boosting trained on 2019-21, tested on 2018 + 2022+; M2 the same model refit monthly on the 3,000 most recently exited events (Rey's rolling rule), scored out of sample 2019+;
+STORY = one small model per pillar, then a logistic on the three pillar scores, so each call says which pillar carried it.
+PASS (M2, the live candidate): its top fifth (rolling 12-month cut) beats the rest on WIN rate AND mean return in >= 4 of 5 eras (2019-21 split as 19, 20-21; 22; 23-24; 25-26), with BIG rate shown;
+M1 must show the same direction on the test years. Then today's events (Dec 30) are scored with the story.
