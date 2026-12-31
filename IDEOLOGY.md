@@ -7142,3 +7142,32 @@ COUNTS: the favoured fifth beats all flips on XR and R in both halves and >= 4 o
 - Checks per setup: with its 12-1 month trend, HTF agrees, breadth favours the side, daily XR model top fifth.
   - Daily flip scores assume a typical flip candle (1.10 ATR) closing just past the trigger.
 - Top: WDC D long (4 checks, XR +1.78 vs cut +0.62); DDOG D long (3 checks, +0.25); WMT D/4h rejection long (3 checks); RIVN D short (2 checks, +0.55); LULU 4h short (2 checks).
+
+## Report 952 (Dec 31 2026): TOPOLOGY - persistent homology of the pre-flip path - DECLARED BEFORE RESULTS
+Mechanism. In a delay embedding (Takens), a trending path traces an open curve and a choppy, back-and-forth path traces LOOPS.
+Persistent homology counts loops (H1) and how long they persist across scales. It is order- and shape-aware, which Shannon entropy is not, so it is a geometric chop measure.
+At each flip (943 regular-hours table, 54 names, 15m / 1h / 4h / D), on the 60 seasonality-adjusted returns before the flip bar:
+- PATH cloud: the normalised cumulative path (61 points, scaled by its range), delay dimension 3, lag 2 -> 57 points in R^3.
+  From the Vietoris-Rips persistence (ripser): H1_TOT (sum of loop lifetimes), H1_MAX, H1_SQ (sum of squared lifetimes, a landscape-norm proxy as in Gidea-Katz), PENT1 (persistent entropy of H1), H0_TOT.
+- RETURN cloud: standardised returns, dimension 3, lag 1: H1_TOT_R, PENT1_R.
+- HTF_H1_TOT: H1_TOT of the higher timeframe's path (daily for 15m / 1h / 4h; weekly for D), last 60 completed bars.
+COUNTS: XR fifths have top-minus-bottom of one sign in both halves, and the favoured fifth beats all on XR in >= 4 of 5 eras, on >= 2 of 4 timeframes.
+PASS (model): adding the counting measures to the 949b feature set makes the test-years top fifth beat the 949b top fifth on R and XR on >= 3 of 4 timeframes.
+
+## Report 953 (Dec 31 2026): BiLSTM on the raw pre-flip bars, target XR - DECLARED BEFORE RESULTS
+Mechanism under test. If the bars before a flip hold sequential structure that the hand-made reads miss, a sequence model trained on edge over noise (XR) should find it.
+A BiLSTM reads only the window that ends at the flip bar, forwards and backwards. That is past data only, so there is no lookahead.
+- Input: the last 64 bars up to and including the flip bar.
+  - Per bar: side-signed return / prior bipower sigma (seasonality-adjusted, clipped +-6); side-signed close location; log(range / flip ATR); log volume vs the same slot's 20-bar mean.
+  - Static: side, stop ATR, log ATR %, timeframe one-hot.
+  - One pooled model across all four timeframes.
+- Net: BiLSTM(32), dropout 0.2, the last states of both directions + static -> MLP(32) -> XR. Huber loss, Adam 1e-3, batch 256, <= 30 epochs.
+  - Early stopping (patience 4) on flips from Jul-Dec 2021, which are held out of fitting.
+  - Mean of 3 seeds.
+- Arms:
+  - A: BiLSTM alone.
+  - B: gradient boosting on the 949b features (the current best).
+  - C: B + the BiLSTM score as a feature. The score is out-of-fold inside 2019-21 (3 time blocks), and comes from the full model in the test years.
+- Train 2019-21, test 2018 + 2022+. Top fifth = above the 80th percentile of training predictions per timeframe.
+- Placebo: the same BiLSTM on XR shuffled within the training years.
+PASS: A or C's test top fifth beats B's top fifth on R and XR on >= 3 of 4 timeframes, and beats all flips in >= 4 of 5 eras on those timeframes.
