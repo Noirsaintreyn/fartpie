@@ -6821,3 +6821,26 @@ Baseline features for comparison = what we had: Shannon entropy 40, HAR ratio (R
 PASS: (1) old + new features (gradient boosting, fit 2019-21, tested 2018 + 2022+) raise test AUC for WIN or HIT2 by >= 0.01 on at least 3 of 4 timeframes, AND the new model's top fifth beats the old
 model's top fifth on WIN and mean return in both halves on those timeframes; (2) FPP must be calibrated on the test years (deciles: higher FPP -> higher realized target-before-stop rate, monotone
 within noise). Fifths tables shown for every new measure.
+### 943 RESULTS (log xs/report_943_remodel.log): FAIL on (1), PASS on (2)
+- (1) Adding the new measures to the old features gains test AUC of 0.01 or more, with a better top fifth in both halves, on 0 of 4 timeframes for WIN and 0 of 4 for HIT2.
+  Closest: WIN 4h +0.009 (top fifth 36.8% vs 32.6% test) and WIN D +0.012 (but the new top fifth returned less in test). Dropping any block (chop / jump / change point) moves AUC by at most 0.012.
+- (2) FPP is ordered correctly on the test years. Decile Spearman: 15m +1.00, 1h +0.98, 4h +0.92, D +0.89. HIT2 rises from 42% to 64% on 15m and 35% to 57% on daily; WIN from 20% to 35%.
+- Single reads.
+  - Consistent on all four timeframes: JZ (the flip bar is itself a jump; HIT2 48% -> 59% on 15m, 43% -> 55% on D) and FPP.
+  - The chop measures VR4 and AC1 flip sign between halves; PERM is flat.
+  - SEMI (up-skewed semivariance before the flip) lowers outcomes on 15m, 1h and 4h.
+- Reading: the new math rediscovers the two things the old model already holds, flip-bar size and stop distance. To be checked in 943b.
+
+## Report 943b (Dec 30 2026): why the remodel added nothing, and information from outside the name's own price - DECLARED BEFORE RESULTS
+Mechanism. Detecting a change in drift from one series has a minimum delay (Lorden / CUSUM): about log(1/false alarm rate) / (signal-to-noise)^2 bars.
+With a drift of ~0.05 sigma per bar, a single stock cannot tell a real flip from noise until most of the move is gone. So name-only price features should stall, as 943 found.
+Three information sources outside the name's own price path:
+ (i) BREADTH. If the change is common to many names, pooling N names cuts the noise by about sqrt(N).
+   BRE = number of other names (of 54) flipping the same side on the same timeframe at the same bar or the bar before. BRE_OPP = the count flipping the other way.
+ (ii) PARTICIPATION. Volume reveals informed trading (Kyle). RVOL = flip-bar volume / the trailing 20-day mean volume of the same time-of-day slot (daily: / the 20-day mean).
+ (iii) TIME OF DAY. Midday is the classic chop source on 15m / 1h. Buckets: 9:30-10:30, 10:30-12:00, 12:00-14:00, 14:00-16:00.
+Redundancy checks: Spearman of FPP with stop distance and of JZ with FLIPBAR; test AUC (HIT2) of FPP vs FPP0 = stop / (2 ATR + stop), the zero-drift version.
+"Drift adds" if FPP beats FPP0 by >= 0.005 on 3 of 4 timeframes.
+PASS: BREADTH or RVOL counts if (a) its fifths/buckets rise in HIT2 and WIN in both halves, AND (b) adding it to the old features raises test AUC (WIN or HIT2) by >= 0.01 on >= 3 of 4 timeframes,
+with the top fifth beating the old model's top fifth on WIN and return in both halves.
+TIME OF DAY counts if the 12:00-14:00 bucket has a lower WIN and higher fallout than 9:30-10:30 in both halves and in >= 4 of 5 eras, on 15m and 1h.
