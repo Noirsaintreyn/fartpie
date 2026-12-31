@@ -7199,3 +7199,29 @@ The PASS rule applies to any of A, A2, C, C2, C3. With five arms the chance of a
 - Stacking the scores into B (C, C2, C3) changes nothing (1h C +0.13R vs B +0.13R).
 - Rey's flip-sequence arm (A2) was the better net on 1h and 4h, but it still loses to B on XR.
 - Reading: the information is in CONTEXT (momentum side, breadth, HTF), not in the shape of the last 64 bars or the outcomes of the last 64 flips.
+
+## Report 954 (Dec 31 2026): HTF rejection -> 5m flip entry ("get in early after we see the HTF trend") - DECLARED BEFORE RESULTS
+Rey: "4h 1h daily weekly rejections, 5m 1m flips so we can get in early after we can see the higher time frame trend".
+Mechanism. A higher-timeframe (HTF) rejection is the HTF trend's buyers or sellers defending the vector.
+A 5m flip in the HTF direction at that moment times the turn with a much tighter stop, or at a better price than waiting for the HTF bar to close.
+Data.
+- NQ 5m (MotiveWave, 2014-01 to 2026-01, +1h to ET), regular hours 09:30-16:00, contract rolls difference-adjusted at each symbol switch (the roll bar's gap is treated as spread).
+- Second market: SPY 5m (2021-01 to 2026-08).
+- HTF bars (1h anchored :30, 4h, D, W) are built from the same 5m bars. 1m is Yahoo-only (about 30 days), so it is a later, smaller check on stocks.
+Events, per HTF in {1h, 4h, D, W}:
+- REJ (918 / 930 definitions): HTF regime s at k-1 and k, the bar's low (s = +1) is <= lv[k-1] + 0.25 ATR and the close is beyond lv[k-1]. Mirror for s = -1.
+- E1 confirmed: the first 5m flip to side s inside HTF bar k+1, after a REJ at k.
+- E2 early: inside an HTF bar m whose prior-close regime is s, after the 5m lows (highs) have tagged lv[m-1] +- 0.25 ATR[m-1].
+  The first 5m flip to s whose close is still on the right side of the HTF flip line (lv[m-1] -+ 0.35 ATR). One per HTF bar.
+Arms:
+- L (5m trade): enter at the 5m flip close, stop = 5m vector line, exit = the next 5m flip.
+- H (HTF trade, 5m timing): enter at the 5m flip close, stop = HTF line in force (lv[m-1] -+ 0.35 ATR[m-1]), exit = close of the first HTF bar whose regime is not s.
+- B0: every 5m flip to the HTF prior-close regime side, L exit (no rejection context).
+- B1: enter at the REJ bar close, stop = the HTF line after it, H exit (the normal HTF way).
+Outcomes: R (vs that arm's stop, clipped +-10), WIN, peak (R), NQ points per trade, trades per year.
+Noise twin: the same pipeline on randomly mirrored 5m bars (4 seeds), with every HTF rebuilt from the mirrored 5m bars.
+Halves: train 2019-21, test 2018 + 2022+ (NQ 2014-17 shown as its own era). Eras: 14-17, 18-19, 20-21, 22, 23-24, 25-26.
+PASS per HTF x {E1, E2} x {L, H}:
+- REAL EDGE: real-minus-noise R > 0 with t >= 3, real WIN >= noise WIN in both halves, and real-minus-noise R > 0 in >= 4 of the eras.
+- ADDS CONTEXT (L arms): real-minus-noise R above B0's in both halves.
+- EARLIER IS BETTER (H arms): real-minus-noise R AND points per trade above B1's in both halves.
