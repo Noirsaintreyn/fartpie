@@ -1,0 +1,24 @@
+949b MOMENTUM AND BREADTH IN THE BOOKS AND THE XR MODEL
+(1) LIVE large-cap book
+  LIVE                           trades  3751 win 33.1% | CAGR +33.7% Sharpe 1.56 maxDD -23.0% | 19-21 +48.1% 22-23 +20.7% 24-26 +31.7%
+   candidates: MOM12 < 0 n 5452 win 33.0% mean +0.271% | MOM12 >= 0 n 11580 win 32.6% mean +0.320%
+  skip names with 12-1 return < 0 trades  3348 win 32.4% | CAGR +23.6% Sharpe 1.30 maxDD -25.3% | 19-21 +23.1% 22-23 +7.8% 24-26 +36.6% | eras 1/3 P 14% -> fail
+
+(2) DAILY high-prob book
+  BASE: top + VIX relief         flips  1860 trades  176 win 34% | CAGR +16.4% Sharpe 0.95 maxDD -27.5% | eras 2018 -4.9% 19-21 +23.2% 22-23 +22.5% 24-26 +13.9%
+  skip 12-1 return < 0           flips  1199 trades  186 win 30% | CAGR +9.9% Sharpe 0.62 maxDD -25.6% | eras 2018 -14.5% 19-21 +12.1% 22-23 -1.8% 24-26 +26.9%
+      eras better 1/4 -> fail
+
+(3) XR MODEL: 943e features vs + HTF_DIR_ER + MOM12 + BEARSHARE (fit 2019-21). test-years top fifth: WIN / R / XR / peak (n) | eras R
+   15m 943e          26.8% / -0.08 / +0.08 / 2.14 (n 8583) | 18-19 -0.15 ; 22 -0.17 ; 23-24 +0.07 ; 25-26 -0.10 | long share 99%
+   15m +mom/breadth  28.0% / -0.00 / +0.15 / 2.31 (n 11208) | 18-19 -0.12 ; 22 -0.16 ; 23-24 +0.22 ; 25-26 -0.06 | long share 100%
+   1h  943e          28.4% / +0.09 / +0.27 / 2.63 (n 2457) | 18-19 -0.18 ; 22 -0.03 ; 23-24 +0.49 ; 25-26 +0.03 | long share 92%
+   1h  +mom/breadth  29.1% / +0.13 / +0.30 / 2.66 (n 2742) | 18-19 -0.09 ; 22 -0.08 ; 23-24 +0.63 ; 25-26 +0.01 | long share 93%
+   4h  943e          29.8% / +0.24 / +0.38 / 2.32 (n 687) | 18-19 -0.33 ; 22 -0.36 ; 23-24 +0.65 ; 25-26 +0.77 | long share 78%
+   4h  +mom/breadth  30.8% / +0.27 / +0.41 / 2.41 (n 733) | 18-19 -0.45 ; 22 -0.25 ; 23-24 +1.00 ; 25-26 +0.69 | long share 83%
+   D   943e          24.3% / +0.12 / +0.31 / 1.91 (n 362) | 18-19 +0.12 ; 22 -0.48 ; 23-24 +0.76 ; 25-26 +0.01 | long share 88%
+   D   +mom/breadth  26.2% / +0.13 / +0.31 / 2.02 (n 450) | 18-19 -0.13 ; 22 -0.41 ; 23-24 +0.78 ; 25-26 -0.01 | long share 82%
+  PASS(3a) 54 names: better on 4/4 -> PASS
+   transfer 1h: top 2288 win 23.6% R -0.14 XR +0.00 vs all 25.4% / -0.19 / +0.01 | by year R: 2024 -0.13 vs -0.17 ; 2025 +0.08 vs -0.15 ; 2026 -0.38 vs -0.23 -> no
+   transfer D : top 873 win 23.8% R -0.09 XR +0.11 vs all 21.8% / -0.37 / -0.10 | by year R: 2022 -0.74 vs -0.41 ; 2023 +0.28 vs -0.15 ; 2024 -0.14 vs -0.36 ; 2025 +0.29 vs -0.38 ; 2026 -0.35 vs -0.61 -> ok
+  PASS(3b) transfer: 1/2 -> FAIL

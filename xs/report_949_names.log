@@ -1,0 +1,28 @@
+949 WHICH NAMES. cells: XR / R / WIN, lowest -> highest fifth (cuts from 2019-21 on the 54 names; from the full sample on the 946 names).
+
+  == NAME_XR
+   54 names 15m +0.00/-0.16/26% | +0.08/-0.08/28% | +0.03/-0.13/27% | +0.04/-0.12/27% | +0.08/-0.08/27%  (n 57454) top-bottom XR train +0.14 test +0.05 | favoured fifth eras 3 -> -
+   54 names 1h  +0.09/-0.11/26% | +0.04/-0.15/27% | +0.13/-0.07/26% | +0.09/-0.10/26% | +0.13/-0.07/26%  (n 15000) top-bottom XR train -0.06 test +0.06 | favoured fifth eras 2 -> -
+   54 names 4h  +0.06/-0.12/28% | +0.21/+0.02/27% | +0.12/-0.06/26% | +0.12/-0.06/26% | +0.12/-0.07/26%  (n 4053) top-bottom XR train -0.15 test +0.19 | favoured fifth eras 1 -> -
+   54 names D   +0.37/+0.18/26% | -0.00/-0.19/24% | +0.15/-0.08/22% | +0.13/-0.10/23% | +0.17/-0.06/23%  (n 1396) top-bottom XR train -0.29 test -0.11 | favoured fifth eras 4 -> ok
+   946 names 1h -0.01/-0.21/26% | -0.03/-0.23/24% | -0.01/-0.21/24% | +0.04/-0.15/26% | +0.01/-0.18/26%  (n 9705) same direction as the 54 names: False
+   946 names D  -0.24/-0.52/20% | -0.22/-0.50/21% | +0.06/-0.21/24% | +0.09/-0.19/25% | -0.09/-0.37/20%  (n 1587) same direction as the 54 names: False
+   -> 54 names ok on 1/4 (D); out of sample same way 0/2 -> no
+
+  == MOM12
+   54 names 15m -0.07/-0.23/26% | -0.01/-0.19/26% | +0.07/-0.10/27% | +0.13/-0.04/28% | +0.12/-0.04/28%  (n 51540) top-bottom XR train +0.25 test +0.15 | favoured fifth eras 4 -> ok
+   54 names 1h  -0.12/-0.32/23% | +0.02/-0.19/25% | +0.16/-0.05/27% | +0.16/-0.05/28% | +0.22/+0.04/29%  (n 13849) top-bottom XR train +0.42 test +0.30 | favoured fifth eras 4 -> ok
+   54 names 4h  -0.22/-0.41/22% | -0.14/-0.33/23% | +0.27/+0.09/28% | +0.38/+0.18/29% | +0.38/+0.22/30%  (n 4242) top-bottom XR train +0.69 test +0.56 | favoured fifth eras 5 -> ok
+   54 names D   -0.17/-0.38/19% | -0.21/-0.43/20% | +0.34/+0.14/27% | +0.37/+0.15/25% | +0.18/-0.05/23%  (n 2291) top-bottom XR train +0.31 test +0.36 | favoured fifth eras 3 -> -
+   946 names 1h +0.00/-0.18/25% | -0.10/-0.31/24% | +0.03/-0.18/25% | +0.11/-0.10/26% | +0.01/-0.17/26%  (n 10896) same direction as the 54 names: True
+   946 names D  -0.31/-0.54/19% | -0.22/-0.50/18% | -0.06/-0.33/22% | +0.15/-0.13/25% | -0.02/-0.31/22%  (n 2676) same direction as the 54 names: True
+   -> 54 names ok on 3/4 (15m, 1h, 4h); out of sample same way 2/2 -> COUNTS
+
+  == RS3
+   54 names 15m +0.02/-0.14/26% | +0.03/-0.14/26% | +0.08/-0.09/27% | +0.07/-0.10/27% | +0.07/-0.09/28%  (n 56795) top-bottom XR train +0.01 test +0.07 | favoured fifth eras 5 -> ok
+   54 names 1h  +0.01/-0.17/26% | +0.08/-0.12/26% | +0.12/-0.09/25% | +0.14/-0.06/28% | +0.12/-0.08/27%  (n 15246) top-bottom XR train +0.04 test +0.14 | favoured fifth eras 4 -> ok
+   54 names 4h  -0.01/-0.18/27% | +0.08/-0.10/25% | +0.28/+0.09/28% | +0.09/-0.10/25% | +0.18/-0.02/27%  (n 4624) top-bottom XR train -0.03 test +0.29 | favoured fifth eras 1 -> -
+   54 names D   +0.01/-0.18/21% | +0.04/-0.16/24% | +0.29/+0.07/26% | -0.18/-0.41/20% | +0.20/-0.03/23%  (n 2554) top-bottom XR train +0.08 test +0.26 | favoured fifth eras 3 -> -
+   946 names 1h +0.11/-0.06/27% | +0.08/-0.11/25% | -0.01/-0.21/26% | -0.11/-0.32/24% | -0.03/-0.24/25%  (n 10916) same direction as the 54 names: False
+   946 names D  -0.20/-0.42/21% | +0.07/-0.19/24% | -0.13/-0.41/20% | -0.18/-0.49/20% | -0.05/-0.35/23%  (n 3252) same direction as the 54 names: True
+   -> 54 names ok on 2/4 (15m, 1h); out of sample same way 1/2 -> no

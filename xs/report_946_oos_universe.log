@@ -1,0 +1,32 @@
+946 OUT-OF-SAMPLE NAMES: 110 names not in the 54 (no ETFs); 14,168 real flips (1h 10,916, D 3,252); daily 2022-26, 1h 2024-02 to 2026-12
+
+(1) REAL vs NOISE: WIN | R (t)
+  1h long : WIN 25.6% vs 25.1% | R -0.062 vs -0.131 (t +1.5) | n 5,453 | real-minus-noise R by year: 2024 +0.10 ; 2025 +0.21 ; 2026 -0.10
+  1h short: WIN 25.2% vs 24.8% | R -0.312 vs -0.275 (t -0.9) | n 5,463 | real-minus-noise R by year: 2024 -0.10 ; 2025 -0.20 ; 2026 +0.19
+  D  long : WIN 21.9% vs 21.7% | R -0.213 vs -0.124 (t -1.2) | n 1,623 | real-minus-noise R by year: 2022 -0.89 ; 2023 +0.05 ; 2024 -0.05 ; 2025 -0.01 ; 2026 +0.26
+  D  short: WIN 21.7% vs 21.9% | R -0.527 vs -0.393 (t -2.3) | n 1,629 | real-minus-noise R by year: 2022 +0.20 ; 2023 -0.10 ; 2024 -0.37 ; 2025 -0.37 ; 2026 -0.03
+  PASS(1) longs beat noise on both timeframes: False
+
+(2) HTF AGREEMENT: n / WIN / R / XR, agree vs against
+  1h: agree 4,685/25%/-0.23/-0.03 vs against 6,231/26%/-0.15/+0.04 | by year XR agree-against: 2024 +0.01 ; 2025 -0.26 ; 2026 +0.07
+       long : agree 2,431/26%/-0.12R vs against 3,022/25%/-0.02R
+       short: agree 2,254/24%/-0.36R vs against 3,209/26%/-0.28R
+  D : agree 1,119/22%/-0.27/+0.00 vs against 1,527/21%/-0.43/-0.16 | by year XR agree-against: 2022 +nan ; 2023 +0.43 ; 2024 +0.45 ; 2025 -0.14 ; 2026 -0.06
+       long : agree 625/25%/-0.05R vs against 702/23%/-0.14R
+       short: agree 494/19%/-0.54R vs against 825/19%/-0.69R
+  PASS(2): D True, 1h False
+
+(3) TRANSFER: XR model fit on the 54 LSE names (2019-21), scoring the new names. Top fifth = above the 80th percentile of its LSE training predictions.
+  1h: top fifth n 2,252 (21% of flips) win 24.4% R -0.13 XR +0.02 peak 2.17 vs all 25.4% / -0.19 / +0.01 / 2.29 | corr(p, XR) +0.009
+       years (2 good): 2024 28%/-0.09R vs 27%/-0.17R ; 2025 27%/+0.11R vs 26%/-0.15R ; 2026 19%/-0.40R vs 24%/-0.23R -> no
+       long : top 2,078 24%/-0.14R vs all 5,453 26%/-0.06R
+       short: top 174 31%/+0.01R vs all 5,463 25%/-0.31R
+  D : top fifth n 851 (26% of flips) win 23.4% R -0.12 XR +0.07 peak 2.03 vs all 21.8% / -0.37 / -0.10 / 1.74 | corr(p, XR) +0.053
+       years (4 good): 2022 12%/-0.81R vs 24%/-0.41R ; 2023 32%/+0.22R vs 24%/-0.15R ; 2024 27%/+0.01R vs 22%/-0.36R ; 2025 24%/+0.21R vs 21%/-0.38R ; 2026 21%/-0.38R vs 17%/-0.61R -> OK
+       long : top 735 23%/-0.06R vs all 1,623 22%/-0.21R
+       short: top 116 23%/-0.46R vs all 1,629 22%/-0.53R
+  PASS(3): 1h False, D True
+
+(4) TIGHT-STOP FALLOUT real vs noise (stop-distance fifths, cuts from real): fallout real/noise | WIN real/noise
+  1h: 28%/28% 21%/19% | 24%/24% 21%/21% | 21%/20% 24%/24% | 18%/16% 28%/28% | 12%/12% 32%/33%
+  D : 31%/32% 15%/17% | 24%/26% 20%/18% | 26%/24% 20%/22% | 20%/22% 24%/24% | 14%/17% 29%/28%

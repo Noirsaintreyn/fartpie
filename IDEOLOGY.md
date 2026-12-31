@@ -7047,3 +7047,93 @@ This is a regime split (allowed). It is not a macro signal.
   - The EXP gate drops candidates that returned MORE than the ones kept (+0.36% vs +0.30%).
   - M1 GATE: Sharpe 1.62, maxDD -21.9%, 3/3 eras, but bootstrap P 75%, so it fails; and 19-21 is in-sample for M1.
   - Ordering by XR instead of RATIO hurts every time: the live learner's RATIO already holds what XR knows about these candidates, and more.
+### 948a RESULTS (log xs/report_948a_recovery.log): PASS 4/4. Long flips in broad weakness are the best long flips.
+- Long flips with BEARSHARE >= 50% vs < 30% (test years):
+  - 15m: 28% / -0.01R vs 26% / -0.11R
+  - 1h: 30% / +0.14R vs 23% / -0.18R (8 of 8 years)
+  - 4h: 33% / +0.39R vs 28% / +0.31R (5/5)
+  - D: 30% / +0.38R vs 21% / -0.08R (3/3)
+- By SPY weekly regime: long flips in weekly bear 32-37% win, +0.19 to +0.93R.
+- SHORTS are worst when breadth is already washed out. BEARSHARE >= 70%:
+  - 15m: 20% / -0.49R
+  - 1h: 15% / -0.75R
+  - 4h: 20% / -0.58R
+  - D: 12% / -0.93R
+  Shorting into a market where most names are already bear is the worst flip there is.
+- BEARSHARE >= 50% occurs on: 2018 36% of days, 2022 72%, 2025 29%, 2026 42%, 2021 6%, 2024 5%.
+
+## Report 945 (Dec 31 2026): breadth regime inside the books - DECLARED BEFORE RESULTS
+Uses 948a's BEARSHARE (54-name daily vectors, prior close). Missing after 2026-09-15 = the rule is off (base behaviour).
+- LIVE large-cap book (t713A, 6 slots, RATIO order). L1: skip new entries when BEARSHARE < 30% (the weakest long-flip bucket). PASS = the 740 verdict.
+- Daily high-prob book (936 A: W_O300 top fifth + VIX-relief gate, 6 slots).
+  - H1: also allow top-fifth flips on BEARSHARE >= 50% days when the VIX gate is closed.
+  - H2: VIX gate AND BEARSHARE >= 30%.
+  - H3: breadth only (top fifth on BEARSHARE >= 50% days).
+  - PASS = Sharpe above base, maxDD no worse, and >= 3 of 4 eras better on CAGR.
+### 945 RESULTS (log xs/report_945_breadth_books.log): FAIL on both books
+- LIVE book, L1 (skip when BEARSHARE < 30%): CAGR +24.8%, Sharpe 1.32 vs +33.7% / 1.56. The < 30% candidates still make money (+0.32% mean) and their slots go unused.
+  The 50-70% bucket has the best candidates (35.5% win, +0.64%).
+- Daily high-prob book (base Sharpe 0.95):
+  - H1: 0.87.
+  - H2: 0.93, maxDD -25.3% vs -27.5%, 3/4 eras, but Sharpe is lower, so it fails.
+  - H3: 0.63.
+### 946 RESULTS (log xs/report_946_oos_universe.log): mixed. The edge over noise depends on the universe.
+- 110 unseen names (mid/small caps, high-beta and meme names), daily 2022-26 and 1h 2024-26.
+- (1) FAIL. Longs do NOT beat noise: 1h R -0.06 vs -0.13 (t +1.5); D -0.21 vs -0.12 (t -1.2).
+  On these names a flip is about as good as a flip on noise. The 54-name long edge is partly the large-cap leaders' drift.
+- (2) HTF agreement holds on D (XR +0.00 vs -0.16 against; long R -0.05 vs -0.14), not on 1h.
+- (3) The transferred XR model works on D (top fifth R -0.12 vs -0.37 all; 4/5 years good; 2022 bad), not on 1h (corr 0.009).
+- (4) Tight-stop fallout is again identical to noise (1h 28% / 28%; D 31% / 32%). Mechanical, confirmed out of sample.
+### 947 RESULTS (log xs/report_947_persistence.log): model PASS 4/4, but the gain is real only on 1h
+- Only HTF_DIR_ER (the higher timeframe's signed 20-bar efficiency in the flip's direction) counts, on 15m and 1h (1h top-bottom XR train +0.16, test +0.28).
+  Hurst, VR2/8/16 and ER20 at the flip don't hold on two timeframes.
+- On D, low WEEKLY efficiency (a choppy weekly) gives the most XR: +0.56 vs -0.12. That's D only.
+- Model with HTF_DIR_ER, test top fifth vs 943e:
+  - 1h: R +0.17 vs +0.09, XR +0.34 vs +0.27, win 29.1% vs 28.4%
+  - 15m / 4h / D: +0.01 to +0.02R only
+### 948b RESULTS (log xs/report_948b_delay.log): entering 1-4 bars late does NOT lose the edge over noise
+- Raw R falls with delay: long 1h +0.12 (k0) -> +0.02 (k1); 4h +0.30 -> +0.25; D +0.29 -> +0.17. Noise falls by the same amount (1h -0.08 -> -0.18).
+- So the drop from a late entry is stop geometry (the original stop is further away), not lost edge.
+- Drift-neutral real-minus-noise R is flat or rising over k = 0..4 on 15m, 1h and 4h in both halves (4h: +0.17 -> +0.14 test). On D it holds at k 1-2.
+
+## Report 949 (Dec 31 2026): WHICH NAMES - name-level trend-friendliness - DECLARED BEFORE RESULTS
+Mechanism. 946 shows the edge over noise lives in some names (the 54 large-cap leaders) and not in others (the 110 high-beta names).
+If trend-friendliness is a persistent property of a stock (sustained institutional demand, momentum), then a name's PAST excess and its own momentum should predict its NEXT flips.
+Reads, at each flip:
+- NAME_XR: the name's mean XR over its flips on that timeframe whose exits are known, within the trailing 24 months (min 10 flips).
+- MOM12: the name's 12-1 month return at the prior close x side (does the flip go with the name's year trend).
+- RS3: the name's 3-month return minus SPY's (54 names) or the S&P 500's (946 names) x side.
+Tests on the 54-name regular-hours table (943e XR) and on the 946 out-of-sample names (D and 1h; MOM12 from 2023 there).
+COUNTS: the favoured fifth beats all flips on XR and R in both halves and >= 4 of 5 eras on >= 3 of 4 timeframes (54 names), AND the same direction on the 946 names for D and 1h.
+### 949 RESULTS (log xs/report_949_names.log): MOM12 COUNTS. NAME_XR and RS3 do not.
+- MOM12 = the flip goes WITH the name's own 12-1 month trend. Lowest vs highest fifth:
+  - 15m: XR -0.07 vs +0.12, R -0.23 vs -0.04
+  - 1h: -0.12 vs +0.22, R -0.32 vs +0.04, win 23% vs 29%
+  - 4h: -0.22 vs +0.38, R -0.41 vs +0.22, win 22% vs 30%; 5/5 eras
+  - D: -0.17 vs +0.18 (eras 3/5)
+  - Same direction on the 110 unseen names on 1h and D (D: -0.31 bottom vs +0.15 / -0.02 top two fifths).
+  - This is the classic 12-1 momentum effect showing up as which side of a flip to take. It also explains why the 54 leaders beat noise and the 110 names didn't.
+- NAME_XR (a name's own past excess) is not persistent: wrong direction out of sample.
+- RS3 (3-month relative strength) holds on 15m / 1h for the 54 names only.
+
+## Report 949b (Dec 31 2026): momentum and breadth into the books and the XR model - DECLARED BEFORE RESULTS
+- (1) LIVE book: skip candidates whose name's 12-1 month return at the prior close is < 0. PASS = the 740 verdict.
+- (2) Daily high-prob book: the same skip on top+VIX flips. PASS = Sharpe above base, maxDD no worse, >= 3 of 4 eras better.
+- (3) XR model: 943e features + HTF_DIR_ER (947) + MOM12 + BEARSHARE.
+  - 54 names: the test-years top fifth vs the 943e top fifth on R and XR, on >= 3 of 4 timeframes.
+  - Transfer to the 946 names (D, 1h), fit on 54 names 2019-21 with the computable features: top fifth vs all on R and XR on both timeframes.
+### 949b RESULTS (log xs/report_949b_mom_books.log)
+- (1) LIVE book, skipping names with a 12-1 return < 0: Sharpe 1.30 vs 1.56, CAGR +23.6% vs +33.7%. FAIL.
+  The live candidates with negative momentum still earn +0.27% (vs +0.32% positive).
+- (2) Daily high-prob book, momentum skip: Sharpe 0.62 vs 0.95. FAIL.
+- (3a) XR model + HTF_DIR_ER + MOM12 + BEARSHARE, 54 names: PASS 4/4. Test top fifth vs the 943e top fifth:
+  - 15m: R -0.00 vs -0.08, win 28.0% vs 26.8%
+  - 1h: +0.13 vs +0.09
+  - 4h: +0.27 vs +0.24
+  - D: +0.13 vs +0.12
+- (3b) Transfer: D ok (top R -0.09 vs -0.37 all), 1h no. FAIL 1/2.
+- Book-level conclusion so far (935, 936, 944, 945, 949b): the books' own learners (RATIO, W_O300) already hold what these overlays know about their candidates.
+  Gates just leave slots empty. The new findings improve DISCRETIONARY flip selection, not the books.
+### scan950 (xs/scan950_regime_now.log, Yahoo daily through the Dec 29 close)
+- BEARSHARE 56% (54-67% over the last 10 closes).
+- S&P 500 weekly vector: bull.

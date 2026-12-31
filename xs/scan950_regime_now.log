@@ -1,0 +1,17 @@
+BEARSHARE (share of 54 names with a bear daily vector), last 10 closes: 12-15 65%, 12-16 67%, 12-17 65%, 12-18 63%, 12-21 61%, 12-22 59%, 12-23 59%, 12-24 54%, 12-28 54%, 12-29 56%
+last bar dates: {Timestamp('2026-12-29 00:00:00'): 54}
+S&P 500 weekly vector, last 6 weeks: 11-27 bull, 12-04 bull, 12-11 bull, 12-18 bull, 12-25 bull, 01-01 bull
+  ORCL  12-1 month return -61% | daily vector bear | close 115.26 (12-29)
+  MSFT  12-1 month return +1% | daily vector bear | close 461.84 (12-29)
+  AAPL  12-1 month return +27% | daily vector bull | close 343.40 (12-29)
+  ANT   12-1 month return +nan% | daily vector bear | close 150.34 (12-29)
+  QQQ   12-1 month return +4% | daily vector bear | close 674.72 (12-29)
+  RKT   12-1 month return -25% | daily vector bull | close 15.22 (12-29)
+  W     12-1 month return -4% | daily vector bull | close 94.93 (12-29)
+  AFRM  12-1 month return -20% | daily vector bull | close 66.86 (12-29)
+  SNOW  12-1 month return +21% | daily vector bear | close 303.62 (12-29)
+  DDOG  12-1 month return +18% | daily vector bear | close 195.04 (12-29)
+  WDC   12-1 month return +48% | daily vector bear | close 350.88 (12-29)
+  WMT   12-1 month return +18% | daily vector bull | close 124.61 (12-29)
+  RIVN  12-1 month return -54% | daily vector bull | close 12.80 (12-29)
+  LULU  12-1 month return -66% | daily vector bear | close 97.78 (12-29)

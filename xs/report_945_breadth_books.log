@@ -1,0 +1,14 @@
+945 BREADTH REGIME IN THE BOOKS. BEARSHARE = share of the 54 names with a bear daily vector at the prior close.
+(1) LIVE large-cap book
+  LIVE                           trades  3751 win 33.1% | CAGR +33.7% Sharpe 1.56 maxDD -23.0% | 19-21 +48.1% 22-23 +20.7% 24-26 +31.7%
+   candidates by breadth bucket (all candidates, not just booked): <30% n 4741 win 31.7% mean +0.317% | 30-50% n 7791 win 31.7% mean +0.235% | 50-70% n 2530 win 35.5% mean +0.637% | >=70% n 1970 win 35.5% mean +0.120%
+  L1 skip when BEARSHARE < 30%   trades  2790 win 33.6% | CAGR +24.8% Sharpe 1.32 maxDD -22.6% | 19-21 +26.9% 22-23 +21.0% 24-26 +25.8% | eras 1/3 P 5% -> fail
+
+(2) DAILY high-prob book (W_O300 top fifth, 6 slots)
+  BASE: top + VIX relief         flips  1860 trades  176 win 34% | CAGR +16.4% Sharpe 0.95 maxDD -27.5% | eras 2018 -4.9% 19-21 +23.2% 22-23 +22.5% 24-26 +13.9%
+  H1: top + (VIX relief or BS>=50%) flips  2190 trades  201 win 33% | CAGR +16.5% Sharpe 0.87 maxDD -27.4% | eras 2018 -9.5% 19-21 +19.6% 22-23 +22.9% 24-26 +19.6%
+      eras better 2/4 -> fail
+  H2: top + VIX relief + BS>=30% flips  1465 trades  163 win 36% | CAGR +16.1% Sharpe 0.93 maxDD -25.3% | eras 2018 -3.1% 19-21 +17.2% 22-23 +28.1% 24-26 +14.6%
+      eras better 3/4 -> fail
+  H3: top + BS>=50%              flips  1038 trades  150 win 28% | CAGR +10.6% Sharpe 0.63 maxDD -27.3% | eras 2018 -11.4% 19-21 +8.1% 22-23 +9.0% 24-26 +23.7%
+      eras better 1/4 -> fail
