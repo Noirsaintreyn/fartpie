@@ -6802,3 +6802,22 @@ worst fifth must cut the fallout rate AND raise win rate and mean return of the 
 942 (Dec 30 2026, scan, no test): Dec 31 watchlist (xs/scan942_tomorrow.py + log): names within 0.6 ATR of a daily / 4h flip trigger or their own vector, scored by 940's latest model as if the setup fires
  (candle shape at the trigger set to typical), stop from a simulated minimal flip. None reach the top-fifth cut (0.52). Highest: RKT 4h bear flip 0.49, DDOG daily bull flip 0.44, W / AFRM daily bear
  flips 0.44, RIVN daily rej long / LULU 4h rej long 0.43, SNOW daily rej short 0.42, WDC daily bull flip 0.40. HH -> HL longs forming: RIVN D, CZR D, SMCI 4h, CHWY D, UAL D, GM 4h.
+
+## Report 943 (Dec 30 2026): REMODEL - treat a flip as a change-point decision, not a feature soup - DECLARED BEFORE RESULTS
+Rey: "find our problem and remodel it; chop -> I got entropy, jump -> I got volatility; use any mathematical / statistical model even if it isn't a market technique."
+Diagnosis. A flip asks one question: did the drift really change, or is price just noise crossing a level? That is sequential change-point detection (radar maneuver detection, process
+control), and the answer also depends on the stop: whether price reaches the target before the stop is a first-passage problem. Two gaps in what we used:
+ (a) Shannon entropy of binned returns ignores ORDER (shuffling the bars leaves it unchanged), so it measures fat tails, not chop. Chop is serial dependence: mean reversion vs persistence.
+ (b) Volatility mixes diffusion and jumps. A move made of one jump behaves differently from steady drift; they need to be split.
+New measures at each flip bar (window = the 60 bars before it on the flip's own timeframe, regular hours):
+ CHOP: VR4 = Lo-MacKinlay variance ratio (q=4; < 1 = mean-reverting) | AC1 = lag-1 return autocorrelation | PERM = Bandt-Pompe permutation entropy (order 3; ordinal, order-aware).
+ JUMP: JSHARE = (RV - bipower variation) / RV (Barndorff-Nielsen-Shephard jump share) | SEMI = signed realized semivariance (RS+ - RS-) / RV x direction | JZ = the flip bar's return over the local
+ bipower sigma x direction (Lee-Mykland-style: is the flip itself a jump?) | HAWKES = self-exciting jump intensity, sum of exp(-age/10) over past jump bars (|z| > 3) in the trade's direction.
+ CHANGE POINT: Bayesian online change-point detection (Adams-MacKay 2007) on returns scaled by the bipower sigma (hazard 1/100, Normal-mean prior): CP10 = P(a change point in the last 10 bars),
+ DRIFT = posterior drift of the current segment x direction.
+ DECISION: FPP = first-passage probability of drifted Brownian motion reaching +2 ATR before the vector stop, using DRIFT, the bipower sigma and the actual stop distance (closed form).
+Flips: 15m / 1h / 4h / daily, both sides, 55 LSE names 2018 to ~2026-09 (941 table rebuilt with these). Outcomes: FALLOUT, WIN, HIT2 (best move >= 2 ATR before the exit), peak, return.
+Baseline features for comparison = what we had: Shannon entropy 40, HAR ratio (RV week / month), DIST, FLIPBAR, PUSH12, EXT_EMA20, RANGE_POS.
+PASS: (1) old + new features (gradient boosting, fit 2019-21, tested 2018 + 2022+) raise test AUC for WIN or HIT2 by >= 0.01 on at least 3 of 4 timeframes, AND the new model's top fifth beats the old
+model's top fifth on WIN and mean return in both halves on those timeframes; (2) FPP must be calibrated on the test years (deciles: higher FPP -> higher realized target-before-stop rate, monotone
+within noise). Fifths tables shown for every new measure.
