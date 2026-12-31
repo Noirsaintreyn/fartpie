@@ -7171,3 +7171,11 @@ A BiLSTM reads only the window that ends at the flip bar, forwards and backwards
 - Train 2019-21, test 2018 + 2022+. Top fifth = above the 80th percentile of training predictions per timeframe.
 - Placebo: the same BiLSTM on XR shuffled within the training years.
 PASS: A or C's test top fifth beats B's top fifth on R and XR on >= 3 of 4 timeframes, and beats all flips in >= 4 of 5 eras on those timeframes.
+953 AMENDMENT (Dec 31 2026, before any 953 result; Rey: "maybe last 64 flips instead of bars"): add a FLIP-SEQUENCE arm.
+- A2: a BiLSTM over the name's last <= 64 PRIOR flips on that timeframe. Every prior flip's trade has ended by the current flip bar, because it exits at the next flip, so all outcomes are known with no lookahead.
+  - Per prior flip: same side as the current flip (+-1), R, XR, peak (MFE in ATR), log bars held, stop ATR, flip-bar size, WIN, log days before the current flip.
+  - Variable length with masking (packed sequences); min 8 prior flips.
+  - Same static inputs, training, early stopping, seeds and placebo as A.
+- C2: B + the A2 score (out-of-fold as for C). C3: B + both scores.
+Mechanism: whipsaw runs and trend runs may cluster per name, and a sequence of flip outcomes can show that where a single average (NAME_XR, 949) did not.
+The PASS rule applies to any of A, A2, C, C2, C3. With five arms the chance of a fluke pass is higher, so a pass must also hold in >= 4 of 5 eras, as declared.
