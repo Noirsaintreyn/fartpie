@@ -1,0 +1,22 @@
+(A) high-prob W_O300: 12,929 scored daily flips, 1,860 selected (top 20% + VIX relief)
+  flip entry (live rule) trades  176 win 34% | CAGR +16.4% Sharpe 0.95 maxDD -27.5% | eras 2018 -4.9% 19-21 +23.2% 22-23 +22.5% 24-26 +13.9%
+  E2p5 entry             trades  147 win 40% | CAGR +19.0% Sharpe 0.93 maxDD -29.8% | eras 2018 -8.2% 19-21 +5.1% 22-23 +9.0% 24-26 +57.4%
+      covers 53% of selected flips | eras better 1/4 -> no
+  E4 entry               trades  148 win 34% | CAGR +11.6% Sharpe 0.73 maxDD -20.8% | eras 2018 -10.7% 19-21 +16.4% 22-23 +9.6% 24-26 +16.7%
+      covers 60% of selected flips | eras better 1/4 -> no
+  S5 entry               trades  112 win 34% | CAGR +11.1% Sharpe 0.76 maxDD -25.2% | eras 2018 -13.0% 19-21 +12.3% 22-23 +12.6% 24-26 +18.6%
+      covers 17% of selected flips | eras better 1/4 -> no
+  S3 entry               trades  145 win 37% | CAGR +18.5% Sharpe 0.89 maxDD -34.2% | eras 2018 -7.6% 19-21 +14.7% 22-23 -2.8% 24-26 +53.2%
+      covers 46% of selected flips | eras better 1/4 -> no
+
+(B) big moves (expected-move R12 top fifth, large-cap 15m long flips): 10,922 of 51,948
+  check vs table pnl: corr 1.000, my mean +0.0042 vs table +0.0042
+  flip entry   n 10205 win 33.8% peak  2.16% hit+2% 52.0% ret +0.42%
+  E2p5         n  7127 win 33.9% peak  2.09% hit+2% 51.0% ret +0.32% | same flips at flip entry: win 48.2% peak  3.64% hit+2% 69.6% ret +1.49% -> no
+      train: win 34.6% ret +0.48% vs flip 33.7% +0.49% | test: win 33.5% ret +0.24% vs flip 33.8% +0.39%
+  E4           n  7573 win 34.9% peak  2.23% hit+2% 52.9% ret +0.37% | same flips at flip entry: win 45.2% peak  3.37% hit+2% 66.7% ret +1.26% -> no
+      train: win 35.7% ret +0.51% vs flip 33.7% +0.49% | test: win 34.5% ret +0.31% vs flip 33.8% +0.39%
+  S5           n  3551 win 34.9% peak  2.22% hit+2% 52.7% ret +0.29% | same flips at flip entry: win 53.7% peak  4.33% hit+2% 76.1% ret +2.07% -> no
+      train: win 36.6% ret +0.64% vs flip 33.7% +0.49% | test: win 34.1% ret +0.13% vs flip 33.8% +0.39%
+  S3           n  6897 win 34.6% peak  2.26% hit+2% 53.4% ret +0.37% | same flips at flip entry: win 48.8% peak  3.73% hit+2% 70.2% ret +1.57% -> no
+      train: win 35.9% ret +0.52% vs flip 33.7% +0.49% | test: win 34.0% ret +0.30% vs flip 33.8% +0.39%

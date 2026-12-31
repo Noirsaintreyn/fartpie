@@ -1,0 +1,18 @@
+(A) high-prob W_O300: 12,929 scored daily flips, 1,860 selected (top 20% + VIX relief)
+(after results, exploratory) high-prob selected flips, per-trade net by era: HL entry vs the SAME flips at flip entry
+  E2p5:
+         n  win_hl  net_hl  net_flip_same  win_flip_same
+era                                                     
+2018   143   0.294  -0.010          0.032          0.469
+19-21  314   0.389   0.045          0.125          0.567
+22-23  180   0.494   0.091          0.166          0.689
+24-26  345   0.435   0.101          0.189          0.641
+   24-26 top 5 HL trades: LITE 2025-06-06 +794.0%, WDC 2025-06-02 +769.0%, PLTR 2024-08-01 +534.2%, LRCX 2025-06-06 +240.3%, STX 2025-05-29 +206.0% | share of 24-26 total net from top 5: 73%
+  S3:
+         n  win_hl  net_hl  net_flip_same  win_flip_same
+era                                                     
+2018   121   0.314  -0.008          0.034          0.471
+19-21  268   0.425   0.064          0.153          0.627
+22-23  163   0.546   0.101          0.195          0.718
+24-26  307   0.397   0.095          0.204          0.687
+   24-26 top 5 HL trades: WDC 2025-06-02 +769.0%, LITE 2025-06-12 +751.8%, PLTR 2024-06-27 +555.8%, LRCX 2025-06-12 +220.6%, STX 2025-06-13 +184.0% | share of 24-26 total net from top 5: 85%

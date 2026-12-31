@@ -6720,3 +6720,9 @@ Rey: "my other algos: big moves, high prob, volatility on the flips, IV directio
 entries moved on DAILY bars; judged by CAGR / Sharpe / maxDD and the four eras vs the flip-entry book. (B) BIG MOVES: the expected-move model's large-cap 15m flips in the top fifth of R12
 (rolling 12 months, point in time; reports 833 / 839), per flip: win rate, then run (peak) and share reaching +2%, then return, flip entry vs the HL entries, by half (train 2019-21 / test 2018+22+).
 An entry HELPS an algo if it beats the flip entry on win rate AND (A) CAGR and Sharpe / (B) mean return, in both halves for (B) and in 3 of 4 eras for (A).
+936 RESULTS (xs/report_936_hl_other_algos.py + log, 936b log). (A) HIGH-PROB W_O300 book (flip entry reproduces 705: +16.4% / 0.95 / -27.5%): E2p5 +19.0% CAGR, win 40% vs 34%, but Sharpe 0.93,
+ maxDD -29.8%, better in 1 of 4 eras (24-26 +57.4% vs +13.9%; 19-21 +5.1% vs +23.2%; 22-23 +9.0% vs +22.5%); E4 +11.6%, S5 +11.1%, S3 +18.5% (also 1/4): all NO. 936b (exploratory): the 24-26 gain is
+ five runners caught by slot timing (LITE, WDC, PLTR, LRCX, STX = 73-85% of the era's HL net); per trade, the SAME flips paid more at the flip entry in every era (24-26 +18.9% vs +10.1%).
+ (B) BIG MOVES (R12 top fifth, 15m large caps; rebuild matches the table, corr 1.000): flip entry win 33.8%, peak 2.16%, +2% hit 52.0%, ret +0.42%; HL entries win 33.9-34.9%, peak 2.1-2.3%,
+ ret +0.29-0.37%; same flips at the flip entry win 45-54%, ret +1.3-2.1%: all NO (test-half return lower for every variant). Pattern across the live book, high-prob and big moves: the HL entry
+ only helps where nothing else filters the flips; any algo that picks flips at the flip loses the first leg by waiting. Not yet run: sub-$5 daily book, vol-vector and IV-vector overlays.
