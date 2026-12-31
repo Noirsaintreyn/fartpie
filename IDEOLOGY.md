@@ -7341,3 +7341,16 @@ Data:
 PASS, LONGS (shorts reported), per HTF x entry x exit:
 - real-minus-noise R > 0 with t >= 2, positive in both halves (QQQ), in 2022+ (SPY), and in the recent stock window;
 - BEATS B1 if its real-minus-noise R and mean return per trade exceed B1's, in the same periods.
+### 956 RESULTS (log xs/report_956_1h4h_5m.log): FAIL. No long arm has edge in all three samples (QQQ, SPY, recent stocks).
+- QQQ longs.
+  - Best: still B1, buying the rejection close: 1h +0.91R over noise (t 4.6, n 433), 4h +1.07R (t 2.6).
+  - 5m-entry arms: 1h E1H +0.72 (t 2.0), 1h E2 -> 15m ladder +1.42 (t 1.9, n 45).
+  - 4h E1H / E2H +1.09 / +0.92 (t 1.7-1.8), but test half negative (train +2.9 / +3.5, test -0.02 / -0.49).
+- SPY longs (2022+): 1h E2H +1.80R (t 2.0, n 25); 4h E1 -> 1h ladder +1.66R (t 2.2, n 27); 1h B1 +0.66R (t 2.6).
+- Recent stocks (Oct 16 - Dec 30 2026), longs.
+  - Only the quick exits on early entries beat noise: 1h E2L +0.46R (t 2.3), 1h E2 -> 15m +0.59R (t 2.4).
+  - Holding longer lost: 4h E2H -0.48R; 4h B1 -0.77R (t -4.2).
+- Shorts.
+  - Index 1h rejection shorts are the worst again: B1 -1.07 / -1.29R (t -7 / -10); E1H / E2H -0.7 to -1.3R.
+  - Recent STOCK 4h rejection shorts beat noise: B1 +0.46R (t 2.7); E2L +0.67R (t 2.4, 38% win, +1.03% per trade); E2 -> 1h ladder +0.83R (t 2.0); E2H +0.54R (t 2.4).
+  - That is the Oct-Dec weak tape (BEARSHARE 54-67%, below the 70% washout where 948a says shorts fail).
