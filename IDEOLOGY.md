@@ -7225,3 +7225,10 @@ PASS per HTF x {E1, E2} x {L, H}:
 - REAL EDGE: real-minus-noise R > 0 with t >= 3, real WIN >= noise WIN in both halves, and real-minus-noise R > 0 in >= 4 of the eras.
 - ADDS CONTEXT (L arms): real-minus-noise R above B0's in both halves.
 - EARLIER IS BETTER (H arms): real-minus-noise R AND points per trade above B1's in both halves.
+954 AMENDMENT (Dec 31 2026, before any result; Rey: "test on the stocks"): the universe is STOCKS. NQ / SPY are dropped.
+- (A) LONG-HISTORY stock test: the 54 names, 15m as the lower timeframe. 15m is the finest stock bar with 2018-2026 history.
+  HTF 1h / 4h / D / W are built from the same regular-hours 15m bars.
+  The noise twin mirrors the 15m bars and rebuilds every HTF from them (4 seeds). Halves, eras and the PASS rules are as declared; the 14-17 era drops out.
+- (B) RECENT 5m and 1m stock check: Yahoo 5m (last 60 days) and 1m (last ~28 days) for the universe2 stocks (ETFs dropped), through the Dec 30 close.
+  HTF 1h / 4h come from Yahoo 60m and D / W from Yahoo daily. The noise twin mirrors the lower-timeframe bars only (4 seeds).
+  - Too short for halves or eras, so it is judged on pooled real-minus-noise R (t >= 3) and on the same B0 / B1 comparisons.
