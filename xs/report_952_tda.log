@@ -1,0 +1,50 @@
+952 PERSISTENT HOMOLOGY on 80,949 flips (54 names, regular hours). Fifths cut from 2019-21. cells: XR / R / WIN
+Correlation with the order-based chop reads (all flips): H1_TOT~VR4 +0.01, H1_TOT~ENT40 +0.07, H1_TOT~PERM +0.04, H1_TOT_R~AC1 +0.03, H0_TOT~JSHARE -0.07
+  -- 15m (all flips XR +0.053)
+     H1_TOT     +0.06/-0.10/27% | +0.09/-0.07/27% | +0.06/-0.11/26% | +0.04/-0.12/27% | +0.01/-0.16/26%  fallout 20%->20% | top-bottom XR train -0.01 test -0.07 | favoured fifth eras 3/5 -> -
+     H1_MAX     +0.08/-0.08/28% | +0.05/-0.12/27% | +0.01/-0.15/26% | +0.04/-0.13/27% | +0.08/-0.08/27%  fallout 20%->20% | top-bottom XR train +0.03 test -0.00 | favoured fifth eras 3/5 -> -
+     H1_SQ      +0.07/-0.09/27% | +0.09/-0.08/27% | +0.02/-0.15/26% | +0.03/-0.14/27% | +0.06/-0.11/27%  fallout 19%->20% | top-bottom XR train +0.00 test -0.01 | favoured fifth eras 2/5 -> -
+     PENT1      +0.08/-0.08/27% | +0.06/-0.11/27% | +0.02/-0.14/27% | +0.07/-0.09/27% | +0.02/-0.14/26%  fallout 20%->20% | top-bottom XR train -0.03 test -0.07 | favoured fifth eras 4/5 -> COUNTS
+     H0_TOT     +0.08/-0.08/28% | +0.09/-0.08/27% | +0.06/-0.11/27% | +0.01/-0.16/26% | +0.02/-0.14/26%  fallout 20%->20% | top-bottom XR train -0.02 test -0.07 | favoured fifth eras 4/5 -> COUNTS
+     H1_TOT_R   +0.08/-0.08/27% | +0.08/-0.09/27% | +0.02/-0.14/27% | +0.05/-0.12/27% | +0.04/-0.13/27%  fallout 20%->20% | top-bottom XR train -0.04 test -0.05 | favoured fifth eras 4/5 -> COUNTS
+     PENT1_R    +0.09/-0.08/27% | +0.07/-0.10/27% | +0.03/-0.13/27% | +0.05/-0.11/27% | +0.02/-0.14/27%  fallout 20%->20% | top-bottom XR train +0.02 test -0.10 | favoured fifth eras 2/5 -> -
+     HTF_H1_TOT +0.04/-0.13/27% | +0.04/-0.13/27% | +0.03/-0.13/26% | +0.07/-0.10/27% | +0.07/-0.09/27%  fallout 20%->20% | top-bottom XR train -0.03 test +0.06 | favoured fifth eras 2/5 -> -
+  -- 1h (all flips XR +0.089)
+     H1_TOT     +0.03/-0.17/26% | +0.09/-0.11/26% | +0.15/-0.06/27% | +0.09/-0.11/26% | +0.10/-0.11/27%  fallout 19%->20% | top-bottom XR train +0.41 test -0.10 | favoured fifth eras 1/5 -> -
+     H1_MAX     +0.06/-0.14/26% | +0.04/-0.16/26% | +0.11/-0.10/26% | +0.16/-0.04/27% | +0.08/-0.13/26%  fallout 19%->21% | top-bottom XR train +0.23 test -0.09 | favoured fifth eras 2/5 -> -
+     H1_SQ      +0.03/-0.17/26% | +0.08/-0.11/27% | +0.11/-0.09/26% | +0.15/-0.06/27% | +0.09/-0.12/26%  fallout 19%->20% | top-bottom XR train +0.34 test -0.08 | favoured fifth eras 2/5 -> -
+     PENT1      +0.10/-0.11/25% | +0.07/-0.13/27% | +0.13/-0.07/27% | +0.06/-0.14/26% | +0.09/-0.11/26%  fallout 20%->20% | top-bottom XR train +0.04 test -0.04 | favoured fifth eras 2/5 -> -
+     H0_TOT     +0.09/-0.11/26% | +0.13/-0.07/27% | +0.02/-0.19/25% | +0.10/-0.10/27% | +0.10/-0.10/27%  fallout 19%->19% | top-bottom XR train +0.08 test -0.02 | favoured fifth eras 3/5 -> -
+     H1_TOT_R   +0.06/-0.14/26% | +0.10/-0.10/26% | +0.07/-0.13/27% | +0.13/-0.07/26% | +0.08/-0.12/27%  fallout 20%->20% | top-bottom XR train +0.23 test -0.09 | favoured fifth eras 3/5 -> -
+     PENT1_R    +0.05/-0.15/26% | +0.11/-0.08/27% | +0.13/-0.07/27% | +0.09/-0.11/26% | +0.06/-0.14/26%  fallout 20%->20% | top-bottom XR train +0.19 test -0.07 | favoured fifth eras 2/5 -> -
+     HTF_H1_TOT +0.13/-0.07/26% | +0.08/-0.12/26% | +0.13/-0.08/27% | +0.05/-0.15/26% | +0.07/-0.13/27%  fallout 20%->19% | top-bottom XR train -0.23 test +0.02 | favoured fifth eras 4/5 -> -
+  -- 4h (all flips XR +0.112)
+     H1_TOT     +0.02/-0.17/25% | +0.21/+0.03/27% | +0.07/-0.12/26% | +0.12/-0.06/27% | +0.15/-0.03/26%  fallout 22%->20% | top-bottom XR train +0.19 test +0.10 | favoured fifth eras 3/5 -> -
+     H1_MAX     +0.03/-0.16/25% | +0.16/-0.03/26% | +0.03/-0.15/24% | +0.15/-0.03/27% | +0.20/+0.02/29%  fallout 21%->18% | top-bottom XR train -0.22 test +0.36 | favoured fifth eras 2/5 -> -
+     H1_SQ      +0.07/-0.12/26% | -0.02/-0.21/24% | +0.17/-0.01/26% | +0.25/+0.07/28% | +0.10/-0.08/27%  fallout 21%->19% | top-bottom XR train -0.20 test +0.14 | favoured fifth eras 2/5 -> -
+     PENT1      +0.06/-0.13/26% | +0.15/-0.03/28% | +0.26/+0.08/29% | +0.12/-0.08/25% | -0.00/-0.19/23%  fallout 22%->19% | top-bottom XR train +0.21 test -0.21 | favoured fifth eras 2/5 -> -
+     H0_TOT     +0.06/-0.13/27% | +0.22/+0.04/26% | +0.02/-0.16/26% | +0.11/-0.08/27% | +0.17/-0.01/26%  fallout 22%->20% | top-bottom XR train +0.24 test +0.04 | favoured fifth eras 3/5 -> -
+     H1_TOT_R   +0.09/-0.09/27% | +0.12/-0.06/26% | +0.23/+0.05/28% | +0.12/-0.06/26% | +0.01/-0.17/25%  fallout 20%->19% | top-bottom XR train -0.13 test -0.05 | favoured fifth eras 2/5 -> -
+     PENT1_R    +0.23/+0.04/26% | +0.17/-0.01/27% | -0.04/-0.23/25% | +0.12/-0.06/26% | +0.09/-0.09/26%  fallout 21%->21% | top-bottom XR train -0.28 test -0.06 | favoured fifth eras 5/5 -> COUNTS
+     HTF_H1_TOT +0.03/-0.16/24% | +0.13/-0.06/25% | +0.13/-0.05/27% | +0.14/-0.04/27% | +0.14/-0.04/27%  fallout 20%->20% | top-bottom XR train +0.21 test +0.07 | favoured fifth eras 3/5 -> -
+  -- D (all flips XR +0.064)
+     H1_TOT     +0.10/-0.11/21% | -0.01/-0.23/20% | +0.15/-0.06/25% | +0.10/-0.12/24% | -0.00/-0.21/24%  fallout 25%->24% | top-bottom XR train +0.27 test -0.28 | favoured fifth eras 3/5 -> -
+     H1_MAX     -0.07/-0.29/21% | +0.19/-0.02/24% | +0.07/-0.15/22% | +0.12/-0.09/23% | +0.01/-0.21/24%  fallout 22%->25% | top-bottom XR train +0.14 test +0.08 | favoured fifth eras 2/5 -> -
+     H1_SQ      -0.05/-0.27/20% | +0.33/+0.13/24% | +0.02/-0.20/22% | +0.11/-0.11/23% | -0.03/-0.24/24%  fallout 24%->25% | top-bottom XR train +0.20 test -0.06 | favoured fifth eras 1/5 -> -
+     PENT1      +0.17/-0.04/22% | +0.13/-0.08/23% | -0.13/-0.35/21% | +0.19/-0.02/26% | -0.02/-0.23/22%  fallout 26%->22% | top-bottom XR train +0.17 test -0.35 | favoured fifth eras 2/5 -> -
+     H0_TOT     -0.10/-0.30/19% | +0.04/-0.18/22% | +0.21/-0.01/24% | +0.17/-0.06/24% | -0.03/-0.23/24%  fallout 26%->24% | top-bottom XR train +0.26 test -0.00 | favoured fifth eras 1/5 -> -
+     H1_TOT_R   +0.16/-0.06/22% | +0.10/-0.11/23% | +0.24/+0.03/26% | -0.08/-0.31/22% | -0.06/-0.27/22%  fallout 26%->23% | top-bottom XR train -0.33 test -0.14 | favoured fifth eras 3/5 -> -
+     PENT1_R    +0.14/-0.09/24% | +0.09/-0.12/23% | +0.17/-0.03/24% | -0.12/-0.34/21% | +0.04/-0.16/22%  fallout 22%->26% | top-bottom XR train -0.00 test -0.14 | favoured fifth eras 2/5 -> -
+     HTF_H1_TOT +0.01/-0.20/22% | -0.01/-0.22/21% | +0.11/-0.11/22% | +0.11/-0.11/25% | +0.09/-0.12/23%  fallout 24%->23% | top-bottom XR train +0.16 test +0.08 | favoured fifth eras 3/5 -> -
+  measures that count on >= 2 timeframes: none
+
+  MODEL: 949b features vs + counting topology measures (fit 2019-21). test-years top fifth: WIN / R / XR / peak (n) | eras R
+   15m 949b       28.0% / -0.00 / +0.15 / 2.31 (n 11208) | 18-19 -0.12 ; 22 -0.16 ; 23-24 +0.22 ; 25-26 -0.06
+   15m +topology  28.0% / -0.00 / +0.15 / 2.31 (n 11208) | 18-19 -0.12 ; 22 -0.16 ; 23-24 +0.22 ; 25-26 -0.06
+   1h  949b       29.1% / +0.13 / +0.30 / 2.66 (n 2742) | 18-19 -0.09 ; 22 -0.08 ; 23-24 +0.63 ; 25-26 +0.01
+   1h  +topology  29.1% / +0.13 / +0.30 / 2.66 (n 2742) | 18-19 -0.09 ; 22 -0.08 ; 23-24 +0.63 ; 25-26 +0.01
+   4h  949b       30.8% / +0.27 / +0.41 / 2.41 (n 733) | 18-19 -0.45 ; 22 -0.25 ; 23-24 +1.00 ; 25-26 +0.69
+   4h  +topology  30.8% / +0.27 / +0.41 / 2.41 (n 733) | 18-19 -0.45 ; 22 -0.25 ; 23-24 +1.00 ; 25-26 +0.69
+   D   949b       26.2% / +0.13 / +0.31 / 2.02 (n 450) | 18-19 -0.13 ; 22 -0.41 ; 23-24 +0.78 ; 25-26 -0.01
+   D   +topology  26.2% / +0.13 / +0.31 / 2.02 (n 450) | 18-19 -0.13 ; 22 -0.41 ; 23-24 +0.78 ; 25-26 -0.01
+  PASS(model): better on 0/4 -> FAIL

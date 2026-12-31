@@ -7179,3 +7179,23 @@ PASS: A or C's test top fifth beats B's top fifth on R and XR on >= 3 of 4 timef
 - C2: B + the A2 score (out-of-fold as for C). C3: B + both scores.
 Mechanism: whipsaw runs and trend runs may cluster per name, and a sequence of flip outcomes can show that where a single average (NAME_XR, 949) did not.
 The PASS rule applies to any of A, A2, C, C2, C3. With five arms the chance of a fluke pass is higher, so a pass must also hold in >= 4 of 5 eras, as declared.
+### 952 RESULTS (log xs/report_952_tda.log): FAIL
+- The topology reads are new information: their Spearman correlation with VR4, ENT40, PERM, AC1 and JSHARE is |0.01-0.07|.
+- But they don't predict excess. Nothing counts on two timeframes.
+  - Single-timeframe passes: 15m PENT1, H0_TOT and H1_TOT_R (fewer or less persistent loops -> XR +0.08 vs +0.02, a small edge); 4h PENT1_R.
+  - Fallout is flat (20% -> 20%) across every loop measure. The pre-flip loop structure is unrelated to whether a flip falls out.
+- The model is unchanged (no counting measure to add) -> FAIL.
+### 953 RESULTS (logs xs/report_953_bilstm.log, xs/report_953b_geometry_check.log): FAIL on all five arms (0 of 4 timeframes each)
+- Neither BiLSTM finds excess beyond the 949b boosting model.
+  - Test correlation with XR: bars 0.007 / 0.026 / 0.037 / 0.075; flips 0.009 / 0.020 / 0.030 / 0.048; B 0.025 / 0.058 / 0.046 / 0.069.
+  - Validation loss is barely better than the shuffled-target placebo (bars 1.241 vs 1.248; flips 1.236-1.239 vs 1.248).
+- The nets' top fifths DO have higher win and peak:
+  - 15m: win 34% vs 28% (B), peak 3.3 vs 2.3 ATR
+  - 1h flips: 34% vs 29%, peak 3.6 vs 2.7, R +0.14 vs +0.14
+  - 4h flips: 38% vs 31%
+- That is stop geometry, not edge: their median stop is about 3 ATR vs 1.6 for B, with a bigger flip bar.
+  - The noise twin expects -0.02R from those flips on pure noise, vs -0.15R for B's picks.
+  - Their XR is lower than B's on every timeframe (1h +0.17 vs +0.31).
+- Stacking the scores into B (C, C2, C3) changes nothing (1h C +0.13R vs B +0.13R).
+- Rey's flip-sequence arm (A2) was the better net on 1h and 4h, but it still loses to B on XR.
+- Reading: the information is in CONTEXT (momentum side, breadth, HTF), not in the shape of the last 64 bars or the outcomes of the last 64 flips.
