@@ -6782,3 +6782,13 @@ last 20 bars vs its 100-bar median, and where options exist (38 ThetaData names 
  Plain fifths (2018+): flip-bar range / daily ATR is the strongest single read, BIG 32% -> 50% (long) and 28% -> 44% (short), WIN 18% -> 27% / 15% -> 22%; vol expanding vs its month (RV day / month)
  BIG 38% -> 45% / 32% -> 39%; the event timeframe's own vol waking up WIN 20% -> 25% / 13% -> 19%. IV covers only 13% of events (38 names, to Oct 2026): noisy. Today's 26 events: all with vol
  contracting vs the month, none in the top fifth (SNOW daily rej short 0.43, MRVL 0.42, PINS 0.40; AAPL 4h short 0.20).
+
+## Report 941 (Dec 30 2026): how many setups a day, and which flips "fall out" (flips at the edge / after a big push) - DECLARED BEFORE RESULTS
+Rey: "how many trades a day? A lot of flips are at the edge or after a big push; we need to decide better flips that won't just fall out."
+(1) Setups a day: 940's M1 top fifth (trained 2019-21), counted per trading day in 2023-26, by timeframe and side, vs all events.
+(2) FALLOUT = the flip loses AND its best move before the vector exit is < 0.5 ATR of its own timeframe (it never worked). 15m / 1h / 4h flips, both sides, 55 LSE names, regular hours, 2018 to ~2026-09.
+Edge reads at the flip close (signed by direction, in the flip timeframe's ATR unless noted): PUSH12 (12-bar move into the flip) | DIST (flip close to the new vector = stop distance) |
+EXT_EMA20 (close minus EMA20) | EXT_DVEC (close minus the DAILY vector, daily ATR) | RANGE_POS (close's place in the last 40-bar range, 1 = at the edge in the trade's direction) |
+WAVE_LEFT (median best extension above the vector over the last 10 same-side phases minus the flip's extension now) | FLIPBAR (flip-bar range / ATR) | EXT_VWAP (close minus session VWAP).
+Shown: fallout %, then win rate, peak, return by fifth (cuts from 2019-21), long and short, both halves. Then a skip model (logistic on the eight reads, fit 2019-21, tested 2018 + 2022+): skipping its
+worst fifth must cut the fallout rate AND raise win rate and mean return of the flips kept, in both halves and on 4 of 5 eras, to count.
