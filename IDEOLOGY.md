@@ -7483,3 +7483,30 @@ PASS, per sample x exit:
   - By year: 2023 -0.07, 2024 -0.31, 2025 +0.04, 2026 +0.65. Deeper distress is not better (12-1 <= -50%: R -0.33).
 - Reading: shorts only pay in bear-tape years (2022, 2026). It is the regime, not the name's distress.
   Lead for a declared regime-split test (breadth 50-70%, per 948a): shorts were worst at >= 70%.
+
+## Report 963 (Dec 31 2026): tighter stop-outs for the 5m-long / 4h-hold trade - DECLARED BEFORE RESULTS
+Rey: "do 1h or 4h stop-outs, that NVDA was horrifying". Same trades as 961: every 5m long flip on the 57 stocks (LSE 5m 2018-2026), with the ALIGN (above 4h EMA100) subset reported too.
+Exits (vector-based):
+- X1 LAD-4h (the 961 rule): 5m flip-back until the 4h aligns, then the 4h vector flip at its 4h close.
+- X2 LAD-4h FAST: as X1, but once the 4h is aligned, exit at the first 5m CLOSE beyond the 4h flip line (lv4 - 0.35 ATR4) instead of waiting for the 4h candle to close.
+- X3 LAD-1h: 5m flip-back until the 1h aligns, then the 1h vector flip (a 1h stop-out).
+- X4 4h TARGET, 1h STOP: as X1, but once the 1h has aligned, a 5m close beyond the 1h flip line also exits, whichever comes first.
+Per exit: real-minus-noise R (4 mirrored seeds), mean return, worst 5% trade, median adverse excursion (MAE %), median hold.
+PASS for an exit vs X1 (longs):
+- the worst-5% trade and the median MAE are better than X1's in both halves;
+- AND real-minus-noise R stays > 0 with t >= 3 in both halves;
+- AND the mean return is at least 70% of X1's in both halves.
+
+## Report 964 (Dec 31 2026): a multi-timeframe TREE over vector states - DECLARED BEFORE RESULTS
+Rey: "this is how we use a tree for a multi time frame signal".
+Features at each 5m long flip, using the last COMPLETED bar of each timeframe:
+- for 15m / 1h / 4h / D / W: regime, signed distance to that timeframe's flip line in its ATRs, log bars since its last flip;
+- for 1h / 4h / D and EMA 100 / 200: distance to the EMA in that timeframe's ATRs;
+- for 1h / 4h / D / W: zone-tag flag in the current bar (the 954 E2 condition);
+- 5m stop ATR, flip-bar size, ATR %, time of day, daily 12-1 momentum.
+Target: XR (real R minus the noise twin's expected R given 5m geometry) under X1 and under the 963 winner if one passes.
+Models, fit 2019-21, tested on 2018 + 2022+:
+- (i) a depth-3 decision tree, printed as rules;
+- (ii) gradient boosting (depth 3, the 938 settings).
+PASS: the test-years top fifth (the cut from training predictions) beats the simple ALIGN rule (above the 4h EMA100) on XR AND R in both halves and in >= 4 of 5 eras.
+The pass is judged against ALIGN, not against all flips.
