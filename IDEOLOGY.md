@@ -7581,3 +7581,14 @@ Also PULLBACK + the 964c 4h-room condition (price > 0.34 4h-ATR above the 4h lin
 Report by era, exits X1 and X2: win, return, XRF, worst 5%, hold, and the number of distinct stock-weeks (entries cluster inside one pullback).
 Compared with the 964c rule and with ALIGN.
 PASS (exploratory) if PULLBACK beats the 964c rule on win AND return in >= 4 of 5 eras (eras with n >= 30).
+### 965f RESULTS (log xs/report_965f.log): PULLBACK PASSES (exploratory), 4/5 eras vs the 964c rule on win AND return, both exits.
+- Share of 5m long flips: 2.1%. The weekly vector is not live in 2018 (warm-up), so its test years are 2022+ and its 18-19 era is 2019 only.
+- X1: train win 44% +2.75% (344 stock-weeks); test win 43% +3.67%, median -1.5%, worst 5% -7.7%, about 24 days (435 stock-weeks).
+  - 964c rule test: 36%, +1.75%.
+  - With 15m also bull: test 45%, +4.12%; with 15m bear: 38%, +2.70%. Adding the 4h-room condition changes nothing (it is nearly always met).
+- X2: test 43%, +3.23%, worst 5% -7.0%.
+- Eras X1 (win / return): 18-19 49% / +2.54%; 20-21 40% / +2.96% (the rule was better here); 22 34% / -0.80%; 23-24 48% / +4.13%; 25-26 41% / +5.15%.
+- One entry per stock-week, 2022+ X1: PULLBACK 39%, +2.88% (n 435) vs the rule 35%, +1.84% (n 3063).
+  - By year, PULLBACK vs the rule: 2019 +2.0 vs +1.3; 2020 +4.9 vs +5.1; 2021 -0.2 vs +2.6; 2022 -1.7 vs -1.7; 2023 +5.1 vs +3.8; 2024 +2.0 vs +1.6; 2025 +5.9 vs +3.2; 2026 -0.4 vs +0.4.
+  - Lumpier than the rule: it lost in 2021, 2022 and 2026.
+- By stock (test, first entry per week): 60% of 40 names have a positive mean (X1), 70% (X2).
