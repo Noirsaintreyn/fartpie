@@ -8149,3 +8149,19 @@ Conditional reads for the CURRENT leg (no pass bar):
 - given the weeks elapsed and the drop so far, the distribution of the REMAINING downside;
 - weekly-bear events where the daily vector had already flipped back bull (today's state) vs not.
 Reported by era (pre-2000, 2000-09, 2010-19, 2020+). Small samples are stated as such.
+### 983 RESULTS (log xs/report_983.log): a weekly bear flip's further downside is modest and two-sided on average (bimodal). Most come late, after the damage.
+Downside from the flip close to the low, before the weekly flips back bull:
+- NDX (12 closed legs since 1985): median 9.9% (1.96 weekly ATR); quartiles 2.7% / 9.9% / 16.3%; 90th percentile 37.7%. Low after a median 5 weeks; the weekly flips back bull after a median 20.
+- Pooled indexes (72 closed legs): median 5.3% (1.32 ATR); quartiles 1.2% / 5.3% / 13.6%; 90th percentile 29.0%. Reach -5% 51%, -10% 38%, -20% 19%. Low after a median 2 weeks; exit after 12.
+- At the weekly bull-flip exit, price is usually ABOVE the bear-flip close (median +6.9% pooled, +8.7% NDX; below it in only 8-11%).
+  - Shorting a weekly bear flip to the vector exit has historically lost money; the downside comes early.
+- Big legs are the bear markets: NDX 2008 39.1%, 2022 25.5%, 2000-02.
+CURRENT LEG (QQQ):
+- Flipped the week of Nov 16 2026 at 608.45, after a fall from about 762 (early Oct).
+- The low so far is the flip area (607.74); it rebounded to 680.84 (Dec 24); Dec 31 close 662.52.
+- The weekly bull trigger is about 693.4 (line 681.58). The daily vector is bear at the Dec 31 close.
+- Legs still bear after 5 weeks, with the daily bear at that stage, from that week's close:
+  - NDX n 6: remaining downside median 8.9% (75th percentile 20.2%), more than 5% further in 83%, about 24 weeks left.
+  - Pooled n 42: median 6.8% (75th percentile 15.8%), more than 5% further in 60%, about 16 weeks left, return to exit +7.0%.
+- Applied to the Dec 21 weekly close 680.84: pooled median about 634.5 QQQ (NDX about 26,100); NDX-only median about 620; 75th percentile about 573 (pooled) / 543 (NDX).
+- Small samples; the distribution is bimodal (most legs end with little more, a minority become bear markets).

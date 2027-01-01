@@ -1,0 +1,52 @@
+983 EXPECTED MOVE OF WEEKLY BEAR FLIPS (weekly bars from daily; the same vector; completed weeks through the week of Dec 21 2026)
+
+  NASDAQ-100 (^NDX, 1985+): 13 weekly bear flips (12 closed)
+    downside run to the low (before the weekly flips back bull): median 9.9% (mean 16.0%); in weekly ATRs median 1.96 (mean 2.42)
+    quartiles: 25% 2.7% | 50% 9.9% | 75% 16.3% | 90% 37.7%
+    reach: 1 ATR 58%, 2 ATR 50%, 3 ATR 33% | -5% 58%, -10% 50%, -20% 25%
+    weeks to the low: median 5 | weeks until the weekly flips back bull: median 20 (25% 5, 75% 42)
+    return at the bull-flip exit close: median +8.7% (share below the flip close 8%); biggest counter-rally before the low: median +4.5%
+    by era (n / median run / median ATRs / reach 2 ATR): pre-2000 3 / 12.1% / 2.08 / 67% ; 2000-09 5 / 9.6% / 3.04 / 60% ; 2010-19 1 / 0.0% / 0.00 / 0% ; 2020+ 3 / 3.2% / 0.48 / 33%
+
+  QQQ (1999+): 10 weekly bear flips (9 closed)
+    downside run to the low (before the weekly flips back bull): median 4.4% (mean 17.8%); in weekly ATRs median 0.83 (mean 2.43)
+    quartiles: 25% 1.2% | 50% 4.4% | 75% 25.5% | 90% 46.3%
+    reach: 1 ATR 44%, 2 ATR 44%, 3 ATR 44% | -5% 44%, -10% 33%, -20% 33%
+    weeks to the low: median 3 | weeks until the weekly flips back bull: median 8 (25% 4, 75% 59)
+    return at the bull-flip exit close: median +7.1% (share below the flip close 11%); biggest counter-rally before the low: median +4.5%
+    by era (n / median run / median ATRs / reach 2 ATR): 2000-09 5 / 9.7% / 3.00 / 60% ; 2010-19 1 / -0.1% / -0.01 / 0% ; 2020+ 3 / 3.4% / 0.51 / 33%
+
+  POOLED indexes (NDX, S&P 500, Dow, Russell 2000): 73 weekly bear flips (72 closed)
+    downside run to the low (before the weekly flips back bull): median 5.3% (mean 11.2%); in weekly ATRs median 1.32 (mean 2.55)
+    quartiles: 25% 1.2% | 50% 5.3% | 75% 13.6% | 90% 29.0%
+    reach: 1 ATR 56%, 2 ATR 44%, 3 ATR 31% | -5% 51%, -10% 38%, -20% 19%
+    weeks to the low: median 2 | weeks until the weekly flips back bull: median 12 (25% 5, 75% 29)
+    return at the bull-flip exit close: median +6.9% (share below the flip close 11%); biggest counter-rally before the low: median +3.3%
+    by era (n / median run / median ATRs / reach 2 ATR): pre-2000 22 / 5.6% / 1.75 / 41% ; 2000-09 21 / 6.6% / 1.18 / 48% ; 2010-19 14 / 3.1% / 0.88 / 36% ; 2020+ 15 / 7.9% / 2.14 / 53%
+
+  every NDX weekly bear flip since 2008 (flip week, run, ATRs, weeks to low, weeks to exit, return at exit):
+    2008-02-25 run  4.4% ( 0.8 ATR) low after  3 wk, exit after   5 wk, at exit   +6.9%
+    2008-09-22 run 39.1% ( 6.7 ATR) low after  8 wk, exit after  59 wk, at exit   +7.0%
+    2011-08-15 run  0.0% ( 0.0 ATR) low after  1 wk, exit after   4 wk, at exit  +13.1%
+    2020-03-16 run  3.2% ( 0.5 ATR) low after  1 wk, exit after   3 wk, at exit  +17.8%
+    2022-02-14 run 25.5% ( 5.2 ATR) low after 34 wk, exit after  66 wk, at exit   +2.1%
+    2026-03-23 run  1.3% ( 0.3 ATR) low after  1 wk, exit after   3 wk, at exit  +15.3%
+    2026-11-16 run  0.2% ( 0.0 ATR) low after  1 wk, exit after   open, at exit     n/a
+
+  CURRENT QQQ weekly bear leg: flipped the week of 2026-11-16 at 608.45; 5 weeks completed; low so far 607.74 (0.1%, 0.02 ATR); last weekly close 680.84 (+11.9%); weekly ATR at the flip 33.90
+    daily vector now: bear
+    [NDX] legs still bear after 5 weeks: 8 (67% of closed legs). From that week's close: remaining downside median 8.9% (75% 25.1%), 1.70 ATR; weeks left median 26; return to the exit median +9.7%
+      daily vector bear at that stage: n 6, remaining downside median 8.9% (75% 20.2%), more than 5% further: 83%, weeks left median 24, return to exit +14.0%
+      daily vector BULL (like now) at that stage: n 2, remaining downside median 17.2% (75% 23.2%), more than 5% further: 100%, weeks left median 42, return to exit +3.9%
+    [pooled] legs still bear after 5 weeks: 52 (72% of closed legs). From that week's close: remaining downside median 5.7% (75% 15.6%), 1.34 ATR; weeks left median 15; return to the exit median +5.9%
+      daily vector bear at that stage: n 42, remaining downside median 6.8% (75% 15.8%), more than 5% further: 60%, weeks left median 16, return to exit +7.0%
+      daily vector BULL (like now) at that stage: n 10, remaining downside median 4.5% (75% 8.7%), more than 5% further: 50%, weeks left median 10, return to exit +2.5%
+
+  CURRENT IDX_NDX weekly bear leg: flipped the week of 2026-11-16 at 25028.98; 5 weeks completed; low so far 24970.66 (0.2%, 0.04 ATR); last weekly close 28003.51 (+11.9%); weekly ATR at the flip 1391.27
+    daily vector now: bear
+    [NDX] legs still bear after 5 weeks: 8 (67% of closed legs). From that week's close: remaining downside median 8.9% (75% 25.1%), 1.70 ATR; weeks left median 26; return to the exit median +9.7%
+      daily vector bear at that stage: n 6, remaining downside median 8.9% (75% 20.2%), more than 5% further: 83%, weeks left median 24, return to exit +14.0%
+      daily vector BULL (like now) at that stage: n 2, remaining downside median 17.2% (75% 23.2%), more than 5% further: 100%, weeks left median 42, return to exit +3.9%
+    [pooled] legs still bear after 5 weeks: 52 (72% of closed legs). From that week's close: remaining downside median 5.7% (75% 15.6%), 1.34 ATR; weeks left median 15; return to the exit median +5.9%
+      daily vector bear at that stage: n 42, remaining downside median 6.8% (75% 15.8%), more than 5% further: 60%, weeks left median 16, return to exit +7.0%
+      daily vector BULL (like now) at that stage: n 10, remaining downside median 4.5% (75% 8.7%), more than 5% further: 50%, weeks left median 10, return to exit +2.5%
