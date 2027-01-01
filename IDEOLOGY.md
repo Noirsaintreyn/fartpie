@@ -7927,3 +7927,11 @@ Base: win 39%, peak +6.0%, +2.17%, log +1.55%, worst 5% -8.3%, big-loss 10.0%.
 - Also combined with H2 (SPY daily bear-flip exit, whichever comes first).
 - PASS: big-loss rate lower AND mean log return not lower than the RTH exit, in both periods and >= 4 of 5 eras.
 - Reported: win, median peak, mean, worst 5%, and how many exits fill in extended hours (entry time vs the exit bar's clock time).
+### 974e RESULTS + A LOOK-AHEAD BUG FOUND IN 974d H6 (a) (logs xs/report_974e.log [invalid], xs/report_974e_fixed.log)
+BUG: build_974d_eth (a) priced exits on the RTH bars. When the extended-hours 4h vector flipped on a pre-market or after-hours bar, the exit was mapped to the last RTH bar BEFORE that bar, an exit before the move that caused it.
+- So the 974d H6 (a) and first 974e numbers (big-loss 10% -> 2-3% at little cost) are INVALID. The "0% of exits fill in extended hours" line exposed it.
+CORRECTED (exit at the flipping extended-hours bar's close, or at the next RTH bar), on the RTH tree's trades:
+- big-loss 3.5-3.9% vs 10.0%; worst 5% -5.8% to -5.9% vs -8.3%;
+- BUT log return +0.70% to +0.82% vs +1.55%, win 35-36% vs 39%, peak +2.8% vs +6.0% -> FAIL (2/5 eras).
+- The extended-hours 4h flips far more often (it sees after-hours noise), so it is a much tighter stop: it cuts both tails. Not an edge. The RTH fast exit X2 is the milder dial (big 7.6%, log +1.50%).
+- 974d H6 (b) (entries from the extended-hours 5m vector) priced on extended-hours bars, so it had no such bug; it fails on its own.

@@ -2,7 +2,7 @@
 import sys, glob, os, numpy as np, pandas as pd, warnings; warnings.filterwarnings('ignore'); sys.path.insert(0, '/home/claude/fartpie/xs')
 from multiprocessing import Pool
 import report_954_htf_rej_ltf as M, report_957_stock_5m as SM, build_966_967 as BD
-VAR = sys.argv[1]; P = f'/home/claude/data938/b974{VAR}parts'; OUT = f'/home/claude/data938/b974{VAR}.pkl'
+VAR = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ('a', 'b') else 'a'; P = f'/home/claude/data938/b974{VAR}parts'; OUT = f'/home/claude/data938/b974{VAR}.pkl'
 def load_eth(f):
     b = pd.read_parquet(f); b['t'] = pd.to_datetime(b.datetime, utc=True).dt.tz_convert('America/New_York').dt.tz_localize(None)
     b = b.drop_duplicates('t').set_index('t').sort_index()[['open', 'high', 'low', 'close', 'volume']]; b['volume'] = b.volume.fillna(0)

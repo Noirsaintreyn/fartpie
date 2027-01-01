@@ -1,0 +1,15 @@
+974e CORRECTED (no look-ahead): 22,585 RTH-tree trades. Exit kinds: ext 4h flip 82%, 5m flip-back 17%, open 0%; ext-hours 4h exits that flip on a bar closing outside RTH: 52%
+  RTH X1 (current)                               all win  39% peak +6.04% mean +2.17% log +1.55% worst5%  -8.3% big 10.0%
+                                                 2018-21 win  43% peak +7.00% mean +2.39% log +1.82% worst5%  -8.5% big 10.3%
+                                                 2022+   win  35% peak +5.08% mean +1.95% log +1.28% worst5%  -8.1% big  9.8%
+                                                 eras: 18-19 big 9.4% log +0.55% ; 20-21 big 10.9% log +2.84% ; 22 big 14.3% log -1.65% ; 23-24 big 7.2% log +1.76% ; 25-26 big 11.9% log +1.62%
+  ETH 4h exit, fill at the ext-hours bar close   all win  35% peak +2.82% mean +0.95% log +0.70% worst5%  -5.8% big  3.5%
+                                                 2018-21 win  38% peak +3.33% mean +1.44% log +1.12% worst5%  -5.6% big  3.2%
+                                                 2022+   win  32% peak +2.39% mean +0.48% log +0.29% worst5%  -5.9% big  3.8%
+                                                 eras: 18-19 big 3.4% log +0.86% ; 20-21 big 3.1% log +1.33% ; 22 big 6.2% log -0.37% ; 23-24 big 2.3% log +0.64% ; 25-26 big 5.3% log +0.00%
+  ETH 4h exit, fill at the next RTH bar          all win  36% peak +2.82% mean +1.09% log +0.82% worst5%  -5.9% big  3.9%
+                                                 2018-21 win  40% peak +3.33% mean +1.60% log +1.27% worst5%  -5.9% big  4.0%
+                                                 2022+   win  33% peak +2.39% mean +0.60% log +0.40% worst5%  -5.9% big  3.9%
+                                                 eras: 18-19 big 4.0% log +0.91% ; 20-21 big 4.0% log +1.55% ; 22 big 6.8% log -0.38% ; 23-24 big 2.2% log +0.77% ; 25-26 big 5.3% log +0.12%
+  ETH 4h exit, fill at the ext-hours bar close vs RTH X1: fail (eras 2/5)
+  ETH 4h exit, fill at the next RTH bar vs RTH X1: fail (eras 2/5)
