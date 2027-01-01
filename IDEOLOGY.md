@@ -7948,3 +7948,14 @@ Variants:
 - X2 (fast 4h-line exit) + SPY daily, whichever comes first.
 PASS (974c exit bar): big-loss rate (<= -6.44%) lower AND mean log return not lower than the base X1, in both periods and >= 4 of 5 eras.
 Also ranked against SPY daily. 11 variants tested, so a single narrow pass could be luck.
+### 975 RESULTS (log xs/report_975.log): SPY DAILY is still the only pass. Faster market exits are tighter stops; QQQ and sector ETFs do not beat SPY.
+All years (big-loss / log / win), base X1 10.0% / +1.55% / 39%:
+- SPY D 9.0% / +1.70% / 40%, PASS 5/5.
+- SPY 4h 7.6% / +1.09% / 40% (2/5); SPY 1h 4.9% / +0.98% / 44% (2/5; triggers on 59% of trades, a tight stop).
+- QQQ-for-tech: D 8.9% / +1.55% (3/5); 4h 7.9% / +1.00%; 1h 5.0% / +0.83%.
+- QQQ-all: D 8.6% / +1.45% (3/5); 4h 8.0% / +1.32%; 1h 5.4% / +0.51%.
+- Sector ETF D 8.8% / +1.40% (3/5; log lower in 2018-21).
+- X2 + SPY D: 7.0% / +1.63% / 39%, worst 5% -7.1%, NEAR MISS 4/5 eras.
+  - 2018-21 big 7.1% vs 10.3%, log +2.04% vs +1.82%.
+  - 2022+ big 6.8% vs 9.8%, but log +1.23% vs +1.28% (fails by 0.05); 25-26 log +0.91% vs +1.62%.
+  - Best tail cut at about the same overall return; a dial choice vs X1 + SPY D.

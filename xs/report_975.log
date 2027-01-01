@@ -1,0 +1,58 @@
+975 MARKET-BREAK EXIT by timeframe / benchmark, 22,585 tree trades. Base X1: 2018-21 win  43% peak +7.00% mean +2.39% log +1.82% worst5%  -8.5% big 10.3% | 2022+ win  35% peak +5.08% mean +1.95% log +1.28% worst5%  -8.1% big  9.8%
+
+  SPY 1h       triggers  59% -> fail (2/5)   all: win  44% peak +3.04% mean +1.28% log +0.98% worst5%  -6.4% big  4.9%
+     2018-21: win  47% peak +3.28% mean +1.47% log +1.21% worst5%  -6.2% big  4.6%
+     2022+: win  41% peak +2.85% mean +1.08% log +0.75% worst5%  -6.5% big  5.3%
+     eras (big / log): 18-19 4.6%/+0.82%* ; 20-21 4.6%/+1.52% ; 22 8.2%/-0.90%* ; 23-24 3.4%/+1.36% ; 25-26 7.0%/+0.44%
+
+  SPY 4h       triggers  37% -> fail (2/5)   all: win  40% peak +4.40% mean +1.51% log +1.09% worst5%  -7.6% big  7.6%
+     2018-21: win  43% peak +4.81% mean +1.70% log +1.27% worst5%  -7.6% big  7.5%
+     2022+: win  37% peak +4.02% mean +1.34% log +0.90% worst5%  -7.6% big  7.7%
+     eras (big / log): 18-19 7.0%/+1.20%* ; 20-21 8.0%/+1.33% ; 22 10.6%/-1.43%* ; 23-24 5.8%/+1.46% ; 25-26 9.6%/+0.90%
+
+  SPY D        triggers  11% -> PASS (5/5)   all: win  40% peak +5.67% mean +2.35% log +1.70% worst5%  -8.0% big  9.0%
+     2018-21: win  43% peak +6.36% mean +2.59% log +1.99% worst5%  -8.0% big  9.1%
+     2022+: win  36% peak +4.83% mean +2.11% log +1.42% worst5%  -7.9% big  9.0%
+     eras (big / log): 18-19 8.4%/+0.76%* ; 20-21 9.7%/+2.97%* ; 22 11.0%/-1.43%* ; 23-24 7.1%/+1.87%* ; 25-26 11.1%/+1.77%*
+
+  QQQ-tech 1h  triggers  59% -> fail (2/5)   all: win  43% peak +2.99% mean +1.10% log +0.83% worst5%  -6.5% big  5.0%
+     2018-21: win  45% peak +3.23% mean +1.26% log +1.02% worst5%  -6.3% big  4.6%
+     2022+: win  40% peak +2.78% mean +0.95% log +0.64% worst5%  -6.6% big  5.4%
+     eras (big / log): 18-19 4.4%/+0.64%* ; 20-21 4.8%/+1.32% ; 22 8.6%/-0.88%* ; 23-24 3.5%/+1.15% ; 25-26 7.1%/+0.43%
+
+  QQQ-tech 4h  triggers  35% -> fail (2/5)   all: win  40% peak +4.46% mean +1.43% log +1.00% worst5%  -7.7% big  7.9%
+     2018-21: win  43% peak +5.02% mean +1.66% log +1.23% worst5%  -7.7% big  7.8%
+     2022+: win  37% peak +3.94% mean +1.20% log +0.77% worst5%  -7.8% big  8.0%
+     eras (big / log): 18-19 6.9%/+1.16%* ; 20-21 8.4%/+1.29% ; 22 10.1%/-1.29%* ; 23-24 6.0%/+1.20% ; 25-26 10.2%/+0.88%
+
+  QQQ-tech D   triggers  13% -> fail (3/5)   all: win  39% peak +5.55% mean +2.15% log +1.55% worst5%  -7.9% big  8.9%
+     2018-21: win  43% peak +6.28% mean +2.53% log +1.93% worst5%  -7.9% big  8.8%
+     2022+: win  36% peak +4.72% mean +1.78% log +1.19% worst5%  -7.9% big  8.9%
+     eras (big / log): 18-19 8.3%/+0.85%* ; 20-21 9.3%/+2.79% ; 22 11.1%/-1.42%* ; 23-24 6.9%/+1.43% ; 25-26 11.0%/+1.77%*
+
+  QQQ-all 1h   triggers  58% -> fail (1/5)   all: win  42% peak +2.75% mean +0.77% log +0.51% worst5%  -6.6% big  5.4%
+     2018-21: win  44% peak +2.94% mean +0.81% log +0.58% worst5%  -6.6% big  5.4%
+     2022+: win  40% peak +2.58% mean +0.73% log +0.44% worst5%  -6.6% big  5.4%
+     eras (big / log): 18-19 4.6%/+0.26% ; 20-21 6.0%/+0.84% ; 22 7.8%/-0.96%* ; 23-24 3.4%/+0.93% ; 25-26 7.5%/+0.21%
+
+  QQQ-all 4h   triggers  31% -> fail (2/5)   all: win  42% peak +4.78% mean +1.79% log +1.32% worst5%  -7.7% big  8.0%
+     2018-21: win  46% peak +5.93% mean +2.43% log +1.91% worst5%  -7.7% big  7.9%
+     2022+: win  38% peak +3.81% mean +1.17% log +0.75% worst5%  -7.8% big  8.0%
+     eras (big / log): 18-19 6.9%/+1.31%* ; 20-21 8.7%/+2.39% ; 22 10.6%/-1.11%* ; 23-24 5.8%/+0.99% ; 25-26 10.3%/+1.06%
+
+  QQQ-all D    triggers  20% -> fail (3/5)   all: win  41% peak +5.37% mean +1.97% log +1.45% worst5%  -7.9% big  8.6%
+     2018-21: win  45% peak +6.28% mean +2.41% log +1.86% worst5%  -7.9% big  8.6%
+     2022+: win  37% peak +4.43% mean +1.56% log +1.04% worst5%  -7.9% big  8.6%
+     eras (big / log): 18-19 8.1%/+1.15%* ; 20-21 9.0%/+2.43% ; 22 11.0%/-1.25%* ; 23-24 6.7%/+0.93% ; 25-26 10.6%/+2.05%*
+
+  sector D     triggers  16% -> fail (3/5)   all: win  39% peak +5.29% mean +1.96% log +1.40% worst5%  -7.9% big  8.8%
+     2018-21: win  43% peak +6.03% mean +2.03% log +1.54% worst5%  -7.9% big  8.8%
+     2022+: win  36% peak +4.58% mean +1.90% log +1.27% worst5%  -7.9% big  8.7%
+     eras (big / log): 18-19 8.1%/+0.90%* ; 20-21 9.5%/+2.06% ; 22 12.9%/-1.58%* ; 23-24 6.3%/+1.78%* ; 25-26 10.8%/+1.54%
+
+  X2 + SPY D   triggers  10% -> fail (4/5)   all: win  39% peak +4.91% mean +2.18% log +1.63% worst5%  -7.1% big  7.0%
+     2018-21: win  43% peak +5.59% mean +2.62% log +2.04% worst5%  -7.4% big  7.1%
+     2022+: win  35% peak +4.31% mean +1.75% log +1.23% worst5%  -7.1% big  6.8%
+     eras (big / log): 18-19 5.5%/+0.87%* ; 20-21 8.4%/+2.98%* ; 22 6.8%/-1.14%* ; 23-24 5.4%/+2.01%* ; 25-26 8.9%/+0.91%
+
+  summary (all years): SPY 1h big 4.9% log +0.98% win 44% | SPY 4h big 7.6% log +1.09% win 40% | SPY D big 9.0% log +1.70% win 40% PASS | QQQ-tech 1h big 5.0% log +0.83% win 43% | QQQ-tech 4h big 7.9% log +1.00% win 40% | QQQ-tech D big 8.9% log +1.55% win 39% | QQQ-all 1h big 5.4% log +0.51% win 42% | QQQ-all 4h big 8.0% log +1.32% win 42% | QQQ-all D big 8.6% log +1.45% win 41% | sector D big 8.8% log +1.40% win 39% | X2 + SPY D big 7.0% log +1.63% win 39%
