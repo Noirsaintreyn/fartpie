@@ -1,0 +1,42 @@
+973 (a) TREE vs BIG-MOVE CHANNEL, 2019-01 to 2026-09. Return per slot-year = mean return / mean calendar hold x 365 (what one capital slot earns if kept busy).
+  tree: tier A (pullback) (1 pos/stock) n   384 (   50/yr) win  38% mean +2.48% median -1.70% worst5%  -7.6% hold  31.1d | per slot-year  +19.8%
+  tree: tier A clean (1 pos/stock)   n   220 (   29/yr) win  44% mean +3.17% median -1.35% worst5%  -8.6% hold  41.5d | per slot-year  +20.2%
+  tree: tier B (rule) (1 pos/stock)  n  1115 (  145/yr) win  35% mean +1.86% median -1.97% worst5%  -8.3% hold  26.0d | per slot-year  +15.5%
+  tree: tier B clean (1 pos/stock)   n   839 (  109/yr) win  37% mean +2.04% median -2.10% worst5%  -8.8% hold  34.3d | per slot-year  +15.0%
+  tree: all clean (1 pos/stock)      n   959 (  125/yr) win  39% mean +2.27% median -1.99% worst5%  -8.8% hold  35.2d | per slot-year  +16.4%
+  big-move lc 15m: TOP fifth (posted) n  9564 ( 1241/yr) win  32% mean +0.25% median -1.11% worst5%  -4.2% hold   1.0d | per slot-year  +48.1%   | all 15m flips: win 26% mean +0.03%
+  big-move lc 1h: TOP fifth (posted) n  2605 (  338/yr) win  33% mean +0.92% median -1.94% worst5%  -7.6% hold   4.8d | per slot-year  +48.7%   | all 1h flips: win 29% mean +0.42%
+
+  by year, win / mean per trade:
+    2019: tier A clean 38%/+1.5% ; tier B clean 45%/+1.7% ; all clean 44%/+1.9% ; big 15m 34%/+0.34% ; big 1h 38%/+1.69%
+    2020: tier A clean 42%/+3.5% ; tier B clean 39%/+4.5% ; all clean 38%/+4.4% ; big 15m 31%/+0.38% ; big 1h 37%/+2.00%
+    2021: tier A clean 41%/+0.9% ; tier B clean 44%/+2.8% ; all clean 45%/+2.7% ; big 15m 31%/-0.04% ; big 1h 32%/+0.07%
+    2022: tier A clean 33%/-2.6% ; tier B clean 18%/-2.6% ; all clean 21%/-2.6% ; big 15m 31%/-0.07% ; big 1h 24%/-0.92%
+    2023: tier A clean 62%/+9.2% ; tier B clean 35%/+3.7% ; all clean 41%/+4.8% ; big 15m 33%/+0.73% ; big 1h 35%/+2.25%
+    2024: tier A clean 44%/+5.8% ; tier B clean 38%/+1.3% ; all clean 38%/+1.5% ; big 15m 34%/+0.58% ; big 1h 32%/+1.73%
+    2025: tier A clean 43%/+5.0% ; tier B clean 35%/+1.4% ; all clean 37%/+1.7% ; big 15m 34%/+0.21% ; big 1h 33%/+0.23%
+    2026: tier A clean 50%/+1.6% ; tier B clean 40%/+2.6% ; all clean 45%/+3.0% ; big 15m 31%/+0.05% ; big 1h 35%/+1.21%
+
+973 (b) PUT/CALL SKEW and PUT/CALL VOLUME inside the PULLBACK tier (all 5m entries, X1; known options rows only)
+    LBEO put-skewed (skew top third) / all pullbacks: drop 25-26 -> flagged  45% / +5.13% (n  226) vs rest  48% / +3.07% (n  385) -> does not hold
+  put-skewed (skew top third)  in all pullbacks  : flagged  47% / +8.02% (n  287) vs rest  44% / +3.15% (n  495)  ->  fail
+      periods: 2018-21:  42% / +6.48% (n  159) vs  49% / +3.35% (n  195) | 2022+:  54% / +9.93% (n  128) vs  41% / +3.03% (n  300)
+      eras: 18-19 29%/-0.5% (n63) vs 73%/+7.5% ; 20-21 51%/+11.0% (n96) vs 31%/+0.1%* ; 22 44%/-0.2% (n32) vs 71%/+2.3% ; 23-24 60%/+3.9% (n35) vs 43%/+2.9%* ; 25-26 56%/+18.7% (n61) vs 33%/+3.4%* (3/5)
+      within-week permutation p: return 0.028, win 0.988
+    LBEO put/call volume put-heavy / all pullbacks: drop 20-21 -> flagged  45% / +5.37% (n  145) vs rest  49% / +4.76% (n  464) -> does not hold
+  put/call volume put-heavy    in all pullbacks  : flagged  49% / +6.97% (n  195) vs rest  45% / +4.23% (n  630)  ->  fail
+      periods: 2018-21:  58% / +10.22% (n   79) vs  41% / +2.93% (n  285) | 2022+:  42% / +4.76% (n  116) vs  47% / +5.30% (n  345)
+      eras: 18-19 55%/+7.8% (n29) vs 54%/+3.2%* ; 20-21 60%/+11.6% (n50) vs 33%/+2.7%* ; 22 54%/+0.4% (n24) vs 55%/+1.2% ; 23-24 27%/-0.6% (n55) vs 49%/+4.1% ; 25-26 57%/+15.6% (n37) vs 43%/+7.4%* (3/5)
+      within-week permutation p: return 0.018, win 0.357
+    LBEO put-skewed (skew top third) / clean pullbacks: drop 25-26 -> flagged  29% / +0.10% (n   93) vs rest  52% / +4.29% (n  165) -> does not hold
+  put-skewed (skew top third)  in clean pullbacks: flagged  37% / +5.70% (n  116) vs rest  48% / +4.58% (n  222)  ->  fail
+      periods: 2018-21:  22% / -0.40% (n   72) vs  53% / +4.31% (n   94) | 2022+:  61% / +15.68% (n   44) vs  44% / +4.77% (n  128)
+      eras: 18-19 18%/-2.3% (n44) vs 71%/+8.6% ; 20-21 29%/+2.6% (n28) vs 37%/+0.4% ; 22 n4 ; 23-24 47%/+1.9% (n17) vs 51%/+4.8% ; 25-26 70%/+28.3% (n23) vs 37%/+5.4%* (1/4)
+      within-week permutation p: return 0.204, win 1.000
+    LBEO put/call volume put-heavy / clean pullbacks: drop 20-21 -> flagged  34% / +6.18% (n   58) vs rest  53% / +6.27% (n  213) -> does not hold
+  put/call volume put-heavy    in clean pullbacks: flagged  43% / +6.37% (n   74) vs rest  46% / +4.61% (n  280)  ->  fail
+      periods: 2018-21:  53% / +6.63% (n   34) vs  36% / +0.94% (n  138) | 2022+:  35% / +6.16% (n   40) vs  56% / +8.19% (n  142)
+      eras: 18-19 33%/+6.2% (n18) vs 48%/+2.4% ; 20-21 75%/+7.1% (n16) vs 22%/-0.6%* ; 22 n0 ; 23-24 33%/+1.2% (n30) vs 62%/+6.6% ; 25-26 n10 (1/3)
+      within-week permutation p: return 0.765, win 0.974
+
+  whole tree (967 / 971, for reference): skew 967 eras 2/5, 971 standardized family p return 0.061, win 1.000 (win rate LOWER); put/call volume 967 0/5, 971 family p 0.915 / 1.000

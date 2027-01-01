@@ -7828,3 +7828,21 @@ Rey: "is this better than the big trades and does the put call skew help it or a
 - NOT yet seen: skew inside the pullback by era and period, inside CLEAN pullbacks, the within-week permutation p-value, and leave-best-era-out.
 - EXPLORATORY bar: flagged pullbacks beat unflagged pullbacks on win AND return in both periods (2018-21 / 2022+) and in >= 3 of the eras with >= 15 flagged; within-week permutation p < 0.05 on both; leave-best-era-out holds.
   - One test family: skew and put/call volume, 2 reads x 2 subsets (all / clean pullbacks).
+### 973 RESULTS (logs xs/report_973.log, xs/report_973b.log)
+(a) Per trade the tree wins more often and makes more; per unit of capital-time the big-move trades earn more, but only if a slot stays busy and costs stay tiny.
+2019-01 to 2026-09:
+- Tree, one position per stock (win / mean / median / hold / per slot-year):
+  - tier A: 38% / +2.48% / -1.7% / 31 days / +19.8%;
+  - tier A clean: 44% / +3.17% / 41 days / +20.2% (29 trades a year);
+  - tier B: 35% / +1.86% / +15.5%; tier B clean: 37% / +2.04% / +15.0%; all clean: 39% / +2.27% / +16.4% (125 a year).
+- Big-move TOP fifth (net of a 0.02% cost):
+  - lc 15m: 32% / +0.25% / 1.0 day / +48.1% per slot-year (1,241 a year);
+  - lc 1h: 33% / +0.92% / 4.8 days / +48.7% (338 a year).
+  - Cost sensitivity: 15m is about 365 round trips per slot-year, so every extra 0.1% of slippage costs about 36 points a year (gone at about 0.13% extra). 1h is about 76 round trips (about 8 points per 0.1%). The tree is about 10 (about 1 point per 0.1%).
+- 2022: every book lost (tree clean -2.6%, big 1h -0.9%, big 15m -0.07%). In 2023-25, tier A clean had the best per-trade years (+9.2% / +5.8% / +5.0%).
+(b) Put/call skew and put/call volume do NOT add probability to the pullback -> FAIL (all 4: 2 reads x all / clean pullbacks).
+- Skew in pullbacks: 47% win, +8.0% vs 44%, +3.2%. The return gain comes from big runners in 20-21 and 25-26.
+  - 2018-21 win rate was LOWER (42% vs 49%). Within-week permutation p: return 0.028, win 0.988. Leave-best-era-out fails.
+  - Clean pullbacks: 37% / +5.7% vs 48% / +4.6%; 2018-21 22% win.
+- Put/call volume in pullbacks: 49% / +7.0% vs 45% / +4.2%, but it flips sign between periods (2022+ 42% vs 47%); return p 0.018, win p 0.357; leave-best-era-out fails.
+- Family of 4: the best naive p (0.018) is about 0.07 after 4 tests, and neither read helps win rate. Skew and put/call volume add SIZE sometimes (fatter right tail), not probability.
