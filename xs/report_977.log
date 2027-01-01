@@ -1,0 +1,49 @@
+977 15m-CLOSE EXITS on 22,585 tree trades. Median hold: X1 25.9d, E15_4h 22.1d, E15_1h 6.0d
+
+  X1 (current)
+     all    win  39% peak +6.04% mean +2.17% log +1.55% worst5%  -8.3% big 10.0%
+     2018-21 win  43% peak +7.00% mean +2.39% log +1.82% worst5%  -8.5% big 10.3%
+     2022+   win  35% peak +5.08% mean +1.95% log +1.28% worst5%  -8.1% big  9.8%
+     eras (big / log): 18-19 9.4%/+0.55% ; 20-21 10.9%/+2.84% ; 22 14.3%/-1.65% ; 23-24 7.2%/+1.76% ; 25-26 11.9%/+1.62%
+
+  X2 (5m close < 4h line) -> fail (4/5)
+     all    win  38% peak +5.23% mean +2.03% log +1.50% worst5%  -7.4% big  7.6%
+     2018-21 win  43% peak +6.05% mean +2.42% log +1.88% worst5%  -7.7% big  7.9%
+     2022+   win  34% peak +4.46% mean +1.64% log +1.13% worst5%  -7.3% big  7.4%
+     eras (big / log): 18-19 5.9%/+0.67%* ; 20-21 9.4%/+2.85%* ; 22 9.4%/-1.23%* ; 23-24 5.5%/+1.90%* ; 25-26 9.5%/+0.83%
+
+  E15_4h (15m close < 4h line) -> fail (3/5)
+     all    win  39% peak +5.43% mean +2.00% log +1.47% worst5%  -7.6% big  8.1%
+     2018-21 win  43% peak +6.12% mean +2.38% log +1.84% worst5%  -7.9% big  8.4%
+     2022+   win  35% peak +4.68% mean +1.63% log +1.11% worst5%  -7.4% big  7.9%
+     eras (big / log): 18-19 6.9%/+0.64%* ; 20-21 9.6%/+2.80% ; 22 9.3%/-1.30%* ; 23-24 6.0%/+1.82%* ; 25-26 10.2%/+0.91%
+
+  E15_1h (15m close < 1h line) -> fail (2/5)
+     all    win  39% peak +2.46% mean +0.71% log +0.52% worst5%  -4.9% big  2.6%
+     2018-21 win  41% peak +2.65% mean +0.96% log +0.71% worst5%  -5.1% big  2.9%
+     2022+   win  36% peak +2.32% mean +0.47% log +0.33% worst5%  -4.8% big  2.3%
+     eras (big / log): 18-19 2.7%/+0.56%* ; 20-21 3.1%/+0.83% ; 22 2.8%/-0.54%* ; 23-24 1.4%/+0.51% ; 25-26 3.3%/+0.38%
+
+  X1 + SPY D -> PASS (5/5)
+     all    win  40% peak +5.67% mean +2.35% log +1.70% worst5%  -8.0% big  9.0%
+     2018-21 win  43% peak +6.35% mean +2.59% log +1.99% worst5%  -8.0% big  9.1%
+     2022+   win  36% peak +4.83% mean +2.11% log +1.42% worst5%  -7.9% big  9.0%
+     eras (big / log): 18-19 8.4%/+0.75%* ; 20-21 9.7%/+2.97%* ; 22 11.0%/-1.43%* ; 23-24 7.1%/+1.87%* ; 25-26 11.1%/+1.77%*
+
+  X2 + SPY D -> fail (4/5)
+     all    win  39% peak +4.91% mean +2.18% log +1.63% worst5%  -7.1% big  7.0%
+     2018-21 win  43% peak +5.59% mean +2.62% log +2.04% worst5%  -7.4% big  7.1%
+     2022+   win  35% peak +4.31% mean +1.75% log +1.23% worst5%  -7.1% big  6.8%
+     eras (big / log): 18-19 5.5%/+0.86%* ; 20-21 8.4%/+2.98%* ; 22 6.8%/-1.14%* ; 23-24 5.4%/+2.01%* ; 25-26 8.9%/+0.91%
+
+  E15_4h + SPY D -> fail (4/5)
+     all    win  39% peak +5.09% mean +2.16% log +1.60% worst5%  -7.4% big  7.4%
+     2018-21 win  43% peak +5.69% mean +2.58% log +2.00% worst5%  -7.6% big  7.6%
+     2022+   win  36% peak +4.50% mean +1.74% log +1.21% worst5%  -7.1% big  7.2%
+     eras (big / log): 18-19 6.4%/+0.85%* ; 20-21 8.5%/+2.92%* ; 22 6.7%/-1.20%* ; 23-24 5.8%/+1.93%* ; 25-26 9.4%/+1.01%
+
+  E15_1h + SPY D -> fail (1/5)
+     all    win  38% peak +2.42% mean +0.69% log +0.50% worst5%  -4.9% big  2.4%
+     2018-21 win  41% peak +2.59% mean +0.94% log +0.69% worst5%  -5.0% big  2.7%
+     2022+   win  36% peak +2.30% mean +0.45% log +0.31% worst5%  -4.8% big  2.2%
+     eras (big / log): 18-19 2.4%/+0.55% ; 20-21 3.0%/+0.81% ; 22 2.5%/-0.56%* ; 23-24 1.4%/+0.51% ; 25-26 3.2%/+0.33%

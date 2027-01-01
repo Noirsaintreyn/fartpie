@@ -7990,3 +7990,9 @@ On tree trades (entries unchanged), exit at the earlier of the X1 exit and:
 - Reference: X2 (5m close below the 4h line), X1 + SPY D (the pass), X2 + SPY D (the near miss).
 PASS (974c exit bar): big-loss rate (<= -6.44%) lower AND mean log return not lower than X1, in both periods and >= 4 of 5 eras.
 Reported: win, median peak, mean, worst 5%, hold.
+### 977 RESULTS (log xs/report_977.log): no new pass.
+All years (big-loss / log), base X1 10.0% / +1.55%:
+- The 15m close below the 4h line sits between X1 and X2: E15_4h 8.1% / +1.47% (3/5); X2 7.6% / +1.50% (4/5).
+- The 15m close below the 1h line is a tight stop: E15_1h 2.6% / +0.52%, hold 6 days vs 26 (2/5).
+- With the SPY daily exit: E15_4h + SPY D 7.4% / +1.60% (4/5; fails 25-26 and 2022+ log +1.21% vs +1.28%); X2 + SPY D 7.0% / +1.63% (4/5); E15_1h + SPY D 2.4% / +0.50% (1/5).
+- X1 + SPY D (9.0% / +1.70%) remains the only pass.
