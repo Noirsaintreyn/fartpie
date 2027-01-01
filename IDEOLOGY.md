@@ -8109,3 +8109,18 @@ Books (980 rules), CAGR / max DD / Sharpe / Calmar:
 - Side note: 15m entries on the 57 gave the best tier A book so far (+14.9% / -12.2%, Sharpe 1.38 vs 1.20 for 5m entries).
 Caveat: the 29 are Rey's options-ratio / big-move names, also chosen with today's knowledge (recent winners APP, PLTR, CRWD, HOOD), so this is "unseen by the tree", not hindsight-free.
 A clean test needs a point-in-time universe (sp500_pit_membership.json exists in wt_main), but there are no intraday bars for most of those names here.
+
+## Report 982 (Jan 1 2027): a POINT-IN-TIME universe model for the tree - what the losing stocks share - DECLARED BEFORE RESULTS
+Rey: "Should we use another model for universe ... is there any common theme in the shit stocks".
+Set: the 86 names of 981 (15m entries, exit X1 + SPY daily).
+A (description): per-name tree results vs full-window traits: daily vector flips a year (choppiness), Kaufman efficiency ratio of daily closes (252d), ATR %, beta to SPY, price, sector, years of history. Spearman across names.
+B (the model, point in time: every trait uses only the 252 sessions before each trade):
+- CHOP = the stock's daily vector flips in the prior 252 sessions;
+- ER = |close(t) - close(t-252)| / sum |daily change| over the same 252;
+- ATRP = daily ATR14 %; BETA = the 252d beta to SPY.
+- Filters (cuts from 2019-21 trades): F1 skip the choppiest third (CHOP); F2 skip the lowest-ER third; F3 skip the highest-beta third; F4 skip the highest-ATRP third (risk control).
+- Mechanism for F1 / F2: the tree rides trend persistence, so names whose trends do not persist should whipsaw.
+PASS (Rey's book rule):
+- the filtered combined book beats the unfiltered one on Sharpe AND Calmar, for tier A and for A+B;
+- AND the kept trades' mean log return beats all trades in both periods.
+Index-membership universes (Russell / Nasdaq / IWM / options-ratio without the S&P) cannot be tested here: no intraday bars beyond these 86 names.
