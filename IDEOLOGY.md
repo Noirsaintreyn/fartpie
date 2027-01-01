@@ -7671,3 +7671,26 @@ Rankings below are X1, test half; X2 gives the same verdicts.
   - It clusters in turbulent years: 39% of 2020 trades, 28% of 2022, 21% of 2026.
 - Not-WEAK beat WEAK in all 9 years on win and return (often small: 2025 +3.8% vs +3.7%).
 - Test, not WEAK + high ATR %: pullback 47% win, +6.55% (n 157); rule 40%, +5.27% (n 1108, worst 5% -13.1%).
+
+## Report 969 (Dec 31 2026): big-move math ON the tree, and the tree as a gate for the NQ futures book - DECLARED BEFORE RESULTS
+Rey: "Can we run big trades math on the tree model and does this add trades to futures book".
+(a) BIG-MOVE MATH TRAINED ON THE TREE:
+- The expected-move channel's recipe (expmove.py): the same 15 inputs, ridge, refit monthly on trades that EXITED in the prior 12 months.
+- Trained only on tree trades (tier A + B, 57 stocks, 5m), with the tree's own target: log(1 + peak before the X1 exit, i.e. the 4h vector).
+- TOP = forecast in the top fifth of the prior 12 months' forecasts.
+- Judged as a supporting read (967 bar): TOP beats the rest on win AND median peak AND return, in both halves and >= 4 of 5 eras.
+- Also reported: how often trades reach +10% / +20% peak (the runners), and the JUMP rate (peak >= half the forecast).
+(b) THE TREE ON NQ, for the prop futures book (intraday only; the accounts must be flat):
+- Data: NQ 5m (nqdrive), regular hours, Jan 2014 - Jan 2026. Higher timeframes built from NQ's own bars as for stocks.
+- Entries: NQ 15m bull flips (the book's timeframe) whose bar closes 09:45-15:45 ET, taken only when tier A (W bull, D bear, 4h bull, 1h bull) or tier B (4h more than 0.34 ATR above its line, daily flipped 28-87 sessions ago) holds.
+- Exits, prop-legal:
+  - E1: the close of the 15m bar that flips back, or the 16:00 close;
+  - E2: the first 15m close below the 4h flip line, or the 16:00 close.
+- Results in NQ points per contract after a 0.5 pt cost, plus points / prior-day ATR (NQ's scale changed 7x since 2014).
+- Split: train 2019-21, test 2014-18 + 2022+. Eras 14-17, 18-19, 20-21, 22, 23-24, 25-26.
+- Baseline: all NQ 15m long flips in the same window, exit E1.
+- PASS: the gated trades beat all 15m long flips on win AND points per trade AND points/ATR in both halves and in >= 4 of 6 eras, AND average > 0 points after cost in both halves.
+- Also reported:
+  - trades per year;
+  - how many fall on the calendar-flow models' days (last trading day, first 3 trading days of the month), i.e. how many are NEW trades for the book;
+  - for reference only (not prop-legal), the overnight hold to the 4h exit.
