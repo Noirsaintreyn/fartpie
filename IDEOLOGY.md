@@ -7708,3 +7708,23 @@ Rey: "Can we run big trades math on the tree model and does this add trades to f
 - Tier A alone: train 64% +27.7 pts (14 trades), test 53% +37.9 pts (15 trades). Positive, but about 2-3 trades a year, too few to judge.
 - Tier B is negative in test (-3.0 pts E1).
 - Reference, overnight hold to the 4h exit (not prop-legal): train 26% -39.6 pts, test 57% +219 pts. Inconsistent.
+
+## Report 970 (Jan 1 2027): ML selectors on the tree's trades (300-trade online learner, XGBoost, LightGBM, BiLSTM, LSTM stacked into LGB / XGB) - DECLARED BEFORE RESULTS
+Rey: "Wanna try 300 lookback or training the nn bilstm on it, or xgboost or lstm with lgb / xgb".
+Base: tree trades (tier A + B), 57 stocks, 5m entries, exit X1. Target: win (X1 return > 0).
+Features, all known at the flip:
+- the 30 multi-timeframe features;
+- the expected-move channel's 15 inputs;
+- the overlay reads (session VWAP, AVWAP 15m / 1h / 4h / D, overhead volume, strength vs SPY, distance to the 15m / daily triggers);
+- the tier flag;
+- PRATE (the stock's own win rate on its exited tree trades, shrunk to the pooled rate with weight 20, as the high-prob online learner).
+Models: all point-in-time, fit only on trades that had EXITED before each refit.
+- M1 LOG-300: logistic regression (C = 0.1, standardized on the window), the last 300 exited trades, refit daily. This is the high-prob bot's online learner (705b W_O300).
+- M2 XGB-300 and M3 LGB-300: gradient boosting on the same 300-trade window, refit weekly.
+- M4 XGB-12M and M5 LGB-12M: the last 12 months of exited trades, refit weekly.
+- M6 BiLSTM-12M: a BiLSTM over 32 steps x 15 channels (5m, 1h and daily bars: return / ATR, range / ATR, log volume vs its 20-bar median, distance to that timeframe's vector / ATR, regime), plus the static features. Last 12 months, refit monthly, the last 15% of the window for early stopping.
+- M7 LSTM->LGB and M8 LSTM->XGB: the BiLSTM's out-of-fold probability (2 folds inside the window) added as a feature to LGB / XGB on the 12-month window, refit monthly.
+Selection (the online learner's live rule): a trade is picked when its score >= the 80th percentile of that model's own scores over the prior 365 days; at least 200 prior scores are needed.
+Judging (967 bar, Rey's order):
+- PASS if the picks beat the rest of the tree trades on win AND median peak AND return, in both periods (2018-21 / 2022+) and in >= 4 of 5 eras (eras with >= 30 picks).
+- Also reported: pick rate, worst 5%, one entry per stock-week, and a comparison with the simple-filter book (not WEAK + high ATR %, 967) and with "not WEAK" alone.
