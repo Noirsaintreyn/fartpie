@@ -8348,3 +8348,22 @@ Declared tests:
   - Relief gap day = SPY opens >= +1.5% above the prior close while SPY is >= 8% below its 252-day high.
   - Entries in that day + the next 4 sessions (CHASE) vs entries in the 10 sessions before the gap (WASHOUT).
   - PASS (chasing is worse): CHASE mean log return below WASHOUT, in 2018-21 AND 2022+. Gap-clustered.
+### 985 RESULTS (log xs/report_985.log)
+(a) SEMIS LEAD: FAIL. SOX weekly bear while NDX weekly bull (288 weeks, 20 episodes):
+- NDX bear flip within 8 weeks 9% [2, 19] vs 5% [2, 9] both bull; 8-week drawdown 6.6% vs 5.4%; 8-week return +2.4% vs +2.8%.
+- Wrong sign in train, mixed in test; 0 of 4 eras (SMH 1 of 3).
+- Events: 15 SOX weekly bear flips while NDX bull. The NDX followed before SOX flipped back in only 27% (2000, 2004, 2007, 2011). Semis weakness usually does NOT spread; 2026-11-02 is in the list.
+- LEAD (mirror, few episodes): SOX bull while NDX bear gives an NDX bull flip within 8 weeks 30% vs 16% both bear (SMH 43% vs 13%), 8-week return +6.3% vs +0.1% / +0.9%. But only 5-7 episodes, with wide intervals.
+- Now: SOX / SMH weekly bear since the week of Nov 2 (bull trigger about +22% away); NDX weekly bear since the week of Nov 16 (trigger 28,435, +4.3%). No mirror signal.
+(b) FIRST SHOCK DAY MAP (22 events since 1987):
+- The shock day was the low (within 1%) only 5% of the time.
+- Further downside to the 60-session low: median 6.3% (quartiles 2.8 / 11.7%); days to the low: median 6.
+- A second >= 4% down day came before the low in 36%. The 60-session return from the shock close: median +8.3%.
+- VXN at the low was above the shock-day VXN in 9 of 11 events (2007+); the two lower ones were 1-day shallow lows.
+- 2026-11-05 fits the map: -6.4%, further 6.5% in 11 days, second shock first (Nov 20), VXN 38 -> 45.
+- Lead for a declared test: "the low comes with VXN above the shock-day level".
+(c) RELIEF-GAP CHASE: FAIL, the OTHER way.
+- Tree entries in the relief-gap day + 4 sessions did better than entries in the 10 sessions before the gap: 2018-21 +7.10% vs +3.69% log; 2022+ -0.08% vs -2.65%.
+- The May 2025 anecdote was hindsight on one week.
+- 2022+ entries in the 10 sessions before a relief gap lost (log -2.65%, CI -4.4 to -0.9%, win 22%). Not tradeable: the window is defined by a future gap.
+Net: the news hindsight re-found two known principles (post-shock relief entries; earnings gaps are the losses). Of the new candidates, only the first-shock map holds up, as a description, plus two leads (VXN-at-low timing; semis turning bull first).
