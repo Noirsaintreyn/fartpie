@@ -7728,3 +7728,14 @@ Selection (the online learner's live rule): a trade is picked when its score >= 
 Judging (967 bar, Rey's order):
 - PASS if the picks beat the rest of the tree trades on win AND median peak AND return, in both periods (2018-21 / 2022+) and in >= 4 of 5 eras (eras with >= 30 picks).
 - Also reported: pick rate, worst 5%, one entry per stock-week, and a comparison with the simple-filter book (not WEAK + high ATR %, 967) and with "not WEAK" alone.
+### 970 RESULTS (log xs/report_970.log): ALL EIGHT FAIL. The simple reads (not WEAK + high ATR %) still beat every model. The BiLSTM comes closest.
+Picks are about 22-24% of trades. 2022+, picks vs the rest (win / median peak / return):
+- M1 LOG-300 (the online learner): 32% / +4.5% / +0.57% vs 36% / +5.3% / +2.33%. Worse than the rest in 4 of 5 eras (1/5).
+  - 300 tree trades is about 6 weeks, so it chases the last few weeks and gets them backwards.
+- M2 XGB-300: 33% / +1.41% vs 36% / +2.10% (2/5). M3 LGB-300: 34% / +1.35% vs 36% / +2.11% (1/5).
+- M4 XGB-12M: 36% / +0.73% vs 35% / +2.29% (1/5). M5 LGB-12M: 36% / +0.96% vs 35% / +2.24% (2/5). Picks run as far but give more back.
+- M6 BiLSTM-12M: 38% / +6.3% / +2.02% vs 35% / +4.75% / +1.93%. Better on all three in 2022+; in 2018-21 the return was a hair lower (+2.70% vs +2.72%) -> 2/5 eras.
+  - BiLSTM picks in tier A, 2022+: 53% win, peak +8.5%, +5.04% (322 trades; exploratory).
+- M7 LSTM->LGB: 37% / +1.40% vs 35% / +2.12% (2/5). M8 LSTM->XGB: 39% / +1.40% vs 34% / +2.11% (1/5).
+- Every model's picks won big in 2022 (42-63% vs 18-22%), and most lost in 23-24 and 25-26.
+- The simple-filter book (967) for comparison, 2022+: not WEAK 37% / +5.4% / +2.17%; not WEAK + high ATR % 41% / +8.7% / +5.27% (worst 5% -12.5%).
