@@ -8248,3 +8248,24 @@ Aside (not a declared test):
 Webull: Rey's logger (webull_options_log.py) never saved a chain (Nov 24: 3,052 contracts listed, nothing saved; earlier a 403 on the quotes subscription), and the SDK isn't installed in the reachable Mac VM.
 - The 30-day index IV failed here, so a live chain alone would not change the odds.
 - Skew or term structure could only be tested once the logger builds history forward.
+
+## Report 984 (Jan 1 2027): do daily-vector flips on WEDNESDAY start trends more than flips on Monday or Tuesday? DECLARED BEFORE RESULTS
+Rey: "do Wednesdays trend start trends more than monday and tuesday" (asked with an SQQQ daily chart).
+Reading: a daily vector flip whose flip bar is a Wednesday, vs flips on Monday or Tuesday (Thursday and Friday also shown).
+Both directions are counted. A bear flip on QQQ is the bull side of SQQQ; SQQQ itself is skipped (it is the inverse of QQQ).
+Mechanism to test:
+- Monday/Tuesday flips often come off weekend-gap or early-week moves that get reversed midweek.
+- A Wednesday flip has survived that, and FOMC days are Wednesdays. So it may carry the week's real direction.
+Trades:
+- Enter at the flip bar's close. Exit at the close of the bar that flips the daily vector back (vector exit only).
+Outcomes, ranked win rate first, then peak, then return:
+- win = exit close beyond the entry in the flip direction;
+- peak = best excursion before the exit, in daily ATR(14) at the flip;
+- return to the exit;
+- TREND START = the weekly vector flips the same way before the daily flips back, or is already aligned and the peak is >= 3 ATR. Also reported separately: the share reaching 3 ATR.
+Universes:
+- (a) indexes: NDX 1985+, S&P 500 1970+, Dow 1992+, Russell 2000 1987+, pooled;
+- (b) the 86 stocks with 10-year Yahoo daily data (data980).
+Split: train 2019-21, test 2018 + 2022+. Eras are also shown (indexes: pre-2000, 2000-09, 2010-17 too).
+PASS (Wednesday is better): Wed beats BOTH Mon and Tue on win rate in train AND test for both universes. Wed also beats them on the trend-start rate overall.
+- Weekday-label permutation (2,000 shuffles within each year, pooled): P(Wed minus mean(Mon, Tue) win rate at least this high) < 0.05.
