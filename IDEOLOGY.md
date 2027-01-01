@@ -8233,3 +8233,18 @@ Models: logistic recalibrations with level dummies, fit leave-one-era-out. Eras:
 PASS for options IV: M2 or M3 beats BOTH M1 and M0 in Brier overall (leg-clustered bootstrap, better in >= 90% of resamples) AND in >= 3 of 4 eras.
 - Robustness: walk-forward (each era fit only on earlier eras).
 If it passes: the current QQQ odds use the passing model, with VXN now (23.6). A live Webull chain would add term structure and skew only if the 30-day IV passes here.
+### 983e RESULTS (log xs/report_983e.log): FAIL. Options implied vol does not improve the touch odds over the HAR vol model.
+Sample: 33 legs, 931 states (S&P 411, NDX 290, Dow 230).
+Leave-one-era-out:
+- Brier: base 0.2606; M1 HAR recal 0.2424; M2 IV recal 0.2437; M3 HAR + VRP 0.2432. Raw HAR-sim 0.2342; raw IV-sim 0.2401.
+- M2 vs M1: better in 14% of leg resamples, 1 of 4 eras. M3 vs M1: better in 4%, 1 of 4 eras. Both beat the base rate (100%, 4 of 4), but so does the HAR model alone.
+Walk-forward agrees: M2 vs M1 92% but 1 of 3 eras; M3 worse.
+- Raw IV-sim overstates touches more than HAR: predicted 83/73/64/57/46 vs realized 75/58/48/41/29 (IV carries the variance risk premium).
+- The HAR overstatement is the same in every VRP tercile (-11 / -14 / -13 points; IV/HAR 1.05x / 1.21x / 1.39x). Rich IV does not mean more downside touches.
+- Full-sample VRP coefficient -0.14: slightly FEWER touches when IV is rich, if anything.
+Aside (not a declared test):
+- On this 1990+ subset the raw HAR-sim beat the era base rate (0.2342 vs 0.2606), and the recalibrations did not beat the raw model.
+- Combined with 983d (raw HAR lost to the leave-one-leg-out base rate 1974+), the vol model is roughly as good as history: biased up about 13 points, but it tracks the vol level.
+Webull: Rey's logger (webull_options_log.py) never saved a chain (Nov 24: 3,052 contracts listed, nothing saved; earlier a 403 on the quotes subscription), and the SDK isn't installed in the reachable Mac VM.
+- The 30-day index IV failed here, so a live chain alone would not change the odds.
+- Skew or term structure could only be tested once the logger builds history forward.

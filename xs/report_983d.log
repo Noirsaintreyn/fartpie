@@ -1,0 +1,30 @@
+983d evaluation (p): 66 legs, 1700 bear-week states, 8500 state-levels
+  overall Brier: vol model 0.2371 vs base rate 0.2287  (skill vs base -3.7%)
+  Brier improvement (base - model), leg-clustered 95% CI: -0.0328 to +0.0160; share of resamples model better 23%
+  by era (legs, model Brier, base Brier, model better?):
+    1974-89: legs   8, states  253  model 0.2539  base 0.2237  no
+    1990-99: legs   8, states   95  model 0.2399  base 0.2139  no
+    2000-09: legs  21, states  849  model 0.2239  base 0.2392  YES
+    2010-19: legs  16, states  242  model 0.2392  base 0.2134  no
+    2020+: legs  15, states  261  model 0.2603  base 0.2188  no
+  eras won: 1 of 5
+  by level (mean predicted, realized, model Brier, base Brier):
+    0.5 ATR: predicted 82%, realized 73%, model 0.1947, base 0.1991
+    1 ATR: predicted 70%, realized 57%, model 0.2492, base 0.2483
+    1.5 ATR: predicted 62%, realized 46%, model 0.2611, base 0.2533
+    2 ATR: predicted 54%, realized 39%, model 0.2566, base 0.2428
+    3 ATR: predicted 42%, realized 27%, model 0.2237, base 0.1998
+  calibration (bins of model probability: n, mean predicted, realized):
+    (-0.001, 0.1]: n    3  predicted 9%  realized 0%  (-9%)
+    (0.1, 0.2]: n  106  predicted 17%  realized 7%  (-10%)  <-- off >10 pts
+    (0.2, 0.3]: n  396  predicted 26%  realized 17%  (-8%)
+    (0.3, 0.4]: n  724  predicted 35%  realized 28%  (-7%)
+    (0.4, 0.5]: n 1183  predicted 45%  realized 32%  (-13%)  <-- off >10 pts
+    (0.5, 0.6]: n 1361  predicted 55%  realized 39%  (-16%)  <-- off >10 pts
+    (0.6, 0.7]: n 1546  predicted 65%  realized 49%  (-16%)  <-- off >10 pts
+    (0.7, 0.8]: n 1453  predicted 75%  realized 59%  (-16%)  <-- off >10 pts
+    (0.8, 0.9]: n 1230  predicted 85%  realized 74%  (-11%)  <-- off >10 pts
+    (0.9, 1.0]: n  498  predicted 95%  realized 77%  (-18%)  <-- off >10 pts
+  calibration within +-10 pts in every bin with >=100: NO
+  week-6 daily-bear states (like now): 37 legs; by level predicted vs realized: 0.5 79%/70% ; 1 65%/57% ; 1.5 56%/41% ; 2 48%/38% ; 3 36%/24%
+PASS: NO

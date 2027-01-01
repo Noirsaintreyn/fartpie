@@ -1,0 +1,20 @@
+
+983e [leave-one-era-out]: 33 legs, 931 states (IDX_GSPC 411, IDX_NDX 290, IDX_DJI 230)
+  Brier overall: M0 base rate 0.2606 | M1 HAR-sim recal 0.2424 | M2 IV-sim recal 0.2437 | M3 HAR-sim + VRP 0.2432 | raw HAR-sim 0.2342 | raw IV-sim 0.2401
+  by era: 1990-99: M0 0.2056, M1 0.1957, M2 0.1922, M3 0.1968 ; 2000-09: M0 0.2817, M1 0.2654, M2 0.2668, M3 0.2663 ; 2010-19: M0 0.2316, M1 0.2070, M2 0.2090, M3 0.2079 ; 2020+: M0 0.2318, M1 0.2135, M2 0.2147, M3 0.2134
+  M2 IV-sim recal vs M1 HAR-sim recal: better in 14% of leg resamples; eras won 1 of 4
+  M2 IV-sim recal vs M0 base rate: better in 100% of leg resamples; eras won 4 of 4
+  M3 HAR-sim + VRP vs M1 HAR-sim recal: better in 4% of leg resamples; eras won 1 of 4
+  M3 HAR-sim + VRP vs M0 base rate: better in 100% of leg resamples; eras won 4 of 4
+  calibration by level (realized / M1 / M3 / raw IV-sim mean): 0.5 75%/74%/74%/83% ; 1 58%/55%/55%/73% ; 1.5 48%/43%/43%/64% ; 2 41%/33%/33%/57% ; 3 29%/21%/21%/46%
+  M3 full-sample VRP coefficient -0.14 (HAR logit coef +0.75)
+  realized minus raw HAR-sim, by VRP tercile: low VRP: -11% (IV/HAR 1.05x) ; mid: -14% (IV/HAR 1.21x) ; high VRP: -13% (IV/HAR 1.39x)
+
+983e [walk-forward]: 30 legs, 896 states (IDX_GSPC 376, IDX_NDX 290, IDX_DJI 230)
+  Brier overall: M0 base rate 0.2777 | M1 HAR-sim recal 0.2768 | M2 IV-sim recal 0.2720 | M3 HAR-sim + VRP 0.3129 | raw HAR-sim 0.2343 | raw IV-sim 0.2403
+  by era: 2000-09: M0 0.2993, M1 0.3097, M2 0.2992, M3 0.3675 ; 2010-19: M0 0.2486, M1 0.2282, M2 0.2348, M3 0.2290 ; 2020+: M0 0.2318, M1 0.2135, M2 0.2147, M3 0.2134
+  M2 IV-sim recal vs M1 HAR-sim recal: better in 92% of leg resamples; eras won 1 of 3
+  M2 IV-sim recal vs M0 base rate: better in 100% of leg resamples; eras won 3 of 3
+  M3 HAR-sim + VRP vs M1 HAR-sim recal: better in 0% of leg resamples; eras won 1 of 3
+  M3 HAR-sim + VRP vs M0 base rate: better in 2% of leg resamples; eras won 2 of 3
+  calibration by level (realized / M1 / M3 / raw IV-sim mean): 0.5 75%/68%/60%/84% ; 1 59%/55%/47%/73% ; 1.5 49%/39%/33%/65% ; 2 42%/27%/23%/58% ; 3 30%/13%/13%/46%
