@@ -8096,3 +8096,16 @@ Reported:
 PASS (broaden):
 - the combined book beats the 57-only book (same 15m entries) on Sharpe AND Calmar, for tier A and for A+B;
 - AND the new names' tree trades have log return > 0 and a win rate within 3 points of the 57's, in both periods.
+### 981 RESULTS (log xs/report_981.log): FAIL as declared (narrowly). Broadening ADDS RETURN at a similar risk-adjusted level; the new names are far more volatile.
+Per trade, 15m entries, new exit (29 new vs the 57):
+- A+B log +2.77% vs +2.20% (2018-21) and +2.18% vs +1.28% (2022+): positive in both periods.
+- But win 36% vs 43% in 2018-21 (more than 3 points lower -> the trade criterion fails), and big-loss about 23-24% vs about 9% (COIN, HOOD, SMCI, CVNA-type names).
+- Tier A on the new names: 2018-21 53% / +9.9% log; 2022+ 28% / +2.7% (eras 22 and 23-24 at 14-18% win); big-loss 19.9% vs 5.4%.
+- By stock: best APP +14.9%, CRWD +15.3%, PLTR +10.6%, CVNA +10.5%, HOOD +10.0%, QCOM +10.0%; worst COIN -10.4%, LULU / PANW -3.5%, ABNB / UBER -3.1%.
+Books (980 rules), CAGR / max DD / Sharpe / Calmar:
+- Tier A: 57 only +14.9% / -12.2% / 1.38 / 1.22; combined 86 +21.6% / -16.0% / 1.35 / 1.35 (Calmar up; Sharpe 0.03 lower -> fails the book bar for tier A).
+- A+B: 57 only +18.9% / -18.9% / 1.11 / 1.00; combined 86 +27.7% / -25.0% / 1.23 / 1.11 (both better).
+- New-only: tier A +9.9% / -17.7% / 0.78; A+B +32.1% / -38.2% / 1.19.
+- Side note: 15m entries on the 57 gave the best tier A book so far (+14.9% / -12.2%, Sharpe 1.38 vs 1.20 for 5m entries).
+Caveat: the 29 are Rey's options-ratio / big-move names, also chosen with today's knowledge (recent winners APP, PLTR, CRWD, HOOD), so this is "unseen by the tree", not hindsight-free.
+A clean test needs a point-in-time universe (sp500_pit_membership.json exists in wt_main), but there are no intraday bars for most of those names here.

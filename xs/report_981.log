@@ -1,0 +1,28 @@
+981 TREE ON 29 UNSEEN NAMES vs the 57 (15m entries; exit X1 + SPY daily). Tree trades: old 6,729, new 2,749
+  tier A   2018-21: 57 names win  51% peak +8.14% log +2.90% big  8.1% (n   259) | 29 NEW win  53% peak +6.63% log +9.92% big  8.8% (n   114)
+  tier A   2022+: 57 names win  47% peak +6.27% log +2.88% big  5.4% (n   277) | 29 NEW win  28% peak +5.35% log +2.66% big 19.9% (n   171)
+  tier A   eras, NEW (win/log): 18-19 43%/-1.4% (n14) ; 20-21 54%/+11.5% (n100) ; 22 14%/-3.5% (n44) ; 23-24 18%/-3.0% (n50) ; 25-26 43%/+9.9% (n77)
+  tier B   2018-21: 57 names win  42% peak +6.11% log +2.14% big  8.9% (n  3029) | 29 NEW win  34% peak +7.47% log +2.00% big 24.0% (n  1058)
+  tier B   2022+: 57 names win  34% peak +4.63% log +1.14% big  8.6% (n  3164) | 29 NEW win  40% peak +8.63% log +2.12% big 24.8% (n  1406)
+  tier B   eras, NEW (win/log): 18-19 28%/-1.3% (n431) ; 20-21 38%/+4.3% (n627) ; 22 27%/-4.2% (n214) ; 23-24 43%/+4.8% (n709) ; 25-26 41%/+1.0% (n483)
+  tier A+B 2018-21: 57 names win  43% peak +6.19% log +2.20% big  8.9% (n  3288) | 29 NEW win  36% peak +7.46% log +2.77% big 22.5% (n  1172)
+  tier A+B 2022+: 57 names win  35% peak +4.72% log +1.28% big  8.3% (n  3441) | 29 NEW win  38% peak +8.40% log +2.18% big 24.2% (n  1577)
+  tier A+B eras, NEW (win/log): 18-19 29%/-1.3% (n445) ; 20-21 40%/+5.2% (n727) ; 22 24%/-4.1% (n258) ; 23-24 41%/+4.3% (n759) ; 25-26 41%/+2.2% (n560)
+  new names, tree trades by stock (log / n): ABNB -3.1%/67, APP +14.9%/68, AVGO +2.9%/118, BKNG -2.1%/132, C +4.0%/117, CMG +0.6%/128, COIN -10.4%/38, CRWD +15.3%/76, CVNA +10.5%/111, DLTR -2.9%/131, ENPH +8.7%/55, FDX +4.1%/101, GEV +4.2%/41, GS +4.3%/120, HOOD +10.0%/38, LMT -0.9%/125, LRCX +0.3%/94, LULU -3.5%/97, MU +4.9%/128, NFLX +2.5%/84, OXY -1.0%/82, PANW -3.5%/151, PENN +5.7%/89, PLTR +10.6%/54, PYPL +1.5%/84, QCOM +10.0%/135, SMCI -1.2%/78, UBER -3.1%/102, WYNN -1.8%/105
+
+  BOOKS (6 slots, equity/6, one per stock, compounding, daily MTM, 2019-01-02 .. 2026-09-14, 15m entries):
+  book                              CAGR   maxDD Sharpe Calmar trades/yr   win payoff slots
+  tier A   57 only                +14.9%  -12.2%   1.38   1.22        23   47%   3.25   3.0
+  tier A   29 new only             +9.9%  -17.7%   0.78   0.56        14   33%   5.26   1.5
+  tier A   combined 86            +21.6%  -16.0%   1.35   1.35        30   41%   4.03   3.6
+  tier A+B 57 only                +18.9%  -18.9%   1.11   1.00        46   36%   3.57   5.5
+  tier A+B 29 new only            +32.1%  -38.2%   1.19   0.84        42   35%   4.39   4.6
+  tier A+B combined 86            +27.7%  -25.0%   1.23   1.11        49   36%   4.09   5.6
+
+  VERDICT: new names' trades OK False; combined book beats 57-only on Sharpe AND Calmar for tier A and A+B: False -> FAIL (keep the 57, or see detail)
+    A   57 only      by year: +25.4% +18.8%  +3.8%  -4.0% +18.5% +10.7% +33.1% +12.3%
+    A   29 new only  by year:  -0.3% +55.0%  +3.8% -10.1%  -4.1%  +3.4% +36.4%  +6.2%
+    A   combined 86  by year: +23.9% +47.4% +11.9%  -8.7% +15.7% +13.7% +52.9% +20.1%
+    A+B 57 only      by year: +10.4% +28.5% +24.6% -13.6% +32.9% +15.9% +12.7% +42.9%
+    A+B 29 new only  by year: +68.9% +89.7%  -3.7% -29.9% +24.8% +74.4% +47.4% +23.1%
+    A+B combined 86  by year: +90.6% +19.8% +19.5% -13.6% +19.2% +63.4% +13.3% +26.4%
