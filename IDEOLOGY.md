@@ -7959,3 +7959,16 @@ All years (big-loss / log / win), base X1 10.0% / +1.55% / 39%:
   - 2018-21 big 7.1% vs 10.3%, log +2.04% vs +1.82%.
   - 2022+ big 6.8% vs 9.8%, but log +1.23% vs +1.28% (fails by 0.05); 25-26 log +0.91% vs +1.62%.
   - Best tail cut at about the same overall return; a dial choice vs X1 + SPY D.
+
+## Report 976 (Jan 1 2027): ADX(14) and Gann angles on the TREE - DECLARED BEFORE RESULTS
+Rey: "when we tested adx 14 and gann angles ... do those other things add stuff". Earlier (808-811): no value on the large-cap book, and the sub-$5 ADX lead did not confirm. Never tested on the tree.
+Reads at the tree entry (last completed bar):
+- ADX_D: daily Wilder ADX(14) >= 25 AND +DI > -DI (808 S5 state).
+- ADX_4h: the same on the 4h frame (the tree's exit timeframe).
+- ADX_hi: daily ADX(14) top fifth (cut from 2019-21), any DI.
+- GANN: close above the 1x2 angle from the latest 2-day swing low on daily bars (808 S2 state): (close - swing low) / (ATR14 at the low x bars since) >= 0.5.
+Judged as supporting reads (967 bar):
+- flagged beats the rest on win AND median peak AND mean log return, in both periods and >= 4 of 5 eras;
+- AND within-week permutation (standardized, mood held fixed) p < 0.05 on win and on return;
+- AND inside >= 4 of 5 dl_4h quintiles (stop distance controlled, Rey's 974 concern).
+- Also reported as SKIPS (flagged-off vs on). 4 reads.
