@@ -8182,3 +8182,31 @@ Legs still bear after 6 weeks with the daily bear at that stage, from that week'
 - Under 15%, n 44: median 3.0%.
 - A deep drawdown before a weekly flip marks the bear-market legs (2000, 2008, 2022, 2020) but also the V-bottoms (2011, 2018, 2020 NDX, 2025 RUT).
 - The V-bottom ones exited in 3-9 weeks without a new low. This leg is in between: 6 weeks, no new low, not exited.
+
+## 983c (Jan 1 2027): QQQ weekly chart with ATR-scaled downside levels and the chance of each being hit before the weekly flips back bull. DECLARED BEFORE RESULTS
+Sample: the pooled 983 legs (NDX, S&P 500, Dow, Russell 2000) that are still weekly bear after 6 completed weeks, with the daily vector bear at that week's close (today's state).
+Levels: 0.5 / 1 / 1.5 / 2 / 3 / 4 weekly ATR(14) below that week's close, with ATR measured at that week. Also the leg's low so far (a new low) and -10% / -20% from the close.
+P(hit) = share of legs whose low reaches the level at or before the week the weekly closes back bull.
+Robustness columns: all legs still bear at week 6 (daily either way); NDX only; drawdown at the flip >=15%.
+Applied to QQQ's Dec 31 weekly close (662.52) and its current weekly ATR. Chart for Rey only (it contains the vector; not for sharing).
+
+## 983d (Jan 1 2027): VOLATILITY-MODEL touch probabilities before the weekly bull flip, with a calibration test. DECLARED BEFORE RESULTS
+Rey: "can we use the volatility model to assume touch and probability".
+Vol model = the HAR range model already used for the budgets (log of the daily log high/low range on its 1 / 5 / 22-day means).
+- Refit per state on that index's prior 1000 trading days (rolling, recent).
+- Iterated forward day by day for the multi-week horizon.
+- Known at the state's weekly close; no outcome is used anywhere in it.
+Touch simulation (3,000 paths per state, zero drift):
+- Each simulated day draws a historical day from the same 1000-day window as a pair: close return / its HAR forecast, and low / its HAR forecast.
+  - This keeps the fat tails, the overnight gap and where the low sits. The close shock is demeaned and the low shifted by the same amount.
+  - The pair is scaled by that simulated day's forecast vol.
+- Each week: the levels touched that week count; then if the week's close is above the weekly bull trigger (vector line + 0.35 ATR, held fixed), the leg ends.
+- Cap 104 weeks.
+- P(touch level before the bull flip) for 0.5 / 1 / 1.5 / 2 / 3 weekly ATR(14) below the close.
+Calibration test:
+- States: every weekly close inside a weekly bear leg, pooled NDX (1990+), S&P 500 (1974+), Dow (1996+), Russell 2000 (1991+), after the 1000-day warm-up.
+- Realized = the low reaches the level after that week and no later than the week the weekly closes back bull.
+- Baseline = the empirical base rate per level, leave-one-leg-out, pooled.
+Pass bar: the vol model's Brier score beats the baseline overall AND in >= 3 of 5 eras (1974-89, 1990-99, 2000-09, 2010-19, 2020+). Also realized within +-10 points of predicted in every probability bin with >= 100 states.
+- Inference is clustered by leg (weeks within a leg overlap).
+If it passes, the vol-model odds go on the QQQ chart beside the history odds. If it fails, report how it is off.
