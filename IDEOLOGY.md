@@ -7473,3 +7473,13 @@ PASS, per sample x exit:
 - DISTRESSED shorts have real-minus-noise R > 0 with t >= 3 (A) / t >= 2 (B);
 - in (A), positive in both halves (train 2019-21 / test 2018 + 2022+); in (B), positive in >= 3 of the 4 full years 2023-2026;
 - above BELOW-ONLY shorts and above all shorts on real-minus-noise R.
+### 962 RESULTS (log xs/report_962_distressed_shorts.log): FAIL in both samples. Distressed shorts have no edge over noise.
+- (A) 57 large caps, 5m bear flips (distressed = 6% of short flips).
+  - 5m exit: distressed -0.09R (t -2.4), no better than any other short.
+  - 4h ladder: distressed is the WORST short, -1.09R (t -13.2), -3.9% per trade. Below-only -0.87R; all shorts -0.30R.
+  - By year, shorts with the 4h ladder beat noise only in 2022 (below-only +1.09R) and 2026 (all +0.31R, distressed +1.06R, below-only +0.52R).
+- (B) 164 stocks, daily bear flips, Nov 2022 - Dec 2026 (distressed = 24%).
+  - Distressed +0.04R (t +0.4), the least-bad short (all -0.24R, below-only -0.33R, above-EMA -0.33R). Median return -8.3% per trade.
+  - By year: 2023 -0.07, 2024 -0.31, 2025 +0.04, 2026 +0.65. Deeper distress is not better (12-1 <= -50%: R -0.33).
+- Reading: shorts only pay in bear-tape years (2022, 2026). It is the regime, not the name's distress.
+  Lead for a declared regime-split test (breadth 50-70%, per 948a): shorts were worst at >= 70%.
