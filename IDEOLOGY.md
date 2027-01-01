@@ -7972,3 +7972,11 @@ Judged as supporting reads (967 bar):
 - AND within-week permutation (standardized, mood held fixed) p < 0.05 on win and on return;
 - AND inside >= 4 of 5 dl_4h quintiles (stop distance controlled, Rey's 974 concern).
 - Also reported as SKIPS (flagged-off vs on). 4 reads.
+### 976 RESULTS (log xs/report_976.log): ALL FOUR FAIL. Daily ADX is the closest and raises the win rate in every era, but much of that is stop distance and it adds big losses.
+- ADX_D (daily ADX >= 25, +DI > -DI; 39% of trades): better on win, peak and log return in BOTH periods.
+  - 2018-21: 48% / +8.1% / +1.90% vs 41% / +6.3% / +1.77%. 2022+: 40% / +6.4% / +1.94% vs 32% / +4.2% / +0.84%. Mood-neutral p 0.002 on both.
+  - BUT eras 3/5 on all three (log tied in 20-21 and 25-26) and stop buckets 3/5.
+  - Flagged trades sit twice as far from the 4h line (median dl_4h 5.55 vs 3.03): part of the win rate is geometry.
+  - Big-loss rate higher in 4/5 eras (e.g. 20-21 14% vs 9%).
+- ADX_4h: periods 1/2, eras 4/5, buckets 2/5. Same shape: higher win, more big losses (22: 22% vs 12%).
+- ADX top fifth: 2018-21 log +0.43% vs +2.17% (fails). GANN above the 1x2: log worse in 2018-21 (+0.94% vs +2.06%), big-loss 16% vs 9% (fails).

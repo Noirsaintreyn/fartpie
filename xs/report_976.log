@@ -1,0 +1,23 @@
+976 ADX(14) / GANN ANGLES on 22,585 tree trades (X1). Base: win  39% peak +6.04% log +1.55% big 10.0% (n 22585)
+  ADX_D   as a TAKE (flagged better): flags 39% -> fail (periods 2/2, eras 3/5, stop buckets 3/5, mood-neutral p ret 0.002 / win 0.002)
+      2018-21: flagged win  48% peak +8.05% log +1.90% big 12.1% (n  4333) | rest win  41% peak +6.33% log +1.77% big  9.1% (n  6788)
+      2022+: flagged win  40% peak +6.35% log +1.94% big  9.5% (n  4528) | rest win  32% peak +4.23% log +0.84% big  9.9% (n  6936)
+  ADX_4h  as a TAKE (flagged better): flags 32% -> fail (periods 1/2, eras 4/5, stop buckets 2/5, mood-neutral p ret 0.002 / win 0.002)
+      2018-21: flagged win  47% peak +7.89% log +1.79% big 12.4% (n  3789) | rest win  42% peak +6.55% log +1.84% big  9.2% (n  7332)
+      2022+: flagged win  41% peak +6.53% log +2.03% big 12.1% (n  3440) | rest win  33% peak +4.40% log +0.95% big  8.7% (n  8024)
+  ADX_hi  as a TAKE (flagged better): flags 20% -> fail (periods 1/2, eras 1/5, stop buckets 0/5, mood-neutral p ret 0.002 / win 0.002)
+      2018-21: flagged win  43% peak +7.53% log +0.43% big 15.0% (n  2192) | rest win  44% peak +6.86% log +2.17% big  9.1% (n  8929)
+      2022+: flagged win  40% peak +6.34% log +2.33% big 10.2% (n  2334) | rest win  34% peak +4.71% log +1.01% big  9.6% (n  9130)
+  GANN    as a TAKE (flagged better): flags 21% -> fail (periods 1/2, eras 2/5, stop buckets 0/5, mood-neutral p ret 0.982 / win 0.020)
+      2018-21: flagged win  43% peak +7.00% log +0.94% big 16.0% (n  2271) | rest win  44% peak +7.01% log +2.06% big  8.8% (n  8821)
+      2022+: flagged win  39% peak +6.48% log +1.37% big 13.1% (n  2359) | rest win  34% peak +4.73% log +1.26% big  8.8% (n  9075)
+
+  ADX_D detail (flagged vs rest, win / log / big):
+    eras:    18-19 45%/+0.8%/10% vs 39%/+0.4%/9% ; 20-21 50%/+2.8%/14% vs 42%/+2.9%/9% ; 22 29%/-1.6%/19% vs 22%/-1.7%/13% ; 23-24 43%/+2.6%/7% vs 33%/+1.0%/8% ; 25-26 38%/+1.6%/12% vs 36%/+1.6%/12%
+    buckets: Q1 26%/+0.6% vs 27%/+1.2% ; Q2 45%/+1.9% vs 37%/+1.4% ; Q3 44%/+1.9% vs 37%/+0.9% ; Q4 48%/+2.7% vs 45%/+1.5% ; Q5 44%/+1.7% vs 46%/+2.0%
+    median dl_4h flagged 5.55 vs rest 3.03; tier A share 0%
+
+  ADX_4h detail (flagged vs rest, win / log / big):
+    eras:    18-19 44%/+0.6%/12% vs 40%/+0.5%/8% ; 20-21 48%/+2.8%/13% vs 43%/+2.9%/10% ; 22 36%/-1.4%/22% vs 20%/-1.8%/12% ; 23-24 43%/+2.6%/9% vs 34%/+1.4%/7% ; 25-26 40%/+2.2%/15% vs 36%/+1.4%/11%
+    buckets: Q1 30%/+0.7% vs 26%/+1.2% ; Q2 41%/+1.5% vs 39%/+1.5% ; Q3 41%/+1.3% vs 39%/+1.2% ; Q4 47%/+2.6% vs 46%/+1.7% ; Q5 46%/+1.9% vs 41%/+1.6%
+    median dl_4h flagged 6.17 vs rest 3.05; tier A share 0%
