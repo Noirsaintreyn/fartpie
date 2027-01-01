@@ -8021,3 +8021,19 @@ Bar (976): flagged beats the rest on win AND median peak AND mean log return, in
 - TURTLE20, MOM_TOP (2022+ only), TAG_D / TAG_W (about 1% of trades, noise) fail.
 - Recurring theme across 971 D, 971c, 974c H2 and 978: the tree's edge concentrates when the MARKET is weak (SPY daily bear, broad breadth weakness, CTAs not adding), and trades entered in a strong tape are the ones hurt by a market break.
 - A combined "market washout" read would be a NEW declared test (the inverted reads were not declared in that direction).
+
+## ADOPTED (Jan 1 2027, Rey: "make 4h vector + daily spy the new one"): the tree's standard exit is X1 (4h vector) + the SPY daily bear-flip exit (974c H2 / 975), whichever comes first. Research default from here on; not wired live.
+
+## Report 979 (Jan 1 2027): MARKET WASHOUT regime for the tree, by tier; and the new exit by tier - DECLARED BEFORE RESULTS
+Rey: "Ye sure ... is this tier a or b and could this help the other tier".
+Post-hoc caveat: the components were seen separately (971 D SPY-bear pullbacks; 978 breadth and CTA-inverted). The combination and the by-tier splits were not.
+A. The new exit (X1 + SPY D) vs X1, by tier (A pullback / B rule-only): big-loss, log return, win, peak, both periods, eras. Description.
+B. WASHOUT at entry (prior close), components:
+- SPYD: SPY's daily vector bear;
+- BW: BEARSHARE >= 50% (share of the 57 with a daily bear vector);
+- CTAOFF: SPY CTA position <= 0.
+- WASH = at least 2 of the 3. Also each component alone and the 0-3 count.
+- Exit = the new exit (X1 + SPY D); X1 is also reported.
+- For each tier and the union: WASH vs not.
+- PASS: better on win AND median peak AND mean log return, in both periods and >= 4 of 5 eras (eras with >= 30 WASH trades), in >= 4 of 5 dl_4h quintiles, and leave-best-era-out holds.
+- Market-level read: no within-week test.
