@@ -7891,3 +7891,17 @@ Base: tree trades (tier A + B), X1. Big loss = return <= -6.44% (the fixed 974 B
 PASS (Rey's order plus the downside ask): the rule LOWERS the big-loss rate AND does not lower the mean log return (kept or exited trades vs the base), in both periods (2018-21 / 2022+) and >= 4 of 5 eras.
 - Skip rules (H1, H3, H4) also need a within-week permutation p < 0.05 on the big-loss rate of flagged vs rest.
 - Reported: win, median peak, mean, mean log return, worst 5%, big-loss rate.
+
+## Report 974d (Jan 1 2027): no entries after 2 pm; the tree on EXTENDED-HOURS (04:00-20:00) vectors - DECLARED BEFORE RESULTS
+Rey: "time of flips for one original model we didn't trade last 2pm we should try that, and also 24h or ovn vector since that has more information".
+- H5 NO LATE ENTRIES: tree entries whose 5m flip bar starts at or after 14:00 ET vs earlier entries.
+  - PASS if late entries are worse on win AND mean log return in both periods and >= 4 of 5 eras, within-week permutation p < 0.05.
+  - Also inside dl_4h (stop-distance) quintiles, >= 4 of 5 buckets worse, so it is not stop geometry.
+- H6 EXTENDED-HOURS VECTOR: the LSE 5m files hold 04:00-20:00 bars.
+  - (a) The same RTH 5m entry flips. The 15m / 1h / 4h / D / W states and the X1 / X2 exits come from vectors built on the 04:00-20:00 bars:
+    - 1h bins on :30; 4h bins anchored at 09:30 (05:30 / 09:30 / 13:30 / 17:30); daily = the 04:00-20:00 candle; weekly from those.
+    - Exits may fill at an extended-hours bar close.
+  - (b) The same, plus the 5m vector itself built on extended-hours bars, entries kept to RTH bars.
+  - Tiers recomputed with the same thresholds.
+  - PASS if the extended-hours tree beats the RTH tree on win AND mean log return in both periods and >= 4 of 5 eras, AND inside >= 4 of 5 dl_4h quintiles (stop distance controlled).
+  - Reported: median peak, mean, worst 5%, big-loss rate (<= -6.44%), trades.
