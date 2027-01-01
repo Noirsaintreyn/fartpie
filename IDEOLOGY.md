@@ -7400,3 +7400,6 @@ PASS, LONGS (shorts reported), per HTF x arm, 5m:
 - Shorts: every H / B1 arm is below noise (t -3 to -9); weekly rejection shorts win 8%.
 - 1m (6 mega caps, 2023-11 to 2026-09): 1h E1H long passes (+0.54R, t 2.8, positive in 2024 / 2025 / 2026; +0.75% per trade, 2 days), level with 1h B1 (+0.59R, t 3.8).
   4h arms show no edge on 1m. 4h rejection shorts on 1m: -0.9 to -1.1R.
+### scan959 (xs/scan959_pullbacks.log): 958 weekly bull flips vs their flip close, Dec 31 close (not a test)
+- Below the flip close: AFRM -5.1% (risk to the weekly line $3.48 vs $6.98 at the flip), CHWY -4.5%, UPS -4.2%, LOW -5.3% (daily bear), WYNN -12.1% (sitting on its weekly line, daily bear). TSLA -0.8%.
+- Above the flip close: RBLX +9.9%, TSN +7.6%, U +2.4%.
