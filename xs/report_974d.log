@@ -1,0 +1,27 @@
+974d H6: the tree on EXTENDED-HOURS (04:00-20:00) vectors vs the RTH tree (X1)
+
+  RTH tree (current)
+    all      win  39% peak +6.04% mean +2.17% log +1.55% worst5%  -8.3% big 10.0% n  22585 (pullback 10%)
+    2018-21  win  43% peak +7.00% mean +2.39% log +1.82% worst5%  -8.5% big 10.3% n  11121 (pullback 9%)
+    2022+    win  35% peak +5.08% mean +1.95% log +1.28% worst5%  -8.1% big  9.8% n  11464 (pullback 10%)
+    eras: 18-19 41%/+0.5% ; 20-21 45%/+2.8% ; 22 24%/-1.7% ; 23-24 37%/+1.8% ; 25-26 37%/+1.6%
+
+  ETH (a): ext-hours higher TFs + exits, same RTH 5m entries
+    all      win  43% peak +3.80% mean +1.79% log +1.49% worst5%  -5.4% big  3.0% n  22317 (pullback 15%)
+    2018-21  win  46% peak +4.21% mean +2.56% log +2.16% worst5%  -5.2% big  2.6% n  10673 (pullback 12%)
+    2022+    win  40% peak +3.40% mean +1.09% log +0.87% worst5%  -5.6% big  3.3% n  11644 (pullback 18%)
+    eras: 18-19 47%/+1.6% ; 20-21 45%/+2.7% ; 22 36%/+0.1% ; 23-24 44%/+1.4% ; 25-26 37%/+0.4%
+
+  ETH (b): + ext-hours 5m vector, RTH entries
+    all      win  37% peak +4.10% mean +0.99% log +0.70% worst5%  -6.3% big  4.6% n  22656 (pullback 15%)
+    2018-21  win  39% peak +4.55% mean +1.67% log +1.29% worst5%  -6.1% big  4.0% n  10594 (pullback 12%)
+    2022+    win  34% peak +3.69% mean +0.40% log +0.18% worst5%  -6.6% big  5.2% n  12062 (pullback 18%)
+    eras: 18-19 40%/+0.7% ; 20-21 39%/+1.8% ; 22 30%/-0.8% ; 23-24 39%/+0.9% ; 25-26 31%/-0.4%
+
+  ETH (a): ext-hours higher TFs + exits, same RTH 5m entries vs RTH: periods not both, eras 2/5, stop-distance buckets 2/5 -> fail
+    buckets: Q1 36%/+1.0% vs 27%/+1.1% ; Q2 40%/+1.2% vs 39%/+1.5% ; Q3 43%/+1.5% vs 40%/+1.2%* ; Q4 48%/+1.9% vs 47%/+2.1% ; Q5 50%/+2.1% vs 45%/+1.8%*
+    overlap with the RTH tree's trades: 14524 of 22317
+
+  ETH (b): + ext-hours 5m vector, RTH entries vs RTH: periods not both, eras 1/5, stop-distance buckets 0/5 -> fail
+    buckets: Q1 27%/+0.4% vs 27%/+1.1% ; Q2 34%/+0.5% vs 39%/+1.5% ; Q3 38%/+0.6% vs 40%/+1.2% ; Q4 42%/+1.0% vs 47%/+2.1% ; Q5 43%/+1.1% vs 45%/+1.8%
+    overlap with the RTH tree's trades: 8002 of 22656

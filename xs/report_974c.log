@@ -1,0 +1,48 @@
+AAPL ADBE ADI AMD AMZN BA BAC CAT COST CRM CSCO CTSH CVX DIS DLR DTE ESS FOXA GE GOOGL HAS HD HLT IBM INTC JNJ JPM KHC KO LLY LOW MCD MCO META MMM MSFT MTD NKE NVDA ORCL PEP PFE PM PNR ROL SBUX SPG SRE TGT TSLA TSN UNH UPS V VRSK WMT XOM 
+
+974c LOSS-CUTTING RULES on 22,585 tree trades (X1); big loss = <= -6.44%. Base: win  39% peak +6.04% mean +2.17% log +1.55% worst5%  -8.3% big-loss 10.0% (n 22585)
+
+  H1 skip if earnings reaction within 10 sessions: flags 17% -> fail (eras 2/5, permutation p 0.002)
+    2018-21: kept win  43% peak +6.79% mean +2.18% log +1.63% worst5%  -8.5% big-loss  9.9% (n  9198) | base big 10.3% log +1.82% | flagged win  48% peak +8.14% mean +3.42% log +2.76% worst5%  -8.8% big-loss 11.8% (n  1923)
+    2022+: kept win  35% peak +5.09% mean +1.97% log +1.31% worst5%  -7.9% big-loss  8.9% (n  9500) | base big 9.8% log +1.28% | flagged win  36% peak +4.98% mean +1.85% log +1.10% worst5%  -9.4% big-loss 14.1% (n  1964)
+
+  H1b exit before earnings when losing: triggers on 10% of trades (those trades: rule -1.91% vs hold +0.44%) -> fail (eras 1/5)
+    2018-21: rule win  39% peak +5.94% mean +2.19% log +1.66% worst5%  -7.6% big-loss  7.9% (n 11121) | base win  43% peak +7.00% mean +2.39% log +1.82% worst5%  -8.5% big-loss 10.3% (n 11121)
+    2022+: rule win  33% peak +4.34% mean +1.67% log +1.08% worst5%  -7.6% big-loss  8.0% (n 11464) | base win  35% peak +5.08% mean +1.95% log +1.28% worst5%  -8.1% big-loss  9.8% (n 11464)
+    eras: 18-19 big 7.4% vs 9.4%, log +0.35% vs +0.55% ; 20-21 big 8.4% vs 10.9%, log +2.71% vs +2.84% ; 22 big 12.5% vs 14.3%, log -1.53% vs -1.65%* ; 23-24 big 5.7% vs 7.2%, log +1.38% vs +1.76% ; 25-26 big 9.7% vs 11.9%, log +1.58% vs +1.62%
+
+  H2 exit when SPY daily vector flips bear: triggers on 11% of trades (those trades: rule +5.91% vs hold +4.30%) -> PASS (eras 5/5)
+    2018-21: rule win  43% peak +6.35% mean +2.59% log +1.99% worst5%  -8.0% big-loss  9.1% (n 11121) | base win  43% peak +7.00% mean +2.39% log +1.82% worst5%  -8.5% big-loss 10.3% (n 11121)
+    2022+: rule win  36% peak +4.83% mean +2.11% log +1.42% worst5%  -7.9% big-loss  9.0% (n 11464) | base win  35% peak +5.08% mean +1.95% log +1.28% worst5%  -8.1% big-loss  9.8% (n 11464)
+    eras: 18-19 big 8.4% vs 9.4%, log +0.75% vs +0.55%* ; 20-21 big 9.7% vs 10.9%, log +2.97% vs +2.84%* ; 22 big 11.0% vs 14.3%, log -1.43% vs -1.65%* ; 23-24 big 7.1% vs 7.2%, log +1.87% vs +1.76%* ; 25-26 big 11.1% vs 11.9%, log +1.77% vs +1.62%*
+
+  H3 skip distance to the 4h line in the top fifth (> 9.2%): flags 19% -> fail (eras 1/5, permutation p 0.002)
+    2018-21: kept win  41% peak +6.22% mean +2.06% log +1.58% worst5%  -7.6% big-loss  8.1% (n  9016) | base big 10.3% log +1.82% | flagged win  52% peak +11.21% mean +3.84% log +2.87% worst5% -12.7% big-loss 19.4% (n  2105)
+    2022+: kept win  34% peak +4.43% mean +1.46% log +0.95% worst5%  -7.5% big-loss  8.1% (n  9209) | base big 9.8% log +1.28% | flagged win  42% peak +7.54% mean +3.95% log +2.63% worst5% -12.0% big-loss 16.6% (n  2255)
+
+  H4 skip permutation entropy top fifth (> 0.975): flags 21% -> fail (eras 3/5, permutation p 0.002)
+    2018-21: kept win  44% peak +7.12% mean +2.43% log +1.86% worst5%  -8.4% big-loss  9.9% (n  8884) | base big 10.3% log +1.82% | flagged win  42% peak +6.42% mean +2.25% log +1.66% worst5%  -9.2% big-loss 11.8% (n  2237)
+    2022+: kept win  35% peak +5.06% mean +1.95% log +1.28% worst5%  -8.0% big-loss  9.3% (n  9007) | base big 9.8% log +1.28% | flagged win  36% peak +5.22% mean +1.95% log +1.26% worst5%  -8.6% big-loss 11.5% (n  2457)
+
+  H4 skip jump count top fifth (> 1): flags 8% -> fail (eras 3/5, permutation p 0.016)
+    2018-21: kept win  44% peak +7.00% mean +2.46% log +1.89% worst5%  -8.5% big-loss 10.1% (n 10170) | base big 10.3% log +1.82% | flagged win  40% peak +6.94% mean +1.69% log +1.10% worst5%  -9.1% big-loss 12.0% (n   951)
+    2022+: kept win  35% peak +5.02% mean +1.93% log +1.26% worst5%  -8.1% big-loss  9.7% (n 10675) | base big 9.8% log +1.28% | flagged win  35% peak +5.67% mean +2.27% log +1.48% worst5%  -8.5% big-loss 10.6% (n   789)
+
+  H4 skip Yang-Zhang 20d vol top fifth (> 0.0215): flags 18% -> fail (eras 0/5, permutation p 0.002)
+    2018-21: kept win  42% peak +6.14% mean +1.66% log +1.25% worst5%  -7.7% big-loss  8.3% (n  9091) | base big 10.3% log +1.82% | flagged win  52% peak +12.84% mean +5.67% log +4.39% worst5% -11.4% big-loss 19.1% (n  2030)
+    2022+: kept win  34% peak +4.58% mean +1.50% log +1.00% worst5%  -7.5% big-loss  8.1% (n  9534) | base big 9.8% log +1.28% | flagged win  40% peak +7.93% mean +4.21% log +2.65% worst5% -11.5% big-loss 18.2% (n  1930)
+
+  H4 skip flip-bar range / ATR top fifth (> 2.19): flags 21% -> fail (eras 1/5, permutation p 0.076)
+    2018-21: kept win  44% peak +7.02% mean +2.43% log +1.86% worst5%  -8.5% big-loss 10.0% (n  8871) | base big 10.3% log +1.82% | flagged win  43% peak +6.72% mean +2.26% log +1.68% worst5%  -8.7% big-loss 11.2% (n  2250)
+    2022+: kept win  35% peak +5.02% mean +1.90% log +1.23% worst5%  -8.1% big-loss  9.6% (n  9078) | base big 9.8% log +1.28% | flagged win  36% peak +5.21% mean +2.17% log +1.47% worst5%  -8.2% big-loss 10.2% (n  2386)
+
+  H4 skip LOW permutation entropy fifth (< 0.952): flags 19% -> fail (eras 2/5, permutation p 0.750)
+    2018-21: kept win  43% peak +6.91% mean +2.34% log +1.78% worst5%  -8.6% big-loss 10.2% (n  8895) | base big 10.3% log +1.82% | flagged win  45% peak +7.27% mean +2.61% log +2.01% worst5%  -8.4% big-loss 10.6% (n  2226)
+    2022+: kept win  36% peak +5.23% mean +1.94% log +1.27% worst5%  -8.2% big-loss 10.0% (n  9368) | base big 9.8% log +1.28% | flagged win  33% peak +4.49% mean +2.02% log +1.33% worst5%  -7.9% big-loss  8.5% (n  2096)
+
+974d H5: entries at/after 14:00 ET vs before (declared: late worse on win AND log return, both periods, >= 4/5 eras, p < .05, >= 4/5 stop-distance buckets)
+    2018-21: late win  43% peak +6.75% mean +2.29% log +1.72% worst5%  -8.5% big-loss 10.2% (n  3563) | earlier win  44% peak +7.09% mean +2.44% log +1.87% worst5%  -8.6% big-loss 10.3% (n  7558)
+    2022+: late win  35% peak +4.96% mean +2.02% log +1.34% worst5%  -8.0% big-loss  9.7% (n  3609) | earlier win  36% peak +5.12% mean +1.92% log +1.25% worst5%  -8.1% big-loss  9.8% (n  7855)
+    eras: 18-19 42%/+0.5% vs 41%/+0.6% ; 20-21 43%/+2.7% vs 46%/+2.9%* ; 22 23%/-1.5% vs 25%/-1.7% ; 23-24 36%/+1.6% vs 38%/+1.8%* ; 25-26 38%/+2.1% vs 36%/+1.4%
+    stop-distance buckets worse: 2/5; permutation p (late worse): return 0.242, win 0.122 -> fail
+    by entry hour: 9:00 win 41% log +1.89% big 10% (n 6096) ; 10:00 win 37% log +1.08% big 10% (n 2643) ; 11:00 win 41% log +1.33% big 10% (n 1952) ; 12:00 win 39% log +1.72% big 10% (n 2091) ; 13:00 win 39% log +1.28% big 10% (n 2631) ; 14:00 win 39% log +1.55% big 10% (n 3048) ; 15:00 win 38% log +1.52% big 10% (n 4124)

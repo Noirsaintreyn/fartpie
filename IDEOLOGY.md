@@ -7905,3 +7905,25 @@ Rey: "time of flips for one original model we didn't trade last 2pm we should tr
   - Tiers recomputed with the same thresholds.
   - PASS if the extended-hours tree beats the RTH tree on win AND mean log return in both periods and >= 4 of 5 eras, AND inside >= 4 of 5 dl_4h quintiles (stop distance controlled).
   - Reported: median peak, mean, worst 5%, big-loss rate (<= -6.44%), trades.
+### 974c RESULTS (log xs/report_974c.log)
+Base: win 39%, peak +6.0%, +2.17%, log +1.55%, worst 5% -8.3%, big-loss 10.0%.
+- H2 SPY-BREAK EXIT PASSES (5/5 eras): exit at the close of the day SPY's daily vector flips bear.
+  - 2018-21: big-loss 9.1% vs 10.3%, log +1.99% vs +1.82%, win 43% = 43%.
+  - 2022+: 9.0% vs 9.8%, log +1.42% vs +1.28%, win 36% vs 35%.
+  - Triggers on 11% of trades; those made +5.91% with the exit vs +4.30% held. Also better in 2022 (big 11.0% vs 14.3%).
+- H1 earnings within 10 sessions: fail (2/5). Skipping helps in 2022+ (big 8.9% vs 9.8%) but those trades did better in 2018-21.
+- H1b pre-earnings exit when losing: fail. It cuts big losses in every era (about 2 points) but costs log return in 4/5 and lowers the win rate.
+- H3 distance cap: fail, a pure risk dial. Big-loss 8.1% vs 10%, but the skipped far-line trades made MORE (+3.8-4.0%).
+- H4 fails: YZ vol (high-vol trades lose big 19% of the time but earn the most); entropy top fifth (slightly worse, 3/5); jump count; flip-bar range; low entropy.
+### 974d RESULTS (logs xs/report_974c.log H5, xs/report_974d.log H6)
+- H5 no entries after 2 pm: FAIL. Entry hour does not matter (14:00-15:00 entries 38-39% win, log +1.5%, same as the day; 10:00 is the weakest hour at +1.08%).
+- H6 (a) extended-hours higher TFs + exits: FAIL as declared (log return worse in 2022+: +0.87% vs +1.28%; eras 2/5; buckets 2/5). But it is the biggest downside cut found:
+  - big-loss 3.0% vs 10.0%; worst 5% -5.4% vs -8.3%; win 43% vs 39% (2022+ 40% vs 35%); 2022 era +0.1% vs -1.7% log;
+  - peak +3.8% vs +6.0% and mean +1.79% vs +2.17%. Its selection differs (14.5k of 22.3k trades shared).
+- H6 (b) extended-hours 5m vector too: FAIL (log +0.70%, 0/5 buckets).
+
+## Report 974e (Jan 1 2027): the RTH tree's trades, exited on the EXTENDED-HOURS 4h vector (isolating the exit) - DECLARED BEFORE RESULTS
+- The same tree trades (RTH selection, RTH entries). The exit = X1 / X2 computed on the extended-hours vectors (from the 974d (a) build, matched by stock and entry time).
+- Also combined with H2 (SPY daily bear-flip exit, whichever comes first).
+- PASS: big-loss rate lower AND mean log return not lower than the RTH exit, in both periods and >= 4 of 5 eras.
+- Reported: win, median peak, mean, worst 5%, and how many exits fill in extended hours (entry time vs the exit bar's clock time).
