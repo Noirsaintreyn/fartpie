@@ -7996,3 +7996,17 @@ All years (big-loss / log), base X1 10.0% / +1.55%:
 - The 15m close below the 1h line is a tight stop: E15_1h 2.6% / +0.52%, hold 6 days vs 26 (2/5).
 - With the SPY daily exit: E15_4h + SPY D 7.4% / +1.60% (4/5; fails 25-26 and 2022+ log +1.21% vs +1.28%); X2 + SPY D 7.0% / +1.63% (4/5); E15_1h + SPY D 2.4% / +0.50% (1/5).
 - X1 + SPY D (9.0% / +1.70%) remains the only pass.
+
+## Report 978 (Jan 1 2027): the earlier reads WITH EDGE, on the tree - DECLARED BEFORE RESULTS
+Rey: "not only adx 14, we tested some other things w edge". Reads at entry (prior close unless noted), each flagged vs the rest:
+- R1 TURTLE55: daily Turtle 55/20 long state (entered on a close above the prior 55-day high, not yet closed below the prior 20-day low); 808 LC pass.
+- R2 TURTLE20: the same with 20/10.
+- R3 MOM_TOP: 12-1 momentum in the top third of the 57 names.
+- R4 BROAD_WEAK: BEARSHARE >= 50% (share of the 57 with a daily vector bear; 948a pass).
+- R5 CTA_ADD: SPY CTA trend-flow position > 0 (highprob_online.cta_pos).
+- R6 PRATE_TOP: the stock's own shrunk tree win rate in the top third (970 PRATE; the online learner's feature).
+- R7 TAG_D: daily zone tagged at entry (954d D E2 pass).
+- R8 TAG_W: weekly zone tagged at entry (954d W pass).
+Bar (976): flagged beats the rest on win AND median peak AND mean log return, in both periods and >= 4 of 5 eras, AND in >= 4 of 5 dl_4h quintiles, AND mood-neutral within-week p < 0.05 on win and return.
+- For the market-level reads (R4, R5), the within-week test cannot apply (one value per day), so they are judged without it.
+- The 8-read family max-T (standardized) is reported too.
