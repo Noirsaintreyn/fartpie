@@ -25,10 +25,11 @@ def spy():
         z = pd.concat(parts).sort_values('ct'); _SPY.update(ct=z.ct.values, c=z.c.values, op=z.op.values, day=z.day.values)
     return _SPY
 
-def run_ltf(L5, LX, tk, ltf, overlay):
+def run_ltf(L5, LX, tk, ltf, overlay, HT=None):
     lm = 5 if ltf == '5m' else 1; o, h, l, c = (LX[k].values.astype(float) for k in ('open', 'high', 'low', 'close')); v = LX.volume.values.astype(float)
     n = len(LX); idx = LX.index; ti = idx.values.astype(np.int64); tc = ti + lm * NS
-    HT = M.htf_frames(L5, ('1h', '4h', 'D', 'W')); HT['15m'] = S.agg(L5, 15); rgL, lvL, atL, flL = M.vec(LX); fi = [i for i, _ in flL]; nxt = {fi[k]: fi[k + 1] for k in range(len(fi) - 1)}
+    if HT is None: HT = M.htf_frames(L5, ('1h', '4h', 'D', 'W')); HT['15m'] = S.agg(L5, 15)
+    rgL, lvL, atL, flL = M.vec(LX); fi = [i for i, _ in flL]; nxt = {fi[k]: fi[k + 1] for k in range(len(fi) - 1)}
     T = {}
     for tf in TFS:
         X = HT[tf]; rg, lv, at, fl = M.vec(X); pos = np.searchsorted(X.index.values, idx.values, side='right') - 1; K = len(X)
@@ -87,7 +88,7 @@ def run_ltf(L5, LX, tk, ltf, overlay):
         for x, e, px in (('X1', e1, c[e1]), ('X2', e2, c[e2] if (j < j2 <= a4) else px2)):
             r[f'ret_{x}'] = px / c[j] - 1; r[f'peak_{x}'] = (h[j + 1:e + 1].max() / c[j] - 1) if e > j else 0.0; r[f'mae_{x}'] = (l[j + 1:e + 1].min() / c[j] - 1) if e > j else 0.0
             r[f'hold_{x}'] = (np.searchsorted(t5, tc[e] - 5 * NS, side='right') - np.searchsorted(t5, tc[j] - 5 * NS, side='right'))          # in 5m bars
-        r['open_X1'] = e1 >= n - 1
+        r['open_X1'] = e1 >= n - 1; r['exit_X1'] = idx[e1]; r['exit_X2'] = idx[e2]
         for tf in TFS:
             t = T[tf]; m = t['pos'][j]
             if m < 1: continue
