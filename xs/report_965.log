@@ -1,0 +1,328 @@
+965 FULL MULTI-TIMEFRAME TREE: 104,786 real 5m long flips on 57 stocks; train 2019-21 (36,933), test 2018 + 2022+ (67,853). XRF = R minus the full-feature noise twin.
+
+(a) TF-STATE MAP
+
+  == exit X1: the 32 regime combos (+ bull, - bear; order 15m 1h 4h D W), test n >= 300, sorted by test win then return
+    + + + - +   train n   642 win  46% ret +3.02% XRF +3.28 | test n   788 win  45% ret +4.12% XRF +2.87 worst5% -8.1%
+    - + + - +   train n   358 win  41% ret +2.29% XRF +2.31 | test n   367 win  38% ret +2.70% XRF +1.84 worst5% -6.7%
+    + + + + +   train n  7662 win  40% ret +1.33% XRF +1.58 | test n  8470 win  37% ret +1.18% XRF +1.09 worst5% -10.2%
+    + - + + -   train n   150 win  43% ret +9.37% XRF +3.40 | test n   438 win  37% ret +1.27% XRF +1.80 worst5% -7.8%
+    + + + + -   train n  1102 win  45% ret +5.90% XRF +2.66 | test n  3998 win  36% ret +0.69% XRF +0.81 worst5% -9.8%
+    + - + + +   train n   966 win  36% ret +0.97% XRF +1.76 | test n  1078 win  35% ret +2.03% XRF +1.59 worst5% -7.8%
+    - + + + -   train n   689 win  41% ret +6.35% XRF +2.23 | test n  2609 win  34% ret +0.39% XRF +0.77 worst5% -9.7%
+    + + + - -   train n   957 win  38% ret +1.84% XRF +1.66 | test n  1903 win  33% ret +0.97% XRF +0.49 worst5% -10.1%
+    - + + + +   train n  5039 win  36% ret +1.30% XRF +1.40 | test n  5604 win  33% ret +0.64% XRF +0.77 worst5% -9.4%
+    - - + - -   train n   352 win  35% ret +1.71% XRF +2.02 | test n   948 win  31% ret +0.94% XRF +1.23 worst5% -6.7%
+    - - + + -   train n   535 win  38% ret +7.38% XRF +2.73 | test n  1899 win  31% ret +0.28% XRF +1.19 worst5% -7.3%
+    - - + + +   train n  3808 win  34% ret +1.29% XRF +1.81 | test n  4956 win  29% ret +0.84% XRF +0.93 worst5% -8.3%
+    - + + - -   train n   455 win  32% ret +1.47% XRF +1.00 | test n  1103 win  29% ret -0.58% XRF -0.05 worst5% -9.4%
+    - - + - +   train n   299 win  43% ret +1.43% XRF +2.91 | test n   500 win  28% ret +1.35% XRF +0.47 worst5% -7.1%
+    - - - - -   train n  2447 win  28% ret +0.39% XRF +0.33 | test n  9172 win  27% ret +0.03% XRF +0.08 worst5% -1.6%
+    - - - - +   train n  2858 win  27% ret -0.08% XRF +0.14 | test n  5728 win  26% ret -0.00% XRF -0.02 worst5% -1.6%
+    + - - - -   train n   817 win  25% ret +0.25% XRF +0.19 | test n  2510 win  25% ret +0.01% XRF +0.09 worst5% -1.5%
+    - + - + +   train n   343 win  31% ret +0.38% XRF +0.78 | test n   537 win  25% ret -0.07% XRF +0.15 worst5% -2.0%
+    + - - - +   train n   790 win  27% ret +0.08% XRF +0.17 | test n  1549 win  25% ret +0.14% XRF +0.02 worst5% -1.6%
+    + + - - -   train n   950 win  23% ret +0.22% XRF +0.15 | test n  2673 win  24% ret +0.11% XRF +0.07 worst5% -1.8%
+    - - - + -   train n   185 win  32% ret +0.47% XRF +0.56 | test n  1135 win  24% ret +0.02% XRF +0.16 worst5% -1.5%
+    - - - + +   train n  2229 win  26% ret +0.23% XRF +0.35 | test n  3488 win  23% ret +0.04% XRF +0.05 worst5% -1.5%
+    - + - - +   train n   474 win  25% ret +0.21% XRF +0.27 | test n   758 win  23% ret +0.10% XRF -0.12 worst5% -1.4%
+    - + - - -   train n   568 win  25% ret +0.33% XRF +0.27 | test n  1669 win  23% ret +0.02% XRF -0.05 worst5% -1.5%
+    + + - + +   train n   635 win  24% ret +0.40% XRF +0.39 | test n   770 win  22% ret +0.50% XRF +0.23 worst5% -1.8%
+    + - - + +   train n   499 win  20% ret -0.02% XRF +0.12 | test n   780 win  21% ret -0.05% XRF -0.06 worst5% -1.9%
+    + + - - +   train n   742 win  24% ret +0.33% XRF +0.27 | test n  1297 win  21% ret +0.08% XRF -0.12 worst5% -1.7%
+  -- bull count (how many of 15m/1h/4h/D/W are bull), exit X1
+    0 bull | train n   2447 win  28% ret +0.39% XRF +0.33 worst5% -2.6% hold  0.3d | test n   9172 win  27% ret +0.03% XRF +0.08 worst5% -1.6% hold  0.3d
+    1 bull | train n   4780 win  27% ret +0.18% XRF +0.32 worst5% -3.2% hold  0.4d | test n  11990 win  26% ret +0.08% XRF +0.12 worst5% -2.5% hold  0.4d
+    2 bull | train n   5935 win  28% ret +1.06% XRF +0.74 worst5% -4.8% hold  0.7d | test n  12703 win  25% ret +0.11% XRF +0.24 worst5% -5.2% hold  0.7d
+    3 bull | train n   7725 win  33% ret +1.76% XRF +1.55 worst5% -7.8% hold 12.9d | test n  13280 win  30% ret +0.63% XRF +0.65 worst5% -8.2% hold 10.8d
+    4 bull | train n   8384 win  37% ret +1.93% XRF +1.67 worst5% -9.3% hold 23.5d | test n  12238 win  34% ret +1.00% XRF +0.96 worst5% -9.1% hold 21.6d
+    5 bull | train n   7662 win  40% ret +1.33% XRF +1.58 worst5% -9.9% hold 28.6d | test n   8470 win  37% ret +1.18% XRF +1.09 worst5% -10.2% hold 26.3d
+    train: Spearman(bull count, mean return) +0.77, (bull count, mean XRF) +0.89
+    test: Spearman(bull count, mean return) +1.00, (bull count, mean XRF) +1.00
+  -- pairwise, test half, exit X1: mean return per trade when BOTH are bull (diagonal = that one alone). All test flips: +0.49%
+                15m       1h       4h        D        W
+      15m    +0.80%   +0.92%   +1.21%   +0.98%   +1.07%
+       1h    +0.92%   +0.71%   +0.92%   +0.78%   +0.99%
+       4h    +1.21%   +0.92%   +0.91%   +0.85%   +1.13%
+        D    +0.98%   +0.78%   +0.85%   +0.69%   +0.80%
+        W    +1.07%   +0.99%   +1.13%   +0.80%   +0.69%
+     same grid, win rate:
+      15m       32%      33%      37%      35%      33%
+       1h       33%      32%      35%      34%      34%
+       4h       37%      35%      34%      34%      34%
+        D       35%      34%      34%      32%      32%
+        W       33%      34%      34%      32%      30%
+  -- declared check: ALL5 (every timeframe bull) vs ALIGN, exit X1
+    ALL5: top share train 21% / test 12%
+      train top   n   7662 win  40% ret +1.33% XRF +1.58 worst5% -9.9% hold 28.6d
+      train ALIGN n  24302 win  37% ret +1.79% XRF +1.62 worst5% -9.1% hold 22.6d
+      test  top   n   8470 win  37% ret +1.18% XRF +1.09 worst5% -10.2% hold 26.3d
+      test  ALIGN n  36761 win  33% ret +0.84% XRF +0.85 worst5% -9.0% hold 17.7d
+      eras (win/ret top vs ALIGN) 2/5: 18-19 40%/+0.30% vs 36%/+0.45% ; 20-21 40%/+1.82% vs 36%/+2.34% ; 22 18%/-3.63% vs 22%/-2.17% ; 23-24 44%/+2.48% vs 37%/+2.11% ; 25-26 35%/+1.22% vs 32%/+0.84%
+      -> fail
+
+  == exit X2: the 32 regime combos (+ bull, - bear; order 15m 1h 4h D W), test n >= 300, sorted by test win then return
+    + + + - +   train n   642 win  45% ret +2.56% XRF +2.89 | test n   788 win  45% ret +3.56% XRF +2.99 worst5% -7.2%
+    - + + - +   train n   358 win  36% ret +1.70% XRF +1.57 | test n   367 win  38% ret +2.52% XRF +2.02 worst5% -5.9%
+    + + + + +   train n  7662 win  40% ret +1.53% XRF +1.65 | test n  8470 win  38% ret +1.08% XRF +1.22 worst5% -9.5%
+    + - + + -   train n   150 win  49% ret +8.99% XRF +4.14 | test n   438 win  35% ret +1.61% XRF +1.90 worst5% -6.7%
+    + + + + -   train n  1102 win  42% ret +5.03% XRF +2.16 | test n  3998 win  35% ret +0.69% XRF +0.66 worst5% -9.0%
+    + - + + +   train n   966 win  36% ret +1.33% XRF +1.95 | test n  1078 win  34% ret +1.86% XRF +1.43 worst5% -6.7%
+    + + + - -   train n   957 win  39% ret +1.90% XRF +2.05 | test n  1903 win  33% ret +0.79% XRF +0.59 worst5% -8.4%
+    - + + + -   train n   689 win  36% ret +4.94% XRF +1.31 | test n  2609 win  33% ret +0.18% XRF +0.68 worst5% -9.5%
+    - + + + +   train n  5039 win  36% ret +1.54% XRF +1.44 | test n  5604 win  32% ret +0.63% XRF +0.78 worst5% -8.2%
+    - - + - -   train n   352 win  34% ret +1.23% XRF +2.29 | test n   948 win  29% ret +0.89% XRF +1.17 worst5% -6.1%
+    - - + + -   train n   535 win  37% ret +6.90% XRF +2.56 | test n  1899 win  28% ret +0.38% XRF +1.04 worst5% -6.2%
+    - - + + +   train n  3808 win  33% ret +1.46% XRF +1.87 | test n  4956 win  28% ret +0.78% XRF +0.86 worst5% -6.8%
+    - - - - -   train n  2447 win  28% ret +0.37% XRF +0.31 | test n  9172 win  27% ret +0.03% XRF +0.08 worst5% -1.6%
+    - - + - +   train n   299 win  39% ret +1.29% XRF +2.78 | test n   500 win  27% ret +0.79% XRF +0.62 worst5% -6.4%
+    - + + - -   train n   455 win  33% ret +1.67% XRF +1.55 | test n  1103 win  27% ret -0.41% XRF +0.09 worst5% -8.2%
+    - - - - +   train n  2858 win  28% ret -0.09% XRF +0.13 | test n  5728 win  26% ret +0.01% XRF +0.02 worst5% -1.6%
+    + - - - -   train n   817 win  26% ret +0.21% XRF +0.17 | test n  2510 win  26% ret +0.02% XRF +0.11 worst5% -1.4%
+    - + - + +   train n   343 win  31% ret +0.31% XRF +0.67 | test n   537 win  25% ret -0.05% XRF +0.11 worst5% -1.9%
+    + - - - +   train n   790 win  27% ret +0.04% XRF +0.12 | test n  1549 win  25% ret +0.17% XRF +0.10 worst5% -1.6%
+    + + - - -   train n   950 win  23% ret +0.21% XRF +0.14 | test n  2673 win  24% ret +0.11% XRF +0.08 worst5% -1.6%
+    - - - + -   train n   185 win  33% ret +0.61% XRF +0.66 | test n  1135 win  24% ret +0.03% XRF +0.13 worst5% -1.5%
+    - - - + +   train n  2229 win  26% ret +0.20% XRF +0.32 | test n  3488 win  23% ret +0.03% XRF +0.02 worst5% -1.5%
+    - + - - -   train n   568 win  26% ret +0.37% XRF +0.32 | test n  1669 win  23% ret -0.08% XRF -0.09 worst5% -1.4%
+    - + - - +   train n   474 win  25% ret +0.15% XRF +0.24 | test n   758 win  23% ret +0.15% XRF -0.02 worst5% -1.3%
+    + - - + +   train n   499 win  21% ret +0.01% XRF +0.06 | test n   780 win  22% ret +0.01% XRF -0.04 worst5% -1.7%
+    + + - + +   train n   635 win  24% ret +0.44% XRF +0.35 | test n   770 win  22% ret +0.46% XRF +0.17 worst5% -1.6%
+    + + - - +   train n   742 win  24% ret +0.20% XRF +0.18 | test n  1297 win  21% ret +0.02% XRF -0.07 worst5% -1.5%
+  -- bull count (how many of 15m/1h/4h/D/W are bull), exit X2
+    0 bull | train n   2447 win  28% ret +0.37% XRF +0.31 worst5% -2.5% hold  0.3d | test n   9172 win  27% ret +0.03% XRF +0.08 worst5% -1.6% hold  0.3d
+    1 bull | train n   4780 win  28% ret +0.14% XRF +0.34 worst5% -2.9% hold  0.4d | test n  11990 win  26% ret +0.07% XRF +0.13 worst5% -2.2% hold  0.4d
+    2 bull | train n   5935 win  28% ret +0.98% XRF +0.73 worst5% -4.1% hold  0.6d | test n  12703 win  25% ret +0.10% XRF +0.23 worst5% -4.4% hold  0.7d
+    3 bull | train n   7725 win  32% ret +1.68% XRF +1.51 worst5% -7.1% hold  9.3d | test n  13280 win  29% ret +0.55% XRF +0.64 worst5% -7.2% hold  8.2d
+    4 bull | train n   8384 win  36% ret +1.97% XRF +1.62 worst5% -8.4% hold 19.5d | test n  12238 win  33% ret +0.94% XRF +0.90 worst5% -8.2% hold 18.0d
+    5 bull | train n   7662 win  40% ret +1.53% XRF +1.65 worst5% -9.1% hold 24.4d | test n   8470 win  38% ret +1.08% XRF +1.22 worst5% -9.5% hold 23.1d
+    train: Spearman(bull count, mean return) +0.77, (bull count, mean XRF) +1.00
+    test: Spearman(bull count, mean return) +1.00, (bull count, mean XRF) +1.00
+  -- pairwise, test half, exit X2: mean return per trade when BOTH are bull (diagonal = that one alone). All test flips: +0.45%
+                15m       1h       4h        D        W
+      15m    +0.73%   +0.84%   +1.11%   +0.93%   +0.97%
+       1h    +0.84%   +0.64%   +0.83%   +0.72%   +0.91%
+       4h    +1.11%   +0.83%   +0.83%   +0.80%   +1.03%
+        D    +0.93%   +0.72%   +0.80%   +0.64%   +0.74%
+        W    +0.97%   +0.91%   +1.03%   +0.74%   +0.64%
+     same grid, win rate:
+      15m       32%      33%      36%      35%      33%
+       1h       33%      32%      35%      34%      34%
+       4h       36%      35%      33%      33%      34%
+        D       35%      34%      33%      31%      31%
+        W       33%      34%      34%      31%      30%
+  -- declared check: ALL5 (every timeframe bull) vs ALIGN, exit X2
+    ALL5: top share train 21% / test 12%
+      train top   n   7662 win  40% ret +1.53% XRF +1.65 worst5% -9.1% hold 24.4d
+      train ALIGN n  24302 win  36% ret +1.83% XRF +1.61 worst5% -8.2% hold 18.6d
+      test  top   n   8470 win  38% ret +1.08% XRF +1.22 worst5% -9.5% hold 23.1d
+      test  ALIGN n  36761 win  32% ret +0.80% XRF +0.86 worst5% -8.1% hold 14.8d
+      eras (win/ret top vs ALIGN) 2/5: 18-19 39%/+0.35% vs 35%/+0.52% ; 20-21 41%/+2.09% vs 36%/+2.39% ; 22 20%/-2.90% vs 22%/-1.81% ; 23-24 44%/+2.73% vs 37%/+2.25% ; 25-26 35%/+0.26% vs 31%/+0.25%
+      -> fail
+
+  correlation among the five regimes (all real flips; 1 = always agree):
+          15m    1h    4h     D     W
+    15m  1.00  0.41  0.18  0.09  0.01
+    1h   0.41  1.00  0.46  0.27  0.06
+    4h   0.18  0.46  1.00  0.60  0.20
+    D    0.09  0.27  0.60  1.00  0.38
+    W    0.01  0.06  0.20  0.38  1.00
+
+(b) CASCADE TREE: forced top-down W -> D -> 4h -> 1h -> 15m (each level splits on its own timeframe only), fit on 2019-21 XRF
+
+  == exit X1: 20 leaves. Best 6 leaves by training XRF (path, train XRF, train n), then their test numbers:
+    dl_W <= 6.50 & ema100_D > 1.46 & since_4h > 5.37
+       train XRF +5.20 n 504 | test n    531 win  21% ret -3.39% XRF -1.08 worst5% -11.9% hold 17.9d
+    dl_W <= 6.50 & ema100_D > 1.46 & since_4h <= 5.37 & since_1h <= 5.41 & dl_15m > 1.44
+       train XRF +2.33 n 6952 | test n  10359 win  37% ret +1.17% XRF +1.07 worst5% -9.3% hold 23.7d
+    dl_W > 6.50 & since_D <= 4.54 & since_4h > 3.90 & dl_1h > 3.78
+       train XRF +2.30 n 658 | test n    741 win  42% ret +2.36% XRF +2.06 worst5% -8.9% hold 32.4d
+    dl_W <= 6.50 & ema100_D <= 1.46 & dl_4h > 0.34 & since_1h <= 4.77 & dl_15m <= -1.43
+       train XRF +2.23 n 1570 | test n   3279 win  28% ret +0.06% XRF +0.64 worst5% -7.4% hold 13.5d
+    dl_W <= 6.50 & ema100_D > 1.46 & since_4h <= 5.37 & since_1h <= 5.41 & dl_15m <= 1.44
+       train XRF +2.04 n 6608 | test n   9642 win  32% ret +0.79% XRF +0.91 worst5% -8.1% hold 16.7d
+    dl_W <= 6.50 & ema100_D <= 1.46 & dl_4h > 0.34 & since_1h <= 4.77 & dl_15m > -1.43
+       train XRF +1.47 n 3367 | test n   6638 win  33% ret +0.81% XRF +0.90 worst5% -8.8% hold 18.6d
+    cascade top fifth, exit X1: top share train 20% / test 16%
+      train top   n   7456 win  44% ret +3.07% XRF +2.52 worst5% -8.7% hold 28.6d
+      train ALIGN n  24302 win  37% ret +1.79% XRF +1.62 worst5% -9.1% hold 22.6d
+      test  top   n  10901 win  36% ret +0.94% XRF +0.96 worst5% -9.5% hold 23.5d
+      test  ALIGN n  36761 win  33% ret +0.84% XRF +0.85 worst5% -9.0% hold 17.7d
+      eras (win/ret top vs ALIGN) 3/5: 18-19 39%/+0.73% vs 36%/+0.45% ; 20-21 44%/+4.00% vs 36%/+2.34% ; 22 21%/-2.69% vs 22%/-2.17% ; 23-24 43%/+2.31% vs 37%/+2.11% ; 25-26 33%/+1.16% vs 32%/+0.84%
+      vs 964c rule, test return: +0.94% vs +1.75% -> does not beat the rule
+      -> fail
+
+  == exit X2: 13 leaves. Best 6 leaves by training XRF (path, train XRF, train n), then their test numbers:
+    dl_W <= 9.63 & ema100_D > 1.46 & since_4h > 5.54
+       train XRF +5.50 n 508 | test n    365 win  27% ret -0.31% XRF +0.96 worst5% -12.6% hold 19.2d
+    dl_W <= 9.63 & ema100_D <= 1.46 & dl_4h > 0.45 & since_1h <= 4.77 & since_15m > 4.18
+       train XRF +2.37 n 1672 | test n   3425 win  28% ret +0.12% XRF +0.43 worst5% -8.0% hold 12.3d
+    dl_W <= 9.63 & ema100_D > 1.46 & since_4h <= 5.54 & since_1h <= 5.48 & dl_15m > 1.43
+       train XRF +1.95 n 8709 | test n  12437 win  37% ret +1.03% XRF +1.17 worst5% -8.6% hold 20.9d
+    dl_W <= 9.63 & ema100_D > 1.46 & since_4h <= 5.54 & since_1h <= 5.48 & dl_15m <= 1.43
+       train XRF +1.70 n 8125 | test n  11763 win  31% ret +0.64% XRF +0.84 worst5% -7.7% hold 13.2d
+    dl_W <= 9.63 & ema100_D <= 1.46 & dl_4h > 0.45 & since_1h <= 4.77 & since_15m <= 4.18
+       train XRF +1.48 n 3328 | test n   6496 win  30% ret +0.73% XRF +0.90 worst5% -7.1% hold 14.0d
+    dl_W > 9.63 & since_D > 4.95
+       train XRF +0.53 n 579 | test n    621 win  38% ret +3.74% XRF +3.60 worst5% -9.7% hold 16.1d
+    cascade top fifth, exit X2: top share train 29% / test 24%
+      train top   n  10889 win  41% ret +2.50% XRF +2.18 worst5% -8.1% hold 23.5d
+      train ALIGN n  24302 win  36% ret +1.83% XRF +1.61 worst5% -8.2% hold 18.6d
+      test  top   n  16235 win  35% ret +0.81% XRF +1.00 worst5% -8.6% hold 19.1d
+      test  ALIGN n  36761 win  32% ret +0.80% XRF +0.86 worst5% -8.1% hold 14.8d
+      eras (win/ret top vs ALIGN) 3/5: 18-19 37%/+0.81% vs 35%/+0.52% ; 20-21 41%/+3.11% vs 36%/+2.39% ; 22 21%/-2.35% vs 22%/-1.81% ; 23-24 40%/+2.08% vs 37%/+2.25% ; 25-26 35%/+0.81% vs 31%/+0.25%
+      vs 964c rule, test return: +0.81% vs +1.51% -> does not beat the rule
+      -> fail
+
+(c) FREE TREES (all features) + ABLATION
+
+  == exit X1
+    depth-4 tree splits on: atrp, dl_15m, dl_4h, dl_W, ema100_D, ema200_D, mom12, since_4h, since_D, since_W, tod
+    depth-4 tree top fifth: top share train 21% / test 17%
+      train top   n   7742 win  46% ret +3.43% XRF +3.16 worst5% -8.1% hold 30.4d
+      train ALIGN n  24302 win  37% ret +1.79% XRF +1.62 worst5% -9.1% hold 22.6d
+      test  top   n  11392 win  35% ret +1.65% XRF +1.28 worst5% -8.1% hold 22.0d
+      test  ALIGN n  36761 win  33% ret +0.84% XRF +0.85 worst5% -9.0% hold 17.7d
+      eras (win/ret top vs ALIGN) 5/5: 18-19 42%/+1.09% vs 36%/+0.45% ; 20-21 47%/+4.51% vs 36%/+2.34% ; 22 23%/-1.66% vs 22%/-2.17% ; 23-24 36%/+2.33% vs 37%/+2.11% ; 25-26 35%/+2.36% vs 32%/+0.84%
+      vs 964c rule, test return: +1.65% vs +1.75% -> does not beat the rule
+      -> fail
+    depth-5 tree splits on: atrp, dl_15m, dl_4h, dl_W, ema100_4h, ema100_D, ema200_D, flipbar, mom12, since_4h, since_D, since_W, tod
+    depth-5 tree top fifth: top share train 23% / test 19%
+      train top   n   8622 win  47% ret +3.87% XRF +3.50 worst5% -7.8% hold 31.0d
+      train ALIGN n  24302 win  37% ret +1.79% XRF +1.62 worst5% -9.1% hold 22.6d
+      test  top   n  12669 win  34% ret +1.28% XRF +1.15 worst5% -8.2% hold 21.8d
+      test  ALIGN n  36761 win  33% ret +0.84% XRF +0.85 worst5% -9.0% hold 17.7d
+      eras (win/ret top vs ALIGN) 5/5: 18-19 41%/+0.89% vs 36%/+0.45% ; 20-21 48%/+5.02% vs 36%/+2.34% ; 22 22%/-2.13% vs 22%/-2.17% ; 23-24 37%/+2.41% vs 37%/+2.11% ; 25-26 34%/+1.54% vs 32%/+0.84%
+      vs 964c rule, test return: +1.28% vs +1.75% -> does not beat the rule
+      -> fail
+    ABLATION, test top fifth (win / return / XRF); ALIGN test: n  36761 win  33% ret +0.84% XRF +0.85 worst5% -9.0% hold 17.7d
+      all timeframes             tree win 36% ret +1.75% XRF +1.38 | boost win 34% ret +1.25% XRF +1.05
+      drop 15m                   tree win 36% ret +1.75% XRF +1.38 | boost win 34% ret +1.32% XRF +1.12
+      drop 1h                    tree win 36% ret +1.75% XRF +1.38 | boost win 34% ret +1.24% XRF +1.12
+      drop 4h                    tree win 34% ret +1.19% XRF +0.95 | boost win 33% ret +1.14% XRF +1.03
+      drop D                     tree win 34% ret +0.73% XRF +0.90 | boost win 34% ret +0.97% XRF +1.00
+      drop W                     tree win 36% ret +1.75% XRF +1.38 | boost win 36% ret +1.85% XRF +1.44
+      only 15m (+5m geometry)    tree win 29% ret +0.53% XRF +0.46 | boost win 28% ret +0.72% XRF +0.54
+      only 1h (+5m geometry)     tree win 33% ret +0.91% XRF +0.85 | boost win 34% ret +1.30% XRF +0.99
+      only 4h (+5m geometry)     tree win 35% ret +1.12% XRF +1.00 | boost win 36% ret +1.36% XRF +1.20
+      only D (+5m geometry)      tree win 32% ret +0.88% XRF +0.88 | boost win 34% ret +1.47% XRF +1.03
+      only W (+5m geometry)      tree win 31% ret +1.02% XRF +0.82 | boost win 30% ret +0.54% XRF +0.63
+
+  == exit X2
+    depth-4 tree splits on: atrp, dl_15m, dl_4h, dl_W, ema200_D, mom12, since_1h, since_4h, since_D, since_W, tod
+    depth-4 tree top fifth: top share train 26% / test 22%
+      train top   n   9547 win  43% ret +3.17% XRF +2.88 worst5% -7.8% hold 25.2d
+      train ALIGN n  24302 win  36% ret +1.83% XRF +1.61 worst5% -8.2% hold 18.6d
+      test  top   n  14874 win  33% ret +1.00% XRF +1.06 worst5% -7.8% hold 17.8d
+      test  ALIGN n  36761 win  32% ret +0.80% XRF +0.86 worst5% -8.1% hold 14.8d
+      eras (win/ret top vs ALIGN) 3/5: 18-19 37%/+0.42% vs 35%/+0.52% ; 20-21 44%/+4.30% vs 36%/+2.39% ; 22 27%/-1.25% vs 22%/-1.81% ; 23-24 36%/+2.45% vs 37%/+2.25% ; 25-26 31%/+0.53% vs 31%/+0.25%
+      vs 964c rule, test return: +1.00% vs +1.51% -> does not beat the rule
+      -> fail
+    depth-5 tree splits on: atrp, dl_15m, dl_1h, dl_4h, dl_W, ema200_D, mom12, since_1h, since_4h, since_D, since_W, tod
+    depth-5 tree top fifth: top share train 21% / test 16%
+      train top   n   7887 win  46% ret +3.91% XRF +3.37 worst5% -6.8% hold 26.5d
+      train ALIGN n  24302 win  36% ret +1.83% XRF +1.61 worst5% -8.2% hold 18.6d
+      test  top   n  10788 win  34% ret +0.99% XRF +1.17 worst5% -7.7% hold 19.1d
+      test  ALIGN n  36761 win  32% ret +0.80% XRF +0.86 worst5% -8.1% hold 14.8d
+      eras (win/ret top vs ALIGN) 4/5: 18-19 39%/+0.67% vs 35%/+0.52% ; 20-21 48%/+5.27% vs 36%/+2.39% ; 22 28%/-1.33% vs 22%/-1.81% ; 23-24 40%/+2.91% vs 37%/+2.25% ; 25-26 28%/-0.62% vs 31%/+0.25%
+      vs 964c rule, test return: +0.99% vs +1.51% -> does not beat the rule
+      -> fail
+    ABLATION, test top fifth (win / return / XRF); ALIGN test: n  36761 win  32% ret +0.80% XRF +0.86 worst5% -8.1% hold 14.8d
+      all timeframes             tree win 33% ret +0.73% XRF +0.94 | boost win 35% ret +1.24% XRF +1.32
+      drop 15m                   tree win 33% ret +0.73% XRF +0.94 | boost win 35% ret +1.11% XRF +1.24
+      drop 1h                    tree win 32% ret +0.76% XRF +0.90 | boost win 35% ret +1.09% XRF +1.23
+      drop 4h                    tree win 33% ret +0.97% XRF +0.93 | boost win 33% ret +0.91% XRF +1.01
+      drop D                     tree win 33% ret +0.73% XRF +0.94 | boost win 33% ret +0.81% XRF +0.95
+      drop W                     tree win 33% ret +0.72% XRF +0.89 | boost win 36% ret +1.84% XRF +1.53
+      only 15m (+5m geometry)    tree win 29% ret +0.43% XRF +0.47 | boost win 29% ret +0.69% XRF +0.64
+      only 1h (+5m geometry)     tree win 33% ret +0.80% XRF +0.85 | boost win 35% ret +1.15% XRF +1.02
+      only 4h (+5m geometry)     tree win 33% ret +0.77% XRF +0.79 | boost win 35% ret +1.03% XRF +1.17
+      only D (+5m geometry)      tree win 34% ret +0.82% XRF +0.96 | boost win 34% ret +1.41% XRF +1.14
+      only W (+5m geometry)      tree win 29% ret +0.49% XRF +0.54 | boost win 31% ret +0.58% XRF +0.72
+
+(d) ADD-ON: inside the 964c rule's trades, a depth-2 tree on 15m / 1h / W features only (fit 2019-21)
+
+  == exit X1
+     |--- dl_W <= 1.95
+     |   |--- since_W <= 1.50
+     |   |   |--- value: [5.63]
+     |   |--- since_W >  1.50
+     |   |   |--- value: [2.85]
+     |--- dl_W >  1.95
+     |   |--- since_1h <= 5.27
+     |   |   |--- value: [2.68]
+     |   |--- since_1h >  5.27
+     |   |   |--- value: [0.94]
+     
+     train best leaf n    835 win  61% ret +6.31% XRF +5.63 worst5% -6.2% hold 41.6d
+     train rule      n   9039 win  45% ret +2.87% XRF +2.88 worst5% -8.4% hold 29.8d
+     test  best leaf n   2113 win  37% ret +1.22% XRF +1.63 worst5% -9.1% hold 31.4d
+     test  rule      n  12657 win  36% ret +1.75% XRF +1.38 worst5% -8.2% hold 23.6d
+     eras (win/ret leaf vs rule) 4/5: 18-19 43%/+1.01% vs 42%/+0.94% ; 20-21 59%/+8.89% vs 46%/+3.69% ; 22 70%/+2.35% vs 23%/-1.56% ; 23-24 21%/+0.54% vs 37%/+2.44% ; 25-26 39%/+11.35% vs 36%/+2.52% -> fail
+     worst leaf inside the rule, test: n    551 win  33% ret +1.75% XRF +0.79 worst5% -7.7% hold 32.6d
+
+  == exit X2
+     |--- dl_W <= -2.43
+     |   |--- value: [0.57]
+     |--- dl_W >  -2.43
+     |   |--- dl_W <= 1.95
+     |   |   |--- value: [4.18]
+     |   |--- dl_W >  1.95
+     |   |   |--- value: [2.48]
+     
+     train best leaf n   1989 win  50% ret +5.87% XRF +4.18 worst5% -7.0% hold 28.8d
+     train rule      n   9039 win  44% ret +2.86% XRF +2.75 worst5% -7.7% hold 24.3d
+     test  best leaf n   2489 win  31% ret +1.86% XRF +0.99 worst5% -7.5% hold 15.1d
+     test  rule      n  12657 win  35% ret +1.51% XRF +1.36 worst5% -7.3% hold 19.7d
+     eras (win/ret leaf vs rule) 3/5: 18-19 52%/+1.96% vs 42%/+1.01% ; 20-21 49%/+7.62% vs 44%/+3.67% ; 22 28%/-0.78% vs 23%/-1.14% ; 23-24 31%/+2.33% vs 37%/+2.57% ; 25-26 33%/+2.36% vs 34%/+1.26% -> fail
+     worst leaf inside the rule, test: n   2735 win  35% ret +0.87% XRF +1.60 worst5% -7.7% hold 23.8d
+
+(e) ROLLING: cascade tree refit each year on the prior 24 months of flips, scoring that year (top fifth by that window's cut)
+
+  == exit X1
+    2020: rolling top n   4503 win  34% ret +3.11% XRF +0.98 worst5% -9.5% hold 21.6d
+          ALIGN       n   8124 win  35% ret +3.48% XRF +1.13 worst5% -9.5% hold 20.5d
+          964c rule   n   2969 win  44% ret +4.78% XRF +2.52 worst5% -8.5% hold 29.7d
+    2021: rolling top n   7985 win  36% ret +1.04% XRF +1.57 worst5% -7.8% hold 17.5d
+          ALIGN       n   8191 win  38% ret +1.20% XRF +1.85 worst5% -8.1% hold 22.6d
+          964c rule   n   3008 win  47% ret +2.61% XRF +3.15 worst5% -8.0% hold 30.8d
+    2022: rolling top n   1542 win  19% ret -2.43% XRF -1.76 worst5% -10.8% hold 14.4d
+          ALIGN       n   4826 win  22% ret -2.17% XRF -1.34 worst5% -10.2% hold 12.9d
+          964c rule   n   1333 win  23% ret -1.56% XRF -1.01 worst5% -8.5% hold 11.0d
+    2023: rolling top n   4760 win  41% ret +1.95% XRF +2.04 worst5% -7.5% hold 24.3d
+          ALIGN       n   6893 win  39% ret +3.26% XRF +1.95 worst5% -7.4% hold 20.6d
+          964c rule   n   2643 win  39% ret +3.64% XRF +2.08 worst5% -7.2% hold 23.6d
+    2024: rolling top n   5218 win  35% ret +0.73% XRF +1.25 worst5% -9.1% hold 23.4d
+          ALIGN       n   7857 win  35% ret +1.11% XRF +1.42 worst5% -8.4% hold 22.2d
+          964c rule   n   3145 win  36% ret +1.43% XRF +1.53 worst5% -7.1% hold 27.0d
+    2025: rolling top n   3441 win  38% ret +2.11% XRF +1.45 worst5% -9.6% hold 25.2d
+          ALIGN       n   6666 win  33% ret +1.85% XRF +1.01 worst5% -9.2% hold 18.3d
+          964c rule   n   2400 win  40% ret +3.76% XRF +2.11 worst5% -8.7% hold 23.6d
+    2026: rolling top n   1800 win  25% ret -1.27% XRF -0.67 worst5% -12.2% hold 16.3d
+          ALIGN       n   4474 win  31% ret -0.67% XRF +0.29 worst5% -10.7% hold 15.4d
+          964c rule   n   1432 win  31% ret +0.45% XRF +0.31 worst5% -9.7% hold 17.3d
+    2022+ pooled: rolling top n  16761 win  35% ret +0.85% XRF +1.03 worst5% -9.4% hold 22.0d | ALIGN n  30716 win  33% ret +0.98% XRF +0.85 worst5% -9.1% hold 18.1d | rule n  10953 win  35% ret +1.98% XRF +1.32 worst5% -8.1% hold 22.0d
+
+  == exit X2
+    2020: rolling top n   6125 win  35% ret +3.86% XRF +1.19 worst5% -9.3% hold 18.7d
+          ALIGN       n   8124 win  34% ret +3.47% XRF +1.17 worst5% -9.2% hold 16.6d
+          964c rule   n   2969 win  43% ret +4.81% XRF +2.47 worst5% -8.5% hold 23.0d
+    2021: rolling top n   8257 win  37% ret +1.26% XRF +1.76 worst5% -7.1% hold 17.6d
+          ALIGN       n   8191 win  38% ret +1.31% XRF +1.89 worst5% -7.3% hold 19.5d
+          964c rule   n   3008 win  45% ret +2.55% XRF +2.91 worst5% -7.7% hold 28.0d
+    2022: rolling top n   1821 win  22% ret -2.08% XRF -1.15 worst5% -9.7% hold 13.0d
+          ALIGN       n   4826 win  22% ret -1.81% XRF -1.12 worst5% -9.3% hold 11.4d
+          964c rule   n   1333 win  23% ret -1.14% XRF -0.61 worst5% -7.5% hold  9.9d
+    2023: rolling top n   2327 win  40% ret +3.87% XRF +2.11 worst5% -7.4% hold 21.5d
+          ALIGN       n   6893 win  39% ret +3.52% XRF +2.04 worst5% -6.8% hold 17.2d
+          964c rule   n   2643 win  38% ret +3.77% XRF +2.07 worst5% -6.8% hold 19.8d
+    2024: rolling top n   9241 win  31% ret +0.71% XRF +1.00 worst5% -6.7% hold  8.1d
+          ALIGN       n   7857 win  34% ret +1.14% XRF +1.45 worst5% -7.5% hold 18.3d
+          964c rule   n   3145 win  36% ret +1.57% XRF +1.61 worst5% -6.5% hold 23.8d
+    2025: rolling top n   2097 win  36% ret +0.77% XRF +1.17 worst5% -8.8% hold 20.9d
+          ALIGN       n   6666 win  31% ret +0.70% XRF +0.71 worst5% -8.0% hold 14.5d
+          964c rule   n   2400 win  35% ret +1.43% XRF +1.37 worst5% -7.3% hold 18.5d
+    2026: rolling top n   1469 win  26% ret -1.82% XRF -0.66 worst5% -12.0% hold 14.6d
+          ALIGN       n   4474 win  31% ret -0.41% XRF +0.35 worst5% -10.3% hold 12.6d
+          964c rule   n   1432 win  32% ret +0.96% XRF +0.59 worst5% -9.1% hold 14.6d
+    2022+ pooled: rolling top n  16955 win  31% ret +0.63% XRF +0.80 worst5% -8.1% hold 13.1d | ALIGN n  30716 win  32% ret +0.89% XRF +0.86 worst5% -8.2% hold 15.0d | rule n  10953 win  34% ret +1.66% XRF +1.26 worst5% -7.3% hold 18.4d

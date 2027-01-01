@@ -7562,3 +7562,22 @@ Every table leads with win rate, then return per trade, worst 5%, hold.
 (d) ADD-ON: inside the 964c rule's trades only, a depth-2 tree using only 15m / 1h / W features (fit on train).
 - PASS if its best leaf beats the rule itself on test win AND return in both halves and in >= 4 of 5 eras.
 (e) ROLLING (Rey's rolling-lookback rule): the cascade tree is refit each year 2020-2026 on the prior 24 months of flips and scores that year. Reported by era vs ALIGN and vs the 964c rule.
+### 965 RESULTS (log xs/report_965.log): the full five-timeframe tree does NOT beat the two-timeframe (4h + D) rule. Alignment count is monotone. 15m / 1h / W add nothing once 4h and D are known.
+- (a) Bull count is monotone in test (Spearman +1.00, exit X1): 0-2 bull about +0.1% per trade (win 25-27%); 3 bull +0.63%; 4 bull +1.00%; 5 bull +1.18% (win 37%).
+  - ALL5 vs ALIGN FAILS (2/5 eras; it loses in 18-19, 20-21 and 22, and its train return is below ALIGN).
+  - The regimes are a ladder: each correlates with its neighbours (15m-1h .41, 1h-4h .46, 4h-D .60, D-W .38); 15m vs W .01.
+  - Best combo in BOTH halves: 15m+ 1h+ 4h+ D- W+ (a daily pullback inside a weekly uptrend, lower timeframes turned back up): train win 46% +3.02%, test win 45% +4.12% XRF +2.87 (X1).
+- (b) Cascade tree W -> D -> 4h -> 1h -> 15m FAILS: test +0.94% vs the 964c rule +1.75% (X1), 3/5 eras. Its best training leaf (4h bull for a very long time) lost -3.39% in test; forcing every timeframe in overfits.
+- (c) Free trees: depth 4 beats ALIGN in 5/5 eras (+1.65%) but not the rule (+1.75%) -> fail as declared; depth 5 is worse (+1.28%).
+  - Ablation (X1 depth-3 tree, test top fifth): dropping 15m, 1h or W changes nothing (+1.75%); dropping 4h -> +1.19%; dropping D -> +0.73%.
+  - Single timeframe: 4h alone is the best tree (+1.12%); 15m alone is the weakest (+0.53%).
+  - Boosting with weekly features DROPPED did better (X1 +1.85%, X2 +1.84%) than with them (+1.25% / +1.24%).
+- (d) Add-on inside the rule (15m / 1h / W only) FAILS both exits: the X1 best leaf (a fresh weekly flip near its line) had 61% win +6.3% in train but 37% +1.22% in test (rule +1.75%); eras unstable (23-24 21% win).
+- (e) Rolling 24-month cascade: 2022+ pooled X1 +0.85% vs ALIGN +0.98% vs the fixed 964c rule +1.98%. The fixed rule beat the rolling tree in every year except 2023 (X2).
+
+## Report 965f (Dec 31 2026): the daily PULLBACK combo - EXPLORATORY, chosen from the 965a combo table (pooled halves seen, eras NOT seen) - DECLARED BEFORE THE ERA RESULTS
+PULLBACK = 5m long flip with weekly vector bull, daily vector BEAR, 4h bull, 1h bull (15m either; 15m bull and bear reported separately).
+Also PULLBACK + the 964c 4h-room condition (price > 0.34 4h-ATR above the 4h line).
+Report by era, exits X1 and X2: win, return, XRF, worst 5%, hold, and the number of distinct stock-weeks (entries cluster inside one pullback).
+Compared with the 964c rule and with ALIGN.
+PASS (exploratory) if PULLBACK beats the 964c rule on win AND return in >= 4 of 5 eras (eras with n >= 30).
