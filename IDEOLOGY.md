@@ -7383,3 +7383,20 @@ PASS, LONGS (shorts reported), per HTF x arm, 5m:
     - Against the 12-1 trend (recovery): win 36%, trimmed mean +15.4%.
     - With the trend: 29%, +3.5%.
   - Monthly bull: win 37%, median -13.7%, median hold 26 months. Monthly lines sit too far away to use as stops.
+### 957 RESULTS (log xs/report_957_stock_5m.log): three long PASSES on real stock 5m; every short arm is below noise
+- 57 stocks, 2018-01 to 2026-09, longs, 5m entries. Real-minus-noise R (t), train / test, eras, return per trade train / test, hold.
+- PASS:
+  - 4h E1H (confirmed 4h rejection, the first 5m flip up in the next 4h bar, stop = 4h line, exit = 4h vector): +0.43R (t 6.0), +0.82 / +0.20, 4/5 eras; +1.89% / +0.51%; 6.7 days; win 24% vs 19%.
+    Beats B1 (buy the rejection close: +0.28R, +1.05% / +0.32%).
+  - 4h E2H (early: 5m flip up after the zone tag, while the 4h bar is forming): +0.31R (t 4.6), +0.72 / +0.08, 4/5; +1.75% / +0.56%; 4.7 days.
+  - 1h E2H: +0.25R (t 3.9), +0.37 / +0.18, 5/5 eras; +0.45% / +0.39%; 2 days. Beats 1h B1 (+0.20R, -0.25% / +0.04%).
+- Edge, but not above B1 on return: W E1 -> 4h ladder +0.78R (t 4.4, 5/5; only +1.78% / +0.20% per trade, under a day); W E2 -> 4h +0.46R.
+- Fail:
+  - Daily: D E2 -> 4h +0.37R (t 3.4) and D E2H +0.20R (t 2.9), but 3/5 eras each.
+  - Every 5m-exit (L) arm.
+  - Weekly holds (W E1H / E2H -0.26 / -0.15R).
+- 5m vs 15m: 5m never beats 15m on edge and return in both halves. 5m gives about 2.5-3x more trades at a similar edge per trade (4h E1H: 3,016 vs 1,183 trades; 15m +0.30R, +1.97% / +0.55%).
+  So 5m adds opportunities, not better trades.
+- Shorts: every H / B1 arm is below noise (t -3 to -9); weekly rejection shorts win 8%.
+- 1m (6 mega caps, 2023-11 to 2026-09): 1h E1H long passes (+0.54R, t 2.8, positive in 2024 / 2025 / 2026; +0.75% per trade, 2 days), level with 1h B1 (+0.59R, t 3.8).
+  4h arms show no edge on 1m. 4h rejection shorts on 1m: -0.9 to -1.1R.
