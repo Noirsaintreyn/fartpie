@@ -7354,3 +7354,23 @@ PASS, LONGS (shorts reported), per HTF x entry x exit:
   - Index 1h rejection shorts are the worst again: B1 -1.07 / -1.29R (t -7 / -10); E1H / E2H -0.7 to -1.3R.
   - Recent STOCK 4h rejection shorts beat noise: B1 +0.46R (t 2.7); E2L +0.67R (t 2.4, 38% win, +1.03% per trade); E2 -> 1h ladder +0.83R (t 2.0); E2H +0.54R (t 2.4).
   - That is the Oct-Dec weak tape (BEARSHARE 54-67%, below the 70% washout where 948a says shorts fail).
+
+## Report 957 (Jan 1 2027): the full STOCK test on real 5m and 1m bars (LSE cache from Rey's Mac) - DECLARED BEFORE RESULTS
+Data (staged from Rey's Mac):
+- LSE 5m, 2018-01 to 2026-09, for 57 large-cap stocks (HON dropped: it only covers Jun-Sep 2026).
+- LSE 1m, 2023-11 to 2026-09, for AAPL, AMD, META, MSFT, NVDA, TSLA. Regular hours.
+Setups (954 definitions):
+- HTF 1h / 4h / D / W rejections built from the same bars.
+- Entries: E1 (confirmed) / E2 (early) on the lower timeframe; B0 = every lower-timeframe flip on the HTF side; B1 = enter at the rejection close.
+- Exits: L (next lower-timeframe flip), H (HTF vector), and ladders:
+  - D / W -> 1h or 4h (954d)
+  - 4h -> 15m or 1h
+  - 1h -> 15m (956)
+- Open trades are marked to the last close.
+- Lower timeframe in {5m, 15m built from the same 5m} for the direct comparison; 1m separately.
+Noise twin: mirrored lower-timeframe bars with every HTF rebuilt (4 seeds). Halves: train 2019-21, test 2018 + 2022+. Eras: 18-19, 20-21, 22, 23-24, 25-26.
+PASS, LONGS (shorts reported), per HTF x arm, 5m:
+- REAL EDGE: real-minus-noise R > 0 with t >= 3, positive in both halves, and in >= 4 of 5 eras.
+- BEATS B1 (H and ladder arms): real-minus-noise R AND mean return per trade above B1's, in both halves. BEATS B0 (L arms): the same vs B0.
+- 5m BEATS 15m: real-minus-noise R and mean return above the same arm on 15m entries, in both halves.
+1m (6 names, 2023-11 to 2026-09): the same arms. Judged on pooled real-minus-noise R with t >= 2, positive in each of 2024, 2025 and 2026.
