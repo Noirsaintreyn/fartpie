@@ -7935,3 +7935,16 @@ CORRECTED (exit at the flipping extended-hours bar's close, or at the next RTH b
 - BUT log return +0.70% to +0.82% vs +1.55%, win 35-36% vs 39%, peak +2.8% vs +6.0% -> FAIL (2/5 eras).
 - The extended-hours 4h flips far more often (it sees after-hours noise), so it is a much tighter stop: it cuts both tails. Not an edge. The RTH fast exit X2 is the milder dial (big 7.6%, log +1.50%).
 - 974d H6 (b) (entries from the extended-hours 5m vector) priced on extended-hours bars, so it had no such bug; it fails on its own.
+
+## Report 975 (Jan 1 2027): MARKET-BREAK EXIT by timeframe and benchmark (SPY / QQQ / sector, 1h / 4h / daily) - DECLARED BEFORE RESULTS
+Rey: "Wanna try 4h or 1h flips and for tech names wanna use qqq or sector over 4h/d".
+Rule (as 974c H2): for a tree trade entered while the benchmark's vector on that timeframe was bull (last completed bar), exit at the close of the first benchmark bar that flips it to bear during the hold (if before the X1 exit).
+- Fill: the stock's RTH 5m close at that bar's end.
+Variants:
+- SPY 1h, SPY 4h, SPY daily (the 974c H2 baseline);
+- QQQ-for-tech at 1h / 4h / daily (SPY for the rest); tech = the 12 GICS Information Technology names + GOOGL, META, AMZN, TSLA;
+- QQQ for every name at 1h / 4h / daily;
+- sector ETF daily (XLK XLC XLY XLP XLE XLF XLV XLI XLRE XLU; Yahoo daily only, so no intraday sector version; XLC from 2018-06);
+- X2 (fast 4h-line exit) + SPY daily, whichever comes first.
+PASS (974c exit bar): big-loss rate (<= -6.44%) lower AND mean log return not lower than the base X1, in both periods and >= 4 of 5 eras.
+Also ranked against SPY daily. 11 variants tested, so a single narrow pass could be luck.
