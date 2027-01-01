@@ -8066,3 +8066,19 @@ Books:
 Reported:
 - CAGR, max drawdown, daily Sharpe, Calmar, trades a year, time invested, by-year return;
 - per trade: win rate, payoff (average win / average loss), and the entry's distance from the move's start (the flip's "late-ness": how far price had already run from the signal timeframe's prior swing low, in ATR), where the data allows.
+### 980 RESULTS (log xs/report_980.log): the tree (new exit) has far smaller drawdowns. Big-move 1h has the highest CAGR but a -50% drawdown.
+CAGR / max DD / Sharpe / Calmar / trades a year / win / payoff / avg:
+- T2 tree tier A, new exit: +15.2% / -14.2% / 1.20 / 1.07 / 35 / 37% / 3.71 / +2.78% (best risk-adjusted).
+- T1 tree A+B, new exit: +13.8% / -18.8% / 0.84 / 0.74 / 50 / 38% / 2.73 / +1.77%.
+- T4 tree A+B, old X1: +12.1% / -24.6% / 0.74; the new exit adds +1.7 points CAGR and cuts max DD by about 6 points.
+- T3 tree clean: +12.5% / -25.9% (the filters do not help at book level; 2022 -20.7%).
+- B2 big-move 1h TOP: +27.5% / -50.3% / 0.90 / 0.55 / 211 / 32% / 2.88 / +0.93%.
+- B1 big-move 15m TOP: +7.4% / -65.2% / 0.37 / 772 trades a year.
+- B3 15m + 1h: +12.7% / -67.5% / 0.50.
+By year:
+- Tree tier A: +24 / +24 / +6 / -5 / +14 / +16 / +38 / +7%.
+- Big-move 1h: +26 / +70 / +9 / -40 / +108 / +81 / -10 / +37%.
+Caveats:
+- Different universes (tree 57 names; big-move about 55 options-ratio large caps), both possibly picked with hindsight.
+- Big-move 15m at 772 trades a year is very slippage-sensitive (0.02% cost assumed).
+- The declared "late-ness" measure was NOT computed (no comparable field across the two trade files); payoff ratio is the RR read.
