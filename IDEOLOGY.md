@@ -8136,3 +8136,16 @@ B (point in time, prior 252 sessions):
 - F3 skip high beta, F4 skip high ATR %: worse books (they drop the runners).
 Reading: the full-window trait explains results after the fact; the prior year's value predicts the next trades only weakly. Part of "the best names trend" is hindsight.
 The tree's own timeframe conditions already do most of the selecting; keep the broad universe.
+
+## Report 983 (Jan 1 2027): EXPECTED MOVE of a WEEKLY BEAR FLIP on QQQ / the Nasdaq-100 - DECLARED BEFORE RESULTS (description)
+Rey: "we could find expected move of flips can we find expected move of weekly qqq bearish".
+Data: Yahoo daily, max history.
+- ^NDX (1985+; QQQ tracks it), QQQ (1999+), plus a pooled index set for sample size: ^GSPC, ^DJI, ^RUT (1987+), IWM, SPY, DIA.
+- Weekly bars from daily (Monday key); the same vector; bear flip = the regime turns to -1 at a weekly close.
+Per event:
+- downside run = (flip-week close - the lowest low before the weekly flips back bull) / flip close, in % and in weekly ATR(14) at the flip;
+- reach rates (1 / 2 / 3 weekly ATR; -5 / -10 / -20%); weeks to the low; weeks to the bull-flip exit; return at the exit close; the biggest counter-rally before the low.
+Conditional reads for the CURRENT leg (no pass bar):
+- given the weeks elapsed and the drop so far, the distribution of the REMAINING downside;
+- weekly-bear events where the daily vector had already flipped back bull (today's state) vs not.
+Reported by era (pre-2000, 2000-09, 2010-19, 2020+). Small samples are stated as such.
