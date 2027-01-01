@@ -12,7 +12,7 @@ def take(df, lab):
 W = R[R.ret_X1 > 0].sort_values('ret_X1'); Lz = R[R.ret_X1 <= 0].sort_values('ret_X1')
 take(W.iloc[::-1], 'Big winner'); take(W.iloc[(W.ret_X1 - W.ret_X1.quantile(.75)).abs().argsort()], 'Good winner (75th pct)'); take(W.iloc[(W.ret_X1 - W.ret_X1.median()).abs().argsort()], 'Typical winner (median)')
 take(Lz.iloc[(Lz.ret_X1 - Lz.ret_X1.median()).abs().argsort()], 'Typical loser (median)'); take(Lz.iloc[(Lz.ret_X1 - Lz.ret_X1.quantile(.1)).abs().argsort()], 'Bad loser (10th pct)')
-take(Lz[Lz.hold_d < 1].iloc[(Lz[Lz.hold_d < 1].ret_X1 - Lz[Lz.hold_d < 1].ret_X1.median()).abs().argsort()], 'Quick stop-out (5m flipped back)')
+take(Lz[Lz.hold_d < 1].iloc[(Lz[Lz.hold_d < 1].ret_X1 - Lz[Lz.hold_d < 1].ret_X1.median()).abs().argsort()], 'Quick loss (the 4h flipped back within a day)')
 fig, axes = plt.subplots(3, 2, figsize=(16, 14), facecolor='white'); axes = axes.T.ravel()
 for ax, (lab, r) in zip(axes, picks):
     L = S.load(glob.glob(f"{S.LSE}{r.tk}_5m_2018-01-01_2026-09-*.parquet")[0]); j = L.index.get_loc(r.t); e = min(j + int(r.hold_X1), len(L) - 1)

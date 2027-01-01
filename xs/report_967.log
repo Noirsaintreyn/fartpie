@@ -1,0 +1,306 @@
+967 EXPECTED-MOVE CHANNEL OVERLAYS on the tree setup: 22,585 5m long flips (tier A pullback 2,155, tier B rule-only 20,430), 57 stocks 2018-2026.
+  expected-move forecast available for 92% (from 2019; the channel's rolling 12 months). Forecast vs real 5m run: Spearman +0.22; top fifth share of the base 10%. On ALL 5m long flips the TOP fifth ran a median +0.86% vs +0.40% (the channel's own claim, checked).
+
+  base: train 45% win, peak +7.02%, ret +2.77% | test 36% win, peak +5.32%, ret +1.74%
+
+================ exit X1 ================
+
+1. EXPECTED MOVE (supporting)
+  TOP              flags  10% of known (92% known) -> fail (support, eras 2/5)
+      train flagged n   644 win  38% peak +7.74% ret +3.13% | rest n  8769 win  45% peak +7.00% ret +2.75%
+      test flagged n  1507 win  35% peak +6.94% ret +2.59% | rest n  9957 win  35% peak +4.73% ret +1.86%
+      eras (win/ret flagged vs rest; * = passes): 18-19 45%/+4.3% vs 43%/+1.0%* ; 20-21 35%/+2.8% vs 46%/+3.7% ; 22 31%/+0.1% vs 23%/-1.7%* ; 23-24 34%/+2.8% vs 38%/+2.3% ; 25-26 36%/+3.1% vs 37%/+2.4%
+      A pullback test: 42%/+4.87% (n 205) vs 43%/+3.41% || B rule test: 33%/+2.23% (n 1302) vs 35%/+1.69%
+  TOP40            flags  27% of known (92% known) -> fail (support, eras 1/5)
+      train flagged n  2100 win  44% peak +9.17% ret +4.81% | rest n  7313 win  45% peak +6.63% ret +2.19%
+      test flagged n  3544 win  35% peak +6.26% ret +2.37% | rest n  7920 win  35% peak +4.45% ret +1.77%
+      eras (win/ret flagged vs rest; * = passes): 18-19 42%/+2.7% vs 43%/+0.9% ; 20-21 44%/+5.4% vs 45%/+3.0% ; 22 23%/-1.4% vs 25%/-1.5% ; 23-24 37%/+3.0% vs 37%/+2.2% ; 25-26 38%/+2.9% vs 36%/+2.3%*
+      A pullback test: 42%/+4.45% (n 415) vs 43%/+3.23% || B rule test: 35%/+2.09% (n 3129) vs 35%/+1.62%
+     JUMP rate (5m run >= half the forecast): TOP 53% vs rest 50%
+
+2. WEAK-FLIP FLAGS (warning; cuts: rsd < -0.199, overhead > 0.312, reach15 < 0.583, reachD < 0.103)
+  WEAK             flags  24% of known (100% known) -> PASS (warn, eras 5/5)
+      train flagged n  2102 win  40% peak +6.14% ret +2.55% | rest n  7315 win  46% peak +7.29% ret +2.84%
+      test flagged n  3331 win  30% peak +4.27% ret +1.22% | rest n  9837 win  38% peak +5.66% ret +1.92%
+      eras (win/ret flagged vs rest; * = passes): 18-19 38%/+0.6% vs 42%/+0.9%* ; 20-21 40%/+3.3% vs 47%/+3.7%* ; 22 19%/-1.6% vs 26%/-1.4%* ; 23-24 30%/+1.5% vs 40%/+2.7%* ; 25-26 35%/+2.4% vs 37%/+2.6%*
+      A pullback test: 39%/+2.20% (n 294) vs 44%/+4.17% || B rule test: 29%/+1.12% (n 3037) vs 37%/+1.70%
+  F_vwap           flags  20% of known (100% known) -> fail (warn, eras 2/5)
+      train flagged n  1929 win  42% peak +6.41% ret +2.31% | rest n  7488 win  45% peak +7.17% ret +2.89%
+      test flagged n  2698 win  38% peak +5.75% ret +2.06% | rest n 10470 win  35% peak +5.21% ret +1.66%
+      eras (win/ret flagged vs rest; * = passes): 18-19 42%/+0.9% vs 41%/+0.8% ; 20-21 41%/+2.9% vs 46%/+3.8%* ; 22 24%/-1.6% vs 24%/-1.4%* ; 23-24 39%/+2.5% vs 37%/+2.4% ; 25-26 39%/+3.5% vs 36%/+2.3%
+      A pullback test: 48%/+4.01% (n 285) vs 41%/+3.56% || B rule test: 36%/+1.83% (n 2413) vs 35%/+1.49%
+  F_avwap15        flags  21% of known (100% known) -> PASS (warn, eras 4/5)
+      train flagged n  1786 win  41% peak +6.35% ret +2.46% | rest n  7631 win  45% peak +7.22% ret +2.85%
+      test flagged n  2897 win  32% peak +4.19% ret +1.48% | rest n 10271 win  37% peak +5.56% ret +1.81%
+      eras (win/ret flagged vs rest; * = passes): 18-19 38%/+0.4% vs 42%/+1.0%* ; 20-21 41%/+3.4% vs 46%/+3.7%* ; 22 17%/-2.0% vs 26%/-1.3%* ; 23-24 32%/+2.5% vs 39%/+2.4% ; 25-26 36%/+1.7% vs 37%/+2.8%*
+      A pullback test: 47%/+2.90% (n 137) vs 42%/+3.77% || B rule test: 31%/+1.41% (n 2760) vs 36%/+1.60%
+  F_spy            flags  20% of known (92% known) -> PASS (warn, eras 4/5)
+      train flagged n  1649 win  41% peak +5.89% ret +2.41% | rest n  6593 win  45% peak +7.23% ret +2.78%
+      test flagged n  2502 win  33% peak +4.79% ret +1.32% | rest n 10102 win  36% peak +5.52% ret +1.94%
+      eras (win/ret flagged vs rest; * = passes): 18-19 40%/+0.6% vs 41%/+0.7%* ; 20-21 42%/+3.2% vs 46%/+3.6%* ; 22 23%/-1.4% vs 24%/-1.5% ; 23-24 33%/+1.7% vs 38%/+2.6%* ; 25-26 34%/+2.1% vs 38%/+2.9%*
+      A pullback test: 39%/+1.68% (n 188) vs 44%/+4.08% || B rule test: 33%/+1.29% (n 2314) vs 36%/+1.72%
+  F_ovh            flags  23% of known (100% known) -> fail (warn, eras 1/5)
+      train flagged n  1883 win  40% peak +6.67% ret +3.56% | rest n  7534 win  46% peak +7.09% ret +2.58%
+      test flagged n  3370 win  28% peak +4.38% ret +1.18% | rest n  9798 win  38% peak +5.68% ret +1.93%
+      eras (win/ret flagged vs rest; * = passes): 18-19 32%/+1.0% vs 44%/+0.8% ; 20-21 40%/+4.4% vs 47%/+3.4% ; 22 24%/-0.7% vs 24%/-1.9% ; 23-24 26%/+0.7% vs 41%/+2.9%* ; 25-26 39%/+3.5% vs 36%/+2.2%
+      A pullback test: 33%/+1.88% (n 536) vs 51%/+5.22% || B rule test: 28%/+1.05% (n 2834) vs 37%/+1.71%
+  F_reach          flags   8% of known (92% known) -> fail (warn, eras 3/5)
+      train flagged n   741 win  43% peak +6.23% ret +3.34% | rest n  8672 win  45% peak +7.13% ret +2.73%
+      test flagged n   867 win  28% peak +3.67% ret +1.21% | rest n 10597 win  36% peak +5.23% ret +2.01%
+      eras (win/ret flagged vs rest; * = passes): 18-19 45%/+0.9% vs 43%/+1.2% ; 20-21 42%/+4.8% vs 45%/+3.5% ; 22 17%/-1.8% vs 25%/-1.4%* ; 23-24 31%/+2.0% vs 38%/+2.4%* ; 25-26 30%/+1.4% vs 37%/+2.6%*
+      A pullback test: 31%/+0.37% (n 29) vs 43%/+3.75% || B rule test: 28%/+1.24% (n 838) vs 35%/+1.81%
+  F_avwap1h        flags  21% of known (100% known) -> PASS (warn, eras 4/5)
+      train flagged n  1769 win  38% peak +5.89% ret +2.41% | rest n  7648 win  46% peak +7.30% ret +2.86%
+      test flagged n  2863 win  30% peak +4.10% ret +1.28% | rest n 10305 win  37% peak +5.67% ret +1.87%
+      eras (win/ret flagged vs rest; * = passes): 18-19 35%/+0.6% vs 43%/+0.9%* ; 20-21 38%/+3.1% vs 47%/+3.7%* ; 22 17%/-1.4% vs 27%/-1.5% ; 23-24 29%/+1.6% vs 39%/+2.6%* ; 25-26 35%/+2.2% vs 37%/+2.6%*
+      A pullback test: 32%/+1.92% (n 213) vs 45%/+4.07% || B rule test: 29%/+1.23% (n 2650) vs 37%/+1.65%
+  F_avwap4h        flags  16% of known (100% known) -> fail (warn, eras 2/5)
+      train flagged n  1387 win  36% peak +5.69% ret +3.19% | rest n  8030 win  46% peak +7.20% ret +2.70%
+      test flagged n  2278 win  28% peak +4.26% ret +1.14% | rest n 10888 win  37% peak +5.56% ret +1.87%
+      eras (win/ret flagged vs rest; * = passes): 18-19 28%/+0.1% vs 44%/+1.0%* ; 20-21 37%/+4.1% vs 47%/+3.5% ; 22 18%/-1.0% vs 26%/-1.6% ; 23-24 29%/+1.9% vs 39%/+2.5%* ; 25-26 38%/+2.3% vs 36%/+2.6%
+      A pullback test: 27%/+2.45% (n 299) vs 48%/+4.10% || B rule test: 28%/+0.94% (n 1979) vs 36%/+1.68%
+  F_avwapD         flags  10% of known (100% known) -> fail (warn, eras 2/5)
+      train flagged n   751 win  34% peak +4.99% ret +3.76% | rest n  8666 win  45% peak +7.15% ret +2.69%
+      test flagged n  1602 win  30% peak +5.67% ret +1.67% | rest n 11566 win  36% peak +5.24% ret +1.75%
+      eras (win/ret flagged vs rest; * = passes): 18-19 25%/+0.2% vs 43%/+0.9%* ; 20-21 38%/+5.3% vs 46%/+3.5% ; 22 28%/+0.2% vs 23%/-1.9% ; 23-24 25%/+1.3% vs 39%/+2.5%* ; 25-26 42%/+4.1% vs 36%/+2.3%
+      A pullback test: 47%/+2.12% (n 92) vs 42%/+3.80% || B rule test: 29%/+1.64% (n 1510) vs 36%/+1.54%
+  F_reachD         flags   4% of known (92% known) -> fail (warn, eras 1/5)
+      train flagged n   415 win  46% peak +11.11% ret +3.76% | rest n  8998 win  44% peak +6.93% ret +2.73%
+      test flagged n   350 win  37% peak +5.60% ret +2.53% | rest n 11114 win  35% peak +5.07% ret +1.93%
+      eras (win/ret flagged vs rest; * = passes): 18-19 50%/+3.4% vs 43%/+1.0% ; 20-21 40%/+4.2% vs 45%/+3.6% ; 22 45%/+1.1% vs 22%/-1.7% ; 23-24 19%/-0.9% vs 38%/+2.5%* ; 25-26 60%/+10.8% vs 36%/+2.4%
+      A pullback test: 31%/+0.48% (n 61) vs 43%/+3.85% || B rule test: 39%/+2.96% (n 289) vs 34%/+1.73%
+     by flag count (test): 0.0: n 5658 win 38% ret +1.96% ; 1.0: n 4179 win 37% ret +1.86% ; 2.0: n 2174 win 31% ret +1.15% ; 3.0: n 1157 win 28% ret +1.35%
+
+4. OPTIONS (supporting; prior close)
+  O_pc             flags  30% of known (40% known) -> fail (support, eras 0/5)
+      train flagged n  1078 win  46% peak +6.70% ret +2.68% | rest n  2791 win  42% peak +6.78% ret +3.30%
+      test flagged n  1640 win  36% peak +5.94% ret +3.48% | rest n  3634 win  41% peak +6.82% ret +2.85%
+      eras (win/ret flagged vs rest; * = passes): 18-19 47%/+1.4% vs 45%/+2.3% ; 20-21 45%/+3.4% vs 42%/+4.1% ; 22 25%/-1.3% vs 28%/-1.1% ; 23-24 36%/+4.2% vs 42%/+2.8% ; 25-26 35%/+6.7% vs 36%/+3.8%
+      A pullback test: 42%/+4.76% (n 116) vs 47%/+5.30% || B rule test: 35%/+3.38% (n 1524) vs 40%/+2.59%
+  O_skew           flags  28% of known (37% known) -> fail (support, eras 2/5)
+      train flagged n  1147 win  42% peak +5.48% ret +3.72% | rest n  2511 win  46% peak +8.11% ret +3.53%
+      test flagged n  1204 win  38% peak +6.31% ret +4.42% | rest n  3572 win  40% peak +6.80% ret +2.71%
+      eras (win/ret flagged vs rest; * = passes): 18-19 43%/+1.7% vs 47%/+2.1% ; 20-21 40%/+5.4% vs 46%/+4.1% ; 22 19%/-1.9% vs 36%/-0.3% ; 23-24 45%/+4.2% vs 39%/+2.8%* ; 25-26 43%/+9.0% vs 36%/+4.0%*
+      A pullback test: 54%/+9.93% (n 128) vs 41%/+3.03% || B rule test: 36%/+3.76% (n 1076) vs 40%/+2.68%
+  O_charm          flags  27% of known (37% known) -> fail (support, eras 2/5)
+      train flagged n   912 win  47% peak +7.19% ret +3.50% | rest n  2751 win  44% peak +7.19% ret +3.60%
+      test flagged n  1363 win  41% peak +6.84% ret +2.98% | rest n  3417 win  39% peak +6.55% ret +3.19%
+      eras (win/ret flagged vs rest; * = passes): 18-19 42%/+1.2% vs 47%/+2.3% ; 20-21 48%/+4.6% vs 44%/+4.4%* ; 22 30%/-0.5% vs 26%/-1.4% ; 23-24 45%/+2.0% vs 38%/+3.4% ; 25-26 41%/+8.4% vs 37%/+4.7%*
+      A pullback test: 43%/+5.12% (n 135) vs 46%/+5.08% || B rule test: 41%/+2.75% (n 1228) vs 38%/+3.01%
+  O_skewmove       flags  21% of known (37% known) -> fail (support, eras 2/5)
+      train flagged n   764 win  45% peak +7.61% ret +3.81% | rest n  2891 win  45% peak +7.10% ret +3.53%
+      test flagged n  1040 win  39% peak +6.95% ret +2.84% | rest n  3732 win  39% peak +6.60% ret +3.23%
+      eras (win/ret flagged vs rest; * = passes): 18-19 47%/+2.2% vs 45%/+1.9%* ; 20-21 43%/+4.4% vs 45%/+4.5% ; 22 40%/+0.1% vs 25%/-1.4%* ; 23-24 39%/+2.9% vs 40%/+3.1% ; 25-26 35%/+4.4% vs 39%/+6.2%
+      A pullback test: 54%/+5.35% (n 119) vs 41%/+4.99% || B rule test: 37%/+2.51% (n 921) vs 39%/+3.07%
+
+5. VOLATILITY alone (supporting, either tail)
+  V_HARr_hi        flags  20% of known (100% known) -> fail (support, eras 1/5)
+      train flagged n  1884 win  41% peak +6.41% ret +2.04% | rest n  7533 win  45% peak +7.17% ret +2.96%
+      test flagged n  2628 win  38% peak +5.75% ret +1.36% | rest n 10540 win  35% peak +5.21% ret +1.83%
+      eras (win/ret flagged vs rest; * = passes): 18-19 39%/+0.2% vs 42%/+1.0% ; 20-21 42%/+2.7% vs 46%/+3.9% ; 22 31%/-0.9% vs 22%/-1.6%* ; 23-24 39%/+1.9% vs 37%/+2.5% ; 25-26 38%/+2.5% vs 36%/+2.5%
+      A pullback test: 45%/+1.61% (n 196) vs 42%/+4.09% || B rule test: 37%/+1.34% (n 2432) vs 34%/+1.61%
+  V_HARr_lo        flags  19% of known (100% known) -> fail (support, eras 1/5)
+      train flagged n  1884 win  46% peak +7.26% ret +3.32% | rest n  7533 win  44% peak +7.00% ret +2.64%
+      test flagged n  2388 win  36% peak +4.94% ret +1.97% | rest n 10780 win  36% peak +5.40% ret +1.69%
+      eras (win/ret flagged vs rest; * = passes): 18-19 41%/+0.8% vs 41%/+0.9% ; 20-21 47%/+4.3% vs 45%/+3.5% ; 22 21%/-2.5% vs 25%/-1.2% ; 23-24 36%/+2.2% vs 37%/+2.4% ; 25-26 41%/+4.2% vs 36%/+2.2%*
+      A pullback test: 56%/+5.78% (n 230) vs 39%/+3.14% || B rule test: 34%/+1.56% (n 2158) vs 35%/+1.55%
+  V_ATRP_hi        flags  16% of known (100% known) -> PASS (support, eras 5/5)
+      train flagged n  1884 win  51% peak +13.10% ret +6.38% | rest n  7533 win  43% peak +6.15% ret +1.87%
+      test flagged n  1753 win  38% peak +8.44% ret +4.48% | rest n 11415 win  35% peak +4.80% ret +1.32%
+      eras (win/ret flagged vs rest; * = passes): 18-19 53%/+5.4% vs 41%/+0.5%* ; 20-21 50%/+6.7% vs 43%/+2.5%* ; 22 29%/-0.6% vs 22%/-1.8%* ; 23-24 39%/+8.1% vs 37%/+1.8%* ; 25-26 41%/+4.2% vs 36%/+2.2%*
+      A pullback test: 41%/+4.90% (n 211) vs 43%/+3.39% || B rule test: 37%/+4.42% (n 1542) vs 35%/+1.13%
+  V_ATRP_lo        flags  18% of known (100% known) -> fail (support, eras 1/5)
+      train flagged n  1884 win  38% peak +3.97% ret +0.30% | rest n  7533 win  46% peak +8.03% ret +3.39%
+      test flagged n  2282 win  38% peak +4.43% ret +1.30% | rest n 10886 win  35% peak +5.55% ret +1.83%
+      eras (win/ret flagged vs rest; * = passes): 18-19 43%/+0.7% vs 41%/+1.0% ; 20-21 32%/-0.1% vs 47%/+4.2% ; 22 0%/-3.0% vs 25%/-1.4% ; 23-24 33%/+0.6% vs 38%/+2.9% ; 25-26 55%/+8.5% vs 36%/+2.2%*
+      A pullback test: 47%/+4.57% (n 135) vs 42%/+3.55% || B rule test: 37%/+1.09% (n 2147) vs 34%/+1.65%
+  V_RVm_hi         flags  17% of known (100% known) -> PASS (support, eras 5/5)
+      train flagged n  1884 win  49% peak +11.87% ret +5.30% | rest n  7533 win  43% peak +6.28% ret +2.14%
+      test flagged n  2054 win  38% peak +8.12% ret +4.01% | rest n 11114 win  35% peak +4.80% ret +1.32%
+      eras (win/ret flagged vs rest; * = passes): 18-19 47%/+3.6% vs 41%/+0.6%* ; 20-21 49%/+5.9% vs 44%/+2.9%* ; 22 26%/-1.2% vs 23%/-1.5%* ; 23-24 38%/+6.6% vs 37%/+1.8%* ; 25-26 43%/+3.9% vs 35%/+2.2%*
+      A pullback test: 47%/+5.20% (n 264) vs 42%/+3.22% || B rule test: 37%/+3.84% (n 1790) vs 35%/+1.15%
+  V_RVm_lo         flags  19% of known (100% known) -> fail (support, eras 0/5)
+      train flagged n  1884 win  41% peak +4.54% ret +0.67% | rest n  7533 win  45% peak +7.83% ret +3.30%
+      test flagged n  2330 win  34% peak +4.27% ret +1.19% | rest n 10838 win  36% peak +5.58% ret +1.86%
+      eras (win/ret flagged vs rest; * = passes): 18-19 45%/+1.0% vs 40%/+0.8% ; 20-21 34%/-0.1% vs 47%/+4.3% ; 22 21%/-1.3% vs 24%/-1.5% ; 23-24 31%/+0.9% vs 39%/+2.8% ; 25-26 37%/+5.0% vs 37%/+2.3%
+      A pullback test: 47%/+4.80% (n 121) vs 42%/+3.54% || B rule test: 33%/+0.99% (n 2209) vs 35%/+1.68%
+  V_FRNG_hi        flags  21% of known (100% known) -> fail (support, eras 2/5)
+      train flagged n  1884 win  43% peak +6.71% ret +2.58% | rest n  7533 win  45% peak +7.09% ret +2.82%
+      test flagged n  2752 win  37% peak +5.43% ret +1.96% | rest n 10416 win  35% peak +5.27% ret +1.68%
+      eras (win/ret flagged vs rest; * = passes): 18-19 42%/+1.0% vs 41%/+0.8%* ; 20-21 43%/+3.3% vs 46%/+3.7% ; 22 31%/-0.6% vs 23%/-1.6%* ; 23-24 37%/+2.1% vs 37%/+2.5% ; 25-26 37%/+3.1% vs 36%/+2.4%
+      A pullback test: 46%/+4.31% (n 266) vs 42%/+3.48% || B rule test: 36%/+1.71% (n 2486) vs 35%/+1.51%
+  V_FRNG_lo        flags  20% of known (100% known) -> fail (support, eras 1/5)
+      train flagged n  1884 win  46% peak +7.27% ret +2.73% | rest n  7533 win  44% peak +6.95% ret +2.78%
+      test flagged n  2669 win  36% peak +5.22% ret +1.60% | rest n 10499 win  36% peak +5.35% ret +1.77%
+      eras (win/ret flagged vs rest; * = passes): 18-19 43%/+0.7% vs 41%/+0.9% ; 20-21 46%/+3.5% vs 45%/+3.7% ; 22 21%/-1.7% vs 25%/-1.4% ; 23-24 38%/+2.5% vs 37%/+2.4%* ; 25-26 38%/+2.4% vs 36%/+2.6%
+      A pullback test: 42%/+3.76% (n 237) vs 43%/+3.65% || B rule test: 35%/+1.39% (n 2432) vs 35%/+1.59%
+  V_FVOL_hi        flags  19% of known (100% known) -> fail (support, eras 3/5)
+      train flagged n  1884 win  44% peak +7.19% ret +2.43% | rest n  7533 win  45% peak +6.99% ret +2.86%
+      test flagged n  2410 win  37% peak +5.74% ret +2.14% | rest n 10758 win  35% peak +5.20% ret +1.65%
+      eras (win/ret flagged vs rest; * = passes): 18-19 44%/+1.6% vs 41%/+0.7%* ; 20-21 44%/+2.9% vs 45%/+3.8% ; 22 30%/-0.3% vs 23%/-1.7%* ; 23-24 36%/+1.8% vs 37%/+2.5% ; 25-26 38%/+3.5% vs 36%/+2.3%*
+      A pullback test: 51%/+4.90% (n 237) vs 41%/+3.35% || B rule test: 35%/+1.84% (n 2173) vs 35%/+1.49%
+  V_FVOL_lo        flags  20% of known (100% known) -> fail (support, eras 0/5)
+      train flagged n  1884 win  45% peak +7.15% ret +2.54% | rest n  7533 win  44% peak +6.98% ret +2.83%
+      test flagged n  2683 win  36% peak +5.01% ret +1.44% | rest n 10485 win  36% peak +5.40% ret +1.82%
+      eras (win/ret flagged vs rest; * = passes): 18-19 40%/+0.6% vs 42%/+0.9% ; 20-21 47%/+3.5% vs 45%/+3.7% ; 22 24%/-1.9% vs 24%/-1.3% ; 23-24 39%/+2.0% vs 37%/+2.5% ; 25-26 36%/+2.6% vs 37%/+2.5%
+      A pullback test: 41%/+3.55% (n 219) vs 43%/+3.70% || B rule test: 36%/+1.25% (n 2464) vs 35%/+1.63%
+
+================ exit X2 ================
+
+1. EXPECTED MOVE (supporting)
+  TOP              flags  10% of known (92% known) -> fail (support, eras 3/5)
+      train flagged n   644 win  35% peak +6.20% ret +2.83% | rest n  8769 win  44% peak +6.12% ret +2.75%
+      test flagged n  1507 win  34% peak +6.50% ret +2.59% | rest n  9957 win  34% peak +4.21% ret +1.50%
+      eras (win/ret flagged vs rest; * = passes): 18-19 43%/+4.0% vs 42%/+1.0%* ; 20-21 33%/+2.5% vs 45%/+3.7% ; 22 28%/-0.2% vs 24%/-1.2%* ; 23-24 33%/+3.1% vs 37%/+2.4% ; 25-26 36%/+2.9% vs 34%/+1.0%*
+      A pullback test: 42%/+5.56% (n 205) vs 43%/+2.72% || B rule test: 32%/+2.12% (n 1302) vs 33%/+1.37%
+  TOP40            flags  27% of known (92% known) -> fail (support, eras 1/5)
+      train flagged n  2100 win  41% peak +7.40% ret +4.32% | rest n  7313 win  44% peak +5.95% ret +2.31%
+      test flagged n  3544 win  34% peak +5.82% ret +2.17% | rest n  7920 win  34% peak +3.90% ret +1.41%
+      eras (win/ret flagged vs rest; * = passes): 18-19 41%/+2.3% vs 43%/+0.9% ; 20-21 42%/+4.9% vs 44%/+3.2% ; 22 21%/-1.3% vs 26%/-0.9% ; 23-24 36%/+3.1% vs 37%/+2.3% ; 25-26 37%/+2.3% vs 32%/+0.7%*
+      A pullback test: 41%/+4.37% (n 415) vs 43%/+2.59% || B rule test: 33%/+1.88% (n 3129) vs 33%/+1.29%
+     JUMP rate (5m run >= half the forecast): TOP 53% vs rest 50%
+
+2. WEAK-FLIP FLAGS (warning; cuts: rsd < -0.199, overhead > 0.312, reach15 < 0.583, reachD < 0.103)
+  WEAK             flags  24% of known (100% known) -> PASS (warn, eras 5/5)
+      train flagged n  2102 win  38% peak +4.86% ret +2.55% | rest n  7315 win  45% peak +6.48% ret +2.81%
+      test flagged n  3331 win  29% peak +3.65% ret +0.97% | rest n  9837 win  37% peak +4.92% ret +1.68%
+      eras (win/ret flagged vs rest; * = passes): 18-19 37%/+0.9% vs 42%/+1.0%* ; 20-21 37%/+3.3% vs 46%/+3.7%* ; 22 19%/-1.3% vs 26%/-1.0%* ; 23-24 30%/+1.6% vs 39%/+2.8%* ; 25-26 31%/+1.2% vs 35%/+1.4%*
+      A pullback test: 39%/+1.89% (n 294) vs 44%/+3.69% || B rule test: 28%/+0.88% (n 3037) vs 36%/+1.49%
+  F_vwap           flags  20% of known (100% known) -> fail (warn, eras 1/5)
+      train flagged n  1929 win  41% peak +5.61% ret +2.38% | rest n  7488 win  44% peak +6.26% ret +2.85%
+      test flagged n  2698 win  37% peak +4.91% ret +1.72% | rest n 10470 win  34% peak +4.48% ret +1.45%
+      eras (win/ret flagged vs rest; * = passes): 18-19 41%/+1.0% vs 41%/+0.9% ; 20-21 40%/+3.0% vs 45%/+3.8%* ; 22 25%/-1.2% vs 24%/-1.0% ; 23-24 39%/+2.6% vs 36%/+2.5% ; 25-26 35%/+1.8% vs 34%/+1.2%
+      A pullback test: 48%/+3.36% (n 285) vs 41%/+3.19% || B rule test: 35%/+1.52% (n 2413) vs 34%/+1.29%
+  F_avwap15        flags  21% of known (100% known) -> PASS (warn, eras 4/5)
+      train flagged n  1786 win  39% peak +5.01% ret +2.46% | rest n  7631 win  44% peak +6.32% ret +2.83%
+      test flagged n  2897 win  30% peak +3.55% ret +1.35% | rest n 10271 win  36% peak +4.88% ret +1.55%
+      eras (win/ret flagged vs rest; * = passes): 18-19 38%/+0.7% vs 42%/+1.0%* ; 20-21 38%/+3.3% vs 45%/+3.7%* ; 22 16%/-1.6% vs 27%/-0.9%* ; 23-24 32%/+2.6% vs 38%/+2.5% ; 25-26 32%/+0.8% vs 35%/+1.5%*
+      A pullback test: 44%/+2.08% (n 137) vs 42%/+3.38% || B rule test: 29%/+1.31% (n 2760) vs 35%/+1.35%
+  F_spy            flags  20% of known (92% known) -> PASS (warn, eras 5/5)
+      train flagged n  1649 win  40% peak +4.90% ret +2.55% | rest n  6593 win  44% peak +6.31% ret +2.75%
+      test flagged n  2502 win  32% peak +4.13% ret +1.08% | rest n 10102 win  35% peak +4.73% ret +1.68%
+      eras (win/ret flagged vs rest; * = passes): 18-19 38%/+0.8% vs 42%/+0.9%* ; 20-21 40%/+3.3% vs 44%/+3.5%* ; 22 24%/-1.1% vs 24%/-1.0%* ; 23-24 34%/+1.8% vs 37%/+2.7%* ; 25-26 31%/+0.8% vs 36%/+1.6%*
+      A pullback test: 42%/+1.87% (n 188) vs 43%/+3.51% || B rule test: 32%/+1.01% (n 2314) vs 35%/+1.49%
+  F_ovh            flags  23% of known (100% known) -> fail (warn, eras 1/5)
+      train flagged n  1883 win  38% peak +5.20% ret +3.26% | rest n  7534 win  45% peak +6.29% ret +2.63%
+      test flagged n  3370 win  26% peak +3.65% ret +0.94% | rest n  9798 win  38% peak +4.92% ret +1.70%
+      eras (win/ret flagged vs rest; * = passes): 18-19 31%/+1.2% vs 43%/+0.9% ; 20-21 37%/+3.9% vs 45%/+3.5% ; 22 23%/-0.5% vs 25%/-1.4% ; 23-24 25%/+0.7% vs 40%/+3.1%* ; 25-26 34%/+2.4% vs 34%/+0.9%
+      A pullback test: 33%/+2.12% (n 536) vs 51%/+4.18% || B rule test: 25%/+0.72% (n 2834) vs 37%/+1.53%
+  F_reach          flags   8% of known (92% known) -> fail (warn, eras 3/5)
+      train flagged n   741 win  41% peak +5.16% ret +3.24% | rest n  8672 win  44% peak +6.18% ret +2.72%
+      test flagged n   867 win  27% peak +2.95% ret +0.83% | rest n 10597 win  35% peak +4.62% ret +1.71%
+      eras (win/ret flagged vs rest; * = passes): 18-19 46%/+1.3% vs 42%/+1.1% ; 20-21 37%/+4.5% vs 44%/+3.5% ; 22 18%/-1.2% vs 25%/-1.0%* ; 23-24 31%/+2.0% vs 37%/+2.6%* ; 25-26 25%/-0.0% vs 35%/+1.4%*
+      A pullback test: 34%/+0.71% (n 29) vs 43%/+3.29% || B rule test: 26%/+0.84% (n 838) vs 34%/+1.52%
+  F_avwap1h        flags  21% of known (100% known) -> PASS (warn, eras 5/5)
+      train flagged n  1769 win  36% peak +4.37% ret +2.27% | rest n  7648 win  45% peak +6.48% ret +2.87%
+      test flagged n  2863 win  28% peak +3.58% ret +0.97% | rest n 10305 win  37% peak +4.94% ret +1.65%
+      eras (win/ret flagged vs rest; * = passes): 18-19 32%/+0.7% vs 43%/+1.0%* ; 20-21 36%/+3.0% vs 46%/+3.8%* ; 22 17%/-1.1% vs 27%/-1.0%* ; 23-24 29%/+1.8% vs 39%/+2.7%* ; 25-26 30%/+0.8% vs 35%/+1.5%*
+      A pullback test: 32%/+1.46% (n 213) vs 45%/+3.63% || B rule test: 27%/+0.93% (n 2650) vs 36%/+1.46%
+  F_avwap4h        flags  16% of known (100% known) -> fail (warn, eras 2/5)
+      train flagged n  1387 win  34% peak +3.78% ret +2.89% | rest n  8030 win  45% peak +6.44% ret +2.73%
+      test flagged n  2278 win  25% peak +3.25% ret +1.06% | rest n 10888 win  37% peak +4.90% ret +1.60%
+      eras (win/ret flagged vs rest; * = passes): 18-19 28%/+0.0% vs 43%/+1.1%* ; 20-21 33%/+3.8% vs 46%/+3.6% ; 22 18%/-0.6% vs 26%/-1.2% ; 23-24 26%/+1.8% vs 39%/+2.7%* ; 25-26 31%/+2.0% vs 35%/+1.2%
+      A pullback test: 28%/+2.62% (n 299) vs 48%/+3.44% || B rule test: 25%/+0.82% (n 1979) vs 36%/+1.44%
+  F_avwapD         flags  10% of known (100% known) -> fail (warn, eras 2/5)
+      train flagged n   751 win  34% peak +3.47% ret +3.69% | rest n  8666 win  44% peak +6.29% ret +2.68%
+      test flagged n  1602 win  28% peak +4.61% ret +1.28% | rest n 11566 win  36% peak +4.57% ret +1.54%
+      eras (win/ret flagged vs rest; * = passes): 18-19 26%/+0.7% vs 42%/+1.0%* ; 20-21 36%/+5.0% vs 44%/+3.5% ; 22 26%/+0.0% vs 24%/-1.4% ; 23-24 23%/+1.1% vs 38%/+2.7%* ; 25-26 37%/+3.0% vs 34%/+1.1%
+      A pullback test: 49%/+2.58% (n 92) vs 42%/+3.28% || B rule test: 26%/+1.20% (n 1510) vs 35%/+1.36%
+  F_reachD         flags   4% of known (92% known) -> fail (warn, eras 1/5)
+      train flagged n   415 win  45% peak +8.50% ret +3.39% | rest n  8998 win  43% peak +6.07% ret +2.73%
+      test flagged n   350 win  35% peak +4.99% ret +1.87% | rest n 11114 win  34% peak +4.44% ret +1.64%
+      eras (win/ret flagged vs rest; * = passes): 18-19 50%/+3.2% vs 42%/+1.0% ; 20-21 37%/+3.6% vs 44%/+3.6% ; 22 46%/+1.4% vs 22%/-1.3% ; 23-24 15%/-1.2% vs 37%/+2.6%* ; 25-26 55%/+8.2% vs 34%/+1.2%
+      A pullback test: 30%/+0.45% (n 61) vs 43%/+3.38% || B rule test: 36%/+2.17% (n 289) vs 33%/+1.45%
+     by flag count (test): 0.0: n 5658 win 38% ret +1.70% ; 1.0: n 4179 win 35% ret +1.66% ; 2.0: n 2174 win 30% ret +0.90% ; 3.0: n 1157 win 27% ret +1.11%
+
+4. OPTIONS (supporting; prior close)
+  O_pc             flags  30% of known (40% known) -> fail (support, eras 0/5)
+      train flagged n  1078 win  46% peak +6.11% ret +3.06% | rest n  2791 win  42% peak +5.76% ret +3.50%
+      test flagged n  1640 win  33% peak +5.26% ret +2.52% | rest n  3634 win  42% peak +6.33% ret +2.65%
+      eras (win/ret flagged vs rest; * = passes): 18-19 44%/+1.2% vs 44%/+2.2% ; 20-21 45%/+4.0% vs 42%/+4.5% ; 22 21%/-1.7% vs 29%/-0.6% ; 23-24 34%/+4.0% vs 43%/+3.1% ; 25-26 36%/+3.6% vs 39%/+2.3%
+      A pullback test: 42%/+4.41% (n 116) vs 48%/+4.93% || B rule test: 33%/+2.37% (n 1524) vs 41%/+2.41%
+  O_skew           flags  28% of known (37% known) -> fail (support, eras 2/5)
+      train flagged n  1147 win  41% peak +4.69% ret +3.70% | rest n  2511 win  46% peak +6.95% ret +3.85%
+      test flagged n  1204 win  40% peak +6.06% ret +3.61% | rest n  3572 win  39% peak +5.96% ret +2.31%
+      eras (win/ret flagged vs rest; * = passes): 18-19 44%/+1.5% vs 44%/+2.0% ; 20-21 40%/+5.8% vs 46%/+4.6% ; 22 19%/-1.6% vs 32%/-0.7% ; 23-24 42%/+3.9% vs 39%/+3.0%* ; 25-26 45%/+6.4% vs 38%/+1.7%*
+      A pullback test: 52%/+8.68% (n 128) vs 42%/+2.95% || B rule test: 38%/+3.00% (n 1076) vs 39%/+2.25%
+  O_charm          flags  27% of known (37% known) -> fail (support, eras 2/5)
+      train flagged n   912 win  48% peak +6.48% ret +3.65% | rest n  2751 win  43% peak +6.08% ret +3.84%
+      test flagged n  1363 win  42% peak +6.24% ret +2.15% | rest n  3417 win  38% peak +5.90% ret +2.82%
+      eras (win/ret flagged vs rest; * = passes): 18-19 42%/+1.0% vs 45%/+2.2% ; 20-21 51%/+5.1% vs 43%/+4.9%* ; 22 30%/-0.3% vs 23%/-1.6% ; 23-24 44%/+2.1% vs 38%/+3.5% ; 25-26 45%/+4.9% vs 39%/+2.7%*
+      A pullback test: 42%/+3.67% (n 135) vs 46%/+5.12% || B rule test: 42%/+1.98% (n 1228) vs 37%/+2.60%
+  O_skewmove       flags  21% of known (37% known) -> fail (support, eras 1/5)
+      train flagged n   764 win  45% peak +6.55% ret +3.87% | rest n  2891 win  44% peak +6.08% ret +3.79%
+      test flagged n  1040 win  36% peak +6.02% ret +2.44% | rest n  3732 win  40% peak +5.99% ret +2.70%
+      eras (win/ret flagged vs rest; * = passes): 18-19 42%/+1.7% vs 44%/+1.9% ; 20-21 44%/+4.8% vs 45%/+5.0% ; 22 36%/-0.3% vs 23%/-1.4%* ; 23-24 37%/+3.1% vs 41%/+3.2% ; 25-26 35%/+2.7% vs 42%/+3.6%
+      A pullback test: 50%/+5.37% (n 119) vs 43%/+4.39% || B rule test: 35%/+2.07% (n 921) vs 40%/+2.54%
+
+5. VOLATILITY alone (supporting, either tail)
+  V_HARr_hi        flags  20% of known (100% known) -> fail (support, eras 1/5)
+      train flagged n  1884 win  40% peak +5.75% ret +2.16% | rest n  7533 win  44% peak +6.20% ret +2.91%
+      test flagged n  2628 win  37% peak +4.91% ret +1.16% | rest n 10540 win  34% peak +4.50% ret +1.59%
+      eras (win/ret flagged vs rest; * = passes): 18-19 39%/+0.5% vs 42%/+1.0% ; 20-21 42%/+2.8% vs 44%/+3.8% ; 22 30%/-0.3% vs 23%/-1.2%* ; 23-24 38%/+1.9% vs 36%/+2.7% ; 25-26 36%/+1.3% vs 34%/+1.3%
+      A pullback test: 45%/+1.81% (n 196) vs 42%/+3.52% || B rule test: 36%/+1.10% (n 2432) vs 33%/+1.40%
+  V_HARr_lo        flags  19% of known (100% known) -> fail (support, eras 1/5)
+      train flagged n  1884 win  44% peak +5.99% ret +3.26% | rest n  7533 win  43% peak +6.14% ret +2.63%
+      test flagged n  2388 win  35% peak +4.27% ret +1.60% | rest n 10780 win  35% peak +4.63% ret +1.48%
+      eras (win/ret flagged vs rest; * = passes): 18-19 42%/+0.9% vs 41%/+0.9% ; 20-21 44%/+4.2% vs 44%/+3.5% ; 22 23%/-2.0% vs 24%/-0.9% ; 23-24 35%/+2.3% vs 37%/+2.6% ; 25-26 37%/+2.4% vs 34%/+1.1%*
+      A pullback test: 58%/+5.62% (n 230) vs 39%/+2.63% || B rule test: 33%/+1.17% (n 2158) vs 34%/+1.38%
+  V_ATRP_hi        flags  16% of known (100% known) -> PASS (support, eras 4/5)
+      train flagged n  1884 win  49% peak +11.59% ret +6.03% | rest n  7533 win  42% peak +5.43% ret +1.94%
+      test flagged n  1753 win  36% peak +7.98% ret +4.24% | rest n 11415 win  34% peak +4.22% ret +1.08%
+      eras (win/ret flagged vs rest; * = passes): 18-19 51%/+4.8% vs 40%/+0.7%* ; 20-21 48%/+6.3% vs 42%/+2.6%* ; 22 27%/-0.7% vs 23%/-1.2%* ; 23-24 35%/+8.2% vs 37%/+1.9% ; 25-26 42%/+3.7% vs 32%/+0.8%*
+      A pullback test: 43%/+5.52% (n 211) vs 43%/+2.72% || B rule test: 36%/+4.06% (n 1542) vs 34%/+0.94%
+  V_ATRP_lo        flags  18% of known (100% known) -> fail (support, eras 0/5)
+      train flagged n  1884 win  37% peak +3.64% ret +0.47% | rest n  7533 win  45% peak +6.98% ret +3.33%
+      test flagged n  2282 win  36% peak +3.69% ret +0.58% | rest n 10886 win  35% peak +4.84% ret +1.70%
+      eras (win/ret flagged vs rest; * = passes): 18-19 40%/+0.6% vs 42%/+1.1% ; 20-21 34%/+0.4% vs 45%/+4.1% ; 22 9%/-2.4% vs 25%/-1.0% ; 23-24 33%/+0.8% vs 37%/+3.0% ; 25-26 37%/-0.2% vs 34%/+1.4%
+      A pullback test: 41%/+0.45% (n 135) vs 43%/+3.59% || B rule test: 35%/+0.59% (n 2147) vs 34%/+1.50%
+  V_RVm_hi         flags  17% of known (100% known) -> PASS (support, eras 4/5)
+      train flagged n  1884 win  47% peak +10.10% ret +5.09% | rest n  7533 win  42% peak +5.61% ret +2.17%
+      test flagged n  2054 win  38% peak +7.64% ret +4.10% | rest n 11114 win  34% peak +4.18% ret +1.02%
+      eras (win/ret flagged vs rest; * = passes): 18-19 46%/+3.9% vs 41%/+0.6%* ; 20-21 47%/+5.6% vs 43%/+2.9%* ; 22 24%/-1.2% vs 24%/-1.0% ; 23-24 39%/+7.2% vs 36%/+1.9%* ; 25-26 42%/+3.5% vs 32%/+0.8%*
+      A pullback test: 46%/+5.47% (n 264) vs 42%/+2.56% || B rule test: 36%/+3.90% (n 1790) vs 34%/+0.89%
+  V_RVm_lo         flags  19% of known (100% known) -> fail (support, eras 0/5)
+      train flagged n  1884 win  40% peak +4.16% ret +0.68% | rest n  7533 win  44% peak +6.75% ret +3.28%
+      test flagged n  2330 win  31% peak +3.48% ret +0.47% | rest n 10838 win  36% peak +4.96% ret +1.73%
+      eras (win/ret flagged vs rest; * = passes): 18-19 41%/+0.9% vs 41%/+1.0% ; 20-21 34%/+0.1% vs 45%/+4.2% ; 22 23%/-0.7% vs 24%/-1.1% ; 23-24 31%/+1.0% vs 38%/+2.9% ; 25-26 21%/-1.5% vs 35%/+1.5%
+      A pullback test: 41%/+0.41% (n 121) vs 43%/+3.56% || B rule test: 30%/+0.47% (n 2209) vs 35%/+1.53%
+  V_FRNG_hi        flags  21% of known (100% known) -> fail (support, eras 2/5)
+      train flagged n  1884 win  42% peak +5.84% ret +2.44% | rest n  7533 win  44% peak +6.18% ret +2.84%
+      test flagged n  2752 win  35% peak +4.72% ret +1.60% | rest n 10416 win  35% peak +4.53% ret +1.48%
+      eras (win/ret flagged vs rest; * = passes): 18-19 41%/+1.1% vs 41%/+0.9%* ; 20-21 41%/+3.2% vs 44%/+3.7% ; 22 30%/-0.4% vs 23%/-1.2%* ; 23-24 36%/+2.1% vs 37%/+2.6% ; 25-26 35%/+1.7% vs 34%/+1.2%
+      A pullback test: 45%/+3.74% (n 266) vs 42%/+3.07% || B rule test: 34%/+1.37% (n 2486) vs 34%/+1.33%
+  V_FRNG_lo        flags  20% of known (100% known) -> fail (support, eras 1/5)
+      train flagged n  1884 win  44% peak +6.33% ret +2.75% | rest n  7533 win  43% peak +6.11% ret +2.76%
+      test flagged n  2669 win  34% peak +4.41% ret +1.33% | rest n 10499 win  35% peak +4.62% ret +1.55%
+      eras (win/ret flagged vs rest; * = passes): 18-19 42%/+0.8% vs 41%/+1.0% ; 20-21 44%/+3.4% vs 44%/+3.7% ; 22 22%/-1.0% vs 25%/-1.1% ; 23-24 37%/+2.5% vs 37%/+2.5%* ; 25-26 34%/+1.1% vs 34%/+1.4%
+      A pullback test: 41%/+3.64% (n 237) vs 43%/+3.12% || B rule test: 34%/+1.11% (n 2432) vs 34%/+1.40%
+  V_FVOL_hi        flags  19% of known (100% known) -> fail (support, eras 3/5)
+      train flagged n  1884 win  44% peak +6.14% ret +2.40% | rest n  7533 win  43% peak +6.11% ret +2.84%
+      test flagged n  2410 win  36% peak +5.09% ret +1.71% | rest n 10758 win  34% peak +4.43% ret +1.46%
+      eras (win/ret flagged vs rest; * = passes): 18-19 44%/+1.6% vs 41%/+0.8%* ; 20-21 43%/+2.9% vs 44%/+3.8% ; 22 30%/-0.2% vs 23%/-1.2%* ; 23-24 36%/+1.9% vs 37%/+2.7% ; 25-26 36%/+1.9% vs 34%/+1.2%*
+      A pullback test: 51%/+4.39% (n 237) vs 41%/+2.93% || B rule test: 34%/+1.41% (n 2173) vs 34%/+1.32%
+  V_FVOL_lo        flags  20% of known (100% known) -> fail (support, eras 0/5)
+      train flagged n  1884 win  44% peak +6.32% ret +2.52% | rest n  7533 win  43% peak +6.07% ret +2.82%
+      test flagged n  2683 win  35% peak +4.34% ret +1.23% | rest n 10485 win  35% peak +4.63% ret +1.58%
+      eras (win/ret flagged vs rest; * = passes): 18-19 40%/+0.7% vs 41%/+1.0% ; 20-21 46%/+3.4% vs 43%/+3.7% ; 22 23%/-1.3% vs 25%/-1.0% ; 23-24 38%/+2.2% vs 36%/+2.6% ; 25-26 34%/+1.3% vs 34%/+1.3%
+      A pullback test: 40%/+3.12% (n 219) vs 43%/+3.25% || B rule test: 35%/+1.06% (n 2464) vs 34%/+1.41%
+
+================ 3. CONFIRMATIONS (X1): enter at the first later 5m close through the level, before the 5m vector flips back ================
+
+  ENTRY (flip close + 0.5 x 5m ATR): confirms on 68% of flips
+    train: confirmed n 6422 win 45% peak +7.13% ret +2.86% | all flips at the flip: win 45% peak +7.02% ret +2.77% | same confirmed flips entered at the flip: ret +3.11% (given up 0.25%) | unconfirmed flips at the flip: win 42% ret +2.05%
+    test: confirmed n 8980 win 36% peak +5.50% ret +1.82% | all flips at the flip: win 36% peak +5.32% ret +1.74% | same confirmed flips entered at the flip: ret +2.05% (given up 0.24%) | unconfirmed flips at the flip: win 33% ret +1.07%
+    eras: 18-19 42%/+0.8% vs 41%/+0.9% ; 20-21 45%/+3.8% vs 45%/+3.6% ; 22 24%/-1.6% vs 24%/-1.4% ; 23-24 38%/+2.6% vs 37%/+2.4% ; 25-26 38%/+2.5% vs 37%/+2.5% -> fail (2/5)
+    A pullback test: confirmed 798/1155 win 45% ret +3.38% vs at the flip 43% +3.67%
+    B rule test: confirmed 8182/12013 win 35% ret +1.66% vs at the flip 35% +1.55%
+
+  REAL (25% of the expected move): confirms on 57% of flips
+    train: confirmed n 5453 win 46% peak +7.24% ret +2.91% | all flips at the flip: win 45% peak +7.02% ret +2.77% | same confirmed flips entered at the flip: ret +3.30% (given up 0.39%) | unconfirmed flips at the flip: win 41% ret +2.05%
+    test: confirmed n 6516 win 37% peak +5.44% ret +2.07% | all flips at the flip: win 35% peak +5.08% ret +1.95% | same confirmed flips entered at the flip: ret +2.48% (given up 0.41%) | unconfirmed flips at the flip: win 32% ret +1.26%
+    eras: 18-19 44%/+1.0% vs 43%/+1.1% ; 20-21 46%/+3.9% vs 45%/+3.6% ; 22 24%/-1.5% vs 24%/-1.4% ; 23-24 39%/+2.8% vs 37%/+2.4% ; 25-26 38%/+2.4% vs 37%/+2.5% -> fail (2/5)
+    A pullback test: confirmed 659/1155 win 46% ret +3.17% vs at the flip 43% +3.67%
+    B rule test: confirmed 5857/10309 win 36% ret +1.95% vs at the flip 35% +1.76%
+
+PASSING READS: WEAK (X1), F_avwap15 (X1), F_spy (X1), F_avwap1h (X1), V_ATRP_hi (X1), V_RVm_hi (X1), WEAK (X2), F_avwap15 (X2), F_spy (X2), F_avwap1h (X2), V_ATRP_hi (X2), V_RVm_hi (X2)

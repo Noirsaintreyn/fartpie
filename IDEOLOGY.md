@@ -7651,3 +7651,23 @@ Judging (Rey's order: win rate, then peak, then return):
   - RULE P2: mixed (win 35 vs 33%, peak +6.3 vs +7.1%, return -1.45 vs -1.51%).
 - The weeks where only the 1m fires (no 5m flip) are weaker: pullback 38% win +2.2% vs +8.3% for the 5m weeks.
 - Side note: the 964c rule lost on these six mega-caps in 2025-26 (-2.5% per entry), while the pullback made +11.7% (50 entries).
+### 967 RESULTS (log xs/report_967.log): the WEAK check passes (skip those), high volatility passes (take those); the expected-move TOP, options and confirmations fail.
+Base: 22,585 tree-setup flips (tier A pullback 2,155; tier B rule-only 20,430). Test win 36%, median peak +5.3%, +1.74% per trade (X1).
+Rankings below are X1, test half; X2 gives the same verdicts.
+- PASS, warning reads (flagged trades are worse):
+  - WEAK (2+ of the channel's 5 flags, 24% of trades), 5/5 eras: win 30% vs 38%, peak +4.3% vs +5.7%, +1.22% vs +1.92%. Pullback tier: 39% / +2.2% vs 44% / +4.2%.
+  - below the 15m-regime AVWAP (4/5), weaker than SPY since the open (4/5), and the variant below the 1h-regime AVWAP (4/5).
+- PASS, supporting reads (flagged trades are better):
+  - daily ATR % top fifth (5/5): 38% / +8.4% / +4.48% vs 35% / +4.8% / +1.32%;
+  - RV 22d top fifth (5/5): 38% / +8.1% / +4.01%.
+- FAIL:
+  - Expected-move TOP: the same win rate (35% vs 35%) but a bigger peak (+6.9% vs +4.7%) and return (+2.59% vs +1.86%). It forecasts SIZE, not win rate; eras 2/5.
+  - TOP40; session VWAP (flagged trades were better in test); heavy overhead (test 28% vs 38% win, pullback 33% vs 51%, but train return was higher -> 1/5 eras); REACH (3/5); AVWAP 4h / D; REACH to the daily.
+  - All four options reads: put/call put-heavy 0/5 eras; skew, charm and skew-move 2/5.
+  - The HAR ratio, flip-bar range and flip-bar volume, in either tail.
+  - ENTRY confirmation (68% confirm, 2/5 eras) and REAL (57%, 2/5): win rises about 1 point, but the later entry gives up 0.25-0.4%. Pullback confirmed entries earned LESS (+3.38% / +3.17% vs +3.67%).
+### 967b (exploratory, log xs/report_967b_explore.log)
+- High ATR % still wins in daily-ATR units (test +1.13 vs +0.69 ATR per trade), so it is not only bigger % moves. Its worst 5% is worse (-12.5% vs -7.3%).
+  - It clusters in turbulent years: 39% of 2020 trades, 28% of 2022, 21% of 2026.
+- Not-WEAK beat WEAK in all 9 years on win and return (often small: 2025 +3.8% vs +3.7%).
+- Test, not WEAK + high ATR %: pullback 47% win, +6.55% (n 157); rule 40%, +5.27% (n 1108, worst 5% -13.1%).

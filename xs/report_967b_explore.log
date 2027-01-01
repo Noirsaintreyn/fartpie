@@ -1,0 +1,27 @@
+967b EXPLORATORY: is the high-vol read just bigger % moves? Return in daily ATRs (ret / ATR%).
+  V_ATRP_hi train: flagged n  1884 win  51% peak +13.10% ret +6.38% worst5%  -9.9% ret/ATR +1.80 median ret/ATR +0.08
+            train: rest    n  7533 win  43% peak +6.15% ret +1.87% worst5%  -8.0% ret/ATR +0.83 median ret/ATR -0.77
+  V_ATRP_hi test: flagged n  1753 win  38% peak +8.44% ret +4.48% worst5% -12.5% ret/ATR +1.13 median ret/ATR -0.72
+            test: rest    n 11415 win  35% peak +4.80% ret +1.32% worst5%  -7.3% ret/ATR +0.69 median ret/ATR -1.06
+  V_RVm_hi train: flagged n  1884 win  49% peak +11.87% ret +5.30% worst5% -10.2% ret/ATR +1.48 median ret/ATR -0.15
+            train: rest    n  7533 win  43% peak +6.28% ret +2.14% worst5%  -7.7% ret/ATR +0.91 median ret/ATR -0.71
+  V_RVm_hi test: flagged n  2054 win  38% peak +8.12% ret +4.01% worst5% -11.5% ret/ATR +0.98 median ret/ATR -0.80
+            test: rest    n 11114 win  35% peak +4.80% ret +1.32% worst5%  -7.5% ret/ATR +0.71 median ret/ATR -1.06
+
+  WEAK x high ATR% (test):
+    WEAK 0 high-ATR 0: n  8572 win  37% peak +5.15% ret +1.40% worst5%  -7.6% ret/ATR +0.73 median ret/ATR -1.10
+    WEAK 0 high-ATR 1: n  1265 win  41% peak +9.45% ret +5.43% worst5% -12.7% ret/ATR +1.37 median ret/ATR -0.64
+    WEAK 1 high-ATR 0: n  2843 win  30% peak +3.90% ret +1.08% worst5%  -6.5% ret/ATR +0.57 median ret/ATR -0.99
+    WEAK 1 high-ATR 1: n   488 win  30% peak +6.22% ret +2.02% worst5% -11.1% ret/ATR +0.52 median ret/ATR -0.85
+
+  skip WEAK, by tier (test): 
+    A pullback: all n  1155 win  43% peak +6.00% ret +3.67% worst5%  -7.7% ret/ATR +1.67 median ret/ATR -0.67
+                not WEAK n   861 win  44% peak +6.42% ret +4.17% worst5%  -8.0% ret/ATR +1.85 median ret/ATR -0.70
+                not WEAK + high ATR% n   157 win  47% peak +8.32% ret +6.55% worst5%  -8.6% ret/ATR +1.71 median ret/ATR -0.22
+    B rule: all n 12013 win  35% peak +5.27% ret +1.55% worst5%  -8.2% ret/ATR +0.66 median ret/ATR -1.04
+                not WEAK n  8976 win  37% peak +5.62% ret +1.70% worst5%  -8.4% ret/ATR +0.71 median ret/ATR -1.07
+                not WEAK + high ATR% n  1108 win  40% peak +9.53% ret +5.27% worst5% -13.1% ret/ATR +1.32 median ret/ATR -0.69
+
+  by year, not-WEAK vs WEAK (X1): 2018 40%/+0.4% vs 28%/-0.4% ; 2019 44%/+1.2% vs 42%/+1.0% ; 2020 45%/+4.9% vs 40%/+4.5% ; 2021 48%/+2.6% vs 39%/+2.3% ; 2022 26%/-1.4% vs 19%/-1.6% ; 2023 41%/+4.0% vs 34%/+2.5% ; 2024 39%/+1.6% vs 26%/+0.6% ; 2025 40%/+3.8% vs 39%/+3.7% ; 2026 32%/+0.5% vs 29%/+0.3%
+  share of high-ATR% trades by year: 2018 5% ; 2019 7% ; 2020 39% ; 2021 14% ; 2022 28% ; 2023 14% ; 2024 5% ; 2025 16% ; 2026 21%
+  high-ATR% names (test, most trades): AMD 194, INTC 190, TSLA 88, MTD 86, NVDA 82, BA 66, META 66, TGT 64, AMZN 61, LLY 60, ADBE 58, ORCL 56
