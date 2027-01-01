@@ -7539,3 +7539,26 @@ PASS: the test-years top fifth beats ALIGN on XRF AND on mean return per trade, 
   - X1 test: win 36%, +1.75% per trade, median -2.1%, worst 5% -8.2%, about 24 days held.
   - X2 test: +1.51%, worst 5% -7.3%, about 20 days.
   - Eras (X1): 18-19 +0.94%, 20-21 +3.69%, 22 -1.56%, 23-24 +2.44%, 25-26 +2.52%.
+
+## Report 965 (Dec 31 2026): the FULL multi-timeframe tree (15m, 1h, 4h, D, W together) - DECLARED BEFORE RESULTS
+Rey: "try 15m and 1h and daily and weekly a full multi time frame tree correlation not just these 2".
+The 964b tree chose only 4h and daily splits. 965 forces every timeframe into play and measures what each one adds.
+Same 5m long flips on the 57 stocks, same 30 features, same full-feature noise twin (XRF = R - E_noise(R | all features)), same split (fit 2019-21, test 2018 + 2022+), exits X1 (4h ladder) and X2 (fast 4h stop).
+Every table leads with win rate, then return per trade, worst 5%, hold.
+(a) TF-STATE MAP ("correlation"):
+- the 32 regime combos of 15m / 1h / 4h / D / W, each with n, win, return and XRF;
+- the bull count 0-5 (how many of the five are bull);
+- pairwise: return and XRF when both timeframes of a pair are bull, and the correlation among the five regimes (how redundant they are).
+- Declared check: ALL5 (every timeframe bull) beats ALIGN (above the 4h EMA100) on XRF AND return in both halves and in >= 4 of 5 eras.
+(b) CASCADE TREE (top-down, forced): levels W -> D -> 4h -> 1h -> 15m.
+- At each level the split may use only that timeframe's features (regime, distance to its line, bars since its flip, EMAs, zone tag).
+- Feature and threshold are chosen on training XRF (min leaf 500); a node stops when no split qualifies.
+- Score = leaf mean training XRF; top fifth = the training cut.
+- PASS = the 964b bar (top fifth beats ALIGN on XRF AND return in both halves, >= 4 of 5 eras) AND a higher test return than the 964c two-timeframe rule in the test half.
+(c) FREE TREES + ABLATION:
+- depth 4 and depth 5 trees on all features (min leaf 500), judged by the (b) bar;
+- refit the depth-3 tree and the boosting with each timeframe's features removed, and with only one timeframe (plus 5m geometry);
+- report the test top-fifth win, return and XRF, to show which timeframes carry information.
+(d) ADD-ON: inside the 964c rule's trades only, a depth-2 tree using only 15m / 1h / W features (fit on train).
+- PASS if its best leaf beats the rule itself on test win AND return in both halves and in >= 4 of 5 eras.
+(e) ROLLING (Rey's rolling-lookback rule): the cascade tree is refit each year 2020-2026 on the prior 24 months of flips and scores that year. Reported by era vs ALIGN and vs the 964c rule.
