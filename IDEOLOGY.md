@@ -7458,3 +7458,18 @@ PASS, LONGS (shorts reported), per lower timeframe x HTF x EMA x exit:
 - 5m exit: ALIGN adds nothing (+0.01R). 1h ladder: ALIGN is about equal to AGAINST (+0.20 vs +0.19). The filter only matters when the trade is held to the 4h vector.
 - 15m entries: the same picture (4h ladder: ALIGN +0.48 to +0.51 vs AGAINST +0.20 to +0.25).
 - Shorts: aligned shorts (below the EMA) are the WORST, -0.80 to -1.00R vs noise (t -22 to -27).
+
+## Report 962 (Dec 31 2026): SHORTS on distressed names below the EMA with a bear flip - DECLARED BEFORE RESULTS
+Rey: large-cap bear rallies are usually short-lived, so test shorts on DISTRESSED names below the EMA with a bear flip.
+DISTRESSED at the flip (prior completed daily close): below the daily EMA200 AND (12-1 month return <= -30% OR drawdown from the 252-day closing high >= 40%).
+BELOW-ONLY = below the daily EMA200 but not distressed.
+Samples:
+- (A) the 57 large caps, LSE 5m 2018-2026. 5m bear flips; exits = 5m vector (L) and the ladder to 4h (954d / 961 rule).
+  Distressed flags come from daily bars built from the same 5m. Noise twin = 4 mirrored seeds, flags rebuilt from the mirrored bars.
+- (B) the broader universe: Yahoo daily 5y (2021-12 to 2026-12) for the universe2 + 958 stocks (ETFs dropped). Daily bear flips, exit = the daily vector.
+  Flags from the same daily bars (EMA200 needs 200 days, so flips run from about Oct 2022). Noise twin = 4 mirrored seeds.
+R = return / stop distance at the entry (vector line + 0.35 ATR), clipped +-10.
+PASS, per sample x exit:
+- DISTRESSED shorts have real-minus-noise R > 0 with t >= 3 (A) / t >= 2 (B);
+- in (A), positive in both halves (train 2019-21 / test 2018 + 2022+); in (B), positive in >= 3 of the 4 full years 2023-2026;
+- above BELOW-ONLY shorts and above all shorts on real-minus-noise R.
