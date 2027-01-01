@@ -1,0 +1,53 @@
+B (corrected). STANDARDIZED max-T: each read's t is measured against its own within-week null (mood held fixed), then the family max is taken.
+  t = raw Welch t; null-mean = the t that the read's weekly mood alone produces; z = excess over that null in null-sd units.
+  F1 (26 reads): read | return: t, null-mean, z, naive p, FAMILY p | win: t, null-mean, z, naive p, FAMILY p
+    TOP          (supp) ret t  +1.15 null +0.93 z +0.28 p 0.402 FAM 1.000 | win t  -4.09 null -1.67 z -2.96 p 0.999 FAM 1.000
+    TOP40        (supp) ret t  +5.43 null +2.41 z +3.70 p 0.001 FAM 0.004 | win t  -1.64 null -0.95 z -0.83 p 0.787 FAM 1.000  <- survives return only
+    WEAK         (warn) ret t  +3.13 null -0.05 z +3.50 p 0.002 FAM 0.006 | win t  +9.30 null +1.75 z +8.45 p 0.001 FAM 0.001  <- SURVIVES both
+    F_vwap       (warn) ret t  +0.04 null +0.08 z -0.03 p 0.504 FAM 1.000 | win t  -0.28 null -0.19 z -0.09 p 0.535 FAM 1.000
+    F_avwap15    (warn) ret t  +2.02 null +1.09 z +1.00 p 0.157 FAM 0.978 | win t  +6.72 null +3.15 z +4.13 p 0.001 FAM 0.001  <- survives win only
+    F_spy        (warn) ret t  +2.55 null +0.19 z +2.52 p 0.006 FAM 0.117 | win t  +4.24 null -0.07 z +4.79 p 0.001 FAM 0.001  <- survives win only
+    F_ovh        (warn) ret t  +0.91 null -2.84 z +4.59 p 0.001 FAM 0.001 | win t +11.75 null +0.24 z +13.93 p 0.001 FAM 0.001  <- SURVIVES both
+    F_reach      (warn) ret t  +0.46 null +1.67 z -1.30 p 0.901 FAM 1.000 | win t  +3.73 null +1.62 z +2.37 p 0.010 FAM 0.169
+    F_avwap1h    (warn) ret t  +2.98 null +0.72 z +2.50 p 0.007 FAM 0.121 | win t +10.27 null +2.58 z +8.65 p 0.001 FAM 0.001  <- survives win only
+    F_avwap4h    (warn) ret t  +1.48 null -2.02 z +4.02 p 0.001 FAM 0.002 | win t +11.42 null +0.80 z +11.94 p 0.001 FAM 0.001  <- SURVIVES both
+    F_avwapD     (warn) ret t  -0.66 null -0.67 z +0.02 p 0.483 FAM 1.000 | win t  +8.77 null +0.83 z +8.99 p 0.001 FAM 0.001  <- survives win only
+    F_reachD     (warn) ret t  -1.85 null -2.21 z +0.50 p 0.306 FAM 0.999 | win t  -1.34 null -2.38 z +1.33 p 0.098 FAM 0.886
+    O_pc         (supp) ret t  +0.32 null -0.79 z +1.24 p 0.112 FAM 0.915 | win t  -1.22 null -0.62 z -0.70 p 0.770 FAM 1.000
+    O_skew       (supp) ret t  +2.52 null +0.28 z +2.76 p 0.005 FAM 0.061 | win t  -1.75 null -0.53 z -1.48 p 0.933 FAM 1.000
+    O_charm      (supp) ret t  -0.51 null -2.58 z +2.15 p 0.017 FAM 0.274 | win t  +1.64 null -1.68 z +3.67 p 0.001 FAM 0.001  <- survives win only
+    O_skewmove   (supp) ret t  -0.26 null +0.81 z -1.22 p 0.899 FAM 1.000 | win t  -0.31 null +0.56 z -0.95 p 0.839 FAM 1.000
+    V_HARr_hi    (supp) ret t  -3.26 null -2.86 z -0.44 p 0.676 FAM 1.000 | win t  -0.46 null -1.73 z +1.51 p 0.071 FAM 0.785
+    V_HARr_lo    (supp) ret t  +2.18 null +3.35 z -1.42 p 0.916 FAM 1.000 | win t  +1.59 null +2.98 z -1.61 p 0.946 FAM 1.000
+    V_ATRP_hi    (supp) ret t +11.52 null +8.99 z +4.08 p 0.001 FAM 0.002 | win t  +7.08 null +6.29 z +1.10 p 0.143 FAM 0.972  <- survives return only
+    V_ATRP_lo    (supp) ret t -11.14 null -9.91 z -1.37 p 0.925 FAM 1.000 | win t  -2.38 null -4.08 z +2.10 p 0.015 FAM 0.316
+    V_RVm_hi     (supp) ret t  +9.60 null +7.73 z +2.72 p 0.004 FAM 0.070 | win t  +5.62 null +4.90 z +0.90 p 0.199 FAM 0.989
+    V_RVm_lo     (supp) ret t  -9.68 null -7.85 z -1.97 p 0.977 FAM 1.000 | win t  -3.50 null -3.69 z +0.23 p 0.416 FAM 1.000
+    V_FRNG_hi    (supp) ret t  +0.27 null -1.11 z +1.39 p 0.083 FAM 0.854 | win t  -0.01 null -0.74 z +0.81 p 0.223 FAM 0.994
+    V_FRNG_lo    (supp) ret t  -0.63 null -0.06 z -0.62 p 0.736 FAM 1.000 | win t  +0.93 null -0.45 z +1.60 p 0.066 FAM 0.726
+    V_FVOL_hi    (supp) ret t  +0.56 null +1.15 z -0.65 p 0.740 FAM 1.000 | win t  +1.22 null +1.36 z -0.15 p 0.571 FAM 1.000
+    V_FVOL_lo    (supp) ret t  -1.80 null -0.69 z -1.19 p 0.879 FAM 1.000 | win t  +0.34 null -0.57 z +1.00 p 0.158 FAM 0.984
+  F2 (32 combos + the pullback definition; rows with family p < .2 on either):
+    +++++                      ret t  +5.64 null +0.50 z +5.45 FAM 0.002 | win t +22.18 null +3.38 z +20.59 FAM 0.002  <- SURVIVES both
+    ++++-                      ret t  +5.42 null +1.39 z +4.61 FAM 0.002 | win t +10.27 null +2.36 z +8.84 FAM 0.002  <- SURVIVES both
+    +++-+                      ret t  +7.81 null +3.17 z +5.99 FAM 0.002 | win t +11.18 null +4.16 z +7.35 FAM 0.002  <- SURVIVES both
+    +++--                      ret t  +1.78 null +1.82 z -0.04 FAM 1.000 | win t  +4.64 null +1.43 z +3.49 FAM 0.008
+    +-+++                      ret t  +3.00 null -0.02 z +3.08 FAM 0.020 | win t  +4.43 null +0.49 z +4.19 FAM 0.002  <- SURVIVES both
+    +-++-                      ret t  +4.36 null +1.72 z +3.10 FAM 0.018 | win t  +3.67 null +2.08 z +1.66 FAM 0.832
+    +-+--                      ret t  +2.04 null +0.57 z +1.62 FAM 0.802 | win t  +3.57 null +0.40 z +3.35 FAM 0.012
+    -++++                      ret t  +1.68 null -0.49 z +2.19 FAM 0.259 | win t  +7.78 null +0.68 z +7.52 FAM 0.002
+    -+++-                      ret t  +3.66 null +1.10 z +2.90 FAM 0.026 | win t  +5.56 null +0.78 z +5.43 FAM 0.002  <- SURVIVES both
+    -++-+                      ret t  +4.27 null +2.36 z +2.33 FAM 0.168 | win t  +4.86 null +2.56 z +2.45 FAM 0.180
+    --+++                      ret t  +2.38 null -1.81 z +4.27 FAM 0.002 | win t  +0.67 null -1.95 z +2.70 FAM 0.084
+    --++-                      ret t  +4.33 null +0.74 z +4.24 FAM 0.002 | win t  +1.42 null +0.47 z +1.07 FAM 0.998
+    PULLBACK (W+ D- 4h+ 1h+)   ret t  +8.94 null +4.00 z +6.51 FAM 0.002 | win t +11.98 null +4.90 z +7.76 FAM 0.002  <- SURVIVES both
+  F3 (9 models):
+    pick_M1  ret t -10.27 null -4.65 z -6.09 FAM 1.000 | win t  -8.94 null -4.64 z -5.13 FAM 1.000
+    pick_M2  ret t  -1.09 null -0.58 z -0.64 FAM 1.000 | win t  -1.56 null -1.20 z -0.45 FAM 0.997
+    pick_M3  ret t  -2.98 null -1.24 z -2.07 FAM 1.000 | win t  -3.40 null -1.13 z -2.73 FAM 1.000
+    pick_M4  ret t  -7.28 null -0.62 z -7.63 FAM 1.000 | win t  -2.11 null +0.52 z -3.03 FAM 1.000
+    pick_M5  ret t  -5.84 null -0.93 z -5.65 FAM 1.000 | win t  -1.04 null +0.58 z -1.89 FAM 1.000
+    pick_M6  ret t  +0.36 null +2.33 z -2.48 FAM 1.000 | win t  +6.54 null +4.28 z +2.73 FAM 0.019
+    pick_M7  ret t  -1.90 null +0.86 z -3.21 FAM 1.000 | win t  +2.00 null +1.56 z +0.51 FAM 0.851
+    pick_M8  ret t  -5.06 null -0.20 z -5.56 FAM 1.000 | win t  -0.09 null +0.35 z -0.49 FAM 0.998
+    pick_F   ret t  -5.48 null -2.32 z -3.65 FAM 1.000 | win t  -2.38 null -0.53 z -2.17 FAM 1.000

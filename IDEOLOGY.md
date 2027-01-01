@@ -7770,3 +7770,30 @@ E. ONE DECLARED TRIAL (counted as a single trial, not a family): BiLSTM picks in
 - Caveat: the 970 tier-A pick numbers (all tier A, no embargo, 2022+ pooled) were already seen; the not-WEAK restriction and the embargoed retrain were not.
 F. REGIME-STRATIFIED model (trial 9 of F3): LGB-12M (970 M5 settings), with a separate model per SPY-vol tercile inside the 12-month window.
 - Each trade is scored by its current regime's model; the pick rule is as 970. Judged by the 970 bar.
+### 971 RESULTS (logs xs/report_971.log, xs/report_971b_famstd.log)
+A. No leakage found.
+- The purged 964b tree (774 trades whose exits ran into 2022 removed) learned the SAME rule: dl_4h > 0.34, since_D in (3.38, 4.48].
+- Embargoed test: 964c rule 36% win, +1.93% (un-embargoed +1.75%); pullback 43%, +3.83% (+3.67%). The 967 reads keep their verdicts.
+B. As declared (raw max-T), the family test was DEGENERATE.
+- The within-week null is not centred at zero for mood-heavy reads (e.g. high ATR %: null t +9.0), so they set the family max in every permutation and every other read got family p = 1.000.
+- CORRECTION made after seeing this (a fix to the method, not the hypotheses): standardize each read by its own permutation mean / sd, then take the family max (Westfall-Young on z). Corrected results:
+  - F1 SURVIVE on both return AND win (mood held fixed, 26-read family):
+    - WEAK (z +3.5 / +8.5);
+    - heavy overhead volume (z +4.6 / +13.9; it failed 967's raw bar because it fires in strong weeks);
+    - below the 4h-regime AVWAP (z +4.0 / +11.9).
+  - F1 win only: below the 15m / 1h / daily-regime AVWAP, weaker than SPY, charm.
+  - F1 return only: high ATR % (z +4.1; its win-rate edge, z +1.1, was mood) and TOP40.
+  - F1 neither: high RV 22d, the expected-move TOP, the other options reads, the HAR ratio, flip-bar range and flip-bar volume.
+  - F2: the PULLBACK survives (return z +6.5, win z +7.8; family p 0.002), as do the aligned combos (+++++, ++++-, +++-+, +-+++, -+++-).
+  - F3: no model survives both; BiLSTM on win only (z +2.7, family p 0.019).
+C. Leave-best-era-out: every 967 pass, the pullback (vs rule) and the 964c rule (vs ALIGN) SURVIVE.
+D. Regimes (SPY 22d RV tercile x SPY daily vector):
+- Only the 964c RULE (vs ALIGN) is a setup edge in every cell.
+- The PULLBACK pays in SPY-bear tapes: high-vol / SPY bear 61% win, +7.5% vs 34%, +1.7% (n 447). In SPY-bull tapes it is no better than the rest of the rule (high-vol / bull 37%, +1.9% vs 44%, +4.6%).
+- High ATR % pays only in mid / high-vol markets (high-vol / SPY bear 50%, +6.8% vs 31%, -0.3%); none in low vol.
+- WEAK fails in 2 of 6 cells (mid-vol and high-vol SPY bear).
+E. Declared trial FAIL: embargoed BiLSTM picks in not-WEAK pullbacks.
+- 2022+: 60% win, +6.30% vs 37%, +3.30% (251 picks). 2018-21: 41%, +1.01% vs 45%, +3.18%.
+- 2/5 eras; leave-best-era-out fails. Era-locked.
+F. Regime-stratified LGB FAILS: 2018-21 38%, +1.56% vs 46%, +3.00%; 2022+ 38%, +1.38% vs 35%, +2.12%.
+Context: at the Dec 31 2026 close SPY's daily vector is bear and its 22d RV is in the top tercile.

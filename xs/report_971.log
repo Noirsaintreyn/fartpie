@@ -1,0 +1,126 @@
+971 VALIDATION AUDIT
+
+A. PURGE / EMBARGO
+  purged training set: 36,159 of 36,933 2019-21 flips (dropped 774 whose 4h-ladder exit ran into 2022)
+  purged depth-3 tree:
+     |--- dl_4h <= 0.34
+     |   |--- atrp <= 0.00
+     |   |   |--- dl_15m <= 2.45
+     |   |   |   |--- value: [0.37]
+     |   |   |--- dl_15m >  2.45
+     |   |   |   |--- value: [0.12]
+     |   |--- atrp >  0.00
+     |   |   |--- tod <= 657.50
+     |   |   |   |--- value: [0.36]
+     |   |   |--- tod >  657.50
+     |   |   |   |--- value: [-0.56]
+     |--- dl_4h >  0.34
+     |   |--- since_D <= 4.48
+     |   |   |--- since_D <= 3.38
+     |   |   |   |--- value: [1.36]
+     |   |   |--- since_D >  3.38
+     |   |   |   |--- value: [2.83]
+     |   |--- since_D >  4.48
+     |   |   |--- dl_W <= 5.34
+     |   |   |   |--- value: [1.70]
+     |   |   |--- dl_W >  5.34
+     |   |   |   |--- value: [-0.39]
+     
+  embargoed test: purged-tree top fifth n 12044 win  36% ret +1.93% | 964c rule n 12045 win  36% ret +1.93% | pullback n  1112 win  43% ret +3.83% | ALIGN n 34529 win  34% ret +1.05% | all n 61989 win  30% ret +0.64%
+  (un-embargoed test, for reference: 964c rule n 12657 win  36% ret +1.75% | pullback n  1155 win  43% ret +3.67%)
+  967 WEAK       embargoed test: flagged n  3167 win  31% ret +1.38% | rest n  9368 win  38% ret +2.09%
+  967 F_avwap15  embargoed test: flagged n  2756 win  33% ret +1.73% | rest n  9779 win  37% ret +1.96%
+  967 F_spy      embargoed test: flagged n  2394 win  33% ret +1.39% | rest n  9614 win  37% ret +2.14%
+  967 F_avwap1h  embargoed test: flagged n  2737 win  30% ret +1.42% | rest n  9798 win  38% ret +2.05%
+  967 V_ATRP_hi  embargoed test: flagged n  1631 win  41% ret +5.33% | rest n 10904 win  36% ret +1.40%
+  967 V_RVm_hi   embargoed test: flagged n  1949 win  40% ret +4.50% | rest n 10586 win  36% ret +1.43%
+
+B. MULTIPLE-TESTING (Westfall-Young max-T, outcomes permuted within calendar week, 1000 perms)
+  F1 (967's 26 reads on the tree trades): read | t(return) naive-p FAMILY-p | t(win) naive-p FAMILY-p
+    TOP          (supp) t +1.15 p 0.402 fam 1.000 | t -4.09 p 0.999 fam 1.000
+    TOP40        (supp) t +5.43 p 0.001 fam 1.000 | t -1.64 p 0.787 fam 1.000
+    WEAK         (warn) t +3.13 p 0.002 fam 1.000 | t +9.30 p 0.001 fam 0.001
+    F_vwap       (warn) t +0.04 p 0.504 fam 1.000 | t -0.28 p 0.535 fam 1.000
+    F_avwap15    (warn) t +2.02 p 0.157 fam 1.000 | t +6.72 p 0.001 fam 0.275
+    F_spy        (warn) t +2.55 p 0.006 fam 1.000 | t +4.24 p 0.001 fam 0.999
+    F_ovh        (warn) t +0.91 p 0.001 fam 1.000 | t +11.75 p 0.001 fam 0.001
+    F_reach      (warn) t +0.46 p 0.901 fam 1.000 | t +3.73 p 0.010 fam 1.000
+    F_avwap1h    (warn) t +2.98 p 0.007 fam 1.000 | t +10.27 p 0.001 fam 0.001
+    F_avwap4h    (warn) t +1.48 p 0.001 fam 1.000 | t +11.42 p 0.001 fam 0.001
+    F_avwapD     (warn) t -0.66 p 0.483 fam 1.000 | t +8.77 p 0.001 fam 0.002
+    F_reachD     (warn) t -1.85 p 0.306 fam 1.000 | t -1.34 p 0.098 fam 1.000
+    O_pc         (supp) t +0.32 p 0.112 fam 1.000 | t -1.22 p 0.770 fam 1.000
+    O_skew       (supp) t +2.52 p 0.005 fam 1.000 | t -1.75 p 0.933 fam 1.000
+    O_charm      (supp) t -0.51 p 0.017 fam 1.000 | t +1.64 p 0.001 fam 1.000
+    O_skewmove   (supp) t -0.26 p 0.899 fam 1.000 | t -0.31 p 0.839 fam 1.000
+    V_HARr_hi    (supp) t -3.26 p 0.676 fam 1.000 | t -0.46 p 0.071 fam 1.000
+    V_HARr_lo    (supp) t +2.18 p 0.916 fam 1.000 | t +1.59 p 0.946 fam 1.000
+    V_ATRP_hi    (supp) t +11.52 p 0.001 fam 0.001 | t +7.08 p 0.143 fam 0.143
+    V_ATRP_lo    (supp) t -11.14 p 0.925 fam 1.000 | t -2.38 p 0.015 fam 1.000
+    V_RVm_hi     (supp) t +9.60 p 0.004 fam 0.188 | t +5.62 p 0.199 fam 0.832
+    V_RVm_lo     (supp) t -9.68 p 0.977 fam 1.000 | t -3.50 p 0.416 fam 1.000
+    V_FRNG_hi    (supp) t +0.27 p 0.083 fam 1.000 | t -0.01 p 0.223 fam 1.000
+    V_FRNG_lo    (supp) t -0.63 p 0.736 fam 1.000 | t +0.93 p 0.066 fam 1.000
+    V_FVOL_hi    (supp) t +0.56 p 0.740 fam 1.000 | t +1.22 p 0.571 fam 1.000
+    V_FVOL_lo    (supp) t -1.80 p 0.879 fam 1.000 | t +0.34 p 0.158 fam 1.000
+  F2 (the 32 regime combos of 965a + the pullback definition, all 5m long flips; supporting):
+    +++++                      t(ret) +5.64 fam-p 0.012 | t(win) +22.18 fam-p 0.002 <- survives
+    ++++-                      t(ret) +5.42 fam-p 0.026 | t(win) +10.27 fam-p 0.002 <- survives
+    +++-+                      t(ret) +7.81 fam-p 0.002 | t(win) +11.18 fam-p 0.002 <- survives
+    +-+++                      t(ret) +3.00 fam-p 0.934 | t(win) +4.43 fam-p 0.758
+    +-++-                      t(ret) +4.36 fam-p 0.319 | t(win) +3.67 fam-p 0.968
+    +-+--                      t(ret) +2.04 fam-p 1.000 | t(win) +3.57 fam-p 0.972
+    -+++-                      t(ret) +3.66 fam-p 0.721 | t(win) +5.56 fam-p 0.257
+    -++-+                      t(ret) +4.27 fam-p 0.385 | t(win) +4.86 fam-p 0.565
+    --+++                      t(ret) +2.38 fam-p 0.996 | t(win) +0.67 fam-p 1.000
+    --++-                      t(ret) +4.33 fam-p 0.345 | t(win) +1.42 fam-p 1.000
+    PULLBACK (W+ D- 4h+ 1h+)   t(ret) +8.94 fam-p 0.002 | t(win) +11.98 fam-p 0.002 <- survives
+  F3 (9 models: 970 M1-M8 + F regime-stratified LGB):
+    pick_M1    t(ret) -10.27 p 1.000 fam 1.000 | t(win) -8.94 p 1.000 fam 1.000
+    pick_M2    t(ret) -1.09 p 0.737 fam 1.000 | t(win) -1.56 p 0.687 fam 1.000
+    pick_M3    t(ret) -2.98 p 0.979 fam 1.000 | t(win) -3.40 p 0.995 fam 1.000
+    pick_M4    t(ret) -7.28 p 1.000 fam 1.000 | t(win) -2.11 p 0.998 fam 1.000
+    pick_M5    t(ret) -5.84 p 1.000 fam 1.000 | t(win) -1.04 p 0.975 fam 1.000
+    pick_M6    t(ret) +0.36 p 0.995 fam 0.998 | t(win) +6.54 p 0.004 fam 0.004
+    pick_M7    t(ret) -1.90 p 0.997 fam 1.000 | t(win) +2.00 p 0.294 fam 0.999
+    pick_M8    t(ret) -5.06 p 1.000 fam 1.000 | t(win) -0.09 p 0.699 fam 1.000
+    pick_F     t(ret) -5.48 p 1.000 fam 1.000 | t(win) -2.38 p 0.985 fam 1.000
+    F regime-stratified LGB, 970 bar: 2018-21: picks n  2458 win  38% ret +1.56% rest n  7167 win  46% ret +3.00% | 2022+: picks n  2600 win  38% ret +1.38% rest n  8864 win  35% ret +2.12%
+      eras: 18-19 38%/+0.5% vs 42%/+1.0% ; 20-21 38%/+2.1% vs 48%/+4.1% ; 22 46%/+0.7% vs 21%/-1.8% ; 23-24 36%/+1.7% vs 37%/+2.6% ; 25-26 38%/+1.0% vs 36%/+2.9%
+
+C. LEAVE-BEST-ERA-OUT
+  967 WEAK (skip)                    best era 23-24 dropped -> flagged n  3852 win  36% ret +1.83% vs rest n 12726 win  41% ret +2.17%; eras 4/4 -> SURVIVES
+  967 F_avwap15 (skip)               best era 25-26 dropped -> flagged n  3800 win  35% ret +1.89% vs rest n 14774 win  41% ret +2.15%; eras 3/4 -> SURVIVES
+  967 F_spy (skip)                   best era 23-24 dropped -> flagged n  2931 win  38% ret +1.77% vs rest n 11908 win  41% ret +2.15%; eras 3/4 -> SURVIVES
+  967 F_avwap1h (skip)               best era 23-24 dropped -> flagged n  3374 win  34% ret +1.74% vs rest n 13204 win  42% ret +2.18%; eras 3/4 -> SURVIVES
+  967 V_ATRP_hi (take)               best era 23-24 dropped -> flagged n  3087 win  46% ret +5.00% vs rest n 13491 win  39% ret +1.43%; eras 4/4 -> SURVIVES
+  967 V_RVm_hi (take)                best era 23-24 dropped -> flagged n  3213 win  45% ret +4.19% vs rest n 13365 win  39% ret +1.59%; eras 4/4 -> SURVIVES
+  PULLBACK vs rest of the 964c rule  best era 25-26 dropped -> flagged n  1678 win  44% ret +2.71% vs rest n 16896 win  40% ret +2.03%; eras 3/4 -> SURVIVES
+  964c RULE vs rest of ALIGN         best era 25-26 dropped -> flagged n 17864 win  40% ret +2.16% vs rest n 33791 win  32% ret +0.85%; eras 4/4 -> SURVIVES
+
+D. REGIME-CONDITIONAL (SPY 22d realized-vol tercile x SPY daily vector; flagged vs rest, win/ret; cells with >= 100 flagged)
+  WEAK                 regime-dependent
+      lowvol/SPYbear n114 49%/+1.9% vs 61%/+3.6%* ; lowvol/SPYbull n1754 32%/+0.9% vs 36%/+1.0%* ; midvol/SPYbear n173 62%/+6.9% vs 52%/+3.5% ; midvol/SPYbull n1946 32%/+1.3% vs 41%/+2.1%* ; hivol/SPYbear n608 37%/+3.0% vs 41%/+2.9% ; hivol/SPYbull n838 34%/+2.5% vs 46%/+4.9%*
+  F_avwap15            regime-dependent
+      lowvol/SPYbear n119 56%/+3.1% vs 60%/+3.4%* ; lowvol/SPYbull n1672 31%/+1.0% vs 36%/+1.0%* ; midvol/SPYbear n143 64%/+5.4% vs 52%/+4.1% ; midvol/SPYbull n1632 35%/+1.7% vs 40%/+2.0%* ; hivol/SPYbear n415 30%/-0.2% vs 42%/+3.7%* ; hivol/SPYbull n702 39%/+4.5% vs 44%/+4.3%
+  F_spy                regime-dependent
+      lowvol/SPYbull n1382 33%/+1.0% vs 35%/+1.1%* ; midvol/SPYbear n107 57%/+5.7% vs 52%/+3.8% ; midvol/SPYbull n1523 36%/+1.5% vs 40%/+2.1%* ; hivol/SPYbear n384 39%/+2.1% vs 39%/+2.9%* ; hivol/SPYbull n656 38%/+3.1% vs 44%/+4.4%*
+  F_avwap1h            regime-dependent
+      lowvol/SPYbear n119 47%/+2.0% vs 62%/+3.6%* ; lowvol/SPYbull n1620 30%/+1.2% vs 36%/+0.9% ; midvol/SPYbear n131 56%/+4.9% vs 55%/+4.3% ; midvol/SPYbull n1622 34%/+1.7% vs 41%/+2.0%* ; hivol/SPYbear n452 28%/+1.2% vs 42%/+3.4%* ; hivol/SPYbull n688 34%/+2.6% vs 46%/+4.7%*
+  V_ATRP_hi            regime-dependent
+      lowvol/SPYbull n549 33%/+0.7% vs 35%/+1.0% ; midvol/SPYbull n958 41%/+3.6% vs 39%/+1.7%* ; hivol/SPYbear n970 50%/+6.8% vs 31%/-0.3%* ; hivol/SPYbull n1028 49%/+8.3% vs 41%/+2.7%*
+  V_RVm_hi             regime-dependent
+      lowvol/SPYbull n743 31%/-0.0% vs 35%/+1.1% ; midvol/SPYbull n1152 41%/+3.0% vs 39%/+1.7%* ; hivol/SPYbear n993 52%/+7.1% vs 29%/-0.7%* ; hivol/SPYbull n934 46%/+7.3% vs 42%/+3.2%*
+  PULLBACK vs rule     regime-dependent
+      lowvol/SPYbull n427 34%/+1.0% vs 35%/+1.0% ; midvol/SPYbear n137 58%/+4.7% vs 54%/+4.3%* ; midvol/SPYbull n718 38%/+2.4% vs 39%/+1.9% ; hivol/SPYbear n447 61%/+7.5% vs 34%/+1.7%* ; hivol/SPYbull n332 37%/+1.9% vs 44%/+4.6%
+  RULE vs ALIGN        SETUP EDGE (all cells)
+      lowvol/SPYbear n629 62%/+3.8% vs 41%/+1.5%* ; lowvol/SPYbull n7603 35%/+1.0% vs 29%/-0.2%* ; midvol/SPYbear n581 57%/+4.8% vs 33%/+0.3%* ; midvol/SPYbull n7572 39%/+2.0% vs 33%/+0.8%* ; hivol/SPYbear n1983 39%/+2.8% vs 33%/+2.0%* ; hivol/SPYbull n3328 44%/+4.5% vs 30%/+1.4%*
+
+E. DECLARED TRIAL: embargoed BiLSTM picks inside NOT-WEAK pullbacks
+  BiLSTM picks vs non-picks (LBEO)   best era 25-26 dropped -> flagged n   399 win  48% ret +2.68% vs rest n   868 win  43% ret +2.78%; eras 1/3 -> fails
+  2018-21: picks n   230 win  41% ret +1.01% | non-picks n   538 win  45% ret +3.18%
+  2022+: picks n   251 win  60% ret +6.30% | non-picks n   610 win  37% ret +3.30%
+  eras: 18-19 45%/+2.0% (n130) vs 47%/+2.4% ; 20-21 35%/-0.3% (n100) vs 44%/+3.9% ; 22 n4<20 ; 23-24 59%/+5.1% (n165) vs 41%/+4.6%* ; 25-26 63%/+9.1% (n82) vs 36%/+4.7%*
+  -> FAIL (eras 2/5, leave-best-era-out fails)
+
+(report 60s)
