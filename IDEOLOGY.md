@@ -8210,3 +8210,26 @@ Calibration test:
 Pass bar: the vol model's Brier score beats the baseline overall AND in >= 3 of 5 eras (1974-89, 1990-99, 2000-09, 2010-19, 2020+). Also realized within +-10 points of predicted in every probability bin with >= 100 states.
 - Inference is clustered by leg (weeks within a leg overlap).
 If it passes, the vol-model odds go on the QQQ chart beside the history odds. If it fails, report how it is off.
+### 983d RESULTS (log xs/report_983d.log): FAIL. The zero-drift HAR vol model overstates the chance of touching every level by about 10-16 points.
+Sample: 66 legs, 1,700 bear-week states.
+- Brier: model 0.2371 vs leave-one-leg-out base rate 0.2287 (skill -3.7%; leg-clustered CI -0.033 to +0.016). It wins 1 of 5 eras (2000-09 only).
+- Predicted vs realized: 0.5 ATR 82% vs 73%; 1 ATR 70 vs 57; 1.5 ATR 62 vs 46; 2 ATR 54 vs 39; 3 ATR 42 vs 27.
+- Every bin from 0.4 up is off by more than 10 points.
+- Week-6 daily-bear states: predicted 79/65/56/48/36 vs realized 70/57/41/38/24.
+Mechanism: after a weekly bear flip, index prices drift UP (mean reversion; the bull-flip exit is a median +7% above). A driftless random walk with the right volatility still overstates the downside touches.
+Current QQQ, for the record (not adopted): the vol model gives 69 / 54 / 43 / 36 / 27% for 0.5-3 ATR, 41% for the leg low, 20% for 4 ATR. That is close to the history odds only because QQQ's HAR vol is low now (0.89%/day). Given the measured bias, a drift-corrected version would be lower.
+The history odds stay the ones on the chart.
+
+## 983e (Jan 1 2027): does OPTIONS implied vol improve the touch odds? DECLARED BEFORE RESULTS
+Rey: "can we use qqq options volatility to improve those touch probs".
+History source: Webull has no history (Rey's logger never saved a chain). So the historical test uses each index's OWN 30-day implied vol index from Yahoo:
+- VXN for the Nasdaq-100 (2001+), VIX for the S&P 500 (1990+), VXD for the Dow (2005+). The Russell has no series, so it is excluded.
+States: the 983d bear-week states where IV exists.
+- IV-sim: the 983d simulation with the HAR vol path rescaled so the first month's simulated close-to-close vol equals IV.
+- VRP = log(IV daily / HAR close-to-close daily vol).
+Models: logistic recalibrations with level dummies, fit leave-one-era-out. Eras: 1990-99, 2000-09, 2010-19, 2020+; each era is predicted by a fit on the other three.
+- M0 base rate per level; M1 HAR-sim logit; M2 IV-sim logit; M3 HAR-sim logit + VRP.
+- Raw (uncalibrated) IV-sim Brier is also reported. Expected to be worse: IV carries the variance risk premium, and the driftless walk already overstates touches.
+PASS for options IV: M2 or M3 beats BOTH M1 and M0 in Brier overall (leg-clustered bootstrap, better in >= 90% of resamples) AND in >= 3 of 4 eras.
+- Robustness: walk-forward (each era fit only on earlier eras).
+If it passes: the current QQQ odds use the passing model, with VXN now (23.6). A live Webull chain would add term structure and skew only if the 30-day IV passes here.
