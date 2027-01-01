@@ -8051,3 +8051,18 @@ B. WASHOUT is a TIER A read.
   - Tier A by count: 36% / 53% / 70% / 42% win.
   - Some weakness is best; a FULL washout (all 3, mostly 2022) is bad for tier B (34% win, +0.37%) and only middling for tier A (42%, +2.34%).
 - NOW (Dec 31 2026 close): SPY daily bear, BEARSHARE 53%, SPY CTA -0.75 -> washout 3 of 3, the full-washout state.
+
+## Report 980 (Jan 1 2027): BOOK comparison, tree (new exit) vs the big-move channel - DECLARED BEFORE RESULTS (description, no pass bar)
+Rey: "Compare return and max dd to current big trades signal, I kinda prefer this more bc big trades u get in a lot of moves late and get mid to bad rr".
+Same book rules for every variant:
+- 6 slots; each position = equity / 6 at entry (compounding); one position per stock; a signal is taken only when a slot is free.
+- Entry / exit at the trade's prices; 0.02% cost per round trip (the big-move research net already carries 0.02%).
+- Equity marked to every day's close (Yahoo daily) for the drawdown.
+- Window 2019-01-02 .. 2026-09-14.
+- Ties at the same time: tree tier A first; big-move by forecast (BASE) descending.
+Books:
+- T1 tree A+B, new exit (X1 + SPY D); T2 tree tier A only, new exit; T3 tree clean (not WEAK / heavy overhead / below 4h-AVWAP), new exit; T4 tree A+B with the old X1 (reference).
+- B1 big-move large-cap 15m TOP fifth; B2 big-move 1h TOP fifth; B3 15m + 1h together (as the channel posts).
+Reported:
+- CAGR, max drawdown, daily Sharpe, Calmar, trades a year, time invested, by-year return;
+- per trade: win rate, payoff (average win / average loss), and the entry's distance from the move's start (the flip's "late-ness": how far price had already run from the signal timeframe's prior swing low, in ATR), where the data allows.
