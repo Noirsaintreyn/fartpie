@@ -8378,3 +8378,14 @@ Universes:
 - indexes (NDX 1985+, S&P 500 1970+, Dow 1992+, Russell 2000 1987+) plus QQQ / SPY;
 - the 86 stocks with Yahoo max history (survivorship: today's names).
 Split train 2019-21 / test 2018 + 2022+, and eras. No pass bar (a description); open trades are excluded and counted.
+### 986 RESULTS (log xs/report_986.log). Bull flips, vector exit.
+Win rate rises with the timeframe; so does the hold.
+- Indexes: daily 38% (median return -1.5%, mean +2.5%, about 48 days); weekly 54% (median +4.2%, mean +35%, median peak 24%, about 434 days); monthly 83% but only n 6 (plus 4 open, all in profit).
+- QQQ / SPY: daily 38%; weekly 68% (n 22; median +9.4%, peak 30%, about 620 days).
+- 86 stocks: daily 31%; weekly 37% (median -6.6%, mean +63%, peak >= 25% 42%, about 224 days); monthly 45% (n 169; median -9.6%).
+- With open trades marked at the Dec 31 close: stocks monthly 56% (225; median +37.9%), indexes weekly 56%, QQQ / SPY weekly 70%.
+Recent years are weaker on stocks:
+- Weekly win 40% in train 2019-21, 23% in test 2018 + 2022+. Since 2018, including open trades: weekly 35%, monthly 50%.
+- Closed monthly flips since 2018 are nearly all losers (0-10%), because the winners are still open.
+Bear flips as shorts lose at every timeframe (win: weekly 11-14%, monthly 0-5%). Bear = not long.
+Now: NDX / QQQ weekly bear since the week of Nov 16 (flips bull at 28,435 / 693.2); S&P / SPY weekly bull since Apr 13; every monthly vector bull since 2009.
