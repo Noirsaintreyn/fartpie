@@ -8082,3 +8082,17 @@ Caveats:
 - Different universes (tree 57 names; big-move about 55 options-ratio large caps), both possibly picked with hindsight.
 - Big-move 15m at 772 trades a year is very slippage-sensitive (0.02% cost assumed).
 - The declared "late-ness" measure was NOT computed (no comparable field across the two trade files); payoff ratio is the RR read.
+
+## Report 981 (Jan 1 2027): BROADEN THE UNIVERSE? The tree on 29 UNSEEN names - DECLARED BEFORE RESULTS
+Rey: "Would broadening the universe help or keep the 54 names".
+The 29 extra names in the LSE cache have only 15m bars (2018-2026-10):
+- ABNB APP AVGO BKNG CMG COIN CRWD CVNA C DLTR ENPH FDX GEV GS HOOD LMT LRCX LULU MU NFLX OXY PANW PENN PLTR PYPL QCOM SMCI UBER WYNN.
+So the comparison uses 15m ENTRIES on both sets: the original 57 (5m aggregated to 15m) and the 29 new.
+- Higher timeframes from the same bars; tier thresholds unchanged; exit = the adopted X1 + SPY daily.
+- This is also the first out-of-sample test of the tree RULE on names it was never fit on.
+Reported:
+- per trade (win, median peak, log return, big-loss) by period, era and tier, new vs 57;
+- books (980 rules, 6 slots): 57-only, new-only, combined 86, for tier A and A+B.
+PASS (broaden):
+- the combined book beats the 57-only book (same 15m entries) on Sharpe AND Calmar, for tier A and for A+B;
+- AND the new names' tree trades have log return > 0 and a win rate within 3 points of the 57's, in both periods.
