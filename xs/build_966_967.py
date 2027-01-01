@@ -26,7 +26,7 @@ def spy():
     return _SPY
 
 def run_ltf(L5, LX, tk, ltf, overlay, HT=None):
-    lm = 5 if ltf == '5m' else 1; o, h, l, c = (LX[k].values.astype(float) for k in ('open', 'high', 'low', 'close')); v = LX.volume.values.astype(float)
+    lm = {'5m': 5, '1m': 1, '15m': 15}[ltf]; o, h, l, c = (LX[k].values.astype(float) for k in ('open', 'high', 'low', 'close')); v = LX.volume.values.astype(float)
     n = len(LX); idx = LX.index; ti = idx.values.astype(np.int64); tc = ti + lm * NS
     if HT is None: HT = M.htf_frames(L5, ('1h', '4h', 'D', 'W')); HT['15m'] = S.agg(L5, 15)
     rgL, lvL, atL, flL = M.vec(LX); fi = [i for i, _ in flL]; nxt = {fi[k]: fi[k + 1] for k in range(len(fi) - 1)}

@@ -1,0 +1,28 @@
+969a BIG-MOVE MATH TRAINED ON TREE TRADES: 20,877 tree trades with a forecast (from 2019; rolling 12 months of exited tree trades). TOP share 17%.
+  forecast vs real peak: Spearman +0.12 (train years +0.20, test +0.06)
+  average standardized weights (what it leans on): ATRP +0.020, LPX -0.010, D20 +0.008, D200 +0.005, D50 +0.004, R20 -0.004, RVm -0.003, HOUR -0.002
+
+== exit X1
+  train TOP  n  1814 win  49% peak +9.39% ret +5.75% worst5%  -9.4% +10%pk  49% +20%pk  31% hold 33.9d
+  train rest n  7599 win  43% peak +6.49% ret +2.06% worst5%  -8.2% +10%pk  37% +20%pk  15% hold 28.1d
+  test  TOP  n  1815 win  33% peak +5.94% ret +0.09% worst5% -11.8% +10%pk  35% +20%pk  16% hold 21.5d
+  test  rest n  9649 win  36% peak +4.80% ret +2.30% worst5%  -7.3% +10%pk  34% +20%pk  14% hold 22.1d
+  eras (win/peak/ret TOP vs rest): 18-19 46%/+7.6%/+4.1% vs 43%/+5.6%/+0.7%* ; 20-21 50%/+10.4%/+6.3% vs 44%/+7.1%/+2.9%* ; 22 26%/+4.0%/-1.5% vs 24%/+2.9%/-1.4% ; 23-24 30%/+5.8%/-0.1% vs 38%/+5.4%/+2.7% ; 25-26 38%/+7.1%/+0.9% vs 36%/+5.2%/+2.9% -> fail (2/5)
+  A pullback test: TOP n   223 win  44% peak +6.73% ret +2.95% worst5%  -9.6% +10%pk  42% +20%pk  26% hold 22.0d
+                   rest n   932 win  42% peak +5.44% ret +3.84% worst5%  -6.9% +10%pk  38% +20%pk  12% hold 24.5d
+  B rule test: TOP n  1592 win  31% peak +5.82% ret -0.31% worst5% -12.2% +10%pk  34% +20%pk  14% hold 21.5d
+                   rest n  8717 win  35% peak +4.75% ret +2.14% worst5%  -7.4% +10%pk  33% +20%pk  15% hold 21.9d
+  JUMP rate (peak >= half the forecast): TOP 55% vs rest 66%
+  by forecast fifth (test): Q1: win 36% peak +4.4% ret +2.78% +20%pk 15% ; Q2: win 34% peak +4.2% ret +2.14% +20%pk 15% ; Q3: win 36% peak +5.1% ret +2.37% +20%pk 15% ; Q4: win 38% peak +5.4% ret +1.77% +20%pk 14% ; Q5: win 33% peak +6.0% ret +0.71% +20%pk 16%
+
+== exit X2
+  train TOP  n  1814 win  48% peak +8.49% ret +5.72% worst5%  -9.2% +10%pk  46% +20%pk  29% hold 28.3d
+  train rest n  7599 win  42% peak +5.54% ret +2.05% worst5%  -7.4% +10%pk  33% +20%pk  13% hold 22.9d
+  test  TOP  n  1815 win  32% peak +5.47% ret +0.35% worst5% -10.2% +10%pk  32% +20%pk  15% hold 18.3d
+  test  rest n  9649 win  35% peak +4.26% ret +1.89% worst5%  -6.7% +10%pk  31% +20%pk  13% hold 18.3d
+  eras (win/peak/ret TOP vs rest): 18-19 43%/+6.9%/+3.8% vs 42%/+4.9%/+0.7%* ; 20-21 50%/+9.3%/+6.3% vs 42%/+6.1%/+2.8%* ; 22 25%/+4.0%/-1.5% vs 24%/+2.7%/-0.9% ; 23-24 31%/+5.4%/+0.5% vs 37%/+4.8%/+2.8% ; 25-26 35%/+6.1%/+0.9% vs 34%/+4.3%/+1.4% -> fail (2/5)
+  A pullback test: TOP n   223 win  44% peak +6.63% ret +3.03% worst5%  -8.3% +10%pk  42% +20%pk  23% hold 20.7d
+                   rest n   932 win  42% peak +4.67% ret +3.28% worst5%  -6.3% +10%pk  36% +20%pk  11% hold 20.5d
+  B rule test: TOP n  1592 win  30% peak +5.34% ret -0.02% worst5% -10.5% +10%pk  31% +20%pk  14% hold 18.3d
+                   rest n  8717 win  34% peak +4.24% ret +1.74% worst5%  -6.7% +10%pk  31% +20%pk  13% hold 18.0d
+  by forecast fifth (test): Q1: win 33% peak +3.6% ret +2.30% +20%pk 12% ; Q2: win 33% peak +3.6% ret +1.65% +20%pk 13% ; Q3: win 34% peak +4.5% ret +1.69% +20%pk 13% ; Q4: win 37% peak +4.8% ret +1.56% +20%pk 13% ; Q5: win 33% peak +5.7% ret +1.01% +20%pk 15%

@@ -7694,3 +7694,17 @@ Rey: "Can we run big trades math on the tree model and does this add trades to f
   - trades per year;
   - how many fall on the calendar-flow models' days (last trading day, first 3 trading days of the month), i.e. how many are NEW trades for the book;
   - for reference only (not prop-legal), the overnight hold to the 4h exit.
+### 969 RESULTS (logs xs/report_969a.log, xs/report_969b.log): BOTH FAIL.
+(a) Big-move math trained on tree trades FAILS (2/5 eras, both exits).
+- Forecast vs real peak: Spearman +0.20 in the train years, +0.06 in test. It leans on high ATR %, then low price and distance above the SMA 20.
+- Train years: TOP 49% win, peak +9.4%, +5.75% vs rest 43%, +6.5%, +2.06% (worked in 18-19 and 20-21).
+- Test: TOP 33% win, peak +5.9%, +0.09% vs rest 36%, +4.8%, +2.30%. The peak is still higher, but the return is lower and the worst 5% is -11.8% vs -7.3%.
+  - It finds volatile, extended names that run and then give the move back.
+- Pullback tier, test: TOP reaches +20% peak in 26% vs 12%, but returns +2.95% vs +3.84% to the 4h exit. It only helps someone who takes profits into the run.
+- Hypothesis for the 2022+ break (not tested): since 2022, extended (above SMA 20), low-price names fade. The plain high-ATR % read still passed in 967.
+(b) The tree as a gate on NQ 15m flips, intraday, FAILS (E1 0/6 eras, E2 1/6).
+- 796 NQ 15m bull flips in the window 2014-2026; 241 pass the tree (tier A 29, tier B 212); 83% of those fall on non-calendar days, i.e. about 17 new trades a year.
+- E1 test: gated 46% win, +0.5 pts per trade vs all 15m longs 52%, +6.6 pts. E2 test: 49%, +1.6 pts.
+- Tier A alone: train 64% +27.7 pts (14 trades), test 53% +37.9 pts (15 trades). Positive, but about 2-3 trades a year, too few to judge.
+- Tier B is negative in test (-3.0 pts E1).
+- Reference, overnight hold to the 4h exit (not prop-legal): train 26% -39.6 pts, test 57% +219 pts. Inconsistent.
