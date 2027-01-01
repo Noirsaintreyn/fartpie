@@ -7592,3 +7592,52 @@ PASS (exploratory) if PULLBACK beats the 964c rule on win AND return in >= 4 of 
   - By year, PULLBACK vs the rule: 2019 +2.0 vs +1.3; 2020 +4.9 vs +5.1; 2021 -0.2 vs +2.6; 2022 -1.7 vs -1.7; 2023 +5.1 vs +3.8; 2024 +2.0 vs +1.6; 2025 +5.9 vs +3.2; 2026 -0.4 vs +0.4.
   - Lumpier than the rule: it lost in 2021, 2022 and 2026.
 - By stock (test, first entry per week): 60% of 40 names have a positive mean (X1), 70% (X2).
+
+## Report 966 (Dec 31 2026): 1m vs 5m ENTRIES for the tree setups - DECLARED BEFORE RESULTS
+Rey: "Wanna try 1m or is 5m enough".
+- Data: the 6 stocks with LSE 1m bars (AAPL, AMD, META, MSFT, NVDA, TSLA), 2023-11-01 to each name's 5m end (Sep 2026).
+- Higher-timeframe features (15m / 1h / 4h / D / W) are built from the 5m bars for both, from the last completed bar at the entry.
+- Setups: PULLBACK (W bull, D bear, 4h bull, 1h bull) and the 964c RULE.
+- Entries: a 1m long flip vs a 5m long flip while the setup holds; buy at the flip bar's close.
+- Exits identical for both: X1 (4h ladder) and X2 (first 5m close below the 4h flip line).
+Reported:
+- every entry, and the first entry per stock-week: win, median peak (highest high before the exit), return, worst 5%, hold;
+- where both fire in a stock-week: how many minutes earlier the 1m entry comes and the entry-price difference.
+- Periods: 2023-11 to 2024-12 and 2025 to 2026-09.
+PASS for 1m (worth switching): first-entry-per-stock-week 1m beats 5m on win AND median peak AND return, under X1, for both setups, in both periods. Otherwise 5m is enough.
+
+## Report 967 (Dec 31 2026): the EXPECTED-MOVE channel's reads as overlays on the tree setup - DECLARED BEFORE RESULTS
+Rey: "after we decide the best tree ... overlay the volatility and the big jump stuff in the discord, all the stuff that is used in that channel".
+BEST TREE (decided from 965 / 965f):
+- tier A = PULLBACK (2.1% of 5m long flips);
+- tier B = the 964c RULE minus the pullback (about 19%);
+- union test: win 36%, +1.74% per trade (X1).
+Base = 5m long flips on the 57 stocks in the union. Exit X1 (X2 reported too). Reads are computed at the 5m flip bar with data known then; daily inputs come from the prior close.
+1. EXPECTED MOVE (the channel's ridge, expmove.py):
+   - 15 inputs: daily ATR14 %; RV day / 5-day / 22-day (HAR); log distance to SMA 20 / 50 / 200; 5d and 20d return; log price; log 20d $volume; flip-bar range / ATR14; flip-bar volume vs its prior 20 bars' median; hour; distance to the vector in its ATR.
+   - Target: log(1 + run), where run = the highest high until the 5m vector exits (the channel's definition, on its own timeframe).
+   - Refit monthly on all 57 names' 5m long flips that exited in the prior 12 months. TOP = forecast in the top fifth of those 12 months.
+   - Also report the JUMP rate (882): the peak reaches half the forecast.
+2. WEAK-flip flags (channel definitions; cut points = quintiles of the base's 2019-21 trades):
+   - (i) close below the session VWAP;
+   - (ii) close below the VWAP anchored at the start of the 15m vector's current regime (one timeframe up, as the channel does);
+   - (iii) weaker than SPY since the open: stock move since the open in daily ATRs, minus SPY's move divided by the stock's ATR %; lowest fifth;
+   - (iv) heavy overhead volume: share of the last 60 sessions' volume-at-price above the close; top fifth;
+   - (v) expected move short of the next timeframe's trigger: forecast run / distance to the 15m trigger when the 15m is bear; lowest fifth.
+   - WEAK = 2+ flags.
+   - Variants: AVWAP anchored at the 1h, 4h and daily regime starts; REACH to the daily trigger when the daily is bear.
+3. Confirmations:
+   - ENTRY: a later 5m close >= flip close + 0.5 x 5m ATR before the 5m vector flips back; enter at that close (no trade if it flips back first).
+   - REAL: a later 5m close >= flip close x (1 + 0.25 x forecast run) before the 5m flips back; enter there.
+4. OPTIONS (54 of the 57 names, daily, prior close):
+   - put/call volume put-heavy (z > 1 over 252 days, or rank >= 2/3): the one options line the channel shows;
+   - the forward-logged ones: skew rank >= 2/3, charm rank >= 2/3, 5-day skew change rank <= 0.2.
+5. VOLATILITY alone (Rey: the stock's own realized vol and the flip's own vol):
+   - HAR ratio RV 5d / RV 22d (vol expanding), daily ATR %, RV 22d, flip-bar range / ATR, flip-bar volume;
+   - each tested as top fifth vs the rest and as bottom fifth vs the rest (cuts from 2019-21).
+Judging (Rey's order: win rate, then peak, then return):
+- A SUPPORTING read passes if flagged trades beat the rest of the base on win AND median peak AND mean return, in both halves (2019-21 / 2018 + 2022+) and in >= 4 of 5 eras (eras with >= 30 flagged).
+- A WARNING read (WEAK and each flag) passes if flagged trades are worse than the rest on all three, in both halves and >= 4 of 5 eras.
+- ENTRY / REAL pass if the confirmed entries beat the flip entries on win AND return (peak measured from the confirmation), in both halves and >= 4 of 5 eras. Also report how often confirmation comes and the return given up by entering later.
+- Every read is also reported inside each tier.
+- About 25 reads are tested; one or two passing by luck is possible, which the era requirement guards against.
