@@ -8124,3 +8124,15 @@ PASS (Rey's book rule):
 - the filtered combined book beats the unfiltered one on Sharpe AND Calmar, for tier A and for A+B;
 - AND the kept trades' mean log return beats all trades in both periods.
 Index-membership universes (Russell / Nasdaq / IWM / options-ratio without the S&P) cannot be tested here: no intraday bars beyond these 86 names.
+### 982 RESULTS (log xs/report_982.log): the losing names share LOW TREND EFFICIENCY (range-bound names), but measured point in time it does not pick the book better -> FAIL.
+A (description, full window):
+- A name's tree result tracks its trend efficiency: Spearman with mean log return +0.54 (ER), win rate +0.41. Choppiness -0.32; beta +0.30 (but big-loss +0.65); ATR % big-loss +0.75.
+- Worst names (ER about 0.04-0.08): COIN, PANW, LULU, UBER, ABNB, BA, DLTR, UNH, INTC, CTSH, BKNG, DIS.
+- Best (ER about 0.08-0.13): NVDA, CRWD, APP, CAT, TSLA, PLTR, CVNA, GE, HOOD, QCOM.
+- Sectors: Communication Services / IT best; Utilities / Staples worst.
+B (point in time, prior 252 sessions):
+- F1 skip the choppiest third: kept trades better in BOTH periods (log +2.53% / +1.93% vs +2.35% / +1.56%). But the book is worse: tier A Sharpe 1.21 vs 1.35; A+B Calmar 0.88 vs 1.11.
+- F2 skip the lowest-ER third: A+B book better (Sharpe 1.33 vs 1.23, Calmar 1.16 vs 1.11), but tier A much worse (Sharpe 0.84) and 2018-21 kept trades worse.
+- F3 skip high beta, F4 skip high ATR %: worse books (they drop the runners).
+Reading: the full-window trait explains results after the fact; the prior year's value predicts the next trades only weakly. Part of "the best names trend" is hindsight.
+The tree's own timeframe conditions already do most of the selecting; keep the broad universe.
