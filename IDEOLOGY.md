@@ -7403,3 +7403,31 @@ PASS, LONGS (shorts reported), per HTF x arm, 5m:
 ### scan959 (xs/scan959_pullbacks.log): 958 weekly bull flips vs their flip close, Dec 31 close (not a test)
 - Below the flip close: AFRM -5.1% (risk to the weekly line $3.48 vs $6.98 at the flip), CHWY -4.5%, UPS -4.2%, LOW -5.3% (daily bear), WYNN -12.1% (sitting on its weekly line, daily bear). TSLA -0.8%.
 - Above the flip close: RBLX +9.9%, TSN +7.6%, U +2.4%.
+
+## Report 960 (Dec 31 2026): which WEEKLY bull flips are legit vs chop - DECLARED BEFORE RESULTS
+Rey: "a lot of these look like choppier weekly flips, which ones statistically look legit".
+Data: Yahoo weekly bars 2016-12 to 2026-12 for the 958 stock names (ETFs dropped). Weekly bull flips from 2018, each held to the weekly vector exit (open trades marked at the Dec 31 close).
+Outcomes: R = return / stop distance at the flip (to lv - 0.35 ATR); WIN; return.
+Noise twin: the same pipeline on mirrored weekly bars (4 seeds). E_noise(R | stop ATR, flip-bar size, ATR %) gives XR = R - E_noise.
+Reads at the flip week:
+- WHIP26: weekly vector flips in the prior 26 weeks (chop).
+- ER20: weekly efficiency ratio over the prior 20 weeks.
+- FLIPBAR: flip-bar range / weekly ATR.
+- DIST: (close - level) / ATR.
+- MOM: 12-1 return (52w to 4w).
+- M_AGREE: monthly vector bull at the prior month-end.
+- RVOL: flip-week volume / its 20-week mean.
+Split: train 2019-21, test 2018 + 2022+.
+COUNTS: the favoured fifth / bucket beats all flips on XR AND R in both halves, with the same top-minus-bottom sign in both.
+The current weekly flips (AFRM, TSLA, CHWY, RBLX, UPS, WYNN, U, LOW, TSN) are then placed on the counting reads.
+### 960 RESULTS (log xs/report_960_weekly_quality.log): nothing COUNTS. No read separates good weekly flips from chop in both halves.
+- 899 weekly bull flips: win 33%, mean R +0.59 vs noise +0.20 (XR +0.40), median return -9.1%. Train has only 279 flips.
+- Test-years leans (they fail train, so not rules):
+  - Monthly vector bull: XR +0.58 vs +0.11; test difference +0.63, train -0.06.
+  - 3+ weekly flips in the prior 26 weeks: XR +0.13 vs about +0.4 for the rest.
+  - 12-1 momentum: the middle fifths (-23% to +1%) are best (+0.77 / +0.89); the top fifth (> +13%) is worst (-0.21). Recovery, not momentum, as in 958b.
+- Current flips on these leans:
+  - TSN and LOW: monthly bull, 1 flip in 26 weeks, moderate momentum.
+  - AFRM: 1 flip, -18%; its monthly only flipped at the December close, so M_AGREE reads bear.
+  - TSLA (3 flips) and U (4): choppiest.
+  - UPS: top momentum fifth and extended (DIST 4.6).
