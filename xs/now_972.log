@@ -1,0 +1,53 @@
+972 SIGNALS IN THE CURRENT SPY REGIME (4h bear + daily bear + weekly bull, since Nov 02); 57 stocks; data through Dec 31 2026 close
+
+TIER A: 5 trades (one position per stock). CLEAN 3: win 33% avg +2.77% | filtered out 2: win 0% avg -4.22%
+  tk        entry           c      status  ret  peak                  why    hivol
+ LOW Nov 09 09:30  230.255005        OPEN -7.7   5.7                clean HIGH VOL
+ PEP Nov 18 11:55  142.520004 exit Dec 10 -6.6   2.0                clean         
+CSCO Dec 04 15:50  109.559998        OPEN 22.5  27.8                clean HIGH VOL
+ AMD Dec 18 10:45  504.269989 exit Dec 22 -6.7   2.3       heavy overhead HIGH VOL
+ LLY Dec 30 10:15 1350.574951        OPEN -1.8   0.1 WEAK, heavy overhead         
+
+TIER B: 15 trades (one position per stock). CLEAN 7: win 14% avg -3.65% | filtered out 8: win 25% avg -2.57%
+  tk        entry           c      status  ret  peak                                         why    hivol
+ LLY Nov 02 14:50 1415.214966 exit Dec 18 -7.2   4.2                                       clean HIGH VOL
+AAPL Nov 04 09:30  346.415009 exit Dec 11 -2.3   4.2                                       clean         
+ HLT Nov 06 10:15  371.260010 exit Dec 15 -5.3   2.3                                       clean         
+ WMT Nov 23 13:05  129.050003 exit Dec 15 -6.7   3.2                                       clean         
+ MCO Nov 27 10:45  486.239990 exit Dec 14 -3.9   4.7 WEAK, heavy overhead, below 4h-regime AVWAP         
+ MMM Dec 03 13:30  192.000000        OPEN -3.3   1.3                                       clean HIGH VOL
+ JNJ Dec 04 09:30  267.834991 exit Dec 10 -2.7   1.2       heavy overhead, below 4h-regime AVWAP         
+FOXA Dec 04 09:30   69.120003        OPEN  6.4   7.9                                       clean HIGH VOL
+ KHC Dec 07 09:30   26.139999 exit Dec 14 -7.1   0.6                                       clean HIGH VOL
+  HD Dec 09 09:45  350.565002 exit Dec 15 -5.8   0.4                                        WEAK         
+ HAS Dec 10 13:05  118.919998 exit Dec 17 -3.0   1.2                       below 4h-regime AVWAP         
+ TGT Dec 15 09:30  164.330002 exit Dec 24 -3.9   2.3 WEAK, heavy overhead, below 4h-regime AVWAP HIGH VOL
+ ESS Dec 17 09:50  271.049988        OPEN  0.3   4.5       heavy overhead, below 4h-regime AVWAP         
+SBUX Dec 18 14:30  105.430000        OPEN  0.2   2.9                              heavy overhead         
+  GE Dec 22 12:10  347.179993        OPEN -1.8   4.2                       below 4h-regime AVWAP HIGH VOL
+
+ARMED NOW (a 5m long flip on Jan 2 would be a signal); pre-checks known at the Dec 31 close (WEAK is only known at the flip bar):
+  tk tier      close              held                             m5  heavy_overhead  below_4h_avwap  high_vol          d_flip w_state  h4_room
+ ESS    B 271.809998 HELD (open trade) bear (flips bull above 273.18)            True            True     False 39 sessions ago    bull     1.31
+FOXA    B  73.540001 HELD (open trade)  bear (flips bull above 73.90)           False           False     False 58 sessions ago    bull     6.19
+  GE    B 340.825012 HELD (open trade)                           bull           False            True      True 39 sessions ago    bull     0.68
+ MMM    B 185.610001 HELD (open trade) bear (flips bull above 186.16)            True           False     False 49 sessions ago    bull     4.58
+SBUX    B 105.680000 HELD (open trade) bear (flips bull above 107.56)            True           False     False 46 sessions ago    bear     2.54
+ TSN    B  64.199997 HELD (open trade)                           bull           False           False     False 31 sessions ago    bull     3.37
+VRSK    B 213.500000 HELD (open trade)                           bull           False           False     False 41 sessions ago    bear     4.47
+
+NEAR-ARMED for tier A (weekly bull + daily bear; waiting on the 4h and/or 1h to flip bull, then a 5m long flip):
+  AAPL  close    336.84 | weekly bull, daily bear | needs: 4h bull flip (above 345.03), 1h bull flip (above 346.47)
+  ADI   close    350.52 | weekly bull, daily bear | needs: 4h bull flip (above 378.97), 1h bull flip (above 356.81)
+  AMD   close    466.25 | weekly bull, daily bear | needs: 4h bull flip (above 488.39)
+  CAT   close    567.72 | weekly bull, daily bear | needs: 4h bull flip (above 596.20)
+  COST  close   1051.28 | weekly bull, daily bear | needs: 4h bull flip (above 1071.20), 1h bull flip (above 1058.24)
+  DLR   close    167.59 | weekly bull, daily bear | needs: 4h bull flip (above 173.52), 1h bull flip (above 170.29)
+  HAS   close    105.58 | weekly bull, daily bear | needs: 4h bull flip (above 120.36), 1h bull flip (above 109.37)
+  JNJ   close    257.00 | weekly bull, daily bear | needs: 4h bull flip (above 266.90), 1h bull flip (above 259.98)
+  JPM   close    305.30 | weekly bull, daily bear | needs: 4h bull flip (above 331.70), 1h bull flip (above 308.30)
+  LLY   close   1326.56 | weekly bull, daily bear | needs: 1h bull flip (above 1354.83)
+  LOW   close    212.64 | weekly bull, daily bear | needs: 1h bull flip (above 220.53)
+  PFE   close     26.41 | weekly bull, daily bear | needs: 4h bull flip (above 29.33), 1h bull flip (above 26.58)
+  PM    close    183.73 | weekly bull, daily bear | needs: 4h bull flip (above 192.72)
+  SPG   close    218.42 | weekly bull, daily bear | needs: 4h bull flip (above 227.94), 1h bull flip (above 224.81)
