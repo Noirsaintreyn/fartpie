@@ -7980,3 +7980,13 @@ Judged as supporting reads (967 bar):
   - Big-loss rate higher in 4/5 eras (e.g. 20-21 14% vs 9%).
 - ADX_4h: periods 1/2, eras 4/5, buckets 2/5. Same shape: higher win, more big losses (22: 22% vs 12%).
 - ADX top fifth: 2018-21 log +0.43% vs +2.17% (fails). GANN above the 1x2: log worse in 2018-21 (+0.94% vs +2.06%), big-loss 16% vs 9% (fails).
+
+## Report 977 (Jan 1 2027): 15m-CLOSE exits below the 4h / 1h line - DECLARED BEFORE RESULTS
+Rey: "First 15m close below the 4h or 1h."
+On tree trades (entries unchanged), exit at the earlier of the X1 exit and:
+- E15_4h: the first RTH 15m close (after entry) below the 4h flip line (line of the last completed 4h bar, only while the 4h is bull);
+- E15_1h: the first RTH 15m close below the 1h flip line (only while the 1h is bull).
+- Each also combined with the SPY daily bear-flip exit (975), whichever comes first.
+- Reference: X2 (5m close below the 4h line), X1 + SPY D (the pass), X2 + SPY D (the near miss).
+PASS (974c exit bar): big-loss rate (<= -6.44%) lower AND mean log return not lower than X1, in both periods and >= 4 of 5 eras.
+Reported: win, median peak, mean, worst 5%, hold.
