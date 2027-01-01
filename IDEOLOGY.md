@@ -7797,3 +7797,19 @@ E. Declared trial FAIL: embargoed BiLSTM picks in not-WEAK pullbacks.
 - 2/5 eras; leave-best-era-out fails. Era-locked.
 F. Regime-stratified LGB FAILS: 2018-21 38%, +1.56% vs 46%, +3.00%; 2022+ 38%, +1.38% vs 35%, +2.12%.
 Context: at the Dec 31 2026 close SPY's daily vector is bear and its 22d RV is in the top tercile.
+
+## Report 971c (Jan 1 2027): which SPY timeframe defines the pullback's regime? - EXPLORATORY follow-up, DECLARED BEFORE RESULTS
+Rey: "When spy is bear means below daily weekly or 4h vector". In 971 D, "SPY bear" = SPY's DAILY vector regime at the prior close.
+- Repeat the pullback-vs-rest-of-rule split (and the 964c rule vs ALIGN) by SPY's 4h vector (last completed 4h bar), daily (prior close) and weekly (last completed week), each bull vs bear, plus the 8 combinations of the three.
+- Report win / return / n, both periods (2018-21, 2022+) and by era, and leave-best-era-out for the SPY-bear cells.
+- Exploratory (the daily split was already seen); no pass bar, reported as a description.
+### 971c RESULTS (log xs/report_971c.log; exploratory): SPY 4h bear and SPY daily bear both hold up; SPY weekly bear does not.
+PULLBACK vs the rest of the rule (win / return per trade):
+- SPY 4h bear: 58% / +5.39% vs 43% / +3.25% (n 325). Both periods: 59% / +5.24% (73 trades) and 58% / +5.44%. Better on return in all 5 eras; leave-best-era-out holds.
+- SPY daily bear: 59% / +6.23% vs 43% / +2.55% (n 678). Both periods: 66% / +7.36% and 47% / +4.35%. Leave-best-era-out holds (23-24 has only 12 trades).
+- SPY weekly bear: 60% / +5.50%, but 2022+ returned +2.08% vs +3.34% for the rest; leave-best-era-out FAILS.
+- SPY bull states: daily bull 37% / +1.88% vs 38% / +2.02%; all three bull (+++) 32% / +1.23% vs 39% / +1.89%, the pullback's worst state.
+- Best sizeable combination: SPY 4h bull + daily bear + weekly bear (+--), 69% / +8.50% vs 38% / +3.86% (n 277).
+  - The current state, 4h bear + daily bear + weekly bull (--+), has only n 51: 49% / +2.41% vs 42% / +1.54%.
+- The 964c rule beats the rest of ALIGN in every SPY state.
+- SPY now (Yahoo, Dec 31 2026 close 723.41): 4h bear since Oct 16 (flips bull above ~744.9); daily bear since Nov 2 (above ~747.2); weekly bull since Apr 13 (flips bear below ~664.9).
