@@ -8037,3 +8037,17 @@ B. WASHOUT at entry (prior close), components:
 - For each tier and the union: WASH vs not.
 - PASS: better on win AND median peak AND mean log return, in both periods and >= 4 of 5 eras (eras with >= 30 WASH trades), in >= 4 of 5 dl_4h quintiles, and leave-best-era-out holds.
 - Market-level read: no within-week test.
+### 979 RESULTS (logs xs/report_979.log, xs/now_979.log)
+A. The new exit (X1 + SPY D) helps BOTH tiers, in every era.
+- Tier A: log +2.26% -> +2.51% (2018-21), +2.79% -> +3.06% (2022+); big-loss 9.7% -> 9.5%, 9.2% -> 8.1%.
+- Tier B: log +1.78% -> +1.94%, +1.11% -> +1.23%; big-loss 10.3% -> 9.1%, 9.8% -> 9.1%.
+B. WASHOUT is a TIER A read.
+- Tier A WASH (2+ of 3) PASSES: both periods, 4/5 eras (2022 roughly equal), 4/5 stop buckets, leave-best-era-out holds.
+  - 2018-21: 75% win, +8.99% log, big 2.4% vs 37%, +0.40%, 11.8%. 2022+: 47%, +3.80%, 4.3% vs 42%, +2.83%, 9.3%.
+  - Tier A with SPY daily bear ALONE also PASSES (4/4 eras, 4/5 buckets): 2018-21 66% / +6.46% vs 32% / -0.40%; 2022+ 47% / +3.55% vs 42% / +2.92%.
+- Tier B: washout does NOT help (WASH fails 1/2 periods; 2022+ big-loss 13.9% vs 8.3%). Tier B's edge does not depend on the regime (971 D).
+- Union WASH fails (tier B dilutes it).
+- The count matters (union log return by count 0/1/2/3: +1.40% / +3.37% / +4.06% / +0.63%; big-loss at count 3 is 16.2%).
+  - Tier A by count: 36% / 53% / 70% / 42% win.
+  - Some weakness is best; a FULL washout (all 3, mostly 2022) is bad for tier B (34% win, +0.37%) and only middling for tier A (42%, +2.34%).
+- NOW (Dec 31 2026 close): SPY daily bear, BEARSHARE 53%, SPY CTA -0.75 -> washout 3 of 3, the full-washout state.

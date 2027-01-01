@@ -1,0 +1,74 @@
+979 A. NEW EXIT (X1 + SPY daily) vs X1, by tier
+  tier A 2018-21: X1 win  44% peak +7.26% log +2.26% big  9.7% (n  1000) | NEW win  46% peak +7.07% log +2.51% big  9.5% (n  1000) | SPY exit fires on 8%
+  tier A 2022+: X1 win  43% peak +6.00% log +2.79% big  9.2% (n  1155) | NEW win  43% peak +5.55% log +3.06% big  8.1% (n  1155) | SPY exit fires on 9%
+  tier A eras (big / log, NEW vs X1): 18-19 11.7%/+2.19% vs 11.7%/+2.16% ; 20-21 7.4%/+2.82% vs 7.8%/+2.35% ; 22 2.4%/-0.49% vs 5.8%/-0.91% ; 23-24 8.7%/+3.65% vs 8.9%/+3.40% ; 25-26 10.1%/+4.02% vs 10.9%/+3.79%
+  tier B 2018-21: X1 win  43% peak +6.98% log +1.78% big 10.3% (n 10121) | NEW win  43% peak +6.28% log +1.94% big  9.1% (n 10121) | SPY exit fires on 14%
+  tier B 2022+: X1 win  35% peak +4.99% log +1.11% big  9.8% (n 10309) | NEW win  35% peak +4.75% log +1.23% big  9.1% (n 10309) | SPY exit fires on 9%
+  tier B eras (big / log, NEW vs X1): 18-19 8.0%/+0.60% vs 9.2%/+0.37% ; 20-21 9.9%/+2.99% vs 11.2%/+2.89% ; 22 12.4%/-1.59% vs 15.7%/-1.78% ; 23-24 6.9%/+1.72% vs 7.1%/+1.62% ; 25-26 11.2%/+1.46% vs 12.1%/+1.33%
+
+979 B. MARKET WASHOUT at entry (SPY daily bear, BEARSHARE >= 50%, SPY CTA <= 0; WASH = 2+ of 3), exit = NEW
+  WASH share by year: 2018 16% ; 2019 13% ; 2020 14% ; 2021 2% ; 2022 63% ; 2023 11% ; 2024 0% ; 2025 13% ; 2026 11%
+
+  UNION WASH (2+ of 3): flags  13% -> fail (periods 1/2, eras 5/5, stop buckets 3/5, leave-best-era-out (23-24) holds)
+      2018-21: flagged win  50% peak +9.40% log +3.50% big  9.6% (n  1130) | rest win  43% peak +6.14% log +1.83% big  9.3% (n  9666)
+      2022+: flagged win  37% peak +4.80% log +1.61% big 12.3% (n  1688) | rest win  36% peak +4.83% log +1.38% big  8.4% (n  9776)
+      eras (win/log): 18-19 49%/+1.8% vs 38%/+0.5% ; 20-21 51%/+5.8% vs 46%/+2.7% ; 22 29%/-1.0% vs 23%/-2.1% ; 23-24 50%/+6.6% vs 37%/+1.6% ; 25-26 44%/+3.5% vs 37%/+1.5%
+
+  UNION SPYD alone: flags  15% -> fail (periods 1/2, eras 5/5, stop buckets 3/5, leave-best-era-out (20-21) holds)
+      2018-21: flagged win  53% peak +9.54% log +3.45% big  9.8% (n  2034) | rest win  41% peak +5.72% log +1.66% big  9.0% (n  9087)
+      2022+: flagged win  36% peak +4.66% log +1.13% big 13.9% (n  1424) | rest win  36% peak +4.85% log +1.46% big  8.3% (n 10040)
+      eras (win/log): 18-19 54%/+2.3% vs 34%/+0.1% ; 20-21 51%/+6.1% vs 45%/+2.6% ; 22 31%/-0.9% vs 21%/-2.1% ; 23-24 43%/+4.0% vs 37%/+1.8% ; 25-26 43%/+3.7% vs 37%/+1.5%
+
+  UNION BW alone: flags  13% -> fail (periods 2/2, eras 4/5, stop buckets 4/5, leave-best-era-out (23-24) fails)
+      2018-21: flagged win  48% peak +8.97% log +3.42% big  9.7% (n  1092) | rest win  43% peak +6.13% log +1.83% big  9.0% (n 10029)
+      2022+: flagged win  39% peak +5.50% log +2.07% big 11.8% (n  1929) | rest win  36% peak +4.71% log +1.29% big  8.4% (n  9535)
+      eras (win/log): 18-19 48%/+1.9% vs 38%/+0.6% ; 20-21 49%/+5.7% vs 46%/+2.8% ; 22 25%/-1.6% vs 29%/-1.3% ; 23-24 59%/+7.4% vs 36%/+1.4% ; 25-26 43%/+2.7% vs 37%/+1.6%
+
+  UNION CTAOFF alone: flags  12% -> fail (periods 1/2, eras 4/5, stop buckets 3/5, leave-best-era-out (23-24) fails)
+      2018-21: flagged win  50% peak +8.78% log +3.30% big  9.4% (n   872) | rest win  43% peak +6.23% log +1.89% big  9.3% (n  9924)
+      2022+: flagged win  37% peak +4.70% log +1.39% big 11.6% (n  1873) | rest win  36% peak +4.85% log +1.42% big  8.5% (n  9591)
+      eras (win/log): 18-19 46%/+1.6% vs 39%/+0.6% ; 20-21 54%/+5.3% vs 45%/+2.8% ; 22 29%/-1.0% vs 23%/-2.1% ; 23-24 49%/+5.5% vs 36%/+1.5% ; 25-26 38%/+1.5% vs 38%/+1.8%
+
+  tier A WASH (2+ of 3): flags  24% -> PASS (periods 2/2, eras 4/5, stop buckets 4/5, leave-best-era-out (20-21) holds)
+      2018-21: flagged win  75% peak +16.92% log +8.99% big  2.4% (n   246) | rest win  37% peak +5.77% log +0.40% big 11.8% (n   754)
+      2022+: flagged win  47% peak +8.22% log +3.80% big  4.3% (n   276) | rest win  42% peak +4.85% log +2.83% big  9.3% (n   879)
+      eras (win/log): 18-19 68%/+4.6% vs 42%/+1.3% ; 20-21 82%/+14.0% vs 33%/-0.4% ; 22 35%/-0.5% vs 38%/-0.4% ; 23-24 54%/+6.2% vs 47%/+3.4% ; 25-26 69%/+11.0% vs 36%/+2.5%
+
+  tier A SPYD alone: flags  31% -> PASS (periods 2/2, eras 4/4, stop buckets 4/5, leave-best-era-out (20-21) holds)
+      2018-21: flagged win  66% peak +15.18% log +6.46% big  9.6% (n   425) | rest win  32% peak +4.97% log -0.40% big  9.4% (n   575)
+      2022+: flagged win  47% peak +8.32% log +3.55% big  4.0% (n   253) | rest win  42% peak +4.85% log +2.92% big  9.3% (n   902)
+      eras (win/log): 18-19 60%/+3.8% vs 31%/-0.3% ; 20-21 78%/+12.4% vs 33%/-0.5% ; 22 36%/-0.4% vs 35%/-0.6% ; 25-26 69%/+10.9% vs 35%/+2.5%
+
+  tier A BW alone: flags  27% -> fail (periods 2/2, eras 4/5, stop buckets 3/5, leave-best-era-out (20-21) holds)
+      2018-21: flagged win  74% peak +16.73% log +8.89% big  2.0% (n   245) | rest win  37% peak +5.78% log +0.44% big 11.9% (n   755)
+      2022+: flagged win  50% peak +8.09% log +3.47% big  6.4% (n   344) | rest win  40% peak +4.27% log +2.89% big  8.9% (n   811)
+      eras (win/log): 18-19 67%/+4.4% vs 42%/+1.4% ; 20-21 82%/+14.0% vs 33%/-0.4% ; 22 28%/-1.1% vs 50%/+0.8% ; 23-24 76%/+6.1% vs 41%/+3.0% ; 25-26 55%/+6.9% vs 37%/+3.1%
+
+  tier A CTAOFF alone: flags  12% -> fail (periods 1/2, eras 2/3, stop buckets 1/5, leave-best-era-out (25-26) fails)
+      2018-21: flagged win  57% peak +12.68% log +6.69% big  5.4% (n    37) | rest win  46% peak +6.82% log +2.35% big  9.7% (n   963)
+      2022+: flagged win  43% peak +6.65% log +1.71% big  3.9% (n   228) | rest win  43% peak +5.23% log +3.40% big  9.2% (n   927)
+      eras (win/log): 22 35%/-0.5% vs 38%/-0.4% ; 23-24 54%/+4.4% vs 47%/+3.6% ; 25-26 67%/+9.4% vs 40%/+3.6%
+
+  tier B WASH (2+ of 3): flags  11% -> fail (periods 1/2, eras 4/5, stop buckets 2/5, leave-best-era-out (23-24) fails)
+      2018-21: flagged win  43% peak +8.29% log +1.97% big 11.5% (n   884) | rest win  43% peak +6.21% log +1.95% big  9.1% (n  8912)
+      2022+: flagged win  35% peak +4.28% log +1.19% big 13.9% (n  1412) | rest win  35% peak +4.83% log +1.24% big  8.3% (n  8897)
+      eras (win/log): 18-19 45%/+1.1% vs 38%/+0.4% ; 20-21 41%/+3.2% vs 46%/+3.0% ; 22 28%/-1.1% vs 21%/-2.3% ; 23-24 49%/+6.6% vs 36%/+1.5% ; 25-26 38%/+2.0% vs 37%/+1.4%
+
+  tier B SPYD alone: flags  14% -> fail (periods 1/2, eras 3/5, stop buckets 2/5, leave-best-era-out (23-24) holds)
+      2018-21: flagged win  50% peak +8.90% log +2.66% big  9.8% (n  1609) | rest win  42% peak +5.81% log +1.80% big  8.9% (n  8512)
+      2022+: flagged win  34% peak +3.94% log +0.61% big 16.1% (n  1171) | rest win  36% peak +4.85% log +1.31% big  8.2% (n  9138)
+      eras (win/log): 18-19 52%/+1.9% vs 34%/+0.1% ; 20-21 44%/+4.4% vs 46%/+2.9% ; 22 30%/-1.0% vs 20%/-2.3% ; 23-24 45%/+4.2% vs 36%/+1.7% ; 25-26 38%/+2.2% vs 37%/+1.4%
+
+  tier B BW alone: flags  12% -> fail (periods 1/2, eras 3/5, stop buckets 2/5, leave-best-era-out (23-24) fails)
+      2018-21: flagged win  41% peak +7.65% log +1.84% big 11.9% (n   847) | rest win  43% peak +6.19% log +1.94% big  8.8% (n  9274)
+      2022+: flagged win  37% peak +4.93% log +1.77% big 12.9% (n  1585) | rest win  35% peak +4.72% log +1.14% big  8.4% (n  8724)
+      eras (win/log): 18-19 43%/+1.2% vs 38%/+0.5% ; 20-21 37%/+2.8% vs 47%/+3.0% ; 22 24%/-1.7% vs 27%/-1.5% ; 23-24 54%/+7.7% vs 35%/+1.3% ; 25-26 40%/+1.8% vs 37%/+1.4%
+
+  tier B CTAOFF alone: flags  12% -> fail (periods 1/2, eras 4/5, stop buckets 3/5, leave-best-era-out (23-24) fails)
+      2018-21: flagged win  50% peak +8.78% log +3.15% big  9.6% (n   835) | rest win  42% peak +6.16% log +1.84% big  9.3% (n  8961)
+      2022+: flagged win  36% peak +4.37% log +1.35% big 12.6% (n  1645) | rest win  35% peak +4.82% log +1.21% big  8.4% (n  8664)
+      eras (win/log): 18-19 46%/+1.6% vs 38%/+0.4% ; 20-21 55%/+5.1% vs 46%/+2.8% ; 22 27%/-1.1% vs 21%/-2.3% ; 23-24 49%/+5.6% vs 35%/+1.3% ; 25-26 36%/+0.8% vs 37%/+1.5%
+
+  by washout count (union, NEW exit): 0: win  38% peak +5.20% log +1.40% big  8.9% (n 17439) ; 1: win  52% peak +8.23% log +3.37% big  8.5% (n  2003) ; 2: win  49% peak +8.76% log +4.06% big  6.4% (n  1429) ; 3: win  35% peak +4.76% log +0.63% big 16.2% (n  1389)
+  by count, tier A: 0: win 36% log +1.57% n 1324 ; 1: win 53% log +2.31% n 309 ; 2: win 70% log +8.28% n 343 ; 3: win 42% log +2.34% n 179
+  by count, tier B: 0: win 38% log +1.39% n 16115 ; 1: win 51% log +3.56% n 1694 ; 2: win 43% log +2.73% n 1086 ; 3: win 34% log +0.37% n 1210
