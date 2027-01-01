@@ -8269,3 +8269,16 @@ Universes:
 Split: train 2019-21, test 2018 + 2022+. Eras are also shown (indexes: pre-2000, 2000-09, 2010-17 too).
 PASS (Wednesday is better): Wed beats BOTH Mon and Tue on win rate in train AND test for both universes. Wed also beats them on the trend-start rate overall.
 - Weekday-label permutation (2,000 shuffles within each year, pooled): P(Wed minus mean(Mon, Tue) win rate at least this high) < 0.05.
+### 984 RESULTS (log xs/report_984.log): FAIL. Wednesday flips do not start trends more than Monday or Tuesday flips. On stocks they are slightly WORSE.
+Indexes (953 flips):
+- Win Mon 23.7% / Tue 27.1% / Wed 25.8% / Thu 27.1% / Fri 31.0%. Median peak 1.67 / 2.01 / 2.23 / 2.66 / 2.25 ATR. Trend start 29.0 / 35.4 / 36.0 / 32.5 / 35.7%.
+- Permutation: Wed minus mean(Mon, Tue) win rate +0.4%, p 0.35.
+- Split: train Wed 8% win (n 12), test 5% (n 21). Samples are tiny; noise.
+Stocks (86 names, 4,505 flips):
+- Win Mon 25.2 / Tue 23.7 / Wed 21.3 / Thu 23.7 / Fri 21.7%. Peak 2.05 / 2.06 / 1.65 / 2.05 / 1.81. Trend start 35.0 / 33.6 / 29.4 / 36.4 / 32.8%.
+- Wednesday is the worst on win, peak and trend in BOTH train (22.1% vs 27.9 / 27.2) and test (20.4% vs 23.6 / 22.6).
+- Permutation for Wed-better: p 0.95 (i.e. about p 0.05 for Wed-worse; not declared, borderline).
+- Wed beats Mon and Tue in 1 of 6 stock eras.
+NDX bear flips (the SQQQ-long side): win Mon 14 / Tue 18 / Wed 13 / Thu 18 / Fri 17%. No Wednesday edge.
+Undeclared aside, not adopted:
+- Index BULL flips on Fridays: win 48%, peak 4.46 ATR, trend 59% (n 95), vs about 35% on other days. It does not hold on stocks (Friday bull win 26%). Probably noise; a Friday daily flip is also the weekly close.

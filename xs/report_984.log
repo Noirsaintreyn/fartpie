@@ -1,0 +1,63 @@
+984 DAILY-VECTOR FLIPS BY WEEKDAY OF THE FLIP BAR (enter at the flip close, exit at the close that flips it back; both directions)
+
+=== INDEX (4 symbols, 1970-2026) ===
+  [all]
+    Mon  n   207  win 23.7%  peak 1.67 ATR (mean 4.57)  ret +0.59%  trend 29.0%  wkflip 11.1%  3ATR 38.2%  days  16
+    Tue  n   181  win 27.1%  peak 2.01 ATR (mean 5.00)  ret +0.98%  trend 35.4%  wkflip 15.5%  3ATR 42.0%  days  22
+    Wed  n   186  win 25.8%  peak 2.23 ATR (mean 5.09)  ret +0.72%  trend 36.0%  wkflip 10.8%  3ATR 43.0%  days  22
+    Thu  n   166  win 27.1%  peak 2.66 ATR (mean 5.12)  ret +0.04%  trend 32.5%  wkflip 10.2%  3ATR 47.0%  days  24
+    Fri  n   213  win 31.0%  peak 2.25 ATR (mean 5.07)  ret +0.25%  trend 35.7%  wkflip 14.1%  3ATR 42.3%  days  24
+  [train 19-21]
+    Mon  n    23  win 34.8%  peak 2.64 ATR (mean 6.77)  ret +3.56%  trend 39.1%  wkflip 13.0%  3ATR 43.5%  days  35
+    Tue  n    11  win 18.2%  peak 2.13 ATR (mean 6.50)  ret +2.04%  trend 36.4%  wkflip 27.3%  3ATR 36.4%  days  19
+    Wed  n    12  win  8.3%  peak 0.59 ATR (mean 2.12)  ret -0.84%  trend  8.3%  wkflip  8.3%  3ATR  8.3%  days   6
+    Thu  n    14  win 21.4%  peak 3.28 ATR (mean 4.53)  ret +0.23%  trend 42.9%  wkflip  7.1%  3ATR 50.0%  days  24
+    Fri  n    13  win 15.4%  peak 1.96 ATR (mean 3.21)  ret -1.18%  trend 23.1%  wkflip  0.0%  3ATR 38.5%  days  16
+  [test 18+22+]
+    Mon  n    24  win 20.8%  peak 1.68 ATR (mean 3.65)  ret -0.42%  trend 29.2%  wkflip  0.0%  3ATR 41.7%  days  14
+    Tue  n    28  win 28.6%  peak 1.14 ATR (mean 3.71)  ret +0.55%  trend 32.1%  wkflip 14.3%  3ATR 39.3%  days  11
+    Wed  n    21  win  4.8%  peak 3.09 ATR (mean 4.09)  ret -2.34%  trend 42.9%  wkflip 23.8%  3ATR 52.4%  days  20
+    Thu  n    27  win 44.4%  peak 4.66 ATR (mean 6.09)  ret +1.02%  trend 40.7%  wkflip 14.8%  3ATR 66.7%  days  38
+    Fri  n    35  win 37.1%  peak 2.97 ATR (mean 4.87)  ret +0.23%  trend 51.4%  wkflip 25.7%  3ATR 48.6%  days  29
+  by direction (all years):
+    bear flips (SQQQ-long side on NDX): Mon win 14% pk 1.25 trend 16% (n 116) | Tue win 18% pk 1.89 trend 29% (n 79) | Wed win 13% pk 1.67 trend 20% (n 86) | Thu win 18% pk 2.49 trend 16% (n 77) | Fri win 17% pk 1.55 trend 17% (n 118)
+    bull flips: Mon win 36% pk 2.69 trend 45% (n 91) | Tue win 34% pk 2.10 trend 40% (n 102) | Wed win 37% pk 3.37 trend 50% (n 100) | Thu win 35% pk 2.74 trend 47% (n 89) | Fri win 48% pk 4.46 trend 59% (n 95)
+  by era (win rate Mon / Tue / Wed / Thu / Fri; Wed beats Mon AND Tue?):
+    pre-2000 n   303: 32% / 28% / 30% / 35% / 38%   no
+    2000-09  n   234: 18% / 30% / 27% / 23% / 17%   no
+    2010-17  n   208: 12% / 23% / 33% / 14% / 33%   YES
+    18-19    n    56: 18% / 0% / 0% / 36% / 14%   no
+  permutation (weekday labels shuffled within year): Wed minus mean(Mon,Tue) win rate +0.4%, p(one-sided) 0.352
+  Wed beats Mon and Tue on win in train AND test: NO; on trend-start overall: YES
+
+=== STOCKS (86 symbols, 2017-2026) ===
+  [all]
+    Mon  n   856  win 25.2%  peak 2.05 ATR (mean 4.89)  ret +1.49%  trend 35.0%  wkflip 16.5%  3ATR 41.0%  days  20
+    Tue  n   858  win 23.7%  peak 2.06 ATR (mean 5.31)  ret +2.39%  trend 33.6%  wkflip 17.6%  3ATR 40.0%  days  21
+    Wed  n   917  win 21.3%  peak 1.65 ATR (mean 4.23)  ret -0.07%  trend 29.4%  wkflip 14.2%  3ATR 34.8%  days  15
+    Thu  n   979  win 23.7%  peak 2.05 ATR (mean 4.40)  ret -0.30%  trend 36.4%  wkflip 19.7%  3ATR 40.3%  days  21
+    Fri  n   895  win 21.7%  peak 1.81 ATR (mean 4.80)  ret +1.22%  trend 32.8%  wkflip 16.6%  3ATR 36.6%  days  17
+  [train 19-21]
+    Mon  n   297  win 27.9%  peak 2.14 ATR (mean 5.30)  ret +3.45%  trend 37.0%  wkflip 16.2%  3ATR 42.1%  days  20
+    Tue  n   261  win 27.2%  peak 2.55 ATR (mean 7.64)  ret +7.99%  trend 39.1%  wkflip 23.4%  3ATR 46.7%  days  24
+    Wed  n   276  win 22.1%  peak 1.61 ATR (mean 4.55)  ret +1.94%  trend 30.4%  wkflip 12.3%  3ATR 34.8%  days  15
+    Thu  n   308  win 24.4%  peak 2.09 ATR (mean 4.79)  ret -0.50%  trend 40.3%  wkflip 19.2%  3ATR 42.2%  days  24
+    Fri  n   259  win 17.0%  peak 1.45 ATR (mean 3.65)  ret -1.28%  trend 30.5%  wkflip 12.7%  3ATR 32.8%  days  15
+  [test 18+22+]
+    Mon  n   533  win 23.6%  peak 2.01 ATR (mean 4.66)  ret +0.52%  trend 34.1%  wkflip 15.9%  3ATR 40.7%  days  20
+    Tue  n   571  win 22.6%  peak 2.02 ATR (mean 4.32)  ret +0.01%  trend 32.0%  wkflip 15.2%  3ATR 37.7%  days  20
+    Wed  n   598  win 20.4%  peak 1.64 ATR (mean 3.89)  ret -1.29%  trend 28.9%  wkflip 13.9%  3ATR 34.3%  days  14
+    Thu  n   644  win 23.0%  peak 1.99 ATR (mean 4.18)  ret -0.25%  trend 34.8%  wkflip 19.6%  3ATR 39.3%  days  20
+    Fri  n   604  win 23.3%  peak 2.01 ATR (mean 5.24)  ret +2.31%  trend 34.3%  wkflip 17.9%  3ATR 38.2%  days  19
+  by direction (all years):
+    bear flips (SQQQ-long side on NDX): Mon win 19% pk 1.68 trend 26% (n 427) | Tue win 18% pk 1.80 trend 27% (n 419) | Wed win 16% pk 1.50 trend 23% (n 452) | Thu win 19% pk 1.86 trend 32% (n 505) | Fri win 18% pk 1.45 trend 26% (n 453)
+    bull flips: Mon win 32% pk 2.77 trend 44% (n 429) | Tue win 29% pk 2.52 trend 40% (n 439) | Wed win 27% pk 1.79 trend 36% (n 465) | Thu win 29% pk 2.37 trend 41% (n 474) | Fri win 26% pk 2.38 trend 40% (n 442)
+  by era (win rate Mon / Tue / Wed / Thu / Fri; Wed beats Mon AND Tue?):
+    2010-17  n   154: 27% / 12% / 28% / 33% / 28%   YES
+    18-19    n   900: 24% / 29% / 23% / 22% / 17%   no
+    20-21    n   953: 29% / 23% / 20% / 27% / 18%   no
+    22       n   569: 26% / 21% / 23% / 20% / 30%   no
+    23-24    n   959: 26% / 26% / 24% / 25% / 26%   no
+    25-26    n   970: 21% / 22% / 17% / 22% / 18%   no
+  permutation (weekday labels shuffled within year): Wed minus mean(Mon,Tue) win rate -3.2%, p(one-sided) 0.952
+  Wed beats Mon and Tue on win in train AND test: NO; on trend-start overall: NO
