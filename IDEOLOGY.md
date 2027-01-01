@@ -8282,3 +8282,16 @@ Stocks (86 names, 4,505 flips):
 NDX bear flips (the SQQQ-long side): win Mon 14 / Tue 18 / Wed 13 / Thu 18 / Fri 17%. No Wednesday edge.
 Undeclared aside, not adopted:
 - Index BULL flips on Fridays: win 48%, peak 4.46 ATR, trend 59% (n 95), vs about 35% on other days. It does not hold on stocks (Friday bull win 26%). Probably noise; a Friday daily flip is also the weekly close.
+
+## 984b (Jan 1 2027): generally, no vector, do trends START on Wednesday more than on Monday or Tuesday? DECLARED BEFORE RESULTS
+Rey: "no not even vector wise just generally".
+Two trend-start measures, on daily bars:
+(A) The week's trend start = the day of the weekly LOW in up weeks (Fri close above the prior week's close), or of the weekly HIGH in down weeks. Full Mon-Fri weeks only.
+- Null: the same week's five days in all 120 orders (exact permutation), which keeps each day's gap / range / return and the week's net move.
+- This controls the random-walk effect: extremes cluster at the ends of the week by chance alone (arcsine law).
+(B) Multi-week trend starts = zigzag pivots with a 3 daily ATR(14) reversal; 5 ATR also shown.
+- The pivot day is the swing low or high that starts the next swing. Each weekday's share is compared with that weekday's share of trading days.
+- Also: the size of the swing that starts on each weekday (ATR, days).
+Universes: indexes pooled (NDX, S&P 500, Dow, Russell 2000); the 86 stocks; NQ futures (Globex sessions from the 5m file, 2014 to Jan 2026).
+Split train 2019-21, test 2018 + 2022+.
+PASS: Wednesday's trend-start share beats Monday's and Tuesday's AND its own null/base, in train AND test, for indexes and stocks, on both (A) and (B at 3 ATR).
