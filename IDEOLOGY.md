@@ -8295,3 +8295,33 @@ Two trend-start measures, on daily bars:
 Universes: indexes pooled (NDX, S&P 500, Dow, Russell 2000); the 86 stocks; NQ futures (Globex sessions from the 5m file, 2014 to Jan 2026).
 Split train 2019-21, test 2018 + 2022+.
 PASS: Wednesday's trend-start share beats Monday's and Tuesday's AND its own null/base, in train AND test, for indexes and stocks, on both (A) and (B at 3 ATR).
+### 984b RESULTS (log xs/report_984b.log): FAIL. Trends do not start on Wednesday more than on Monday or Tuesday.
+(A) Day of the week's trend start (low of up weeks / high of down weeks):
+- Monday about 52%, Tuesday about 21%, Wednesday about 14%, Thursday about 9%, Friday about 4%, for indexes, stocks and NQ.
+- This is mostly the random-walk end effect: the exact shuffle null gives about 55 / 20 / 13 / 8 / 4.
+- Against the null, Wednesday is ABOVE chance in the test years: indexes 18.9% vs 13.4% (+5.2z), stocks 14.3 vs 13.2 (+4.9z), NQ 15.9 vs 12.5 (+1.6z). Monday is below chance in the test years.
+- In the train years (2019-21) Wednesday is BELOW chance: indexes -2.1z, stocks -3.7z. Full-sample indexes +5.3z, stocks +1.6z.
+(B) Zigzag pivots (3 ATR): no Wednesday excess. Monday has slightly more pivots than its share of days (stocks +4.6z, indexes +2.7z; weekend gaps). Swing size by start day is flat (about 5.1-5.5 ATR).
+Rey's rule is not to dismiss a recent-period effect without looking for the mechanism, so 984c follows.
+
+## 984c (Jan 1 2027): MECHANISM for the Wednesday week-extreme excess in 2018 + 2022+ (not 2019-21). DECLARED BEFORE RESULTS
+Hypothesis: FOMC decision weeks. Decisions are 2pm Wednesdays (the 2018 / 2020 / 2024 November decisions were Thursdays). 2018 and 2022-23 were hiking years with big FOMC reactions; 2019-21 were cuts / zero rates.
+FOMC dates:
+- 2019 and 2021-2026 from federalreserve.gov (calendar page and the 2019 historical page).
+- 2018 and 2020 from the published schedule as I recall it: 2018 Jan 31, Mar 21, May 2, Jun 13, Aug 1, Sep 26, Nov 8, Dec 19; 2020 Jan 29, Mar 3 (unscheduled), Mar 15 (unscheduled, Sunday; Monday Mar 16 is treated as its market day), Apr 29, Jun 10, Jul 29, Sep 16, Nov 5, Dec 16.
+Test, 2018-2026 full weeks:
+- The Wednesday excess (actual minus the exact null) in FOMC weeks vs non-FOMC weeks, by split.
+- In FOMC weeks, the excess on the decision day itself.
+- The Wednesday excess by era (full history for indexes).
+PASS (FOMC explains it): the Wednesday excess in the test years is concentrated in FOMC weeks, and non-FOMC test weeks show no Wednesday excess (|z| < 2).
+### 984c RESULTS (log xs/report_984c.log): declared bar NOT met. FOMC explains the stock effect, only part of the index effect.
+Stocks:
+- Test-year Wednesday excess: FOMC weeks 17.3% vs null 13.0% (+7.9z); non-FOMC weeks 13.7 vs 13.2 (+1.7z).
+- When the decision is Wednesday, the week's extreme lands on decision day 17.4% vs 13.1%.
+- Train years: FOMC weeks -0.8z (the cut / zero-rate FOMCs of 2019-21 didn't set the week).
+Indexes:
+- FOMC test weeks 23.4% vs 12.8% (+4.3z), but non-FOMC test weeks are also elevated, 18.0 vs 13.5 (+3.8z). So FOMC is only part of it.
+- The index Wednesday excess grows by era: 2019-21 -3.1 pt, 2022 +3.3, 2023-24 +4.8 (+2.7z), 2025-26 +9.4 pt (+4.8z). 2000-09 was also +3.6 (+4.4z).
+NQ (small n): in FOMC weeks the extreme is the THURSDAY after the decision (test 15.4% vs 7.4%; train 22.7 vs 11.4), not Wednesday. Non-FOMC test weeks Wed +1.7z.
+Side finding: in 2019-21 FOMC weeks, the index week extreme fell on the Thursday after 23.9% vs 9.4% (the post-FOMC reversal).
+Open: what drives the non-FOMC index Wednesday excess in 2023-26? Candidates are CPI days and 0DTE expiry flows; untested.

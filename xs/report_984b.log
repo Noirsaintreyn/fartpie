@@ -1,0 +1,63 @@
+984b (A) WHICH DAY STARTS THE WEEK'S TREND: low of up weeks / high of down weeks. actual share vs exact shuffle null (same 5 days in all 120 orders)
+
+=== index (4 symbols, 7479 full weeks, 1970-2026) ===
+  [all] n 7479:  Mon 52.3% vs 55.6% (-5.8z) | Tue 20.6% vs 19.4% (+2.5z) | Wed 14.7% vs 12.6% (+5.3z) | Thu 8.5% vs 8.3% (+0.8z) | Fri 4.0% vs 4.0% (-0.3z)
+  [train 19-21] n 520:  Mon 55.0% vs 54.9% (+0.0z) | Tue 19.4% vs 19.9% (-0.3z) | Wed 9.6% vs 12.7% (-2.1z) | Thu 11.7% vs 8.2% (+2.9z) | Fri 4.2% vs 4.3% (-0.1z)
+  [test 18+22+] n 1008:  Mon 45.0% vs 52.9% (-5.0z) | Tue 21.6% vs 20.5% (+0.9z) | Wed 18.9% vs 13.4% (+5.2z) | Thu 9.4% vs 8.8% (+0.7z) | Fri 5.0% vs 4.5% (+0.7z)
+    down weeks: day of the HIGH: Mon 49% (null 53%) | Tue 21% (null 20%) | Wed 16% (null 13%) | Thu 9% (null 9%) | Fri 4% (null 4%)
+    up weeks: day of the LOW : Mon 55% (null 57%) | Tue 20% (null 19%) | Wed 13% (null 12%) | Thu 8% (null 8%) | Fri 4% (null 4%)
+
+=== stocks (86 symbols, 35038 full weeks, 2017-2026) ===
+  [all] n 35038:  Mon 52.8% vs 53.1% (-1.2z) | Tue 20.5% vs 20.5% (+0.2z) | Wed 13.5% vs 13.2% (+1.6z) | Thu 9.0% vs 8.7% (+2.2z) | Fri 4.3% vs 4.6% (-2.9z)
+  [train 19-21] n 10540:  Mon 54.2% vs 52.8% (+2.8z) | Tue 20.1% vs 20.6% (-1.2z) | Wed 12.1% vs 13.3% (-3.7z) | Thu 9.3% vs 8.7% (+2.2z) | Fri 4.3% vs 4.6% (-1.4z)
+  [test 18+22+] n 21200:  Mon 51.8% vs 53.1% (-3.7z) | Tue 20.7% vs 20.4% (+0.8z) | Wed 14.3% vs 13.2% (+4.9z) | Thu 8.9% vs 8.7% (+1.2z) | Fri 4.3% vs 4.6% (-2.1z)
+    down weeks: day of the HIGH: Mon 50% (null 52%) | Tue 22% (null 21%) | Wed 15% (null 14%) | Thu 9% (null 9%) | Fri 4% (null 5%)
+    up weeks: day of the LOW : Mon 56% (null 54%) | Tue 19% (null 20%) | Wed 13% (null 13%) | Thu 9% (null 8%) | Fri 4% (null 4%)
+
+=== NQ futures (1 symbols, 598 full weeks, 2014-2026) ===
+  [all] n 598:  Mon 50.8% vs 54.2% (-1.6z) | Tue 20.9% vs 20.4% (+0.3z) | Wed 13.9% vs 12.9% (+0.7z) | Thu 10.2% vs 8.3% (+1.7z) | Fri 4.2% vs 4.3% (-0.1z)
+  [train 19-21] n 149:  Mon 57.0% vs 53.0% (+1.0z) | Tue 18.1% vs 20.7% (-0.8z) | Wed 10.7% vs 13.0% (-0.8z) | Thu 11.4% vs 8.5% (+1.3z) | Fri 2.7% vs 4.7% (-1.2z)
+  [test 18+22+] n 251:  Mon 48.2% vs 55.2% (-2.2z) | Tue 21.9% vs 20.5% (+0.6z) | Wed 15.9% vs 12.5% (+1.6z) | Thu 9.6% vs 8.0% (+0.9z) | Fri 4.4% vs 3.9% (+0.4z)
+    down weeks: day of the HIGH: Mon 41% (null 50%) | Tue 26% (null 21%) | Wed 15% (null 14%) | Thu 11% (null 10%) | Fri 6% (null 5%)
+    up weeks: day of the LOW : Mon 58% (null 57%) | Tue 17% (null 20%) | Wed 13% (null 12%) | Thu 9% (null 7%) | Fri 3% (null 4%)
+
+984b (B) MULTI-WEEK TREND STARTS: zigzag pivot day (swing low/high that starts the next swing) by weekday vs that weekday's share of trading days
+
+  [3 ATR] index: 2427 pivots
+    [all] n 2427: Mon 21.0% vs 18.9% (+2.7z) | Tue 21.0% vs 20.5% (+0.6z) | Wed 21.4% vs 20.5% (+1.1z) | Thu 17.9% vs 20.1% (-2.7z) | Fri 18.7% vs 20.0% (-1.6z)
+    [train 19-21] n 169: Mon 34.3% vs 18.9% (+5.1z) | Tue 11.2% vs 20.5% (-3.0z) | Wed 16.6% vs 20.5% (-1.3z) | Thu 17.2% vs 20.1% (-1.0z) | Fri 20.7% vs 20.0% (+0.2z)
+    [test 18+22+] n 328: Mon 19.2% vs 18.9% (+0.1z) | Tue 18.0% vs 20.5% (-1.1z) | Wed 22.6% vs 20.5% (+0.9z) | Thu 18.3% vs 20.1% (-0.8z) | Fri 22.0% vs 20.0% (+0.9z)
+    swing that starts on each day (median size ATR / median days): Mon 5.50 / 14 | Tue 5.09 / 13 | Wed 5.31 / 11 | Thu 5.31 / 13 | Fri 4.88 / 12
+
+  [3 ATR] stocks: 10379 pivots
+    [all] n 10379: Mon 20.5% vs 18.7% (+4.6z) | Tue 18.6% vs 20.6% (-5.2z) | Wed 20.2% vs 20.5% (-0.8z) | Thu 21.6% vs 20.1% (+3.8z) | Fri 19.1% vs 20.0% (-2.3z)
+    [train 19-21] n 2930: Mon 22.6% vs 18.7% (+5.3z) | Tue 16.2% vs 20.6% (-5.9z) | Wed 21.2% vs 20.5% (+0.9z) | Thu 19.5% vs 20.1% (-0.9z) | Fri 20.6% vs 20.0% (+0.9z)
+    [test 18+22+] n 6530: Mon 19.1% vs 18.7% (+0.8z) | Tue 19.4% vs 20.6% (-2.5z) | Wed 19.8% vs 20.5% (-1.4z) | Thu 22.8% vs 20.1% (+5.3z) | Fri 18.9% vs 20.0% (-2.3z)
+    swing that starts on each day (median size ATR / median days): Mon 5.35 / 16 | Tue 5.27 / 14 | Wed 5.36 / 14 | Thu 5.12 / 15 | Fri 5.13 / 14
+
+  [3 ATR] NQ futures: 158 pivots
+    [all] n 158: Mon 22.2% vs 19.9% (+0.7z) | Tue 20.9% vs 20.1% (+0.2z) | Wed 16.5% vs 20.1% (-1.1z) | Thu 20.9% vs 20.1% (+0.2z) | Fri 19.6% vs 19.8% (-0.0z)
+    [train 19-21] n 35: Mon 34.3% vs 19.9% (+2.1z) | Tue 20.0% vs 20.1% (-0.0z) | Wed 14.3% vs 20.1% (-0.9z) | Thu 17.1% vs 20.1% (-0.4z) | Fri 14.3% vs 19.8% (-0.8z)
+    [test 18+22+] n 72: Mon 16.7% vs 19.9% (-0.7z) | Tue 19.4% vs 20.1% (-0.1z) | Wed 16.7% vs 20.1% (-0.7z) | Thu 25.0% vs 20.1% (+1.0z) | Fri 22.2% vs 19.8% (+0.5z)
+    swing that starts on each day (median size ATR / median days): Mon 5.78 / 16 | Tue 5.37 / 14 | Wed 5.16 / 12 | Thu 4.44 / 11 | Fri 4.65 / 18
+
+  [5 ATR] index: 904 pivots
+    [all] n 904: Mon 26.3% vs 18.9% (+5.7z) | Tue 18.4% vs 20.5% (-1.6z) | Wed 22.0% vs 20.5% (+1.1z) | Thu 18.1% vs 20.1% (-1.5z) | Fri 15.2% vs 20.0% (-3.6z)
+    [train 19-21] n 66: Mon 39.4% vs 18.9% (+4.3z) | Tue 9.1% vs 20.5% (-2.3z) | Wed 18.2% vs 20.5% (-0.5z) | Thu 16.7% vs 20.1% (-0.7z) | Fri 16.7% vs 20.0% (-0.7z)
+    [test 18+22+] n 116: Mon 24.1% vs 18.9% (+1.4z) | Tue 15.5% vs 20.5% (-1.3z) | Wed 21.6% vs 20.5% (+0.3z) | Thu 22.4% vs 20.1% (+0.6z) | Fri 16.4% vs 20.0% (-1.0z)
+    swing that starts on each day (median size ATR / median days): Mon 8.83 / 39 | Tue 8.36 / 28 | Wed 8.05 / 30 | Thu 8.12 / 34 | Fri 10.29 / 42
+
+  [5 ATR] stocks: 3812 pivots
+    [all] n 3812: Mon 22.3% vs 18.7% (+5.7z) | Tue 17.9% vs 20.6% (-4.2z) | Wed 19.4% vs 20.5% (-1.7z) | Thu 21.8% vs 20.1% (+2.6z) | Fri 18.7% vs 20.0% (-2.1z)
+    [train 19-21] n 1075: Mon 25.3% vs 18.7% (+5.5z) | Tue 14.6% vs 20.6% (-4.9z) | Wed 22.9% vs 20.5% (+1.9z) | Thu 17.8% vs 20.1% (-1.9z) | Fri 19.4% vs 20.0% (-0.5z)
+    [test 18+22+] n 2367: Mon 20.8% vs 18.7% (+2.5z) | Tue 18.8% vs 20.6% (-2.2z) | Wed 18.0% vs 20.5% (-3.1z) | Thu 23.7% vs 20.1% (+4.4z) | Fri 18.8% vs 20.0% (-1.5z)
+    swing that starts on each day (median size ATR / median days): Mon 8.85 / 45 | Tue 8.54 / 35 | Wed 8.90 / 39 | Thu 8.54 / 39 | Fri 8.46 / 38
+
+  [5 ATR] NQ futures: 53 pivots
+    [all] n 53: Mon 26.4% vs 19.9% (+1.2z) | Tue 18.9% vs 20.1% (-0.2z) | Wed 17.0% vs 20.1% (-0.6z) | Thu 20.8% vs 20.1% (+0.1z) | Fri 17.0% vs 19.8% (-0.5z)
+    [train 19-21] n 15: Mon 40.0% vs 19.9% (+1.9z) | Tue 13.3% vs 20.1% (-0.7z) | Wed 13.3% vs 20.1% (-0.7z) | Thu 26.7% vs 20.1% (+0.6z) | Fri 6.7% vs 19.8% (-1.3z)
+    [test 18+22+] n 19: Mon 21.1% vs 19.9% (+0.1z) | Tue 21.1% vs 20.1% (+0.1z) | Wed 15.8% vs 20.1% (-0.5z) | Thu 26.3% vs 20.1% (+0.7z) | Fri 15.8% vs 19.8% (-0.4z)
+    swing that starts on each day (median size ATR / median days): Mon 10.13 / 56 | Tue 9.20 / 46 | Wed 8.45 / 49 | Thu 9.20 / 31 | Fri 7.78 / 33
+
+VERDICT (Wed > Mon, Tue and its null): {'index A train 19-21': np.False_, 'index A test 18+22+': np.False_, 'stocks A train 19-21': np.False_, 'stocks A test 18+22+': np.False_, 'NQ futures A train 19-21': np.False_, 'NQ futures A test 18+22+': np.False_, 'index B train 19-21': np.False_, 'index B test 18+22+': np.True_, 'stocks B train 19-21': np.False_, 'stocks B test 18+22+': np.False_, 'NQ futures B train 19-21': np.False_, 'NQ futures B test 18+22+': np.False_}
+PASS: NO

@@ -1,0 +1,28 @@
+984c FOMC CHECK: Wednesday share of week trend-starts (low of up weeks / high of down weeks), actual vs exact shuffle null, 2018-2026
+
+=== index ===
+  [train 19-21] FOMC weeks     n   100: Wed 16.0% vs null 13.6% (+0.7z) | when the decision is Wed (n 88): extreme on decision day 18.2% vs null 13.9%; Thu 23.9% vs 9.4%
+  [train 19-21] non-FOMC weeks n   420: Wed 8.1% vs null 12.5% (-2.7z)
+  [test 18+22+] FOMC weeks     n   184: Wed 23.4% vs null 12.8% (+4.3z) | when the decision is Wed (n 176): extreme on decision day 24.4% vs null 13.0%; Thu 10.2% vs 8.5%
+  [test 18+22+] non-FOMC weeks n   824: Wed 18.0% vs null 13.5% (+3.8z)
+  all days, test years, FOMC vs non-FOMC (actual-null, pts): Mon -8.4 / -7.7 | Tue -4.9 / +2.5 | Wed +10.6 / +4.5 | Thu +1.4 / +0.5 | Fri +1.4 / +0.3
+
+=== stocks ===
+  [train 19-21] FOMC weeks     n  2027: Wed 13.1% vs null 13.6% (-0.8z) | when the decision is Wed (n 1786): extreme on decision day 13.5% vs null 13.8%; Thu 12.6% vs 9.2%
+  [train 19-21] non-FOMC weeks n  8513: Wed 11.8% vs null 13.2% (-3.8z)
+  [test 18+22+] FOMC weeks     n  3866: Wed 17.3% vs null 13.0% (+7.9z) | when the decision is Wed (n 3703): extreme on decision day 17.4% vs null 13.1%; Thu 9.1% vs 8.6%
+  [test 18+22+] non-FOMC weeks n 17334: Wed 13.7% vs null 13.2% (+1.7z)
+  all days, test years, FOMC vs non-FOMC (actual-null, pts): Mon -4.2 / -0.6 | Tue -0.3 / +0.4 | Wed +4.3 / +0.4 | Thu +0.5 / +0.2 | Fri -0.3 / -0.3
+
+=== NQ futures ===
+  [train 19-21] FOMC weeks     n    25: Wed 16.0% vs null 14.6% (+0.2z) | when the decision is Wed (n 22): extreme on decision day 18.2% vs null 15.0%; Thu 22.7% vs 11.4%
+  [train 19-21] non-FOMC weeks n   124: Wed 9.7% vs null 12.7% (-1.0z)
+  [test 18+22+] FOMC weeks     n    41: Wed 12.2% vs null 11.3% (+0.2z) | when the decision is Wed (n 39): extreme on decision day 12.8% vs null 11.4%; Thu 15.4% vs 7.4%
+  [test 18+22+] non-FOMC weeks n   210: Wed 16.7% vs null 12.7% (+1.7z)
+  all days, test years, FOMC vs non-FOMC (actual-null, pts): Mon -5.2 / -7.3 | Tue -1.7 / +2.0 | Wed +0.9 / +3.9 | Thu +7.2 / +0.5 | Fri -1.1 / +0.8
+
+Wednesday excess by era (actual-null, z):
+  index: pre-2000 +1.3pt (+2.1z, n 2843) ; 2000-09 +3.6pt (+4.4z, n 1724) ; 2010-17 +0.9pt (+0.9z, n 1384) ; 2018 +1.9pt (+0.8z, n 168) ; 2019-21 -3.1pt (-2.1z, n 520) ; 2022 +3.3pt (+1.3z, n 172) ; 2023-24 +4.8pt (+2.7z, n 336) ; 2025-26 +9.4pt (+4.8z, n 332)
+  stocks: 2010-17 -0.4pt (-0.6z, n 3298) ; 2018 +2.5pt (+4.3z, n 3234) ; 2019-21 -1.2pt (-3.7z, n 10540) ; 2022 +1.9pt (+3.3z, n 3655) ; 2023-24 +0.2pt (+0.6z, n 7173) ; 2025-26 +1.1pt (+2.6z, n 7138)
+  NQ futures: 2010-17 +0.4pt (+0.2z, n 198) ; 2018 +3.0pt (+0.7z, n 49) ; 2019-21 -2.3pt (-0.8z, n 149) ; 2022 +2.7pt (+0.6z, n 50) ; 2023-24 +1.9pt (+0.6z, n 99) ; 2025-26 +7.3pt (+1.6z, n 53)
+PASS (FOMC explains it): NO
