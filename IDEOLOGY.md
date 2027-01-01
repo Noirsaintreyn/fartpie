@@ -8367,3 +8367,14 @@ Declared tests:
 - The May 2025 anecdote was hindsight on one week.
 - 2022+ entries in the 10 sessions before a relief gap lost (log -2.65%, CI -4.4 to -0.9%, win 22%). Not tradeable: the window is defined by a future gap.
 Net: the news hindsight re-found two known principles (post-shock relief entries; earnings gaps are the losses). Of the new candidates, only the first-shock map holds up, as a description, plus two leads (VXN-at-low timing; semis turning bull first).
+
+## Report 986 (Jan 1 2027): WIN RATE of WEEKLY and MONTHLY vector flips (descriptive). DECLARED BEFORE RESULTS
+Rey: "What's monthly and weekly vectors winrate".
+Trades:
+- Enter at the flip bar's close. Exit at the close of the bar that flips it back (vector exit only). Weekly bars from daily (Monday key); monthly bars by calendar month. The daily vector is shown for reference.
+- Bull flips (long, Rey's books) are the headline; bear flips are shown too.
+Reported, win rate first: win rate, median / mean peak, median / mean return, share reaching +10% / +25% / +50% at the peak, hold length.
+Universes:
+- indexes (NDX 1985+, S&P 500 1970+, Dow 1992+, Russell 2000 1987+) plus QQQ / SPY;
+- the 86 stocks with Yahoo max history (survivorship: today's names).
+Split train 2019-21 / test 2018 + 2022+, and eras. No pass bar (a description); open trades are excluded and counted.
