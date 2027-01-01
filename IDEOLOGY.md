@@ -7448,3 +7448,13 @@ PASS, LONGS (shorts reported), per lower timeframe x HTF x EMA x exit:
 - (1) ALIGN beats AGAINST on real-minus-noise R in both halves and in >= 4 of 5 eras.
 - (2) TAG beats ALIGN-without-tag on real-minus-noise R in both halves and >= 4 of 5 eras.
 - (3) REAL EDGE for the winning flag: real-minus-noise R > 0 with t >= 3, positive in both halves.
+### 961 RESULTS (log xs/report_961_ema_align.log): ALIGN PASSES for longs with the 4h ladder exit (every HTF x EMA, on 5m and 15m). TAG (the EMA bounce) does not.
+- 5m longs, ladder-to-4h exit. Real-minus-noise R (t), train / test, win, return per trade:
+  - All flips: +0.32 (t 14), +0.58 / +0.18, 31%, +0.77%.
+  - Above the 4h EMA100: +0.70 (t 19), +1.20 / +0.38, 34%, +1.22%. Below: +0.16, 26%, +0.16%.
+  - Above the daily EMA200: +0.65 (t 20), +1.12 / +0.35, +1.06%. Below: +0.20, +0.29%.
+  - 1h / 4h / D x 100 / 200 are all in the same +0.60 to +0.70 range.
+  - TAG (came back to the EMA, then flipped): +0.23 to +0.49, worse than ALIGN-without-tag (+0.72 to +0.77). Being clear above the EMA beats bouncing off it.
+- 5m exit: ALIGN adds nothing (+0.01R). 1h ladder: ALIGN is about equal to AGAINST (+0.20 vs +0.19). The filter only matters when the trade is held to the 4h vector.
+- 15m entries: the same picture (4h ladder: ALIGN +0.48 to +0.51 vs AGAINST +0.20 to +0.25).
+- Shorts: aligned shorts (below the EMA) are the WORST, -0.80 to -1.00R vs noise (t -22 to -27).
