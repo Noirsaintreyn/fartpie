@@ -1,0 +1,41 @@
+978 EARLIER EDGE READS on 22,585 tree trades (X1). Base win  39% peak +6.04% log +1.55% big 10.0% (n 22585)
+
+  TURTLE55   flags  67% -> fail (periods 2/2, eras 2/5, stop buckets 2/5, mood-neutral p ret 0.002 win 0.002; family p ret 0.002 win 0.002)
+      2018-21: flagged win  45% peak +7.23% log +1.94% big 11.0% (n  7896) | rest win  39% peak +6.24% log +1.55% big  8.6% (n  3225)
+      2022+: flagged win  37% peak +5.41% log +1.48% big  9.8% (n  7323) | rest win  32% peak +4.53% log +0.92% big  9.6% (n  4141)
+      eras (win/log): 18-19 42%/+0.4% vs 40%/+0.8% ; 20-21 48%/+3.1% vs 38%/+2.2% ; 22 23%/-1.8% vs 26%/-1.5% ; 23-24 40%/+2.0% vs 32%/+1.2% ; 25-26 37%/+1.5% vs 36%/+1.8%
+
+  TURTLE20   flags  69% -> fail (periods 0/2, eras 1/5, stop buckets 0/5, mood-neutral p ret 0.405 win 0.002; family p ret 0.980 win 0.002)
+      2018-21: flagged win  44% peak +7.04% log +1.53% big 10.9% (n  7960) | rest win  41% peak +6.88% log +2.55% big  8.7% (n  3161)
+      2022+: flagged win  37% peak +5.43% log +1.21% big 10.8% (n  7522) | rest win  33% peak +4.26% log +1.41% big  7.8% (n  3942)
+      eras (win/log): 18-19 42%/+0.3% vs 41%/+1.1% ; 20-21 46%/+2.5% vs 42%/+3.7% ; 22 25%/-2.1% vs 24%/-1.0% ; 23-24 39%/+1.8% vs 33%/+1.6% ; 25-26 37%/+1.3% vs 36%/+2.1%
+
+  MOM_TOP    flags  35% -> fail (periods 1/2, eras 3/5, stop buckets 3/5, mood-neutral p ret 0.337 win 0.002; family p ret 0.948 win 0.002)
+      2018-21: flagged win  45% peak +7.39% log +1.96% big 12.9% (n  3208) | rest win  45% peak +6.88% log +2.28% big  9.5% (n  6173)
+      2022+: flagged win  40% peak +6.00% log +1.91% big 10.8% (n  4133) | rest win  33% peak +4.51% log +0.92% big  9.2% (n  7331)
+      eras (win/log): 18-19 44%/+0.1% vs 43%/+1.3% ; 20-21 46%/+3.1% vs 45%/+2.8% ; 22 21%/-2.0% vs 26%/-1.4% ; 23-24 45%/+2.6% vs 33%/+1.3% ; 25-26 39%/+2.4% vs 35%/+1.1%
+
+  BROAD_WEAK flags  13% -> fail (periods 2/2, eras 4/5, stop buckets 3/5, mood-neutral p ret 0.527 win 0.074 [market-level, n/a]; family p ret 0.998 win 0.441)
+      2018-21: flagged win  48% peak +8.97% log +3.41% big  9.7% (n  1092) | rest win  43% peak +6.82% log +1.65% big 10.3% (n 10029)
+      2022+: flagged win  39% peak +5.70% log +1.97% big 13.3% (n  1929) | rest win  35% peak +4.92% log +1.14% big  9.1% (n  9535)
+      eras (win/log): 18-19 48%/+1.8% vs 40%/+0.4% ; 20-21 49%/+5.7% vs 45%/+2.6% ; 22 23%/-2.0% vs 25%/-1.3% ; 23-24 60%/+7.7% vs 35%/+1.2% ; 25-26 43%/+2.6% vs 35%/+1.4%
+
+  CTA_ADD    flags  88% -> fail (periods 0/2, eras 0/5, stop buckets 1/5, mood-neutral p ret 0.760 win 0.994 [market-level, n/a]; family p ret 1.000 win 1.000)
+      2018-21: flagged win  42% peak +6.68% log +1.64% big 10.6% (n  9924) | rest win  50% peak +8.97% log +3.20% big  9.9% (n   872)
+      2022+: flagged win  35% peak +5.08% log +1.25% big  9.1% (n  9591) | rest win  37% peak +5.06% log +1.41% big 12.9% (n  1873)
+      eras (win/log): 18-19 39%/+0.2% vs 47%/+1.3% ; 20-21 45%/+2.7% vs 54%/+5.4% ; 22 16%/-2.5% vs 29%/-1.1% ; 23-24 36%/+1.4% vs 50%/+5.8% ; 25-26 37%/+1.6% vs 37%/+1.4%
+
+  PRATE_TOP  flags  33% -> fail (periods 0/2, eras 0/5, stop buckets 0/5, mood-neutral p ret 1.000 win 1.000; family p ret 1.000 win 1.000)
+      2018-21: flagged win  43% peak +6.98% log +1.47% big 11.4% (n  3168) | rest win  44% peak +7.01% log +1.96% big  9.8% (n  7953)
+      2022+: flagged win  33% peak +4.98% log +0.49% big  9.2% (n  4326) | rest win  37% peak +5.13% log +1.75% big 10.1% (n  7138)
+      eras (win/log): 18-19 41%/+0.1% vs 41%/+0.7% ; 20-21 43%/+2.1% vs 46%/+3.3% ; 22 16%/-2.7% vs 30%/-0.9% ; 23-24 36%/+1.8% vs 38%/+1.7% ; 25-26 36%/-0.2% vs 37%/+2.6%
+
+  TAG_D      flags   1% -> fail (periods 0/2, eras 1/4, stop buckets 1/5, mood-neutral p ret 0.273 win 0.653; family p ret 0.902 win 1.000)
+      2018-21: flagged win  33% peak +3.77% log +0.69% big  5.2% (n   135) | rest win  44% peak +7.02% log +1.84% big 10.3% (n 10986)
+      2022+: flagged win  37% peak +4.48% log +2.90% big  2.2% (n   179) | rest win  35% peak +5.09% log +1.25% big  9.9% (n 11285)
+      eras (win/log): 18-19 31%/-0.6% vs 41%/+0.6% ; 20-21 34%/+1.3% vs 45%/+2.9% ; 23-24 35%/+4.6% vs 37%/+1.7% ; 25-26 51%/+1.7% vs 36%/+1.6%
+
+  TAG_W      flags   1% -> fail (periods 0/2, eras 1/4, stop buckets 1/5, mood-neutral p ret 0.343 win 0.998; family p ret 0.968 win 1.000)
+      2018-21: flagged win  42% peak +3.28% log +5.61% big  4.9% (n   143) | rest win  43% peak +7.02% log +1.77% big 10.3% (n 10978)
+      2022+: flagged win  20% peak +2.82% log -0.41% big 16.5% (n    97) | rest win  35% peak +5.11% log +1.29% big  9.7% (n 11367)
+      eras (win/log): 18-19 63%/+2.8% vs 41%/+0.5% ; 20-21 35%/+6.5% vs 45%/+2.8% ; 23-24 7%/-2.8% vs 37%/+1.8% ; 25-26 25%/+1.4% vs 37%/+1.6%

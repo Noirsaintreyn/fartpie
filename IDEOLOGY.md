@@ -8010,3 +8010,14 @@ Rey: "not only adx 14, we tested some other things w edge". Reads at entry (prio
 Bar (976): flagged beats the rest on win AND median peak AND mean log return, in both periods and >= 4 of 5 eras, AND in >= 4 of 5 dl_4h quintiles, AND mood-neutral within-week p < 0.05 on win and return.
 - For the market-level reads (R4, R5), the within-week test cannot apply (one value per day), so they are judged without it.
 - The 8-read family max-T (standardized) is reported too.
+### 978 RESULTS (log xs/report_978.log): NO PASS. Two near misses; two reads work INVERTED (not declared that way).
+- BROAD_WEAK (>= 50% of the 57 on a daily bear vector; 13% of trades): better in both periods.
+  - 2018-21: 48% / +3.41% log vs 43% / +1.65%. 2022+: 39% / +1.97% vs 35% / +1.14%.
+  - 4/5 eras (2022 worse), stop buckets 3/5 -> fail by one bucket. Big-loss higher in 2022+ (13.3% vs 9.1%).
+- TURTLE55 (67% of trades): better in both periods (+5-6 points win, +0.4-0.6% log); mood-neutral and family p 0.002. But eras 2/5 (18-19, 22, 25-26 worse) and buckets 2/5 -> fail.
+- CTA_ADD works INVERTED: when SPY's CTA trend-flow is NOT adding (flat / cutting), tree trades did better.
+  - 2018-21: 50% / +3.20% vs 42% / +1.64% when adding. Worse-when-adding in 4/5 eras, tied in 25-26.
+- PRATE_TOP works INVERTED: a stock with a high past tree win rate did WORSE (2022+ log +0.49% vs +1.75%; worse in about 4/5 eras). Name-level results mean-revert.
+- TURTLE20, MOM_TOP (2022+ only), TAG_D / TAG_W (about 1% of trades, noise) fail.
+- Recurring theme across 971 D, 971c, 974c H2 and 978: the tree's edge concentrates when the MARKET is weak (SPY daily bear, broad breadth weakness, CTAs not adding), and trades entered in a strong tape are the ones hurt by a market break.
+- A combined "market washout" read would be a NEW declared test (the inverted reads were not declared in that direction).
