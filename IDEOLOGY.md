@@ -7431,3 +7431,20 @@ The current weekly flips (AFRM, TSLA, CHWY, RBLX, UPS, WYNN, U, LOW, TSN) are th
   - AFRM: 1 flip, -18%; its monthly only flipped at the December close, so M_AGREE reads bear.
   - TSLA (3 flips) and U (4): choppiest.
   - UPS: top momentum fifth and extended (DIST 4.6).
+
+## Report 961 (Dec 31 2026): lower-timeframe flips aligned with the 1h / 4h / daily 100 / 200 EMA - DECLARED BEFORE RESULTS
+Rey: "low time frame flips that align with daily or 4h or 1h 100 or 200 ema".
+Data: LSE 5m for the 57 stocks (2018-01 to 2026-09, regular hours). Lower timeframe in {5m, 15m built from 5m}.
+EMA 100 / 200 on 1h, 4h and daily closes. At a lower-timeframe flip, the value of the last COMPLETED HTF bar is used (no lookahead).
+Flags per HTF x EMA length, for each lower-timeframe flip (side s):
+- ALIGN: s x (close - EMA) > 0, i.e. long above / short below. AGAINST otherwise.
+- TAG (a subset of ALIGN): price came back to the EMA (low within 0.25 HTF ATR above it for longs, mirrored for shorts) in the current or previous HTF bar, and the flip closes on the right side. An EMA bounce.
+Exits (vector only; open trades marked to the last close):
+- L: the next lower-timeframe flip.
+- LAD-1h / LAD-4h: the lower-timeframe flip-back until the 1h / 4h vector aligns, then that vector's flip.
+R = return / the lower-timeframe stop at entry, clipped +-10.
+Noise twin: mirrored 5m bars with 15m / 1h / 4h / D and the EMAs rebuilt (4 seeds). Halves train 2019-21 / test 2018 + 2022+; eras 18-19, 20-21, 22, 23-24, 25-26.
+PASS, LONGS (shorts reported), per lower timeframe x HTF x EMA x exit:
+- (1) ALIGN beats AGAINST on real-minus-noise R in both halves and in >= 4 of 5 eras.
+- (2) TAG beats ALIGN-without-tag on real-minus-noise R in both halves and >= 4 of 5 eras.
+- (3) REAL EDGE for the winning flag: real-minus-noise R > 0 with t >= 3, positive in both halves.
