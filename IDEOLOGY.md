@@ -7739,3 +7739,34 @@ Picks are about 22-24% of trades. 2022+, picks vs the rest (win / median peak / 
 - M7 LSTM->LGB: 37% / +1.40% vs 35% / +2.12% (2/5). M8 LSTM->XGB: 39% / +1.40% vs 34% / +2.11% (1/5).
 - Every model's picks won big in 2022 (42-63% vs 18-22%), and most lost in 23-24 and 25-26.
 - The simple-filter book (967) for comparison, 2022+: not WEAK 37% / +5.4% / +2.17%; not WEAK + high ATR % 41% / +8.7% / +5.27% (worst 5% -12.5%).
+
+## Report 971 (Jan 1 2027): VALIDATION AUDIT of the tree-era results (purge / embargo, multiple testing, leave-best-era-out, regimes) + one declared BiLSTM trial - DECLARED BEFORE RESULTS
+Prompted by a research note Rey shared (regime conditioning, purged walk-forward with embargo, trial-count deflation, leave-best-era-out).
+Note: the 970 rolling models already trained only on trades that had EXITED before each refit, i.e. purged by construction with zero embargo.
+A. PURGE / EMBARGO on the fixed-split results:
+- Refit the 964b depth-3 tree (X1, full-noise XRF) on 2019-21 trades whose X1 exit is on or before 2021-12-31 (purged). Report whether the learned rule changes.
+- Re-report the 964c rule, the pullback and the 967 passing reads on the test half with an embargo: drop test entries in 2018-10-01..2018-12-31 and 2022-01-01..2022-03-31.
+- The 967 cut points use features only (no labels), so they cannot leak labels; reported for completeness.
+B. MULTIPLE-TESTING CORRECTION (family-wise, Westfall-Young max-T):
+- Null: permute the flag across trades WITHIN each calendar week (preserving each week's flag count), 1000 permutations.
+  - This keeps the market's weekly mood fixed, so a read that only tracks mood (good weeks vs bad) cannot pass. It directly separates setup edge from mood.
+- Statistic: Welch t of the return difference (and separately of the win-rate difference), flagged minus rest, signed in the read's hypothesized direction.
+- Family p-value = share of permutations whose family max t >= the observed t.
+- Families (the search actually run):
+  - F1: the 26 reads of 967 (WEAK, 5 flags, 4 variants, TOP, TOP40, 4 options, 10 volatility tails);
+  - F2: the 32 regime combos of 965a (which produced the pullback), on all 5m long flips;
+  - F3: the 8 models of 970 plus the regime-stratified model of F below (9).
+- Survive = family p < 0.05 on return AND on win rate.
+C. LEAVE-BEST-ERA-OUT for every read passing in 967 / 965f / 964c:
+- Drop the era where flagged-minus-rest return is largest.
+- Survive = flagged still beats the rest on win AND return, pooled over the remaining eras, and in >= 3 of the 4 remaining eras.
+D. REGIME-CONDITIONAL reporting:
+- Each surviving read within SPY's own regime (not VIX): SPY 22-day realized-vol terciles (cuts from 2019-21 days, prior close) and SPY's daily vector (bull / bear, prior close).
+- "Setup edge" = flagged beats the rest on win AND return in every regime cell with >= 100 flagged trades.
+E. ONE DECLARED TRIAL (counted as a single trial, not a family): BiLSTM picks inside NOT-WEAK PULLBACKS.
+- The 970 M6 BiLSTM retrained with a 10-trading-day embargo (train only on trades exited at least 10 sessions before each monthly refit).
+- The pick rule is as 970. Among tier A trades that are not WEAK, compare picks vs non-picks.
+- PASS: picks beat non-picks on win AND return in both periods (2018-21 / 2022+) and in >= 4 of 5 eras (eras with >= 20 picks), AND survive leave-best-era-out (C).
+- Caveat: the 970 tier-A pick numbers (all tier A, no embargo, 2022+ pooled) were already seen; the not-WEAK restriction and the embargoed retrain were not.
+F. REGIME-STRATIFIED model (trial 9 of F3): LGB-12M (970 M5 settings), with a separate model per SPY-vol tercile inside the 12-month window.
+- Each trade is scored by its current regime's model; the pick rule is as 970. Judged by the 970 bar.
