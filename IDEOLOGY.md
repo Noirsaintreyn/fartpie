@@ -7813,3 +7813,18 @@ PULLBACK vs the rest of the rule (win / return per trade):
   - The current state, 4h bear + daily bear + weekly bull (--+), has only n 51: 49% / +2.41% vs 42% / +1.54%.
 - The 964c rule beats the rest of ALIGN in every SPY state.
 - SPY now (Yahoo, Dec 31 2026 close 723.41): 4h bear since Oct 16 (flips bull above ~744.9); daily bear since Nov 2 (above ~747.2); weekly bull since Apr 13 (flips bear below ~664.9).
+
+## Report 973 (Jan 1 2027): tree vs the big-move channel on common footing; put/call skew on the tree - DECLARED BEFORE RESULTS
+Rey: "is this better than the big trades and does the put call skew help it or add probability".
+(a) TREE vs BIG-MOVE (description, no pass bar):
+- Big-move = the channel's research flips (r857, large-cap 15m and 1h, TOP fifth), net return to the flip timeframe's vector exit.
+- Tree = tier A, tier B, and the 971 "clean" versions (not WEAK, no heavy overhead, not below the 4h-regime AVWAP), X1 exit, one position per stock, 0.04% cost.
+- Common window 2019-01 to 2026-09. Reported:
+  - win rate, mean and median return, worst 5%, hold (calendar days);
+  - return per slot-year = mean return / mean calendar hold x 365 (capital tied up);
+  - trades per year; by year.
+(b) PUT/CALL SKEW (options seed: OTM put IV 93-97% minus OTM call IV 103-107%, 14-45 DTE, prior close; top third of its own 252 days = put-skewed), plus put/call volume put-heavy:
+- Already seen in 967: whole tree (skew fails 2/5 eras; PCV 0/5); pullback tier, test pooled (skew 54% +9.9% vs 41% +3.0%, n 128).
+- NOT yet seen: skew inside the pullback by era and period, inside CLEAN pullbacks, the within-week permutation p-value, and leave-best-era-out.
+- EXPLORATORY bar: flagged pullbacks beat unflagged pullbacks on win AND return in both periods (2018-21 / 2022+) and in >= 3 of the eras with >= 15 flagged; within-week permutation p < 0.05 on both; leave-best-era-out holds.
+  - One test family: skew and put/call volume, 2 reads x 2 subsets (all / clean pullbacks).
