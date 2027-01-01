@@ -8165,3 +8165,20 @@ CURRENT LEG (QQQ):
   - Pooled n 42: median 6.8% (75th percentile 15.8%), more than 5% further in 60%, about 16 weeks left, return to exit +7.0%.
 - Applied to the Dec 21 weekly close 680.84: pooled median about 634.5 QQQ (NDX about 26,100); NDX-only median about 620; 75th percentile about 573 (pooled) / 543 (NDX).
 - Small samples; the distribution is bimodal (most legs end with little more, a minority become bear markets).
+### 983 correction + 983b DECLARED (before results)
+Correction: Jan 1 2027 is a market holiday, so the week of Dec 28 is COMPLETE (close 662.52 on Dec 31). 983 is rerun with that week included: 6 weeks elapsed; reference close 662.52. The "(like now)" label on the daily-BULL cell was wrong; the daily vector is bear now.
+983b (new read, no pass bar): this flip came after a fall of about 20% from the high. Split the legs by the drawdown from the prior 26-week high at the flip close (>=15% vs <15%). Report further downside, reach, and return at the exit. Pooled + NDX.
+### 983 (rerun) + 983b RESULTS
+The unconditional tables are unchanged (open legs are excluded).
+Current QQQ leg:
+- 6 weeks done; no lower low (low 607.74 vs flip close 608.45); Dec 31 close 662.52 (+8.9% from the flip).
+- Weekly bull trigger about 693.2 (line 681.58). Daily vector bear.
+Legs still bear after 6 weeks with the daily bear at that stage, from that week's close:
+- Pooled n 41: remaining downside median 4.8% (75th percentile 14.1%); more than 5% further in 46%; about 15 weeks left; return to exit +7.7%.
+- NDX n 6: median 8.5% (75th percentile 17.1%).
+- From 662.52: pooled median about 631; NDX median about 606; 75th percentile about 569 / 549.
+983b, drawdown at the flip >=15% off the 26-week high (QQQ was about 20% off):
+- Pooled n 28: further downside from the flip close median 11.5% (75th percentile 21.4%); reach -10% 54%, -20% 32%; exit after 20 weeks; return at exit +10.1%.
+- Under 15%, n 44: median 3.0%.
+- A deep drawdown before a weekly flip marks the bear-market legs (2000, 2008, 2022, 2020) but also the V-bottoms (2011, 2018, 2020 NDX, 2025 RUT).
+- The V-bottom ones exited in 3-9 weeks without a new low. This leg is in between: 6 weeks, no new low, not exited.

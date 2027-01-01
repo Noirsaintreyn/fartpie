@@ -20,9 +20,9 @@ def events(sym, last_complete):
         if not len(seg): continue
         j = int(np.argmin(seg)); lo = seg[j]; wk_low = j + 1; pre = h[k + 1:k + 1 + wk_low]
         out.append(dict(sym=sym, t=W.index[k], entry=c[k], atr=atr[k], run=1 - lo / c[k], run_atr=(c[k] - lo) / atr[k], wk_low=wk_low, wk_exit=(e - k) if e is not None else np.nan,
-                        ret_exit=(c[e] / c[k] - 1) if e is not None else np.nan, rally=(pre.max() / c[k] - 1) if len(pre) else 0.0, open=e is None, k=k, W=W, rg=rg, dreg=dreg))
+                        ret_exit=(c[e] / c[k] - 1) if e is not None else np.nan, dd26=1 - c[k] / h[max(0, k - 25):k + 1].max(), rally=(pre.max() / c[k] - 1) if len(pre) else 0.0, open=e is None, k=k, W=W, rg=rg, dreg=dreg))
     return out, W, rg, atr
-LAST = pd.Timestamp('2026-12-21')                  # last completed week (the week of Dec 28 is still open: Jan 2 to come)
+LAST = pd.Timestamp('2026-12-28')                  # last completed week (Jan 1 2027 holiday: the week of Dec 28 closed Dec 31)
 E = {}; cur = {}
 for sym in ('IDX_NDX', 'QQQ', 'IDX_GSPC', 'IDX_DJI', 'IDX_RUT'):
     ev, W, rg, atr = events(sym, LAST); E[sym] = ev; cur[sym] = (W, rg, atr)
@@ -37,7 +37,7 @@ def tab(ev, lab):
     C = C.assign(era=pd.cut(C.t.dt.year, [1900, 1999, 2009, 2019, 2030], labels=['pre-2000', '2000-09', '2010-19', '2020+']))
     print("    by era (n / median run / median ATRs / reach 2 ATR): " + ' ; '.join(f"{e} {len(g)} / {g.run.median():.1%} / {g.run_atr.median():.2f} / {(g.run_atr >= 2).mean():.0%}" for e, g in C.groupby('era', observed=True)))
     return X
-print("983 EXPECTED MOVE OF WEEKLY BEAR FLIPS (weekly bars from daily; the same vector; completed weeks through the week of Dec 21 2026)")
+print("983 EXPECTED MOVE OF WEEKLY BEAR FLIPS (weekly bars from daily; the same vector; completed weeks through the week of Dec 28 2026 (closed Dec 31))")
 NDX = tab(E['IDX_NDX'], 'NASDAQ-100 (^NDX, 1985+)'); QQQ = tab(E['QQQ'], 'QQQ (1999+)')
 POOL = tab(E['IDX_NDX'] + E['IDX_GSPC'] + E['IDX_DJI'] + E['IDX_RUT'], 'POOLED indexes (NDX, S&P 500, Dow, Russell 2000)')
 print("\n  every NDX weekly bear flip since 2008 (flip week, run, ATRs, weeks to low, weeks to exit, return at exit):")
@@ -68,4 +68,11 @@ for sym in ('QQQ', 'IDX_NDX'):
         print(f"    [{lab}] legs still bear after {n_el} weeks: {len(R)} ({alive:.0%} of closed legs). From that week's close: remaining downside median {R.rem.median():.1%} (75% {R.rem.quantile(.75):.1%}), {R.rem_atr.median():.2f} ATR; "
               f"weeks left median {R.more_wk.median():.0f}; return to the exit median {R.ret.median():+.1%}")
         for b, g in R.groupby('dbull'):
-            print(f"      daily vector {'BULL (like now)' if b else 'bear'} at that stage: n {len(g)}, remaining downside median {g.rem.median():.1%} (75% {g.rem.quantile(.75):.1%}), more than 5% further: {(g.rem > .05).mean():.0%}, weeks left median {g.more_wk.median():.0f}, return to exit {g.ret.median():+.1%}")
+            print(f"      daily vector {'BULL' if b else 'bear (like now)'} at that stage: n {len(g)}, remaining downside median {g.rem.median():.1%} (75% {g.rem.quantile(.75):.1%}), more than 5% further: {(g.rem > .05).mean():.0%}, weeks left median {g.more_wk.median():.0f}, return to exit {g.ret.median():+.1%}")
+
+print("\n983b: split by the drawdown from the prior 26-week high at the flip close (this flip: QQQ about 20% off the 762.86 high)")
+for ev_list, lab in ((E['IDX_NDX'], 'NDX'), (E['IDX_NDX'] + E['IDX_GSPC'] + E['IDX_DJI'] + E['IDX_RUT'], 'pooled')):
+    X = pd.DataFrame([{k: v for k, v in e.items() if k not in ('W', 'rg', 'dreg')} for e in ev_list]); C = X[~X.open]
+    for b, g in C.groupby(C.dd26 >= .15):
+        print(f"  [{lab}] drawdown at flip {'>=15%' if b else '<15%'}: n {len(g)}, further downside median {g.run.median():.1%} (75% {g.run.quantile(.75):.1%}), {g.run_atr.median():.2f} ATR, reach -10% {(g.run >= .10).mean():.0%}, -20% {(g.run >= .20).mean():.0%}, weeks to exit {g.wk_exit.median():.0f}, return at exit {g.ret_exit.median():+.1%}")
+    for r in C[C.dd26 >= .15].itertuples(): print(f"      {r.sym:9s} {r.t:%Y-%m-%d} off high {r.dd26:.0%} -> further {r.run:.1%}, exit {r.wk_exit:.0f} wk, {r.ret_exit:+.1%}")

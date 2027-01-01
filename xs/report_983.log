@@ -1,4 +1,4 @@
-983 EXPECTED MOVE OF WEEKLY BEAR FLIPS (weekly bars from daily; the same vector; completed weeks through the week of Dec 21 2026)
+983 EXPECTED MOVE OF WEEKLY BEAR FLIPS (weekly bars from daily; the same vector; completed weeks through the week of Dec 28 2026 (closed Dec 31))
 
   NASDAQ-100 (^NDX, 1985+): 13 weekly bear flips (12 closed)
     downside run to the low (before the weekly flips back bull): median 9.9% (mean 16.0%); in weekly ATRs median 1.96 (mean 2.42)
@@ -33,20 +33,62 @@
     2026-03-23 run  1.3% ( 0.3 ATR) low after  1 wk, exit after   3 wk, at exit  +15.3%
     2026-11-16 run  0.2% ( 0.0 ATR) low after  1 wk, exit after   open, at exit     n/a
 
-  CURRENT QQQ weekly bear leg: flipped the week of 2026-11-16 at 608.45; 5 weeks completed; low so far 607.74 (0.1%, 0.02 ATR); last weekly close 680.84 (+11.9%); weekly ATR at the flip 33.90
+  CURRENT QQQ weekly bear leg: flipped the week of 2026-11-16 at 608.45; 6 weeks completed; low so far 607.74 (0.1%, 0.02 ATR); last weekly close 662.52 (+8.9%); weekly ATR at the flip 33.90
     daily vector now: bear
-    [NDX] legs still bear after 5 weeks: 8 (67% of closed legs). From that week's close: remaining downside median 8.9% (75% 25.1%), 1.70 ATR; weeks left median 26; return to the exit median +9.7%
-      daily vector bear at that stage: n 6, remaining downside median 8.9% (75% 20.2%), more than 5% further: 83%, weeks left median 24, return to exit +14.0%
-      daily vector BULL (like now) at that stage: n 2, remaining downside median 17.2% (75% 23.2%), more than 5% further: 100%, weeks left median 42, return to exit +3.9%
-    [pooled] legs still bear after 5 weeks: 52 (72% of closed legs). From that week's close: remaining downside median 5.7% (75% 15.6%), 1.34 ATR; weeks left median 15; return to the exit median +5.9%
-      daily vector bear at that stage: n 42, remaining downside median 6.8% (75% 15.8%), more than 5% further: 60%, weeks left median 16, return to exit +7.0%
-      daily vector BULL (like now) at that stage: n 10, remaining downside median 4.5% (75% 8.7%), more than 5% further: 50%, weeks left median 10, return to exit +2.5%
+    [NDX] legs still bear after 6 weeks: 8 (67% of closed legs). From that week's close: remaining downside median 8.5% (75% 22.3%), 2.22 ATR; weeks left median 26; return to the exit median +7.6%
+      daily vector bear (like now) at that stage: n 6, remaining downside median 8.5% (75% 17.1%), more than 5% further: 67%, weeks left median 22, return to exit +12.8%
+      daily vector BULL at that stage: n 2, remaining downside median 18.5% (75% 24.1%), more than 5% further: 100%, weeks left median 40, return to exit +2.2%
+    [pooled] legs still bear after 6 weeks: 51 (71% of closed legs). From that week's close: remaining downside median 4.4% (75% 13.6%), 1.18 ATR; weeks left median 14; return to the exit median +7.0%
+      daily vector bear (like now) at that stage: n 41, remaining downside median 4.8% (75% 14.1%), more than 5% further: 46%, weeks left median 15, return to exit +7.7%
+      daily vector BULL at that stage: n 10, remaining downside median 3.7% (75% 10.8%), more than 5% further: 40%, weeks left median 8, return to exit +2.5%
 
-  CURRENT IDX_NDX weekly bear leg: flipped the week of 2026-11-16 at 25028.98; 5 weeks completed; low so far 24970.66 (0.2%, 0.04 ATR); last weekly close 28003.51 (+11.9%); weekly ATR at the flip 1391.27
+  CURRENT IDX_NDX weekly bear leg: flipped the week of 2026-11-16 at 25028.98; 6 weeks completed; low so far 24970.66 (0.2%, 0.04 ATR); last weekly close 27264.36 (+8.9%); weekly ATR at the flip 1391.27
     daily vector now: bear
-    [NDX] legs still bear after 5 weeks: 8 (67% of closed legs). From that week's close: remaining downside median 8.9% (75% 25.1%), 1.70 ATR; weeks left median 26; return to the exit median +9.7%
-      daily vector bear at that stage: n 6, remaining downside median 8.9% (75% 20.2%), more than 5% further: 83%, weeks left median 24, return to exit +14.0%
-      daily vector BULL (like now) at that stage: n 2, remaining downside median 17.2% (75% 23.2%), more than 5% further: 100%, weeks left median 42, return to exit +3.9%
-    [pooled] legs still bear after 5 weeks: 52 (72% of closed legs). From that week's close: remaining downside median 5.7% (75% 15.6%), 1.34 ATR; weeks left median 15; return to the exit median +5.9%
-      daily vector bear at that stage: n 42, remaining downside median 6.8% (75% 15.8%), more than 5% further: 60%, weeks left median 16, return to exit +7.0%
-      daily vector BULL (like now) at that stage: n 10, remaining downside median 4.5% (75% 8.7%), more than 5% further: 50%, weeks left median 10, return to exit +2.5%
+    [NDX] legs still bear after 6 weeks: 8 (67% of closed legs). From that week's close: remaining downside median 8.5% (75% 22.3%), 2.22 ATR; weeks left median 26; return to the exit median +7.6%
+      daily vector bear (like now) at that stage: n 6, remaining downside median 8.5% (75% 17.1%), more than 5% further: 67%, weeks left median 22, return to exit +12.8%
+      daily vector BULL at that stage: n 2, remaining downside median 18.5% (75% 24.1%), more than 5% further: 100%, weeks left median 40, return to exit +2.2%
+    [pooled] legs still bear after 6 weeks: 51 (71% of closed legs). From that week's close: remaining downside median 4.4% (75% 13.6%), 1.18 ATR; weeks left median 14; return to the exit median +7.0%
+      daily vector bear (like now) at that stage: n 41, remaining downside median 4.8% (75% 14.1%), more than 5% further: 46%, weeks left median 15, return to exit +7.7%
+      daily vector BULL at that stage: n 10, remaining downside median 3.7% (75% 10.8%), more than 5% further: 40%, weeks left median 8, return to exit +2.5%
+
+983b: split by the drawdown from the prior 26-week high at the flip close (this flip: QQQ about 20% off the 762.86 high)
+  [NDX] drawdown at flip <15%: n 4, further downside median 5.4% (75% 9.8%), 1.54 ATR, reach -10% 25%, -20% 0%, weeks to exit 14, return at exit +7.9%
+  [NDX] drawdown at flip >=15%: n 8, further downside median 12.7% (75% 28.9%), 1.96 ATR, reach -10% 62%, -20% 38%, weeks to exit 28, return at exit +10.1%
+      IDX_NDX   1987-10-19 off high 32% -> further 13.2%, exit 36 wk, +30.6%
+      IDX_NDX   1990-08-20 off high 25% -> further 12.1%, exit 21 wk, +14.3%
+      IDX_NDX   2000-11-06 off high 30% -> further 72.5%, exit 133 wk, -58.6%
+      IDX_NDX   2008-02-25 off high 22% -> further 4.4%, exit 5 wk, +6.9%
+      IDX_NDX   2008-09-22 off high 19% -> further 39.1%, exit 59 wk, +7.0%
+      IDX_NDX   2011-08-15 off high 16% -> further 0.0%, exit 4 wk, +13.1%
+      IDX_NDX   2020-03-16 off high 28% -> further 3.2%, exit 3 wk, +17.8%
+      IDX_NDX   2022-02-14 off high 16% -> further 25.5%, exit 66 wk, +2.1%
+  [pooled] drawdown at flip <15%: n 44, further downside median 3.0% (75% 10.1%), 1.01 ATR, reach -10% 27%, -20% 11%, weeks to exit 10, return at exit +6.4%
+  [pooled] drawdown at flip >=15%: n 28, further downside median 11.5% (75% 21.4%), 2.13 ATR, reach -10% 54%, -20% 32%, weeks to exit 20, return at exit +10.1%
+      IDX_NDX   1987-10-19 off high 32% -> further 13.2%, exit 36 wk, +30.6%
+      IDX_NDX   1990-08-20 off high 25% -> further 12.1%, exit 21 wk, +14.3%
+      IDX_NDX   2000-11-06 off high 30% -> further 72.5%, exit 133 wk, -58.6%
+      IDX_NDX   2008-02-25 off high 22% -> further 4.4%, exit 5 wk, +6.9%
+      IDX_NDX   2008-09-22 off high 19% -> further 39.1%, exit 59 wk, +7.0%
+      IDX_NDX   2011-08-15 off high 16% -> further 0.0%, exit 4 wk, +13.1%
+      IDX_NDX   2020-03-16 off high 28% -> further 3.2%, exit 3 wk, +17.8%
+      IDX_NDX   2022-02-14 off high 16% -> further 25.5%, exit 66 wk, +2.1%
+      IDX_GSPC  1973-07-02 off high 17% -> further 0.8%, exit 2 wk, +5.8%
+      IDX_GSPC  1987-10-19 off high 27% -> further 10.9%, exit 50 wk, +12.0%
+      IDX_GSPC  1990-08-20 off high 16% -> further 5.5%, exit 22 wk, +7.9%
+      IDX_GSPC  2008-01-14 off high 16% -> further 49.7%, exit 151 wk, -6.4%
+      IDX_GSPC  2018-12-17 off high 18% -> further 2.9%, exit 4 wk, +10.5%
+      IDX_GSPC  2020-03-09 off high 20% -> further 19.1%, exit 11 wk, +12.3%
+      IDX_GSPC  2022-05-09 off high 16% -> further 9.6%, exit 13 wk, +6.4%
+      IDX_DJI   2001-09-03 off high 15% -> further 16.1%, exit 26 wk, +10.1%
+      IDX_DJI   2018-12-17 off high 17% -> further 3.3%, exit 4 wk, +10.1%
+      IDX_DJI   2020-03-09 off high 22% -> further 21.4%, exit 12 wk, +16.9%
+      IDX_DJI   2022-09-26 off high 19% -> further 0.2%, exit 3 wk, +8.2%
+      IDX_RUT   1998-08-17 off high 20% -> further 23.2%, exit 19 wk, +6.7%
+      IDX_RUT   2001-09-17 off high 27% -> further -0.0%, exit 9 wk, +21.0%
+      IDX_RUT   2002-07-08 off high 21% -> further 21.4%, exit 46 wk, +6.7%
+      IDX_RUT   2007-12-31 off high 16% -> further 52.5%, exit 81 wk, -24.0%
+      IDX_RUT   2016-01-04 off high 18% -> further 9.9%, exit 21 wk, +11.3%
+      IDX_RUT   2018-12-17 off high 26% -> further 1.9%, exit 4 wk, +14.7%
+      IDX_RUT   2020-03-09 off high 29% -> further 20.2%, exit 36 wk, +47.5%
+      IDX_RUT   2022-01-17 off high 19% -> further 17.4%, exit 54 wk, -0.1%
+      IDX_RUT   2025-03-31 off high 26% -> further 5.1%, exit 6 wk, +15.7%
