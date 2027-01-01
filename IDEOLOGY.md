@@ -7374,3 +7374,12 @@ PASS, LONGS (shorts reported), per HTF x arm, 5m:
 - BEATS B1 (H and ladder arms): real-minus-noise R AND mean return per trade above B1's, in both halves. BEATS B0 (L arms): the same vs B0.
 - 5m BEATS 15m: real-minus-noise R and mean return above the same arm on 15m entries, in both halves.
 1m (6 names, 2023-11 to 2026-09): the same arms. Judged on pooled real-minus-noise R with t >= 2, positive in each of 2024, 2025 and 2026.
+### scan958 / 958b (xs/scan958_weekly_monthly.log, xs/scan958b_base_rates.log): weekly and monthly flips into 2027 (scan + descriptive base rates, not a test)
+- Monthly bull flip at the December close: AFRM only (weekly too; line 61.84).
+- Weekly bull flips since early Nov: AFRM, TSLA, CHWY, RBLX, UPS, WYNN, U, LOW, TSN.
+- Weekly bear flips in November across semis / big tech: NVDA, MU, QCOM, TSM, SMH, SOXX, MRVL, MSFT, QQQ, XLK, ARM, GEV, HOOD. Monthly bear: ADBE, BIDU.
+- Base rates (stocks, 2012+, held to the next flip of the same vector; today's name list, so survivorship inflates the means).
+  - Weekly bull: win 33%, median -9.1%, trimmed mean +9.8%, median hold 25 weeks.
+    - Against the 12-1 trend (recovery): win 36%, trimmed mean +15.4%.
+    - With the trend: 29%, +3.5%.
+  - Monthly bull: win 37%, median -13.7%, median hold 26 months. Monthly lines sit too far away to use as stops.

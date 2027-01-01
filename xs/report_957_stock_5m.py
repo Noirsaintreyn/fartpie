@@ -30,16 +30,24 @@ def job(args):
             Z = base if sd == 0 else M.MC.mirror(base, rng); src = 'real' if sd == 0 else 'null'
             for lt in ltfs:
                 _cache.clear(); rows += all_arms(Z if lt in ('5m', '1m') else agg(Z, 15), tk, src, sd, lt)
-        return rows
     except Exception as e:
-        import traceback; print(tk, traceback.format_exc()[-400:], flush=True); return rows
+        import traceback; print(tk, traceback.format_exc()[-400:], flush=True)
+    # memory: each job writes its own compact file instead of returning millions of tuples to the parent
+    D = pd.DataFrame(rows, columns=COLS)
+    for c in ('ltf', 'tk', 'src', 'htf', 'arm'): D[c] = D[c].astype('category')
+    for c in ('R', 'peak', 'ret'): D[c] = D[c].astype('float32')
+    D['seed'] = D.seed.astype('int8'); D['side'] = D.side.astype('int8'); D['bars'] = D.bars.astype('int32')
+    out = f"/home/claude/data938/s957parts/{ltfs[0]}_{tk}.pkl"; D.to_pickle(out); return out
 def build(kind):
     if kind == '5':
         files = [f for f in sorted(glob.glob(LSE + '*_5m_2018-01-01_2026-09-*.parquet')) if not f.split('/')[-1].startswith('HON')]; jobs = [(f, ('5m', '15m')) for f in files]; out = '/home/claude/data938/s957_5m.pkl'
     else:
         files = sorted(glob.glob(LSE + '*_1m_2023-11-01_2026-09-24.parquet')); jobs = [(f, ('1m',)) for f in files]; out = '/home/claude/data938/s957_1m.pkl'
-    with Pool(2) as p: res = p.map(job, jobs)
-    E = pd.DataFrame([r for x in res for r in x], columns=COLS); E.to_pickle(out); print(len(E), E.tk.nunique(), 'names', E[E.src == 'real'].groupby('ltf').size().to_dict())
+    import os; os.makedirs('/home/claude/data938/s957parts', exist_ok=True)
+    with Pool(2, maxtasksperchild=1) as p: res = p.map(job, jobs, chunksize=1)
+    E = pd.concat([pd.read_pickle(x) for x in res], ignore_index=True)
+    for c in ('ltf', 'tk', 'src', 'htf', 'arm'): E[c] = E[c].astype('category')
+    E.to_pickle(out); print(len(E), E.tk.nunique(), 'names', E[E.src == 'real'].groupby('ltf', observed=True).size().to_dict())
 ARMS = {'1h': ['B0', 'E1L', 'E2L', 'B1', 'E1H', 'E2H', 'B0-15m', 'E1-15m', 'E2-15m'],
         '4h': ['B0', 'E1L', 'E2L', 'B1', 'E1H', 'E2H', 'B0-15m', 'E1-15m', 'E2-15m', 'B0-1h', 'E1-1h', 'E2-1h'],
         'D': ['B0', 'E1L', 'E2L', 'B1', 'E1H', 'E2H', 'B0-1h', 'E1-1h', 'E2-1h', 'B0-4h', 'E1-4h', 'E2-4h'],

@@ -1,0 +1,9 @@
+958b BASE RATES for BULL flips (stocks only, flips 2012 onward, held to the next flip of the same vector, open trades at the Dec 31 close). Descriptive: survivorship in today's name list inflates the means.
+  weekly  all                                n  914 | win 33% | median -9.1% | mean +32.1% | trimmed mean (5-95%) +9.8% | median hold 25
+  weekly  12-1 momentum > 0 (with the flip)  n  390 | win 29% | median -9.4% | mean +17.0% | trimmed mean (5-95%) +3.5% | median hold 23
+  weekly  12-1 momentum < 0 (against)        n  524 | win 36% | median -8.7% | mean +43.4% | trimmed mean (5-95%) +15.4% | median hold 27
+  weekly  monthly vector bull too            n  562 | win 35% | median -7.6% | mean +26.5% | trimmed mean (5-95%) +10.2% | median hold 27
+  weekly  monthly vector bear                n  352 | win 30% | median -13.1% | mean +41.1% | trimmed mean (5-95%) +15.6% | median hold 22
+  monthly all                                n  257 | win 37% | median -13.7% | mean +141.5% | trimmed mean (5-95%) +60.9% | median hold 26
+  monthly 12-1 momentum > 0 (with the flip)  n  165 | win 39% | median -12.8% | mean +184.5% | trimmed mean (5-95%) +77.9% | median hold 26
+  monthly 12-1 momentum < 0 (against)        n   92 | win 34% | median -14.9% | mean +64.3% | trimmed mean (5-95%) +43.0% | median hold 26
