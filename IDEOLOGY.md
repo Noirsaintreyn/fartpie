@@ -7510,3 +7510,32 @@ Models, fit 2019-21, tested on 2018 + 2022+:
 - (ii) gradient boosting (depth 3, the 938 settings).
 PASS: the test-years top fifth (the cut from training predictions) beats the simple ALIGN rule (above the 4h EMA100) on XR AND R in both halves and in >= 4 of 5 eras.
 The pass is judged against ALIGN, not against all flips.
+### 963 RESULTS (log xs/report_963_964.log): X2 (FAST 4h stop) PASSES. 1h stop-outs cut the tails but kill the return.
+- All 5m longs. Test half: real-minus-noise R | return per trade | worst 5% | median MAE | median hold.
+  - X1 LAD-4h: +0.28 | +0.49% | -7.4% | -1.2% | 2.8 days.
+  - X2 FAST (exit at the first 5m close below the 4h line): +0.30 | +0.45% | -6.6% | -1.1% | 2.1 days. Better tail and MAE in both halves at 92% of the return -> PASS.
+  - X3 LAD-1h: +0.06 | +0.12% | -4.1%.
+  - X4 (1h-line stop): +0.06 | +0.08% | -3.9%. Both fail: return falls to 16-25% of X1.
+- ALIGN subset, test: X1 +0.60R, +0.84%, worst -9.0%, 17.7 days; X2 +0.65R, +0.80%, worst -8.1%, 14.8 days (PASS); X3 / X4 +0.11%.
+### 964 as declared: PASS on paper (tree and boosting top fifths beat ALIGN on XR and R in both halves, 5/5 eras) but INVALID, a design flaw.
+- The declared XR netted out only 5m geometry. The exit rule itself depends on the 4h state at entry:
+  - 4h still bear -> the trade usually ends at the 5m flip-back, a small loss in R;
+  - 4h already bull -> a long 4h hold whose losers run far past the 5m stop (-5 to -10R).
+- The tree learned that structure ("4h still bear at entry" = dl_4h <= -0.83). Its top fifth has a HIGHER R but a LOWER return than ALIGN (test +0.03% vs +0.84% per trade). It picks cheap small losers, not edge.
+
+## Report 964b (Dec 31 2026): the multi-timeframe tree with a FULL noise twin - DECLARED BEFORE RESULTS
+Fix: XRF = R - E_noise(R | ALL 30 features). The noise model (boosting) is fit on the mirrored flips with the same features, so the exit structure tied to the MTF state is netted out too.
+Also judge on RETURN: R alone is distorted when trades hold past their initial stop.
+Models as in 964 (depth-3 tree printed; boosting), fit 2019-21 on XRF, test 2018 + 2022+, exits X1 and X2.
+PASS: the test-years top fifth beats ALIGN on XRF AND on mean return per trade, in both halves and in >= 4 of 5 eras.
+### 964b RESULTS (log xs/report_964b.log): PASS for the X1 depth-3 TREE and the X2 BOOSTING; X1 boosting and X2 tree fail.
+- With the full noise twin, mean XRF: all flips +1.21 / +0.51 (train / test); ALIGN +1.62 / +0.85.
+- X1 tree, test top fifth: XRF +1.38, +1.75% per trade (ALIGN +0.84%, all +0.49%), win 36%, worst 5% -8.2%, hold 23.6 days. Better than ALIGN in 5/5 eras (2022 still negative: -1.56% vs -2.17%) -> PASS.
+- X2 boosting, test top fifth: +1.24% per trade vs ALIGN +0.80%, 5/5 eras -> PASS.
+- The boosting score is most tied to the 4h regime and distance, then the 4h / daily EMAs and the daily regime.
+### 964c (exploratory; the X1 tree's best leaf as a plain rule, log xs/report_964c_rule.log)
+- RULE: 5m long flip + price more than 0.34 4h-ATR above the 4h flip line (4h bull, with room) + daily vector last flipped about 28-87 trading days ago.
+  - 21% of 5m long flips qualify; 81% of them have a bull daily.
+  - X1 test: win 36%, +1.75% per trade, median -2.1%, worst 5% -8.2%, about 24 days held.
+  - X2 test: +1.51%, worst 5% -7.3%, about 20 days.
+  - Eras (X1): 18-19 +0.94%, 20-21 +3.69%, 22 -1.56%, 23-24 +2.44%, 25-26 +2.52%.

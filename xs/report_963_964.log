@@ -1,0 +1,82 @@
+963 STOP-OUT VARIANTS: 5m long flips, 57 stocks, LSE 5m 2018-2026. Real vs mirror noise (4 seeds).
+cells per half (train / test): real-minus-noise R | mean return | worst 5% trade | median MAE | median hold days (78 5m bars = 1 day)
+
+  == ALL longs
+     LAD-4h (4h close)                  +0.72 (t +18.2) | +1.30% | -7.9% | -1.8% | 9.4d || +0.28 (t +10.5) | +0.49% | -7.4% | -1.2% | 2.8d
+     LAD-4h FAST (5m close < 4h line)   +0.68 (t +17.8) | +1.31% | -7.1% | -1.5% | 7.0d || +0.30 (t +11.5) | +0.45% | -6.6% | -1.1% | 2.1d
+     LAD-1h (1h vector)                 +0.37 (t +11.0) | +0.34% | -4.6% | -1.0% | 2.4d || +0.06 (t +2.5) | +0.12% | -4.1% | -0.9% | 1.5d
+     4h target + 1h-line stop           +0.29 (t +8.9) | +0.21% | -4.7% | -1.0% | 2.3d || +0.06 (t +2.8) | +0.08% | -3.9% | -0.8% | 1.4d
+     -> X2 vs X1: PASS  (worst5% -6.6% vs -7.4% test; return +0.45% vs +0.49% test)
+     -> X3 vs X1: fail  (worst5% -4.1% vs -7.4% test; return +0.12% vs +0.49% test)
+     -> X4 vs X1: fail  (worst5% -3.9% vs -7.4% test; return +0.08% vs +0.49% test)
+
+  == ALIGN (above 4h EMA100)
+     LAD-4h (4h close)                  +1.51 (t +25.6) | +1.79% | -9.1% | -3.0% | 22.6d || +0.60 (t +13.3) | +0.84% | -9.0% | -3.1% | 17.7d
+     LAD-4h FAST (5m close < 4h line)   +1.43 (t +24.8) | +1.83% | -8.2% | -2.5% | 18.6d || +0.65 (t +14.7) | +0.80% | -8.1% | -2.6% | 14.8d
+     LAD-1h (1h vector)                 +0.53 (t +11.1) | +0.33% | -4.9% | -1.4% | 4.7d || +0.10 (t +2.7) | +0.11% | -4.9% | -1.4% | 4.2d
+     4h target + 1h-line stop           +0.60 (t +12.3) | +0.31% | -5.3% | -1.3% | 4.9d || +0.12 (t +3.2) | +0.11% | -4.8% | -1.4% | 4.3d
+     -> X2 vs X1: PASS  (worst5% -8.1% vs -9.0% test; return +0.80% vs +0.84% test)
+     -> X3 vs X1: fail  (worst5% -4.9% vs -9.0% test; return +0.11% vs +0.84% test)
+     -> X4 vs X1: fail  (worst5% -4.8% vs -9.0% test; return +0.11% vs +0.84% test)
+
+964 MULTI-TIMEFRAME TREE: 104,786 real 5m long flips, 30 features (15m / 1h / 4h / D / W vector states, EMA distances, zone tags, geometry, momentum). Target = XR under X1, X2
+
+  -- exit X1: depth-3 decision tree (fit 2019-21; leaf value = mean XR in R):
+     |--- since_D <= 4.48
+     |   |--- dl_4h <= -0.83
+     |   |   |--- atrp <= 0.00
+     |   |   |   |--- value: [1.73]
+     |   |   |--- atrp >  0.00
+     |   |   |   |--- value: [0.82]
+     |   |--- dl_4h >  -0.83
+     |   |   |--- since_D <= 3.38
+     |   |   |   |--- value: [0.01]
+     |   |   |--- since_D >  3.38
+     |   |   |   |--- value: [1.29]
+     |--- since_D >  4.48
+     |   |--- dl_4h <= -0.03
+     |   |   |--- stop_atr <= 2.30
+     |   |   |   |--- value: [1.63]
+     |   |   |--- stop_atr >  2.30
+     |   |   |   |--- value: [0.76]
+     |   |--- dl_4h >  -0.03
+     |   |   |--- dl_W <= 5.34
+     |   |   |   |--- value: [-0.17]
+     |   |   |--- dl_W >  5.34
+     |   |   |   |--- value: [-2.35]
+     
+     decision tree train: top n 8680 win 27% R -0.07 XR +1.73 ret +0.19% | ALIGN n 24302 R -1.47 XR +0.33 ret +1.79% | all XR +0.65 || test: top n 23043 win 26% R -0.27 XR +1.50 ret +0.03% | ALIGN n 36761 R -2.09 XR -0.29 ret +0.84% | all XR +0.35
+                   eras (top XR vs ALIGN XR) 5/5: 18-19 +1.67 vs +0.31 ; 20-21 +1.69 vs +0.20 ; 22 +1.39 vs -2.39 ; 23-24 +1.60 vs +0.38 ; 25-26 +1.43 vs -0.37 -> PASS
+     boosting      train: top n 7387 win 52% R +2.66 XR +4.52 ret +5.64% | ALIGN n 24302 R -1.47 XR +0.33 ret +1.79% | all XR +0.65 || test: top n 17527 win 29% R -0.79 XR +1.03 ret +0.69% | ALIGN n 36761 R -2.09 XR -0.29 ret +0.84% | all XR +0.35
+                   eras (top XR vs ALIGN XR) 5/5: 18-19 +2.85 vs +0.31 ; 20-21 +5.07 vs +0.20 ; 22 +0.19 vs -2.39 ; 23-24 +1.61 vs +0.38 ; 25-26 +0.77 vs -0.37 -> PASS
+     features most tied to the boosting score (|corr| in test): rg_4h 0.37, dl_4h 0.30, ema100_D 0.27, ema200_4h 0.27, ema200_D 0.27, ema100_4h 0.26, dl_W 0.25, dl_D 0.24
+
+  -- exit X2: depth-3 decision tree (fit 2019-21; leaf value = mean XR in R):
+     |--- dl_4h <= -0.54
+     |   |--- stop_atr <= 2.54
+     |   |   |--- atrp <= 0.00
+     |   |   |   |--- value: [1.81]
+     |   |   |--- atrp >  0.00
+     |   |   |   |--- value: [0.92]
+     |   |--- stop_atr >  2.54
+     |   |   |--- atrp <= 0.00
+     |   |   |   |--- value: [0.99]
+     |   |   |--- atrp >  0.00
+     |   |   |   |--- value: [0.43]
+     |--- dl_4h >  -0.54
+     |   |--- since_D <= 4.52
+     |   |   |--- since_D <= 3.38
+     |   |   |   |--- value: [-0.05]
+     |   |   |--- since_D >  3.38
+     |   |   |   |--- value: [1.20]
+     |   |--- since_D >  4.52
+     |   |   |--- dl_W <= 5.34
+     |   |   |   |--- value: [0.02]
+     |   |   |--- dl_W >  5.34
+     |   |   |   |--- value: [-2.06]
+     
+     decision tree train: top n 8874 win 25% R -0.13 XR +1.81 ret +0.19% | ALIGN n 24302 R -1.40 XR +0.34 ret +1.83% | all XR +0.66 || test: top n 22828 win 23% R -0.33 XR +1.58 ret +0.02% | ALIGN n 36761 R -2.00 XR -0.27 ret +0.80% | all XR +0.34
+                   eras (top XR vs ALIGN XR) 5/5: 18-19 +1.73 vs +0.33 ; 20-21 +1.76 vs +0.25 ; 22 +1.45 vs -2.18 ; 23-24 +1.71 vs +0.42 ; 25-26 +1.50 vs -0.52 -> PASS
+     boosting      train: top n 7387 win 50% R +2.39 XR +4.20 ret +4.90% | ALIGN n 24302 R -1.40 XR +0.34 ret +1.83% | all XR +0.66 || test: top n 16823 win 29% R -0.85 XR +0.93 ret +0.59% | ALIGN n 36761 R -2.00 XR -0.27 ret +0.80% | all XR +0.34
+                   eras (top XR vs ALIGN XR) 5/5: 18-19 +2.75 vs +0.33 ; 20-21 +4.86 vs +0.25 ; 22 +0.05 vs -2.18 ; 23-24 +1.61 vs +0.42 ; 25-26 +0.56 vs -0.52 -> PASS
+     features most tied to the boosting score (|corr| in test): rg_4h 0.37, dl_4h 0.28, ema100_D 0.22, ema100_4h 0.22, rg_D 0.22, ema200_4h 0.22, dl_D 0.22, ema200_1h 0.21
