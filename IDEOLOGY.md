@@ -7846,3 +7846,19 @@ Rey: "is this better than the big trades and does the put call skew help it or a
   - Clean pullbacks: 37% / +5.7% vs 48% / +4.6%; 2018-21 22% win.
 - Put/call volume in pullbacks: 49% / +7.0% vs 45% / +4.2%, but it flips sign between periods (2022+ 42% vs 47%); return p 0.018, win p 0.357; leave-best-era-out fails.
 - Family of 4: the best naive p (0.018) is about 0.07 after 4 tests, and neither read helps win rate. Skew and put/call volume add SIZE sometimes (fatter right tail), not probability.
+
+## Report 974 (Jan 1 2027): is the tree's win rate just STOP DISTANCE? + anatomy of the biggest losses - DECLARED BEFORE RESULTS
+Rey: "Our winrate is so high because of stop distance it's not a better signal I'm sure".
+The tree's trades hold to the 4h vector, a far stop; far stops win more often mechanically.
+A. NOISE-TWIN AUDIT (m963: the same 5m flips on 4 randomly mirrored copies of every stock, every timeframe rebuilt, the same rules):
+- For all long flips, ALIGN, tier A (pullback), tier B (rule minus pullback): win, mean, median, X1 exit, real vs noise.
+- And real vs noise inside buckets of the distance to the 4h exit line at entry (dl_4h quintiles among 4h-bull entries).
+- Reading: if noise matches the real win rate, the win rate is stop mechanics; the real edge is real minus noise (win and return), by era.
+- Also noise PB vs noise rule-only: if the pullback's lead over the rule shows up in noise, it is mechanical.
+- No pass bar for A; it is the measuring stick for everything after it.
+B. LOSS ANATOMY (description): the worst 10% of tree trades (X1) vs the rest, on:
+- overnight gap through the 4h line (the exit fills far below the line);
+- an earnings report inside the hold (where dates exist);
+- distance to the exit line at entry (% and 4h ATR);
+- SPY's move during the hold; hold length; tier; year; WEAK / overhead / below-4h-AVWAP; ATR %.
+C. Loss-cutting rules are declared separately after B (974b), each judged against the NOISE-MATCHED baseline from A, not against raw win rates.
