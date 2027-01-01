@@ -1,0 +1,25 @@
+974B LOSS ANATOMY: 22,585 tree trades (X1). Worst 10% = return <= -6.44% (2,259 trades, avg -9.27%) vs the other 90% (avg +3.44%).
+  share of ALL losses (sum of negative returns) that the worst 10% carry: 37%
+  earnings report inside the hold:           37% vs 50%   (exit ON an earnings reaction day: 20% vs 8%)
+  exit on a gap-down day (< -2%):            42% vs 14%
+  worst overnight gap during the hold:       -4.06% vs -2.10%  (median -2.99% vs -1.52%)
+  distance to the 4h exit line at entry (%): +7.61% vs +4.75% median  (in 4h ATRs: 4.83 vs 3.65)
+  SPY return over the hold:                  -0.84% vs +1.41% median
+  hold (days):                               12.6 vs 28.7 median; peak before exit +1.96% vs +6.98%
+  daily ATR%:                                +2.44% vs +2.00% median; high-ATR% share 32% vs 14%
+  tier A share 9% vs 10%; WEAK 19% vs 25%; heavy overhead 16% vs 24%; below 4h-AVWAP 7% vs 17%
+  by year, share of trades in the worst 10%: 2018 8% ; 2019 10% ; 2020 12% ; 2021 10% ; 2022 14% ; 2023 7% ; 2024 8% ; 2025 10% ; 2026 16%
+
+  how the worst losses are made (worst 10%):
+    exit came on a gap-down or earnings day: 44% of them, avg -9.84%; the rest (slid to the line) avg -8.83%
+    loss beyond the planned line distance (exit slippage below the line): median -0.83% (ret + distance); other trades -0.01%
+    trades that first went UP (+3% peak) before ending in the worst 10%: 36%
+
+  conditional loss rates (share ending in the worst 10%):
+    earnings inside hold           8% of 10,922  | win 62% mean +7.03%
+    no earnings inside hold       12% of 11,663  | win 18% mean -2.38%
+    line distance top fifth       18% of  4,498  | win 47% mean +3.92%
+    line distance bottom fifth     2% of  4,498  | win 26% mean +1.15%
+    high ATR%                     20% of  3,637  | win 45% mean +5.47%
+    WEAK                           8% of  5,433  | win 34% mean +1.73%
+    SPY fell >3% over the hold    22% of  3,305  | win 25% mean -1.64%

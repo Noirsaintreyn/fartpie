@@ -7862,3 +7862,32 @@ B. LOSS ANATOMY (description): the worst 10% of tree trades (X1) vs the rest, on
 - distance to the exit line at entry (% and 4h ATR);
 - SPY's move during the hold; hold length; tier; year; WEAK / overhead / below-4h-AVWAP; ATR %.
 C. Loss-cutting rules are declared separately after B (974b), each judged against the NOISE-MATCHED baseline from A, not against raw win rates.
+### 974 A RESULTS (log xs/report_974a.log): Rey is PARTLY right. The far 4h stop raises the win rate mechanically, but the tree still beats its noise twin by about 10 points at the same stop distance.
+Mean % returns are not comparable on noise (mirrored paths make runaway rallies), so this uses win, median, mean log return and R clipped at +-10.
+- All 5m flips: real 31% vs noise 26%. 4h-bull entries (far stop): 36% vs 29%. Tree: 39% vs 29% (+10.5 points), log return +1.55% vs +0.05% per trade, R -1.41 vs -3.23.
+- Stop distance does raise the noise win rate: 4h-bull noise goes from 20% (nearest fifth) to 34% (farthest). Inside every bucket the tree beats noise by 7-13 points and 1.0-2.0% log return.
+- Of the tree's +8-point lift over all flips, about 3 points is geometry (noise 26% -> 29%) and about 5 points is real.
+- The pullback's lead over rule-only is MOSTLY geometry: real +4.7 points win / +1.10% log return vs noise +3.6 / +0.72%. Beyond noise that is only about +1 point and +0.4%.
+- 2022: every set did worse than its noise twin (tree -7 points, pullback -14 points).
+### 974 B RESULTS (log xs/report_974b.log): the worst 10% (<= -6.44%, avg -9.3%) carry 37% of all losses.
+- 42% of them exit on a gap-down day (others 14%); 20% exit ON an earnings reaction day (others 8%).
+- Median distance to the 4h line at entry 7.6% vs 4.8%; SPY over the hold -0.8% vs +1.4%; 36% were first up +3%.
+- "Earnings inside the hold" is confounded by hold length: long-held winners cross earnings.
+- WEAK / overhead / below-4h-AVWAP are LESS common among the big losers. They mark drifting, smaller trades.
+
+## Report 974c (Jan 1 2027): LOSS-CUTTING rules from the 974 B anatomy - DECLARED BEFORE RESULTS
+Base: tree trades (tier A + B), X1. Big loss = return <= -6.44% (the fixed 974 B cut).
+- H1 EARNINGS AHEAD (ex ante): skip the entry when the next earnings reaction session is within 10 sessions of the entry (calendar known at entry).
+  - Mechanism: a gap arrives before the trade has any cushion, and the gap jumps the stop.
+- H1b PRE-EARNINGS EXIT: if an earnings reaction falls inside the hold, exit at the close before it WHEN the trade is losing at that close (no cushion); otherwise hold. This is an event exit, not a time exit.
+- H2 MARKET-BREAK EXIT (signal): exit at the close of the day SPY's daily vector flips to bear during the hold (the trade's market support dies). Only for trades entered while SPY daily was bull.
+- H3 DISTANCE CAP (risk dial): skip entries whose distance to the 4h exit line is in the top fifth (cut from 2019-21).
+- H4 per-flip VOLATILITY / ENTROPY as big-loss predictors (Rey's ask); flagged = top fifth (cut from 2019-21):
+  - permutation entropy (order 4) of the last 96 5m returns;
+  - jump count (5m bars with |return| > 3 x 5m ATR in the last 78 bars);
+  - Yang-Zhang 20-day vol;
+  - flip-bar range / ATR.
+  - Also the LOW-entropy fifth.
+PASS (Rey's order plus the downside ask): the rule LOWERS the big-loss rate AND does not lower the mean log return (kept or exited trades vs the base), in both periods (2018-21 / 2022+) and >= 4 of 5 eras.
+- Skip rules (H1, H3, H4) also need a within-week permutation p < 0.05 on the big-loss rate of flagged vs rest.
+- Reported: win, median peak, mean, mean log return, worst 5%, big-loss rate.

@@ -1,0 +1,36 @@
+974A NOISE-TWIN AUDIT, X1 exit. noise = same rules on 4 mirrored copies of each stock (same stop geometry, no real trend).
+  (mean % return is NOT comparable: mirrored paths produce runaway rallies; use win, median, mean log return, mean R clipped +-10)
+  all 5m long flips                REAL  win  31% median -0.49% log-ret +0.41% R -1.31 (n 104786)
+                                   NOISE win  26% median -0.49% log-ret -0.07% R -1.75 (n 425214)
+                                   EDGE  win +4.7% | median +0.00% | log-ret +0.49% | R +0.44
+  4h bull at entry (far 4h stop)   REAL  win  36% median -2.11% log-ret +0.72% R -2.12 (n  58253)
+                                   NOISE win  29% median -2.62% log-ret -0.13% R -3.25 (n 202753)
+                                   EDGE  win +6.9% | median +0.51% | log-ret +0.85% | R +1.14
+  ALIGN (above 4h EMA100)          REAL  win  34% median -1.36% log-ret +0.67% R -1.84 (n  61063)
+                                   NOISE win  28% median -2.06% log-ret -0.17% R -2.79 (n 203987)
+                                   EDGE  win +5.9% | median +0.70% | log-ret +0.83% | R +0.95
+  tree (tier A + B)                REAL  win  39% median -1.82% log-ret +1.55% R -1.41 (n  22585)
+                                   NOISE win  29% median -2.66% log-ret +0.05% R -3.23 (n  76510)
+                                   EDGE  win +10.5% | median +0.84% | log-ret +1.49% | R +1.83
+  tier A pullback                  REAL  win  44% median -1.24% log-ret +2.54% R -0.51 (n   2155)
+                                   NOISE win  32% median -2.19% log-ret +0.71% R -2.56 (n   6369)
+                                   EDGE  win +11.4% | median +0.95% | log-ret +1.83% | R +2.05
+  tier B (rule minus pullback)     REAL  win  39% median -1.86% log-ret +1.44% R -1.50 (n  20430)
+                                   NOISE win  29% median -2.70% log-ret -0.01% R -3.30 (n  70141)
+                                   EDGE  win +10.3% | median +0.84% | log-ret +1.45% | R +1.79
+
+  same stop distance: 4h-bull entries in buckets of distance to the 4h exit line (dl_4h, in 4h ATRs), real vs noise (win / log-ret):
+    Q1 dl -21.26.. 1.97: all 4h-bull REAL 26% / +0.63% NOISE 20% / -0.09% | TREE REAL 27% / +1.17% (n 4561) NOISE 20% / +0.10% (n 17157)
+    Q2 dl  1.97.. 3.19: all 4h-bull REAL 34% / +0.30% NOISE 27% / -0.20% | TREE REAL 39% / +1.52% (n 4509) NOISE 27% / +0.12% (n 17025)
+    Q3 dl  3.19.. 4.60: all 4h-bull REAL 38% / +0.73% NOISE 31% / -0.09% | TREE REAL 40% / +1.20% (n 4572) NOISE 31% / -0.10% (n 14937)
+    Q4 dl  4.60.. 6.59: all 4h-bull REAL 41% / +1.16% NOISE 33% / +0.10% | TREE REAL 47% / +2.11% (n 4387) NOISE 34% / +0.34% (n 13565)
+    Q5 dl  6.59..25.56: all 4h-bull REAL 39% / +0.77% NOISE 34% / -0.37% | TREE REAL 44% / +1.79% (n 4460) NOISE 35% / -0.20% (n 13474)
+
+  EDGE (real minus noise) by era, win / log-ret:
+    all 5m long flips                18-19 +6% / +0.1% ; 20-21 +8% / +1.4% ; 22 -3% / -1.2% ; 23-24 +6% / +1.1% ; 25-26 +2% / -0.0%
+    4h bull at entry (far 4h stop)   18-19 +9% / +0.3% ; 20-21 +11% / +2.3% ; 22 -7% / -2.9% ; 23-24 +9% / +1.9% ; 25-26 +3% / -0.1%
+    tree (tier A + B)                18-19 +13% / +0.2% ; 20-21 +19% / +3.3% ; 22 -7% / -2.3% ; 23-24 +9% / +2.2% ; 25-26 +5% / +1.0%
+    tier A pullback                  18-19 +11% / +0.9% ; 20-21 +18% / +2.8% ; 22 -14% / -6.0% ; 23-24 +18% / +3.3% ; 25-26 +7% / +3.5%
+    tier B (rule minus pullback)     18-19 +13% / +0.1% ; 20-21 +19% / +3.3% ; 22 -8% / -2.0% ; 23-24 +8% / +2.1% ; 25-26 +5% / +0.7%
+
+  pullback lead over rule-only: REAL win +4.7% log-ret +1.10% R +0.99 | NOISE win +3.6% log-ret +0.72% R +0.73
