@@ -8325,3 +8325,26 @@ Indexes:
 NQ (small n): in FOMC weeks the extreme is the THURSDAY after the decision (test 15.4% vs 7.4%; train 22.7 vs 11.4), not Wednesday. Non-FOMC test weeks Wed +1.7z.
 Side finding: in 2019-21 FOMC weeks, the index week extreme fell on the Thursday after 23.9% vs 9.4% (the post-FOMC reversal).
 Open: what drives the non-FOMC index Wednesday excess in 2023-26? Candidates are CPI days and 0DTE expiry flows; untested.
+
+## Report 985 (Jan 1 2027): NEWS HINDSIGHT, the 575 method applied to the tree and the 2026 tape. Principles found, then tested. DECLARED BEFORE RESULTS
+Rey: "look at the news hindsight and see if that gives us more market principles to check".
+Hindsight read (before any test):
+- The tree's best entry weeks since 2024 are post-shock relief: Apr 28 - May 11 2025 after the tariff-pause low; Mar 30 - Apr 12 2026 after the Iran-war losses (575).
+  - Biggest winners: CAT, ORCL, BAC, NVDA (Apr-May 2025); INTC, UNH, CSCO (Mar-Apr 2026). This CONFIRMS the washout grade (979), nothing new.
+- The biggest losers are mostly earnings gaps: UNH Apr 2025, SRE Feb 2025, NKE Jun 2024, AMD x3, IBM / META Apr 2026. This CONFIRMS 974b; the earnings skip rules already failed (974c).
+- The week right AFTER the May 12 2025 relief gap was the worst (0 of 8 winners), vs +40% / +9% in the two weeks before it.
+- The Oct-Nov 2026 AI selloff: semis broke first (SOX -15.4% in Oct, -11.7% in Nov) while equal-weight S&P rose in October. The Nasdaq-100 fell about 20% by Nov 20.
+  - The first shock day (Nov 5, Nasdaq -5.5%) was not the low; a second flush (Nov 20, -5.3%, VIX above 32) was near it.
+Declared tests:
+(a) SEMIS LEAD: when the SOX weekly vector is bear while the NDX weekly is still bull (divergence), vs both bull:
+  - P(NDX weekly flips bear within 8 weeks), NDX max drawdown over the next 8 weeks, NDX 8-week return.
+  - Mirror: SOX bull while NDX bear, vs both bear: P(NDX bull flip within 8 weeks), 8-week return.
+  - ^SOX 1994+ (SMH 2000+ robustness). Episode-clustered bootstrap.
+  - PASS: the divergence gives a higher bear-flip rate AND deeper drawdown than both-bull in train 2019-21 AND test 2018 + 2022+, AND in >= 3 of 4 eras (1994-99, 2000-09, 2010-17, 2018-26).
+(b) FIRST SHOCK DAY (descriptive): the first NDX day down >= 4% within 10% of its 252-day high, in a 60-day cluster.
+  - Further downside to the low of the next 60 sessions, days to the low, share where a second >= 4% day came before the low, VXN at the low (2001+).
+  - No pass bar; this is a map.
+(c) RELIEF-GAP CHASE on the tree (tier A+B, new exit, r_new):
+  - Relief gap day = SPY opens >= +1.5% above the prior close while SPY is >= 8% below its 252-day high.
+  - Entries in that day + the next 4 sessions (CHASE) vs entries in the 10 sessions before the gap (WASHOUT).
+  - PASS (chasing is worse): CHASE mean log return below WASHOUT, in 2018-21 AND 2022+. Gap-clustered.
