@@ -1,0 +1,67 @@
+966 1m vs 5m ENTRIES, 6 names, 2023-11-01 to 2026-09-14. 5m long flips 3,506, 1m long flips 18,481. Same higher-timeframe features and exits.
+
+== PULLBACK, exit X1
+  P1 23-24  every entry  5m n    30 win  33% med peak +5.02% ret +1.21% worst5%  -9.8% hold 18.9d
+                         1m n   129 win  38% med peak +7.02% ret +6.29% worst5% -10.0% hold 17.8d
+            first/wk     5m n    12 win  25% med peak +4.39% ret +0.54% worst5%  -9.0% hold 14.2d
+                         1m n    20 win  35% med peak +7.57% ret +2.58% worst5%  -9.1% hold 15.0d
+            -> 1m first/wk better on win, peak AND return: True
+  P2 25-26  every entry  5m n    50 win  82% med peak +24.60% ret +11.71% worst5%  -7.8% hold 34.1d
+                         1m n   308 win  74% med peak +23.25% ret +10.33% worst5%  -8.2% hold 31.9d
+            first/wk     5m n    20 win  75% med peak +30.47% ret +12.99% worst5%  -7.0% hold 38.6d
+                         1m n    33 win  58% med peak +23.98% ret +8.32% worst5% -10.7% hold 30.0d
+            -> 1m first/wk better on win, peak AND return: False
+  all       every entry  5m n    80 win  64% med peak +18.98% ret +7.77% worst5%  -8.2% hold 28.5d
+                         1m n   437 win  64% med peak +20.11% ret +9.14% worst5%  -8.6% hold 29.5d
+            first/wk     5m n    32 win  56% med peak +18.19% ret +8.32% worst5%  -7.9% hold 28.0d
+                         1m n    53 win  49% med peak +13.39% ret +6.15% worst5%  -9.8% hold 27.0d
+  stock-weeks where both fire: 32 of 32 (5m) / 53 (1m). 1m first entry came first in 88%; median 256 min earlier (same day 62%); 1m entry price vs 5m: median -0.36%, mean -0.39%, lower in 69%
+  stock-weeks with a 1m entry but no 5m entry: 21 -> n    21 win  38% med peak +8.04% ret +2.21% worst5% -12.3% hold 21.7d
+
+== PULLBACK, exit X2
+  P1 23-24  every entry  5m n    30 win  33% med peak +5.02% ret +1.99% worst5%  -8.8% hold 17.3d
+                         1m n   129 win  37% med peak +6.91% ret +7.28% worst5%  -8.4% hold 16.2d
+            first/wk     5m n    12 win  25% med peak +4.39% ret +1.30% worst5%  -8.0% hold 13.2d
+                         1m n    20 win  30% med peak +6.53% ret +3.12% worst5%  -7.6% hold 12.6d
+  P2 25-26  every entry  5m n    50 win  84% med peak +23.51% ret +14.05% worst5%  -7.0% hold 31.9d
+                         1m n   308 win  76% med peak +22.14% ret +12.56% worst5%  -7.2% hold 29.7d
+            first/wk     5m n    20 win  80% med peak +27.26% ret +14.98% worst5%  -6.6% hold 31.8d
+                         1m n    33 win  61% med peak +19.22% ret +10.30% worst5%  -8.4% hold 27.2d
+  all       every entry  5m n    80 win  65% med peak +18.60% ret +9.52% worst5%  -7.2% hold 26.5d
+                         1m n   437 win  65% med peak +19.06% ret +11.00% worst5%  -7.6% hold 27.0d
+            first/wk     5m n    32 win  59% med peak +16.29% ret +9.85% worst5%  -7.0% hold 20.1d
+                         1m n    53 win  49% med peak +13.39% ret +7.59% worst5%  -7.8% hold 20.2d
+
+== 964c RULE, exit X1
+  P1 23-24  every entry  5m n   335 win  34% med peak +6.50% ret +1.18% worst5% -13.4% hold 33.0d
+                         1m n  1707 win  33% med peak +6.83% ret +1.51% worst5% -13.2% hold 34.1d
+            first/wk     5m n    95 win  37% med peak +7.60% ret +1.79% worst5% -10.7% hold 33.3d
+                         1m n   101 win  39% med peak +7.66% ret +1.99% worst5% -11.5% hold 31.5d
+            -> 1m first/wk better on win, peak AND return: True
+  P2 25-26  every entry  5m n   297 win  34% med peak +6.64% ret -2.47% worst5% -15.6% hold 19.3d
+                         1m n  1530 win  36% med peak +6.67% ret -1.91% worst5% -14.3% hold 18.9d
+            first/wk     5m n    91 win  33% med peak +7.09% ret -1.51% worst5% -13.7% hold 18.1d
+                         1m n   104 win  35% med peak +6.29% ret -1.45% worst5% -13.9% hold 15.5d
+            -> 1m first/wk better on win, peak AND return: False
+  all       every entry  5m n   632 win  34% med peak +6.57% ret -0.54% worst5% -15.0% hold 24.2d
+                         1m n  3237 win  34% med peak +6.76% ret -0.11% worst5% -13.8% hold 25.0d
+            first/wk     5m n   186 win  35% med peak +7.24% ret +0.18% worst5% -13.3% hold 23.6d
+                         1m n   205 win  37% med peak +6.61% ret +0.25% worst5% -13.4% hold 20.6d
+  stock-weeks where both fire: 185 of 186 (5m) / 205 (1m). 1m first entry came first in 84%; median 146 min earlier (same day 66%); 1m entry price vs 5m: median -0.18%, mean -0.07%, lower in 62%
+  stock-weeks with a 1m entry but no 5m entry: 20 -> n    20 win  40% med peak +1.81% ret +0.93% worst5%  -9.6% hold  1.8d
+
+== 964c RULE, exit X2
+  P1 23-24  every entry  5m n   335 win  35% med peak +6.50% ret +1.13% worst5%  -9.7% hold 28.1d
+                         1m n  1707 win  34% med peak +6.83% ret +1.52% worst5% -10.0% hold 29.2d
+            first/wk     5m n    95 win  39% med peak +7.60% ret +1.86% worst5%  -9.3% hold 28.9d
+                         1m n   101 win  40% med peak +7.66% ret +2.16% worst5%  -9.5% hold 27.7d
+  P2 25-26  every entry  5m n   297 win  36% med peak +6.36% ret -1.07% worst5% -13.8% hold 16.7d
+                         1m n  1530 win  40% med peak +6.50% ret -0.61% worst5% -12.1% hold 16.6d
+            first/wk     5m n    91 win  36% med peak +7.09% ret -0.25% worst5% -10.8% hold 15.9d
+                         1m n   104 win  38% med peak +6.29% ret -0.21% worst5% -11.8% hold 12.7d
+  all       every entry  5m n   632 win  35% med peak +6.47% ret +0.10% worst5% -12.5% hold 20.2d
+                         1m n  3237 win  36% med peak +6.70% ret +0.51% worst5% -11.4% hold 21.3d
+            first/wk     5m n   186 win  38% med peak +7.24% ret +0.83% worst5% -10.3% hold 20.2d
+                         1m n   205 win  39% med peak +6.61% ret +0.96% worst5% -11.0% hold 18.0d
+
+VERDICT (1m first entry per stock-week beats 5m on win, peak and return, X1, both setups, both periods): FAIL, 5m is enough

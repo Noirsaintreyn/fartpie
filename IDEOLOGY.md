@@ -7641,3 +7641,13 @@ Judging (Rey's order: win rate, then peak, then return):
 - ENTRY / REAL pass if the confirmed entries beat the flip entries on win AND return (peak measured from the confirmation), in both halves and >= 4 of 5 eras. Also report how often confirmation comes and the return given up by entering later.
 - Every read is also reported inside each tier.
 - About 25 reads are tested; one or two passing by luck is possible, which the era requirement guards against.
+### 966 RESULTS (log xs/report_966.log): FAIL, 5m IS ENOUGH. 1m gets in earlier at a slightly better price, but its first entries per week are no better.
+- 6 names, Nov 2023 - Sep 2026. 1m gives about 5x the entries.
+- Where both fire in a stock-week, the first 1m entry comes first 84-88% of the time: median 146 min earlier (rule) / 256 min (pullback), at a median 0.18% / 0.36% lower price.
+- First entry per stock-week, X1 (win / median peak / return):
+  - PULLBACK P1 (23-24): 1m better (35% / +7.6% / +2.6% vs 25% / +4.4% / +0.5%, only 12-20 weeks).
+  - PULLBACK P2 (25-26): 5m better (75% / +30.5% / +13.0% vs 58% / +24.0% / +8.3%).
+  - RULE P1: 1m slightly better (39% / +7.7% / +2.0% vs 37% / +7.6% / +1.8%).
+  - RULE P2: mixed (win 35 vs 33%, peak +6.3 vs +7.1%, return -1.45 vs -1.51%).
+- The weeks where only the 1m fires (no 5m flip) are weaker: pullback 38% win +2.2% vs +8.3% for the 5m weeks.
+- Side note: the 964c rule lost on these six mega-caps in 2025-26 (-2.5% per entry), while the pullback made +11.7% (50 entries).
