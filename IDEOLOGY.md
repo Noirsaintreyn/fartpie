@@ -8598,3 +8598,20 @@ Caveats: 1h entries (no 5m history), 3 years, survivorship of the h1 name set.
 
 ## SAVED (Jan 2 2027, Rey: "current saved model should be no ratio"): the tree model spec is now in SAVED_MODEL_TREE.md.
 Universe: NO options-ratio filter, the broad large-cap list (86 names now), per 993. Tiers, entry and the adopted exit are as above. Research model, not wired live. The live screener's >= 1.5 ratio rule is untouched.
+
+## 995 (Jan 2 2027): tier A signal frequency and "drop tier B" (descriptive; same 86-name 15m set and 980 book rules as 993). DECLARED BEFORE RESULTS
+Rey: "how often does tier a signal a year and what if we just drop tier b".
+Reported:
+- tier A raw signals a year and setups a year (one per stock until its exit), by year;
+- books tier A vs A+B over 2019-21 / 2022+ / full: CAGR, max DD, Sharpe, trades a year, slots used; year-by-year returns.
+- Also tier A at 4 slots (info only: tier A alone leaves slots idle).
+No pass bar.
+995 RESULTS (log xs/report_995.log):
+Tier A frequency: 97 raw 15m signals a year, 38 setups a year across 81 names (one per stock until its exit), about 3 a month.
+- Range 22 (2024) to 56 (2025). The 6-slot book takes about 30 a year.
+- Tier B: 178 setups a year.
+Books, CAGR / max DD / Sharpe:
+- 2019-21: A only (6 slots) +26.9% / -7.5% / 1.78; A only (4 slots) +33.4% / -10.8% / 1.78; A+B +39.8% / -21.5% / 1.66.
+- 2022+: A only (6) +19.8% / -15.6% / 1.20; A only (4) +26.7% / -18.0% / 1.34; A+B +21.7% / -25.0% / 1.00.
+- Full: A (6) +21.6% / -16.0% / 1.35; A (4) +28.0% / -18.0% / 1.45; A+B +27.7% / -25.0% / 1.23.
+Dropping B costs about 6 pts/yr at 6 slots (mostly 2019-21) but cuts max DD from -25% to -16% and raises Sharpe in both windows. Tier A alone uses 3.6 of 6 slots; at 4 slots it matches the A+B return with a smaller DD.
