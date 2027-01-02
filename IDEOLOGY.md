@@ -8397,3 +8397,15 @@ Profile on the same day types:
 - NQ RTH close near its extreme (top or bottom 20% of the range), vs near the open (|close - open| <= 20% of the range; checked first, so the buckets don't overlap);
 - range vs ADR terciles; entry-time buckets, with the overnight legs (ON+ / ON-) separate.
 The correlation itself needs the friend's daily file (not received yet).
+986b/c RESULTS (logs xs/report_986b.log, xs/report_986c.log; descriptive):
+Rey's stack has the SAME day-type profile as the friend's:
+- trend days (close near the extreme) +30% of ADR/day, 55% winning days;
+- chop days (close near the open) -16% of ADR/day, 34% winning days;
+- high-range tercile +40% of ADR/day.
+- So the two books should share bad days.
+At 10% yearly vol (fixed size), Feb 2018 - Jan 2026:
+- total +181%, Sharpe 2.2, 71 of 96 months positive, worst month -2.2% (Mar 2022);
+- worst drawdown -5.7% (Feb 24 -> Mar 25 2025; recovered Apr 2025); next worst Jan 2022 -4.3%, Sep 2022 -4.2%.
+- Since 2024: +69.3%, Sharpe 2.5, 20 of 25 months positive.
+Other cuts: FOMC days and first Fridays slightly better than other days; the high-vol regime is best.
+The friend's worst windows: Jan-Feb 2022 (-6.9%) and Mar 2025 (-4.6%). These are the SAME two stretches as Rey's top drawdowns (Mar 2025 -5.7%, Jan 2022 -4.3%).
