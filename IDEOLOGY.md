@@ -8648,3 +8648,25 @@ Dropping B costs about 6 pts/yr at 6 slots (mostly 2019-21) but cuts max DD from
   research-only signals -1.9% (n 35), Yahoo-only +3.0% (n 23). Live trades will not match the backtest trade for trade (expect ~1 in 4 to differ); the expectation carries.
 - 996e RESULT: live engine exits land on the same bar as research exit_new for 184/185 tier A trades 2025 - Aug 2026 (research stamps bars by start, live by end); the other one is still open at the end of research data. Mean return identical (+8.9- 996e RESULT: live engine exits land on the same bar as research exit_new for 184/185 tier A trades 2025 - Aug 2026 (research stamps bars by start, live by end);
   the other is still open at the end of research data. Mean return identical (+8.9%).
+
+## 997 (declared 2027-01-02, Rey: "a full model only circulated around one signal prob isn't the best idea, we should find other strategies with the vector not just the pullback";
+##      "for aligned try 1h or 15m ... avoid late far flips ... once we make a decision at the vector we can have a high statistical play")
+- Mechanism: tier A wins because it enters right as a move starts, at a vector decision, inside a confirmed higher-timeframe trend. Other places with the same property:
+  S_A   reference: W+ D- 4h+ 1h+, 15m bull flip (tier A).
+  S_C   aligned: W+ D+ 4h+ 1h+, 15m bull flip; S_C1 = same with a 1h bull flip entry (W+ D+ 4h+).
+  S_Ce  aligned early: S_C / S_C1 with the entry close within 1.0 x 4h ATR of the 4h flip line (a decision at the 4h vector, not a late far flip). 1.0 is fixed here, not searched.
+  S_P   1h pullback: W+ D+ 4h+ 1h-, 15m bull flip (tier A's shape one level down).
+  S_4P  4h pullback: W+ D+ 4h- 1h+, 15m bull flip (the 4h in a pullback, the 1h already turned up).
+  S_A1  tier A with a 1h bull flip entry (W+ D- 4h+).
+- Exit for every sleeve (vector only): the 4h vector non-bull at a 4h close; if the 4h is not bull at entry, the entry timeframe's bear flip until the 4h turns bull, then the 4h
+  rule; plus the SPY daily exit when SPY's daily was bull at entry. Fills at bar closes. 86 names, research bars (LSE), 2019-01 -> 2026-09, 4 slots per sleeve, 2 bp, daily marks.
+- Report per sleeve: trades/yr, win, avg win / loss, CAGR / max DD / Sharpe by era (2019-21 train, 2018 not in the book window, 2022-24, 2025-26), daily-return correlation with S_A,
+  and a 50/50 book (S_A + best other sleeve, separate capital). Pass for adding a sleeve: the 50/50 book beats S_A alone on Sharpe AND on CAGR in at least 2 of the 3 eras, and
+  the sleeve's own return is positive in 2022-24 (not only the 2025-26 tape). No per-era fitting.
+- 997 RESULT (harness reproduces research tier A exactly: 821/821 trades, same returns). No sleeve passes the declared rule (50/50 with S_A better on CAGR and Sharpe in 2 of 3 eras).
+  Books (4 slots) CAGR/DD/Sharpe, 19-21 | 22-24 | 25-26 | all:  S_A +33.4/-11/1.78 | +10.9/-16/0.74 | +53.5/-18/1.91 | +28.1/-18/1.45.
+  S_P 1h pullback (W+ D+ 4h+ 1h-, 15m) +20.1 | +19.9 | +20.6 | +20.4/-28/0.92, corr 0.41: the only sleeve that earns the same in every era (beats QQQ in 22-24), but its DD is -28%.
+  S_C1 aligned 1h +10.2 | +16.6 | +20.9 | +15.3/-27/0.73. S_C aligned 15m +23.5 | +10.9 | +2.1. S_A1 (tier A on 1h entries) +17.3/-23/0.94: the 15m entry is better.
+  Aligned early (entry within 1 4h-ATR of the 4h line): only 17/yr (15m) and 7/yr (1h), big payoff (+27% avg win, 26% win) but 25-26 negative. 4h pullback (W+ D+ 4h- 1h+) fails (-0.65% log).
+  50/50 A + S_P: all +25.0/-16/1.37 (wins 22-24 only). Read: tier A's edge is specific to the DAILY decision (daily bear, lower timeframes already turned up); the same shape one
+  level down (S_4P, S_P) is weaker. Next (997b): map every W/D/4h/1h state cell and split each by distance to the bear timeframe's trigger (decision at the vector vs far).
