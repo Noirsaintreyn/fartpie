@@ -8635,3 +8635,14 @@ Dropping B costs about 6 pts/yr at 6 slots (mostly 2019-21) but cuts max DD from
   of summed returns from the 29 names added in 981 (MU Apr 2026 +129%); beta rose to 0.79 and the DD (-18%) was worse than QQQ's (-12%).
   Universe split (same rules, 4 slots each): original 57 only +16.2%/yr, -16%, 1.27 (2019-24 +13.3%, below SPY); new 29 only +14.2%, -25%, 0.84. The 86 book beats both halves, so the
   result leans on which signals fill the 4 slots (path luck). Live expectation: about market return with half the drawdown in normal years, the edge in crash-and-recovery years.
+
+## 996c (declared 2027-01-02): check that the live tier A engine (wt_main/tree_live.py) reproduces the research signals (build check, not a test)
+- Replay Mar 2 - Sep 11 2026 week by week with what the live bot will have: 15m bars from only the last 60 calendar days, 1h bars before that (730 days), Yahoo daily bars.
+  Compare its tier A signals and exits to the research list (t981 tier A). Pass: >= 90% of research signals found at the same bar, few extras, exits at the same time.
+- 996c RESULT: with the daily bars built from Yahoo daily, the live engine matched 62/63 research signals and added 6 (FOXA, OXY: Yahoo's official daily bars put the daily
+  vector on the other side). Building the daily from the regular-hours intraday bars, as research does (Yahoo daily only before the 1h history), gives 63/63, 0 extras.
+  tree_live.py now builds the daily that way. Next: the same states from Yahoo's own 1h bars (the live feed) vs the research bars, Feb 2025 - Sep 2026.
+- 996d RESULT (Yahoo feed, Jun 2025 - Sep 2026, 7,255 research 15m bull flips): states agree 1h 96.7%, 4h 97.3%, D 98.6%, W 99.4%. Not warm-up: research bars cut to Yahoo's
+  730-day start agree 100% with the full history. It is the feed: bars differ by a median 0.003 ATR, but the vector sits on a threshold, so 2-3% of states differ and the 4-state
+  tier A conjunction matches only 94 of 129 signals (73%), with 23 Yahoo-only. The difference is noise, not edge: per trade (4h exit) the Yahoo set made +6.3% log vs research +4.7%;
+  research-only signals -1.9% (n 35), Yahoo-only +3.0% (n 23). Live trades will not match the backtest trade for trade (expect ~1 in 4 to differ); the expectation carries.
