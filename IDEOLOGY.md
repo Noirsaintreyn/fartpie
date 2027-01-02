@@ -8617,3 +8617,21 @@ Books, CAGR / max DD / Sharpe:
 Dropping B costs about 6 pts/yr at 6 slots (mostly 2019-21) but cuts max DD from -25% to -16% and raises Sharpe in both windows. Tier A alone uses 3.6 of 6 slots; at 4 slots it matches the A+B return with a smaller DD.
 
 ## SAVED (Jan 2 2027, Rey: "yea lets do tier a only"): tier A only, 15m entries, 4 slots, no ratio filter, exit = 4h vector + SPY daily. Tier B dropped. It goes live in the old big-trades (expected-move) channel, with the site history and backtest tabs.
+
+## 996 (declared 2027-01-02): tier A backtest outputs for the live channel / site (build, not a test)
+- build_996_tree_backtest.py: the saved tier A book (4 slots, 86 names, 15m entries, exit 4h vector + SPY daily), 2019-01-02 -> 2026-09-14, daily marks, 2 bp a trade.
+  Writes tree_backtest.json + two cards (growth of $1 vs SPY / QQQ; monthly heatmap). No parameters chosen here.
+
+## 996b (declared 2027-01-02, Rey: "according to the backtest it wasn't really outperforming the market till 2025")
+- Question: before 2025, does the tier A book beat the market, and is the 2025-26 run carried by the 29 names added in 981 (chosen with hindsight: APP, PLTR, HOOD, COIN, CVNA, SMCI, GEV ...)?
+- Measures, per calendar year and for 2019-24 vs 2025-26: book return vs SPY / QQQ, max DD, Sharpe, beta to QQQ and beta-adjusted alpha (daily regression),
+  and the same 4-slot book run on the original 57 names only vs on the 29 new names only.
+- Read: if 2019-24 return <= QQQ but drawdown and beta are much lower, the pre-2025 case is risk, not return. If the 57-only book loses most of the 2025-26 edge,
+  the recent outperformance is universe hindsight and the live expectation should be set from the 57-only numbers.
+- 996b RESULT: Rey is right on raw return. 2019-24 the book made +20.5%/yr vs QQQ +22.0% (x3.06 vs x3.30), SPY +15.3%; it lost to QQQ in 2019 (-16 pts), 2021 (-10), 2023 (-36),
+  tied 2024, and won 2020 (+10) and 2022 (+26). The pre-2025 case is RISK: max DD -16% vs QQQ -36%, beta 0.34 to QQQ, Sharpe 1.23 vs 0.94; QQQ scaled down to the book's
+  drawdown would have made +9.7%/yr. The return edge is 2025-26 (+56%/yr vs QQQ +21%, alpha +36%/yr) and 2020: the years with a crash and a V-shaped recovery (Covid, Apr 2025
+  tariffs), which is what a pullback-in-uptrend entry should catch (biggest trades AVGO / C / BAC Apr 2025, HD Apr 2020, QCOM Jun 2020). 2026 is concentrated: 69% of trades and 87%
+  of summed returns from the 29 names added in 981 (MU Apr 2026 +129%); beta rose to 0.79 and the DD (-18%) was worse than QQQ's (-12%).
+  Universe split (same rules, 4 slots each): original 57 only +16.2%/yr, -16%, 1.27 (2019-24 +13.3%, below SPY); new 29 only +14.2%, -25%, 0.84. The 86 book beats both halves, so the
+  result leans on which signals fill the 4 slots (path luck). Live expectation: about market return with half the drawdown in normal years, the edge in crash-and-recovery years.

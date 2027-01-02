@@ -1,0 +1,25 @@
+996b  tier A 4 slots vs the market (calendar years; 2026 to Sep 14)
+  year      book     SPY     QQQ  book-QQQ  bookDD   QQQDD  beta alpha/yr invested
+  2019    +21.4%  +28.7%  +37.3%    -15.9%   -6.5%  -11.0%  0.30   +10.1%      86%
+  2020    +57.4%  +16.2%  +47.6%     +9.8%   -8.3%  -28.6%  0.28   +34.8%      87%
+  2021    +17.2%  +27.0%  +26.8%     -9.6%  -10.8%  -10.9%  0.64    +1.1%      94%
+  2022     -6.7%  -19.5%  -33.1%    +26.4%  -16.2%  -35.2%  0.32    +6.0%      79%
+  2023    +18.0%  +24.3%  +53.8%    -35.8%   -7.7%  -10.9%  0.30    +3.9%      96%
+  2024    +24.0%  +23.3%  +24.8%     -0.8%  -10.0%  -13.6%  0.41   +13.0%     100%
+  2025    +55.5%  +16.4%  +20.2%    +35.4%   -7.9%  -22.9%  0.35   +38.8%      86%
+  2026    +36.9%  +11.6%  +15.4%    +21.5%  -18.0%  -11.8%  0.79   +31.7%      99%
+  2019-24: book CAGR  +20.5% DD  -16.2% Sh 1.23 | QQQ CAGR  +22.0% DD  -35.6% Sh 0.94 | SPY CAGR  +15.3% DD  -34.1% Sh 0.81 | beta 0.34 alpha +12.2%/yr | x3.06 vs QQQ x3.30
+  2022-24: book CAGR  +11.0% DD  -16.2% Sh 0.75 | QQQ CAGR   +8.4% DD  -35.2% Sh 0.46 | SPY CAGR   +7.1% DD  -25.4% Sh 0.48 | beta 0.33 alpha +8.0%/yr | x1.37 vs QQQ x1.27
+  2025-26: book CAGR  +55.9% DD  -18.0% Sh 1.98 | QQQ CAGR  +21.4% DD  -22.9% Sh 0.98 | SPY CAGR  +16.8% DD  -19.0% Sh 0.99 | beta 0.51 alpha +36.5%/yr | x2.12 vs QQQ x1.39
+  2019-26: book CAGR  +27.6% DD  -18.0% Sh 1.43 | QQQ CAGR  +21.9% DD  -35.6% Sh 0.95 | SPY CAGR  +15.5% DD  -34.1% Sh 0.85 | beta 0.37 alpha +17.6%/yr | x6.51 vs QQQ x4.58
+  2019-24: QQQ scaled to the book's max DD (-16.2%) = 0.43x QQQ -> CAGR +9.7% vs book +20.5%
+  2019-26: QQQ scaled to the book's max DD (-18.0%) = 0.48x QQQ -> CAGR +10.7% vs book +27.6%
+
+  universe: 4-slot book on the original 57 only vs the 29 added in 981 only (same rules)
+  original 57  2019-24 +13.3%/-16.0%  2025-26 +26.9%/ -6.2%  full +16.2%/-16.0%/1.27 | 2019:+25% 2020:+16% 2021:+10% 2022:-4% 2023:+20% 2024:+17% 2025:+35% 2026:+11%
+  new 29       2019-24  +8.3%/-24.0%  2025-26 +38.1%/-19.7%  full +14.2%/-25.0%/0.84 | 2019:-0% 2020:+77% 2021:+9% 2022:-15% 2023:-6% 2024:+5% 2025:+52% 2026:+13%
+  all 86       2019-24 +20.5%/-16.2%  2025-26 +55.9%/-18.0%  full +27.6%/-18.0%/1.43 | 2019:+21% 2020:+57% 2021:+17% 2022:-7% 2023:+18% 2024:+24% 2025:+56% 2026:+37%
+
+  all-86 book trades: share of trades / summed return from the 29 new names, by year:
+  2019: 8% of trades, -14% of summed ret ; 2020: 47% of trades, 65% of summed ret ; 2021: 35% of trades, 8% of summed ret ; 2022: 46% of trades, -18% of summed ret ; 2023: 26% of trades, -23% of summed ret ; 2024: 20% of trades, 6% of summed ret ; 2025: 50% of trades, 60% of summed ret ; 2026: 69% of trades, 87% of summed ret
+  biggest trades: MU 2026-04 +129%, AVGO 2025-04 +94%, FOXA 2024-05 +80%, QCOM 2020-06 +73%, C 2025-04 +64%, MU 2020-10 +62%, JNJ 2025-07 +52%, AMD 2019-10 +50%, AMD 2023-11 +49%, HD 2020-04 +35%, BAC 2025-04 +29%, QCOM 2021-10 +25%
