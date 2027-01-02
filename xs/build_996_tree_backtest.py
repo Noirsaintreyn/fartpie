@@ -65,7 +65,7 @@ J = dict(name='Tier A tree', asof=str(E.index[-1].date()), start=str(E.index[0].
          periods={lab: {k_: {kk: fmt(vv) for kk, vv in v.items()} for k_, v in d_.items()} for lab, d_ in per.items()},
          monthly=mat, yearly={int(d.year): round(float(v) * 100, 1) for d, v in yret.items()}, curve=curve,
          trades=[dict(tk=r.tk, t_in=str(pd.Timestamp(r.t_in))[:16], t_out=str(pd.Timestamp(r.t_out))[:16], ret=round(r.ret * 100, 2)) for r in R.itertuples()][-60:])
-Me = pd.DataFrame(dict(b=E.equity, s=spy, q=qqq)).resample('ME').last(); Me = pd.concat([pd.DataFrame(dict(b=[1.0], s=[1.0], q=[1.0]), index=[E.index[0] - pd.Timedelta(days=1)]), Me])
+Me = pd.DataFrame(dict(b=E.equity, s=spy, q=qqq)).resample('ME').last(); Me = pd.concat([pd.DataFrame(dict(b=[1.0], s=[1.0], q=[1.0]), index=[E.index[0] - pd.Timedelta(days=5)]), Me])
 J['mcurve'] = dict(d=[f"{d:%Y-%m}" for d in Me.index], b=[round(float(x), 4) for x in Me.b], spy=[round(float(x), 4) for x in Me.s], qqq=[round(float(x), 4) for x in Me.q])
 json.dump(J, open(OUT + 'tree_backtest.json', 'w'))
 print(json.dumps({k_: J['stats'][k_] for k_ in ('cagr', 'dd', 'sharpe', 'trades_per_year', 'win', 'avg_win', 'avg_loss', 'payoff', 'hold_days', 'invested', 'months_up', 'worst_month', 'worst_streak')}, indent=0))
