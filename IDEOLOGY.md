@@ -8559,3 +8559,13 @@ Test on the 86-name tree set (t981: 15m entries, tier A + B, exit X1 + SPY daily
 - 980-rule books (6 slots) for universes >= 2.5 / >= 1.5 / >= 1.0 / >= 0.75 / all 64 with a ratio / all 86: CAGR, max DD, Sharpe, Calmar, for tier A and A+B.
 CAVEAT, stated up front: the ratios are 2025-26 values applied to 2018-26 trades. Not point-in-time: names that only recently became options-heavy (PLTR, HOOD, APP, COIN) are counted as high-ratio all along. A clean point-in-time test needs the Mac's ThetaData option-volume history.
 Decision rule: recommend the lowest cut whose tier A book keeps Sharpe within 0.1 of the best cut while giving more names. No pass / fail, because this is a universe choice.
+### 993 RESULTS (log xs/report_993.log): the options-ratio cut is NOT a good universe filter for the tree. The broadest set wins for tier A.
+Tier A books (CAGR / max DD / Sharpe, names):
+- >= 2.5: +12.5% / -14.1% / 1.11 (14). >= 1.5 (live): +13.7% / -15.1% / 1.09 (24). >= 1.0: +16.8% / -15.2% / 1.14 (37). >= 0.75: +16.9% / -16.4% / 1.10 (47).
+- All with a ratio: +15.7% / -17.4% / 1.03 (60). ALL 86: +21.6% / -16.0% / 1.35 (81).
+A+B books (same order): Sharpe 1.30 / 1.34 / 1.12 / 1.40 / 1.04 / 1.23. Noisy and not monotone.
+The 22 names missing from the live ratio file are low-options names: ADI, CSCO, CTSH, DLR, DTE, ESS, FOXA, HAS, HLT, KHC, KO, LOW, MCO, MTD, NKE, PM, PNR, ROL, SPG, SRE, TSN, VRSK.
+- Tier A on them: win 57%, log +3.98% (n 175), as good as the high-ratio names. They are what lifts "all 86".
+Per trade, higher-ratio names look better (tier A >= 2.5: win 53%, log +6.56%; < 1: about +0.5%). But that is hindsight: today's high-ratio list is full of recent winners (PLTR, CVNA, NVDA, AVGO, MU), and the ratios are not point-in-time.
+Decision: for the tree, drop the ratio filter and use a broad liquid large-cap list (the 86 now; larger once tested). A point-in-time ratio test needs the Mac's ThetaData option volume.
+The live large-cap screener's >= 1.5 cut is a separate live rule and is unchanged.

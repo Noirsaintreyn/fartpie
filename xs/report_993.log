@@ -1,0 +1,36 @@
+993 TREE BY OPTIONS RATIO (today's 252d median ratio; NOT point-in-time)
+
+  tier A per trade by ratio bucket:
+    <0.75     win  34% peak +3.50% log +0.60% big  7.8% (n   166, 13 names)
+    0.75-1    win  36% peak +5.56% log +0.48% big 11.7% (n   111, 10 names)
+    1-1.5     win  42% peak +4.52% log +6.93% big 13.7% (n   146, 13 names)
+    1.5-2.5   win  42% peak +6.30% log +2.88% big 15.4% (n    52, 10 names)
+    >=2.5     win  53% peak +13.35% log +6.56% big 11.1% (n   171, 14 names)
+    2018-21: <0.75 +1.16% (n 66) | 0.75-1 +0.11% (n 43) | 1-1.5 +13.08% (n 77) | 1.5-2.5 -2.07% (n 21) | >=2.5 +5.20% (n 80)
+    2022+: <0.75 +0.24% (n 100) | 0.75-1 +0.72% (n 68) | 1-1.5 +0.07% (n 69) | 1.5-2.5 +6.24% (n 31) | >=2.5 +7.75% (n 91)
+
+  tier B per trade by ratio bucket:
+    <0.75     win  32% peak +4.65% log +0.73% big 14.2% (n  1392, 14 names)
+    0.75-1    win  36% peak +4.65% log +1.35% big 14.5% (n   933, 10 names)
+    1-1.5     win  34% peak +6.76% log -0.30% big 18.0% (n  1425, 14 names)
+    1.5-2.5   win  39% peak +5.87% log +4.17% big 13.5% (n  1015, 11 names)
+    >=2.5     win  48% peak +10.59% log +4.85% big 14.6% (n  1457, 15 names)
+    2018-21: <0.75 -0.27% (n 672) | 0.75-1 +2.92% (n 438) | 1-1.5 +0.82% (n 699) | 1.5-2.5 +4.40% (n 427) | >=2.5 +4.85% (n 669)
+    2022+: <0.75 +1.65% (n 720) | 0.75-1 -0.04% (n 495) | 1-1.5 -1.37% (n 726) | 1.5-2.5 +4.01% (n 588) | >=2.5 +4.84% (n 788)
+
+  BOOKS (6 slots, equity/6, one per stock, compounding, daily MTM, 2019-01-02 .. 2026-09-14):
+  universe                 names    CAGR   maxDD Sharpe Calmar trades/yr   win payoff slots
+  tier A   >= 2.5                14  +12.5%  -14.1%   1.11   0.89         9   52%   4.39   1.3
+  tier A   >= 1.5 (live)         24  +13.7%  -15.1%   1.09   0.91        12   47%   4.20   1.6
+  tier A   >= 1.0                37  +16.8%  -15.2%   1.14   1.11        19   41%   4.31   2.3
+  tier A   >= 0.75               47  +16.9%  -16.4%   1.10   1.03        23   37%   4.46   2.6
+  tier A   all with a ratio      60  +15.7%  -17.4%   1.03   0.90        26   37%   3.98   3.0
+  tier A   all 86                81  +21.6%  -16.0%   1.35   1.35        30   41%   4.03   3.6
+  tier A+B >= 2.5                15  +29.2%  -23.2%   1.30   1.26        29   41%   4.29   3.8
+  tier A+B >= 1.5 (live)         26  +33.2%  -26.6%   1.34   1.25        36   42%   3.87   4.7
+  tier A+B >= 1.0                40  +26.5%  -31.3%   1.12   0.85        44   38%   3.71   5.1
+  tier A+B >= 0.75               50  +35.1%  -24.4%   1.40   1.44        48   37%   4.21   5.3
+  tier A+B all with a ratio      64  +23.1%  -30.2%   1.04   0.77        50   35%   3.72   5.5
+  tier A+B all 86                86  +27.7%  -25.0%   1.23   1.11        49   36%   4.09   5.6
+
+  names by bucket: <0.75: ABNB, BAC, CMG, DIS, DLTR, GE, JNJ, LRCX, MMM, PENN, PEP, PFE, SBUX, WYNN | 0.75-1: C, CVX, ENPH, FDX, MCD, OXY, UBER, UPS, V, XOM | 1-1.5: BKNG, CRM, GEV, HD, IBM, INTC, LMT, LULU, PANW, PYPL, QCOM, SMCI, TGT, WMT | 1.5-2.5: ADBE, APP, BA, CAT, COIN, CRWD, HOOD, JPM, NFLX, ORCL, UNH | >=2.5: AAPL, AMD, AMZN, AVGO, COST, CVNA, GOOGL, GS, LLY, META, MSFT, MU, NVDA, PLTR, TSLA | no ratio: 
