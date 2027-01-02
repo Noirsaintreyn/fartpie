@@ -265,6 +265,40 @@ def run_highprob():
     threading.Thread(target=loop, daemon=True).start(); log('high-prob job on')
 
 
+def run_tree():
+    """Jan 2 2027 (Rey: "yea lets do tier a only ... delete the big trades replace it with this"): the TIER A tree in the old big-trades (expected-move) channel
+    (tree_live.py; research 981 / 993 / 995 / 996). Start-up: seed the book from the last ~45 days if there is no ledger, then the one-time intro post (backtest +
+    monthly heatmap + what to expect). Weekdays: 09:20 ET prep (1h / daily history), a scan after every 15m close 09:45-15:45, 15:47 preview (sell-at-the-close
+    heads-up), 16:05 close (the final bar: 16:00 exits and 15:45 entries). Own processes (yfinance is not thread-safe). TREE_OFF=1 disables it."""
+    import threading
+    if os.environ.get('TREE_OFF') == '1': return log('tree job off (TREE_OFF=1)')
+    def call(mode):
+        rc, tail = run_tail([sys.executable, '-u', 'tree_live.py', '--mode', mode])
+        if rc not in (0, 3): notify(f'\u26a0\ufe0f tier A {mode} failed (exit {rc}):\n```{tail[-600:]}```')
+        return rc
+    def loop():
+        try:
+            if not os.path.exists(os.path.join(ROOT, 'live', 'tree_ledger.json')): log('tier A: seeding the book'); call('seed')
+            call('intro')
+        except Exception as e: log('tier A start-up error', str(e)[:120])
+        done, tries = set(), {}
+        slots = [('prep', 9 * 60 + 20, 9 * 60 + 40, 300)] + [('scan', c, c + 12, 75) for c in range(9 * 60 + 45, 15 * 60 + 46, 15)] + [('preview', 15 * 60 + 47, 15 * 60 + 55, 120), ('close', 16 * 60 + 5, 17 * 60 + 30, 300)]
+        while True:
+            try:
+                n = dt.datetime.now(ET); nm = n.hour * 60 + n.minute
+                if n.weekday() < 5:
+                    for mode, lo, hi, gap in slots:
+                        key = (n.date(), mode, lo)
+                        if not (lo <= nm < hi) or key in done or time.time() - tries.get(key, 0) < gap: continue
+                        if mode == 'scan' and nm == lo and n.second < 25: continue            # give the feed ~25 s to print the closed bar
+                        tries[key] = time.time(); rc = call(mode)
+                        if rc != 3: done.add(key)
+                        if len(done) > 400: done = {k for k in done if k[0] == n.date()}
+            except Exception as e: log('tier A job error', str(e)[:120]); notify(f'\u26a0\ufe0f tier A job failed: {str(e)[:300]}')
+            time.sleep(5)
+    threading.Thread(target=loop, daemon=True).start(); log('tier A job on')
+
+
 def run_expmove():
     """Dec 22 2026 (Rey: "replace the neg gamma flips and add this small caps and large cap signals"): nightly refit of the expected-move models (expmove.py)
     that pick the flips for the expected-move channel (the old neg-gamma channel). Builds at start-up if the models are older than the last close, then
@@ -328,7 +362,7 @@ def main():
     setup(); webull_env(); log('screener worker up; args', ARGS)
     run_midsmall()
     if os.environ.get('RUN_BOT') == '1': run_bot()
-    run_site_push(); run_note_refresh(); run_gamma_job(); run_daily_small(); run_highprob(); run_cross_watch(); run_fast_watch(); run_expmove(); run_index_flow()
+    run_site_push(); run_note_refresh(); run_gamma_job(); run_daily_small(); run_highprob(); run_cross_watch(); run_fast_watch(); run_expmove(); run_index_flow(); run_tree()
     done, warned = None, None
     while True:
         now = dt.datetime.now(ET)

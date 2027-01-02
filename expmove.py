@@ -313,6 +313,8 @@ def chan():
 def post(text, files=(), reply_to=None):
     """post to the expected-move channel (the old neg-gamma channel). -> message id, True (webhook) or None"""
     import requests
+    if os.getenv('EXPMOVE_POSTS', '0') != '1':                                  # Jan 2 2027 (Rey: "delete the big trades replace it with this"): the channel runs TIER A now (tree_live.py); EXPMOVE_POSTS=1 brings these back
+        log('(expected-move posts retired: the channel runs tier A)', text.split('\n')[0]); return None
     ch, tok, hook = chan()
     if os.getenv('EXPMOVE_DRY') == '1' or not ((ch and tok) or hook): log('(not posted)', text.split('\n')[0]); return None
     files = [f for f in (files or []) if f and os.path.exists(f)]; fh = [open(f, 'rb') for f in files]

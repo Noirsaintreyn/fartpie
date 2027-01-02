@@ -994,6 +994,8 @@ def write_site_snapshot(rows, meta):
             except Exception: pass
         snap['outlook_archive'] = [arch[k] for k in sorted(arch, reverse=True)[:5]]
     except Exception as e: print(f'  ! site outlook archive: {str(e)[:80]}')
+    try: import tree_live as TREE; snap['tree'] = TREE.site_block()                  # Jan 2 2027 (Rey): tier A live history + backtest for the site
+    except Exception as e: print(f'  ! site tree: {str(e)[:80]}')
     tmp = f'{LIVE}/site_snapshot.json.tmp'; json.dump(snap, open(tmp, 'w')); os.replace(tmp, f'{LIVE}/site_snapshot.json')
 
 # ================================================================ cards
