@@ -8586,3 +8586,12 @@ Filters: entry price $0.50-$5.00; 20-day average dollar volume >= $500k.
 Baseline: ALL 1h bull flips on the same names with the same filters and exit.
 Measured (win rate first, then peak, then return): win, median peak, mean log return, share <= -6.44% and <= -20%, median hold; by year 2024 / 2025 / 2026. The 2019-21 split is impossible here.
 PASS: tier A (or A+B) beats the baseline on win rate AND mean log return in all three years.
+### 994 RESULTS (log xs/report_994.log): FAIL. The tree does NOT carry to sub-$5. The pullback (tier A) is the WORST thing to buy there.
+All 1h bull flips on 347 names (2024-02 .. 2026-12), win / median peak / mean log / share <= -6.44%:
+- Baseline 26% / +6.1% / +0.41% / 29% (n 6,879).
+- Tier A: 11% / +7.7% / -6.85% / 68% (n 82, 32 names). Tier B: 32% / +11.9% / +0.92% / 47% (n 877). A+B: 31% / +11.7% / +0.25%.
+By year, tier B tracks the small-cap tape: 2024 -1.57% (baseline +0.03%), 2025 +4.97% (+3.17%), 2026 -3.09% (-1.99%).
+Reading:
+- On sub-$5 a weekly-bull / daily-bear pullback is a broken stock, not a dip to buy. It matches 856b: sub-$5 = momentum, consumed moves keep running.
+- Tier B (4h extended, daily flip 28-87 sessions old) lifts win and peak but holds 2.8x longer with more big losses.
+Caveats: 1h entries (no 5m history), 3 years, survivorship of the h1 name set.

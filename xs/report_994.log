@@ -1,0 +1,13 @@
+994 THE TREE ON SUB-$5 (1h entries, $0.50-$5, $500k/day; exit X1 4h ladder + SPY daily), 2024-02-16 .. 2026-12-18
+  ALL 1h flips (baseline)  n  6879 (347 names) win  26% peak  +6.1% log +0.41% mean  +3.5% big6  29% big20   3% hold  45h
+  tier A                   n    82 ( 32 names) win  11% peak  +7.7% log -6.85% mean  -4.8% big6  68% big20   5% hold  83h
+  tier B                   n   877 (191 names) win  32% peak +11.9% log +0.92% mean  +4.9% big6  47% big20   4% hold 125h
+  tier A+B                 n   959 (197 names) win  31% peak +11.7% log +0.25% mean  +4.1% big6  49% big20   4% hold 120h
+  not tree                 n  5920 (344 names) win  26% peak  +5.5% log +0.44% mean  +3.4% big6  26% big20   2% hold  38h
+
+  by year (win / mean log / n):
+    2024: baseline 24% / +0.03% / 1764 | A 10% / -7.28% / 31 | A+B 24% / -2.36% / 223 | B 26% / -1.57% / 192
+    2025: baseline 31% / +3.17% / 2510 | A 25% / -0.53% / 20 | A+B 38% / +4.70% / 420 | B 38% / +4.97% / 400
+    2026: baseline 23% / -1.99% / 2605 | A 3% / -10.50% / 31 | A+B 26% / -3.82% / 316 | B 28% / -3.09% / 285
+
+PASS: tier A NO | tier A+B NO
