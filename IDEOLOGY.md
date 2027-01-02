@@ -8683,3 +8683,23 @@ Dropping B costs about 6 pts/yr at 6 slots (mostly 2019-21) but cuts max DD from
   "At the vector" (|dl| < 1 from the daily or 4h flip line) did NOT beat far entries in all 3 eras in any cell (daily 0/12, 4h 0/9). Inside tier A the opposite holds: 15m flips
   more than 1 daily ATR below the daily trigger made +6.4 / +0.7 / +7.5% vs +3.0 / -0.2 / +4.2% near it (deeper pullback, more room back to the daily trigger).
   So distance to the HIGHER-timeframe line is not the decision that carries the edge; the decision is the 15m flip itself, with the HTF states setting the side.
+
+## 997c (declared 2027-01-02): "in as the daily move starts" for the aligned and 1h-pullback cells
+- Rey: tier A works because "we're into moves as soon as they start". For the aligned cell (W+ D+ 4h+ 1h+) and the 1h pullback (W+ D+ 4h+ 1h-), split 15m flips by sessions since the
+  daily vector's bull flip: 0-5, 6-10, 11-20, 21-60, >60. Rule fixed now: EARLY = daily flip within the last 10 sessions.
+- Pass: EARLY beats the rest of its cell on mean log in all 3 eras, and the EARLY book (4 slots) has a higher Sharpe than the whole cell's book. Then 50/50 with tier A by era.
+- 997c RESULT: FAIL as declared (EARLY <= 10 sessions does not beat the rest in every era in either cell). The aligned EARLY book did make +25.4%/yr, Sharpe 1.16
+  (+24.0 | +31.7 | +15.7 by era, corr 0.44 with tier A), but with a -41% drawdown; 50/50 with tier A: +27.4% / -25% / 1.52 vs tier A +28.1% / -18% / 1.45 (wins 22-24 +21.6 vs +10.9).
+  The clean pattern is at the other end: flips more than 60 sessions into the daily trend are the weakest bucket of the aligned cell in all 3 eras (+0.77 / -0.13 / +0.80% vs
+  +1.2-4.9% for the younger buckets) and weak in the 1h-pullback cell too. "Late" means late in TIME (an old daily trend), not far in distance. This was seen in 997c's table,
+  so 997d is a follow-up on the same data, not an out-of-sample test.
+## 997d (declared 2027-01-02, post-hoc from 997c): trend sleeve = W+ D+ 4h+ with a 15m bull flip (1h either side), daily bull flip at most 60 sessions old
+- Books: the sleeve alone (4 slots); 50/50 with tier A (separate capital); one shared 8-slot book (tier A first when both fire on the same bar). By era. Same exits as 997.
+- 997d RESULT: the trend sleeve's trades are positive every era (+2.24 / +2.02 / +1.26% log, 1,140 flips/yr, 39% win), but its 4-slot book is a lottery over which of ~1,100
+  signals fill the slots: +38.4 | +12.7 | -8.2% by era (all +16.5% / -30% / 0.82, corr 0.39). 50/50 with tier A: +36.5 | +12.6 | +19.7 (all +22.9% / -20% / 1.32): better than tier A
+  in 19-21 and 22-24 on CAGR and Sharpe, much worse in 25-26. Shared slots are worse. No improvement over tier A alone yet.
+## 997e (declared 2027-01-02): the same trend sleeve with more, smaller slots (10 and 20), so the book earns the cell's average instead of slot luck. Same by-era report and 50/50.
+- 997e RESULT: more slots turn the trend sleeve from a lottery into its average. 20 slots (5% each, ~127 trades/yr): +27.7 | +14.8 | +8.7% by era, all +18.3% / -21% / 1.22
+  (QQQ +21.9% / -36% / 0.95), corr 0.57 with tier A. 50/50 tier A + trend-20: +30.8 | +13.2 | +29.9, all +23.5% / -16% / 1.52 vs tier A alone +28.1% / -18% / 1.45.
+  Against the 997 rule it wins only 22-24 on both CAGR and Sharpe (19-21: Sharpe up, CAGR down; 25-26: both down), so it is NOT adopted by the declared bar. What it buys:
+  higher Sharpe, smaller drawdown, positive every era, and less reliance on tier A's 2025-26 run (87% of 2026 from the 29 names added in 981). Rey's call.
