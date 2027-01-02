@@ -8423,3 +8423,18 @@ Tests:
   - entry times vs Rey's;
   - the combined book (1 contract each, and with his leg scaled to Rey's daily vol per trade day): total, max drawdown, return / |DD|, worst month.
 PAIRS WELL = daily correlation < 0.2 AND he makes money on chop days (where Rey loses) AND the combined return / |DD| beats Rey alone at both sizes, in 2018-21 AND 2022+.
+### 987 RESULTS (log xs/report_987.log): does NOT pair well. It is uncorrelated but too weak, and it doesn't earn on Rey's chop days.
+(1) Fills look real: 99% of entries and 98% of exits sit inside our unadjusted NQ 5m bar ranges (3 trades outside).
+(2) Standalone: 198 long trades (about 25 a year; this is his Algo 4).
+- Exits: target 53%, stop 25%, zone break 22%. Hold median 7 min.
+- Net (his cost): win 52%, +3.9 pts/trade, t 1.4, R +0.11, +772 pts in 8 years. Train +4.4 / test +3.7 pts; 2023-24 only +1.5 pts.
+- In-sample by his own note.
+(3) Pairing:
+- Daily correlation -0.008 (all days), -0.023 (his trade days). Rey loses on 59% of his losing days vs 51% base.
+- Day types: trend +6.3 pts (win 55%), chop -3.5 pts (win 41%), other +4.9. It does NOT make money where Rey loses.
+- Entries: 68% at 09:30-10:05, Rey's busiest window.
+- Combined ret/|DD|:
+  - 2018-21: Rey 16.9; +his x1 17.8; +his x4.4 14.6.
+  - 2022+: Rey 21.4; +his x1 21.0; +his x4.4 18.9.
+  - At 1 contract it barely moves the book; sized up it dilutes, because its edge per unit of risk is far below the stack's.
+Swap note: the shared code cannot make new signals without his private volatility forecast. inputs.csv holds only the historical daily zone distances.

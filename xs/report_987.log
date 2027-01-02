@@ -1,0 +1,31 @@
+987 PAIRING: friend's NQ Zone Long MA20 vs Rey's NQ prop stack
+
+(1) FILL CHECK vs our unadjusted NQ 5m bars
+  entries inside the 5m bar range: 99% (checked 198 of 198); exits: 98% (198)
+  outside: 2022-06-13 e1 x0; 2022-12-12 e0 x0; 2025-03-18 e0 x0
+
+(2) STANDALONE: 198 long trades, 2018-02-05 to 2025-12-31 (about 25 a year)
+  exits: target 53%, stop 25%, zone break 22%, time 1%; hold median 7 min (mean 13)
+  his cost (0.000134 x entry): win 52%, mean +3.9 pts, median +7.6, total +772 pts, t 1.4
+  our 1 pt cost: win 53%, mean +4.7 pts, median +7.6, total +927 pts, t 1.7
+  net R mean +0.11 (median +0.22); avg stop distance 34.3 pts, avg target distance 42.6 pts
+    test 18+22+: n 146 win 51% mean +3.7 pts R +0.10
+    train 19-21: n 52 win 56% mean +4.4 pts R +0.14
+    eras: 2018-19 n 47 win 62% +4.9 pts R +0.17 | 2020-21 n 37 win 54% +5.0 pts R +0.16 | 2022 n 46 win 46% +2.9 pts R +0.08 | 2023-24 n 42 win 48% +1.5 pts R +0.03 | 2025-26 n 26 win 50% +6.1 pts R +0.13
+
+(3) PAIRING (2062 days; he trades on 198 of them)
+  daily correlation, all days: -0.008; on his trade days: -0.023
+  Rey's day when he LOSES: mean +18.1 pts, Rey also loses 59% (n 95); when he WINS: mean +46.1, Rey loses 55%; Rey loses on 51% of all days (mean +24.1)
+  by Rey's day types (his net pts on his trade days / Rey's pts those days):
+    trend (closes near extreme)  his trades  96: win 55%, +6.3 pts (+2.6% of ADR) | Rey +92.7 pts
+    chop (closes near the open)  his trades  39: win 41%, -3.5 pts (-0.2% of ADR) | Rey -37.0 pts
+    other                        his trades  63: win 54%, +4.9 pts (+2.4% of ADR) | Rey -15.7 pts
+    by range: low range: his +1.5 pts (n 54) | mid: his +7.4 pts (n 65) | high range: his +2.7 pts (n 79)
+  his entry times (ET): 09:30-10:05: 68% | 10:05-12:00: 23% | 12:00-16:00: 9% (Rey: 26% / 26% / 22%, plus 27% overnight legs)
+
+  COMBINED BOOK (additive points; his leg at 1 contract, and scaled x4.4 so a trade day's swing matches Rey's daily swing)
+    2018-21: Rey alone total +16,255 maxDD -961 ret/|DD| 16.9 worst month -428 | +his x1 ret/|DD| 17.8 (DD -935) | +his x4.4 total +18,081 maxDD -1,239 ret/|DD| 14.6 worst month -537
+    2022+: Rey alone total +33,522 maxDD -1,567 ret/|DD| 21.4 worst month -618 | +his x1 ret/|DD| 21.0 (DD -1,612) | +his x4.4 total +35,078 maxDD -1,852 ret/|DD| 18.9 worst month -818
+    all: Rey alone total +49,777 maxDD -1,567 ret/|DD| 31.8 worst month -618 | +his x1 ret/|DD| 31.4 (DD -1,612) | +his x4.4 total +53,160 maxDD -1,852 ret/|DD| 28.7 worst month -818
+
+PAIRS WELL: corr<0.2 YES | makes money on chop NO | combined ret/|DD| better at both sizes in 2018-21 NO and 2022+ NO -> NO
