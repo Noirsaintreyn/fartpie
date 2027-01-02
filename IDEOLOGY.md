@@ -8615,3 +8615,5 @@ Books, CAGR / max DD / Sharpe:
 - 2022+: A only (6) +19.8% / -15.6% / 1.20; A only (4) +26.7% / -18.0% / 1.34; A+B +21.7% / -25.0% / 1.00.
 - Full: A (6) +21.6% / -16.0% / 1.35; A (4) +28.0% / -18.0% / 1.45; A+B +27.7% / -25.0% / 1.23.
 Dropping B costs about 6 pts/yr at 6 slots (mostly 2019-21) but cuts max DD from -25% to -16% and raises Sharpe in both windows. Tier A alone uses 3.6 of 6 slots; at 4 slots it matches the A+B return with a smaller DD.
+
+## SAVED (Jan 2 2027, Rey: "yea lets do tier a only"): tier A only, 15m entries, 4 slots, no ratio filter, exit = 4h vector + SPY daily. Tier B dropped. It goes live in the old big-trades (expected-move) channel, with the site history and backtest tabs.
