@@ -8646,3 +8646,5 @@ Dropping B costs about 6 pts/yr at 6 slots (mostly 2019-21) but cuts max DD from
   730-day start agree 100% with the full history. It is the feed: bars differ by a median 0.003 ATR, but the vector sits on a threshold, so 2-3% of states differ and the 4-state
   tier A conjunction matches only 94 of 129 signals (73%), with 23 Yahoo-only. The difference is noise, not edge: per trade (4h exit) the Yahoo set made +6.3% log vs research +4.7%;
   research-only signals -1.9% (n 35), Yahoo-only +3.0% (n 23). Live trades will not match the backtest trade for trade (expect ~1 in 4 to differ); the expectation carries.
+- 996e RESULT: live engine exits land on the same bar as research exit_new for 184/185 tier A trades 2025 - Aug 2026 (research stamps bars by start, live by end); the other one is still open at the end of research data. Mean return identical (+8.9- 996e RESULT: live engine exits land on the same bar as research exit_new for 184/185 tier A trades 2025 - Aug 2026 (research stamps bars by start, live by end);
+  the other is still open at the end of research data. Mean return identical (+8.9%).
