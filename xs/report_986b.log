@@ -1,0 +1,15 @@
+Rey NQ prop stack (895 NOW set: M1, MEAM-V15, MEPM-V15, NZ, ON+, ON-, R1, RA, RULES, S1, TOM-V15, V15a)
+  7700 trades, 2018-02-01 to 2026-01-30; trading days 2061 of 2062 (100%); avg +24.14 pts/day (1 contract per trade)
+  per model: M1 n 1106 +7.8 | MEAM-V15 n 18 +8.2 | MEPM-V15 n 16 +83.3 | NZ n 1979 +4.7 | ON+ n 739 +4.8 | ON- n 1314 +2.5 | R1 n 141 +6.5 | RA n 323 +11.2 | RULES n 1088 +2.5 | S1 n 221 +25.2 | TOM-V15 n 71 +26.6 | V15a n 684 +13.0
+  long share (models that record direction): 49% of 3312
+  entry time (ET): overnight legs-: 27% | <09:30-09:30: 0% | 09:30-10:05: 26% | 10:05-12:00: 26% | 12:00-16:00: 22% | 16:00+-: 0%
+
+DAY TYPE (NQ RTH): mean points/day and % of ADR
+  closes near its extreme (trend)    days  941: +64.39 pts/day, +30.39% of ADR, win days 55%
+  closes near the open (chop)        days  383: -26.85 pts/day, -15.97% of ADR, win days 34%
+  other                              days  738:  -0.72 pts/day, +0.43% of ADR, win days 48%
+  by range vs ADR: low range +0.08 pts (-2.04% ADR) | mid -7.81 pts (-4.53% ADR) | high range +80.19 pts (+39.76% ADR)
+  2018-21: trend +28.99% ADR | chop -18.74% ADR
+  2022+: trend +31.69% ADR | chop -13.00% ADR
+
+saved /home/claude/data986b/rey_nq_daily_pnl.csv (2062 rows, columns date, points)

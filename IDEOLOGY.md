@@ -8389,3 +8389,11 @@ Recent years are weaker on stocks:
 - Closed monthly flips since 2018 are nearly all losers (0-10%), because the winners are still open.
 Bear flips as shorts lose at every timeframe (win: weekly 11-14%, monthly 0-5%). Bear = not long.
 Now: NDX / QQQ weekly bear since the week of Nov 16 (flips bull at 28,435 / 693.2); S&P / SPY weekly bull since Apr 13; every monthly vector bull since 2009.
+
+## 986b (Jan 1 2027): Rey's NQ prop stack as a daily P&L file + day-type profile, for a friend's pairing check (descriptive). DECLARED BEFORE RESULTS
+Rey's friend sent his 5-algo portfolio profile: it wins on trend days with a big range and loses on chop; daily correlations 0.24 or lower.
+Built: the 895 NOW set (10 models + 3 flow legs), 1 NQ contract per trade after the 1 pt cost, summed by day (date, points), Feb 2018 - Jan 2026.
+Profile on the same day types:
+- NQ RTH close near its extreme (top or bottom 20% of the range), vs near the open (|close - open| <= 20% of the range; checked first, so the buckets don't overlap);
+- range vs ADR terciles; entry-time buckets, with the overnight legs (ON+ / ON-) separate.
+The correlation itself needs the friend's daily file (not received yet).
