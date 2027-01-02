@@ -8595,3 +8595,6 @@ Reading:
 - On sub-$5 a weekly-bull / daily-bear pullback is a broken stock, not a dip to buy. It matches 856b: sub-$5 = momentum, consumed moves keep running.
 - Tier B (4h extended, daily flip 28-87 sessions old) lifts win and peak but holds 2.8x longer with more big losses.
 Caveats: 1h entries (no 5m history), 3 years, survivorship of the h1 name set.
+
+## SAVED (Jan 2 2027, Rey: "current saved model should be no ratio"): the tree model spec is now in SAVED_MODEL_TREE.md.
+Universe: NO options-ratio filter, the broad large-cap list (86 names now), per 993. Tiers, entry and the adopted exit are as above. Research model, not wired live. The live screener's >= 1.5 ratio rule is untouched.
