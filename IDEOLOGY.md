@@ -8541,3 +8541,10 @@ Covers:
 Cuts: the daily vector also bear (MTF aligned) vs not; years 2020 / 2022 / 2023 (the only weekly-bear years in the file).
 Caution: the target idea came from seeing 991's peaks, so it is data-snooped.
 PASS: a cover variant under weekly bear has mean pts > 0 after cost in BOTH 2022 and 2023 (and 2020 if n >= 20), and beats the same variant under weekly bull in both years.
+### 992 RESULTS (log xs/report_992.log): FAIL. NQ 5m shorts lose under a weekly bear with every cover; daily-bear alignment makes them WORSE.
+Weekly bear, n 1,019 (median 5m ATR 6.2 pts, median peak 1.96 ATR), mean pts after 1 pt cost:
+- V0 -3.8 (win 22%), T1 -2.0 (win 66%), T2 -3.6 (50%), T3 -4.5 (39%).
+- Daily also bear: V0 -5.0 / T1 -2.5. Daily bull: V0 -2.3 / T1 -1.3.
+- By year, T1: 2020 -1.5, 2022 -2.1, 2023 -1.8. V0 ranges from 2022 -1.2 to 2023 -8.0.
+- Weekly bull: V0 -2.0, T1 -1.5. The weekly state does not help at 5m.
+Reading: 5m moves (about 6 pts ATR) are the size of the cost; T1's 66% win is gross about breakeven. Going down in timeframe is the wrong direction. The only lead in 991/992 remains NQ 4h under weekly bear (n 17).
