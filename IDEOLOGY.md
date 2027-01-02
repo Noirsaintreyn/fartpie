@@ -8517,3 +8517,16 @@ Measured (win rate first, then peak, then return): win rate, median peak (best e
 Split train 2019-21 / test 2018 + 2022+ and eras; weekly-bull bear flips as the control.
 PASS per LTF: under weekly bear, mean short return after costs > 0 in BOTH train and test, and better than the same flips under weekly bull in both.
 The model is worth building if NQ passes on >= 2 of 4 LTFs and NDX daily is positive in >= 3 of 4 eras (pre-2000, 2000-09, 2010-17, 2018-26).
+### 991 RESULTS (log xs/report_991.log): FAIL. Under a weekly bear, LTF bear-flip shorts are about breakeven, not an edge. They are clearly better than shorting under a weekly bull, which loses.
+Sample note: in the NQ file (2014 - Jan 2026) the weekly vector was bear only in 2020 (3 weeks) and 2022-23 (66 weeks). Train 2019-21 has almost none, so the split test is thin. The vector is slow on indexes: NDX has about 2.8 daily bear flips a year.
+Shorts under weekly bear vs weekly bull (win / median peak / mean return):
+- NQ 15m: 27% / 0.53% (2.2 ATR) / -0.07% (n 328) vs 23% / 0.29% / -0.04% (n 2,550).
+- NQ 1h: 29% / 1.60% (3.2 ATR) / -0.00% (n 73) vs 23% / -0.15%.
+- NQ 4h: 41% / 2.82% / +0.19% (n 17; 2022+ +0.63%, n 15) vs 18% / -0.68%.
+- NQ daily: 33% / -0.50% (n 6) vs 4% / -3.55% (n 23).
+- NDX daily: 19% / -0.54% (n 16) vs 14% / -1.65%. S&P daily: 32% / -0.26% (n 25) vs 16% / -1.71%. QQQ daily: 42%, mean +6.28% but median -2.47% (n 12; all from 2000-09) vs 11% / -1.90%.
+Reading:
+- The weekly bear state lifts the short win rate by 4-23 points and moves the mean from losing to about flat.
+- The moves DO run (median peak 2-3 LTF ATR), but the vector exit gives them back, so the cover rule is the weak part.
+- NQ 4h under weekly bear is the only positive cell (n 17) - a lead, not an edge.
+- Consistent with 986 (bear flips as shorts lose) and the 983 bimodality.

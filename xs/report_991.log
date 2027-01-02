@@ -1,0 +1,57 @@
+991 SHORT LTF VECTOR BEAR FLIPS (short at the flip close, cover at the flip-back close), split by the weekly vector (last completed week)
+
+=== NQ 15m (2014-2026) ===
+  weekly bear: n   328 win  27% peak 0.53% (2.19 ATR) mean -0.07% median -0.34% hold  22 bars
+  weekly bull: n  2550 win  23% peak 0.29% (2.34 ATR) mean -0.04% median -0.21% hold  23 bars
+    train: under weekly bear -1.06% (win 12%, n 16) vs weekly bull -0.04% (win 23%, n 706) no
+    test : under weekly bear -0.02% (win 28%, n 312) vs weekly bull -0.01% (win 24%, n 961) no
+    eras (weekly bear, mean / win / n): 2018-26 -0.07% / 27% / 328
+    NQ points per short under weekly bear: mean -4.2 pts after 1 pt cost (median -42.1)
+
+=== NQ 1h (2014-2026) ===
+  weekly bear: n    73 win  29% peak 1.60% (3.19 ATR) mean -0.00% median -0.57% hold  42 bars
+  weekly bull: n   549 win  23% peak 0.59% (2.31 ATR) mean -0.15% median -0.53% hold  26 bars
+    train: under weekly bear +nan% (win nan%, n 0) vs weekly bull -0.34% (win 19%, n 166) no
+    test : under weekly bear -0.00% (win 29%, n 73) vs weekly bull +0.00% (win 26%, n 198) no
+    eras (weekly bear, mean / win / n): 2018-26 -0.00% / 29% / 73
+    NQ points per short under weekly bear: mean +3.3 pts after 1 pt cost (median -71.5)
+
+=== NQ 4h (2014-2026) ===
+  weekly bear: n    17 win  41% peak 2.82% (2.31 ATR) mean +0.19% median -1.91% hold  34 bars
+  weekly bull: n   152 win  18% peak 1.30% (2.19 ATR) mean -0.68% median -1.20% hold  24 bars
+    train: under weekly bear -3.09% (win 0%, n 2) vs weekly bull -0.59% (win 18%, n 34) no
+    test : under weekly bear +0.63% (win 47%, n 15) vs weekly bull -0.72% (win 21%, n 67) OK
+    eras (weekly bear, mean / win / n): 2018-26 +0.19% / 41% / 17
+    NQ points per short under weekly bear: mean +70.9 pts after 1 pt cost (median -223.0)
+
+=== NQ daily (2014-2025) ===
+  weekly bear: n     6 win  33% peak 3.19% (1.18 ATR) mean -0.50% median -3.16% hold  13 bars
+  weekly bull: n    23 win   4% peak 2.26% (1.25 ATR) mean -3.55% median -3.89% hold   7 bars
+    train: under weekly bear +nan% (win nan%, n 0) vs weekly bull -4.39% (win 0%, n 4) no
+    test : under weekly bear -0.50% (win 33%, n 6) vs weekly bull -3.75% (win 11%, n 9) no
+    eras (weekly bear, mean / win / n): 2018-26 -0.50% / 33% / 6
+    NQ points per short under weekly bear: mean -20.8 pts after 1 pt cost (median -371.9)
+
+=== NDX daily (1986-2026) ===
+  weekly bear: n    16 win  19% peak 1.54% (0.61 ATR) mean -0.54% median -3.43% hold   8 bars
+  weekly bull: n    96 win  14% peak 2.25% (1.35 ATR) mean -1.65% median -3.04% hold  10 bars
+    train: under weekly bear +nan% (win nan%, n 0) vs weekly bull -3.50% (win 0%, n 7) no
+    test : under weekly bear -0.51% (win 33%, n 6) vs weekly bull -2.78% (win 17%, n 12) no
+    eras (weekly bear, mean / win / n): pre-2000 -6.00% / 0% / 5 ; 2000-09 +4.88% / 20% / 5 ; 2018-26 -0.51% / 33% / 6
+
+=== S&P daily (1971-2026) ===
+  weekly bear: n    25 win  32% peak 3.35% (2.14 ATR) mean -0.26% median -2.72% hold  30 bars
+  weekly bull: n   121 win  16% peak 2.44% (2.02 ATR) mean -1.71% median -2.23% hold  18 bars
+    train: under weekly bear +nan% (win nan%, n 0) vs weekly bull -1.96% (win 17%, n 6) no
+    test : under weekly bear +nan% (win nan%, n 0) vs weekly bull -1.64% (win 14%, n 14) no
+    eras (weekly bear, mean / win / n): pre-2000 -3.04% / 17% / 12 ; 2000-09 +6.53% / 75% / 8 ; 2010-17 -4.44% / 0% / 5
+
+=== QQQ daily (2000-2026) ===
+  weekly bear: n    12 win  42% peak 14.82% (4.25 ATR) mean +6.28% median -2.47% hold  33 bars
+  weekly bull: n    66 win  11% peak 2.22% (1.30 ATR) mean -1.90% median -2.76% hold   7 bars
+    train: under weekly bear +nan% (win nan%, n 0) vs weekly bull -3.76% (win 0%, n 7) no
+    test : under weekly bear -0.30% (win 33%, n 6) vs weekly bull -2.69% (win 15%, n 13) no
+    eras (weekly bear, mean / win / n): 2000-09 +12.85% / 50% / 6 ; 2018-26 -0.30% / 33% / 6
+
+PASS per LTF: {'NQ 15m': np.False_, 'NQ 1h': np.False_, 'NQ 4h': np.False_, 'NQ daily': np.False_, 'NDX daily': np.False_, 'S&P daily': False, 'QQQ daily': np.False_}
+NQ LTFs passing: 0 of 4; NDX daily eras positive under weekly bear: 1 of 3 -> MODEL NO
