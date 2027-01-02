@@ -8504,3 +8504,16 @@ Tier A books (CAGR / max DD / Sharpe):
 A+B: no variant beats the base Sharpe in both windows.
 Reading: BE after zone 1 and taking thirds caps the trades that make the book (tier A payoff 3.7). Wider zones (s=2) and keeping a runner hurt least; tighter zones hurt most.
 BE / RATCHET barely matter. The 3TP-vs-RUNNER choice matters more in 2022+ (the runner helps).
+
+## Report 991 (Jan 2 2027): SHORTING lower-timeframe vector BEAR FLIPS while the WEEKLY vector is bear. DECLARED BEFORE RESULTS
+Rey: "Shorts under weekly vector and its vector flips while under weekly vector, not just after the vector close". The Iran strikes (Jan 1-2) put his bear case in play; NQ / QQQ weekly has been bear since Nov 16.
+Trades:
+- Short every LTF vector bear flip at the flip bar's close. Cover at the close of the bar that flips the LTF vector back bull (vector exit only).
+- Split by the weekly vector state at the last COMPLETED week before the flip (bear vs bull).
+Universes:
+- NQ futures (5m file, 24h, 2014 - Jan 2026): LTF 15m / 1h / 4h / daily; bars anchored at the 18:00 futures day; weekly = futures week. 1 pt cost.
+- Nasdaq-100 / S&P 500 / QQQ daily flips under their weekly vector (daily bars; NDX 1985+, S&P 1970+). 0.02% cost.
+Measured (win rate first, then peak, then return): win rate, median peak (best excursion before the cover, in % and LTF ATR), mean / median return, hold.
+Split train 2019-21 / test 2018 + 2022+ and eras; weekly-bull bear flips as the control.
+PASS per LTF: under weekly bear, mean short return after costs > 0 in BOTH train and test, and better than the same flips under weekly bull in both.
+The model is worth building if NQ passes on >= 2 of 4 LTFs and NDX daily is positive in >= 3 of 4 eras (pre-2000, 2000-09, 2010-17, 2018-26).
