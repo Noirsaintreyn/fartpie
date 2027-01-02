@@ -8569,3 +8569,20 @@ The 22 names missing from the live ratio file are low-options names: ADI, CSCO, 
 Per trade, higher-ratio names look better (tier A >= 2.5: win 53%, log +6.56%; < 1: about +0.5%). But that is hindsight: today's high-ratio list is full of recent winners (PLTR, CVNA, NVDA, AVGO, MU), and the ratios are not point-in-time.
 Decision: for the tree, drop the ratio filter and use a broad liquid large-cap list (the 86 now; larger once tested). A point-in-time ratio test needs the Mac's ThetaData option volume.
 The live large-cap screener's >= 1.5 cut is a separate live rule and is unchanged.
+
+## Report 994 (Jan 2 2027): does the TREE (tier A / B) work on SUB-$5 stocks? DECLARED BEFORE RESULTS
+Rey: "Does it work on sub 5".
+Data: the sub-$5 hourly set (data833/h1.pkl: 449 names, Jan 2024 - Dec 2026, 60m RTH bars) plus their daily bars (data772 / data808). No 5m history exists for these names, so entries are 1h vector bull flips.
+- 4h bars from the 1h (09:30-13:30, 13:30-16:00). D and W from the daily bars.
+- Every higher-timeframe state is read at the last COMPLETED bar before the 1h flip bar closes; for D and W that is the previous day / week.
+Tiers:
+- A = W bull, D bear, 4h bull (1h just flipped bull).
+- B = not A, dl_4h > 0.34 and since_D in (3.38, 4.48] (same definitions as the large-cap tree).
+Exit: X1 adapted to 1h entries.
+- If the 4h is bull, exit at the close of the first 4h bar that flips bear.
+- Before the 4h aligns, exit on the 1h flip-back.
+- Plus the SPY daily bear-flip exit (the adopted exit).
+Filters: entry price $0.50-$5.00; 20-day average dollar volume >= $500k.
+Baseline: ALL 1h bull flips on the same names with the same filters and exit.
+Measured (win rate first, then peak, then return): win, median peak, mean log return, share <= -6.44% and <= -20%, median hold; by year 2024 / 2025 / 2026. The 2019-21 split is impossible here.
+PASS: tier A (or A+B) beats the baseline on win rate AND mean log return in all three years.
