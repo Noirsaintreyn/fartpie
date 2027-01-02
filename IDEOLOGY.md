@@ -8409,3 +8409,17 @@ At 10% yearly vol (fixed size), Feb 2018 - Jan 2026:
 - Since 2024: +69.3%, Sharpe 2.5, 20 of 25 months positive.
 Other cuts: FOMC days and first Fridays slightly better than other days; the high-vol regime is best.
 The friend's worst windows: Jan-Feb 2022 (-6.9%) and Mar 2025 (-4.6%). These are the SAME two stretches as Rey's top drawdowns (Mar 2025 -5.7%, Jan 2022 -4.3%).
+
+## Report 987 (Jan 1 2027): PAIRING TEST, the friend's "NQ Zone Long MA20" vs Rey's NQ prop stack. DECLARED BEFORE RESULTS
+What was shared (Rey's Downloads): README, model.py, inputs.csv (daily zone distance + MA20 flag; the friend keeps his volatility forecast private), trades.csv (198 long trades, Feb 2018 - Jan 2026, gross points per contract).
+- His model.py is read, not run (third-party code; it also needs 1-min bars).
+Tests:
+(1) Fill check: each entry / exit price against our NQ 5m bar covering that minute (inside the bar's high-low, allowing for a roll offset if our series is adjusted).
+(2) Standalone: net points per contract under his cost (0.000134 x entry per round trip) and under our 1 pt cost; win rate, R, train 2019-21 / test 2018 + 2022+, eras.
+(3) Pairing with Rey's daily file (986b):
+  - daily correlation on all days and on his trade days;
+  - how often his losing days are also Rey losing days;
+  - his result by Rey's day types (trend / chop / range tercile);
+  - entry times vs Rey's;
+  - the combined book (1 contract each, and with his leg scaled to Rey's daily vol per trade day): total, max drawdown, return / |DD|, worst month.
+PAIRS WELL = daily correlation < 0.2 AND he makes money on chop days (where Rey loses) AND the combined return / |DD| beats Rey alone at both sizes, in 2018-21 AND 2022+.
