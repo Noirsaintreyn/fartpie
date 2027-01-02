@@ -8548,3 +8548,14 @@ Weekly bear, n 1,019 (median 5m ATR 6.2 pts, median peak 1.96 ATR), mean pts aft
 - By year, T1: 2020 -1.5, 2022 -2.1, 2023 -1.8. V0 ranges from 2022 -1.2 to 2023 -8.0.
 - Weekly bull: V0 -2.0, T1 -1.5. The weekly state does not help at 5m.
 Reading: 5m moves (about 6 pts ATR) are the size of the cost; T1's 66% win is gross about breakeven. Going down in timeframe is the wrong direction. The only lead in 991/992 remains NQ 4h under weekly bear (n 17).
+
+## Report 993 (Jan 2 2027): the tree's universe set by an OPTIONS-RATIO cut instead of the fixed list. DECLARED BEFORE RESULTS
+Rey: "For the tier a tier b, since a bigger universe helps, lets just change options ratio".
+Ratio = contracts x 100 / share volume, the 252-day median (the live screener's rule).
+- Live: >= 1.5 since Oct 22 2026 (>= 2.5 before).
+- Today's ratios (live_data/optvol_ratio_live.csv, 167 S&P names, Jul 2025 - Oct 2026): >= 2.5 gives 21 names, >= 1.5 38, >= 1.0 63, >= 0.75 83, >= 0.5 120.
+Test on the 86-name tree set (t981: 15m entries, tier A + B, exit X1 + SPY daily; 64 of the 86 have a ratio):
+- per-trade win / peak / log / big-loss by ratio bucket (< 0.75, 0.75-1, 1-1.5, 1.5-2.5, >= 2.5, no ratio);
+- 980-rule books (6 slots) for universes >= 2.5 / >= 1.5 / >= 1.0 / >= 0.75 / all 64 with a ratio / all 86: CAGR, max DD, Sharpe, Calmar, for tier A and A+B.
+CAVEAT, stated up front: the ratios are 2025-26 values applied to 2018-26 trades. Not point-in-time: names that only recently became options-heavy (PLTR, HOOD, APP, COIN) are counted as high-ratio all along. A clean point-in-time test needs the Mac's ThetaData option-volume history.
+Decision rule: recommend the lowest cut whose tier A book keeps Sharpe within 0.1 of the best cut while giving more names. No pass / fail, because this is a universe choice.
