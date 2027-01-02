@@ -1,0 +1,19 @@
+EXT  5m bear: n   9181, median bars to flip-back 22 | touch % at [0.5, 1.0, 1.5, 2.0, 3.0] ATR: 79 / 67 / 58 / 51 / 41 | train 80/67/58/52/42 | test 80/67/59/51/41
+EXT  5m bull: n   9181, median bars to flip-back 25 | touch % at [0.5, 1.0, 1.5, 2.0, 3.0] ATR: 80 / 67 / 58 / 51 / 41 | train 81/67/59/52/42 | test 80/68/59/52/41
+EXT 15m bear: n   3028, median bars to flip-back 23 | touch % at [0.5, 1.0, 1.5, 2.0, 3.0] ATR: 81 / 69 / 61 / 54 / 44 | train 81/70/60/54/44 | test 82/70/61/54/45
+EXT 15m bull: n   3029, median bars to flip-back 26 | touch % at [0.5, 1.0, 1.5, 2.0, 3.0] ATR: 81 / 69 / 61 / 55 / 44 | train 82/71/64/58/48 | test 80/68/59/53/43
+EXT 60m bear: n    663, median bars to flip-back 27 | touch % at [0.5, 1.0, 1.5, 2.0, 3.0] ATR: 83 / 72 / 63 / 56 / 43 | train 81/70/63/53/43 | test 86/76/68/61/47
+EXT 60m bull: n    664, median bars to flip-back 39 | touch % at [0.5, 1.0, 1.5, 2.0, 3.0] ATR: 85 / 73 / 66 / 60 / 49 | train 86/73/66/62/51 | test 86/73/67/62/50
+RTH  5m bear: n   2581, median bars to flip-back 20 | touch % at [0.5, 1.0, 1.5, 2.0, 3.0] ATR: 77 / 65 / 56 / 49 / 39 | train 77/65/55/48/37 | test 80/68/59/52/41
+RTH  5m bull: n   2582, median bars to flip-back 25 | touch % at [0.5, 1.0, 1.5, 2.0, 3.0] ATR: 79 / 66 / 57 / 50 / 41 | train 78/64/56/50/40 | test 78/66/57/51/41
+RTH 15m bear: n    834, median bars to flip-back 25 | touch % at [0.5, 1.0, 1.5, 2.0, 3.0] ATR: 83 / 69 / 58 / 53 / 44 | train 84/74/62/53/43 | test 82/68/58/53/44
+RTH 15m bull: n    835, median bars to flip-back 28 | touch % at [0.5, 1.0, 1.5, 2.0, 3.0] ATR: 81 / 69 / 61 / 54 / 44 | train 78/68/62/55/46 | test 82/68/60/53/44
+RTH 60m bear: n    227, median bars to flip-back 18 | touch % at [0.5, 1.0, 1.5, 2.0, 3.0] ATR: 82 / 68 / 57 / 50 / 40 | train 77/54/40/35/29 | test 84/72/62/54/43
+RTH 60m bull: n    227, median bars to flip-back 28 | touch % at [0.5, 1.0, 1.5, 2.0, 3.0] ATR: 79 / 71 / 59 / 56 / 47 | train 75/73/62/60/52 | test 84/73/60/58/49
+OVN  5m bear: n   6679, median bars to flip-back 20 | touch % at [0.5, 1.0, 1.5, 2.0, 3.0] ATR: 76 / 63 / 54 / 47 / 38 | train 78/64/55/49/38 | test 77/64/55/48/38
+OVN  5m bull: n   6679, median bars to flip-back 25 | touch % at [0.5, 1.0, 1.5, 2.0, 3.0] ATR: 78 / 65 / 56 / 49 / 40 | train 79/65/55/48/39 | test 79/67/56/49/40
+OVN 15m bear: n   2393, median bars to flip-back 19 | touch % at [0.5, 1.0, 1.5, 2.0, 3.0] ATR: 75 / 61 / 52 / 45 / 35 | train 76/63/53/46/35 | test 75/62/52/44/36
+OVN 15m bull: n   2393, median bars to flip-back 24 | touch % at [0.5, 1.0, 1.5, 2.0, 3.0] ATR: 76 / 64 / 56 / 50 / 40 | train 78/66/60/52/44 | test 75/62/53/46/38
+OVN 60m bear: n    663, median bars to flip-back 14 | touch % at [0.5, 1.0, 1.5, 2.0, 3.0] ATR: 73 / 59 / 50 / 43 / 34 | train 73/59/51/45/35 | test 73/61/51/45/35
+OVN 60m bull: n    663, median bars to flip-back 19 | touch % at [0.5, 1.0, 1.5, 2.0, 3.0] ATR: 74 / 63 / 57 / 52 / 44 | train 74/68/60/56/48 | test 72/60/53/49/41
+{"EXT": {"5": {"bear": [79, 67, 58, 51, 41], "bull": [80, 67, 58, 51, 41]}, "15": {"bear": [81, 69, 61, 54, 44], "bull": [81, 69, 61, 55, 44]}, "60": {"bear": [83, 72, 63, 56, 43], "bull": [85, 73, 66, 60, 49]}}, "RTH": {"5": {"bear": [77, 65, 56, 49, 39], "bull": [79, 66, 57, 50, 41]}, "15": {"bear": [83, 69, 58, 53, 44], "bull": [81, 69, 61, 54, 44]}, "60": {"bear": [82, 68, 57, 50, 40], "bull": [79, 71, 59, 56, 47]}}, "OVN": {"5": {"bear": [76, 63, 54, 47, 38], "bull": [78, 65, 56, 49, 40]}, "15": {"bear": [75, 61, 52, 45, 35], "bull": [76, 64, 56, 50, 40]}, "60": {"bear": [73, 59, 50, 43, 34], "bull": [74, 63, 57, 52, 44]}}}

@@ -8459,3 +8459,18 @@ Step 2, CL translation (fixed before running):
 - Days with any non-positive price (Apr 2020) are skipped.
 Reported: trades, win rate, points / R per trade, train 2020-21 vs test 2022-24, by year.
 PASS (the rule carries over to CL): mean R > 0 at the 2-tick cost in BOTH 2020-21 and 2022-24, and at the median k.
+
+## Report 989 (Jan 1 2027): TOUCH PROBABILITY bands from NQ vector flips, for Rey's chart indicator (descriptive). DECLARED BEFORE RESULTS
+Rey wants the indicator to draw bands from each flip as anchors: dashes plus a small number, the touch probability.
+For each NQ vector flip: flip close + direction x k x vector ATR, k = 0.5 / 1 / 1.5 / 2 / 3. P(touch) = the share of flips whose high / low reaches the band before the close that flips the vector back.
+Cells: session EXT (all bars) / RTH (09:30-16:00 bars only) / OVN (18:00-09:30 only) x vector candle 5m / 15m / 1h (time buckets anchored at the session start), bull and bear flips separately.
+NQ 5m bars 2014 - Jan 2026. Stability shown for train 2019-21 vs test 2018 + 2022+.
+These numbers get baked into the indicator as its default table. No pass bar.
+989 RESULTS (log xs/report_989.log, table xs/s989_touch_table.json):
+Touch % at 0.5 / 1 / 1.5 / 2 / 3 vector-ATR before the flip-back, bull | bear:
+- EXT 15m: 81/69/61/55/44 | 81/69/61/54/44. RTH 15m: 81/69/61/54/44 | 83/69/58/53/44. OVN 15m: 76/64/56/50/40 | 75/61/52/45/35.
+- 5m is about 2 points lower; EXT 60m about 3 higher.
+Stable: train 2019-21 vs test 2018 + 2022+ agree within about 1-5 points in most cells (RTH 60m, n 227, is the noisy one).
+IV was not used: 983e showed options IV overstates touches more than the plain model; the history table is better calibrated.
+Indicator: the TypeScript port of the vector matched the Python research vector on 100% of NQ 15m RTH candles after warm-up (Jun 2024 - Jan 2025 test). The first about 600 candles differ only through EMA warm-up at start, same as Rey's original file.
+The indicator file stays out of this public repo; it contains the vector.
