@@ -8438,3 +8438,24 @@ PAIRS WELL = daily correlation < 0.2 AND he makes money on chop days (where Rey 
   - 2022+: Rey 21.4; +his x1 21.0; +his x4.4 18.9.
   - At 1 contract it barely moves the book; sized up it dilutes, because its edge per unit of risk is far below the stack's.
 Swap note: the shared code cannot make new signals without his private volatility forecast. inputs.csv holds only the historical daily zone distances.
+
+## Report 988 (Jan 1 2027): the friend's NQ Zone Long MA20 rules on CRUDE OIL (CL). DECLARED BEFORE RESULTS
+Rey: "wanna test it on cl".
+Data: Rey's Databento CL.v.0 1-minute bars (GLBX, 2020-2024, raw front-month prices with rolls; data/raw/cl_1m.zst).
+My own re-implementation of the README + model.py rules (his code is not run):
+- first touch of the lower zone, long;
+- Stoch RSI K <= 20 on 5m at the fill;
+- target = last completed 5m EMA21;
+- stop just beyond the zone edge;
+- 5m close below the edge -> exit at the next open;
+- flat at the final cash minute; MA20 flag on the prior cash close (roll-adjusted).
+Step 1, validation: the same engine on our NQ 5m bars with his own inputs.csv zone distances, compared trade-by-trade with his trades.csv.
+- This tells us whether the re-implementation is faithful; 5m bars, not 1m, so small fill / exit differences are expected.
+Step 2, CL translation (fixed before running):
+- Cash session 09:00-14:30 ET: pre-open close = the 08:59 close; no entries in the last 5 minutes; flat at 14:29.
+- Zone distance: his volatility forecast is private. Proxy = k x CL's cash-session ADR14, with k = the median of (his distance / NQ RTH ADR14) in 2019-21. 25th / 75th percentile k shown as robustness.
+- His NQ-point constants become fractions of the 2019-21 NQ ADR reference (157 pts) times CL's ADR14: zone width clip(0.8 x dist, 0.051, 0.191 ADR); stop buffer 0.0955 ADR. Tick 0.01.
+- Costs: his 0.000134 x entry, and a CL-realistic 2 ticks (0.02) per round trip.
+- Days with any non-positive price (Apr 2020) are skipped.
+Reported: trades, win rate, points / R per trade, train 2020-21 vs test 2022-24, by year.
+PASS (the rule carries over to CL): mean R > 0 at the 2-tick cost in BOTH 2020-21 and 2022-24, and at the median k.
