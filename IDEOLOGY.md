@@ -8491,3 +8491,16 @@ Measured:
 - per trade: win rate, mean log return, median, big-loss share (<= -6.44%), by tier and period (2018-21 / 2022+) and era;
 - books: the 980 simulator (6 slots, equity/6, one per stock, compounding, daily mark-to-market), extended for partial exits. Tier A and A+B, run separately on 2019-21 and 2022 - Sep 2026.
 PASS (a variant beats the current exit): its tier A book has a higher Sharpe AND a smaller max drawdown than the baseline in BOTH 2019-21 and 2022+, and A+B is not worse on Sharpe in either. 8 variants were tried, so a single pass needs to hold in every era to be believed.
+### 990 RESULTS (log xs/report_990.log): FAIL, 0 of 8 variants pass. Scale-outs buy win rate and smaller drawdowns by selling the runners, and since 2022 the runners are the edge.
+Daily ATR at entry is a median 2.0% of price (s=1 zones at +2 / +4 / +6%).
+Tier A per trade (win / mean log / big-loss share), base vs s1 BE 3TP vs s2 BE RUNNER:
+- 2018-21: 46% / +2.49% / 9.5% -> 74% / +1.36% / 5.1% -> 63% / +2.37% / 5.9%.
+- 2022+: 43% / +3.04% / 8.2% -> 66% / +0.61% / 5.0% -> 53% / +1.76% / 7.7%.
+Tier A books (CAGR / max DD / Sharpe):
+- Base: 2019-21 +17.4% / -9.5% / 1.31; 2022+ +13.7% / -11.0% / 1.11.
+- s2 RATCHET 3TP: 2019-21 +13.7% / -7.0% / 1.53 (better); 2022+ +6.3% / -8.8% / 0.79 (worse).
+- s1 BE 3TP: +10.1% / -5.1% / 1.40; +4.5% / -6.3% / 0.73.
+- Every variant loses Sharpe in 2022+ (0.72-0.93 vs 1.11), and CAGR roughly halves.
+A+B: no variant beats the base Sharpe in both windows.
+Reading: BE after zone 1 and taking thirds caps the trades that make the book (tier A payoff 3.7). Wider zones (s=2) and keeping a runner hurt least; tighter zones hurt most.
+BE / RATCHET barely matter. The 3TP-vs-RUNNER choice matters more in 2022+ (the runner helps).

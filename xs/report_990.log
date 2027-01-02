@@ -1,0 +1,68 @@
+990 VOLATILITY-TARGET SCALE-OUTS on the tree. Daily ATR at entry median 2.03% of price (zones at s=1: +2.0% / +4.1% / +6.1%)
+  tier A 2018-21 (n 1000):
+    base                 win  46% log +2.49% median -0.62% big  9.5%
+    s1 BE 3TP            win  74% log +1.36% median +1.44% big  5.1%
+    s1 BE RUNNER         win  73% log +1.53% median +1.16% big  5.1%
+    s1 RATCHET 3TP       win  74% log +1.29% median +1.45% big  5.1%
+    s1 RATCHET RUNNER    win  74% log +1.39% median +1.44% big  5.1%
+    s2 BE 3TP            win  63% log +2.35% median +1.67% big  5.9%
+    s2 BE RUNNER         win  63% log +2.37% median +1.67% big  5.9%
+    s2 RATCHET 3TP       win  63% log +2.34% median +1.67% big  5.9%
+    s2 RATCHET RUNNER    win  63% log +2.37% median +1.67% big  5.9%
+  tier A 2022+ (n 1155):
+    base                 win  43% log +3.04% median -1.28% big  8.2%
+    s1 BE 3TP            win  66% log +0.61% median +0.84% big  5.0%
+    s1 BE RUNNER         win  66% log +1.31% median +0.84% big  5.0%
+    s1 RATCHET 3TP       win  66% log +0.56% median +0.84% big  5.0%
+    s1 RATCHET RUNNER    win  66% log +1.00% median +0.84% big  5.0%
+    s2 BE 3TP            win  53% log +1.36% median +1.19% big  7.7%
+    s2 BE RUNNER         win  53% log +1.76% median +1.19% big  7.7%
+    s2 RATCHET 3TP       win  53% log +1.29% median +1.19% big  7.7%
+    s2 RATCHET RUNNER    win  53% log +1.52% median +1.19% big  7.7%
+  tier B 2018-21 (n 10121):
+    base                 win  43% log +1.92% median -1.24% big  9.1%
+    s1 BE 3TP            win  74% log +0.71% median +0.88% big  5.2%
+    s1 BE RUNNER         win  73% log +0.90% median +0.87% big  5.2%
+    s1 RATCHET 3TP       win  74% log +0.70% median +0.89% big  5.2%
+    s1 RATCHET RUNNER    win  74% log +0.81% median +0.88% big  5.2%
+    s2 BE 3TP            win  61% log +1.31% median +1.23% big  8.0%
+    s2 BE RUNNER         win  61% log +1.36% median +1.23% big  8.0%
+    s2 RATCHET 3TP       win  61% log +1.26% median +1.23% big  8.0%
+    s2 RATCHET RUNNER    win  61% log +1.29% median +1.23% big  8.0%
+  tier B 2022+ (n 10309):
+    base                 win  35% log +1.21% median -2.05% big  9.1%
+    s1 BE 3TP            win  68% log +0.19% median +0.70% big  6.0%
+    s1 BE RUNNER         win  67% log +0.43% median +0.69% big  6.0%
+    s1 RATCHET 3TP       win  68% log +0.16% median +0.70% big  6.0%
+    s1 RATCHET RUNNER    win  67% log +0.35% median +0.70% big  6.0%
+    s2 BE 3TP            win  54% log +0.55% median +0.96% big  8.0%
+    s2 BE RUNNER         win  54% log +0.70% median +0.96% big  8.0%
+    s2 RATCHET 3TP       win  54% log +0.53% median +0.96% big  8.0%
+    s2 RATCHET RUNNER    win  54% log +0.68% median +0.96% big  8.0%
+  BOOKS (6 slots, daily mark-to-market): CAGR / max DD / Sharpe / trades a year
+    tier A base                 2019-21 +17.4% /  -9.5% / 1.31 /  34 | 2022+ +13.7% / -11.0% / 1.11 /  36
+    tier A s1 BE 3TP            2019-21 +10.1% /  -5.1% / 1.40 /  57 | 2022+  +4.5% /  -6.3% / 0.73 /  56
+    tier A s1 BE RUNNER         2019-21  +9.0% /  -5.8% / 1.32 /  42 | 2022+  +5.5% /  -6.7% / 0.81 /  47
+    tier A s1 RATCHET 3TP       2019-21  +8.5% /  -6.1% / 1.15 /  60 | 2022+  +4.6% /  -6.4% / 0.74 /  58
+    tier A s1 RATCHET RUNNER    2019-21  +7.7% /  -6.6% / 1.12 /  51 | 2022+  +5.6% /  -6.9% / 0.85 /  51
+    tier A s2 BE 3TP            2019-21 +13.3% /  -6.6% / 1.49 /  42 | 2022+  +5.6% /  -7.8% / 0.72 /  45
+    tier A s2 BE RUNNER         2019-21 +12.4% /  -6.1% / 1.47 /  36 | 2022+  +7.7% /  -9.2% / 0.93 /  41
+    tier A s2 RATCHET 3TP       2019-21 +13.7% /  -7.0% / 1.53 /  43 | 2022+  +6.3% /  -8.8% / 0.79 /  46
+    tier A s2 RATCHET RUNNER    2019-21 +12.3% /  -6.6% / 1.45 /  38 | 2022+  +6.9% /  -9.9% / 0.83 /  43
+    A+B    base                 2019-21 +22.7% / -18.1% / 1.20 /  49 | 2022+  +8.9% / -18.8% / 0.59 /  51
+    A+B    s1 BE 3TP            2019-21 +18.9% / -14.8% / 1.35 / 160 | 2022+  +5.4% / -15.1% / 0.47 / 174
+    A+B    s1 BE RUNNER         2019-21 +10.1% / -15.0% / 0.93 /  80 | 2022+  +7.9% / -12.6% / 0.82 /  85
+    A+B    s1 RATCHET 3TP       2019-21 +14.1% / -14.5% / 1.01 / 170 | 2022+  +8.6% / -15.1% / 0.68 / 193
+    A+B    s1 RATCHET RUNNER    2019-21 +11.8% / -14.6% / 1.03 /  98 | 2022+  +7.4% / -14.2% / 0.71 / 111
+    A+B    s2 BE 3TP            2019-21 +18.7% / -16.0% / 1.33 /  83 | 2022+  +7.2% / -18.8% / 0.59 /  92
+    A+B    s2 BE RUNNER         2019-21 +14.3% / -12.7% / 1.16 /  57 | 2022+  +5.3% / -18.4% / 0.50 /  63
+    A+B    s2 RATCHET 3TP       2019-21 +17.9% / -14.7% / 1.27 /  83 | 2022+  +9.2% / -19.8% / 0.71 /  99
+    A+B    s2 RATCHET RUNNER    2019-21 +18.5% / -10.7% / 1.48 /  62 | 2022+  +6.1% / -20.4% / 0.53 /  81
+  s1 BE 3TP            PASS: NO (tier A Sharpe+DD both windows False; A+B Sharpe not worse False)
+  s1 BE RUNNER         PASS: NO (tier A Sharpe+DD both windows False; A+B Sharpe not worse False)
+  s1 RATCHET 3TP       PASS: NO (tier A Sharpe+DD both windows False; A+B Sharpe not worse False)
+  s1 RATCHET RUNNER    PASS: NO (tier A Sharpe+DD both windows False; A+B Sharpe not worse False)
+  s2 BE 3TP            PASS: NO (tier A Sharpe+DD both windows False; A+B Sharpe not worse False)
+  s2 BE RUNNER         PASS: NO (tier A Sharpe+DD both windows False; A+B Sharpe not worse False)
+  s2 RATCHET 3TP       PASS: NO (tier A Sharpe+DD both windows False; A+B Sharpe not worse True)
+  s2 RATCHET RUNNER    PASS: NO (tier A Sharpe+DD both windows False; A+B Sharpe not worse False)
