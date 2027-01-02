@@ -8530,3 +8530,14 @@ Reading:
 - The moves DO run (median peak 2-3 LTF ATR), but the vector exit gives them back, so the cover rule is the weak part.
 - NQ 4h under weekly bear is the only positive cell (n 17) - a lead, not an edge.
 - Consistent with 986 (bear flips as shorts lose) and the 983 bimodality.
+
+## Report 992 (Jan 2 2027): NQ 5m bear-flip shorts under the weekly bear vector, with vector covers and volatility-target covers. DECLARED BEFORE RESULTS
+Rey: "maybe 5m" (after 991).
+Shorts: every NQ 5m vector bear flip (24h bars, 2014 - Jan 2026), split by the last completed futures week's vector (bear / bull). 1 pt cost, results in NQ points per contract.
+Covers:
+- V0: the flip-back close (as 991).
+- T1 / T2 / T3: a limit cover at entry - k x the 5m vector ATR at the flip (k = 1 / 2 / 3); otherwise the flip-back close.
+  - Conservative: if the first bar to touch the target is the flip-back bar itself, no fill; cover at that close.
+Cuts: the daily vector also bear (MTF aligned) vs not; years 2020 / 2022 / 2023 (the only weekly-bear years in the file).
+Caution: the target idea came from seeing 991's peaks, so it is data-snooped.
+PASS: a cover variant under weekly bear has mean pts > 0 after cost in BOTH 2022 and 2023 (and 2020 if n >= 20), and beats the same variant under weekly bull in both years.
