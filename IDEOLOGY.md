@@ -8670,3 +8670,16 @@ Dropping B costs about 6 pts/yr at 6 slots (mostly 2019-21) but cuts max DD from
   Aligned early (entry within 1 4h-ATR of the 4h line): only 17/yr (15m) and 7/yr (1h), big payoff (+27% avg win, 26% win) but 25-26 negative. 4h pullback (W+ D+ 4h- 1h+) fails (-0.65% log).
   50/50 A + S_P: all +25.0/-16/1.37 (wins 22-24 only). Read: tier A's edge is specific to the DAILY decision (daily bear, lower timeframes already turned up); the same shape one
   level down (S_4P, S_P) is weaker. Next (997b): map every W/D/4h/1h state cell and split each by distance to the bear timeframe's trigger (decision at the vector vs far).
+
+## 997b (declared 2027-01-02): state map + "decision at the vector" split
+- Every 15m bull flip 2019 - Sep 2026 (86 names, 997 exits: 4h rule + SPY daily), grouped into the 16 W/D/4h/1h state cells. Per cell: flips/yr, win, mean log per trade in
+  19-21 | 22-24 | 25-26, and a 4-slot book CAGR/DD/Sharpe. Then each cell split by distance to the daily and to the 4h flip line (research dl_tf, in that timeframe's ATR):
+  "at the vector" = |dl| < 1.0, "far" = |dl| >= 1.0 (fixed, not searched).
+- Rey's claim to test: entries at a vector decision beat late far ones. Passes if "at the vector" beats "far" on mean log in all 3 eras in most cells with n >= 30/era.
+- A cell is a candidate sleeve only if its mean log is positive in all 3 eras and its book beats QQQ's Sharpe over the whole window.
+- 997b RESULT: of the 16 cells, the tier A cell (W+ D- 4h+ 1h+) is in a class of its own: +3.82% log per trade (+5.1 | +0.3 | +6.2 by era), 45% win. Also positive in every era,
+  but 3x weaker per trade: aligned W+ D+ 4h+ 1h+ (+1.32%, 1,364 flips/yr) and 1h pullback W+ D+ 4h+ 1h- (+1.29%, 689/yr). W- D+ 4h+ 1h+ (daily reclaimed under a bear weekly)
+  made +5.0% in 19-21 but went negative in 25-26.
+  "At the vector" (|dl| < 1 from the daily or 4h flip line) did NOT beat far entries in all 3 eras in any cell (daily 0/12, 4h 0/9). Inside tier A the opposite holds: 15m flips
+  more than 1 daily ATR below the daily trigger made +6.4 / +0.7 / +7.5% vs +3.0 / -0.2 / +4.2% near it (deeper pullback, more room back to the daily trigger).
+  So distance to the HIGHER-timeframe line is not the decision that carries the edge; the decision is the 15m flip itself, with the HTF states setting the side.
