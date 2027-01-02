@@ -8474,3 +8474,20 @@ Stable: train 2019-21 vs test 2018 + 2022+ agree within about 1-5 points in most
 IV was not used: 983e showed options IV overstates touches more than the plain model; the history table is better calibrated.
 Indicator: the TypeScript port of the vector matched the Python research vector on 100% of NQ 15m RTH candles after warm-up (Jun 2024 - Jan 2025 test). The first about 600 candles differ only through EMA warm-up at start, same as Rey's original file.
 The indicator file stays out of this public repo; it contains the vector.
+
+## Report 990 (Jan 2 2027): VOLATILITY-TARGET SCALE-OUT EXITS on the tree (tier A / B). DECLARED BEFORE RESULTS
+Rey: "for that tier a tier b thing ... doing the volatility targets, when u hit the first zone trail out and put stop to be, and each volatility zone is a tp".
+Trades: the t979 tree set (5m RTH long flips, tier A + B). Baseline = the adopted exit (X1 4h ladder + SPY daily bear-flip exit, r_new).
+Zones: entry + s, 2s, 3s x the stock's daily ATR14 at entry (prior day); s = 1 or 2.
+Scale-out:
+- 1/3 off at each zone hit (limit fill at the zone, or the open if it gaps through).
+- Before zone 1 the standard exit governs.
+- After zone 1, the stop for the rest = breakeven (BE). RATCHET variant: after zone 2 the stop moves to zone 1.
+- RUNNER variant: 1/3 at zone 1, 1/3 at zone 2, the last third rides to the standard exit under the stop.
+- A stop is live from the bar after it is set. When a stop and a zone fall in the same bar, the stop is assumed first.
+- Whatever is left at the standard exit goes at its price. 0.02% cost per trade.
+Grid: s {1, 2} x stop {BE, RATCHET} x {3 TPs, RUNNER} = 8 variants, all reported.
+Measured:
+- per trade: win rate, mean log return, median, big-loss share (<= -6.44%), by tier and period (2018-21 / 2022+) and era;
+- books: the 980 simulator (6 slots, equity/6, one per stock, compounding, daily mark-to-market), extended for partial exits. Tier A and A+B, run separately on 2019-21 and 2022 - Sep 2026.
+PASS (a variant beats the current exit): its tier A book has a higher Sharpe AND a smaller max drawdown than the baseline in BOTH 2019-21 and 2022+, and A+B is not worse on Sharpe in either. 8 variants were tried, so a single pass needs to hold in every era to be believed.
